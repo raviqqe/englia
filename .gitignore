@@ -1,6 +1,7 @@
 *.tsbuildinfo
 .next
 .vercel
+.vscode
 build
 next-env.d.ts
 node_modules
