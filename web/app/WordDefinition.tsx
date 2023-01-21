@@ -23,7 +23,9 @@ export default async ({ word }: IProps) => {
             <PartOfSpeech>{partOfSpeech}</PartOfSpeech>
             <MeaningDefinitionList>
               {definitions.map((definition) => (
-                <MeaningDefinition>{definition.description}</MeaningDefinition>
+                <MeaningDefinition key={definition.description}>
+                  {definition.description}
+                </MeaningDefinition>
               ))}
             </MeaningDefinitionList>
           </Meaning>
