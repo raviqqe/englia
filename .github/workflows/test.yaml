@@ -19,9 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: streetsidesoftware/cspell-action@v2
-        with:
-          files: "**/*.{md,ts,tsx}"
+      - run: npx cspell '**/*.{md,ts,tsx}'
   readme:
     runs-on: ubuntu-latest
     steps:
