@@ -1,3 +1,7 @@
-import styled from "@emotion/styled";
+import { ReactNode } from "react";
 
-export const Meaning = styled.summary``;
+interface IProps {
+  children: ReactNode;
+}
+
+export const Meaning = ({ children }: IProps) => <summary>{children}</summary>;

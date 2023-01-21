@@ -1,3 +1,7 @@
-import styled from "@emotion/styled";
+import { ReactNode } from "react";
 
-export const MeaningList = styled.ol``;
+interface IProps {
+  children: ReactNode;
+}
+
+export const MeaningList = ({ children }: IProps) => <ol>{children}</ol>;

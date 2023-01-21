@@ -1,3 +1,7 @@
-import styled from "@emotion/styled";
+import { ReactNode } from "react";
 
-export const Word = styled.div``;
+interface IProps {
+  children: ReactNode;
+}
+
+export const Word = ({ children }: IProps) => <div>{children}</div>;

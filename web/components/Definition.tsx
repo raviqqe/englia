@@ -1,7 +1,10 @@
-import styled from "@emotion/styled";
+import { ReactNode } from "react";
+import styles from "./Definition.module.css";
 
-export const Definition = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
+interface IProps {
+  children: ReactNode;
+}
+
+export const Definition = ({ children }: IProps): JSX.Element => (
+  <div className={styles.container}>{children}</div>
+);
