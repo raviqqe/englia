@@ -3,15 +3,17 @@
 import { Input } from "@/components/Input";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { useDebounce } from "react-use";
+
+const delay = 100;
 
 export default () => {
-  const router = useRouter();
   const path = usePathname();
+  const [word, setWord] = useState(last(path?.split("/")) ?? "");
+  const router = useRouter();
 
-  return (
-    <Input
-      value={last(path?.split("/")) ?? ""}
-      onChange={(word) => router.push(`./${word}`)}
-    />
-  );
+  useDebounce(() => router.push(word), delay, [word]);
+
+  return <Input value={word} onChange={setWord} />;
 };
