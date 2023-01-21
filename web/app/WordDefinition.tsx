@@ -6,6 +6,7 @@ import { Word } from "@/components/Word";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import { PartOfSpeech } from "@/components/PartOfSpeech";
 import { MeaningDefinitionList } from "@/components/MeaningDefinitionList";
+import { EmptyResult } from "@/components/EmptyResult";
 
 interface IProps {
   word: string;
@@ -32,5 +33,7 @@ export default async ({ word }: IProps) => {
         ))}
       </MeaningList>
     </WordDefinition>
-  ) : null;
+  ) : (
+    <EmptyResult />
+  );
 };
