@@ -1,20 +1,17 @@
 "use client";
 
 import { Input } from "@/components/Input";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { last } from "lodash";
+import { usePathname, useRouter } from "next/navigation";
 
 export default () => {
-  const [word, setWord] = useState("");
   const router = useRouter();
+  const path = usePathname();
 
   return (
     <Input
-      value={word}
-      onChange={(word) => {
-        setWord(word);
-        router.push(`./${word}`);
-      }}
+      value={last(path?.split("/")) ?? ""}
+      onChange={(word) => router.push(`./${word}`)}
     />
   );
 };
