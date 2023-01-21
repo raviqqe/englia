@@ -1,4 +1,4 @@
-import { IWord } from "@/domain";
+import { IWordDefinition } from "@/domain";
 import { IWordSearcher } from "./word-searcher";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
@@ -18,7 +18,7 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWord> {
+  public async search(word: string): Promise<IWordDefinition> {
     const [wordEntry] = (await (
       await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
     ).json()) as IFreeDictionaryApiWord[];
@@ -28,7 +28,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
       meanings: wordEntry.meanings.map((meaning) => ({
         partOfSpeech: meaning.partOfSpeech,
         definitions: meaning.definitions.map((definition) => ({
-          definition: definition.definition,
+          description: definition.definition,
         })),
       })),
     };

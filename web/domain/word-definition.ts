@@ -1,6 +1,6 @@
 import { IMeaning } from "./meaning";
 
-export interface IWord {
+export interface IWordDefinition {
   phonetic: string;
   meanings: IMeaning[];
 }

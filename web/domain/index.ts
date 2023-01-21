@@ -1,3 +1,3 @@
-export * from "./definition";
+export * from "./meaning-definition";
 export * from "./meaning";
-export * from "./word";
+export * from "./word-definition";

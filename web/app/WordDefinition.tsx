@@ -20,7 +20,7 @@ export default async ({ word }: IProps) => {
             <Meaning key={partOfSpeech}>
               <PartOfSpeech>{partOfSpeech}</PartOfSpeech>
               <MeaningDefinition>
-                {definitions[0].definition}
+                {definitions[0].description}
               </MeaningDefinition>
             </Meaning>
           )
