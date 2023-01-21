@@ -6,6 +6,9 @@ on:
   pull_request:
 jobs:
   test:
+    defaults:
+      run:
+        working-directory: web
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -16,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: streetsidesoftware/cspell-action@v2
+      - uses: streetsiderun buildsoftware/cspell-action@v2
         with:
           files: "**/*.{md,ts,tsx}"
   readme:
