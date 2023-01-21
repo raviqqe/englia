@@ -18,14 +18,20 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition> {
-    const [wordEntry] = (await (
+  public async search(word: string): Promise<IWordDefinition | null> {
+    const definitions = (await (
       await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
-    ).json()) as IFreeDictionaryApiWord[];
+    ).json()) as IFreeDictionaryApiWord[] | null;
+
+    if (!definitions || !definitions.length) {
+      return null;
+    }
+
+    const [definition] = definitions;
 
     return {
-      phonetic: wordEntry.phonetic,
-      meanings: wordEntry.meanings.map((meaning) => ({
+      phonetic: definition.phonetic,
+      meanings: definition.meanings.map((meaning) => ({
         partOfSpeech: meaning.partOfSpeech,
         definitions: meaning.definitions.map((definition) => ({
           description: definition.definition,
