@@ -4,4 +4,4 @@ interface IProps {
   children: ReactNode;
 }
 
-export default ({ children }: IProps) => <h2>{children}</h2>;
+export const PartOfSpeech = ({ children }: IProps) => <h2>{children}</h2>;
