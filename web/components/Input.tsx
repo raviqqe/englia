@@ -7,6 +7,6 @@ export const Input = ({ value, onChange }: IProps): JSX.Element => (
   <input
     type="text"
     value={value}
-    onChange={(event) => onChange(event.target.value)}
+    onChange={(event) => onChange(event.target.value.replace(/\s/g, ""))}
   />
 );
