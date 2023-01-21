@@ -5,6 +5,7 @@ import { MeaningList } from "@/components/MeaningList";
 import { Word } from "@/components/Word";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import PartOfSpeech from "@/components/PartOfSpeech";
+import { MeaningDefinitionList } from "@/components/MeaningDefinitionList";
 
 interface IProps {
   word: string;
@@ -19,9 +20,13 @@ export default async ({ word }: IProps) => {
           ({ partOfSpeech, definitions }) => (
             <Meaning key={partOfSpeech}>
               <PartOfSpeech>{partOfSpeech}</PartOfSpeech>
-              <MeaningDefinition>
-                {definitions[0].description}
-              </MeaningDefinition>
+              <MeaningDefinitionList>
+                {definitions.map((definition) => (
+                  <MeaningDefinition>
+                    {definition.description}
+                  </MeaningDefinition>
+                ))}
+              </MeaningDefinitionList>
             </Meaning>
           )
         )}
