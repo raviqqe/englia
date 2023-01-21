@@ -1,6 +1,6 @@
 import { Definition } from "@/components/Definition";
+import { Meaning as MeaningDescription } from "@/components/MeaningDescription";
 import { Meaning } from "@/components/Meaning";
-import { MeaningItem } from "@/components/MeaningItem";
 import { MeaningList } from "@/components/MeaningList";
 import { Word } from "@/components/Word";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
@@ -14,9 +14,11 @@ export default async () => {
       <Definition>
         <Word>{word}</Word>
         <MeaningList>
-          <MeaningItem>
-            <Meaning>Not bar nor baz.</Meaning>
-          </MeaningItem>
+          {definition.meanings.map((meaning) => (
+            <Meaning>
+              <MeaningDescription>{meaning.description}</MeaningDescription>
+            </Meaning>
+          ))}
         </MeaningList>
       </Definition>
     </main>

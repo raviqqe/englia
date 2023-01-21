@@ -4,7 +4,7 @@ interface IProps {
   children: ReactNode;
 }
 
-export const MeaningItem = ({ children }: IProps) => (
+export const Meaning = ({ children }: IProps) => (
   <li>
     <details>{children}</details>
   </li>
