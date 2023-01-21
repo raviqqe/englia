@@ -1,8 +1,8 @@
-import { IDefinition } from "@/domain";
+import { IWord } from "@/domain";
 import { IWordSearcher } from "./word-searcher";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
-interface IFreeDictionaryApiDefinition {
+interface IFreeDictionaryApiWord {
   word: string;
   phonetic: string;
   meanings: IFreeDictionaryApiMeaning[];
@@ -10,22 +10,26 @@ interface IFreeDictionaryApiDefinition {
 
 interface IFreeDictionaryApiMeaning {
   partOfSpeech: string;
+  definitions: IFreeDictionaryApiDefinition[];
+}
+
+interface IFreeDictionaryApiDefinition {
   definition: string;
-  example: string;
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IDefinition> {
-    const [definition] = (await (
+  public async search(word: string): Promise<IWord> {
+    const [wordEntry] = (await (
       await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
-    ).json()) as IFreeDictionaryApiDefinition[];
+    ).json()) as IFreeDictionaryApiWord[];
 
     return {
-      phonetic: definition.phonetic,
-      meanings: definition.meanings.map((meaning) => ({
+      phonetic: wordEntry.phonetic,
+      meanings: wordEntry.meanings.map((meaning) => ({
         partOfSpeech: meaning.partOfSpeech,
-        description: meaning.definition,
-        examples: [meaning.example],
+        definitions: meaning.definitions.map((definition) => ({
+          definition: definition.definition,
+        })),
       })),
     };
   }

@@ -10,17 +10,19 @@ interface IProps {
 }
 
 export default async ({ word }: IProps) => {
-  const definition = await new FreeDictionaryWordSearcher().search(word);
-
   return (
     <Definition>
       <Word>{word}</Word>
       <MeaningList>
-        {definition.meanings.map((meaning) => (
-          <Meaning key={meaning.description}>
-            <MeaningDescription>{meaning.description}</MeaningDescription>
-          </Meaning>
-        ))}
+        {(await new FreeDictionaryWordSearcher().search(word)).meanings.map(
+          (meaning) => (
+            <Meaning key={meaning.partOfSpeech}>
+              <MeaningDescription>
+                {meaning.definitions[0].definition}
+              </MeaningDescription>
+            </Meaning>
+          )
+        )}
       </MeaningList>
     </Definition>
   );

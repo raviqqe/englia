@@ -1,5 +1,6 @@
+import { IDefinition } from "./definition";
+
 export interface IMeaning {
   partOfSpeech: string;
-  description: string;
-  examples: string[];
+  definitions: IDefinition[];
 }
