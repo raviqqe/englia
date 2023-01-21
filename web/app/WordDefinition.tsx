@@ -1,5 +1,5 @@
-import { Definition } from "@/components/Definition";
-import { Meaning as MeaningDefinition } from "@/components/MeaningDefinition";
+import { WordDefinition } from "@/components/WordDefinition";
+import { MeaningDefinition } from "@/components/MeaningDefinition";
 import { Meaning } from "@/components/Meaning";
 import { MeaningList } from "@/components/MeaningList";
 import { Word } from "@/components/Word";
@@ -13,7 +13,7 @@ interface IProps {
 
 export default async ({ word }: IProps) => {
   return (
-    <Definition>
+    <WordDefinition>
       <Word>{word}</Word>
       <MeaningList>
         {(await new FreeDictionaryWordSearcher().search(word)).meanings.map(
@@ -31,6 +31,6 @@ export default async ({ word }: IProps) => {
           )
         )}
       </MeaningList>
-    </Definition>
+    </WordDefinition>
   );
 };

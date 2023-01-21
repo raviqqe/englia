@@ -1,10 +1,10 @@
 import { ReactNode } from "react";
-import styles from "./Definition.module.css";
+import styles from "./WordDefinition.module.css";
 
 interface IProps {
   children: ReactNode;
 }
 
-export const Definition = ({ children }: IProps): JSX.Element => (
+export const WordDefinition = ({ children }: IProps): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );
