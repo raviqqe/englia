@@ -3,7 +3,7 @@
 import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 
 const listId = "words";
@@ -28,9 +28,9 @@ export default () => {
     );
   });
 
-  const { value: words } = useAsync(
-    async () => fuse?.search(word).map((result) => result.item) ?? [],
-    [fuse]
+  const words = useMemo(
+    () => fuse?.search(word).map((result) => result.item) ?? [],
+    [fuse, word]
   );
 
   return (
