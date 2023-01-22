@@ -5,11 +5,12 @@ interface IProps {
 }
 
 export const Input = ({ value, onChange, onSubmit }: IProps): JSX.Element => (
-  <input
-    type="text"
-    autoFocus={true}
-    value={value}
-    onChange={(event) => onChange(event.target.value.replace(/\s/g, ""))}
-    onSubmit={onSubmit}
-  />
+  <form onSubmit={onSubmit}>
+    <input
+      type="text"
+      autoFocus={true}
+      value={value}
+      onChange={(event) => onChange(event.target.value.replace(/\s/g, ""))}
+    />
+  </form>
 );
