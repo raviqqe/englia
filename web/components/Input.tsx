@@ -5,7 +5,12 @@ interface IProps {
 }
 
 export const Input = ({ value, onChange, onSubmit }: IProps): JSX.Element => (
-  <form onSubmit={onSubmit}>
+  <form
+    onSubmit={(event) => {
+      event.preventDefault();
+      onSubmit?.();
+    }}
+  >
     <input
       type="text"
       autoFocus={true}
