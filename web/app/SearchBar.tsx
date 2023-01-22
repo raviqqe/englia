@@ -26,7 +26,7 @@ export default () => {
         .map((word) => word.trim())
         .filter(Boolean)
     );
-  });
+  }, []);
 
   const words = useDeferredValue(
     fuse?.search(word).map((result) => result.item) ?? []
