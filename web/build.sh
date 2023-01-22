@@ -2,6 +2,7 @@
 
 set -e
 
-curl -fsSL https://github.com/dwyl/english-words/raw/master/words_alpha.txt >public/words.txt
+# TODO Use a bigger corpus.
+curl -fsSL https://github.com/dolph/dictionary/raw/master/popular.txt >public/words.txt
 
 npx next build
