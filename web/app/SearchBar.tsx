@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 
-const maxWordCount = 8;
 const listId = "words";
 const prefetchDelay = 100;
 
@@ -36,11 +35,7 @@ export default () => {
 
   const words = useDeferredValue(
     useMemo(
-      () =>
-        fuse
-          ?.search(word)
-          .map((result) => result.item)
-          .slice(maxWordCount) ?? [],
+      () => fuse?.search(word).map((result) => result.item) ?? [],
       [fuse, word]
     )
   );
