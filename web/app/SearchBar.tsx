@@ -1,9 +1,10 @@
 "use client";
 
-import { Input } from "@/components/Input";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+
+const listId = "words";
 
 export default () => {
   const path = usePathname();
@@ -21,7 +22,18 @@ export default () => {
         router.push(word);
       }}
     >
-      <Input value={word} onChange={setWord} />
+      <input
+        list={listId}
+        type="text"
+        autoFocus={true}
+        value={word}
+        onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
+      />
+      <datalist id={listId}>
+        <option value="apple" />
+        <option value="banana" />
+        <option value="orange" />
+      </datalist>
       <button type="submit">Search</button>
     </form>
   );
