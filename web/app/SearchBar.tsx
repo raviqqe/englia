@@ -3,24 +3,19 @@
 import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useDeferredValue, useMemo, useState } from "react";
-import { useAsync, useDebounce } from "react-use";
+import { useDeferredValue, useEffect, useState } from "react";
+import { useAsync } from "react-use";
 
 const listId = "words";
-const prefetchDelay = 100;
 
 export default () => {
   const path = usePathname();
   const router = useRouter();
   const [word, setWord] = useState(last(path?.split("/")) ?? "");
 
-  useDebounce(
-    () => {
-      router.prefetch(word);
-    },
-    prefetchDelay,
-    [word]
-  );
+  useEffect(() => {
+    router.prefetch(word);
+  }, [word]);
 
   const { value: fuse } = useAsync(async () => {
     const words = await (await fetch("/words.txt")).text();
@@ -34,10 +29,7 @@ export default () => {
   });
 
   const words = useDeferredValue(
-    useMemo(
-      () => fuse?.search(word).map((result) => result.item) ?? [],
-      [fuse, word]
-    )
+    fuse?.search(word).map((result) => result.item) ?? []
   );
 
   return (
