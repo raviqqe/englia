@@ -1,7 +1,7 @@
-import WordInput from "./WordInput";
+import SearchBar from "./SearchBar";
 
 export default () => (
   <main>
-    <WordInput />
+    <SearchBar />
   </main>
 );
