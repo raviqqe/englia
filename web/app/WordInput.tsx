@@ -2,23 +2,27 @@
 
 import { Input } from "@/components/Input";
 import { last } from "lodash";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default () => {
   const path = usePathname();
   const router = useRouter();
   const [word, setWord] = useState(last(path?.split("/")) ?? "");
 
+  useEffect(() => {
+    router.prefetch(word);
+  }, [word]);
+
   return (
-    <div>
-      <Input
-        value={word}
-        onChange={setWord}
-        onSubmit={() => router.push(word)}
-      />
-      <Link href={word}>Search</Link>
-    </div>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        router.push(word);
+      }}
+    >
+      <Input value={word} onChange={setWord} />
+      <button type="submit">Search</button>
+    </form>
   );
 };
