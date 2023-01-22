@@ -10,10 +10,19 @@ const delay = 100;
 
 export default () => {
   const path = usePathname();
-  const [word, setWord] = useState(last(path?.split("/")) ?? "");
+  const originalWord = last(path?.split("/")) ?? "";
+  const [word, setWord] = useState(originalWord);
   const router = useRouter();
 
-  useDebounce(() => router.push(word), delay, [word]);
+  useDebounce(
+    () => {
+      if (word !== originalWord) {
+        router.push(word);
+      }
+    },
+    delay,
+    [word]
+  );
 
   return <Input value={word} onChange={setWord} />;
 };
