@@ -3,10 +3,11 @@
 import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useDeferredValue, useEffect, useState } from "react";
-import { useAsync } from "react-use";
+import { useEffect, useState } from "react";
+import { useAsync, useDebounce } from "react-use";
 
 const listId = "words";
+const searchDelay = 500;
 
 export default () => {
   const path = usePathname();
@@ -28,8 +29,11 @@ export default () => {
     );
   }, []);
 
-  const words = useDeferredValue(
-    fuse?.search(word).map((result) => result.item) ?? []
+  const [words, setWords] = useState<string[]>([]);
+  useDebounce(
+    () => setWords(fuse?.search(word).map((result) => result.item) ?? []),
+    searchDelay,
+    [fuse, word]
   );
 
   return (
