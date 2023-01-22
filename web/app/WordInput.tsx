@@ -10,8 +10,8 @@ const delay = 100;
 
 export default () => {
   const path = usePathname();
-  const [word, setWord] = useState<string | null>(null);
   const router = useRouter();
+  const [word, setWord] = useState<string | null>(null);
 
   useDebounce(
     () => {
