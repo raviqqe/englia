@@ -3,27 +3,26 @@
 import { Input } from "@/components/Input";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-import { useDebounce } from "react-use";
-
-const delay = 100;
+import { useEffect, useState } from "react";
 
 export default () => {
   const path = usePathname();
   const router = useRouter();
-  const [word, setWord] = useState<string | null>(null);
+  const [word, setWord] = useState(last(path?.split("/")) ?? "");
 
-  useDebounce(
-    () => {
-      if (word !== null) {
-        router.push(word);
-      }
-    },
-    delay,
-    [word]
-  );
+  useEffect(() => {
+    router.prefetch(word);
+  }, [word]);
 
   return (
-    <Input value={word ?? last(path?.split("/")) ?? ""} onChange={setWord} />
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        router.push(word);
+      }}
+    >
+      <Input value={word} onChange={setWord} />
+      <button type="submit">Search</button>
+    </form>
   );
 };
