@@ -3,19 +3,25 @@
 import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { useAsync } from "react-use";
+import { useDeferredValue, useMemo, useState } from "react";
+import { useAsync, useDebounce } from "react-use";
 
+const maxWordCount = 8;
 const listId = "words";
+const prefetchDelay = 100;
 
 export default () => {
   const path = usePathname();
   const router = useRouter();
   const [word, setWord] = useState(last(path?.split("/")) ?? "");
 
-  useEffect(() => {
-    router.prefetch(word);
-  }, [word]);
+  useDebounce(
+    () => {
+      router.prefetch(word);
+    },
+    prefetchDelay,
+    [word]
+  );
 
   const { value: fuse } = useAsync(async () => {
     const words = await (await fetch("/words.txt")).text();
@@ -28,9 +34,15 @@ export default () => {
     );
   });
 
-  const words = useMemo(
-    () => fuse?.search(word).map((result) => result.item) ?? [],
-    [fuse, word]
+  const words = useDeferredValue(
+    useMemo(
+      () =>
+        fuse
+          ?.search(word)
+          .map((result) => result.item)
+          .slice(maxWordCount) ?? [],
+      [fuse, word]
+    )
   );
 
   return (
