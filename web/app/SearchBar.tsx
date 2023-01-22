@@ -1,11 +1,12 @@
 "use client";
 
+import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useAsync } from "react-use";
 
 const listId = "words";
-const words = ["apple", "banana", "orange"];
 
 export default () => {
   const path = usePathname();
@@ -15,6 +16,22 @@ export default () => {
   useEffect(() => {
     router.prefetch(word);
   }, [word]);
+
+  const { value: fuse } = useAsync(async () => {
+    const words = await (await fetch("/words.txt")).text();
+
+    return new Fuse(
+      words
+        .split("\n")
+        .map((word) => word.trim())
+        .filter(Boolean)
+    );
+  });
+
+  const { value: words } = useAsync(
+    async () => fuse?.search(word).map((result) => result.item) ?? [],
+    [fuse]
+  );
 
   return (
     <form
@@ -31,7 +48,7 @@ export default () => {
         onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
       />
       <datalist id={listId}>
-        {words.map((word) => (
+        {words?.map((word) => (
           <option key={word} value={word} />
         ))}
       </datalist>
