@@ -3,13 +3,13 @@
 import Fuse from "fuse.js";
 import { last } from "lodash";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 
-const listId = "words";
 const searchDelay = 500;
 
 export default () => {
+  const listId = useId();
   const path = usePathname();
   const router = useRouter();
   const [word, setWord] = useState(last(path?.split("/")) ?? "");
