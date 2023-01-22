@@ -11,8 +11,9 @@ const searchDelay = 500;
 export default () => {
   const listId = useId();
   const path = usePathname();
+  const initialWord = last(path?.split("/")) ?? "";
   const router = useRouter();
-  const [word, setWord] = useState(last(path?.split("/")) ?? "");
+  const [word, setWord] = useState(initialWord);
 
   useEffect(() => {
     router.prefetch(word);
@@ -46,7 +47,7 @@ export default () => {
       <input
         list={listId}
         type="text"
-        autoFocus={true}
+        autoFocus={!initialWord}
         value={word}
         onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
       />
