@@ -1,10 +1,11 @@
 "use client";
 
+import { normalizeText } from "@/domain";
 import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
-import styles from "./SearchBar.module.css";
+import styles from "./SearchBar.module.scss";
 
 const searchDelay = 500;
 
@@ -23,14 +24,18 @@ export default () => {
     return new Fuse(
       words
         .split("\n")
-        .map((word) => word.trim())
+        .map((word) => normalizeText(word))
         .filter(Boolean)
     );
   }, []);
 
   const [words, setWords] = useState<string[]>([]);
+
   useDebounce(
-    () => setWords(fuse?.search(word).map((result) => result.item) ?? []),
+    () =>
+      setWords(
+        fuse?.search(normalizeText(word)).map((result) => result.item) ?? []
+      ),
     searchDelay,
     [fuse, word]
   );
@@ -40,16 +45,17 @@ export default () => {
       className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
-        router.push(word);
+        router.push(normalizeText(word));
       }}
     >
       <input
         className={styles.input}
         list={listId}
         type="text"
+        placeholder="Type in a word..."
         autoFocus={true}
         value={word}
-        onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
+        onChange={(event) => setWord(event.target.value)}
       />
       <datalist id={listId}>
         {words?.map((word) => (

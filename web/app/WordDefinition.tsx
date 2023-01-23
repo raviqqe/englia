@@ -1,5 +1,5 @@
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import styles from "./WordDefinition.module.css";
+import styles from "./WordDefinition.module.scss";
 
 interface IProps {
   word: string;
@@ -9,10 +9,11 @@ export default async ({ word }: IProps) => {
   const definition = await new FreeDictionaryWordSearcher().search(word);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-scroll={Boolean(definition)}>
       {definition ? (
         <div className={styles["word-definition"]}>
-          <h1>{word}</h1>
+          <h1 className={styles.word}>{word}</h1>
+          <div className={styles.phonetic}>{definition.phonetic}</div>
           <ul className={styles["meaning-list"]}>
             {definition.meanings.map(({ partOfSpeech, definitions }) => (
               <li key={partOfSpeech}>
@@ -29,7 +30,9 @@ export default async ({ word }: IProps) => {
           </ul>
         </div>
       ) : (
-        <div className={styles["empty-result"]}>No definition found</div>
+        <div className={styles["empty-result"]}>
+          "{word}" is not found in our dictionary.
+        </div>
       )}
     </div>
   );
