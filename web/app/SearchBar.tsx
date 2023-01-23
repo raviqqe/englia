@@ -30,6 +30,7 @@ export default () => {
   }, []);
 
   const [words, setWords] = useState<string[]>([]);
+
   useDebounce(
     () =>
       setWords(
