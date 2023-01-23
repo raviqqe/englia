@@ -1,14 +1,15 @@
 import WordDefinition from "../WordDefinition";
 import SearchBar from "../SearchBar";
+import styles from "./page.module.css";
 
 interface IProps {
   params: { word: string };
 }
 
-export default ({ params }: IProps) => (
-  <main>
+export default ({ params: { word } }: IProps) => (
+  <main className={styles.container}>
     <SearchBar />
     {/* @ts-expect-error */}
-    <WordDefinition word={params.word} />
+    {word && <WordDefinition word={word} />}
   </main>
 );

@@ -1,7 +1,6 @@
 .container {
   background: transparent;
   display: flex;
-  overflow: hidden;
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius);
 }
