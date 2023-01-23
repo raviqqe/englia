@@ -14,7 +14,7 @@ export default async ({ word }: IProps) => {
       {definition ? (
         <>
           <h1>{word}</h1>
-          <ul>
+          <ul className={styles["meaning-list"]}>
             {definition.meanings.map(({ partOfSpeech, definitions }) => (
               <li key={partOfSpeech}>
                 <h2>{partOfSpeech}</h2>

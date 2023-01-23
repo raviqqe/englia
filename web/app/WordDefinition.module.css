@@ -2,6 +2,11 @@
   padding: 2rem 1rem;
 }
 
+.meaning-list {
+  list-style-type: none;
+  padding-left: 2rem;
+}
+
 .empty-result {
   color: gray;
 }
