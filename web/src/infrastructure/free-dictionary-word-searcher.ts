@@ -30,13 +30,13 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
     const [definition] = definitions;
 
     return {
-      phonetic: definition.phonetic,
       meanings: definition.meanings.map((meaning) => ({
-        partOfSpeech: meaning.partOfSpeech,
         definitions: meaning.definitions.map((definition) => ({
           description: definition.definition,
         })),
+        partOfSpeech: meaning.partOfSpeech,
       })),
+      phonetic: definition.phonetic,
     };
   }
 }
