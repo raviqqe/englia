@@ -5,8 +5,6 @@ const nextConfig = {
   },
 };
 
-const withPwa = require("next-pwa")({
-  dest: "public",
-});
+const withPwa = require("next-pwa")({ dest: "public" });
 
 module.exports = withPwa(nextConfig);
