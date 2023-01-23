@@ -1,5 +1,8 @@
 import { ReactNode } from "react";
+import { Inter } from "@next/font/google";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"] });
 
 interface IProps {
   children: ReactNode;
@@ -8,6 +11,6 @@ interface IProps {
 export default ({ children }: IProps) => (
   <html lang="en">
     <head />
-    <body>{children}</body>
+    <body className={inter.className}>{children}</body>
   </html>
 );

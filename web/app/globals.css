@@ -1,3 +1,8 @@
+:root {
+  --border-radius: 0.2rem;
+  --box-shadow: 0.2rem 0.2rem 1rem rgba(0, 0, 0, 0.4);
+}
+
 html {
   display: flex;
   justify-content: center;
@@ -5,4 +10,5 @@ html {
 
 body {
   max-width: 800px;
+  color: black;
 }
