@@ -54,7 +54,7 @@ export default () => {
         placeholder="Type in a word..."
         autoFocus={true}
         value={word}
-        onChange={(event) => setWord(event.target.value.replace(/\s+/g, " "))}
+        onChange={(event) => setWord(event.target.value)}
       />
       <datalist id={listId}>
         {words?.map((word) => (
