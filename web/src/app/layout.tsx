@@ -8,7 +8,7 @@ interface IProps {
   children: ReactNode;
 }
 
-export default ({ children }: IProps) => (
+export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head />
     <body className={inter.className}>{children}</body>

@@ -10,7 +10,7 @@ import { normalizeText } from "@/domain";
 const prefetchDelay = 200;
 const searchDelay = 500;
 
-export default () => {
+export const SearchBar = (): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");

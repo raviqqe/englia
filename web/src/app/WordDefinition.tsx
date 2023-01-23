@@ -5,7 +5,9 @@ interface IProps {
   word: string;
 }
 
-export default async ({ word }: IProps) => {
+export const WordDefinition = async ({
+  word,
+}: IProps): Promise<JSX.Element> => {
   const definition = await new FreeDictionaryWordSearcher().search(word);
 
   return (
