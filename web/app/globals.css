@@ -1,0 +1,8 @@
+html {
+  display: flex;
+  justify-content: center;
+}
+
+body {
+  max-width: 800px;
+}
