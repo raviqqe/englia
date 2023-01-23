@@ -1,0 +1,11 @@
+{
+  "name": "InfiniDict",
+  "short_name": "InfiniDict",
+  "display": "standalone",
+  "lang": "en",
+  "start_url": ".",
+  "scope": "/",
+  "icons": [{ "src": "icon.svg", "sizes": "any" }],
+  "background_color": "gray",
+  "theme_color": "gray"
+}

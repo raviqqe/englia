@@ -7,5 +7,6 @@ export default (): JSX.Element => (
       name="description"
     />
     <link href="/icon.svg" rel="icon" />
+    <link href="/manifest.json" rel="manifest" />
   </>
 );
