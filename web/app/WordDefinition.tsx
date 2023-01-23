@@ -1,4 +1,3 @@
-import { MeaningDefinition } from "@/components/MeaningDefinition";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import styles from "./WordDefinition.module.css";
 
@@ -20,9 +19,9 @@ export default async ({ word }: IProps) => {
                 <h2>{partOfSpeech}</h2>
                 <ol>
                   {definitions.map((definition) => (
-                    <MeaningDefinition key={definition.description}>
+                    <li key={definition.description}>
                       {definition.description}
-                    </MeaningDefinition>
+                    </li>
                   ))}
                 </ol>
               </li>
