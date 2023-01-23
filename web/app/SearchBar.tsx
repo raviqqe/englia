@@ -1,8 +1,7 @@
 "use client";
 
 import Fuse from "fuse.js";
-import { last } from "lodash";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 
@@ -10,10 +9,8 @@ const searchDelay = 500;
 
 export default () => {
   const listId = useId();
-  const path = usePathname();
-  const initialWord = last(path?.split("/")) ?? "";
   const router = useRouter();
-  const [word, setWord] = useState(initialWord);
+  const [word, setWord] = useState("");
 
   useEffect(() => {
     router.prefetch(word);
@@ -47,7 +44,7 @@ export default () => {
       <input
         list={listId}
         type="text"
-        autoFocus={!initialWord}
+        autoFocus={true}
         value={word}
         onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
       />
