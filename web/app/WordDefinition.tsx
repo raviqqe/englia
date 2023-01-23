@@ -30,7 +30,9 @@ export default async ({ word }: IProps) => {
           </ul>
         </div>
       ) : (
-        <div className={styles["empty-result"]}>No definition found</div>
+        <div className={styles["empty-result"]}>
+          "{word}" is not found in our dictionary.
+        </div>
       )}
     </div>
   );
