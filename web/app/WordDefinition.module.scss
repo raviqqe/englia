@@ -5,7 +5,7 @@
   overflow: hidden;
   padding: 0 1rem;
 
-  &[data-scroll]::after {
+  &[data-scroll="true"]::after {
     content: "";
     position: absolute;
     top: 0;
