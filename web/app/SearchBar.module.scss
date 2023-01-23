@@ -21,4 +21,36 @@
   color: white;
   padding: 0.5rem 1rem;
   border: none;
+  transition: all 0.1s;
+  position: relative;
+
+  &:hover {
+    text-shadow: 0 0 0.5rem white;
+  }
+
+  &:after {
+    content: "";
+    background: white;
+    opacity: 0;
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 300%;
+    height: 300%;
+    border-radius: 100%;
+    transition: all 1s;
+  }
+
+  &:active {
+    text-shadow: none;
+
+    &:after {
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      opacity: 1;
+      transition: 0s;
+    }
+  }
 }
