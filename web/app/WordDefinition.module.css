@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* TODO Modify this for shadows to start from full opacity. */
+  box-shadow: inset 0 2rem 1rem -1rem white, inset 0 -2rem 1rem -1rem white;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.word-definition {
+  overflow: scroll;
+}
+
+.meaning-list {
+  list-style-type: none;
+  padding-left: 2rem;
+}
+
+.empty-result {
+  color: gray;
+}

@@ -1,7 +1,3 @@
-import SearchBar from "./SearchBar";
+import Page from "./[word]/page";
 
-export default () => (
-  <main>
-    <SearchBar />
-  </main>
-);
+export default () => <Page params={{ word: "" }} />;

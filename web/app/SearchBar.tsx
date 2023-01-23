@@ -1,19 +1,17 @@
 "use client";
 
 import Fuse from "fuse.js";
-import { last } from "lodash";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
+import styles from "./SearchBar.module.css";
 
 const searchDelay = 500;
 
 export default () => {
   const listId = useId();
-  const path = usePathname();
-  const initialWord = last(path?.split("/")) ?? "";
   const router = useRouter();
-  const [word, setWord] = useState(initialWord);
+  const [word, setWord] = useState("");
 
   useEffect(() => {
     router.prefetch(word);
@@ -39,15 +37,17 @@ export default () => {
 
   return (
     <form
+      className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
         router.push(word);
       }}
     >
       <input
+        className={styles.input}
         list={listId}
         type="text"
-        autoFocus={!initialWord}
+        autoFocus={true}
         value={word}
         onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
       />
@@ -56,7 +56,9 @@ export default () => {
           <option key={word} value={word} />
         ))}
       </datalist>
-      <button type="submit">Search</button>
+      <button className={styles.button} type="submit">
+        Search
+      </button>
     </form>
   );
 };

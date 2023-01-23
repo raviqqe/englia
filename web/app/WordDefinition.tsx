@@ -1,12 +1,5 @@
-import { WordDefinition } from "@/components/WordDefinition";
-import { MeaningDefinition } from "@/components/MeaningDefinition";
-import { Meaning } from "@/components/Meaning";
-import { MeaningList } from "@/components/MeaningList";
-import { Word } from "@/components/Word";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import { PartOfSpeech } from "@/components/PartOfSpeech";
-import { MeaningDefinitionList } from "@/components/MeaningDefinitionList";
-import { EmptyResult } from "@/components/EmptyResult";
+import styles from "./WordDefinition.module.css";
 
 interface IProps {
   word: string;
@@ -15,25 +8,29 @@ interface IProps {
 export default async ({ word }: IProps) => {
   const definition = await new FreeDictionaryWordSearcher().search(word);
 
-  return definition ? (
-    <WordDefinition>
-      <Word>{word}</Word>
-      <MeaningList>
-        {definition.meanings.map(({ partOfSpeech, definitions }) => (
-          <Meaning key={partOfSpeech}>
-            <PartOfSpeech>{partOfSpeech}</PartOfSpeech>
-            <MeaningDefinitionList>
-              {definitions.map((definition) => (
-                <MeaningDefinition key={definition.description}>
-                  {definition.description}
-                </MeaningDefinition>
-              ))}
-            </MeaningDefinitionList>
-          </Meaning>
-        ))}
-      </MeaningList>
-    </WordDefinition>
-  ) : (
-    <EmptyResult />
+  return (
+    <div className={styles.container}>
+      {definition ? (
+        <div className={styles["word-definition"]}>
+          <h1>{word}</h1>
+          <ul className={styles["meaning-list"]}>
+            {definition.meanings.map(({ partOfSpeech, definitions }) => (
+              <li key={partOfSpeech}>
+                <h2>{partOfSpeech}</h2>
+                <ol>
+                  {definitions.map((definition) => (
+                    <li key={definition.description}>
+                      {definition.description}
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className={styles["empty-result"]}>No definition found</div>
+      )}
+    </div>
   );
 };

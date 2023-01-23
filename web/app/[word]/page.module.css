@@ -1,0 +1,12 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 1rem;
+  margin: 0rem;
+  gap: 1rem;
+  max-width: 800px;
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+}

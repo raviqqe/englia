@@ -1,0 +1,16 @@
+:root {
+  --border-radius: 0.2rem;
+  --box-shadow: 0.2rem 0.2rem 0.8rem rgba(0, 0, 0, 0.4);
+}
+
+html {
+  color: black;
+  font-size: 16px;
+}
+
+body {
+  margin: 0px;
+  padding: 0px;
+  display: flex;
+  justify-content: center;
+}
