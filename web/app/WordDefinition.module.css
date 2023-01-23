@@ -3,6 +3,7 @@
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  padding: 0 1rem;
 }
 
 .container::after {
