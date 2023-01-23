@@ -33,7 +33,7 @@ export const WordDefinition = async ({
         </div>
       ) : (
         <div className={styles["empty-result"]}>
-          "{word}" is not found in our dictionary.
+          &quot;{word}&quot; is not found in our dictionary.
         </div>
       )}
     </div>
