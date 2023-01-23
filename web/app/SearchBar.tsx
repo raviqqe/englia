@@ -3,10 +3,11 @@
 import { normalizeText } from "@/domain";
 import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 
+const prefetchDelay = 200;
 const searchDelay = 500;
 
 export default () => {
@@ -14,9 +15,13 @@ export default () => {
   const router = useRouter();
   const [word, setWord] = useState("");
 
-  useEffect(() => {
-    router.prefetch(word);
-  }, [word]);
+  useDebounce(
+    () => {
+      router.prefetch(word);
+    },
+    prefetchDelay,
+    [word]
+  );
 
   const { value: fuse } = useAsync(async () => {
     const words = await (await fetch("/words.txt")).text();
