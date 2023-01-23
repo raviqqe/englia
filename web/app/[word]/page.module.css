@@ -1,6 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   padding: 1rem;
   margin: 0rem;
   gap: 1rem;
@@ -8,5 +9,4 @@
   flex: 1;
   height: 100vh;
   overflow: hidden;
-  box-sizing: border-box;
 }
