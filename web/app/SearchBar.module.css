@@ -1,12 +1,18 @@
 .container {
+  background: transparent;
   display: flex;
+  overflow: hidden;
+  box-shadow: 0.2rem 0.2rem 1rem rgba(0, 0, 0, 0.4);
+  border-radius: 1rem 0px 0px 1rem;
 }
 
 .input {
+  padding: 0.5rem 1rem;
   border: none;
-  border-radius: 1rem 0px 0px 1rem;
-  box-shadow: 0.2rem 0.2rem 1rem rgba(0, 0, 0, 0.5);
+  flex: 1;
 }
 
 .button {
+  padding: 0.5rem 1rem;
+  border: none;
 }
