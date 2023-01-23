@@ -47,6 +47,7 @@ export default () => {
         className={styles.input}
         list={listId}
         type="text"
+        placeholder="Type in a word..."
         autoFocus={true}
         value={word}
         onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
