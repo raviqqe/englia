@@ -9,7 +9,7 @@ export default async ({ word }: IProps) => {
   const definition = await new FreeDictionaryWordSearcher().search(word);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-scroll={Boolean(definition)}>
       {definition ? (
         <div className={styles["word-definition"]}>
           <h1>{word}</h1>

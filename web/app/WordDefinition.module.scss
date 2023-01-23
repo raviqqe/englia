@@ -5,7 +5,7 @@
   overflow: hidden;
   padding: 0 1rem;
 
-  &::after {
+  &[data-scroll]::after {
     content: "";
     position: absolute;
     top: 0;
@@ -29,5 +29,6 @@
 }
 
 .empty-result {
+  padding: 1rem 0;
   color: gray;
 }
