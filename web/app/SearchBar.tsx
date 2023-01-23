@@ -1,0 +1,62 @@
+"use client";
+
+import Fuse from "fuse.js";
+import { last } from "lodash";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useState } from "react";
+import { useAsync, useDebounce } from "react-use";
+
+const searchDelay = 500;
+
+export default () => {
+  const listId = useId();
+  const path = usePathname();
+  const initialWord = last(path?.split("/")) ?? "";
+  const router = useRouter();
+  const [word, setWord] = useState(initialWord);
+
+  useEffect(() => {
+    router.prefetch(word);
+  }, [word]);
+
+  const { value: fuse } = useAsync(async () => {
+    const words = await (await fetch("/words.txt")).text();
+
+    return new Fuse(
+      words
+        .split("\n")
+        .map((word) => word.trim())
+        .filter(Boolean)
+    );
+  }, []);
+
+  const [words, setWords] = useState<string[]>([]);
+  useDebounce(
+    () => setWords(fuse?.search(word).map((result) => result.item) ?? []),
+    searchDelay,
+    [fuse, word]
+  );
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        router.push(word);
+      }}
+    >
+      <input
+        list={listId}
+        type="text"
+        autoFocus={!initialWord}
+        value={word}
+        onChange={(event) => setWord(event.target.value.replace(/\s/g, ""))}
+      />
+      <datalist id={listId}>
+        {words?.map((word) => (
+          <option key={word} value={word} />
+        ))}
+      </datalist>
+      <button type="submit">Search</button>
+    </form>
+  );
+};

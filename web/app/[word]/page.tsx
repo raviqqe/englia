@@ -1,5 +1,5 @@
 import WordDefinition from "../WordDefinition";
-import WordInput from "../WordInput";
+import SearchBar from "../SearchBar";
 
 interface IProps {
   params: { word: string };
@@ -7,7 +7,7 @@ interface IProps {
 
 export default ({ params }: IProps) => (
   <main>
-    <WordInput />
+    <SearchBar />
     {/* @ts-expect-error */}
     <WordDefinition word={params.word} />
   </main>
