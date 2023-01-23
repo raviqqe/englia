@@ -11,7 +11,7 @@ export default async ({ word }: IProps) => {
   return (
     <div className={styles.container}>
       {definition ? (
-        <div className={styles["inner-container"]}>
+        <div className={styles["word-definition"]}>
           <h1>{word}</h1>
           <ul className={styles["meaning-list"]}>
             {definition.meanings.map(({ partOfSpeech, definitions }) => (
