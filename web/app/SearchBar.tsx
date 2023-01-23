@@ -4,6 +4,7 @@ import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
+import styles from "./SearchBar.module.css";
 
 const searchDelay = 500;
 
@@ -36,12 +37,14 @@ export default () => {
 
   return (
     <form
+      className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
         router.push(word);
       }}
     >
       <input
+        className={styles.input}
         list={listId}
         type="text"
         autoFocus={true}
@@ -53,7 +56,9 @@ export default () => {
           <option key={word} value={word} />
         ))}
       </datalist>
-      <button type="submit">Search</button>
+      <button className={styles.button} type="submit">
+        Search
+      </button>
     </form>
   );
 };
