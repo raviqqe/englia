@@ -4,6 +4,10 @@
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius);
   flex-shrink: 0;
+
+  > * {
+    font-size: 1rem;
+  }
 }
 
 .input {
