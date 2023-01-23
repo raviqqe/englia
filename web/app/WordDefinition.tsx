@@ -1,5 +1,5 @@
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import styles from "./WordDefinition.module.css";
+import styles from "./WordDefinition.module.scss";
 
 interface IProps {
   word: string;

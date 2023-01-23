@@ -5,7 +5,7 @@ import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
-import styles from "./SearchBar.module.css";
+import styles from "./SearchBar.module.scss";
 
 const searchDelay = 500;
 
