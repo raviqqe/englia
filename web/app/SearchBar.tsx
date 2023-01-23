@@ -7,7 +7,7 @@ import { useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 
-const prefetchDelay = 100;
+const prefetchDelay = 200;
 const searchDelay = 500;
 
 export default () => {
