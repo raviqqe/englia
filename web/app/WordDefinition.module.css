@@ -1,0 +1,7 @@
+.container {
+  padding: 2rem 1rem;
+}
+
+.empty-result {
+  color: gray;
+}
