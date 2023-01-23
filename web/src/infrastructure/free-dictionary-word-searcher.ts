@@ -1,5 +1,5 @@
-import { IWordDefinition } from "@/domain";
 import { IWordSearcher } from "./word-searcher";
+import { IWordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {

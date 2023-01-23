@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
 import { Inter } from "@next/font/google";
+import { ReactNode } from "react";
 import "./globals.scss";
 
 const inter = Inter({ subsets: ["latin"] });

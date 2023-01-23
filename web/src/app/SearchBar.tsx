@@ -1,11 +1,11 @@
 "use client";
 
-import { normalizeText } from "@/domain";
 import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useAsync, useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
+import { normalizeText } from "@/domain";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
@@ -54,16 +54,16 @@ export default () => {
       }}
     >
       <input
+        autoFocus={true}
         className={styles.input}
         list={listId}
-        type="text"
-        placeholder="Type in a word..."
-        autoFocus={true}
-        value={word}
         onChange={(event) => setWord(event.target.value)}
+        placeholder="Type in a word..."
+        type="text"
+        value={word}
       />
       <datalist id={listId}>
-        {words?.map((word) => (
+        {words.map((word) => (
           <option key={word} value={word} />
         ))}
       </datalist>
