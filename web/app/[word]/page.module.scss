@@ -9,4 +9,15 @@
   flex: 1;
   height: 100dvh;
   overflow: hidden;
+
+  @media (max-aspect-ratio: 1) {
+    flex-direction: column-reverse;
+  }
+}
+
+.word-definition {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
 }
