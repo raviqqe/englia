@@ -37,6 +37,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
         partOfSpeech: meaning.partOfSpeech,
       })),
       phonetic: definition.phonetic,
+      word: definition.word,
     };
   }
 }
