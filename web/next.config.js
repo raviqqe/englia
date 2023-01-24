@@ -1,10 +1,11 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  experimental: {
-    appDir: true,
-  },
-};
-
+const { withSentryConfig } = require("@sentry/nextjs");
 const withPwa = require("next-pwa")({ dest: "public" });
 
-module.exports = withPwa(nextConfig);
+/** @type {import('next').NextConfig} */
+const nextConfig = { experimental: { appDir: true } };
+
+module.exports = withSentryConfig(
+  withPwa(nextConfig),
+  { silent: true },
+  { hideSourcemaps: true }
+);
