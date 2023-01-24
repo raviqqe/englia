@@ -4,7 +4,7 @@ import { IWordDefinition } from "@/domain";
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {
   word: string;
-  phonetic: string;
+  phonetic?: string;
   meanings: IFreeDictionaryApiMeaning[];
 }
 
@@ -23,7 +23,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
       await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
     ).json()) as IFreeDictionaryApiWord[] | null;
 
-    if (!definitions || !definitions.length) {
+    if (!definitions?.length) {
       return null;
     }
 
@@ -36,7 +36,8 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
         })),
         partOfSpeech: meaning.partOfSpeech,
       })),
-      phonetic: definition.phonetic,
+      phonetic: definition.phonetic ?? null,
+      word: definition.word,
     };
   }
 }

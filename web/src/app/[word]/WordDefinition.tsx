@@ -14,8 +14,10 @@ export const WordDefinition = async ({
     <div className={styles.container} data-scroll={Boolean(definition)}>
       {definition ? (
         <div className={styles["word-definition"]}>
-          <h1 className={styles.word}>{word}</h1>
-          <div className={styles.phonetic}>{definition.phonetic}</div>
+          <h1 className={styles.word}>{definition.word}</h1>
+          {definition.phonetic && (
+            <div className={styles.phonetic}>{definition.phonetic}</div>
+          )}
           <ul className={styles["meaning-list"]}>
             {definition.meanings.map(({ partOfSpeech, definitions }) => (
               <li key={partOfSpeech}>

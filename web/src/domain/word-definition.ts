@@ -1,6 +1,7 @@
 import { IMeaning } from "./meaning";
 
 export interface IWordDefinition {
-  phonetic: string;
+  word: string;
+  phonetic: string | null;
   meanings: IMeaning[];
 }
