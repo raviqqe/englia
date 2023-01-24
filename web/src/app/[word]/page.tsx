@@ -1,5 +1,5 @@
-import { SearchBar } from "../SearchBar";
-import { WordDefinition } from "../WordDefinition";
+import { SearchBar } from "./SearchBar";
+import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 
 interface IProps {
