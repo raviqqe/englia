@@ -7,5 +7,5 @@ const nextConfig = { experimental: { appDir: true } };
 module.exports = withSentryConfig(
   withPwa(nextConfig),
   { silent: true },
-  { hideSourcemaps: true }
+  { hideSourceMaps: true }
 );
