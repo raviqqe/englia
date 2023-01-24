@@ -1,10 +1,13 @@
 :root {
   --border-radius: 0.2rem;
   --box-shadow: 0.2rem 0.2rem 0.8rem rgba(0, 0, 0, 0.4);
+
+  --primary-text-color: black;
+  --secondary-text-color: gray;
 }
 
 html {
-  color: black;
+  color: var(--primary-text-color);
   font-size: 16px;
 }
 

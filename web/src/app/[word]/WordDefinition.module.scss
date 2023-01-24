@@ -28,7 +28,7 @@
 }
 
 .phonetic {
-  color: gray;
+  color: var(--secondary-text-color);
 }
 
 .meaning-list {
@@ -38,5 +38,5 @@
 
 .empty-result {
   padding: 1rem 0;
-  color: gray;
+  color: var(--secondary-text-color);
 }
