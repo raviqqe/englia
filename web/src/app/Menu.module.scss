@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  background: cadetblue;
+}
+
+.link {
+  color: white;
+  padding: 1rem;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  flex: 1;
+}
