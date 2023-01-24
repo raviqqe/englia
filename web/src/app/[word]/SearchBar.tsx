@@ -58,7 +58,7 @@ export const SearchBar = (): JSX.Element => {
         className={styles.input}
         list={listId}
         onChange={(event) => setWord(event.target.value)}
-        placeholder="Type in a word..."
+        placeholder="Type in a word"
         type="text"
         value={word}
       />
