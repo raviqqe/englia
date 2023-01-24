@@ -15,7 +15,9 @@ export const WordDefinition = async ({
       {definition ? (
         <div className={styles["word-definition"]}>
           <h1 className={styles.word}>{definition.word}</h1>
-          <div className={styles.phonetic}>{definition.phonetic}</div>
+          {definition.phonetic && (
+            <div className={styles.phonetic}>{definition.phonetic}</div>
+          )}
           <ul className={styles["meaning-list"]}>
             {definition.meanings.map(({ partOfSpeech, definitions }) => (
               <li key={partOfSpeech}>
