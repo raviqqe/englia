@@ -9,6 +9,7 @@
 html {
   color: var(--primary-text-color);
   font-size: 16px;
+  height: 100dvh;
 }
 
 body {
@@ -16,4 +17,5 @@ body {
   padding: 0;
   display: flex;
   justify-content: center;
+  overflow: hidden;
 }
