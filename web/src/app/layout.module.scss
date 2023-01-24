@@ -8,7 +8,7 @@
   height: 100%;
   overflow: hidden;
 
-  @media (max-aspect-ratio: 1/1) {
+  @media (pointer: coarse) {
     flex-direction: column-reverse;
   }
 }
