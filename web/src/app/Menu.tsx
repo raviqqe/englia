@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./Menu.module.scss";
 
-export default () => (
+export const Menu = () => (
   <div className={styles.container}>
     <Link className={styles.link} href="/search">
       Search
