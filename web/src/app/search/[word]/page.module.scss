@@ -8,14 +8,6 @@
   gap: 1rem;
   flex: 1;
   overflow: hidden;
-
-  @media (max-aspect-ratio: 1/1) {
-    flex-direction: column-reverse;
-  }
-
-  @media (min-width: 800px) {
-    padding: 1.5rem;
-  }
 }
 
 .word-definition {

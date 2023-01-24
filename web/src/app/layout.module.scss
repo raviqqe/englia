@@ -1,5 +1,16 @@
 .container {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  box-sizing: border-box;
+  max-width: 800px;
   overflow: hidden;
+
+  @media (max-aspect-ratio: 1/1) {
+    flex-direction: column-reverse;
+  }
+
+  @media (min-width: 800px) {
+    padding: 1.5rem;
+  }
 }
