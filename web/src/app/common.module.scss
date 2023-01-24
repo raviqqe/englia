@@ -1,0 +1,37 @@
+.click-effect {
+  overflow: hidden;
+  position: relative;
+
+  &:hover {
+    text-shadow: var(--button-text-shadow);
+  }
+
+  &:after {
+    --lighting-size: 150%;
+
+    content: "";
+    pointer-events: none;
+    background: white;
+    opacity: 0;
+    position: absolute;
+    top: calc(0px - var(--lighting-size));
+    left: calc(0px - var(--lighting-size));
+    width: calc(2 * var(--lighting-size));
+    height: calc(2 * var(--lighting-size));
+    border-radius: var(--lighting-size);
+    transition: all 0.6s;
+  }
+
+  &:active {
+    text-shadow: none;
+
+    &:after {
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      opacity: 1;
+      transition: 0s;
+    }
+  }
+}
