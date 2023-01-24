@@ -7,15 +7,10 @@
   margin: 0;
   gap: 1rem;
   flex: 1;
-  height: 100dvh;
   overflow: hidden;
 
-  @media (max-aspect-ratio: 1/1) {
+  @media (pointer: coarse) {
     flex-direction: column-reverse;
-  }
-
-  @media (min-width: 800px) {
-    padding: 1.5rem;
   }
 }
 
@@ -29,4 +24,5 @@
 .loader {
   color: var(--secondary-text-color);
   padding: 1rem;
+  flex: 1;
 }

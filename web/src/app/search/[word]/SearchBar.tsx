@@ -10,6 +10,9 @@ import { normalizeText } from "@/domain";
 const prefetchDelay = 200;
 const searchDelay = 500;
 
+const createLink = (word: string): string =>
+  `/search/${normalizeText(word).toLowerCase()}`;
+
 export const SearchBar = (): JSX.Element => {
   const listId = useId();
   const router = useRouter();
@@ -17,7 +20,7 @@ export const SearchBar = (): JSX.Element => {
 
   useDebounce(
     () => {
-      router.prefetch(word);
+      router.prefetch(createLink(word));
     },
     prefetchDelay,
     [word]
@@ -50,7 +53,7 @@ export const SearchBar = (): JSX.Element => {
       className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
-        router.push(normalizeText(word));
+        router.push(createLink(word));
       }}
     >
       <input

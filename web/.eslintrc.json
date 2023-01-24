@@ -4,6 +4,7 @@
     {
       "files": "src/app/**/{head,layout,page}.tsx",
       "rules": {
+        "import/no-anonymous-default-export": "off",
         "import/no-default-export": "off",
         "react/display-name": "off"
       }

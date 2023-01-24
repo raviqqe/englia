@@ -1,27 +1,5 @@
-.container {
-  display: flex;
+.click-effect {
   overflow: hidden;
-  box-shadow: var(--box-shadow);
-  border-radius: var(--border-radius);
-  flex-shrink: 0;
-
-  > * {
-    font-size: 1rem;
-  }
-}
-
-.input {
-  padding: 0.5rem 1rem;
-  border: none;
-  flex: 1;
-}
-
-.button {
-  background: cadetblue;
-  color: white;
-  padding: 0.5rem 1rem;
-  border: none;
-  transition: all 0.1s;
   position: relative;
 
   &:hover {
