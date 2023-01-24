@@ -3,7 +3,7 @@
   position: relative;
 
   &:hover {
-    text-shadow: var(--button-text-shadow);
+    text-shadow: 0 0 0.5rem white;
   }
 
   &:after {
