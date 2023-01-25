@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
-import styles from "./page.module.scss";
 import { WordDefinitionList } from "./WordDefinitionList";
+import styles from "./page.module.scss";
 
 interface IProps {
   params: { word: string };

@@ -1,6 +1,6 @@
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
+import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 
 interface IProps {
   word: string;
