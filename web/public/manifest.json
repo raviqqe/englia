@@ -1,11 +1,12 @@
 {
   "name": "InfiniDict",
   "short_name": "InfiniDict",
+  "description": "Search, learn, memorize English words.",
   "display": "standalone",
   "lang": "en",
-  "start_url": ".",
+  "start_url": "/",
   "scope": "/",
   "icons": [{ "src": "icon.svg", "sizes": "any" }],
-  "background_color": "gray",
-  "theme_color": "gray"
+  "background_color": "#5f9ea0",
+  "theme_color": "#5f9ea0"
 }
