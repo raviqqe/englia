@@ -20,7 +20,7 @@
 
 .button {
   composes: click-effect from "../../common.module.scss";
-  background: cadetblue;
+  background: var(--primary-interactive-color);
   color: white;
   border: none;
 }
