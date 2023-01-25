@@ -13,9 +13,15 @@ export const WordDefinitionList = async ({
 
   return definitions.length ? (
     <div className={styles.container}>
-      {definitions.map((definition) => (
-        <WordDefinition definition={definition} />
-      ))}
+      <div className={styles["inner-container"]}>
+        {definitions.map((definition, index) => (
+          <WordDefinition
+            definition={definition}
+            index={definitions.length > 1 ? index : undefined}
+            key={index}
+          />
+        ))}
+      </div>
     </div>
   ) : (
     <div className={styles["empty-result"]}>

@@ -1,6 +1,6 @@
+import { isArray } from "lodash";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import { isArray } from "lodash";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {
