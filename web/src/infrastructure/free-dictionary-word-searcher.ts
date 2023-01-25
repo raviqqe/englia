@@ -18,18 +18,12 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition | null> {
+  public async search(word: string): Promise<IWordDefinition[]> {
     const definitions = (await (
       await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
-    ).json()) as IFreeDictionaryApiWord[] | null;
+    ).json()) as IFreeDictionaryApiWord[];
 
-    if (!definitions?.length) {
-      return null;
-    }
-
-    const [definition] = definitions;
-
-    return {
+    return definitions.map((definition) => ({
       meanings: definition.meanings.map((meaning) => ({
         definitions: meaning.definitions.map((definition) => ({
           description: definition.definition,
@@ -38,6 +32,6 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
       })),
       phonetic: definition.phonetic ?? null,
       word: definition.word,
-    };
+    }));
   }
 }
