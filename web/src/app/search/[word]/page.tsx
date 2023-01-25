@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
-import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
+import { WordDefinitionList } from "./WordDefinitionList";
 
 interface IProps {
   params: { word: string };
@@ -14,7 +14,7 @@ export default ({ params: { word } }: IProps): JSX.Element => (
       <Suspense fallback={<div className={styles.loader}>Loading...</div>}>
         <div className={styles["word-definition"]}>
           {/* @ts-expect-error server component */}
-          <WordDefinition word={word} />
+          <WordDefinitionList word={word} />
         </div>
       </Suspense>
     )}
