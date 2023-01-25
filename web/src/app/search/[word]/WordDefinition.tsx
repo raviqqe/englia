@@ -8,7 +8,7 @@ interface IProps {
 }
 
 export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
-  <div className={styles.container}>
+  <div>
     <h1 className={styles.word}>
       {definition.word}
       {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
