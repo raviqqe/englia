@@ -1,9 +1,10 @@
 "use client";
 
-import type { Workbox } from "workbox-window";
 import { useAsync } from "react-use";
+import type { Workbox } from "workbox-window";
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
     workbox?: Workbox;
   }
@@ -11,9 +12,9 @@ declare global {
 
 // TODO Remove this hack to install service workers.
 // https://github.com/shadowwalker/next-pwa/issues/424
-export const Pwa = () => {
+export const Pwa = (): null => {
   useAsync(
-    () => window.navigator?.serviceWorker?.register("/sw.js", { scope: "/" }),
+    () => window.navigator.serviceWorker.register("/sw.js", { scope: "/" }),
     []
   );
 
