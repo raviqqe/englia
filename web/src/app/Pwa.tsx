@@ -1,7 +1,7 @@
 "use client";
 
 import type { Workbox } from "workbox-window";
-import { useEffect } from "react";
+import { useAsync } from "react-use";
 
 declare global {
   interface Window {
@@ -12,11 +12,10 @@ declare global {
 // TODO Remove this hack to install service workers.
 // https://github.com/shadowwalker/next-pwa/issues/424
 export const Pwa = () => {
-  useEffect(() => {
-    if (window.navigator?.serviceWorker) {
-      window.workbox?.register();
-    }
-  }, []);
+  useAsync(
+    () => window.navigator?.serviceWorker?.register("/sw.js", { scope: "/" }),
+    []
+  );
 
   return null;
 };
