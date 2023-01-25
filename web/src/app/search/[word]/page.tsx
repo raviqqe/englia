@@ -9,7 +9,7 @@ interface IProps {
 
 export default ({ params: { word } }: IProps): JSX.Element => (
   <main className={styles.container}>
-    <SearchBar />
+    <SearchBar autoFocus={!word} />
     {word && (
       <Suspense fallback={<div className={styles.loader}>Loading...</div>}>
         <div className={styles["word-definition"]}>

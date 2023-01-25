@@ -13,7 +13,11 @@ const searchDelay = 500;
 const createLink = (word: string): string =>
   `/search/${normalizeText(word).toLowerCase()}`;
 
-export const SearchBar = (): JSX.Element => {
+interface IProps {
+  autoFocus: boolean;
+}
+
+export const SearchBar = ({ autoFocus }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");
@@ -57,7 +61,7 @@ export const SearchBar = (): JSX.Element => {
       }}
     >
       <input
-        autoFocus={true}
+        autoFocus={autoFocus}
         className={styles.input}
         list={listId}
         onChange={(event) => setWord(event.target.value)}
