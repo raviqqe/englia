@@ -1,3 +1,5 @@
+import { Pwa } from "./Pwa";
+
 export default (): JSX.Element => (
   <>
     <title>InfiniDict</title>
@@ -11,5 +13,6 @@ export default (): JSX.Element => (
     />
     <link href="/icon.svg" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
+    <Pwa />
   </>
 );
