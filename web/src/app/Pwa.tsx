@@ -1,3 +1,5 @@
+"use client";
+
 import type { Workbox } from "workbox-window";
 import { useEffect } from "react";
 
