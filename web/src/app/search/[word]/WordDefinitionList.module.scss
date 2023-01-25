@@ -28,6 +28,13 @@
 
 .list {
   overflow: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  > *:not(:first-child) {
+    border-top: 1px solid lightgray;
+  }
 }
 
 .emptyResult {
