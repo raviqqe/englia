@@ -1,43 +1,32 @@
+import { isNumber } from "lodash";
 import styles from "./WordDefinition.module.scss";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { IWordDefinition } from "@/domain";
 
 interface IProps {
-  word: string;
+  definition: IWordDefinition;
+  index?: number;
 }
 
-export const WordDefinition = async ({
-  word,
-}: IProps): Promise<JSX.Element> => {
-  const definition = await new FreeDictionaryWordSearcher().search(word);
-
-  return (
-    <div className={styles.container} data-scroll={Boolean(definition)}>
-      {definition ? (
-        <div className={styles["word-definition"]}>
-          <h1 className={styles.word}>{definition.word}</h1>
-          {definition.phonetic && (
-            <div className={styles.phonetic}>{definition.phonetic}</div>
-          )}
-          <ul className={styles["meaning-list"]}>
-            {definition.meanings.map(({ partOfSpeech, definitions }) => (
-              <li key={partOfSpeech}>
-                <h2>{partOfSpeech}</h2>
-                <ol>
-                  {definitions.map((definition) => (
-                    <li key={definition.description}>
-                      {definition.description}
-                    </li>
-                  ))}
-                </ol>
-              </li>
+export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
+  <div>
+    <h1 className={styles.word}>
+      {definition.word}
+      {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
+    </h1>
+    {definition.phonetic && (
+      <div className={styles.phonetic}>{definition.phonetic}</div>
+    )}
+    <ul className={styles["meaning-list"]}>
+      {definition.meanings.map(({ partOfSpeech, definitions }) => (
+        <li key={partOfSpeech}>
+          <h2>{partOfSpeech}</h2>
+          <ol>
+            {definitions.map((definition) => (
+              <li key={definition.description}>{definition.description}</li>
             ))}
-          </ul>
-        </div>
-      ) : (
-        <div className={styles["empty-result"]}>
-          &quot;{word}&quot; is not found in our dictionary.
-        </div>
-      )}
-    </div>
-  );
-};
+          </ol>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

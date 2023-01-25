@@ -18,26 +18,24 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition | null> {
-    const definitions = (await (
-      await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
-    ).json()) as IFreeDictionaryApiWord[] | null;
+  public async search(word: string): Promise<IWordDefinition[]> {
+    const response = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+    );
 
-    if (!definitions?.length) {
-      return null;
-    }
-
-    const [definition] = definitions;
-
-    return {
-      meanings: definition.meanings.map((meaning) => ({
-        definitions: meaning.definitions.map((definition) => ({
-          description: definition.definition,
-        })),
-        partOfSpeech: meaning.partOfSpeech,
-      })),
-      phonetic: definition.phonetic ?? null,
-      word: definition.word,
-    };
+    return response.status === 200
+      ? ((await response.json()) as IFreeDictionaryApiWord[]).map(
+          (definition) => ({
+            meanings: definition.meanings.map((meaning) => ({
+              definitions: meaning.definitions.map((definition) => ({
+                description: definition.definition,
+              })),
+              partOfSpeech: meaning.partOfSpeech,
+            })),
+            phonetic: definition.phonetic ?? null,
+            word: definition.word,
+          })
+        )
+      : [];
   }
 }
