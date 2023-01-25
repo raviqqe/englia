@@ -14,7 +14,7 @@ export const WordDefinitionList = async ({
   return (
     <div className={styles.container}>
       {definitions.length ? (
-        <div className={styles["inner-container"]}>
+        <div className={styles.list}>
           {definitions.map((definition, index) => (
             <WordDefinition
               definition={definition}
@@ -24,7 +24,7 @@ export const WordDefinitionList = async ({
           ))}
         </div>
       ) : (
-        <p className={styles["empty-result"]}>
+        <p className={styles.emptyResult}>
           &quot;{word}&quot; is not found in our dictionary.
         </p>
       )}
