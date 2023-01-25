@@ -11,21 +11,23 @@ export const WordDefinitionList = async ({
 }: IProps): Promise<JSX.Element> => {
   const definitions = await new FreeDictionaryWordSearcher().search(word);
 
-  return definitions.length ? (
+  return (
     <div className={styles.container}>
-      <div className={styles["inner-container"]}>
-        {definitions.map((definition, index) => (
-          <WordDefinition
-            definition={definition}
-            index={definitions.length > 1 ? index : undefined}
-            key={index}
-          />
-        ))}
-      </div>
-    </div>
-  ) : (
-    <div className={styles["empty-result"]}>
-      &quot;{word}&quot; is not found in our dictionary.
+      {definitions.length ? (
+        <div className={styles["inner-container"]}>
+          {definitions.map((definition, index) => (
+            <WordDefinition
+              definition={definition}
+              index={definitions.length > 1 ? index : undefined}
+              key={index}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className={styles["empty-result"]}>
+          &quot;{word}&quot; is not found in our dictionary.
+        </p>
+      )}
     </div>
   );
 };
