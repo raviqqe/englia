@@ -1,25 +1,119 @@
 import { IWordDefinition } from "@/domain";
-import { parseDocument } from "htmlparser2";
-import { ChildNode } from "domhandler";
+import { ElementType, parseDocument } from "htmlparser2";
+import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import * as cssSelect from "css-select";
 
+interface ILanguage {
+  id: string;
+  wordDefinitions: IWordDefinition[];
+}
+
 interface IResult<T> {
-  node: ChildNode | null; value: T
+  node: ChildNode | null;
+  value: T;
 }
 
 export const parse = (htmlString: string): IWordDefinition[] => {
-  let node = parseDocument(htmlString).firstChild;
+  const { value } = parseLanguages(parseDocument(htmlString).firstChild);
 
-  if (!node?.next) {
-    return [];
+  return value["English"] ?? [];
+};
+
+const parseLanguages = (
+  node: ChildNode | null
+): IResult<Record<string, IWordDefinition[]>> => {
+  const value: Record<string, IWordDefinition[]> = {};
+
+  while (node) {
+    const result = parseLanguage(node);
+
+    if (!result) {
+      break;
+    }
+
+    value[result.value.id] = result.value.wordDefinitions;
+    node = result.node;
   }
 
-  const [, wordDefinitions] = parseLanguage(node.next, "English");
-
-  return wordDefinitions ?? []
+  return { node, value };
 };
 
-const parseLanguage = (node: ChildNode, languageId: string): IResult< IWordDefinition[]> => {
-  return { node: null, value: []};
+const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
+  let id: string | null = null;
+
+  while (node) {
+    if (hasTag(node, ["h2"])) {
+      const span = cssSelect.selectOne(`span[id]`, node);
+
+      if (span) {
+        id = domutils.getAttributeValue(span, "id") ?? null;
+
+        if (id) {
+          break;
+        }
+      }
+    }
+
+    node = node.next;
+  }
+
+  if (!id) {
+    return null;
+  }
+
+  const result = parsePronunciation(node, "h2");
+  let defaultPronunciation: string | null = null;
+
+  if (result) {
+    defaultPronunciation = result.value;
+    node = result.node;
+  }
+
+  return { node, value: { id, wordDefinitions: [] } };
 };
+
+const parsePronunciation = (
+  node: ChildNode | null,
+  headerTag: string
+): IResult<string> | null => {
+  while (node) {
+    if (hasTag(node, [headerTag])) {
+      return null;
+    } else if (
+      hasTag(node, ["h2", "h3"]) &&
+      domutils.textContent(node).includes("Pronunciation")
+    ) {
+      break;
+    }
+
+    node = node.next;
+  }
+
+  // TODO
+  node = node as ChildNode | null;
+
+  while (node) {
+    if (hasTag(node, [headerTag])) {
+      return null;
+    } else if (hasTag(node, ["ul"])) {
+      break;
+    }
+
+    node = node.next;
+  }
+
+  // TODO
+  node = node as ChildNode | null;
+
+  const span = cssSelect.selectOne(`span[class~="IPA"]`, node);
+
+  if (!span) {
+    return null;
+  }
+
+  return { node: node?.next ?? null, value: domutils.textContent(span) };
+};
+
+const hasTag = (node: ChildNode, tags: string[]): node is Element =>
+  node.type === ElementType.Tag && tags.includes(node.tagName);
