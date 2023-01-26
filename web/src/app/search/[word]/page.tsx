@@ -4,6 +4,8 @@ import { WordDefinitionList } from "./WordDefinitionList";
 import styles from "./page.module.scss";
 import Image from "next/image";
 
+const iconSize = 512;
+
 interface IProps {
   params: { word: string };
 }
@@ -19,8 +21,14 @@ export default ({ params: { word } }: IProps): JSX.Element => (
         </div>
       </Suspense>
     ) : (
-      <div className={styles["word-definition"]}>
-        <Image alt="logo" src="/icon.svg" />
+      <div className={styles.iconContainer}>
+        <Image
+          className={styles.icon}
+          src="/icon.svg"
+          alt="logo"
+          width={iconSize}
+          height={iconSize}
+        />
       </div>
     )}
   </main>
