@@ -1,5 +1,6 @@
 import { IWordDefinition } from "@/domain";
-import { ChildNode, Document } from "domhandler";
+import * as cssSelect from "css-select";
+import { ChildNode } from "domhandler";
 import { ElementType, parseDocument } from "htmlparser2";
 import { IWordSearcher } from "./word-searcher";
 import * as domutils from "domutils";
@@ -31,13 +32,13 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       return [];
     }
 
-    const etymologies = this.findEtymologies(
-      this.findEnglish(domutils.getChildren(node))
+    const englishNodes = this.findEnglish(domutils.getChildren(node));
+    const etymologies = this.findEtymologies(englishNodes);
+    const commonPronunciation = this.findPronunciation(englishNodes, "h3");
+
+    return etymologies.map((nodes) =>
+      this.convertEtymologyToDefinition(nodes, commonPronunciation)
     );
-
-    console.log(etymologies.map((xs) => xs.length));
-
-    return etymologies.map((nodes) => this.convertEtymologyToDefinition(nodes));
   }
 
   private findEnglish(nodes: ChildNode[]): ChildNode[] {
@@ -75,12 +76,43 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     });
   }
 
-  private convertEtymologyToDefinition(nodes: ChildNode[]): IWordDefinition {
+  private convertEtymologyToDefinition(
+    nodes: ChildNode[],
+    commonPronunciation: string | null
+  ): IWordDefinition {
     return {
       word: "sound",
-      phonetic: "haha",
+      phonetic: this.findPronunciation(nodes, "h4") ?? commonPronunciation,
       meanings: [],
     };
+  }
+
+  private findPronunciation(
+    nodes: ChildNode[],
+    headerTag: string
+  ): string | null {
+    let node =
+      nodes.find(
+        (node) =>
+          this.hasTag(node, headerTag) &&
+          domutils.textContent(node).includes("Pronunciation")
+      ) ?? null;
+
+    if (!node) {
+      return null;
+    }
+
+    while (node && !this.hasTag(node, "ul")) {
+      node = node.nextSibling;
+    }
+
+    node = cssSelect.selectOne(`span[class~="IPA"]`, node);
+
+    if (!node) {
+      return null;
+    }
+
+    return domutils.textContent(node);
   }
 
   private hasTag(node: ChildNode, tag: string): boolean {
