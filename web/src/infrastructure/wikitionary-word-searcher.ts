@@ -157,6 +157,22 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private getDefinition(node: ChildNode): string {
+    if (node.type !== ElementType.Tag) {
+      throw new Error("Invalid definition node type");
+    }
+
+    let element =
+      node.children.find(
+        (node) =>
+          node.type === ElementType.Tag && ["ol", "ul"].includes(node.tagName)
+      ) ?? null;
+
+    while (element) {
+      console.log(element);
+      domutils.removeElement(element);
+      element = element.nextSibling;
+    }
+
     return domutils.textContent(node);
   }
 
