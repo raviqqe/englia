@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
 import { WordDefinitionList } from "./WordDefinitionList";
 import styles from "./page.module.scss";
-import Image from "next/image";
 
 const iconSize = 512;
 
@@ -25,11 +25,11 @@ export default ({ params: { word } }: IProps): JSX.Element => (
     ) : (
       <div className={styles.iconContainer}>
         <Image
-          className={styles.icon}
-          src="/icon.svg"
           alt="logo"
-          width={iconSize}
+          className={styles.icon}
           height={iconSize}
+          src="/icon.svg"
+          width={iconSize}
         />
       </div>
     )}
