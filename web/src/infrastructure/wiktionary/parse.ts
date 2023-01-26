@@ -185,14 +185,13 @@ const parseWord = (node: ChildNode | null): string | null => {
 const parsePartOfSpeech = (
   node: ChildNode | null
 ): IResult<IMeaning> | null => {
-  const stopTag = "h3";
-
-  node = parseUntil(node, stopTag, (node) => hasTag(node, "h3"));
+  node = parseUntil(node, "h2", (node) => hasTag(node, "h3"));
 
   if (!node) {
     return null;
   }
 
+  node = node?.next ?? null;
   const span = cssSelect.selectOne(`span[class="mw-headline"]`, node);
 
   if (!span) {
@@ -202,7 +201,7 @@ const parsePartOfSpeech = (
   const partOfSpeech = domutils.textContent(span);
   const definitions = [];
 
-  return { node: node?.next ?? null, value: { partOfSpeech, definitions } };
+  return { node, value: { partOfSpeech, definitions } };
 };
 
 const parseDefinition = (node: ChildNode): IResult<string> => {
