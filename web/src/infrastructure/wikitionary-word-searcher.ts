@@ -1,6 +1,6 @@
 import { IWordDefinition } from "@/domain";
 import * as cssSelect from "css-select";
-import { ChildNode } from "domhandler";
+import { ChildNode, Element } from "domhandler";
 import { ElementType, parseDocument } from "htmlparser2";
 import { IWordSearcher } from "./word-searcher";
 import * as domutils from "domutils";
@@ -57,22 +57,13 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private findEtymologies(nodes: ChildNode[]): ChildNode[][] {
-    const headers = nodes.filter(
-      (node) =>
-        this.hasTag(node, "h3") &&
-        domutils.textContent(node).includes("Etymology")
+    return this.segmentNodes(
+      nodes.filter(
+        (node) =>
+          this.hasTag(node, "h3") &&
+          domutils.textContent(node).includes("Etymology")
+      )
     );
-
-    return zip(headers, headers.slice(1)).map(([from, to]) => {
-      const nodes = [];
-
-      while (from && from !== to) {
-        nodes.push(from);
-        from = from.nextSibling ?? undefined;
-      }
-
-      return nodes;
-    });
   }
 
   private findEtymology(
@@ -126,7 +117,24 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     return domutils.textContent(node);
   }
 
-  private hasTag(node: ChildNode, tag: string): boolean {
+  private findPartOfSpeeches(nodes: ChildNode[]): ChildNode[][] {
+    return this.segmentNodes(nodes.filter((node) => this.hasTag(node, "h4")));
+  }
+
+  private segmentNodes(nodes: ChildNode[]): ChildNode[][] {
+    return zip(nodes, nodes.slice(1)).map(([from, to]) => {
+      const nodes = [];
+
+      while (from && from !== to) {
+        nodes.push(from);
+        from = from.nextSibling ?? undefined;
+      }
+
+      return nodes;
+    });
+  }
+
+  private hasTag(node: ChildNode, tag: string): node is Element {
     return node.type === ElementType.Tag && node.tagName === tag;
   }
 }
