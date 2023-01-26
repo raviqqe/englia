@@ -70,14 +70,14 @@ export class WiktionaryWordSearcher implements IWordSearcher {
     commonPronunciation: string | null
   ): IWordDefinition {
     return {
-      word: this.getWord(nodes),
-      phonetic: this.getPronunciation(nodes, "h4") ?? commonPronunciation,
       meanings: this.findPartOfSpeeches(nodes).map((nodes) => ({
-        partOfSpeech: this.getPartOfSpeech(nodes),
         definitions: this.findDefinitions(nodes).map((node) => ({
           description: this.getDefinition(node),
         })),
+        partOfSpeech: this.getPartOfSpeech(nodes),
       })),
+      phonetic: this.getPronunciation(nodes, "h4") ?? commonPronunciation,
+      word: this.getWord(nodes),
     };
   }
 
