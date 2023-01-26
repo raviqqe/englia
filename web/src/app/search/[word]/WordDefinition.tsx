@@ -16,7 +16,7 @@ export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
     {definition.phonetic && (
       <div className={styles.phonetic}>{definition.phonetic}</div>
     )}
-    <ul className={styles["meaning-list"]}>
+    <ul className={styles.meaningList}>
       {definition.meanings.map(({ partOfSpeech, definitions }) => (
         <li key={partOfSpeech}>
           <h2>{partOfSpeech}</h2>
