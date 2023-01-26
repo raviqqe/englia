@@ -33,7 +33,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     }
 
     const englishNodes = this.findEnglish(domutils.getChildren(node));
-    const commonPronunciation = this.findPronunciation(englishNodes, "h3");
+    const commonPronunciation = this.getPronunciation(englishNodes, "h3");
 
     return this.findEtymologies(englishNodes).map((nodes) =>
       this.findEtymology(nodes, commonPronunciation)
@@ -71,13 +71,16 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     commonPronunciation: string | null
   ): IWordDefinition {
     return {
-      word: this.findWord(nodes),
-      phonetic: this.findPronunciation(nodes, "h4") ?? commonPronunciation,
-      meanings: [],
+      word: this.getWord(nodes),
+      phonetic: this.getPronunciation(nodes, "h4") ?? commonPronunciation,
+      meanings: this.findPartOfSpeeches(nodes).map((nodes) => ({
+        partOfSpeech: "noun",
+        definitions: [],
+      })),
     };
   }
 
-  private findWord(nodes: ChildNode[]): string {
+  private getWord(nodes: ChildNode[]): string {
     const [node] = nodes
       .map((node) => cssSelect.selectOne(`strong[class~="headword"]`, node))
       .filter(Boolean);
@@ -89,7 +92,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     return domutils.textContent(node);
   }
 
-  private findPronunciation(
+  private getPronunciation(
     nodes: ChildNode[],
     headerTag: string
   ): string | null {
