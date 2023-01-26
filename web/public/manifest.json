@@ -3,7 +3,7 @@
   "short_name": "InfiniDict",
   "description": "Search, learn, memorize English words.",
   "display": "standalone",
-  "orientation": "natural",
+  "orientation": "any",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
