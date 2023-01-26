@@ -46,19 +46,15 @@ const parseLanguages = (
 };
 
 const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
-  let id: string | null = null;
+  node = parseUntil(node, null, (node) => hasTag(node, ["h2"]));
+  const span = cssSelect.selectOne(`span[id]`, node);
+  node = node?.next ?? null;
 
-  while (node && !id) {
-    if (hasTag(node, ["h2"])) {
-      const span = cssSelect.selectOne(`span[id]`, node);
-
-      if (isElement(span)) {
-        id = domutils.getAttributeValue(span, "id") ?? null;
-      }
-    }
-
-    node = node.next;
+  if (!isElement(span)) {
+    return null;
   }
+
+  const id = domutils.getAttributeValue(span, "id") ?? null;
 
   if (!id) {
     return null;
@@ -81,27 +77,17 @@ const parsePronunciation = (
   node: ChildNode | null,
   headerTag: string
 ): IResult<string> | null => {
-  while (node) {
-    if (hasTag(node, [headerTag])) {
-      return null;
-    } else if (
+  node = parseUntil(
+    node,
+    headerTag,
+    (node: ChildNode) =>
       hasTag(node, ["h2", "h3"]) &&
       domutils.textContent(node).includes("Pronunciation")
-    ) {
-      break;
-    }
+  );
+  node = parseUntil(node, headerTag, (node: ChildNode) => hasTag(node, ["ul"]));
 
-    node = node.next;
-  }
-
-  while (node) {
-    if (hasTag(node, [headerTag])) {
-      return null;
-    } else if (hasTag(node, ["ul"])) {
-      break;
-    }
-
-    node = node.next;
+  if (!node) {
+    return null;
   }
 
   const span = cssSelect.selectOne(`span[class~="IPA"]`, node);
@@ -115,11 +101,11 @@ const parsePronunciation = (
 
 const parseUntil = (
   node: ChildNode | null,
-  stopTag: string,
+  stopTag: string | null,
   condition: (node: ChildNode) => boolean
 ): ChildNode | null => {
   while (node) {
-    if (hasTag(node, [stopTag])) {
+    if (stopTag && hasTag(node, [stopTag])) {
       return null;
     } else if (condition(node)) {
       break;
