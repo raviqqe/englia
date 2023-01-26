@@ -4,6 +4,10 @@ import { IWordSearcher } from "./word-searcher";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
+interface IWikitionaryData {
+  parse: { text: { ["*"]: string } };
+}
+
 export class WikitionaryWordSearcher implements IWordSearcher {
   public async search(word: string): Promise<IWordDefinition[]> {
     const response = await fetch(
@@ -15,13 +19,8 @@ export class WikitionaryWordSearcher implements IWordSearcher {
           page: word,
         }).toString()
     );
-    console.log(
-      apiUrl +
-        "?" +
-        new URLSearchParams({ action: "parse", page: word }).toString()
-    );
-    const json = await response.json();
-    const html = parseDocument(json.parse.text);
+    const json = (await response.json()) as IWikitionaryData;
+    const html = parseDocument(json.parse.text["*"]);
 
     console.log(html);
 
