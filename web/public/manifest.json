@@ -19,5 +19,6 @@
     }
   ],
   "background_color": "#5f9ea0",
-  "theme_color": "#5f9ea0"
+  "theme_color": "#5f9ea0",
+  "shortcuts": []
 }
