@@ -88,9 +88,9 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private findWord(nodes: ChildNode[]): string {
-    const node = nodes.find((node) =>
-      cssSelect.selectOne(`strong[class~="headword"]`, node)
-    );
+    const [node] = nodes
+      .map((node) => cssSelect.selectOne(`strong[class~="headword"]`, node))
+      .filter(Boolean);
 
     if (!node) {
       throw new Error("Word not defined");
