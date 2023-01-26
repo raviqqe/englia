@@ -33,10 +33,9 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     }
 
     const englishNodes = this.findEnglish(domutils.getChildren(node));
-    const etymologies = this.findEtymologies(englishNodes);
     const commonPronunciation = this.findPronunciation(englishNodes, "h3");
 
-    return etymologies.map((nodes) =>
+    return this.findEtymologies(englishNodes).map((nodes) =>
       this.convertEtymologyToDefinition(nodes, commonPronunciation)
     );
   }
