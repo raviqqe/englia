@@ -1,6 +1,6 @@
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { WikitionaryWordSearcher } from "@/infrastructure/wikitionary-word-searcher";
 
 interface IProps {
   word: string;
@@ -9,7 +9,7 @@ interface IProps {
 export const WordDefinitionList = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
-  const definitions = await new FreeDictionaryWordSearcher().search(word);
+  const definitions = await new WikitionaryWordSearcher().search(word);
 
   return (
     <div className={styles.container}>
