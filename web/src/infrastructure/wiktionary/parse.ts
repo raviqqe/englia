@@ -47,6 +47,11 @@ const parseLanguages = (
 
 const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
   node = parseUntil(node, null, (node) => hasTag(node, "h2"));
+
+  if (!node) {
+    return null;
+  }
+
   const span = cssSelect.selectOne(`span[id]`, node);
   node = node?.next ?? null;
 
@@ -80,10 +85,6 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     wordDefinitions.push(result.value);
     node = result.node;
   }
-
-  console.log(
-    JSON.stringify({ id, defaultPronunciation, wordDefinitions }, null, 2)
-  );
 
   return { node, value: { id, wordDefinitions } };
 };
