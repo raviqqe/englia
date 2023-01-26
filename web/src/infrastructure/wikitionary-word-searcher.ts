@@ -1,5 +1,5 @@
 import { IWordDefinition } from "@/domain";
-import { parseDocument } from "htmlparser2";
+import { JSDOM } from "jsdom";
 import { IWordSearcher } from "./word-searcher";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
@@ -22,10 +22,14 @@ export class WikitionaryWordSearcher implements IWordSearcher {
         }).toString()
     );
     const json = (await response.json()) as IWikitionaryData;
-    const html = parseDocument(json.parse.text["*"]);
+    const html = new JSDOM(json.parse.text["*"]);
 
-    console.log(html);
+    console.log(this.findEtymologies(html.window.document));
 
     return [];
+  }
+
+  private findEtymologies(document: Document): ChildNode[] {
+    return [...document.children];
   }
 }

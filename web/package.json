@@ -13,7 +13,7 @@
     "@next/font": "13.1.4",
     "@sentry/nextjs": "^7.32.1",
     "fuse.js": "^6.6.2",
-    "htmlparser2": "^8.0.1",
+    "jsdom": "^21.1.0",
     "lodash": "^4.17.21",
     "next": "13.1.4",
     "react": "18.2.0",
@@ -24,6 +24,7 @@
   "devDependencies": {
     "@raviqqe/eslint-config": "git://github.com/raviqqe/eslint-config",
     "@testing-library/react": "^13.4.0",
+    "@types/jsdom": "^20.0.1",
     "@types/lodash": "^4.14.191",
     "@types/node": "18.11.18",
     "@types/react": "18.0.27",
