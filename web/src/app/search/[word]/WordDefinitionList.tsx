@@ -2,7 +2,7 @@ import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
 import { WikitionaryWordSearcher } from "@/infrastructure/wikitionary-word-searcher";
 import { IWordSearcher } from "@/infrastructure/word-searcher";
-import { FallbackWordSearcher } from "FallbackWordSearcher";
+import { FallbackWordSearcher } from "@/infrastructure/FallbackWordSearcher";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 
 const wordSearcher: IWordSearcher = new FallbackWordSearcher([
