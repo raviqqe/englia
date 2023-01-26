@@ -1,20 +1,20 @@
-import { IWordDefinition } from "@/domain";
 import * as cssSelect from "css-select";
 import { ChildNode, Element } from "domhandler";
-import { ElementType, parseDocument } from "htmlparser2";
-import { IWordSearcher } from "./word-searcher";
 import * as domutils from "domutils";
+import { ElementType, parseDocument } from "htmlparser2";
 import { zip } from "lodash";
+import { IWordSearcher } from "./word-searcher";
+import { IWordDefinition } from "@/domain";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
-interface IWikitionaryData {
+interface IWiktionaryData {
   parse: {
     text: { ["*"]: string };
   };
 }
 
-export class WikitionaryWordSearcher implements IWordSearcher {
+export class WiktionaryWordSearcher implements IWordSearcher {
   // TODO Rewrite this as a real parser for robustness.
   // TODO Test this parser with some words (e.g. apple, sound, and read.)
   public async search(word: string): Promise<IWordDefinition[]> {
@@ -27,7 +27,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
           page: word,
         }).toString()
     );
-    const json = (await response.json()) as IWikitionaryData;
+    const json = (await response.json()) as IWiktionaryData;
     const node = parseDocument(json.parse.text["*"]).firstChild;
 
     if (!node) {
@@ -149,7 +149,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private findDefinitions(nodes: ChildNode[]): ChildNode[] {
-    let node =
+    const node =
       nodes.find((node) => this.hasTag(node, "p") && this.findWord(node)) ??
       null;
 
