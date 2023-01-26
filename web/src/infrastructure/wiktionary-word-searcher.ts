@@ -5,6 +5,7 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { zip } from "lodash";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
+import * as wiktionary from "./wiktionary";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
@@ -35,6 +36,8 @@ export class WiktionaryWordSearcher implements IWordSearcher {
     );
     const json = (await response.json()) as IWiktionaryData;
     const node = parseDocument(json.parse.text["*"]).firstChild;
+
+    console.log(wiktionary.parse(json.parse.text["*"]));
 
     if (!node) {
       return [];

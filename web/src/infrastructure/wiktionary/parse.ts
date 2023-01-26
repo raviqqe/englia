@@ -15,7 +15,13 @@ interface IResult<T> {
 }
 
 export const parse = (htmlString: string): IWordDefinition[] => {
-  const { value } = parseLanguages(parseDocument(htmlString).firstChild);
+  let node = parseDocument(htmlString).firstChild;
+
+  if (!isElement(node)) {
+    return [];
+  }
+
+  const { value } = parseLanguages(node.firstChild);
 
   return value["English"] ?? [];
 };
@@ -42,16 +48,12 @@ const parseLanguages = (
 const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
   let id: string | null = null;
 
-  while (node) {
+  while (node && !id) {
     if (hasTag(node, ["h2"])) {
       const span = cssSelect.selectOne(`span[id]`, node);
 
       if (isElement(span)) {
         id = domutils.getAttributeValue(span, "id") ?? null;
-
-        if (id) {
-          break;
-        }
       }
     }
 
