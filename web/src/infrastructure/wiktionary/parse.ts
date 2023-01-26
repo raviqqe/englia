@@ -4,6 +4,10 @@ import { ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import * as cssSelect from "css-select";
 
+interface IResult<T> {
+  node: ChildNode | null; value: T
+}
+
 export const parse = (htmlString: string): IWordDefinition[] => {
   let node = parseDocument(htmlString).firstChild;
 
@@ -11,15 +15,11 @@ export const parse = (htmlString: string): IWordDefinition[] => {
     return [];
   }
 
-  node = parseEnglish(node.next);
+  const [, wordDefinitions] = parseLanguage(node.next, "English");
 
-  if (!node) {
-    return [];
-  }
-
-  return []
+  return wordDefinitions ?? []
 };
 
-const parseEnglish = (node: ChildNode): ChildNode => {
+const parseLanguage = (node: ChildNode, languageId: string): IResult< IWordDefinition[]> => {
   return {} as any;
 };
