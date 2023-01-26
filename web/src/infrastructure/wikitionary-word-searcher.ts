@@ -8,6 +8,8 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     const response = await fetch(
       apiUrl + new URLSearchParams({ action: "parse", page: word }).toString()
     );
+    const json = await response.json();
+    const html = json.parse.text;
 
     return [];
   }
