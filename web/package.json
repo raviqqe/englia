@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "./build.sh",
+    "build:png": "npx convert-svg-to-png --width 512 public/icon.svg",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest --coverage"
