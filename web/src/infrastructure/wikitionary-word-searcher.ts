@@ -74,7 +74,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       word: this.getWord(nodes),
       phonetic: this.getPronunciation(nodes, "h4") ?? commonPronunciation,
       meanings: this.findPartOfSpeeches(nodes).map((nodes) => ({
-        partOfSpeech: "noun",
+        partOfSpeech: this.getPartOfSpeech(nodes),
         definitions: [],
       })),
     };
@@ -122,6 +122,18 @@ export class WikitionaryWordSearcher implements IWordSearcher {
 
   private findPartOfSpeeches(nodes: ChildNode[]): ChildNode[][] {
     return this.segmentNodes(nodes.filter((node) => this.hasTag(node, "h4")));
+  }
+
+  private getPartOfSpeech(nodes: ChildNode[]): string {
+    const [partOfSpeech] = nodes
+      .map((node) => cssSelect.selectOne(`span[class="mw-headline"]`, node))
+      .filter(Boolean);
+
+    if (!partOfSpeech) {
+      throw new Error("Part of speech not defined");
+    }
+
+    return domutils.textContent(partOfSpeech);
   }
 
   private segmentNodes(nodes: ChildNode[]): ChildNode[][] {
