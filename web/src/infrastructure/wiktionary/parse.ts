@@ -201,7 +201,7 @@ const parsePartOfSpeech = (
     return null;
   }
 
-  const partOfSpeech = domutils.textContent(span);
+  const partOfSpeech = domutils.textContent(span).toLowerCase();
   const result = parseDefinitions(node);
 
   return result
