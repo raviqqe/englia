@@ -41,19 +41,16 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private findEnglish(nodes: ChildNode[]): ChildNode[] {
-    let node = nodes.find(
-      (node) =>
-        this.hasTag(node, "h2") &&
-        domutils.textContent(node).includes("English")
-    )?.nextSibling;
-    nodes = [];
-
-    while (node && !this.hasTag(node, "h2")) {
-      nodes.push(node);
-      node = node.nextSibling;
-    }
-
-    return nodes;
+    return (
+      this.segmentNodes(nodes.filter((node) => this.hasTag(node, "h2"))).find(
+        (nodes) =>
+          nodes.some(
+            (node) =>
+              this.hasTag(node, "h2") &&
+              cssSelect.selectOne(`span[id="English"]`, node)
+          )
+      ) ?? []
+    );
   }
 
   private findEtymologies(nodes: ChildNode[]): ChildNode[][] {
@@ -83,9 +80,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private getWord(nodes: ChildNode[]): string {
-    const [node] = nodes
-      .map((node) => cssSelect.selectOne(`strong[class~="headword"]`, node))
-      .filter(Boolean);
+    const [node] = nodes.map((node) => this.findWord(node)).filter(Boolean);
 
     if (!node) {
       throw new Error("Word not defined");
@@ -122,7 +117,21 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private findPartOfSpeeches(nodes: ChildNode[]): ChildNode[][] {
-    return this.segmentNodes(nodes.filter((node) => this.hasTag(node, "h4")));
+    return this.segmentNodes(
+      nodes.filter((node) => {
+        if (!this.hasTag(node, ["h3", "h4"])) {
+          return false;
+        }
+
+        let sibling: ChildNode | null = node;
+
+        do {
+          sibling = sibling.nextSibling;
+        } while (sibling && sibling.type !== ElementType.Tag);
+
+        return this.findWord(sibling);
+      })
+    );
   }
 
   private getPartOfSpeech(nodes: ChildNode[]): string {
@@ -139,11 +148,8 @@ export class WikitionaryWordSearcher implements IWordSearcher {
 
   private findDefinitions(nodes: ChildNode[]): ChildNode[] {
     let node =
-      nodes.find(
-        (node) =>
-          this.hasTag(node, "p") &&
-          cssSelect.selectOne(`strong[class~="headword"]`, node)
-      ) ?? null;
+      nodes.find((node) => this.hasTag(node, "p") && this.findWord(node)) ??
+      null;
 
     if (!node) {
       return [];
@@ -168,7 +174,6 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       ) ?? null;
 
     while (element) {
-      console.log(element);
       domutils.removeElement(element);
       element = element.nextSibling;
     }
@@ -199,7 +204,12 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     return node;
   }
 
-  private hasTag(node: ChildNode, tag: string): node is Element {
-    return node.type === ElementType.Tag && node.tagName === tag;
+  private findWord(node: ChildNode | null): ChildNode | null {
+    return cssSelect.selectOne(`strong[class~="headword"]`, node);
+  }
+
+  private hasTag(node: ChildNode, tag: string | string[]): node is Element {
+    const tags = typeof tag === "string" ? [tag] : tag;
+    return node.type === ElementType.Tag && tags.includes(node.tagName);
   }
 }
