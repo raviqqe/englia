@@ -3,19 +3,23 @@
   "short_name": "InfiniDict",
   "description": "Search, learn, memorize English words.",
   "display": "standalone",
+  "orientation": "any",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
+  "background_color": "#5f9ea0",
+  "theme_color": "#5f9ea0",
   "icons": [
     {
       "src": "/icon.svg",
-      "sizes": "any"
+      "sizes": "any",
+      "purpose": "any"
     },
     {
       "src": "/icon.png",
       "sizes": "512x512"
     }
   ],
-  "background_color": "#5f9ea0",
-  "theme_color": "#5f9ea0"
+  "shortcuts": [],
+  "categories": ["education", "productivity"]
 }
