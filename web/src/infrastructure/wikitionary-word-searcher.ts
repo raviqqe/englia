@@ -1,6 +1,8 @@
 import { IWordDefinition } from "@/domain";
-import { parseDocument } from "htmlparser2";
+import { ChildNode, Document } from "domhandler";
+import { ElementType, parseDocument } from "htmlparser2";
 import { IWordSearcher } from "./word-searcher";
+import * as domutils from "domutils";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
@@ -22,10 +24,24 @@ export class WikitionaryWordSearcher implements IWordSearcher {
         }).toString()
     );
     const json = (await response.json()) as IWikitionaryData;
-    const html = parseDocument(json.parse.text["*"]);
+    const etymologies = this.findEtymologies(
+      parseDocument(json.parse.text["*"])
+    );
 
-    console.log(html);
+    console.log(etymologies);
 
-    return [];
+    return etymologies.map((etymology) =>
+      this.convertEtymologyToDefinition(etymology)
+    );
+  }
+
+  private findEtymologies(document: Document): ChildNode[] {
+    return document.childNodes.filter((node) =>
+      domutils.textContent(node).includes("Etymology")
+    );
+  }
+
+  private convertEtymologyToDefinition(etymology: ChildNode): IWordDefinition {
+    return {} as any;
   }
 }
