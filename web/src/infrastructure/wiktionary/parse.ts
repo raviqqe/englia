@@ -113,6 +113,24 @@ const parsePronunciation = (
   return { node: node?.next ?? null, value: domutils.textContent(span) };
 };
 
+const parseUntil = (
+  node: ChildNode | null,
+  stopTag: string,
+  condition: (node: ChildNode) => boolean
+): ChildNode | null => {
+  while (node) {
+    if (hasTag(node, [stopTag])) {
+      return null;
+    } else if (condition(node)) {
+      break;
+    }
+
+    node = node.next;
+  }
+
+  return node;
+};
+
 const hasTag = (node: ChildNode, tags: string[]): boolean =>
   isElement(node) && tags.includes(node.tagName);
 
