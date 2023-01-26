@@ -3,6 +3,7 @@ import { ChildNode, Document } from "domhandler";
 import { ElementType, parseDocument } from "htmlparser2";
 import { IWordSearcher } from "./word-searcher";
 import * as domutils from "domutils";
+import { zip } from "lodash";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
@@ -34,18 +35,28 @@ export class WikitionaryWordSearcher implements IWordSearcher {
 
     console.log(etymologies);
 
-    return etymologies.map((etymology) =>
-      this.convertEtymologyToDefinition(etymology)
+    return etymologies.map((nodes) => this.convertEtymologyToDefinition(nodes));
+  }
+
+  private findEtymologies(node: ChildNode): ChildNode[][] {
+    const children = domutils.getChildren(node);
+    const headers = children.filter((node) =>
+      domutils.textContent(node).includes("Etymology")
     );
+
+    return zip(headers, headers.slice(1)).map(([from, to]) => {
+      const nodes = [];
+
+      while (from && from !== to) {
+        nodes.push(from);
+        from = from.nextSibling ?? undefined;
+      }
+
+      return nodes;
+    });
   }
 
-  private findEtymologies(node: ChildNode): ChildNode[] {
-    return domutils
-      .getChildren(node)
-      .filter((node) => domutils.textContent(node).includes("Etymology"));
-  }
-
-  private convertEtymologyToDefinition(etymology: ChildNode): IWordDefinition {
+  private convertEtymologyToDefinition(nodes: ChildNode[]): IWordDefinition {
     return {} as any;
   }
 }
