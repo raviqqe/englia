@@ -75,16 +75,16 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
 
 const parsePronunciation = (
   node: ChildNode | null,
-  headerTag: string
+  stopTag: string
 ): IResult<string> | null => {
   node = parseUntil(
     node,
-    headerTag,
+    stopTag,
     (node: ChildNode) =>
       hasTag(node, ["h2", "h3"]) &&
       domutils.textContent(node).includes("Pronunciation")
   );
-  node = parseUntil(node, headerTag, (node: ChildNode) => hasTag(node, ["ul"]));
+  node = parseUntil(node, stopTag, (node: ChildNode) => hasTag(node, ["ul"]));
 
   if (!node) {
     return null;
