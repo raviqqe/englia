@@ -46,7 +46,7 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     if (hasTag(node, ["h2"])) {
       const span = cssSelect.selectOne(`span[id]`, node);
 
-      if (span) {
+      if (isElement(span)) {
         id = domutils.getAttributeValue(span, "id") ?? null;
 
         if (id) {
@@ -70,6 +70,8 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     node = result.node;
   }
 
+  console.log({ id, defaultPronunciation });
+
   return { node, value: { id, wordDefinitions: [] } };
 };
 
@@ -90,9 +92,6 @@ const parsePronunciation = (
     node = node.next;
   }
 
-  // TODO
-  node = node as ChildNode | null;
-
   while (node) {
     if (hasTag(node, [headerTag])) {
       return null;
@@ -103,9 +102,6 @@ const parsePronunciation = (
     node = node.next;
   }
 
-  // TODO
-  node = node as ChildNode | null;
-
   const span = cssSelect.selectOne(`span[class~="IPA"]`, node);
 
   if (!span) {
@@ -115,5 +111,8 @@ const parsePronunciation = (
   return { node: node?.next ?? null, value: domutils.textContent(span) };
 };
 
-const hasTag = (node: ChildNode, tags: string[]): node is Element =>
-  node.type === ElementType.Tag && tags.includes(node.tagName);
+const hasTag = (node: ChildNode, tags: string[]): boolean =>
+  isElement(node) && tags.includes(node.tagName);
+
+const isElement = (node: ChildNode | null): node is Element =>
+  node?.type === ElementType.Tag;
