@@ -16,6 +16,7 @@ interface IWikitionaryData {
 
 export class WikitionaryWordSearcher implements IWordSearcher {
   // TODO Rewrite this as a real parser for robustness.
+  // TODO Test this parser with some words (e.g. apple, sound, and read.)
   public async search(word: string): Promise<IWordDefinition[]> {
     const response = await fetch(
       apiUrl +
