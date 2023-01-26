@@ -134,7 +134,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       throw new Error("Part of speech not defined");
     }
 
-    return domutils.textContent(partOfSpeech);
+    return domutils.textContent(partOfSpeech).toLowerCase();
   }
 
   private findDefinitions(nodes: ChildNode[]): ChildNode[] {
