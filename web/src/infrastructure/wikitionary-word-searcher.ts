@@ -81,10 +81,22 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     commonPronunciation: string | null
   ): IWordDefinition {
     return {
-      word: "sound",
+      word: this.findWord(nodes),
       phonetic: this.findPronunciation(nodes, "h4") ?? commonPronunciation,
       meanings: [],
     };
+  }
+
+  private findWord(nodes: ChildNode[]): string {
+    const node = nodes.find((node) =>
+      cssSelect.selectOne(`strong[class~="headword"]`, node)
+    );
+
+    if (!node) {
+      throw new Error("Word not defined");
+    }
+
+    return domutils.textContent(node);
   }
 
   private findPronunciation(
