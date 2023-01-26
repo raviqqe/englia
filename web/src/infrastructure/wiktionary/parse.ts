@@ -1,16 +1,17 @@
 import { IWordDefinition } from "@/domain";
 import { parseDocument } from "htmlparser2";
+import { ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import * as cssSelect from "css-select";
 
 export const parse = (htmlString: string): IWordDefinition[] => {
   let node = parseDocument(htmlString).firstChild;
 
-  if (!node) {
+  if (!node?.next) {
     return [];
   }
 
-  node = parseEnglish(domutils.getChildren(node));
+  node = parseEnglish(node.next);
 
   if (!node) {
     return [];
