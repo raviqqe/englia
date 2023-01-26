@@ -19,10 +19,6 @@ interface IFreeDictionaryApiDefinition {
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
   public async search(word: string): Promise<IWordDefinition[]> {
-    if (!word) {
-      return [];
-    }
-
     const response = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
     );
