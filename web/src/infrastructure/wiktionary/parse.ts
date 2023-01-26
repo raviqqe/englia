@@ -21,5 +21,5 @@ export const parse = (htmlString: string): IWordDefinition[] => {
 };
 
 const parseLanguage = (node: ChildNode, languageId: string): IResult< IWordDefinition[]> => {
-  return {} as any;
+  return { node: null, value: []};
 };
