@@ -36,7 +36,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     const commonPronunciation = this.findPronunciation(englishNodes, "h3");
 
     return this.findEtymologies(englishNodes).map((nodes) =>
-      this.convertEtymologyToDefinition(nodes, commonPronunciation)
+      this.findEtymology(nodes, commonPronunciation)
     );
   }
 
@@ -75,7 +75,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     });
   }
 
-  private convertEtymologyToDefinition(
+  private findEtymology(
     nodes: ChildNode[],
     commonPronunciation: string | null
   ): IWordDefinition {
