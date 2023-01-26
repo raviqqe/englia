@@ -1,4 +1,4 @@
-import { IMeaning, IWordDefinition } from "@/domain";
+import { IMeaning, IMeaningDefinition, IWordDefinition } from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
@@ -81,7 +81,9 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     node = result.node;
   }
 
-  console.log({ id, defaultPronunciation, wordDefinitions });
+  console.log(
+    JSON.stringify({ id, defaultPronunciation, wordDefinitions }, null, 2)
+  );
 
   return { node, value: { id, wordDefinitions } };
 };
@@ -191,21 +193,43 @@ const parsePartOfSpeech = (
     return null;
   }
 
-  node = node?.next ?? null;
   const span = cssSelect.selectOne(`span[class="mw-headline"]`, node);
+  node = node?.next ?? null;
 
   if (!span) {
     return null;
   }
 
   const partOfSpeech = domutils.textContent(span);
-  const definitions = [];
+  const result = parseDefinitions(node);
 
-  return { node, value: { partOfSpeech, definitions } };
+  return result
+    ? {
+        node: result.node,
+        value: { partOfSpeech, definitions: result.value },
+      }
+    : null;
 };
 
-const parseDefinition = (node: ChildNode): IResult<string> => {
-  return "";
+const parseDefinitions = (
+  node: ChildNode | null
+): IResult<IMeaningDefinition[]> | null => {
+  node = parseUntil(node, "h3", (node) => hasTag(node, "ol"));
+
+  if (!isElement(node)) {
+    return null;
+  }
+
+  const parentNode = node;
+  node = node.firstChild;
+  const value = [];
+
+  while (node) {
+    value.push({ description: domutils.textContent(node) });
+    node = node.next;
+  }
+
+  return { node: parentNode, value };
 };
 
 const parseUntil = (
