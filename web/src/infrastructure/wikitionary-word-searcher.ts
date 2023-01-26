@@ -43,13 +43,12 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   private findEnglish(nodes: ChildNode[]): ChildNode[] {
     let node = nodes.find(
       (node) =>
-        node.type === ElementType.Tag &&
-        node.tagName === "h2" &&
+        this.hasTag(node, "h2") &&
         domutils.textContent(node).includes("English")
     )?.nextSibling;
     nodes = [];
 
-    while (node && !(node.type === ElementType.Tag && node.tagName === "h2")) {
+    while (node && !this.hasTag(node, "h2")) {
       nodes.push(node);
       node = node.nextSibling;
     }
@@ -60,8 +59,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   private findEtymologies(nodes: ChildNode[]): ChildNode[][] {
     const headers = nodes.filter(
       (node) =>
-        node.type === ElementType.Tag &&
-        node.tagName === "h3" &&
+        this.hasTag(node, "h3") &&
         domutils.textContent(node).includes("Etymology")
     );
 
@@ -78,6 +76,14 @@ export class WikitionaryWordSearcher implements IWordSearcher {
   }
 
   private convertEtymologyToDefinition(nodes: ChildNode[]): IWordDefinition {
-    return {} as any;
+    return {
+      word: "sound",
+      phonetic: "haha",
+      meanings: [],
+    };
+  }
+
+  private hasTag(node: ChildNode, tag: string): boolean {
+    return node.type === ElementType.Tag && node.tagName === tag;
   }
 }
