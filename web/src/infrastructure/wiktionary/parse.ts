@@ -149,8 +149,19 @@ const parseEtymology = (
 
   const meanings = [];
 
+  while (node) {
+    const result = parsePartOfSpeech(node);
+
+    if (!result) {
+      break;
+    }
+
+    meanings.push(result.value);
+    node = result.node;
+  }
+
   return {
-    node: node?.next ?? null,
+    node,
     value: { word, phonetic: pronunciation, meanings },
   };
 };
