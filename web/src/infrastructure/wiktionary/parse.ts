@@ -1,4 +1,4 @@
-import { IWordDefinition } from "@/domain";
+import { IMeaning, IWordDefinition } from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
@@ -46,7 +46,7 @@ const parseLanguages = (
 };
 
 const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
-  node = parseUntil(node, null, (node) => hasTag(node, ["h2"]));
+  node = parseUntil(node, null, (node) => hasTag(node, "h2"));
   const span = cssSelect.selectOne(`span[id]`, node);
   node = node?.next ?? null;
 
@@ -60,7 +60,7 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     return null;
   }
 
-  const result = parsePronunciation(node, "h2");
+  const result = parsePronunciation(node);
   let defaultPronunciation: string | null = null;
 
   if (result) {
@@ -68,23 +68,39 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
     node = result.node;
   }
 
-  console.log({ id, defaultPronunciation });
+  const wordDefinitions = [];
 
-  return { node, value: { id, wordDefinitions: [] } };
+  while (node) {
+    const result = parseEtymology(node, defaultPronunciation);
+
+    if (!result) {
+      break;
+    }
+
+    wordDefinitions.push(result.value);
+    node = result.node;
+  }
+
+  console.log({ id, defaultPronunciation, wordDefinitions });
+
+  return { node, value: { id, wordDefinitions } };
 };
 
-const parsePronunciation = (
-  node: ChildNode | null,
-  stopTag: string
-): IResult<string> | null => {
+const parsePronunciation = (node: ChildNode | null): IResult<string> | null => {
+  const stopTag = "h3";
+
   node = parseUntil(
     node,
     stopTag,
-    (node: ChildNode) =>
-      hasTag(node, ["h2", "h3"]) &&
-      domutils.textContent(node).includes("Pronunciation")
+    (node) =>
+      hasTag(node, "h3") && domutils.textContent(node).includes("Pronunciation")
   );
-  node = parseUntil(node, stopTag, (node: ChildNode) => hasTag(node, ["ul"]));
+
+  if (!node) {
+    return null;
+  }
+
+  node = parseUntil(node?.next ?? null, stopTag, (node) => hasTag(node, "ul"));
 
   if (!node) {
     return null;
@@ -99,16 +115,99 @@ const parsePronunciation = (
   return { node: node?.next ?? null, value: domutils.textContent(span) };
 };
 
+const parseEtymology = (
+  node: ChildNode | null,
+  pronunciation: string | null
+): IResult<IWordDefinition> | null => {
+  const stopTag = "h3";
+
+  node = parseUntil(
+    node,
+    stopTag,
+    (node) =>
+      hasTag(node, "h3") &&
+      Boolean(cssSelect.selectOne(`span[id~="Etymology"]`, node))
+  );
+
+  if (!node) {
+    return null;
+  }
+
+  node = node?.next ?? null;
+  const result = parsePronunciation(node);
+
+  if (result) {
+    pronunciation = result.value;
+    node = result.node;
+  }
+
+  const word = parseWord(node);
+
+  if (!word) {
+    return null;
+  }
+
+  const meanings = [];
+
+  return {
+    node: node?.next ?? null,
+    value: { word, phonetic: pronunciation, meanings },
+  };
+};
+
+const parseWord = (node: ChildNode | null): string | null => {
+  node = parseUntil(node, "h2", (node) => hasTag(node, "p"));
+
+  if (!node) {
+    return null;
+  }
+
+  const span = cssSelect.selectOne(`strong[class~="headword"]`, node);
+
+  if (!span) {
+    return null;
+  }
+
+  return domutils.textContent(span);
+};
+
+const parsePartOfSpeech = (
+  node: ChildNode | null
+): IResult<IMeaning> | null => {
+  const stopTag = "h3";
+
+  node = parseUntil(node, stopTag, (node) => hasTag(node, "h3"));
+
+  if (!node) {
+    return null;
+  }
+
+  const span = cssSelect.selectOne(`span[class="mw-headline"]`, node);
+
+  if (!span) {
+    return null;
+  }
+
+  const partOfSpeech = domutils.textContent(span);
+  const definitions = [];
+
+  return { node: node?.next ?? null, value: { partOfSpeech, definitions } };
+};
+
+const parseDefinition = (node: ChildNode): IResult<string> => {
+  return "";
+};
+
 const parseUntil = (
   node: ChildNode | null,
   stopTag: string | null,
   condition: (node: ChildNode) => boolean
 ): ChildNode | null => {
   while (node) {
-    if (stopTag && hasTag(node, [stopTag])) {
-      return null;
-    } else if (condition(node)) {
+    if (condition(node)) {
       break;
+    } else if (stopTag && hasTag(node, stopTag)) {
+      return null;
     }
 
     node = node.next;
@@ -117,8 +216,8 @@ const parseUntil = (
   return node;
 };
 
-const hasTag = (node: ChildNode, tags: string[]): boolean =>
-  isElement(node) && tags.includes(node.tagName);
+const hasTag = (node: ChildNode, tag: string): boolean =>
+  isElement(node) && node.tagName === tag;
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
