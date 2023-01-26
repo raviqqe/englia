@@ -228,8 +228,17 @@ const parseDefinitions = (
   while (node) {
     node = parseUntil(node, null, (node) => hasTag(node, "li"));
 
-    if (!node) {
+    if (!isElement(node)) {
       break;
+    }
+
+    let element =
+      node.children.find((node) => hasTag(node, "ol") || hasTag(node, "ul")) ??
+      null;
+
+    while (element) {
+      domutils.removeElement(element);
+      element = element.next;
     }
 
     value.push({ description: domutils.textContent(node) });
