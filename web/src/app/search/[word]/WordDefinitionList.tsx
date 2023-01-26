@@ -6,8 +6,8 @@ import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searche
 import { IWordSearcher } from "@/infrastructure/word-searcher";
 
 const wordSearcher: IWordSearcher = new FallbackWordSearcher([
-  new FreeDictionaryWordSearcher(),
   new WiktionaryWordSearcher(),
+  new FreeDictionaryWordSearcher(),
 ]);
 
 interface IProps {
