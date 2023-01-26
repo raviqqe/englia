@@ -75,7 +75,9 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       phonetic: this.getPronunciation(nodes, "h4") ?? commonPronunciation,
       meanings: this.findPartOfSpeeches(nodes).map((nodes) => ({
         partOfSpeech: this.getPartOfSpeech(nodes),
-        definitions: [],
+        definitions: this.findDefinitions(nodes).map((node) => ({
+          description: this.getDefinition(node),
+        })),
       })),
     };
   }
@@ -134,6 +136,29 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     }
 
     return domutils.textContent(partOfSpeech);
+  }
+
+  private findDefinitions(nodes: ChildNode[]): ChildNode[] {
+    let node =
+      nodes.find(
+        (node) =>
+          this.hasTag(node, "p") &&
+          cssSelect.selectOne(`strong[class~="headword"]`, node)
+      ) ?? null;
+
+    if (!node) {
+      return [];
+    }
+
+    while (node && !this.hasTag(node, "ol")) {
+      node = node.nextSibling;
+    }
+
+    return node?.children.filter((node) => this.hasTag(node, "li")) ?? [];
+  }
+
+  private getDefinition(node: ChildNode): string {
+    return domutils.textContent(node);
   }
 
   private segmentNodes(nodes: ChildNode[]): ChildNode[][] {
