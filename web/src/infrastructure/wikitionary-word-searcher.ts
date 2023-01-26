@@ -109,11 +109,10 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       return null;
     }
 
-    while (node && !this.hasTag(node, "ul")) {
-      node = node.nextSibling;
-    }
-
-    node = cssSelect.selectOne(`span[class~="IPA"]`, node);
+    node = cssSelect.selectOne(
+      `span[class~="IPA"]`,
+      this.findSiblingTag(node, "ul")
+    );
 
     if (!node) {
       return null;
@@ -150,11 +149,11 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       return [];
     }
 
-    while (node && !this.hasTag(node, "ol")) {
-      node = node.nextSibling;
-    }
-
-    return node?.children.filter((node) => this.hasTag(node, "li")) ?? [];
+    return (
+      this.findSiblingTag(node, "ol")?.children.filter((node) =>
+        this.hasTag(node, "li")
+      ) ?? []
+    );
   }
 
   private getDefinition(node: ChildNode): string {
@@ -172,6 +171,16 @@ export class WikitionaryWordSearcher implements IWordSearcher {
 
       return nodes;
     });
+  }
+
+  private findSiblingTag(firstNode: ChildNode, tag: string): Element | null {
+    let node: ChildNode | null = firstNode;
+
+    while (node && !this.hasTag(node, tag)) {
+      node = node.nextSibling;
+    }
+
+    return node;
   }
 
   private hasTag(node: ChildNode, tag: string): node is Element {
