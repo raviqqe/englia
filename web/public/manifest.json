@@ -7,6 +7,8 @@
   "lang": "en",
   "start_url": "/",
   "scope": "/",
+  "background_color": "#5f9ea0",
+  "theme_color": "#5f9ea0",
   "icons": [
     {
       "src": "/icon.svg",
@@ -18,7 +20,6 @@
       "sizes": "512x512"
     }
   ],
-  "background_color": "#5f9ea0",
-  "theme_color": "#5f9ea0",
-  "shortcuts": []
+  "shortcuts": [],
+  "categories": ["education", "productivity"]
 }
