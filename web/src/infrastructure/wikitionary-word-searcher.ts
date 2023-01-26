@@ -5,7 +5,9 @@ import { IWordSearcher } from "./word-searcher";
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
 interface IWikitionaryData {
-  parse: { text: { ["*"]: string } };
+  parse: {
+    text: { ["*"]: string };
+  };
 }
 
 export class WikitionaryWordSearcher implements IWordSearcher {
