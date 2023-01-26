@@ -31,17 +31,38 @@ export class WikitionaryWordSearcher implements IWordSearcher {
       return [];
     }
 
-    const etymologies = this.findEtymologies(node);
+    const etymologies = this.findEtymologies(
+      this.findEnglish(domutils.getChildren(node))
+    );
 
-    console.log(etymologies);
+    console.log(etymologies.map((xs) => xs.length));
 
     return etymologies.map((nodes) => this.convertEtymologyToDefinition(nodes));
   }
 
-  private findEtymologies(node: ChildNode): ChildNode[][] {
-    const children = domutils.getChildren(node);
-    const headers = children.filter((node) =>
-      domutils.textContent(node).includes("Etymology")
+  private findEnglish(nodes: ChildNode[]): ChildNode[] {
+    let node = nodes.find(
+      (node) =>
+        node.type === ElementType.Tag &&
+        node.tagName === "h2" &&
+        domutils.textContent(node).includes("English")
+    )?.nextSibling;
+    nodes = [];
+
+    while (node && !(node.type === ElementType.Tag && node.tagName === "h2")) {
+      nodes.push(node);
+      node = node.nextSibling;
+    }
+
+    return nodes;
+  }
+
+  private findEtymologies(nodes: ChildNode[]): ChildNode[][] {
+    const headers = nodes.filter(
+      (node) =>
+        node.type === ElementType.Tag &&
+        node.tagName === "h3" &&
+        domutils.textContent(node).includes("Etymology")
     );
 
     return zip(headers, headers.slice(1)).map(([from, to]) => {
