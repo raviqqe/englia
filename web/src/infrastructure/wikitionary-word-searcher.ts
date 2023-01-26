@@ -1,6 +1,6 @@
 import { IWordDefinition } from "@/domain";
+import { parseDocument } from "htmlparser2";
 import { IWordSearcher } from "./word-searcher";
-import { JSDOM } from "jsdom";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
@@ -21,7 +21,7 @@ export class WikitionaryWordSearcher implements IWordSearcher {
         new URLSearchParams({ action: "parse", page: word }).toString()
     );
     const json = await response.json();
-    const html = new JSDOM(json.parse.text);
+    const html = parseDocument(json.parse.text);
 
     console.log(html);
 
