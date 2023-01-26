@@ -7,7 +7,9 @@ import Image from "next/image";
 const iconSize = 512;
 
 interface IProps {
-  params: { word: string };
+  params: {
+    word: string;
+  };
 }
 
 export default ({ params: { word } }: IProps): JSX.Element => (
