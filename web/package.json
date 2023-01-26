@@ -12,6 +12,7 @@
   "dependencies": {
     "@next/font": "13.1.4",
     "@sentry/nextjs": "^7.32.1",
+    "convert-svg-to-png": "^0.6.4",
     "css-select": "^5.1.0",
     "domhandler": "^5.0.3",
     "domutils": "^3.0.1",
