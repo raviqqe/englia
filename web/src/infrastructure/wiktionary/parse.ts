@@ -226,7 +226,7 @@ const parseDefinitions = (
   const value = [];
 
   while (node) {
-    node = parseUntil(node, "li", (node) => hasTag(node, "li"));
+    node = parseUntil(node, null, (node) => hasTag(node, "li"));
 
     if (!node) {
       break;
