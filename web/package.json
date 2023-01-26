@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "./build.sh",
+    "build:svg": "svgo asset/icon.svg -o public/icon.svg",
+    "build:png": "npm run build:svg && inkscape --export-filename public/icon.png --export-width 512 public/icon.svg",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest --coverage"
@@ -12,6 +14,7 @@
   "dependencies": {
     "@next/font": "13.1.4",
     "@sentry/nextjs": "^7.32.1",
+    "convert-svg-to-png": "^0.6.4",
     "css-select": "^5.1.0",
     "domhandler": "^5.0.3",
     "domutils": "^3.0.1",
