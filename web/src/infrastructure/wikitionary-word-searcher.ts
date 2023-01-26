@@ -24,9 +24,13 @@ export class WikitionaryWordSearcher implements IWordSearcher {
         }).toString()
     );
     const json = (await response.json()) as IWikitionaryData;
-    const etymologies = this.findEtymologies(
-      parseDocument(json.parse.text["*"])
-    );
+    const node = parseDocument(json.parse.text["*"]).firstChild;
+
+    if (!node) {
+      return [];
+    }
+
+    const etymologies = this.findEtymologies(node);
 
     console.log(etymologies);
 
@@ -35,10 +39,10 @@ export class WikitionaryWordSearcher implements IWordSearcher {
     );
   }
 
-  private findEtymologies(document: Document): ChildNode[] {
-    return document.childNodes.filter((node) =>
-      domutils.textContent(node).includes("Etymology")
-    );
+  private findEtymologies(node: ChildNode): ChildNode[] {
+    return domutils
+      .getChildren(node)
+      .filter((node) => domutils.textContent(node).includes("Etymology"));
   }
 
   private convertEtymologyToDefinition(etymology: ChildNode): IWordDefinition {
