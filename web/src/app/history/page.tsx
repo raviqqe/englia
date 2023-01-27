@@ -2,10 +2,10 @@
 
 import { Roboto_Slab } from "@next/font/google";
 import RawLink from "next/link";
-import { Link } from "@/app/components/Link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useSearchHistory } from "../hooks";
 import styles from "./page.module.scss";
+import { Link } from "@/app/components/Link";
 
 const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
 
