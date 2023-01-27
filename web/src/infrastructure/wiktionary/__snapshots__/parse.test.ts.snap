@@ -131,9 +131,6 @@ exports[`parses a page of fire 1`] = `
       {
         "definitions": [
           {
-            "description": "",
-          },
-          {
             "description": "
       (uncountable) A (usually self-sustaining)
       chemical
