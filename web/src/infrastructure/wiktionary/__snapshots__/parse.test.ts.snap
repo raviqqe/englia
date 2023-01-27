@@ -441,7 +441,7 @@ exports[`parses a page of read 1`] = `
         "partOfSpeech": "noun",
       },
     ],
-    "phonetic": null,
+    "phonetic": "/ɹid/",
     "word": "read",
   },
   {
@@ -458,7 +458,7 @@ exports[`parses a page of read 1`] = `
         "partOfSpeech": "verb",
       },
     ],
-    "phonetic": null,
+    "phonetic": "/ɹid/",
     "word": "read",
   },
 ]
