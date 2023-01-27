@@ -142,7 +142,7 @@ const getPronunciation = (range: IRange): string | null => {
 
 const parsePartsOfSpeech = (range: IRange): IRange[] =>
   segmentNodes(range, (node) => {
-    if (!hasTag(node, ["h3", "h4"])) {
+    if (!hasAnyTag(node, ["h3", "h4"])) {
       return false;
     }
 
@@ -253,11 +253,12 @@ const parseUntil = (
   return null;
 };
 
-const hasTag = (node: ChildNode, tag: string | string[]): boolean => {
-  const tags = typeof tag === "string" ? [tag] : tag;
-
+const hasAnyTag = (node: ChildNode, tags: string[]): boolean => {
   return node.type === ElementType.Tag && tags.includes(node.tagName);
 };
+
+const hasTag = (node: ChildNode, tag: string): boolean =>
+  hasAnyTag(node, [tag]);
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
