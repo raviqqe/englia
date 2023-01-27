@@ -7,6 +7,6 @@ interface IProps {
   children?: ReactNode;
 }
 
-export const ExternalLink = (props: IProps) => (
+export const ExternalLink = (props: IProps): JSX.Element => (
   <Link className={styles.link} target="_blank" {...props} />
 );
