@@ -124,6 +124,478 @@ exports[`parses a page of apple 1`] = `
 ]
 `;
 
+exports[`parses a page of fire 1`] = `
+[
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "",
+          },
+          {
+            "description": "
+      (uncountable) A (usually self-sustaining)
+      chemical
+      reaction involving the
+      bonding of
+      oxygen with
+      carbon or other
+      fuel, with the production of
+      heat and the presence of
+      flame or
+      smouldering.
+    ",
+          },
+          {
+            "description": "
+      (countable) An instance of this chemical reaction,
+      especially when intentionally created and maintained in a specific
+      location to a useful end (such as a
+      campfire or a
+      hearth fire).
+      
+        
+          
+            We sat about the fire singing songs and telling tales.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (countable) The occurrence, often
+      accidental, of fire in a
+      certain place, causing damage and danger.
+      
+        
+          
+            There was a fire at the school last night and the whole
+              place burned down.
+          
+        
+        
+          
+            During hot and dry summers many fires in forests are
+              caused by regardlessly discarded cigarette butts.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (uncountable, alchemy, philosophy) The aforementioned chemical reaction of
+      burning, considered one of the
+      Classical elements
+      or basic elements of alchemy.
+    ",
+          },
+          {
+            "description": "
+      (countable, Britain) A
+      heater or
+      stove used in place of a real fire
+      (such as an
+      electric fire).
+    ",
+          },
+          {
+            "description": "
+      (countable) The elements necessary to start a fire.
+      
+        
+          
+            The fire was laid and needed to be lit.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (uncountable) The
+      bullets or other
+      projectiles fired from a
+      gun or other
+      ranged weapon.
+      
+        
+          
+            The fire from the enemy guns kept us from attacking.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (countable) A planned bombardment by
+      artillery or similar
+      weapons, or the capability to deliver such.
+      
+        
+          
+            We dominated the battlespace with our fires.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (astronautics) An instance of
+      firing one or more
+      rocket
+      engines.
+      
+        
+          
+            static fire
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      Strength of passion, whether love or hate.
+      ",
+          },
+          {
+            "description": "
+      Liveliness of imagination or fancy; intellectual and moral enthusiasm.
+      ",
+          },
+          {
+            "description": "
+      Splendour;
+      brilliancy;
+      lustre; hence, a
+      star.
+      ",
+          },
+          {
+            "description": "
+      A severe
+      trial; anything inflaming or
+      provoking.
+    ",
+          },
+          {
+            "description": "
+      Red coloration in a
+      piece of opal.
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+    ],
+    "phonetic": "/ˈfaɪ.ə/",
+    "word": "fire",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      (transitive) To set (something, often a building)
+      on fire.
+      ",
+          },
+          {
+            "description": "
+      (transitive) To heat as with fire,
+      but without setting on fire,
+      as ceramic, metal objects,
+      etc.
+      
+        
+          
+            If you fire the pottery at too high a temperature, it may
+              crack.
+          
+        
+        
+          
+            They fire the wood to make it easier to put a point on the
+              end.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive) To drive away by setting a
+      fire.
+      ",
+          },
+          {
+            "description": "
+      (transitive) To
+      terminate the
+      employment contract of
+      (an employee), especially
+      for cause (such as
+      misconduct or
+      poor
+      performance).
+      
+        
+          Antonym:
+            hire
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive, by extension) To terminate a
+      contract with a
+      client; to
+      drop a client.
+      ",
+          },
+          {
+            "description": "
+      (transitive) To
+      shoot (a
+      gun,
+      rocket/missile, or analogous device).
+      
+        
+          
+            We will fire our guns at the enemy.
+          
+        
+        
+          
+            The jet fired a salvo of rockets at the truck convoy.
+          
+        
+        
+          
+            He fired his radar gun at passing cars.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (intransitive) To
+      shoot a
+      gun,
+      cannon, or similar
+      weapon.
+      
+        
+          Synonyms:
+            open fire,
+            shoot
+        
+        
+          
+            Don't fire until you see the whites of their eyes.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (astronautics) To operate a
+      rocket
+      engine to produce
+      thrust.
+      
+        
+          
+            The RCS thrusters fired several times to stabilize the
+              tumbling spacecraft.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive, mining) To
+      set off an
+      explosive in a
+      mine.
+      ",
+          },
+          {
+            "description": "
+      (transitive, sports) To
+      shoot; to attempt to
+      score a
+      goal.
+      ",
+          },
+          {
+            "description": "
+      (intransitive, physiology) To cause an
+      action potential
+      in a cell.
+      
+        
+          
+            When a neuron fires, it transmits information.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive) To
+      forcibly
+      direct (something).
+      
+        
+          
+            He answered the questions the reporters fired at him.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive,
+        intransitive, computer sciences, software
+        engineering) To
+      initiate an
+      event (by means of an
+      event handler).
+      
+        
+          
+            The event handler should only fire after all web page
+              content has finished loading.
+          
+        
+        
+          
+            The queue fires a job whenever the thread pool is ready to
+              handle it.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive) To
+      inflame; to
+      irritate, as the passions.
+      
+        
+          
+            to fire the soul with anger, pride, or revenge
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (intransitive, dated) To be
+      irritated or
+      inflamed with
+      passion.
+      ",
+          },
+          {
+            "description": "
+      To animate; to give
+      life or
+      spirit to.
+      
+        
+          
+            to fire the genius of a young man
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      To feed or
+      serve the
+      fire of.
+      
+        
+          
+            to fire a boiler
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive) To
+      light up as if by
+      fire; to
+      illuminate.
+      ",
+          },
+          {
+            "description": "
+      (transitive, farriery) To
+      cauterize.
+    ",
+          },
+          {
+            "description": "
+      (intransitive, dated) To
+      catch fire; to be
+      kindled.
+    ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+    ],
+    "phonetic": "/ˈfaɪ.ə/",
+    "word": "fire",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      (slang)
+      Amazing;
+      excellent.
+      
+        
+          
+            That shit is fire, yo!
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "adjective",
+      },
+    ],
+    "phonetic": "/ˈfaɪ.ə/",
+    "word": "fire",
+  },
+]
+`;
+
 exports[`parses a page of read 1`] = `
 [
   {

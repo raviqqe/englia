@@ -3,7 +3,7 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
-import { IMeaningDefinition, IWordDefinition } from "@/domain";
+import { IMeaningDefinition, IWordDefinition, normalizeText } from "@/domain";
 
 const englishId = "English";
 
@@ -201,7 +201,9 @@ const getDefinition = (node: ChildNode): IMeaningDefinition | null => {
     element = element.next;
   }
 
-  return { description: domutils.textContent(node) };
+  const description = normalizeText(domutils.textContent(node));
+
+  return description ? { description } : null;
 };
 
 const segmentNodes = (
