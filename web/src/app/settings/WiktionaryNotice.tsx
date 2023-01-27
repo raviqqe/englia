@@ -1,17 +1,13 @@
-import Link from "next/link";
+import { ExternalLink } from "./ExternalLink";
 
 export const WiktionaryNotice = () => (
   <div>
     Powered by open data at{" "}
-    <Link href="https://en.wiktionary.org/" target="_blank">
-      Wiktionary
-    </Link>{" "}
+    <ExternalLink href="https://en.wiktionary.org/">Wiktionary</ExternalLink>{" "}
     licensed under{" "}
-    <Link
-      href="https://creativecommons.org/licenses/by-sa/3.0/"
-      target="_blank"
-    >
+    <ExternalLink href="https://creativecommons.org/licenses/by-sa/3.0/">
       CC BY-SA 3.0
-    </Link>
+    </ExternalLink>
+    .
   </div>
 );
