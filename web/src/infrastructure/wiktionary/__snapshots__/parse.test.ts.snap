@@ -1,0 +1,589 @@
+// Vitest Snapshot v1
+
+exports[`parses a page of apple 1`] = `
+[
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      A common,
+      round
+      fruit produced by the
+      tree
+      Malus domestica, cultivated in
+      temperate climates.
+      [from 9th c.]
+      ",
+          },
+          {
+            "description": "
+      Any fruit or
+      vegetable, or any other
+      thing produced by a plant such as
+      a gall or
+      cone, especially if produced by a
+      tree and similar to the fruit of
+      Malus domestica; also (with qualifying words) used to form the names of specific fruits
+      such as
+      custard apple,
+      rose apple,
+      thorn apple
+      etc. [from 9th c.]
+      ",
+          },
+          {
+            "description": "
+      Something which resembles the fruit of
+      Malus domestica, such as a globe,
+      ball, or
+      breast.
+      ",
+          },
+          {
+            "description": "
+      (Christianity) The
+      fruit of the
+      Tree of Knowledge, eaten by
+      Adam and Eve
+      according to
+      post-Biblical
+      Christian tradition; the
+      forbidden fruit. [from 11th c.]
+      ",
+          },
+          {
+            "description": "
+      A tree of the genus
+      Malus, especially one cultivated for its edible fruit; the
+      apple tree.
+      [from 15th c.]
+      ",
+          },
+          {
+            "description": "
+      The wood of the
+      apple tree.
+      [from 19th c.]
+    ",
+          },
+          {
+            "description": "
+      (in the
+        plural, Cockney rhyming slang) Short for
+      apples and pears, slang for stairs.
+      [from 20th c.]
+    ",
+          },
+          {
+            "description": "
+      (derogatory, ethnic
+        slur) A
+      Native American
+      or red-skinned person who acts and/or thinks like a
+      white (Caucasian) person.
+      ",
+          },
+          {
+            "description": "
+      (ice hockey, slang) An
+      assist.
+    ",
+          },
+          {
+            "description": "
+      (slang) A
+      CB radio
+      enthusiast.
+      ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      (transitive,
+        intransitive) To make or become apple-like.
+      ",
+          },
+          {
+            "description": "
+      (obsolete) To form buds, bulbs, or fruit.
+      ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      Alternative form of
+        appel
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+    ],
+    "phonetic": "/ˈæp.əl/",
+    "word": "apple",
+  },
+]
+`;
+
+exports[`parses a page of sound 1`] = `
+[
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      Healthy.
+      
+        
+          
+            He was safe and sound.
+          
+        
+        
+          
+            In horse management a sound horse is one with no health
+              problems that might affect its suitability for its intended
+              work.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      Complete,
+      solid, or
+      secure.
+      
+        
+          
+            Fred assured me the floorboards were sound.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (mathematics, logic) Having the property of
+      soundness.
+      
+        
+          Hypernym:
+            valid
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (Britain, Ireland, slang)
+      Good;
+      acceptable;
+      decent.
+      
+        
+          
+            How are you? —I'm sound.
+          
+        
+        
+          
+            That's a sound track you're playing.
+          
+        
+        
+          
+            See that man over there? He's sound. You should get to
+              know him.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (of sleep)
+      Quiet and
+      deep.
+      
+        
+          
+            Sound asleep
+              means sleeping peacefully, and often deeply.
+          
+        
+        
+          
+            Her sleep was sound.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      Heavy; laid on with
+      force.
+      
+        
+          
+            a sound beating
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      Founded in law; legal; valid; not defective.
+      
+        
+          
+            a sound title to land
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "adjective",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      Soundly.
+      ",
+          },
+        ],
+        "partOfSpeech": "adverb",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      (Britain, Ireland, slang) Yes;
+      used to show agreement or understanding, generally without much
+        enthusiasm.
+      
+        
+          
+            I found my jacket. — Sound.
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "interjection",
+      },
+    ],
+    "phonetic": "/saʊnd/",
+    "word": "sound",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      A sensation
+      perceived by the
+      ear caused by the
+      vibration of
+      air or some other
+      medium.
+      
+        
+          
+            He turned when he heard the sound of footsteps
+              behind him. 
+              Nobody made a sound.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      A vibration capable of
+      causing such sensations.
+      ",
+          },
+          {
+            "description": "
+      (music) A
+      distinctive
+      style and
+      sonority of a
+      particular
+      musician,
+      orchestra, &.
+      ",
+          },
+          {
+            "description": "
+      Noise without meaning; empty noise.
+      ",
+          },
+          {
+            "description": "
+      Earshot, distance within which a certain noise may be heard.
+      
+        
+          
+            Stay within the sound of my voice.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (phonetics) A
+      segment as a part of spoken
+      language, the smallest unit of spoken language, a
+      speech sound.
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      (intransitive) To produce a sound.
+      
+        
+          
+            When the horn sounds, take cover.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (copulative) To convey an impression by one's sound.
+      
+        
+          
+            He sounded good when we last spoke.
+          
+        
+        
+          
+            That story sounds like a pack of lies!
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (intransitive) To be conveyed in sound; to be spread or
+      published; to convey intelligence by sound.
+      ",
+          },
+          {
+            "description": "
+      (intransitive, obsolete) To
+      resound.
+    ",
+          },
+          {
+            "description": "
+      (intransitive, law, often with in) To
+      arise or to be recognizable as
+      arising in or from a particular area of law, or as likely to result in a
+      particular kind of legal remedy.
+      ",
+          },
+          {
+            "description": "
+      (transitive) To cause to produce a sound.
+      
+        
+          
+            Sound the alarm!
+          
+        
+        
+          
+            He sounds the instrument.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive, phonetics, of a vowel or consonant) To pronounce.
+      
+        
+          
+            The \\"e\\" in \\"house\\" isn't sounded.
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+    ],
+    "phonetic": "/saʊnd/",
+    "word": "sound",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      (geography) A long narrow
+      inlet, or a
+      strait between the mainland and
+      an island; also, a strait connecting two seas, or connecting a sea or lake
+      with the ocean.
+      
+        
+          
+            Puget Sound;
+              Owen Sound;
+              Long Island Sound
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      The air bladder of a
+      fish.
+      
+        
+          
+            Cod sounds are an esteemed article of food.
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+    ],
+    "phonetic": "/saʊnd/",
+    "word": "sound",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      (intransitive)
+      Dive downwards, used of a
+      whale.
+      
+        
+          
+            The whale sounded and eight hundred feet of heavy line
+              streaked out of the line tub before he ended his dive.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      To ascertain, or try to ascertain, the thoughts, motives, and purposes of
+      (a person); to examine; to try; to test; to probe.
+      
+        
+          
+            When I sounded him, he appeared to favor the proposed
+              deal.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      Test; ascertain the depth of water
+      with a sounding line or other device.
+      
+        
+          
+            Mariners on sailing ships would sound the depth of the
+              water with a weighted rope.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (medicine) To
+      examine with the instrument
+      called a sound or sonde, or by
+      auscultation or
+      percussion.
+      
+        
+          
+            to sound a patient, or the bladder or urethra
+          
+        
+      
+    ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      A long, thin probe for
+      sounding or dilating body
+      cavities or canals such as the urethra; a
+      sonde.
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      (music)
+      sound
+      (distinctive style and sonority)
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+    ],
+    "phonetic": "/saʊnd/",
+    "word": "sound",
+  },
+]
+`;
