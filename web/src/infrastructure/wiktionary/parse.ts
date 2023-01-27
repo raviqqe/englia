@@ -1,0 +1,261 @@
+import * as cssSelect from "css-select";
+import { ChildNode, Element } from "domhandler";
+import * as domutils from "domutils";
+import { ElementType, parseDocument } from "htmlparser2";
+import { compact } from "lodash";
+import { IMeaningDefinition, IWordDefinition, normalizeText } from "@/domain";
+
+const englishId = "English";
+
+interface IRange {
+  start: ChildNode;
+  end: ChildNode | null; // exclusive
+}
+
+export const parse = (html: string): IWordDefinition[] => {
+  const node = parseDocument(html).firstChild;
+
+  if (!isElement(node) || !node.firstChild) {
+    return [];
+  }
+
+  const range = parseLanguages({ end: null, start: node.firstChild })[
+    englishId
+  ];
+  const defaultPronunciation = getPronunciation(range);
+
+  return compact(
+    parseEtymologies(range).map((range) =>
+      parseEtymology(range, defaultPronunciation)
+    )
+  );
+};
+
+const parseLanguages = (range: IRange): Record<string, IRange> => {
+  const ranges = segmentNodes(
+    range,
+    (node) => hasTag(node, "h2") && cssSelect.selectOne(`span[id]`, node)
+  );
+
+  return Object.fromEntries(
+    compact(
+      ranges.map((range): [string, IRange] | null => {
+        const node = cssSelect.selectOne(`span[id]`, range.start);
+
+        if (!isElement(node)) {
+          return null;
+        }
+
+        const id = domutils.getAttributeValue(node, "id");
+
+        if (!id) {
+          return null;
+        }
+
+        return [id, range];
+      })
+    )
+  );
+};
+
+const parseEtymologies = (range: IRange): IRange[] =>
+  segmentNodes(range, isEtymology);
+
+const isEtymology = (node: ChildNode) =>
+  hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
+
+const parseEtymology = (
+  range: IRange,
+  defaultPronunciation: string | null
+): IWordDefinition | null => {
+  const node = parseUntil(range, (node) => !isEtymology(node));
+
+  if (!node) {
+    return null;
+  }
+
+  range = { ...range, start: node };
+
+  const word = getWord(range);
+
+  if (!word) {
+    return null;
+  }
+
+  return {
+    meanings: compact(
+      parsePartsOfSpeech(range).map((range) => {
+        const partOfSpeech = getPartOfSpeech(range);
+        const definitions = compact(
+          parseDefinitions(range).map((node) => getDefinition(node))
+        );
+
+        return partOfSpeech && definitions.length
+          ? {
+              definitions,
+              partOfSpeech,
+            }
+          : null;
+      })
+    ),
+    phonetic: getPronunciation(range) ?? defaultPronunciation,
+    word,
+  };
+};
+
+const getWord = (range: IRange): string | null => {
+  let node = parseUntil(
+    range,
+    (node) => hasTag(node, "p") && getWordNode(node)
+  );
+
+  if (!node) {
+    return null;
+  }
+
+  node = getWordNode(node);
+
+  return node ? domutils.textContent(node) : null;
+};
+
+const getPronunciation = (range: IRange): string | null => {
+  let node = parseUntil(
+    range,
+    (node) =>
+      hasAnyTag(node, ["h3", "h4"]) &&
+      cssSelect.selectOne(`span[id="Pronunciation"]`, node)
+  );
+
+  if (!node) {
+    return null;
+  }
+
+  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ul"));
+  node = cssSelect.selectOne(`span[class="IPA"]`, node);
+
+  return node ? domutils.textContent(node) : null;
+};
+
+const parsePartsOfSpeech = (range: IRange): IRange[] =>
+  segmentNodes(range, (node) => {
+    if (!hasAnyTag(node, ["h3", "h4"])) {
+      return false;
+    }
+
+    const sibling = parseUntil({ ...range, start: node }, (node) =>
+      hasTag(node, "p")
+    );
+
+    return sibling && getWordNode(sibling);
+  });
+
+const getPartOfSpeech = (range: IRange): string | null => {
+  let node = parseUntil(range, getPartOfSpeechNode);
+
+  if (!node) {
+    return null;
+  }
+
+  node = getPartOfSpeechNode(node);
+
+  if (!node) {
+    return null;
+  }
+
+  return domutils.textContent(node).toLowerCase();
+};
+
+const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
+  cssSelect.selectOne(`span[class="mw-headline"]`, node);
+
+const parseDefinitions = (range: IRange): ChildNode[] => {
+  let node = parseUntil(
+    range,
+    (node) => hasTag(node, "p") && getWordNode(node)
+  );
+
+  if (!node) {
+    return [];
+  }
+
+  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ol"));
+
+  return isElement(node)
+    ? node.children.filter((node) => hasTag(node, "li"))
+    : [];
+};
+
+const getDefinition = (node: ChildNode): IMeaningDefinition | null => {
+  if (!isElement(node) || !hasTag(node, "li")) {
+    return null;
+  }
+
+  let element =
+    node.children.find(
+      (node) =>
+        node.type === ElementType.Tag && ["ol", "ul"].includes(node.tagName)
+    ) ?? null;
+
+  while (element) {
+    domutils.removeElement(element);
+    element = element.next;
+  }
+
+  const description = normalizeText(domutils.textContent(node));
+
+  return description ? { description } : null;
+};
+
+const segmentNodes = (
+  range: IRange,
+  test: (node: ChildNode) => unknown
+): IRange[] => {
+  const ranges = [];
+  let node: ChildNode | null = range.start;
+
+  while (node && node !== range.end && !test(node)) {
+    node = node.next;
+  }
+
+  while (node && node !== range.end) {
+    const start = node;
+    node = node.next;
+
+    while (node && node !== range.end && !test(node)) {
+      node = node.next;
+    }
+
+    ranges.push({ end: node, start });
+  }
+
+  return ranges;
+};
+
+const getWordNode = (node: ChildNode): ChildNode | null =>
+  cssSelect.selectOne(`strong[class~="headword"]`, node);
+
+const parseUntil = (
+  range: IRange,
+  test: (node: ChildNode) => unknown
+): ChildNode | null => {
+  let node: ChildNode | null = range.start;
+
+  while (node && node !== range.end) {
+    if (test(node)) {
+      return node;
+    }
+
+    node = node.next;
+  }
+
+  return null;
+};
+
+const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
+  node.type === ElementType.Tag && tags.includes(node.tagName);
+
+const hasTag = (node: ChildNode, tag: string): boolean =>
+  hasAnyTag(node, [tag]);
+
+const isElement = (node: ChildNode | null): node is Element =>
+  node?.type === ElementType.Tag;
