@@ -1,7 +1,7 @@
-import { IMeaning } from "./meaning";
+import { IPartOfSpeech } from "./part-of-speech";
 
 export interface IWordDefinition {
   word: string;
-  phonetic: string | null;
-  meanings: IMeaning[];
+  pronunciation: string | null;
+  partsOfSpeech: IPartOfSpeech[];
 }

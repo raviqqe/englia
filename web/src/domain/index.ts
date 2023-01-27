@@ -1,4 +1,4 @@
-export * from "./meaning-definition";
-export * from "./meaning";
-export * from "./word-definition";
 export * from "./normalization";
+export * from "./part-of-speech";
+export * from "./part-of-speech-definition";
+export * from "./word-definition";

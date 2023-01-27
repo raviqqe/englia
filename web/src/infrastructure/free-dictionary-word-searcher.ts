@@ -26,13 +26,13 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
     return response.status === 200
       ? ((await response.json()) as IFreeDictionaryApiWord[]).map(
           (definition) => ({
-            meanings: definition.meanings.map((meaning) => ({
+            partsOfSpeech: definition.meanings.map((meaning) => ({
               definitions: meaning.definitions.map((definition) => ({
                 description: definition.definition,
               })),
               partOfSpeech: meaning.partOfSpeech,
             })),
-            phonetic: definition.phonetic ?? null,
+            pronunciation: definition.phonetic ?? null,
             word: definition.word,
           })
         )
