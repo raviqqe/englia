@@ -59,11 +59,7 @@ const parseLanguages = (range: IRange): Record<string, IRange> => {
 };
 
 const parseEtymologies = (range: IRange): IRange[] =>
-  segmentNodes(
-    range,
-    (node) =>
-      hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node)
-  );
+  segmentNodes(range, isEtymology);
 
 const isEtymology = (node: ChildNode) =>
   hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
@@ -112,11 +108,7 @@ const getWord = (range: IRange): string | null => {
 
   node = getWordNode(node);
 
-  if (!node) {
-    return null;
-  }
-
-  return domutils.textContent(node);
+  return node ? domutils.textContent(node) : null;
 };
 
 const getPronunciation = (range: IRange): string | null => {
@@ -134,11 +126,7 @@ const getPronunciation = (range: IRange): string | null => {
   node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ul"));
   node = cssSelect.selectOne(`span[class="IPA"]`, node);
 
-  if (!node) {
-    return null;
-  }
-
-  return domutils.textContent(node);
+  return node ? domutils.textContent(node) : null;
 };
 
 const parsePartsOfSpeech = (range: IRange): IRange[] =>
