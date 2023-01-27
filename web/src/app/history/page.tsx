@@ -4,13 +4,18 @@ import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useSearchHistory } from "../hooks";
 import styles from "./page.module.scss";
+import { Roboto_Slab } from "@next/font/google";
+
+const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
 
 export default (): JSX.Element => {
   const { words } = useSearchHistory();
 
   return (
     <main className={styles.container}>
-      <h1 className={styles.title}>Search History</h1>
+      <h1 className={[styles.title, robotoSlab.className].join(" ")}>
+        Search History
+      </h1>
       {words.length ? (
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
