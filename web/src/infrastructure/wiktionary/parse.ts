@@ -3,7 +3,7 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import * as cssSelect from "css-select";
-import { zip } from "lodash";
+import { compact, zip } from "lodash";
 
 const englishId = "English";
 
@@ -23,8 +23,19 @@ export const parse = (html: string): IWordDefinition[] => {
   const range = ranges[englishId];
   const defaultPronunciation = getPronunciation(range);
 
-  return parseEtymologies(range).map((range) =>
-    parseEtymology(range, defaultPronunciation)
+  console.log(
+    parseEtymologies(range).map(
+      (range) =>
+        domutils.textContent(range.start) +
+        " " +
+        (range.end && domutils.textContent(range.end))
+    )
+  );
+
+  return compact(
+    parseEtymologies(range).map((range) =>
+      parseEtymology(range, defaultPronunciation)
+    )
   );
 };
 
@@ -57,27 +68,51 @@ const parseEtymologies = (range: IRange): IRange[] => {
   );
 };
 
+const isEtymology = (node: ChildNode) =>
+  hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
+
 const parseEtymology = (
   range: IRange,
   commonPronunciation: string | null
-): IWordDefinition => {
+): IWordDefinition | null => {
+  const node = parseUntil(range, (node) => !isEtymology(node));
+
+  if (!node) {
+    return null;
+  }
+
+  range = { start: node, end: range.end };
+
+  const word = getWord(range);
+
+  if (!word) {
+    return null;
+  }
+
   return {
-    meanings: parsePartOfSpeeches(range).map((range) => ({
-      definitions: parseDefinitions(range).map((node) => ({
-        description: getDefinition(node),
-      })),
-      partOfSpeech: getPartOfSpeech(range),
-    })),
+    meanings: parsePartOfSpeeches(range)
+      .map((range) => ({
+        definitions: parseDefinitions(range).map((node) => ({
+          description: getDefinition(node),
+        })),
+        partOfSpeech: getPartOfSpeech(range),
+      }))
+      .filter((meaning) => meaning.definitions.length),
     phonetic: getPronunciation(range) ?? commonPronunciation,
-    word: getWord(range),
+    word,
   };
 };
 
-const getWord = (range: IRange): string => {
+const getWord = (range: IRange): string | null => {
   let node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
+
+  if (!node) {
+    return null;
+  }
+
   node = getWordNode(node);
 
   if (!node) {
@@ -118,7 +153,7 @@ const parsePartOfSpeeches = (range: IRange): IRange[] => {
     }
 
     const sibling = parseUntil({ start: node, end: range.end }, (node) =>
-      hasTag("p")
+      hasTag(node, "p")
     );
 
     return sibling && getWordNode(sibling);
@@ -189,7 +224,7 @@ const segmentNodes = (
   const ranges = [];
   let node: ChildNode | null = range.start;
 
-  while (node && !test(node)) {
+  while (node && node !== range.end && !test(node)) {
     node = node.next;
   }
 
@@ -197,7 +232,7 @@ const segmentNodes = (
     const start = node;
     node = node.next;
 
-    while (node && !test(node)) {
+    while (node && node !== range.end && !test(node)) {
       node = node.next;
     }
 
