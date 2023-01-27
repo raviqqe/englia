@@ -19,8 +19,9 @@ export const parse = (html: string): IWordDefinition[] => {
     return [];
   }
 
-  const ranges = parseLanguages({ end: null, start: node.firstChild });
-  const range = ranges[englishId];
+  const range = parseLanguages({ end: null, start: node.firstChild })[
+    englishId
+  ];
   const defaultPronunciation = getPronunciation(range);
 
   return compact(
