@@ -1,9 +1,8 @@
 import styles from "./page.module.scss";
+import { WiktionaryNotice } from "./WiktionaryNotice";
 
 export default (): JSX.Element => (
   <div className={styles.container}>
-    This feature is work in progress...
-    <br />
-    Hope to see you soon!
+    <WiktionaryNotice />
   </div>
 );
