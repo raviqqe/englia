@@ -117,17 +117,6 @@ exports[`parses a page of apple 1`] = `
         ],
         "partOfSpeech": "verb",
       },
-      {
-        "definitions": [
-          {
-            "description": "
-      Alternative form of
-        appel
-    ",
-          },
-        ],
-        "partOfSpeech": "noun",
-      },
     ],
     "phonetic": "/ˈæp.əl/",
     "word": "apple",
@@ -564,18 +553,6 @@ exports[`parses a page of sound 1`] = `
       sounding or dilating body
       cavities or canals such as the urethra; a
       sonde.
-    ",
-          },
-        ],
-        "partOfSpeech": "noun",
-      },
-      {
-        "definitions": [
-          {
-            "description": "
-      (music)
-      sound
-      (distinctive style and sonority)
     ",
           },
         ],
