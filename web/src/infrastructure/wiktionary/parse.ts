@@ -201,7 +201,7 @@ const getDefinition = (node: ChildNode): IMeaningDefinition | null => {
     element = element.next;
   }
 
-  const description = domutils.textContent(node);
+  const description = normalizeText(domutils.textContent(node));
 
   return description ? { description } : null;
 };
