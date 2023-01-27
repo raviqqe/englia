@@ -66,7 +66,7 @@ const isEtymology = (node: ChildNode) =>
 
 const parseEtymology = (
   range: IRange,
-  commonPronunciation: string | null
+  defaultPronunciation: string | null
 ): IWordDefinition | null => {
   const node = parseUntil(range, (node) => !isEtymology(node));
 
@@ -91,7 +91,7 @@ const parseEtymology = (
         partOfSpeech: getPartOfSpeech(range),
       }))
       .filter((meaning) => meaning.definitions.length),
-    phonetic: getPronunciation(range) ?? commonPronunciation,
+    phonetic: getPronunciation(range) ?? defaultPronunciation,
     word,
   };
 };
