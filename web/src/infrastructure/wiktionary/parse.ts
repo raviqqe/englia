@@ -3,7 +3,11 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
-import { IMeaningDefinition, IWordDefinition, normalizeText } from "@/domain";
+import {
+  IPartOfSpeechDefinition,
+  IWordDefinition,
+  normalizeText,
+} from "@/domain";
 
 const englishId = "English";
 
@@ -83,7 +87,7 @@ const parseEtymology = (
   }
 
   return {
-    meanings: compact(
+    partsOfSpeech: compact(
       parsePartsOfSpeech(range).map((range) => {
         const partOfSpeech = getPartOfSpeech(range);
         const definitions = compact(
@@ -98,7 +102,7 @@ const parseEtymology = (
           : null;
       })
     ),
-    phonetic: getPronunciation(range) ?? defaultPronunciation,
+    pronunciation: getPronunciation(range) ?? defaultPronunciation,
     word,
   };
 };
@@ -185,7 +189,7 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     : [];
 };
 
-const getDefinition = (node: ChildNode): IMeaningDefinition | null => {
+const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   if (!isElement(node) || !hasTag(node, "li")) {
     return null;
   }

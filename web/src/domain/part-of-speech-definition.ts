@@ -1,4 +1,4 @@
 // TODO Add examples.
-export interface IMeaningDefinition {
+export interface IPartOfSpeechDefinition {
   description: string;
 }

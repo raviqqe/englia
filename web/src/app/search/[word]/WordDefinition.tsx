@@ -13,11 +13,11 @@ export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
       {definition.word}
       {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
     </h1>
-    {definition.phonetic && (
-      <div className={styles.phonetic}>{definition.phonetic}</div>
+    {definition.pronunciation && (
+      <div className={styles.phonetic}>{definition.pronunciation}</div>
     )}
     <ul className={styles.meaningList}>
-      {definition.meanings.map(({ partOfSpeech, definitions }) => (
+      {definition.partsOfSpeech.map(({ partOfSpeech, definitions }) => (
         <li key={partOfSpeech}>
           <h2>{partOfSpeech}</h2>
           <ol>

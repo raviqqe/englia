@@ -3,7 +3,7 @@
 exports[`parses a page of apple 1`] = `
 [
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -51,7 +51,7 @@ exports[`parses a page of apple 1`] = `
         "partOfSpeech": "verb",
       },
     ],
-    "phonetic": "/ˈæp.əl/",
+    "pronunciation": "/ˈæp.əl/",
     "word": "apple",
   },
 ]
@@ -60,7 +60,7 @@ exports[`parses a page of apple 1`] = `
 exports[`parses a page of fire 1`] = `
 [
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -109,11 +109,11 @@ exports[`parses a page of fire 1`] = `
         "partOfSpeech": "noun",
       },
     ],
-    "phonetic": "/ˈfaɪ.ə/",
+    "pronunciation": "/ˈfaɪ.ə/",
     "word": "fire",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -180,11 +180,11 @@ exports[`parses a page of fire 1`] = `
         "partOfSpeech": "verb",
       },
     ],
-    "phonetic": "/ˈfaɪ.ə/",
+    "pronunciation": "/ˈfaɪ.ə/",
     "word": "fire",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -194,7 +194,7 @@ exports[`parses a page of fire 1`] = `
         "partOfSpeech": "adjective",
       },
     ],
-    "phonetic": "/ˈfaɪ.ə/",
+    "pronunciation": "/ˈfaɪ.ə/",
     "word": "fire",
   },
 ]
@@ -203,7 +203,7 @@ exports[`parses a page of fire 1`] = `
 exports[`parses a page of read 1`] = `
 [
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -284,11 +284,11 @@ exports[`parses a page of read 1`] = `
         "partOfSpeech": "noun",
       },
     ],
-    "phonetic": "/ɹid/",
+    "pronunciation": "/ɹid/",
     "word": "read",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -298,7 +298,7 @@ exports[`parses a page of read 1`] = `
         "partOfSpeech": "verb",
       },
     ],
-    "phonetic": "/ɹid/",
+    "pronunciation": "/ɹid/",
     "word": "read",
   },
 ]
@@ -307,7 +307,7 @@ exports[`parses a page of read 1`] = `
 exports[`parses a page of sound 1`] = `
 [
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -351,11 +351,11 @@ exports[`parses a page of sound 1`] = `
         "partOfSpeech": "interjection",
       },
     ],
-    "phonetic": "/saʊnd/",
+    "pronunciation": "/saʊnd/",
     "word": "sound",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -406,11 +406,11 @@ exports[`parses a page of sound 1`] = `
         "partOfSpeech": "verb",
       },
     ],
-    "phonetic": "/saʊnd/",
+    "pronunciation": "/saʊnd/",
     "word": "sound",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -423,11 +423,11 @@ exports[`parses a page of sound 1`] = `
         "partOfSpeech": "noun",
       },
     ],
-    "phonetic": "/saʊnd/",
+    "pronunciation": "/saʊnd/",
     "word": "sound",
   },
   {
-    "meanings": [
+    "partsOfSpeech": [
       {
         "definitions": [
           {
@@ -454,7 +454,7 @@ exports[`parses a page of sound 1`] = `
         "partOfSpeech": "noun",
       },
     ],
-    "phonetic": "/saʊnd/",
+    "pronunciation": "/saʊnd/",
     "word": "sound",
   },
 ]
