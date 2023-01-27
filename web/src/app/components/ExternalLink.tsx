@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { ReactNode } from "react";
-import styles from "./ExternalLink.module.scss";
+import { Link } from "./Link";
 
 interface IProps {
   href: string;
@@ -8,5 +7,5 @@ interface IProps {
 }
 
 export const ExternalLink = (props: IProps): JSX.Element => (
-  <Link className={styles.link} target="_blank" {...props} />
+  <Link target="_blank" {...props} />
 );
