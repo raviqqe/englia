@@ -83,14 +83,21 @@ const parseEtymology = (
   }
 
   return {
-    meanings: parsePartsOfSpeech(range)
-      .map((range) => ({
-        definitions: parseDefinitions(range).map((node) => ({
+    meanings: compact(
+      parsePartsOfSpeech(range).map((range) => {
+        const partOfSpeech = getPartOfSpeech(range);
+        const definitions = parseDefinitions(range).map((node) => ({
           description: getDefinition(node),
-        })),
-        partOfSpeech: getPartOfSpeech(range),
-      }))
-      .filter((meaning) => meaning.definitions.length),
+        }));
+
+        return partOfSpeech && definitions.length
+          ? {
+              definitions,
+              partOfSpeech,
+            }
+          : null;
+      })
+    ),
     phonetic: getPronunciation(range) ?? defaultPronunciation,
     word,
   };
@@ -142,17 +149,17 @@ const parsePartsOfSpeech = (range: IRange): IRange[] =>
     return sibling && getWordNode(sibling);
   });
 
-const getPartOfSpeech = (range: IRange): string => {
+const getPartOfSpeech = (range: IRange): string | null => {
   let node = parseUntil(range, getPartOfSpeechNode);
 
   if (!node) {
-    throw new Error("Part of speech not defined");
+    return null;
   }
 
   node = getPartOfSpeechNode(node);
 
   if (!node) {
-    throw new Error("Part of speech not defined");
+    return null;
   }
 
   return domutils.textContent(node).toLowerCase();
