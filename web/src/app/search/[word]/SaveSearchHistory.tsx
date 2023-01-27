@@ -1,3 +1,5 @@
+"use client";
+
 import { useSearchHistory } from "@/app/hooks";
 import { useEffectOnce } from "react-use";
 
