@@ -86,7 +86,7 @@ const parseEtymology = (
   }
 
   return {
-    meanings: parsePartOfSpeeches(range)
+    meanings: parsePartsOfSpeech(range)
       .map((range) => ({
         definitions: parseDefinitions(range).map((node) => ({
           description: getDefinition(node),
@@ -140,7 +140,7 @@ const getPronunciation = (range: IRange): string | null => {
   return domutils.textContent(node);
 };
 
-const parsePartOfSpeeches = (range: IRange): IRange[] =>
+const parsePartsOfSpeech = (range: IRange): IRange[] =>
   segmentNodes(range, (node) => {
     if (!hasTag(node, ["h3", "h4"])) {
       return false;
