@@ -227,7 +227,7 @@ const segmentNodes = (
       node = node.next;
     }
 
-    ranges.push({ start, end: node });
+    ranges.push({ end: node, start });
   }
 
   return ranges;
