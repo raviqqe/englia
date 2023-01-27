@@ -23,15 +23,6 @@ export const parse = (html: string): IWordDefinition[] => {
   const range = ranges[englishId];
   const defaultPronunciation = getPronunciation(range);
 
-  console.log(
-    parseEtymologies(range).map(
-      (range) =>
-        domutils.textContent(range.start) +
-        " " +
-        (range.end && domutils.textContent(range.end))
-    )
-  );
-
   return compact(
     parseEtymologies(range).map((range) =>
       parseEtymology(range, defaultPronunciation)
