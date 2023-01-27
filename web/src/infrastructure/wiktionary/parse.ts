@@ -1,9 +1,9 @@
-import { IWordDefinition } from "@/domain";
-import { ElementType, parseDocument } from "htmlparser2";
+import * as cssSelect from "css-select";
 import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
-import * as cssSelect from "css-select";
-import { compact, zip } from "lodash";
+import { ElementType, parseDocument } from "htmlparser2";
+import { compact } from "lodash";
+import { IWordDefinition } from "@/domain";
 
 const englishId = "English";
 
@@ -19,7 +19,7 @@ export const parse = (html: string): IWordDefinition[] => {
     return [];
   }
 
-  const ranges = parseLanguages({ start: node.firstChild, end: null });
+  const ranges = parseLanguages({ end: null, start: node.firstChild });
   const range = ranges[englishId];
   const defaultPronunciation = getPronunciation(range);
 
@@ -37,27 +37,32 @@ const parseLanguages = (range: IRange): Record<string, IRange> => {
   );
 
   return Object.fromEntries(
-    ranges
-      .map((range) => {
+    compact(
+      ranges.map((range): [string, IRange] | null => {
         const node = cssSelect.selectOne(`span[id]`, range.start);
 
         if (!isElement(node)) {
-          throw new Error("Language node not defined");
+          return null;
         }
 
-        return [domutils.getAttributeValue(node, "id"), range];
+        const id = domutils.getAttributeValue(node, "id");
+
+        if (!id) {
+          return null;
+        }
+
+        return [id, range];
       })
-      .filter(Boolean)
+    )
   );
 };
 
-const parseEtymologies = (range: IRange): IRange[] => {
-  return segmentNodes(
+const parseEtymologies = (range: IRange): IRange[] =>
+  segmentNodes(
     range,
     (node) =>
       hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node)
   );
-};
 
 const isEtymology = (node: ChildNode) =>
   hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
@@ -72,7 +77,7 @@ const parseEtymology = (
     return null;
   }
 
-  range = { start: node, end: range.end };
+  range = { ...range, start: node };
 
   const word = getWord(range);
 
@@ -107,7 +112,7 @@ const getWord = (range: IRange): string | null => {
   node = getWordNode(node);
 
   if (!node) {
-    throw new Error("Word not defined");
+    return null;
   }
 
   return domutils.textContent(node);
@@ -125,9 +130,7 @@ const getPronunciation = (range: IRange): string | null => {
     return null;
   }
 
-  node = parseUntil({ start: node, end: range.end }, (node) =>
-    hasTag(node, "ul")
-  );
+  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ul"));
   node = cssSelect.selectOne(`span[class="IPA"]`, node);
 
   if (!node) {
@@ -137,19 +140,18 @@ const getPronunciation = (range: IRange): string | null => {
   return domutils.textContent(node);
 };
 
-const parsePartOfSpeeches = (range: IRange): IRange[] => {
-  return segmentNodes(range, (node) => {
+const parsePartOfSpeeches = (range: IRange): IRange[] =>
+  segmentNodes(range, (node) => {
     if (!hasTag(node, ["h3", "h4"])) {
       return false;
     }
 
-    const sibling = parseUntil({ start: node, end: range.end }, (node) =>
+    const sibling = parseUntil({ ...range, start: node }, (node) =>
       hasTag(node, "p")
     );
 
     return sibling && getWordNode(sibling);
   });
-};
 
 const getPartOfSpeech = (range: IRange): string => {
   let node = parseUntil(range, getPartOfSpeechNode);
@@ -180,9 +182,7 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     return [];
   }
 
-  node = parseUntil({ start: node, end: range.end }, (node) =>
-    hasTag(node, "ol")
-  );
+  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ol"));
 
   return isElement(node)
     ? node.children.filter((node) => hasTag(node, "li"))
@@ -233,9 +233,8 @@ const segmentNodes = (
   return ranges;
 };
 
-const getWordNode = (node: ChildNode): ChildNode | null => {
-  return cssSelect.selectOne(`strong[class~="headword"]`, node);
-};
+const getWordNode = (node: ChildNode): ChildNode | null =>
+  cssSelect.selectOne(`strong[class~="headword"]`, node);
 
 const parseUntil = (
   range: IRange,
@@ -260,6 +259,5 @@ const hasTag = (node: ChildNode, tag: string | string[]): boolean => {
   return node.type === ElementType.Tag && tags.includes(node.tagName);
 };
 
-const isElement = (node: ChildNode | null): node is Element => {
-  return node?.type === ElementType.Tag;
-};
+const isElement = (node: ChildNode | null): node is Element =>
+  node?.type === ElementType.Tag;

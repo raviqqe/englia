@@ -1,11 +1,6 @@
-import * as cssSelect from "css-select";
-import { ChildNode, Element } from "domhandler";
-import * as domutils from "domutils";
-import { ElementType, parseDocument } from "htmlparser2";
-import { zip } from "lodash";
+import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import * as wiktionary from "./wiktionary";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
