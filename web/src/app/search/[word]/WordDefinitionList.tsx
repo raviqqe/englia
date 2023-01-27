@@ -4,6 +4,7 @@ import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher.ts
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "@/infrastructure/word-searcher";
+import { SaveSearchHistory } from "./SaveSearchHistory";
 
 const wordSearcher: IWordSearcher = new FallbackWordSearcher([
   new WiktionaryWordSearcher(),
@@ -30,6 +31,7 @@ export const WordDefinitionList = async ({
               key={index}
             />
           ))}
+          <SaveSearchHistory word={definitions[0].word} />
         </div>
       ) : (
         <p className={styles.emptyResult}>
