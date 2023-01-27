@@ -36,7 +36,7 @@ export const parse = (html: string): IWordDefinition[] => {
 };
 
 const parseLanguages = (range: IRange): Record<string, IRange> => {
-  const ranges = segmentNodes(
+  const ranges = segmentRange(
     range,
     (node) => hasTag(node, "h2") && cssSelect.selectOne(`span[id]`, node)
   );
@@ -63,7 +63,7 @@ const parseLanguages = (range: IRange): Record<string, IRange> => {
 };
 
 const parseEtymologies = (range: IRange): IRange[] =>
-  segmentNodes(range, isEtymology);
+  segmentRange(range, isEtymology);
 
 const isEtymology = (node: ChildNode) =>
   hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
@@ -141,7 +141,7 @@ const getPronunciation = (range: IRange): string | null => {
 };
 
 const parsePartsOfSpeech = (range: IRange): IRange[] =>
-  segmentNodes(range, (node) => {
+  segmentRange(range, (node) => {
     if (!hasAnyTag(node, ["h3", "h4"])) {
       return false;
     }
@@ -210,7 +210,7 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   return description ? { description } : null;
 };
 
-const segmentNodes = (
+const segmentRange = (
   range: IRange,
   test: (node: ChildNode) => unknown
 ): IRange[] => {
