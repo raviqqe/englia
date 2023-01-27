@@ -57,7 +57,10 @@ export const SearchBar = ({ autoFocus }: IProps): JSX.Element => {
       className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
-        router.push(createLink(word));
+
+        if (normalizeText(word)) {
+          router.push(createLink(word));
+        }
       }}
     >
       <input
