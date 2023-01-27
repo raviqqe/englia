@@ -10,7 +10,9 @@ export default (): JSX.Element => {
   return (
     <div className={styles.container}>
       {words.length ? (
-        words.map((word) => <Link href={`/search/${word}`}>{word}</Link>)
+        [...words]
+          .reverse()
+          .map((word) => <Link href={`/search/${word}`}>{word}</Link>)
       ) : (
         <div>
           There is no search history yet. Start searching words in{" "}
