@@ -197,7 +197,8 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   let element =
     node.children.find(
       (node) =>
-        node.type === ElementType.Tag && ["ol", "ul"].includes(node.tagName)
+        node.type === ElementType.Tag &&
+        ["dl", "ol", "ul"].includes(node.tagName)
     ) ?? null;
 
   while (element) {
