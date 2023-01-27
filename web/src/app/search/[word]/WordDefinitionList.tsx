@@ -1,3 +1,4 @@
+import { SaveSearchHistory } from "./SaveSearchHistory";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher.ts";
@@ -30,6 +31,7 @@ export const WordDefinitionList = async ({
               key={index}
             />
           ))}
+          <SaveSearchHistory word={definitions[0].word} />
         </div>
       ) : (
         <p className={styles.emptyResult}>
