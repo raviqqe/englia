@@ -1,6 +1,7 @@
 "use client";
 
-import { Link } from "@/app/components/Link";
+import Link from "next/link";
+import { HiOutlineExternalLink } from "react-icons/hi";
 import { useSearchHistory } from "../hooks";
 import styles from "./page.module.scss";
 
@@ -8,17 +9,25 @@ export default (): JSX.Element => {
   const { words } = useSearchHistory();
 
   return (
-    <div className={styles.container}>
+    <main className={styles.container}>
+      <h1>Search History</h1>
       {words.length ? (
-        [...words]
-          .reverse()
-          .map((word) => <Link href={`/search/${word}`}>{word}</Link>)
+        <ul className={styles.wordList}>
+          {[...words].reverse().map((word) => (
+            <li>
+              <Link className={styles.word} href={`/search/${word}`}>
+                {word}
+                <HiOutlineExternalLink />
+              </Link>
+            </li>
+          ))}
+        </ul>
       ) : (
         <div>
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
         </div>
       )}
-    </div>
+    </main>
   );
 };
