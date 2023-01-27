@@ -253,9 +253,8 @@ const parseUntil = (
   return null;
 };
 
-const hasAnyTag = (node: ChildNode, tags: string[]): boolean => {
-  return node.type === ElementType.Tag && tags.includes(node.tagName);
-};
+const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
+  node.type === ElementType.Tag && tags.includes(node.tagName);
 
 const hasTag = (node: ChildNode, tag: string): boolean =>
   hasAnyTag(node, [tag]);
