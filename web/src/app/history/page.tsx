@@ -1,7 +1,8 @@
 "use client";
 
 import { Roboto_Slab } from "@next/font/google";
-import Link from "next/link";
+import RawLink from "next/link";
+import { Link } from "@/app/components/Link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useSearchHistory } from "../hooks";
 import styles from "./page.module.scss";
@@ -20,18 +21,18 @@ export default (): JSX.Element => {
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
             <li key={word}>
-              <Link className={styles.word} href={`/search/${word}`}>
+              <RawLink className={styles.word} href={`/search/${word}`}>
                 {word}
                 <HiOutlineExternalLink />
-              </Link>
+              </RawLink>
             </li>
           ))}
         </ul>
       ) : (
-        <div>
+        <p>
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
-        </div>
+        </p>
       )}
     </main>
   );
