@@ -115,7 +115,7 @@ const getPronunciation = (range: IRange): string | null => {
   let node = parseUntil(
     range,
     (node) =>
-      hasTag(node, "h3") &&
+      hasAnyTag(node, ["h3", "h4"]) &&
       cssSelect.selectOne(`span[id="Pronunciation"]`, node)
   );
 

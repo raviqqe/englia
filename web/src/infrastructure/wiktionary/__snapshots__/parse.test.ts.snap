@@ -124,6 +124,346 @@ exports[`parses a page of apple 1`] = `
 ]
 `;
 
+exports[`parses a page of read 1`] = `
+[
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      (transitive or intransitive) To look at and interpret letters or other
+      information that is written.
+      
+        
+          
+            Have you read this book?
+          
+        
+        
+          
+            He doesn’t like to read.
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive or intransitive) To speak aloud words or other information
+      that is written. (often construed with a to phrase or an indirect object)
+      
+        
+          
+            He read us a passage from his new book.
+          
+        
+        
+          
+            All right, class, who wants to read next?
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive) To read work(s) written by (a named
+      author).
+      
+        
+          
+            At the moment I'm reading Milton.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive) To
+      interpret, or
+      infer a
+      meaning,
+      significance,
+      thought,
+      intention, etc., from.
+      
+        
+          
+            She read my mind and promptly rose to get me a glass of
+              water.
+          
+        
+        
+          
+            I can read his feelings in his face.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      To consist of certain text.
+      
+        
+          
+            On the door hung a sign that reads \\"No admittance\\".
+          
+        
+        
+          
+            The passage reads differently in the earlier
+              manuscripts.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (ergative) Of text, etc., to be interpreted or read
+      in a particular way.
+      
+        
+          
+            Arabic reads right to left.
+          
+        
+        
+          
+            That sentence reads strangely.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive) To
+      substitute (a corrected
+      piece of text in place of an erroneous one);
+      used to introduce an emendation of a text.
+      ",
+          },
+          {
+            "description": "
+      (informal, usually ironic)
+      Used after a euphemism to introduce the intended, more blunt meaning of
+        a term.
+      ",
+          },
+          {
+            "description": "
+      (transitive, telecommunications) To be able to hear what another person is
+      saying over a radio connection.
+      
+        
+          Synonyms:
+            copy,
+            hear,
+            receive
+        
+        
+          
+            Do you read me?
+          
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (transitive, rail transport) To
+      observe and
+      comprehend (a displayed
+      signal).
+      
+        
+          
+            A repeater signal may be used where the track geometry makes the
+              main signal difficult to read from a distance.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive, Commonwealth, except Scotland) To make a special
+      study of, as by
+      perusing
+      textbooks.
+      
+        
+          
+            I am reading theology at university.
+          
+        
+        
+          Synonyms:
+            learn,
+            study
+        
+      
+      ",
+          },
+          {
+            "description": "
+      (computing, transitive) To
+      fetch
+      data from (a storage medium,
+      etc.).
+      
+        
+          
+            to read a hard disk
+          
+        
+        
+          
+            to read a port
+          
+        
+        
+          
+            to read the keyboard
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (transitive, LGBT) To
+      recognise (someone) as
+      being transgender.
+      
+        
+          Synonym:
+            clock
+        
+        
+          Antonym:
+            pass
+        
+        
+          
+            Every time I go outside, I worry that someone will
+              read me.
+          
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (at first especially in the black LGBT community) To call attention to the flaws of
+      (someone) in either a playful, a taunting, or an insulting way.
+      ",
+          },
+          {
+            "description": "
+      (go) To imagine sequences of potential moves
+      and responses without actually placing stones.
+    ",
+          },
+          {
+            "description": "
+      (obsolete) To
+      think,
+      believe; to
+      consider (that).
+      ",
+          },
+          {
+            "description": "
+      (obsolete) To advise; to counsel. See
+      rede.
+      ",
+          },
+          {
+            "description": "
+      (obsolete) To tell; to declare; to recite.
+      ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+      {
+        "definitions": [
+          {
+            "description": "
+      A reading or an act of reading, especially of an actor's part of a play or
+      a piece of stored data.
+      ",
+          },
+          {
+            "description": "
+      (in combination) Something to be read; a written work.
+      
+        
+          His thrillers are always a gripping read.
+        
+      
+    ",
+          },
+          {
+            "description": "
+      A person's interpretation or impression of something.
+      
+        
+          What's your read of the current political situation?
+        
+      
+    ",
+          },
+          {
+            "description": "
+      (at first especially in the black LGBT community) An instance of
+      reading
+      (“calling attention to someone's flaws; a taunt or insult”).
+      ",
+          },
+          {
+            "description": "
+      (biochemistry) The
+      identification
+      of a specific sequence of
+      genes in a
+      genome or
+      bases in a
+      nucleic acid string
+    ",
+          },
+        ],
+        "partOfSpeech": "noun",
+      },
+    ],
+    "phonetic": null,
+    "word": "read",
+  },
+  {
+    "meanings": [
+      {
+        "definitions": [
+          {
+            "description": "
+      inflection of
+        read:
+      ",
+          },
+        ],
+        "partOfSpeech": "verb",
+      },
+    ],
+    "phonetic": null,
+    "word": "read",
+  },
+]
+`;
+
 exports[`parses a page of sound 1`] = `
 [
   {
