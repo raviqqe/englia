@@ -10,7 +10,7 @@ export default (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <h1>Search History</h1>
+      <h1 className={styles.title}>Search History</h1>
       {words.length ? (
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
