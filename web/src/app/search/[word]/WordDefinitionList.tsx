@@ -1,6 +1,6 @@
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
-import { FallbackWordSearcher } from "@/infrastructure/FallbackWordSearcher";
+import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher.ts";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "@/infrastructure/word-searcher";
