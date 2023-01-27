@@ -7,96 +7,34 @@ exports[`parses a page of apple 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      A common,
-      round
-      fruit produced by the
-      tree
-      Malus domestica, cultivated in
-      temperate climates.
-      [from 9th c.]
-      ",
+            "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. [from 9th c.]",
           },
           {
-            "description": "
-      Any fruit or
-      vegetable, or any other
-      thing produced by a plant such as
-      a gall or
-      cone, especially if produced by a
-      tree and similar to the fruit of
-      Malus domestica; also (with qualifying words) used to form the names of specific fruits
-      such as
-      custard apple,
-      rose apple,
-      thorn apple
-      etc. [from 9th c.]
-      ",
+            "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc. [from 9th c.]",
           },
           {
-            "description": "
-      Something which resembles the fruit of
-      Malus domestica, such as a globe,
-      ball, or
-      breast.
-      ",
+            "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
           },
           {
-            "description": "
-      (Christianity) The
-      fruit of the
-      Tree of Knowledge, eaten by
-      Adam and Eve
-      according to
-      post-Biblical
-      Christian tradition; the
-      forbidden fruit. [from 11th c.]
-      ",
+            "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit. [from 11th c.]",
           },
           {
-            "description": "
-      A tree of the genus
-      Malus, especially one cultivated for its edible fruit; the
-      apple tree.
-      [from 15th c.]
-      ",
+            "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree. [from 15th c.]",
           },
           {
-            "description": "
-      The wood of the
-      apple tree.
-      [from 19th c.]
-    ",
+            "description": "The wood of the apple tree. [from 19th c.]",
           },
           {
-            "description": "
-      (in the
-        plural, Cockney rhyming slang) Short for
-      apples and pears, slang for stairs.
-      [from 20th c.]
-    ",
+            "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs. [from 20th c.]",
           },
           {
-            "description": "
-      (derogatory, ethnic
-        slur) A
-      Native American
-      or red-skinned person who acts and/or thinks like a
-      white (Caucasian) person.
-      ",
+            "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
           },
           {
-            "description": "
-      (ice hockey, slang) An
-      assist.
-    ",
+            "description": "(ice hockey, slang) An assist.",
           },
           {
-            "description": "
-      (slang) A
-      CB radio
-      enthusiast.
-      ",
+            "description": "(slang) A CB radio enthusiast.",
           },
         ],
         "partOfSpeech": "noun",
@@ -104,15 +42,10 @@ exports[`parses a page of apple 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (transitive,
-        intransitive) To make or become apple-like.
-      ",
+            "description": "(transitive, intransitive) To make or become apple-like.",
           },
           {
-            "description": "
-      (obsolete) To form buds, bulbs, or fruit.
-      ",
+            "description": "(obsolete) To form buds, bulbs, or fruit.",
           },
         ],
         "partOfSpeech": "verb",
@@ -131,160 +64,46 @@ exports[`parses a page of fire 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (uncountable) A (usually self-sustaining)
-      chemical
-      reaction involving the
-      bonding of
-      oxygen with
-      carbon or other
-      fuel, with the production of
-      heat and the presence of
-      flame or
-      smouldering.
-    ",
+            "description": "(uncountable) A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
           },
           {
-            "description": "
-      (countable) An instance of this chemical reaction,
-      especially when intentionally created and maintained in a specific
-      location to a useful end (such as a
-      campfire or a
-      hearth fire).
-      
-        
-          
-            We sat about the fire singing songs and telling tales.
-          
-        
-      
-      ",
+            "description": "(countable) An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire). We sat about the fire singing songs and telling tales.",
           },
           {
-            "description": "
-      (countable) The occurrence, often
-      accidental, of fire in a
-      certain place, causing damage and danger.
-      
-        
-          
-            There was a fire at the school last night and the whole
-              place burned down.
-          
-        
-        
-          
-            During hot and dry summers many fires in forests are
-              caused by regardlessly discarded cigarette butts.
-          
-        
-      
-      ",
+            "description": "(countable) The occurrence, often accidental, of fire in a certain place, causing damage and danger. There was a fire at the school last night and the whole place burned down. During hot and dry summers many fires in forests are caused by regardlessly discarded cigarette butts.",
           },
           {
-            "description": "
-      (uncountable, alchemy, philosophy) The aforementioned chemical reaction of
-      burning, considered one of the
-      Classical elements
-      or basic elements of alchemy.
-    ",
+            "description": "(uncountable, alchemy, philosophy) The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
           },
           {
-            "description": "
-      (countable, Britain) A
-      heater or
-      stove used in place of a real fire
-      (such as an
-      electric fire).
-    ",
+            "description": "(countable, Britain) A heater or stove used in place of a real fire (such as an electric fire).",
           },
           {
-            "description": "
-      (countable) The elements necessary to start a fire.
-      
-        
-          
-            The fire was laid and needed to be lit.
-          
-        
-      
-    ",
+            "description": "(countable) The elements necessary to start a fire. The fire was laid and needed to be lit.",
           },
           {
-            "description": "
-      (uncountable) The
-      bullets or other
-      projectiles fired from a
-      gun or other
-      ranged weapon.
-      
-        
-          
-            The fire from the enemy guns kept us from attacking.
-          
-        
-      
-    ",
+            "description": "(uncountable) The bullets or other projectiles fired from a gun or other ranged weapon. The fire from the enemy guns kept us from attacking.",
           },
           {
-            "description": "
-      (countable) A planned bombardment by
-      artillery or similar
-      weapons, or the capability to deliver such.
-      
-        
-          
-            We dominated the battlespace with our fires.
-          
-        
-      
-    ",
+            "description": "(countable) A planned bombardment by artillery or similar weapons, or the capability to deliver such. We dominated the battlespace with our fires.",
           },
           {
-            "description": "
-      (astronautics) An instance of
-      firing one or more
-      rocket
-      engines.
-      
-        
-          
-            static fire
-          
-        
-      
-    ",
+            "description": "(astronautics) An instance of firing one or more rocket engines. static fire",
           },
           {
-            "description": "
-      Strength of passion, whether love or hate.
-      ",
+            "description": "Strength of passion, whether love or hate.",
           },
           {
-            "description": "
-      Liveliness of imagination or fancy; intellectual and moral enthusiasm.
-      ",
+            "description": "Liveliness of imagination or fancy; intellectual and moral enthusiasm.",
           },
           {
-            "description": "
-      Splendour;
-      brilliancy;
-      lustre; hence, a
-      star.
-      ",
+            "description": "Splendour; brilliancy; lustre; hence, a star.",
           },
           {
-            "description": "
-      A severe
-      trial; anything inflaming or
-      provoking.
-    ",
+            "description": "A severe trial; anything inflaming or provoking.",
           },
           {
-            "description": "
-      Red coloration in a
-      piece of opal.
-    ",
+            "description": "Red coloration in a piece of opal.",
           },
         ],
         "partOfSpeech": "noun",
@@ -298,265 +117,64 @@ exports[`parses a page of fire 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (transitive) To set (something, often a building)
-      on fire.
-      ",
+            "description": "(transitive) To set (something, often a building) on fire.",
           },
           {
-            "description": "
-      (transitive) To heat as with fire,
-      but without setting on fire,
-      as ceramic, metal objects,
-      etc.
-      
-        
-          
-            If you fire the pottery at too high a temperature, it may
-              crack.
-          
-        
-        
-          
-            They fire the wood to make it easier to put a point on the
-              end.
-          
-        
-      
-      ",
+            "description": "(transitive) To heat as with fire, but without setting on fire, as ceramic, metal objects, etc. If you fire the pottery at too high a temperature, it may crack. They fire the wood to make it easier to put a point on the end.",
           },
           {
-            "description": "
-      (transitive) To drive away by setting a
-      fire.
-      ",
+            "description": "(transitive) To drive away by setting a fire.",
           },
           {
-            "description": "
-      (transitive) To
-      terminate the
-      employment contract of
-      (an employee), especially
-      for cause (such as
-      misconduct or
-      poor
-      performance).
-      
-        
-          Antonym:
-            hire
-        
-      
-      ",
+            "description": "(transitive) To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance). Antonym: hire",
           },
           {
-            "description": "
-      (transitive, by extension) To terminate a
-      contract with a
-      client; to
-      drop a client.
-      ",
+            "description": "(transitive, by extension) To terminate a contract with a client; to drop a client.",
           },
           {
-            "description": "
-      (transitive) To
-      shoot (a
-      gun,
-      rocket/missile, or analogous device).
-      
-        
-          
-            We will fire our guns at the enemy.
-          
-        
-        
-          
-            The jet fired a salvo of rockets at the truck convoy.
-          
-        
-        
-          
-            He fired his radar gun at passing cars.
-          
-        
-      
-    ",
+            "description": "(transitive) To shoot (a gun, rocket/missile, or analogous device). We will fire our guns at the enemy. The jet fired a salvo of rockets at the truck convoy. He fired his radar gun at passing cars.",
           },
           {
-            "description": "
-      (intransitive) To
-      shoot a
-      gun,
-      cannon, or similar
-      weapon.
-      
-        
-          Synonyms:
-            open fire,
-            shoot
-        
-        
-          
-            Don't fire until you see the whites of their eyes.
-          
-        
-      
-    ",
+            "description": "(intransitive) To shoot a gun, cannon, or similar weapon. Synonyms: open fire, shoot Don't fire until you see the whites of their eyes.",
           },
           {
-            "description": "
-      (astronautics) To operate a
-      rocket
-      engine to produce
-      thrust.
-      
-        
-          
-            The RCS thrusters fired several times to stabilize the
-              tumbling spacecraft.
-          
-        
-      
-    ",
+            "description": "(astronautics) To operate a rocket engine to produce thrust. The RCS thrusters fired several times to stabilize the tumbling spacecraft.",
           },
           {
-            "description": "
-      (transitive, mining) To
-      set off an
-      explosive in a
-      mine.
-      ",
+            "description": "(transitive, mining) To set off an explosive in a mine.",
           },
           {
-            "description": "
-      (transitive, sports) To
-      shoot; to attempt to
-      score a
-      goal.
-      ",
+            "description": "(transitive, sports) To shoot; to attempt to score a goal.",
           },
           {
-            "description": "
-      (intransitive, physiology) To cause an
-      action potential
-      in a cell.
-      
-        
-          
-            When a neuron fires, it transmits information.
-          
-        
-      
-    ",
+            "description": "(intransitive, physiology) To cause an action potential in a cell. When a neuron fires, it transmits information.",
           },
           {
-            "description": "
-      (transitive) To
-      forcibly
-      direct (something).
-      
-        
-          
-            He answered the questions the reporters fired at him.
-          
-        
-      
-    ",
+            "description": "(transitive) To forcibly direct (something). He answered the questions the reporters fired at him.",
           },
           {
-            "description": "
-      (transitive,
-        intransitive, computer sciences, software
-        engineering) To
-      initiate an
-      event (by means of an
-      event handler).
-      
-        
-          
-            The event handler should only fire after all web page
-              content has finished loading.
-          
-        
-        
-          
-            The queue fires a job whenever the thread pool is ready to
-              handle it.
-          
-        
-      
-    ",
+            "description": "(transitive, intransitive, computer sciences, software engineering) To initiate an event (by means of an event handler). The event handler should only fire after all web page content has finished loading. The queue fires a job whenever the thread pool is ready to handle it.",
           },
           {
-            "description": "
-      (transitive) To
-      inflame; to
-      irritate, as the passions.
-      
-        
-          
-            to fire the soul with anger, pride, or revenge
-          
-        
-      
-    ",
+            "description": "(transitive) To inflame; to irritate, as the passions. to fire the soul with anger, pride, or revenge",
           },
           {
-            "description": "
-      (intransitive, dated) To be
-      irritated or
-      inflamed with
-      passion.
-      ",
+            "description": "(intransitive, dated) To be irritated or inflamed with passion.",
           },
           {
-            "description": "
-      To animate; to give
-      life or
-      spirit to.
-      
-        
-          
-            to fire the genius of a young man
-          
-        
-      
-    ",
+            "description": "To animate; to give life or spirit to. to fire the genius of a young man",
           },
           {
-            "description": "
-      To feed or
-      serve the
-      fire of.
-      
-        
-          
-            to fire a boiler
-          
-        
-      
-      ",
+            "description": "To feed or serve the fire of. to fire a boiler",
           },
           {
-            "description": "
-      (transitive) To
-      light up as if by
-      fire; to
-      illuminate.
-      ",
+            "description": "(transitive) To light up as if by fire; to illuminate.",
           },
           {
-            "description": "
-      (transitive, farriery) To
-      cauterize.
-    ",
+            "description": "(transitive, farriery) To cauterize.",
           },
           {
-            "description": "
-      (intransitive, dated) To
-      catch fire; to be
-      kindled.
-    ",
+            "description": "(intransitive, dated) To catch fire; to be kindled.",
           },
         ],
         "partOfSpeech": "verb",
@@ -570,18 +188,7 @@ exports[`parses a page of fire 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (slang)
-      Amazing;
-      excellent.
-      
-        
-          
-            That shit is fire, yo!
-          
-        
-      
-    ",
+            "description": "(slang) Amazing; excellent. That shit is fire, yo!",
           },
         ],
         "partOfSpeech": "adjective",
@@ -600,262 +207,58 @@ exports[`parses a page of read 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (transitive or intransitive) To look at and interpret letters or other
-      information that is written.
-      
-        
-          
-            Have you read this book?
-          
-        
-        
-          
-            He doesn’t like to read.
-          
-        
-      
-      ",
+            "description": "(transitive or intransitive) To look at and interpret letters or other information that is written. Have you read this book? He doesn’t like to read.",
           },
           {
-            "description": "
-      (transitive or intransitive) To speak aloud words or other information
-      that is written. (often construed with a to phrase or an indirect object)
-      
-        
-          
-            He read us a passage from his new book.
-          
-        
-        
-          
-            All right, class, who wants to read next?
-          
-        
-      
-      ",
+            "description": "(transitive or intransitive) To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object) He read us a passage from his new book. All right, class, who wants to read next?",
           },
           {
-            "description": "
-      (transitive) To read work(s) written by (a named
-      author).
-      
-        
-          
-            At the moment I'm reading Milton.
-          
-        
-      
-    ",
+            "description": "(transitive) To read work(s) written by (a named author). At the moment I'm reading Milton.",
           },
           {
-            "description": "
-      (transitive) To
-      interpret, or
-      infer a
-      meaning,
-      significance,
-      thought,
-      intention, etc., from.
-      
-        
-          
-            She read my mind and promptly rose to get me a glass of
-              water.
-          
-        
-        
-          
-            I can read his feelings in his face.
-          
-        
-      
-    ",
+            "description": "(transitive) To interpret, or infer a meaning, significance, thought, intention, etc., from. She read my mind and promptly rose to get me a glass of water. I can read his feelings in his face.",
           },
           {
-            "description": "
-      To consist of certain text.
-      
-        
-          
-            On the door hung a sign that reads \\"No admittance\\".
-          
-        
-        
-          
-            The passage reads differently in the earlier
-              manuscripts.
-          
-        
-      
-    ",
+            "description": "To consist of certain text. On the door hung a sign that reads \\"No admittance\\". The passage reads differently in the earlier manuscripts.",
           },
           {
-            "description": "
-      (ergative) Of text, etc., to be interpreted or read
-      in a particular way.
-      
-        
-          
-            Arabic reads right to left.
-          
-        
-        
-          
-            That sentence reads strangely.
-          
-        
-      
-    ",
+            "description": "(ergative) Of text, etc., to be interpreted or read in a particular way. Arabic reads right to left. That sentence reads strangely.",
           },
           {
-            "description": "
-      (transitive) To
-      substitute (a corrected
-      piece of text in place of an erroneous one);
-      used to introduce an emendation of a text.
-      ",
+            "description": "(transitive) To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
           },
           {
-            "description": "
-      (informal, usually ironic)
-      Used after a euphemism to introduce the intended, more blunt meaning of
-        a term.
-      ",
+            "description": "(informal, usually ironic) Used after a euphemism to introduce the intended, more blunt meaning of a term.",
           },
           {
-            "description": "
-      (transitive, telecommunications) To be able to hear what another person is
-      saying over a radio connection.
-      
-        
-          Synonyms:
-            copy,
-            hear,
-            receive
-        
-        
-          
-            Do you read me?
-          
-        
-      
-      ",
+            "description": "(transitive, telecommunications) To be able to hear what another person is saying over a radio connection. Synonyms: copy, hear, receive Do you read me?",
           },
           {
-            "description": "
-      (transitive, rail transport) To
-      observe and
-      comprehend (a displayed
-      signal).
-      
-        
-          
-            A repeater signal may be used where the track geometry makes the
-              main signal difficult to read from a distance.
-          
-        
-      
-    ",
+            "description": "(transitive, rail transport) To observe and comprehend (a displayed signal). A repeater signal may be used where the track geometry makes the main signal difficult to read from a distance.",
           },
           {
-            "description": "
-      (transitive, Commonwealth, except Scotland) To make a special
-      study of, as by
-      perusing
-      textbooks.
-      
-        
-          
-            I am reading theology at university.
-          
-        
-        
-          Synonyms:
-            learn,
-            study
-        
-      
-      ",
+            "description": "(transitive, Commonwealth, except Scotland) To make a special study of, as by perusing textbooks. I am reading theology at university. Synonyms: learn, study",
           },
           {
-            "description": "
-      (computing, transitive) To
-      fetch
-      data from (a storage medium,
-      etc.).
-      
-        
-          
-            to read a hard disk
-          
-        
-        
-          
-            to read a port
-          
-        
-        
-          
-            to read the keyboard
-          
-        
-      
-    ",
+            "description": "(computing, transitive) To fetch data from (a storage medium, etc.). to read a hard disk to read a port to read the keyboard",
           },
           {
-            "description": "
-      (transitive, LGBT) To
-      recognise (someone) as
-      being transgender.
-      
-        
-          Synonym:
-            clock
-        
-        
-          Antonym:
-            pass
-        
-        
-          
-            Every time I go outside, I worry that someone will
-              read me.
-          
-        
-      
-    ",
+            "description": "(transitive, LGBT) To recognise (someone) as being transgender. Synonym: clock Antonym: pass Every time I go outside, I worry that someone will read me.",
           },
           {
-            "description": "
-      (at first especially in the black LGBT community) To call attention to the flaws of
-      (someone) in either a playful, a taunting, or an insulting way.
-      ",
+            "description": "(at first especially in the black LGBT community) To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
           },
           {
-            "description": "
-      (go) To imagine sequences of potential moves
-      and responses without actually placing stones.
-    ",
+            "description": "(go) To imagine sequences of potential moves and responses without actually placing stones.",
           },
           {
-            "description": "
-      (obsolete) To
-      think,
-      believe; to
-      consider (that).
-      ",
+            "description": "(obsolete) To think, believe; to consider (that).",
           },
           {
-            "description": "
-      (obsolete) To advise; to counsel. See
-      rede.
-      ",
+            "description": "(obsolete) To advise; to counsel. See rede.",
           },
           {
-            "description": "
-      (obsolete) To tell; to declare; to recite.
-      ",
+            "description": "(obsolete) To tell; to declare; to recite.",
           },
         ],
         "partOfSpeech": "verb",
@@ -863,48 +266,19 @@ exports[`parses a page of read 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      A reading or an act of reading, especially of an actor's part of a play or
-      a piece of stored data.
-      ",
+            "description": "A reading or an act of reading, especially of an actor's part of a play or a piece of stored data.",
           },
           {
-            "description": "
-      (in combination) Something to be read; a written work.
-      
-        
-          His thrillers are always a gripping read.
-        
-      
-    ",
+            "description": "(in combination) Something to be read; a written work. His thrillers are always a gripping read.",
           },
           {
-            "description": "
-      A person's interpretation or impression of something.
-      
-        
-          What's your read of the current political situation?
-        
-      
-    ",
+            "description": "A person's interpretation or impression of something. What's your read of the current political situation?",
           },
           {
-            "description": "
-      (at first especially in the black LGBT community) An instance of
-      reading
-      (“calling attention to someone's flaws; a taunt or insult”).
-      ",
+            "description": "(at first especially in the black LGBT community) An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
           },
           {
-            "description": "
-      (biochemistry) The
-      identification
-      of a specific sequence of
-      genes in a
-      genome or
-      bases in a
-      nucleic acid string
-    ",
+            "description": "(biochemistry) The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
           },
         ],
         "partOfSpeech": "noun",
@@ -918,10 +292,7 @@ exports[`parses a page of read 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      inflection of
-        read:
-      ",
+            "description": "inflection of read:",
           },
         ],
         "partOfSpeech": "verb",
@@ -940,120 +311,25 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      Healthy.
-      
-        
-          
-            He was safe and sound.
-          
-        
-        
-          
-            In horse management a sound horse is one with no health
-              problems that might affect its suitability for its intended
-              work.
-          
-        
-      
-      ",
+            "description": "Healthy. He was safe and sound. In horse management a sound horse is one with no health problems that might affect its suitability for its intended work.",
           },
           {
-            "description": "
-      Complete,
-      solid, or
-      secure.
-      
-        
-          
-            Fred assured me the floorboards were sound.
-          
-        
-      
-      ",
+            "description": "Complete, solid, or secure. Fred assured me the floorboards were sound.",
           },
           {
-            "description": "
-      (mathematics, logic) Having the property of
-      soundness.
-      
-        
-          Hypernym:
-            valid
-        
-      
-      ",
+            "description": "(mathematics, logic) Having the property of soundness. Hypernym: valid",
           },
           {
-            "description": "
-      (Britain, Ireland, slang)
-      Good;
-      acceptable;
-      decent.
-      
-        
-          
-            How are you? —I'm sound.
-          
-        
-        
-          
-            That's a sound track you're playing.
-          
-        
-        
-          
-            See that man over there? He's sound. You should get to
-              know him.
-          
-        
-      
-    ",
+            "description": "(Britain, Ireland, slang) Good; acceptable; decent. How are you? —I'm sound. That's a sound track you're playing. See that man over there? He's sound. You should get to know him.",
           },
           {
-            "description": "
-      (of sleep)
-      Quiet and
-      deep.
-      
-        
-          
-            Sound asleep
-              means sleeping peacefully, and often deeply.
-          
-        
-        
-          
-            Her sleep was sound.
-          
-        
-      
-    ",
+            "description": "(of sleep) Quiet and deep. Sound asleep means sleeping peacefully, and often deeply. Her sleep was sound.",
           },
           {
-            "description": "
-      Heavy; laid on with
-      force.
-      
-        
-          
-            a sound beating
-          
-        
-      
-    ",
+            "description": "Heavy; laid on with force. a sound beating",
           },
           {
-            "description": "
-      Founded in law; legal; valid; not defective.
-      
-        
-          
-            a sound title to land
-          
-        
-      
-    ",
+            "description": "Founded in law; legal; valid; not defective. a sound title to land",
           },
         ],
         "partOfSpeech": "adjective",
@@ -1061,9 +337,7 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      Soundly.
-      ",
+            "description": "Soundly.",
           },
         ],
         "partOfSpeech": "adverb",
@@ -1071,18 +345,7 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (Britain, Ireland, slang) Yes;
-      used to show agreement or understanding, generally without much
-        enthusiasm.
-      
-        
-          
-            I found my jacket. — Sound.
-          
-        
-      
-    ",
+            "description": "(Britain, Ireland, slang) Yes; used to show agreement or understanding, generally without much enthusiasm. I found my jacket. — Sound.",
           },
         ],
         "partOfSpeech": "interjection",
@@ -1096,65 +359,22 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      A sensation
-      perceived by the
-      ear caused by the
-      vibration of
-      air or some other
-      medium.
-      
-        
-          
-            He turned when he heard the sound of footsteps
-              behind him. 
-              Nobody made a sound.
-          
-        
-      
-      ",
+            "description": "A sensation perceived by the ear caused by the vibration of air or some other medium. He turned when he heard the sound of footsteps behind him. Nobody made a sound.",
           },
           {
-            "description": "
-      A vibration capable of
-      causing such sensations.
-      ",
+            "description": "A vibration capable of causing such sensations.",
           },
           {
-            "description": "
-      (music) A
-      distinctive
-      style and
-      sonority of a
-      particular
-      musician,
-      orchestra, &.
-      ",
+            "description": "(music) A distinctive style and sonority of a particular musician, orchestra, &.",
           },
           {
-            "description": "
-      Noise without meaning; empty noise.
-      ",
+            "description": "Noise without meaning; empty noise.",
           },
           {
-            "description": "
-      Earshot, distance within which a certain noise may be heard.
-      
-        
-          
-            Stay within the sound of my voice.
-          
-        
-      
-    ",
+            "description": "Earshot, distance within which a certain noise may be heard. Stay within the sound of my voice.",
           },
           {
-            "description": "
-      (phonetics) A
-      segment as a part of spoken
-      language, the smallest unit of spoken language, a
-      speech sound.
-    ",
+            "description": "(phonetics) A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
           },
         ],
         "partOfSpeech": "noun",
@@ -1162,82 +382,25 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (intransitive) To produce a sound.
-      
-        
-          
-            When the horn sounds, take cover.
-          
-        
-      
-    ",
+            "description": "(intransitive) To produce a sound. When the horn sounds, take cover.",
           },
           {
-            "description": "
-      (copulative) To convey an impression by one's sound.
-      
-        
-          
-            He sounded good when we last spoke.
-          
-        
-        
-          
-            That story sounds like a pack of lies!
-          
-        
-      
-      ",
+            "description": "(copulative) To convey an impression by one's sound. He sounded good when we last spoke. That story sounds like a pack of lies!",
           },
           {
-            "description": "
-      (intransitive) To be conveyed in sound; to be spread or
-      published; to convey intelligence by sound.
-      ",
+            "description": "(intransitive) To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
           },
           {
-            "description": "
-      (intransitive, obsolete) To
-      resound.
-    ",
+            "description": "(intransitive, obsolete) To resound.",
           },
           {
-            "description": "
-      (intransitive, law, often with in) To
-      arise or to be recognizable as
-      arising in or from a particular area of law, or as likely to result in a
-      particular kind of legal remedy.
-      ",
+            "description": "(intransitive, law, often with in) To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
           },
           {
-            "description": "
-      (transitive) To cause to produce a sound.
-      
-        
-          
-            Sound the alarm!
-          
-        
-        
-          
-            He sounds the instrument.
-          
-        
-      
-    ",
+            "description": "(transitive) To cause to produce a sound. Sound the alarm! He sounds the instrument.",
           },
           {
-            "description": "
-      (transitive, phonetics, of a vowel or consonant) To pronounce.
-      
-        
-          
-            The \\"e\\" in \\"house\\" isn't sounded.
-          
-        
-      
-    ",
+            "description": "(transitive, phonetics, of a vowel or consonant) To pronounce. The \\"e\\" in \\"house\\" isn't sounded.",
           },
         ],
         "partOfSpeech": "verb",
@@ -1251,35 +414,10 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (geography) A long narrow
-      inlet, or a
-      strait between the mainland and
-      an island; also, a strait connecting two seas, or connecting a sea or lake
-      with the ocean.
-      
-        
-          
-            Puget Sound;
-              Owen Sound;
-              Long Island Sound
-          
-        
-      
-      ",
+            "description": "(geography) A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean. Puget Sound; Owen Sound; Long Island Sound",
           },
           {
-            "description": "
-      The air bladder of a
-      fish.
-      
-        
-          
-            Cod sounds are an esteemed article of food.
-          
-        
-      
-    ",
+            "description": "The air bladder of a fish. Cod sounds are an esteemed article of food.",
           },
         ],
         "partOfSpeech": "noun",
@@ -1293,63 +431,16 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      (intransitive)
-      Dive downwards, used of a
-      whale.
-      
-        
-          
-            The whale sounded and eight hundred feet of heavy line
-              streaked out of the line tub before he ended his dive.
-          
-        
-      
-    ",
+            "description": "(intransitive) Dive downwards, used of a whale. The whale sounded and eight hundred feet of heavy line streaked out of the line tub before he ended his dive.",
           },
           {
-            "description": "
-      To ascertain, or try to ascertain, the thoughts, motives, and purposes of
-      (a person); to examine; to try; to test; to probe.
-      
-        
-          
-            When I sounded him, he appeared to favor the proposed
-              deal.
-          
-        
-      
-      ",
+            "description": "To ascertain, or try to ascertain, the thoughts, motives, and purposes of (a person); to examine; to try; to test; to probe. When I sounded him, he appeared to favor the proposed deal.",
           },
           {
-            "description": "
-      Test; ascertain the depth of water
-      with a sounding line or other device.
-      
-        
-          
-            Mariners on sailing ships would sound the depth of the
-              water with a weighted rope.
-          
-        
-      
-      ",
+            "description": "Test; ascertain the depth of water with a sounding line or other device. Mariners on sailing ships would sound the depth of the water with a weighted rope.",
           },
           {
-            "description": "
-      (medicine) To
-      examine with the instrument
-      called a sound or sonde, or by
-      auscultation or
-      percussion.
-      
-        
-          
-            to sound a patient, or the bladder or urethra
-          
-        
-      
-    ",
+            "description": "(medicine) To examine with the instrument called a sound or sonde, or by auscultation or percussion. to sound a patient, or the bladder or urethra",
           },
         ],
         "partOfSpeech": "verb",
@@ -1357,12 +448,7 @@ exports[`parses a page of sound 1`] = `
       {
         "definitions": [
           {
-            "description": "
-      A long, thin probe for
-      sounding or dilating body
-      cavities or canals such as the urethra; a
-      sonde.
-    ",
+            "description": "A long, thin probe for sounding or dilating body cavities or canals such as the urethra; a sonde.",
           },
         ],
         "partOfSpeech": "noun",
