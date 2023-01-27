@@ -1,10 +1,10 @@
 "use client";
 
+import { Roboto_Slab } from "@next/font/google";
 import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useSearchHistory } from "../hooks";
 import styles from "./page.module.scss";
-import { Roboto_Slab } from "@next/font/google";
 
 const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
 
@@ -19,7 +19,7 @@ export default (): JSX.Element => {
       {words.length ? (
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
-            <li>
+            <li key={word}>
               <Link className={styles.word} href={`/search/${word}`}>
                 {word}
                 <HiOutlineExternalLink />

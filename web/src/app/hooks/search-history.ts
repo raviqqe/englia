@@ -12,7 +12,6 @@ export const useSearchHistory = (): {
   );
 
   return {
-    words,
     save: (word: string) =>
       setWords(
         [...words.filter((other) => other !== word), word].slice(
@@ -20,5 +19,6 @@ export const useSearchHistory = (): {
           historyLimit
         )
       ),
+    words,
   };
 };

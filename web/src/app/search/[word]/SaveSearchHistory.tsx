@@ -1,7 +1,7 @@
 "use client";
 
-import { useSearchHistory } from "@/app/hooks";
 import { useEffectOnce } from "react-use";
+import { useSearchHistory } from "@/app/hooks";
 
 interface IProps {
   word: string;

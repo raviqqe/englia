@@ -1,5 +1,5 @@
-import { ExternalLink } from "@/app/components/ExternalLink";
 import styles from "./WiktionaryNotice.module.scss";
+import { ExternalLink } from "@/app/components/ExternalLink";
 
 export const WiktionaryNotice = (): JSX.Element => (
   <div className={styles.container}>
