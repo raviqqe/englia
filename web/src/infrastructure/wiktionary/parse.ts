@@ -3,7 +3,7 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
-import { IWordDefinition } from "@/domain";
+import { IMeaningDefinition, IWordDefinition } from "@/domain";
 
 const englishId = "English";
 
@@ -86,9 +86,9 @@ const parseEtymology = (
     meanings: compact(
       parsePartsOfSpeech(range).map((range) => {
         const partOfSpeech = getPartOfSpeech(range);
-        const definitions = parseDefinitions(range).map((node) => ({
-          description: getDefinition(node),
-        }));
+        const definitions = compact(
+          parseDefinitions(range).map((node) => getDefinition(node))
+        );
 
         return partOfSpeech && definitions.length
           ? {
@@ -185,9 +185,9 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     : [];
 };
 
-const getDefinition = (node: ChildNode): string => {
-  if (node.type !== ElementType.Tag) {
-    throw new Error("Invalid definition node type");
+const getDefinition = (node: ChildNode): IMeaningDefinition | null => {
+  if (!isElement(node) || !hasTag(node, "li")) {
+    return null;
   }
 
   let element =
@@ -201,7 +201,7 @@ const getDefinition = (node: ChildNode): string => {
     element = element.next;
   }
 
-  return domutils.textContent(node);
+  return { description: domutils.textContent(node) };
 };
 
 const segmentNodes = (
