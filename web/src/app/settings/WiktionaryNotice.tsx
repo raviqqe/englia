@@ -1,7 +1,8 @@
 import { ExternalLink } from "./ExternalLink";
+import styles from "./WiktionaryNotice.module.scss";
 
 export const WiktionaryNotice = () => (
-  <div>
+  <div className={styles.container}>
     Powered⚡ by open data at{" "}
     <ExternalLink href="https://en.wiktionary.org/">Wiktionary</ExternalLink>{" "}
     licensed under{" "}
