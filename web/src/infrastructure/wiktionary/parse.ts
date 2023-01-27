@@ -46,7 +46,7 @@ const parseLanguages = (
 };
 
 const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
-  node = parseUntil(node, null, (node) => hasTag(node, "h2"));
+  node = parseUntil(node, (node) => hasTag(node, "h2"));
 
   if (!node) {
     return null;
@@ -90,20 +90,19 @@ const parseLanguage = (node: ChildNode | null): IResult<ILanguage> | null => {
 };
 
 const parsePronunciation = (node: ChildNode | null): IResult<string> | null => {
-  const stopTag = "h3";
-
   node = parseUntil(
     node,
-    stopTag,
     (node) =>
-      hasTag(node, "h3") && domutils.textContent(node).includes("Pronunciation")
+      hasTag(node, "h3") &&
+      !!cssSelect.selectOne(`span[id="Pronunciation"]`, node),
+    isEtymology
   );
 
   if (!node) {
     return null;
   }
 
-  node = parseUntil(node?.next ?? null, stopTag, (node) => hasTag(node, "ul"));
+  node = parseUntil(node?.next ?? null, (node) => hasTag(node, "ul"));
 
   if (!node) {
     return null;
@@ -122,15 +121,7 @@ const parseEtymology = (
   node: ChildNode | null,
   pronunciation: string | null
 ): IResult<IWordDefinition> | null => {
-  const stopTag = "h3";
-
-  node = parseUntil(
-    node,
-    stopTag,
-    (node) =>
-      hasTag(node, "h3") &&
-      Boolean(cssSelect.selectOne(`span[id~="Etymology"]`, node))
-  );
+  node = parseUntil(node, isEtymology, (node) => hasTag(node, "h2"));
 
   if (!node) {
     return null;
@@ -170,7 +161,11 @@ const parseEtymology = (
 };
 
 const parseWord = (node: ChildNode | null): string | null => {
-  node = parseUntil(node, "h2", (node) => hasTag(node, "p"));
+  node = parseUntil(
+    node,
+    (node) => hasTag(node, "p"),
+    (node) => hasTag(node, "h2")
+  );
 
   if (!node) {
     return null;
@@ -188,7 +183,11 @@ const parseWord = (node: ChildNode | null): string | null => {
 const parsePartOfSpeech = (
   node: ChildNode | null
 ): IResult<IMeaning> | null => {
-  node = parseUntil(node, "h2", (node) => hasTag(node, "h3"));
+  node = parseUntil(
+    node,
+    (node) => hasTag(node, "h3"),
+    (node) => hasTag(node, "h2")
+  );
 
   if (!node) {
     return null;
@@ -215,7 +214,11 @@ const parsePartOfSpeech = (
 const parseDefinitions = (
   node: ChildNode | null
 ): IResult<IMeaningDefinition[]> | null => {
-  node = parseUntil(node, "h3", (node) => hasTag(node, "ol"));
+  node = parseUntil(
+    node,
+    (node) => hasTag(node, "ol"),
+    (node) => hasTag(node, "h3")
+  );
 
   if (!isElement(node)) {
     return null;
@@ -226,7 +229,7 @@ const parseDefinitions = (
   const value = [];
 
   while (node) {
-    node = parseUntil(node, null, (node) => hasTag(node, "li"));
+    node = parseUntil(node, (node) => hasTag(node, "li"));
 
     if (!isElement(node)) {
       break;
@@ -250,13 +253,13 @@ const parseDefinitions = (
 
 const parseUntil = (
   node: ChildNode | null,
-  stopTag: string | null,
-  condition: (node: ChildNode) => boolean
+  successCondition: (node: ChildNode) => boolean,
+  stopCondition?: (node: ChildNode) => boolean
 ): ChildNode | null => {
   while (node) {
-    if (condition(node)) {
+    if (successCondition(node)) {
       break;
-    } else if (stopTag && hasTag(node, stopTag)) {
+    } else if (stopCondition?.(node)) {
       return null;
     }
 
@@ -265,6 +268,10 @@ const parseUntil = (
 
   return node;
 };
+
+const isEtymology = (node: ChildNode) =>
+  hasTag(node, "h3") &&
+  Boolean(cssSelect.selectOne(`span[id~="Etymology"]`, node));
 
 const hasTag = (node: ChildNode, tag: string): boolean =>
   isElement(node) && node.tagName === tag;
