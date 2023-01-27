@@ -9,5 +9,8 @@ export const useSearchHistory = (): {
     []
   );
 
-  return { words, save: (word: string) => setWords([...words, word]) };
+  return {
+    words,
+    save: (word: string) => setWords([...words, word]),
+  };
 };
