@@ -1,5 +1,7 @@
 # dictionary
 
+[![test](https://github.com/raviqqe/dictionary/actions/workflows/test.yaml/badge.svg)](https://github.com/raviqqe/dictionary/actions/workflows/test.yaml)
+
 English dictionary for English learners.
 
 ## Technologies
