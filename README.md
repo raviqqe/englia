@@ -1,6 +1,6 @@
 # dictionary
 
-English dictionary app with infinite history
+English dictionary for English learners.
 
 ## Technologies
 
