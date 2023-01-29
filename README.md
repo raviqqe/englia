@@ -1,7 +1,10 @@
 # dictionary
 
-English dictionary app with infinite history
+English dictionary for English learners.
 
-Currently, we use [the Free Dictionary API](https://github.com/meetDeveloper/freeDictionaryAPI).
+## Technologies
 
+- [Wiktionary](https://en.wiktionary.org)
+- [Free Dictionary API](https://github.com/meetDeveloper/freeDictionaryAPI)
+- [AWS Amplify](https://aws.amazon.com/amplify/)
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
