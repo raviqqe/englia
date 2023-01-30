@@ -7,7 +7,7 @@
     "build": "./build.sh",
     "build:svg": "svgo asset/icon.svg -o public/icon.svg",
     "build:png": "scripts/build_png.sh",
-    "update:amplify": "amplify pull --appId d3qcrjcfqwe3gp --envName production",
+    "update:amplify": "amplify pull",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest --coverage"
