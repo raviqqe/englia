@@ -7,6 +7,7 @@
     "build": "./build.sh",
     "build:svg": "svgo asset/icon.svg -o public/icon.svg",
     "build:png": "scripts/build_png.sh",
+    "update:amplify": "amplify pull --appId d3qcrjcfqwe3gp --envName production",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest --coverage"
@@ -29,6 +30,7 @@
     "vite-tsconfig-paths": "^4.0.5"
   },
   "devDependencies": {
+    "@aws-amplify/cli": "^10.6.2",
     "@raviqqe/eslint-config": "git://github.com/raviqqe/eslint-config",
     "@testing-library/react": "^13.4.0",
     "@types/lodash": "^4.14.191",
