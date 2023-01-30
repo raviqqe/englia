@@ -1,0 +1,20 @@
+{
+  "production": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-dictionary-production-14208-authRole",
+      "UnauthRoleArn": "arn:aws:iam::515821172331:role/amplify-dictionary-production-14208-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::515821172331:role/amplify-dictionary-production-14208-authRole",
+      "Region": "us-west-2",
+      "DeploymentBucketName": "amplify-dictionary-production-14208-deployment",
+      "UnauthRoleName": "amplify-dictionary-production-14208-unauthRole",
+      "StackName": "amplify-dictionary-production-14208",
+      "StackId": "arn:aws:cloudformation:us-west-2:515821172331:stack/amplify-dictionary-production-14208/4f468980-a03f-11ed-a2a6-0264e65f78b1",
+      "AmplifyAppId": "d3qcrjcfqwe3gp"
+    },
+    "categories": {
+      "auth": {
+        "dictionary": {}
+      }
+    }
+  }
+}
