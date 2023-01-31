@@ -1,7 +1,11 @@
 {
   "firebase": {
-    "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE ",
-    "authDomain": "dictionary.code2d.org",
-    "projectId": "dictionary-d4b4f"
+    "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
+    "authDomain": "dictionary-d4b4f.firebaseapp.com",
+    "projectId": "dictionary-d4b4f",
+    "storageBucket": "dictionary-d4b4f.appspot.com",
+    "messagingSenderId": "10219855167",
+    "appId": "1:10219855167:web:932c301eda6480f2ee078a",
+    "measurementId": "G-R09FGQNEEK"
   }
 }
