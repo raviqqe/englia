@@ -1,6 +1,6 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
-import { Menu } from "./components/Menu";
+import { Menu } from "./Menu";
 import { ApplicationProvider } from "./hooks/application";
 import styles from "./layout.module.scss";
 import "./globals.scss";
