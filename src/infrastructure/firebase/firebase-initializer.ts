@@ -21,6 +21,7 @@ export class FirebaseInitializer {
     try {
       return getApp();
     } catch (_) {
+      // TODO Report the error above manually.
       const app = initializeApp(this.configuration);
 
       await enableMultiTabIndexedDbPersistence(getFirestore(app));
