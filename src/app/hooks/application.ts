@@ -1,6 +1,9 @@
-import { useAsync } from "react-use";
-import { AsyncState } from "react-use/lib/useAsyncFn";
-import { IClientApplication, initializeClientApplication } from "@/index";
+import { IClientApplication } from "@/index";
+import { createContext, useContext } from "react";
 
-export const useApplication = (): AsyncState<IClientApplication> =>
-  useAsync(() => initializeClientApplication(), []);
+export const ApplicationContext = createContext<IClientApplication | null>(
+  null
+);
+
+export const useApplication = (): IClientApplication | null =>
+  useContext(ApplicationContext);
