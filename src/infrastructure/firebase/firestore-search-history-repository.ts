@@ -19,8 +19,8 @@ import { ISearchHistoryRepository } from "../search-history-repository";
 const listLimit = 256;
 
 interface IWord {
-  word: string;
   time: Date;
+  word: string;
 }
 
 export class FirestoreSearchHistoryRepository
@@ -36,13 +36,13 @@ export class FirestoreSearchHistoryRepository
 
   public async create(word: string): Promise<void> {
     await setDoc(doc(this.collection(), word), {
-      word,
       time: new Date(),
+      word,
     });
   }
 
   public async list(date: Date): Promise<string[]> {
-    let result = await getDocs(
+    const result = await getDocs(
       query(
         this.collection(),
         where(
@@ -60,7 +60,7 @@ export class FirestoreSearchHistoryRepository
       )
     );
 
-    return result.docs.map((snapshot) => (snapshot.data() as IWord).word);
+    return result.docs.map((snapshot) => snapshot.data().word);
   }
 
   private collection(): CollectionReference<IWord> {

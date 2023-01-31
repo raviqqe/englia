@@ -5,8 +5,8 @@ import {
   GoogleAuthProvider,
   signInWithRedirect,
 } from "firebase/auth";
-import { sleep } from "@/domain";
 import { IAuthenticationController } from "../authentication-controller";
+import { sleep } from "@/domain";
 
 const statusCheckDelay = 10;
 
