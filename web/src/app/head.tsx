@@ -14,8 +14,8 @@ export default (): JSX.Element => (
     <link href="/icon.svg" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
     <script
-      defer
       data-domain="dictionary.code2d.org"
+      defer
       src="https://plausible.io/js/script.js"
     ></script>
     <Pwa />
