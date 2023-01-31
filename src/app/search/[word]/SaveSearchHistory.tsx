@@ -2,14 +2,14 @@
 
 import { useAsync, useEffectOnce } from "react-use";
 import { useLocalSearchHistory } from "@/app/hooks";
-import { useApplicationInitialization } from "@/app/hooks/application";
+import { useApplication } from "@/app/hooks/application";
 
 interface IProps {
   word: string;
 }
 
 export const SaveSearchHistory = ({ word }: IProps): null => {
-  const application = useApplicationInitialization();
+  const application = useApplication();
   const history = useLocalSearchHistory();
 
   useEffectOnce(() => history.save(word));
