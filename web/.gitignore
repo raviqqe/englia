@@ -1,3 +1,12 @@
+*.tsbuildinfo
+.next
+.sentryclirc
+.vercel
+.vscode
+build
+next-env.d.ts
+node_modules
+out
 public/*.js
 public/*.map
 public/*.svg
