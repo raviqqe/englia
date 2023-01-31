@@ -19,7 +19,7 @@ export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
       icon={icon}
       onClick={() => application?.authenticationController.signIn(provider)}
     >
-      Sign in with {name}
+      Sign In with {name}
     </Button>
   );
 };
