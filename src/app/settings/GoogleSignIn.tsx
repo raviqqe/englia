@@ -10,7 +10,7 @@ export const GoogleSignIn = (): JSX.Element => {
   return (
     <Button
       icon={<FaGoogle />}
-      onClick={() => application?.authenticationController.signIn()}
+      onClick={() => application?.authenticationController.signIn("google")}
     >
       Sign in with Google
     </Button>

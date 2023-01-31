@@ -5,7 +5,10 @@ import {
   GoogleAuthProvider,
   signInWithRedirect,
 } from "firebase/auth";
-import { IAuthenticationController } from "../authentication-controller";
+import {
+  AuthenticationProvider,
+  IAuthenticationController,
+} from "../authentication-controller";
 import { sleep } from "@/domain";
 
 const statusCheckDelay = 10;
@@ -23,7 +26,7 @@ export class FirebaseAuthenticationController
     });
   }
 
-  public async signIn(): Promise<void> {
+  public async signIn(_provider: AuthenticationProvider): Promise<void> {
     await signInWithRedirect(this.auth, new GoogleAuthProvider());
   }
 
