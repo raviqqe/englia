@@ -6,6 +6,7 @@ import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initiali
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
+import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
@@ -37,8 +38,8 @@ export const initializeClientApplication =
 export const initializeServerApplication =
   // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => ({
-    wordSearcher: new FallbackWordSearcher([
-      new WiktionaryWordSearcher(),
-      new FreeDictionaryWordSearcher(),
-    ]),
+    wordSearcher: new FallbackWordSearcher(
+      [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
+      new SentryErrorReporter()
+    ),
   });

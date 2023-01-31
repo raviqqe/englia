@@ -1,8 +1,12 @@
 import { IWordDefinition } from "@/domain";
 import { IWordSearcher } from "@/infrastructure/word-searcher";
+import { IErrorReporter } from "./error-reporter";
 
 export class FallbackWordSearcher implements IWordSearcher {
-  constructor(private readonly searchers: IWordSearcher[]) {}
+  constructor(
+    private readonly searchers: IWordSearcher[],
+    private readonly errorReporter: IErrorReporter
+  ) {}
 
   public async search(word: string): Promise<IWordDefinition[]> {
     let lastError: unknown = null;
@@ -11,6 +15,7 @@ export class FallbackWordSearcher implements IWordSearcher {
       try {
         return await searcher.search(word);
       } catch (error) {
+        this.errorReporter.report(error as Error);
         lastError = error;
       }
     }
