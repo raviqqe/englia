@@ -1,9 +1,9 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
+import { ApplicationProvider } from "./hooks/application";
 import { Menu } from "./Menu";
 import styles from "./layout.module.scss";
 import "./globals.scss";
-import { ApplicationProvider } from "./hooks/application";
 
 const inter = Inter({ subsets: ["latin"] });
 
