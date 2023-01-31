@@ -1,15 +1,7 @@
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
-import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher.ts";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
-import { IWordSearcher } from "@/infrastructure/word-searcher";
-
-const wordSearcher: IWordSearcher = new FallbackWordSearcher([
-  new WiktionaryWordSearcher(),
-  new FreeDictionaryWordSearcher(),
-]);
+import { initializeServerApplication } from "@/index";
 
 interface IProps {
   word: string;
@@ -18,11 +10,12 @@ interface IProps {
 export const WordDefinitionList = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
+  const { wordSearcher } = await initializeServerApplication();
   const definitions = await wordSearcher.search(word);
 
   return (
     <div className={styles.container}>
-      {definitions.length ? (
+      {definitions[0] ? (
         <div className={styles.list}>
           {definitions.map((definition, index) => (
             <WordDefinition

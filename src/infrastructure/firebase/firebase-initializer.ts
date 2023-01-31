@@ -1,4 +1,9 @@
-import { FirebaseApp, FirebaseOptions, initializeApp } from "firebase/app";
+import {
+  FirebaseApp,
+  FirebaseOptions,
+  getApps,
+  initializeApp,
+} from "firebase/app";
 import {
   enableMultiTabIndexedDbPersistence,
   getFirestore,
@@ -13,7 +18,13 @@ export class FirebaseInitializer {
   constructor(private readonly configuration: IFirebaseConfiguration) {}
 
   public async initialize(): Promise<FirebaseApp> {
-    const app = initializeApp(this.configuration);
+    let [app] = getApps();
+
+    if (app) {
+      return app;
+    }
+
+    app = initializeApp(this.configuration);
 
     await enableMultiTabIndexedDbPersistence(getFirestore(app));
 

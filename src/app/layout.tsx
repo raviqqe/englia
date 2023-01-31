@@ -1,6 +1,7 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
 import { Menu } from "./Menu";
+import { ApplicationProvider } from "./hooks/application";
 import styles from "./layout.module.scss";
 import "./globals.scss";
 
@@ -11,13 +12,15 @@ interface IProps {
 }
 
 export default ({ children }: IProps): JSX.Element => (
-  <html lang="en">
-    <head />
-    <body className={inter.className}>
-      <div className={styles.container}>
-        <Menu />
-        {children}
-      </div>
-    </body>
-  </html>
+  <ApplicationProvider>
+    <html lang="en">
+      <head />
+      <body className={inter.className}>
+        <div className={styles.container}>
+          <Menu />
+          {children}
+        </div>
+      </body>
+    </html>
+  </ApplicationProvider>
 );
