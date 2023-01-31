@@ -1,5 +1,6 @@
 import { useAsync } from "react-use";
-import { initializeClientApplication } from "@/index";
+import { AsyncState } from "react-use/lib/useAsyncFn";
+import { IClientApplication, initializeClientApplication } from "@/index";
 
-export const useApplication = () =>
+export const useApplication = (): AsyncState<IClientApplication> =>
   useAsync(() => initializeClientApplication(), []);

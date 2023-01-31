@@ -9,12 +9,12 @@ import { ISearchHistoryRepository } from "./infrastructure/search-history-reposi
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
-interface IClientApplication {
+export interface IClientApplication {
   authenticationController: IAuthenticationController;
   searchHistoryRepository: ISearchHistoryRepository;
 }
 
-interface IServerApplication {
+export interface IServerApplication {
   wordSearcher: IWordSearcher;
 }
 
@@ -34,8 +34,8 @@ export const initializeClientApplication =
     };
   };
 
-// eslint-disable-next-line @typescript-eslint/require-await
 export const initializeServerApplication =
+  // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => ({
     wordSearcher: new FallbackWordSearcher([
       new WiktionaryWordSearcher(),
