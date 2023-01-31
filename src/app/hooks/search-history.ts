@@ -1,3 +1,4 @@
+import { takeRight } from "lodash";
 import { useLocalStorage } from "react-use";
 
 const historyLimit = 20;
@@ -14,8 +15,8 @@ export const useLocalSearchHistory = (): {
   return {
     save: (word: string) =>
       setWords(
-        [...words.filter((other) => other !== word), word].slice(
-          0,
+        takeRight(
+          [...words.filter((other) => other !== word), word],
           historyLimit
         )
       ),
