@@ -1,6 +1,6 @@
+import { IErrorReporter } from "./error-reporter";
 import { IWordDefinition } from "@/domain";
 import { IWordSearcher } from "@/infrastructure/word-searcher";
-import { IErrorReporter } from "./error-reporter";
 
 export class FallbackWordSearcher implements IWordSearcher {
   constructor(
