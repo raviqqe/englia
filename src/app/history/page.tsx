@@ -1,6 +1,5 @@
 "use client";
 
-import { Roboto_Slab } from "@next/font/google";
 import RawLink from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useAsync } from "react-use";
@@ -9,6 +8,11 @@ import { useApplication } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import { Title } from "../components/Title";
+import { ReactNode } from "react";
+
+const Message = ({ children }: { children: ReactNode }): JSX.Element => (
+  <p className={styles.message}>{children}</p>
+);
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -28,7 +32,7 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title>Search History</Title>
       {!words ? (
-        <p className={styles.message}>Loading...</p>
+        <Message>Loading...</Message>
       ) : words.length ? (
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
@@ -41,10 +45,10 @@ export default (): JSX.Element => {
           ))}
         </ul>
       ) : (
-        <p>
+        <Message>
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
-        </p>
+        </Message>
       )}
     </main>
   );
