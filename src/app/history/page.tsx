@@ -8,8 +8,7 @@ import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-
-const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
+import { Title } from "../components/Title";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -27,9 +26,7 @@ export default (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <h1 className={[styles.title, robotoSlab.className].join(" ")}>
-        Search History
-      </h1>
+      <Title>Search History</Title>
       {!words ? (
         <p className={styles.message}>Loading...</p>
       ) : words.length ? (
