@@ -10,15 +10,19 @@ interface IFirebaseConfiguration
   > {}
 
 export class FirebaseInitializer {
+  private app?: FirebaseApp;
+
   constructor(private readonly configuration: IFirebaseConfiguration) {}
 
   public async initialize(): Promise<FirebaseApp> {
-    const app = initializeApp(this.configuration);
+    if (this.app) {
+      return this.app;
+    }
 
-    // TODO Enable this.
-    // Currently, Next.js somehow mounts two of the same components on the client side.
-    // await enableMultiTabIndexedDbPersistence(getFirestore(app));
+    this.app = initializeApp(this.configuration);
 
-    return app;
+    await enableMultiTabIndexedDbPersistence(getFirestore(this.app));
+
+    return this.app;
   }
 }
