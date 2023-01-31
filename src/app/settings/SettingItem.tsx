@@ -11,7 +11,7 @@ interface IProps {
 }
 
 export const SettingItem = ({ title, children }: IProps): JSX.Element => (
-  <section>
+  <section className={styles.container}>
     <h2 className={classNames(styles.title, robotoSlab.className)}>{title}</h2>
     {children}
   </section>
