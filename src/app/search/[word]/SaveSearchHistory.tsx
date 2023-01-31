@@ -14,8 +14,9 @@ export const SaveSearchHistory = ({ word }: IProps): null => {
 
   useEffectOnce(() => history.save(word));
   useAsync(async () => {
-    if (application?.authenticationController.isSignedIn())
+    if (application?.authenticationController.isSignedIn()) {
       await application.searchHistoryRepository.create(word);
+    }
   }, [application]);
 
   return null;
