@@ -1,5 +1,5 @@
-import { initializeClientApplication } from "@/index";
 import { useAsync } from "react-use";
+import { initializeClientApplication } from "@/index";
 
 export const useApplication = () =>
-  useAsync(async () => initializeClientApplication(), []);
+  useAsync(() => initializeClientApplication(), []);

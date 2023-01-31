@@ -1,13 +1,13 @@
-import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import configuration from "./configuration.json";
-import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller";
-import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
-import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
-import { IWordSearcher } from "./infrastructure/word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
-import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
+import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller";
+import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
+import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
+import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
+import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
+import { IWordSearcher } from "./infrastructure/word-searcher";
 
 interface IClientApplication {
   authenticationController: IAuthenticationController;
@@ -34,12 +34,11 @@ export const initializeClientApplication =
     };
   };
 
+// eslint-disable-next-line @typescript-eslint/require-await
 export const initializeServerApplication =
-  async (): Promise<IServerApplication> => {
-    return {
-      wordSearcher: new FallbackWordSearcher([
-        new WiktionaryWordSearcher(),
-        new FreeDictionaryWordSearcher(),
-      ]),
-    };
-  };
+  async (): Promise<IServerApplication> => ({
+    wordSearcher: new FallbackWordSearcher([
+      new WiktionaryWordSearcher(),
+      new FreeDictionaryWordSearcher(),
+    ]),
+  });

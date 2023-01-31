@@ -1,7 +1,7 @@
-import { initializeServerApplication } from "@/index";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./WordDefinitionList.module.scss";
+import { initializeServerApplication } from "@/index";
 
 interface IProps {
   word: string;
