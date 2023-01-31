@@ -2,7 +2,7 @@
 
 English dictionary for English learners.
 
-## Technologies
+## Infrastructure
 
 - [Wiktionary](https://en.wiktionary.org)
 - [Free Dictionary API](https://github.com/meetDeveloper/freeDictionaryAPI)
