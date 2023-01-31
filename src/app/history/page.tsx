@@ -21,7 +21,7 @@ export default (): JSX.Element => {
   const { value: words } = useAsync(async () => {
     if (!application) {
       return null;
-    } else if (!application.authenticationController.isSignedIn()) {
+    } else if (!(await application.authenticationController.isSignedIn())) {
       return history.words;
     }
 
