@@ -10,12 +10,23 @@ import {
 } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
+import { useAsync } from "react-use";
 
 const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
 
 export default (): JSX.Element => {
   const application = useApplicationInitialization();
-  const { words } = useLocalSearchHistory();
+  const localHistory = useLocalSearchHistory();
+
+  const { value: words } = useAsync(async () => {
+    if (!application) {
+      return null;
+    } else if (!application.authenticationController.isSignedIn()) {
+      return localHistory.words;
+    }
+
+    return application.searchHistoryRepository.list(new Date());
+  }, [application]);
 
   return (
     <ApplicationContext.Provider value={application ?? null}>
@@ -23,7 +34,7 @@ export default (): JSX.Element => {
         <h1 className={[styles.title, robotoSlab.className].join(" ")}>
           Search History
         </h1>
-        {words.length ? (
+        {words?.length ? (
           <ul className={styles.wordList}>
             {[...words].reverse().map((word) => (
               <li key={word}>
