@@ -9,7 +9,8 @@
     "build:png": "scripts/build_png.sh",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest --coverage"
+    "test": "vitest --coverage",
+    "sentry:login": "sentry-cli login"
   },
   "dependencies": {
     "@next/font": "13.1.4",
@@ -18,9 +19,11 @@
     "css-select": "^5.1.0",
     "domhandler": "^5.0.3",
     "domutils": "^3.0.1",
+    "firebase": "^9.16.0",
     "fuse.js": "^6.6.2",
     "htmlparser2": "^8.0.1",
     "lodash": "^4.17.21",
+    "luxon": "^3.2.1",
     "next": "13.1.4",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -30,8 +33,10 @@
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "git://github.com/raviqqe/eslint-config",
+    "@sentry/cli": "^2.12.0",
     "@testing-library/react": "^13.4.0",
     "@types/lodash": "^4.14.191",
+    "@types/luxon": "^3.2.0",
     "@types/node": "18.11.18",
     "@types/react": "18.0.27",
     "@types/react-dom": "18.0.10",
