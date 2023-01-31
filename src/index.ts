@@ -6,21 +6,39 @@ import { IAuthenticationController } from "./infrastructure/authentication-contr
 import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
+import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
+import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 
-interface IApplication {
+interface IClientApplication {
   authenticationController: IAuthenticationController;
   searchHistoryRepository: ISearchHistoryRepository;
+}
+
+interface IServerApplication {
   wordSearcher: IWordSearcher;
 }
 
-export const main = async (): Promise<IApplication> => {
-  const firebaseApp = await new FirebaseInitializer(
-    configuration.firebase
-  ).initialize();
+export const initializeClientApplication =
+  async (): Promise<IClientApplication> => {
+    const firebaseApp = await new FirebaseInitializer(
+      configuration.firebase
+    ).initialize();
 
+    return {
+      authenticationController: new FirebaseAuthenticationController(
+        firebaseApp
+      ),
+      searchHistoryRepository: new FirestoreSearchHistoryRepository(
+        firebaseApp
+      ),
+    };
+  };
+
+export const initializeServerApplication = (): IServerApplication => {
   return {
-    authenticationController: new FirebaseAuthenticationController(firebaseApp),
-    searchHistoryRepository: new FirestoreSearchHistoryRepository(firebaseApp),
-    wordSearcher: new FallbackWordSearcher([]),
+    wordSearcher: new FallbackWordSearcher([
+      new WiktionaryWordSearcher(),
+      new FreeDictionaryWordSearcher(),
+    ]),
   };
 };
