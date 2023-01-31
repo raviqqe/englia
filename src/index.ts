@@ -34,11 +34,12 @@ export const initializeClientApplication =
     };
   };
 
-export const initializeServerApplication = (): IServerApplication => {
-  return {
-    wordSearcher: new FallbackWordSearcher([
-      new WiktionaryWordSearcher(),
-      new FreeDictionaryWordSearcher(),
-    ]),
+export const initializeServerApplication =
+  async (): Promise<IServerApplication> => {
+    return {
+      wordSearcher: new FallbackWordSearcher([
+        new WiktionaryWordSearcher(),
+        new FreeDictionaryWordSearcher(),
+      ]),
+    };
   };
-};
