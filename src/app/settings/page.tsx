@@ -1,12 +1,15 @@
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { GoogleSignIn } from "./GoogleSignIn";
+import { SignInButton } from "./SignInButton";
+import { FaGoogle } from "react-icons/fa";
+import { SettingItem } from "./SettingItem";
 
 export default (): JSX.Element => (
-  <div className={styles.container}>
-    <div className={styles.section}>
-      <GoogleSignIn />
-    </div>
+  <main className={styles.container}>
+    <h1>Settings</h1>
+    <SettingItem title="Data Sync">
+      <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
+    </SettingItem>
     <WiktionaryNotice />
-  </div>
+  </main>
 );
