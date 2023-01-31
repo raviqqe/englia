@@ -2,7 +2,7 @@ import { useLocalStorage } from "react-use";
 
 const historyLimit = 20;
 
-export const useSearchHistory = (): {
+export const useLocalSearchHistory = (): {
   words: string[];
   save: (word: string) => void;
 } => {
