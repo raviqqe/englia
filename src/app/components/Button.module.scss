@@ -1,0 +1,12 @@
+.button {
+  composes: click-effect from "../common.module.scss";
+  background: var(--primary-interactive-color);
+  font-size: inherit;
+  padding: 1rem;
+  color: white;
+  border: none;
+}
+
+.icon {
+  margin-right: 1em;
+}

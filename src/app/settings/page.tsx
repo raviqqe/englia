@@ -4,7 +4,9 @@ import { GoogleSignIn } from "./GoogleSignIn";
 
 export default (): JSX.Element => (
   <div className={styles.container}>
-    <GoogleSignIn />
+    <div className={styles.section}>
+      <GoogleSignIn />
+    </div>
     <WiktionaryNotice />
   </div>
 );

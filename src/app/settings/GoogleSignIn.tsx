@@ -1,15 +1,18 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
+import { Button } from "../components/Button";
 import { useApplication } from "../hooks/application";
 
 export const GoogleSignIn = (): JSX.Element => {
   const application = useApplication();
 
   return (
-    <button onClick={() => application?.authenticationController.signIn()}>
-      <FaGoogle />
+    <Button
+      icon={<FaGoogle />}
+      onClick={() => application?.authenticationController.signIn()}
+    >
       Sign in with Google
-    </button>
+    </Button>
   );
 };
