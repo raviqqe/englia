@@ -1,4 +1,4 @@
 export interface ISearchHistoryRepository {
-  get(date: Date): Promise<string[]>;
-  set(word: string): Promise<void>;
+  list(date: Date): Promise<string[]>;
+  create(word: string): Promise<void>;
 }
