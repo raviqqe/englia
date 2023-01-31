@@ -16,13 +16,13 @@ const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
 
 export default (): JSX.Element => {
   const application = useApplicationInitialization();
-  const localHistory = useLocalSearchHistory();
+  const history = useLocalSearchHistory();
 
   const { value: words } = useAsync(async () => {
     if (!application) {
       return null;
     } else if (!application.authenticationController.isSignedIn()) {
-      return localHistory.words;
+      return history.words;
     }
 
     return application.searchHistoryRepository.list(new Date());
