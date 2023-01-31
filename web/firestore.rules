@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/projects/{projectName} {
+      allow read, write: if request.auth.uid == userId;
+    }
+    match /version/1/users/{userId}/words/{word} {
+      allow read, write: if request.auth.uid == userId;
+    }
+  }
+}
