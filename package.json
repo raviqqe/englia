@@ -9,7 +9,8 @@
     "build:png": "scripts/build_png.sh",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest --coverage"
+    "test": "vitest --coverage",
+    "sentry:login": "sentry-cli login"
   },
   "dependencies": {
     "@next/font": "13.1.4",
