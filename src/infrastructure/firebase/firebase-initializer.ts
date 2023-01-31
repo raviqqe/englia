@@ -15,7 +15,9 @@ export class FirebaseInitializer {
   public async initialize(): Promise<FirebaseApp> {
     const app = initializeApp(this.configuration);
 
-    await enableMultiTabIndexedDbPersistence(getFirestore(app));
+    // TODO Enable this.
+    // Currently, Next.js somehow mounts two of the same components on the client side.
+    // await enableMultiTabIndexedDbPersistence(getFirestore(app));
 
     return app;
   }
