@@ -4,10 +4,13 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
+import { IWordSearcher } from "./infrastructure/word-searcher";
+import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
 
 interface IApplication {
   authenticationController: IAuthenticationController;
   searchHistoryRepository: ISearchHistoryRepository;
+  wordSearcher: IWordSearcher;
 }
 
 export const main = async (): Promise<IApplication> => {
@@ -18,5 +21,6 @@ export const main = async (): Promise<IApplication> => {
   return {
     authenticationController: new FirebaseAuthenticationController(firebaseApp),
     searchHistoryRepository: new FirestoreSearchHistoryRepository(firebaseApp),
+    wordSearcher: new FallbackWordSearcher([]),
   };
 };
