@@ -34,8 +34,8 @@ export default (): JSX.Element => {
           <SignInButton
             icon={<FaGoogle />}
             name="Google"
-            provider="google"
             onClick={retry}
+            provider="google"
           />
         )}
       </SettingItem>
