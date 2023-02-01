@@ -6,18 +6,15 @@
 
 .icon {
   line-height: 0;
-
-  > img {
-    animation: spin 4s infinite linear;
-  }
+  animation: spin 4s infinite linear;
 
   @keyframes spin {
     from {
-      filter: linear-gradient(0deg, white, transparent);
+      transform: rotate(0deg);
     }
 
     to {
-      filter: linear-gradient(360deg, white, transparent);
+      transform: rotate(360deg);
     }
   }
 }

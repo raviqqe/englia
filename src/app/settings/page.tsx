@@ -25,6 +25,7 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Settings</Title>
+      <Loading />
       <SettingItem title="Data Sync">
         {loading ? (
           <Loading />
