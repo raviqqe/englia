@@ -1,4 +1,5 @@
 {
+  "name": "InfiniDict",
   "firebase": {
     "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
     "authDomain": "dictionary-d4b4f.firebaseapp.com",
