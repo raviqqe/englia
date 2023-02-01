@@ -16,12 +16,12 @@ export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
     <Button
       className={styles.button}
       icon={<MdLogout />}
-      onClick={() => {
+      onClick={async () => {
         if (!application) {
           return;
         }
 
-        application.authenticationController.signOut();
+        await application.authenticationController.signOut();
         onClick?.();
       }}
     >
