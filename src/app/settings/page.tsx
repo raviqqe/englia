@@ -28,8 +28,8 @@ export default (): JSX.Element => {
       <Title>Settings</Title>
       <div className={styles.items}>
         <SettingItem
-          title="Device sync"
           description="Enabling device sync requires sign-in."
+          title="Device sync"
         >
           {loading ? (
             <Loading />
@@ -45,8 +45,8 @@ export default (): JSX.Element => {
           )}
         </SettingItem>
         <SettingItem
-          title="Delete account"
           description="This action deletes all data associated with the current account."
+          title="Delete account"
         >
           <DeleteAccountButton onClick={retry} />
         </SettingItem>

@@ -20,7 +20,7 @@ export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
     </div>
     <ul className={styles.meaningList}>
       {definition.partsOfSpeech.map(({ partOfSpeech, definitions }) => (
-        <li key={partOfSpeech} className={styles.meaning}>
+        <li className={styles.meaning} key={partOfSpeech}>
           <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
           <ol className={styles.definitionList}>
             {definitions.map((definition) => (
