@@ -9,8 +9,6 @@ interface IWiktionaryData {
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
-  // TODO Rewrite this as a real parser for robustness.
-  // TODO Test this parser with some words (e.g. apple, sound, and read.)
   public async search(word: string): Promise<IWordDefinition[]> {
     word = word.trim();
 
