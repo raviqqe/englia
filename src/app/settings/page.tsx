@@ -33,6 +33,7 @@ export default (): JSX.Element => {
           <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
         )}
       </SettingItem>
+      <hr className={styles.line} />
       <WiktionaryNotice />
     </main>
   );
