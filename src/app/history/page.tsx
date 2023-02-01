@@ -32,7 +32,7 @@ export default (): JSX.Element => {
         <Loading />
       ) : words.length ? (
         <ul className={styles.wordList}>
-          {[...words].reverse().map((word) => (
+          {[...words].map((word) => (
             <li key={word}>
               <RawLink className={styles.word} href={`/search/${word}`}>
                 {word}
