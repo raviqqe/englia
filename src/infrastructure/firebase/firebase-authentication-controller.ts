@@ -43,7 +43,7 @@ export class FirebaseAuthenticationController
     const user = this.auth.currentUser;
 
     if (user) {
-      deleteUser(user);
+      await deleteUser(user);
     }
   }
 
