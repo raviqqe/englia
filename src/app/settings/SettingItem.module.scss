@@ -1,12 +1,9 @@
 .container {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   padding: 0;
-
-  @media (max-aspect-ratio: 1/1) {
-    flex-direction: column;
-  }
 }
 
 .definition {
