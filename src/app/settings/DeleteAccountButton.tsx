@@ -3,7 +3,7 @@
 import { MdDeleteForever } from "react-icons/md";
 import { Button } from "../components/Button";
 import { useApplication } from "../hooks/application";
-import styles from "./SignOutButton.module.scss";
+import styles from "./DeleteAccountButton.module.scss";
 
 interface IProps {
   onClick?: () => void;
