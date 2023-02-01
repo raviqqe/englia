@@ -6,4 +6,4 @@ set -e
 curl -fsSL https://github.com/dolph/dictionary/raw/master/popular.txt >public/words.txt
 npm run build:svg
 
-npx next build
+npx next build "$@"
