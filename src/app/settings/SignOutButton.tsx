@@ -25,7 +25,7 @@ export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
         onClick?.();
       }}
     >
-      Sign Out
+      Sign out
     </Button>
   );
 };

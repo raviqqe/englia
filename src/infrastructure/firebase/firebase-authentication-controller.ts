@@ -1,6 +1,7 @@
 import { FirebaseApp } from "firebase/app";
 import {
   Auth,
+  deleteUser,
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
@@ -35,6 +36,14 @@ export class FirebaseAuthenticationController
 
     while (this.signedIn) {
       await sleep(statusCheckDelay);
+    }
+  }
+
+  public async deleteAccount(): Promise<void> {
+    const user = this.auth.currentUser;
+
+    if (user) {
+      await deleteUser(user);
     }
   }
 

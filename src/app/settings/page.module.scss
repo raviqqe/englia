@@ -1,10 +1,22 @@
 .container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   flex: 1;
-  padding: 1rem 2rem;
+  padding: var(--page-padding);
 }
 
-.line {
-  border: none;
-  border-top: 0.1rem solid var(--border-color);
-  margin: 2rem 0 1rem;
+.items {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    padding: 1.1rem;
+    border-bottom: 0.1rem solid var(--border-color);
+  }
+}
+
+.footer {
+  padding: 0 1rem;
+  font-size: 0.8rem;
 }

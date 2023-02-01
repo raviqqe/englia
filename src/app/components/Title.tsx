@@ -1,16 +1,14 @@
-import { Roboto_Slab } from "@next/font/google";
+import { Bitter } from "@next/font/google";
 import classNames from "classnames";
 import { ReactNode } from "react";
 import styles from "./Title.module.scss";
 
-const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
+const font = Bitter({ subsets: ["latin"] });
 
 interface IProps {
   children: ReactNode;
 }
 
 export const Title = ({ children }: IProps): JSX.Element => (
-  <h1 className={classNames(styles.container, robotoSlab.className)}>
-    {children}
-  </h1>
+  <h1 className={classNames(styles.container, font.className)}>{children}</h1>
 );

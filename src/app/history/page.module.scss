@@ -1,13 +1,17 @@
 .container {
-  padding: 1rem 2rem;
-  overflow: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   flex: 1;
+  overflow: scroll;
+  padding: var(--page-padding);
 }
 
 .wordList {
+  margin: 0;
   font-size: 1.2rem;
 
-  > li:not(:first-child) {
+  > :not(:first-child) {
     margin-top: 0.5rem;
   }
 }

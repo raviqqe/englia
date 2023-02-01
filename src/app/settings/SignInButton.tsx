@@ -28,7 +28,7 @@ export const SignInButton = ({
         onClick?.();
       }}
     >
-      Sign In with {name}
+      Sign in with {name}
     </Button>
   );
 };

@@ -17,12 +17,18 @@ export default ({ params: { word } }: IProps): JSX.Element => (
   <main className={styles.container}>
     <SearchBar autoFocus={!word} />
     {word ? (
-      <div className={styles.definition}>
-        <Suspense fallback={<Loading />}>
+      <Suspense
+        fallback={
+          <div className={styles.loadingContainer}>
+            <Loading />
+          </div>
+        }
+      >
+        <div className={styles.definition}>
           {/* @ts-expect-error server component */}
           <WordDefinitionList word={word} />
-        </Suspense>
-      </div>
+        </div>
+      </Suspense>
     ) : (
       <div className={styles.icon}>
         <Image alt="logo" height={iconSize} src="/icon.svg" width={iconSize} />
