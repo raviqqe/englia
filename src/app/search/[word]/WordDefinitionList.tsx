@@ -16,7 +16,7 @@ export const WordDefinitionList = async ({
   return (
     <div className={styles.container}>
       {definitions[0] ? (
-        <div className={styles.list}>
+        <>
           {definitions.map((definition, index) => (
             <WordDefinition
               definition={definition}
@@ -25,7 +25,7 @@ export const WordDefinitionList = async ({
             />
           ))}
           <SaveSearchHistory word={definitions[0].word} />
-        </div>
+        </>
       ) : (
         <p className={styles.emptyResult}>
           &quot;{word}&quot; is not found in our dictionary.
