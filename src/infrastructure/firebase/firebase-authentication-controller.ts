@@ -3,7 +3,7 @@ import {
   Auth,
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
+  signInWithPopup,
 } from "firebase/auth";
 import {
   AuthenticationProvider,
@@ -27,7 +27,7 @@ export class FirebaseAuthenticationController
   }
 
   public async signIn(_provider: AuthenticationProvider): Promise<void> {
-    await signInWithRedirect(this.auth, new GoogleAuthProvider());
+    await signInWithPopup(this.auth, new GoogleAuthProvider());
   }
 
   public async signOut(): Promise<void> {
