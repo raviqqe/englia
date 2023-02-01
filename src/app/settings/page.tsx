@@ -1,14 +1,14 @@
 "use client";
 
+import { FaGoogle } from "react-icons/fa";
+import { useAsyncRetry } from "react-use";
+import { Title } from "../components/Title";
+import { useApplication } from "../hooks/application";
+import { SettingItem } from "./SettingItem";
+import { SignInButton } from "./SignInButton";
+import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { SignInButton } from "./SignInButton";
-import { FaGoogle } from "react-icons/fa";
-import { SettingItem } from "./SettingItem";
-import { Title } from "../components/Title";
-import { useAsyncRetry } from "react-use";
-import { useApplication } from "../hooks/application";
-import { SignOutButton } from "./SignOutButton";
 
 export default (): JSX.Element => {
   const application = useApplication();
