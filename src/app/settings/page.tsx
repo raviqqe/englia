@@ -12,7 +12,11 @@ import styles from "./page.module.scss";
 
 export default (): JSX.Element => {
   const application = useApplication();
-  const { value: signedIn, retry } = useAsyncRetry(
+  const {
+    value: signedIn,
+    loading,
+    retry,
+  } = useAsyncRetry(
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
@@ -21,7 +25,9 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title>Settings</Title>
       <SettingItem title="Data Sync">
-        {signedIn ? (
+        {loading ? (
+          <p>Loading...</p>
+        ) : signedIn ? (
           <SignOutButton onClick={retry} />
         ) : (
           <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
