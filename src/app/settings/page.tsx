@@ -44,7 +44,10 @@ export default (): JSX.Element => {
             />
           )}
         </SettingItem>
-        <SettingItem title="Delete account">
+        <SettingItem
+          title="Delete account"
+          description="This action deletes all data associated with the current account."
+        >
           <DeleteAccountButton onClick={retry} />
         </SettingItem>
       </div>
