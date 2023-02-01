@@ -42,7 +42,7 @@ export default (): JSX.Element => {
           )}
         </SettingItem>
         <SettingItem title="Delete account">
-          <DeleteAccountButton />
+          <DeleteAccountButton onClick={retry} />
         </SettingItem>
       </div>
       <div className={styles.footer}>
