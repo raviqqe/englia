@@ -5,9 +5,7 @@ import { IWordDefinition } from "@/domain";
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 
 interface IWiktionaryData {
-  parse: {
-    text: { ["*"]: string };
-  };
+  parse: { text: string };
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
@@ -26,11 +24,12 @@ export class WiktionaryWordSearcher implements IWordSearcher {
         new URLSearchParams({
           action: "parse",
           format: "json",
+          formatversion: "2",
           page: word,
         }).toString()
     );
     const json = (await response.json()) as IWiktionaryData;
 
-    return wiktionary.parse(json.parse.text["*"]);
+    return wiktionary.parse(json.parse.text);
   }
 }
