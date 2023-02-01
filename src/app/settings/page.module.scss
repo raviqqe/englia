@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  padding: 2rem;
+  padding: var(--page-padding);
 }
 
 .settingItems {
