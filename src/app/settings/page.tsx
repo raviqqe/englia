@@ -25,7 +25,7 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Settings</Title>
-      <SettingItem title="Data Sync">
+      <SettingItem title="Device sync">
         {loading ? (
           <Loading />
         ) : signedIn ? (
@@ -38,6 +38,14 @@ export default (): JSX.Element => {
             provider="google"
           />
         )}
+      </SettingItem>
+      <SettingItem title="Delete account">
+        <SignInButton
+          icon={<FaGoogle />}
+          name="Google"
+          onClick={retry}
+          provider="google"
+        />
       </SettingItem>
       <hr className={styles.line} />
       <WiktionaryNotice />
