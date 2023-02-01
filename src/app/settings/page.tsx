@@ -2,6 +2,7 @@
 
 import { FaGoogle } from "react-icons/fa";
 import { useAsyncRetry } from "react-use";
+import { Loading } from "../components/Loading";
 import { Title } from "../components/Title";
 import { useApplication } from "../hooks/application";
 import { SettingItem } from "./SettingItem";
@@ -9,7 +10,6 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { Loading } from "../components/Loading";
 
 export default (): JSX.Element => {
   const application = useApplication();

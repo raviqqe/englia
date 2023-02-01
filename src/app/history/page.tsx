@@ -3,13 +3,13 @@
 import RawLink from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useAsync } from "react-use";
+import { Loading } from "../components/Loading";
 import { Message } from "../components/Message";
 import { Title } from "../components/Title";
 import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-import { Loading } from "../components/Loading";
 
 export default (): JSX.Element => {
   const application = useApplication();
