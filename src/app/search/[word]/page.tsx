@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
 import { WordDefinitionList } from "./WordDefinitionList";
 import styles from "./page.module.scss";
+import { Loading } from "@/app/components/Loading";
 
 const iconSize = 512;
 
@@ -16,12 +17,18 @@ export default ({ params: { word } }: IProps): JSX.Element => (
   <main className={styles.container}>
     <SearchBar autoFocus={!word} />
     {word ? (
-      <Suspense fallback={<div className={styles.loader}>Loading...</div>}>
-        <div className={styles.wordDefinition}>
+      <div className={styles.wordDefinition}>
+        <Suspense
+          fallback={
+            <div className={styles.message}>
+              <Loading />
+            </div>
+          }
+        >
           {/* @ts-expect-error server component */}
           <WordDefinitionList word={word} />
-        </div>
-      </Suspense>
+        </Suspense>
+      </div>
     ) : (
       <div className={styles.iconContainer}>
         <Image

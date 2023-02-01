@@ -4,7 +4,7 @@
 }
 
 .link {
-  composes: click-effect from "./common.module.scss";
+  composes: clickEffect from "./common.module.scss";
   color: white;
   padding: 1rem;
   text-decoration: none;

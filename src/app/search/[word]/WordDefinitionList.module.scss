@@ -5,6 +5,7 @@
   overflow: hidden;
   position: relative;
 
+  // TODO Move those styles and scrolling configuration to parent components.
   &::after {
     --shadow-size: 0.6rem;
     --shadow-color: white;

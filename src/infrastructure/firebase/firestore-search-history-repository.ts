@@ -16,7 +16,7 @@ import {
 import { DateTime } from "luxon";
 import { ISearchHistoryRepository } from "../search-history-repository";
 
-const listLimit = 256;
+const listLimit = 1000;
 
 interface IWord {
   time: Date;

@@ -1,0 +1,18 @@
+.button {
+  composes: clickEffect from "../common.module.scss";
+  display: flex;
+  align-items: center;
+  background: var(--primary-interactive-color);
+  font-size: inherit;
+  padding: 1em 1.2em;
+  color: white;
+  border: none;
+  border-radius: 0.5em;
+  box-shadow: var(--box-shadow);
+}
+
+.icon {
+  font-size: 1.2em;
+  margin-right: 0.5em;
+  line-height: 0;
+}

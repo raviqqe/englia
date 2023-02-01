@@ -1,6 +1,10 @@
 .container {
-  display: grid;
-  place-items: center;
   flex: 1;
-  padding: 1rem;
+  padding: 1rem 2rem;
+}
+
+.line {
+  border: none;
+  border-top: 0.1rem solid lightgray;
+  margin: 2rem 0 1rem;
 }
