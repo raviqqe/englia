@@ -1,6 +1,6 @@
 .icon {
   line-height: 0;
-  animation: spin;
+  animation: spin 4s infinite linear;
 
   @keyframes spin {
     from {
