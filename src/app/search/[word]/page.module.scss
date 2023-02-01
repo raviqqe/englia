@@ -14,6 +14,10 @@
   }
 }
 
+.loadingContainer {
+  padding: 1.5rem 2rem;
+}
+
 .definition {
   display: flex;
   flex-direction: column;
@@ -23,7 +27,6 @@
 
   > * {
     overflow: scroll;
-    padding: 0 1rem;
   }
 
   // TODO Move those styles and scrolling configuration to parent components.
