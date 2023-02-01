@@ -1,9 +1,9 @@
-import { Roboto_Slab } from "@next/font/google";
+import { Nunito, Roboto_Slab } from "@next/font/google";
 import classNames from "classnames";
 import { ReactNode } from "react";
 import styles from "./Title.module.scss";
 
-const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
+const robotoSlab = Nunito({ subsets: ["latin"] });
 
 interface IProps {
   children: ReactNode;
