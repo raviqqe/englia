@@ -31,7 +31,12 @@ export default (): JSX.Element => {
         ) : signedIn ? (
           <SignOutButton onClick={retry} />
         ) : (
-          <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
+          <SignInButton
+            icon={<FaGoogle />}
+            name="Google"
+            provider="google"
+            onClick={retry}
+          />
         )}
       </SettingItem>
       <hr className={styles.line} />
