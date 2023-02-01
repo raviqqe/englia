@@ -22,6 +22,7 @@ export class WiktionaryWordSearcher implements IWordSearcher {
         new URLSearchParams({
           action: "parse",
           format: "json",
+          // spell-checker: disable-next-line
           formatversion: "2",
           page: word,
         }).toString()
