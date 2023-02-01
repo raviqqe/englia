@@ -10,7 +10,6 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { Button } from "../components/Button";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -41,9 +40,7 @@ export default (): JSX.Element => {
         )}
       </SettingItem>
       <SettingItem title="Delete account">
-        <Button icon={<FaGoogle />} onClick={retry} provider="google">
-          Delete
-        </Button>
+        <SignOutButton />
       </SettingItem>
       <hr className={styles.line} />
       <WiktionaryNotice />
