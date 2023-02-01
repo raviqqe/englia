@@ -16,6 +16,10 @@
   border: none;
   flex: 1;
   min-width: 0;
+
+  &::placeholder {
+    color: var(--secondary-text-color);
+  }
 }
 
 .button {
