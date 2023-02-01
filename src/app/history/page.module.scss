@@ -11,7 +11,7 @@
   margin: 0;
   font-size: 1.2rem;
 
-  > li:not(:first-child) {
+  > :not(:first-child) {
     margin-top: 0.5rem;
   }
 }
