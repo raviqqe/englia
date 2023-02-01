@@ -9,6 +9,7 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
+import { Loading } from "../components/Loading";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -26,7 +27,7 @@ export default (): JSX.Element => {
       <Title>Settings</Title>
       <SettingItem title="Data Sync">
         {loading ? (
-          <p>Loading...</p>
+          <Loading />
         ) : signedIn ? (
           <SignOutButton onClick={retry} />
         ) : (

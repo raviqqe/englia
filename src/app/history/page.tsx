@@ -1,18 +1,15 @@
 "use client";
 
 import RawLink from "next/link";
-import { ReactNode } from "react";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import { useAsync } from "react-use";
+import { Message } from "../components/Message";
 import { Title } from "../components/Title";
 import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-
-const Message = ({ children }: { children: ReactNode }): JSX.Element => (
-  <p className={styles.message}>{children}</p>
-);
+import { Loading } from "../components/Loading";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -32,7 +29,7 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title>Search History</Title>
       {!words ? (
-        <Message>Loading...</Message>
+        <Loading />
       ) : words.length ? (
         <ul className={styles.wordList}>
           {[...words].reverse().map((word) => (
