@@ -1,0 +1,34 @@
+"use client";
+
+import { MdDeleteForever } from "react-icons/md";
+import { Button } from "../components/Button";
+import { useApplication } from "../hooks/application";
+import styles from "./SignOutButton.module.scss";
+
+interface IProps {
+  onClick?: () => void;
+}
+
+export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
+  const application = useApplication();
+
+  return (
+    <Button
+      className={styles.button}
+      icon={<MdDeleteForever />}
+      onClick={async () => {
+        if (
+          !application ||
+          (await application.authenticationController.isSignedIn())
+        ) {
+          return;
+        }
+
+        await application.authenticationController.signOut();
+        onClick?.();
+      }}
+    >
+      Delete
+    </Button>
+  );
+};
