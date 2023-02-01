@@ -1,3 +1,9 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .icon {
   line-height: 0;
   animation: spin 4s infinite linear;
