@@ -1,12 +1,12 @@
 import { Message } from "./Message";
-import { FiLoader } from "react-icons/fi";
+import { BiLoaderAlt } from "react-icons/bi";
 import styles from "./Loading.module.scss";
 
 export const Loading = (): JSX.Element => (
   <Message>
     <div className={styles.container}>
       <span className={styles.icon}>
-        <FiLoader />
+        <BiLoaderAlt />
       </span>
       Loading...
     </div>
