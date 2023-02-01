@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "./build.sh",
+    "build:tsc": "tsc",
     "build:svg": "svgo asset/icon.svg -o public/icon.svg",
     "build:png": "scripts/build_png.sh",
     "start": "next start",
