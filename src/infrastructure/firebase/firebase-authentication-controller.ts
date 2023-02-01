@@ -42,7 +42,7 @@ export class FirebaseAuthenticationController
   public async deleteAccount(): Promise<void> {
     const user = this.auth.currentUser;
 
-    if (user && window.confirm("Are you sure to delete this account?")) {
+    if (user) {
       await deleteUser(user);
     }
   }
