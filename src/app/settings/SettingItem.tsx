@@ -14,10 +14,10 @@ export const SettingItem = ({
   children,
 }: IProps): JSX.Element => (
   <section className={styles.container}>
-    <div>
+    <div className={styles.definition}>
       <h2 className={classNames(styles.title)}>{title}</h2>
       {description && <p className={styles.description}>{description}</p>}
     </div>
-    {children}
+    <div className={styles.input}>{children}</div>
   </section>
 );

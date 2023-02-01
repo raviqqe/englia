@@ -26,7 +26,7 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Settings</Title>
-      <div className={styles.settingItems}>
+      <div className={styles.items}>
         <SettingItem
           title="Device sync"
           description="Enabling device sync requires sign-in."
