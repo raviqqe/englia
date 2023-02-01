@@ -26,25 +26,28 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Settings</Title>
-      <SettingItem title="Device sync">
-        {loading ? (
-          <Loading />
-        ) : signedIn ? (
-          <SignOutButton onClick={retry} />
-        ) : (
-          <SignInButton
-            icon={<FaGoogle />}
-            name="Google"
-            onClick={retry}
-            provider="google"
-          />
-        )}
-      </SettingItem>
-      <SettingItem title="Delete account">
-        <DeleteAccountButton />
-      </SettingItem>
-      <hr className={styles.line} />
-      <WiktionaryNotice />
+      <div className={styles.settingItems}>
+        <SettingItem title="Device sync">
+          {loading ? (
+            <Loading />
+          ) : signedIn ? (
+            <SignOutButton onClick={retry} />
+          ) : (
+            <SignInButton
+              icon={<FaGoogle />}
+              name="Google"
+              onClick={retry}
+              provider="google"
+            />
+          )}
+        </SettingItem>
+        <SettingItem title="Delete account">
+          <DeleteAccountButton />
+        </SettingItem>
+      </div>
+      <div className={styles.footer}>
+        <WiktionaryNotice />
+      </div>
     </main>
   );
 };

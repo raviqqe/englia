@@ -3,8 +3,16 @@
   padding: 1rem 2rem;
 }
 
-.line {
-  border: none;
-  border-top: 0.1rem solid var(--border-color);
-  margin: 2rem 0 1rem;
+.settingItems {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    padding: 1rem;
+    border-bottom: 0.1rem solid var(--border-color);
+  }
+}
+
+.footer {
+  margin-top: 2rem;
 }
