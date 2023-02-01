@@ -10,11 +10,11 @@
 
   @keyframes spin {
     from {
-      transform: rotate(0deg);
+      filter: linear-gradient(0deg, white, transparent);
     }
 
     to {
-      transform: rotate(360deg);
+      filter: linear-gradient(360deg, white, transparent);
     }
   }
 }
