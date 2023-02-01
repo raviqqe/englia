@@ -1,5 +1,5 @@
 .button {
-  composes: click-effect from "../common.module.scss";
+  composes: clickEffect from "../common.module.scss";
   display: flex;
   align-items: center;
   background: var(--primary-interactive-color);

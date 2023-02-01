@@ -19,7 +19,7 @@
 }
 
 .button {
-  composes: click-effect from "../../common.module.scss";
+  composes: clickEffect from "../../common.module.scss";
   background: var(--primary-interactive-color);
   color: white;
   border: none;
