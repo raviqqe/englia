@@ -17,8 +17,8 @@
 .wordDefinition {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   flex: 1;
+  overflow: hidden;
 }
 
 .iconContainer {
@@ -32,4 +32,8 @@
   max-width: 60%;
   height: 50%;
   filter: grayscale(1) opacity(0.15);
+}
+
+.message {
+  padding: 0 1rem;
 }
