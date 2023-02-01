@@ -9,7 +9,7 @@ interface IProps {
   onClick?: () => void;
 }
 
-export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
+export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
   const application = useApplication();
 
   return (

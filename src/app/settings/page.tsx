@@ -10,6 +10,7 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
+import { DeleteAccountButton } from "./DeleteAccountButton";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -40,7 +41,7 @@ export default (): JSX.Element => {
         )}
       </SettingItem>
       <SettingItem title="Delete account">
-        <SignOutButton />
+        <DeleteAccountButton />
       </SettingItem>
       <hr className={styles.line} />
       <WiktionaryNotice />
