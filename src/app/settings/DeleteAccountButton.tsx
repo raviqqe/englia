@@ -19,7 +19,7 @@ export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
       onClick={async () => {
         if (
           !application ||
-          (await application.authenticationController.isSignedIn())
+          !(await application.authenticationController.isSignedIn())
         ) {
           return;
         }
