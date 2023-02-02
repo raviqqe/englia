@@ -16,7 +16,7 @@ import {
 import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
 
-const listBatchLimit = 20;
+const listBatchLimit = 50;
 
 interface IWord {
   time: Date;
