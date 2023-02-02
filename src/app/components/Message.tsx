@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { ReactNode } from "react";
+import { forwardRef, ReactNode, Ref } from "react";
 import styles from "./Message.module.scss";
 
 interface IProps {
@@ -7,6 +7,10 @@ interface IProps {
   children: ReactNode;
 }
 
-export const Message = ({ className, children }: IProps): JSX.Element => (
-  <p className={classNames(styles.container, className)}>{children}</p>
+export const Message = forwardRef(
+  ({ className, children }: IProps, ref: Ref<HTMLDivElement>): JSX.Element => (
+    <div className={classNames(styles.container, className)} ref={ref}>
+      {children}
+    </div>
+  )
 );
