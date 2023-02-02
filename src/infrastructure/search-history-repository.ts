@@ -1,4 +1,4 @@
 export interface ISearchHistoryRepository {
-  list(date: Date): Promise<string[]>;
+  list(): AsyncIterator<string[], void>;
   create(word: string): Promise<void>;
 }

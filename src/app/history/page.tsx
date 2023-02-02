@@ -9,20 +9,22 @@ import { useApplication } from "../hooks/application";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
+import { useAsyncIterator } from "../hooks/async-iterator";
 
 export default (): JSX.Element => {
   const application = useApplication();
   const history = useLocalSearchHistory();
 
-  const { value: words } = useAsync(async () => {
-    if (!application) {
-      return null;
-    } else if (!(await application.authenticationController.isSignedIn())) {
-      return history.words;
-    }
-
-    return application.searchHistoryRepository.list(new Date());
-  }, [application]);
+  const signedIn = useAsync(async () =>
+    application?.authenticationController.isSignedIn()
+  );
+  const { value: iterator } = useAsync(async () => {
+    return application && signedIn
+      ? application.searchHistoryRepository.list()
+      : undefined;
+  }, [application, signedIn]);
+  const { value: remoteWords, load } = useAsyncIterator(iterator);
+  const words = remoteWords ?? history.words;
 
   return (
     <main className={styles.container}>
@@ -31,7 +33,7 @@ export default (): JSX.Element => {
         <Loading />
       ) : words.length ? (
         <ul className={styles.wordList}>
-          {[...words].map((word) => (
+          {words.map((word) => (
             <li key={word}>
               <WordLink word={word} />
             </li>

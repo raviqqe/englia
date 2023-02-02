@@ -11,12 +11,10 @@ import {
   orderBy,
   query,
   setDoc,
-  where,
 } from "firebase/firestore";
-import { DateTime } from "luxon";
 import { ISearchHistoryRepository } from "../search-history-repository";
 
-const listLimit = 1000;
+const listBatchLimit = 20;
 
 interface IWord {
   time: Date;
@@ -41,26 +39,19 @@ export class FirestoreSearchHistoryRepository
     });
   }
 
-  public async list(date: Date): Promise<string[]> {
-    const result = await getDocs(
-      query(
-        this.collection(),
-        where(
-          "time",
-          ">=",
-          DateTime.fromJSDate(date).toLocal().startOf("day").toJSDate()
-        ),
-        where(
-          "time",
-          "<",
-          DateTime.fromJSDate(date).toLocal().endOf("day").toJSDate()
-        ),
-        orderBy("time", "desc"),
-        limit(listLimit)
-      )
+  public async *list(): AsyncIterator<string[], void> {
+    const listQuery = query(
+      this.collection(),
+      orderBy("time", "desc"),
+      limit(listBatchLimit)
     );
+    let result = await getDocs(listQuery);
 
-    return result.docs.map((snapshot) => snapshot.data().word);
+    while (result.docs.length > 0) {
+      yield result.docs.map((snapshot) => snapshot.data().word);
+
+      result = await getDocs(listQuery);
+    }
   }
 
   private collection(): CollectionReference<IWord> {
