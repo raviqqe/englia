@@ -1,0 +1,21 @@
+import {
+  IAuthenticationController,
+  ISearchHistoryRepository,
+} from "@/infrastructure";
+
+export class AccountDeleter {
+  constructor(
+    private readonly authenticationController: IAuthenticationController,
+    private readonly localSearchHistoryRepository: ISearchHistoryRepository,
+    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository
+  ) {}
+
+  public async delete(): Promise<void> {
+    if (await this.authenticationController.isSignedIn()) {
+      this.remoteSearchHistoryRepository.delete();
+      await this.authenticationController.deleteAccount();
+    } else {
+      this.localSearchHistoryRepository.delete();
+    }
+  }
+}

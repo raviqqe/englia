@@ -1,3 +1,4 @@
+import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
 import configuration from "./configuration.json";
@@ -13,6 +14,7 @@ import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searche
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
 export interface IClientApplication {
+  accountDeleter: AccountDeleter;
   authenticationController: IAuthenticationController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
@@ -37,6 +39,11 @@ export const initializeClientApplication =
     );
 
     return {
+      accountDeleter: new AccountDeleter(
+        authenticationController,
+        localSearchHistoryRepository,
+        remoteSearchHistoryRepository
+      ),
       authenticationController,
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,

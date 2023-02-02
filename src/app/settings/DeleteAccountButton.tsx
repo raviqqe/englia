@@ -24,13 +24,12 @@ export const DeleteAccountButton = ({
       onClick={async () => {
         if (
           !application ||
-          !(await application.authenticationController.isSignedIn()) ||
           !window.confirm("Are you sure to delete this account?")
         ) {
           return;
         }
 
-        await application.authenticationController.deleteAccount();
+        await application.accountDeleter.delete();
         onClick?.();
       }}
     >
