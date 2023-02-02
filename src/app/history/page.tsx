@@ -32,7 +32,7 @@ export default (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title>Search History</Title>
+      <Title className={styles.title}>Search History</Title>
       {!words ? (
         <Loading />
       ) : words.length ? (

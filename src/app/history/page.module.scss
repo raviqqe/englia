@@ -3,15 +3,19 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  overflow: scroll;
-  padding: var(--page-padding);
+  padding: 2.5rem 1rem 1rem;
+}
+
+.title {
+  padding: 0 1rem;
 }
 
 .wordList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 10rem;
+  overflow: scroll;
   margin: 0;
-  padding: 0;
+  padding: 1rem;
   list-style-type: none;
 }

@@ -6,9 +6,12 @@ import styles from "./Title.module.scss";
 const font = Bitter({ subsets: ["latin"] });
 
 interface IProps {
+  className?: string;
   children: ReactNode;
 }
 
-export const Title = ({ children }: IProps): JSX.Element => (
-  <h1 className={classNames(styles.container, font.className)}>{children}</h1>
+export const Title = ({ className, children }: IProps): JSX.Element => (
+  <h1 className={classNames(styles.container, font.className, className)}>
+    {children}
+  </h1>
 );
