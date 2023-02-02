@@ -1,7 +1,5 @@
 "use client";
 
-import RawLink from "next/link";
-import { HiOutlineExternalLink } from "react-icons/hi";
 import { useAsync } from "react-use";
 import { Loading } from "../components/Loading";
 import { Message } from "../components/Message";
@@ -10,6 +8,7 @@ import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
+import { WordLink } from "./WordLink";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -34,10 +33,7 @@ export default (): JSX.Element => {
         <ul className={styles.wordList}>
           {[...words].map((word) => (
             <li key={word}>
-              <RawLink className={styles.word} href={`/search/${word}`}>
-                {word}
-                <HiOutlineExternalLink />
-              </RawLink>
+              <WordLink word={word} />
             </li>
           ))}
         </ul>

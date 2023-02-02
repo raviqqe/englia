@@ -6,7 +6,7 @@ interface IProps {
   word: string;
 }
 
-export const Word = ({ word }: IProps): JSX.Element => (
+export const WordLink = ({ word }: IProps): JSX.Element => (
   <Link className={styles.container} href={`/search/${word}`}>
     {word}
     <HiOutlineExternalLink />
