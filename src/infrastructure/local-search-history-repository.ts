@@ -1,7 +1,9 @@
 import localforage from "localforage";
+import { take } from "lodash";
 import { ISearchHistoryRepository } from "./search-history-repository";
 
 const key = "search-history";
+const historyLimit = 20;
 
 export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
   public async *list(): AsyncIterator<string[], void> {
@@ -9,7 +11,13 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
   }
 
   public async create(word: string): Promise<void> {
-    await localforage.setItem(key, [...(await this.getWords()), word]);
+    await localforage.setItem(
+      key,
+      take(
+        [word, ...(await this.getWords()).filter((other) => other !== word)],
+        historyLimit
+      )
+    );
   }
 
   private async getWords(): Promise<string[]> {

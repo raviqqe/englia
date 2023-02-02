@@ -1,3 +1,5 @@
+import { SearchHistoryLister } from "./application/search-history-lister";
+import { SearchHistorySaver } from "./application/search-history-saver";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
@@ -5,14 +7,15 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
-import { ISearchHistoryRepository } from "./infrastructure/search-history-repository";
+import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
 export interface IClientApplication {
   authenticationController: IAuthenticationController;
-  searchHistoryRepository: ISearchHistoryRepository;
+  searchHistoryLister: SearchHistoryLister;
+  searchHistorySaver: SearchHistorySaver;
 }
 
 export interface IServerApplication {
@@ -25,12 +28,25 @@ export const initializeClientApplication =
       configuration.firebase
     ).initialize();
 
+    const authenticationController = new FirebaseAuthenticationController(
+      firebaseApp
+    );
+    const localSearchHistoryRepository = new LocalSearchHistoryRepository();
+    const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
+      firebaseApp
+    );
+
     return {
-      authenticationController: new FirebaseAuthenticationController(
-        firebaseApp
+      authenticationController,
+      searchHistoryLister: new SearchHistoryLister(
+        authenticationController,
+        localSearchHistoryRepository,
+        remoteSearchHistoryRepository
       ),
-      searchHistoryRepository: new FirestoreSearchHistoryRepository(
-        firebaseApp
+      searchHistorySaver: new SearchHistorySaver(
+        authenticationController,
+        localSearchHistoryRepository,
+        remoteSearchHistoryRepository
       ),
     };
   };
