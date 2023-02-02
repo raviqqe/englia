@@ -6,15 +6,20 @@ import { useApplication } from "../hooks/application";
 import styles from "./DeleteAccountButton.module.scss";
 
 interface IProps {
+  disabled?: boolean;
   onClick?: () => void;
 }
 
-export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
+export const DeleteAccountButton = ({
+  disabled,
+  onClick,
+}: IProps): JSX.Element => {
   const application = useApplication();
 
   return (
     <Button
       className={styles.button}
+      disabled={disabled}
       icon={<MdDeleteForever />}
       onClick={async () => {
         if (

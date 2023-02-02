@@ -21,7 +21,7 @@ export const Button = ({
 }: IProps): JSX.Element => (
   <button
     className={classes({ button: true, disabled }, className)}
-    onClick={onClick}
+    onClick={disabled ? undefined : onClick}
   >
     {icon && <span className={styles.icon}>{icon}</span>}
     {children}
