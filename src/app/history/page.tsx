@@ -14,16 +14,10 @@ import { Link } from "@/app/components/Link";
 export default (): JSX.Element => {
   const application = useApplication();
 
-  const { value: signedIn } = useAsync(
-    async () => application?.authenticationController.isSignedIn(),
+  const { value: iterator } = useAsync(
+    async () => application?.searchHistoryLister.list(),
     [application]
   );
-
-  const { value: iterator } = useAsync(async () => {
-    return application && signedIn
-      ? await application.searchHistoryLister.list()
-      : undefined;
-  }, [application, signedIn]);
 
   const { value: words, done, next, loading } = useAsyncIterator(iterator);
 
