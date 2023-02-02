@@ -11,7 +11,9 @@ import {
   orderBy,
   query,
   setDoc,
+  startAfter,
 } from "firebase/firestore";
+import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
 
 const listBatchLimit = 20;
@@ -50,7 +52,7 @@ export class FirestoreSearchHistoryRepository
     while (result.docs.length > 0) {
       yield result.docs.map((snapshot) => snapshot.data().word);
 
-      result = await getDocs(listQuery);
+      result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
   }
 

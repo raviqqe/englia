@@ -28,14 +28,8 @@ export default (): JSX.Element => {
         : undefined,
     [application, signedIn]
   );
-  const {
-    value: remoteWords,
-    done,
-    loading,
-    next,
-  } = useAsyncIterator(iterator);
-
-  useAsync(next, [iterator]);
+  const { value: remoteWords, done, next } = useAsyncIterator(iterator);
+  const { loading } = useAsync(next, [iterator]);
 
   const words = remoteWords ?? history.words;
   const [loadingElement, setLoadingElement] = useState<HTMLElement | null>(
