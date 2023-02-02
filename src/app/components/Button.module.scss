@@ -1,5 +1,5 @@
 .button {
-  composes: clickEffect from "../common.module.scss";
+  composes: buttonEffect from "../common.module.scss";
   display: flex;
   align-items: center;
   background: var(--primary-interactive-color);
@@ -9,6 +9,11 @@
   border: none;
   border-radius: 0.5em;
   box-shadow: var(--box-shadow);
+}
+
+.disabled {
+  composes: disabled from "../common.module.scss";
+  opacity: 0.5;
 }
 
 .icon {

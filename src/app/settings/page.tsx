@@ -48,7 +48,7 @@ export default (): JSX.Element => {
           description="This action deletes all data associated with the current account."
           title="Delete account"
         >
-          <DeleteAccountButton onClick={retry} />
+          <DeleteAccountButton disabled={!signedIn} onClick={retry} />
         </SettingItem>
       </div>
       <div className={styles.footer}>
