@@ -10,6 +10,8 @@ import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
+import { useVisible } from "../hooks/visible";
+import { useRef } from "react";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -19,16 +21,32 @@ export default (): JSX.Element => {
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: iterator, loading } = useAsync(
+  const { value: iterator } = useAsync(
     async () =>
       application && signedIn
         ? application.searchHistoryRepository.list()
         : undefined,
     [application, signedIn]
   );
-  const { value: remoteWords, next } = useAsyncIterator(iterator);
+  const {
+    value: remoteWords,
+    done,
+    loading,
+    next,
+  } = useAsyncIterator(iterator);
+
   useAsync(next, [iterator]);
+
   const words = remoteWords ?? history.words;
+  const ref = useRef(null);
+  const visible = useVisible(ref);
+  console.log(visible);
+
+  useAsync(async () => {
+    if (visible) {
+      await next();
+    }
+  }, [visible]);
 
   return (
     <main className={styles.container}>
@@ -36,13 +54,20 @@ export default (): JSX.Element => {
       {loading ? (
         <Loading className={styles.loading} />
       ) : words.length ? (
-        <ul className={styles.wordList}>
-          {words.map((word) => (
-            <li key={word}>
-              <WordLink word={word} />
-            </li>
-          ))}
-        </ul>
+        <div className={styles.wordListContainer}>
+          <ul className={styles.wordList}>
+            {words.map((word) => (
+              <li key={word}>
+                <WordLink word={word} />
+              </li>
+            ))}
+          </ul>
+          {!done && (
+            <div ref={ref}>
+              <Loading className={styles.loading} />
+            </div>
+          )}
+        </div>
       ) : (
         <Message className={styles.message}>
           There is no search history yet. Start searching words in{" "}
