@@ -6,10 +6,10 @@ import { Message } from "../components/Message";
 import { Title } from "../components/Title";
 import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
+import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-import { useAsyncIterator } from "../hooks/async-iterator";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -19,11 +19,13 @@ export default (): JSX.Element => {
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: iterator } = useAsync(async () => {
-    return application && signedIn
-      ? application.searchHistoryRepository.list()
-      : undefined;
-  }, [application, signedIn]);
+  const { value: iterator } = useAsync(
+    async () =>
+      application && signedIn
+        ? application.searchHistoryRepository.list()
+        : undefined,
+    [application, signedIn]
+  );
   const { value: remoteWords, next } = useAsyncIterator(iterator);
   useAsync(next, [iterator]);
   const words = remoteWords ?? history.words;
