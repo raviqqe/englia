@@ -6,9 +6,9 @@ import { Message } from "../components/Message";
 import { Title } from "../components/Title";
 import { useLocalSearchHistory } from "../hooks";
 import { useApplication } from "../hooks/application";
+import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-import { WordLink } from "./WordLink";
 
 export default (): JSX.Element => {
   const application = useApplication();
