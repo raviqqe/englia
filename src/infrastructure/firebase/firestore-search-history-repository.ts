@@ -16,7 +16,7 @@ import {
 import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
 
-const listBatchLimit = 50;
+const batchSize = 50;
 
 interface IWord {
   time: Date;
@@ -45,7 +45,7 @@ export class FirestoreSearchHistoryRepository
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
-      limit(listBatchLimit)
+      limit(batchSize)
     );
     let result = await getDocs(listQuery);
 
