@@ -32,13 +32,15 @@ export default (): JSX.Element => {
       <Title className={styles.title}>Search History</Title>
       {!words || words.length ? (
         <div className={styles.wordListContainer}>
-          <ul className={styles.wordList}>
-            {(words ?? []).map((word) => (
-              <li key={word}>
-                <WordLink word={word} />
-              </li>
-            ))}
-          </ul>
+          {words && (
+            <ul className={styles.wordList}>
+              {words.map((word) => (
+                <li key={word}>
+                  <WordLink word={word} />
+                </li>
+              ))}
+            </ul>
+          )}
           {!done && <Loading className={styles.loading} ref={ref} />}
         </div>
       ) : (
