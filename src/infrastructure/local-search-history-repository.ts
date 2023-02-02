@@ -6,6 +6,7 @@ const key = "search-history";
 const historyLimit = 20;
 
 export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async *list(): AsyncIterator<string[], void> {
     yield this.getWords();
   }
