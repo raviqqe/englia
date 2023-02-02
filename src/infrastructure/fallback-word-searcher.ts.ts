@@ -15,7 +15,7 @@ export class FallbackWordSearcher implements IWordSearcher {
       try {
         return await searcher.search(word);
       } catch (error) {
-        this.errorReporter.report(error as Error);
+        this.errorReporter.report(error as Error, { word });
         lastError = error;
       }
     }
