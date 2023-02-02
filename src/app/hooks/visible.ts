@@ -1,8 +1,7 @@
-import { MutableRefObject, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-export const useVisible = (ref: MutableRefObject<Element | null>) => {
+export const useVisible = (element: Element | null): boolean => {
   const [visible, setVisible] = useState(false);
-  const element = ref.current;
 
   useEffect(() => {
     if (!element) {

@@ -11,7 +11,7 @@ import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import { useVisible } from "../hooks/visible";
-import { useRef } from "react";
+import { useState } from "react";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -38,7 +38,7 @@ export default (): JSX.Element => {
   useAsync(next, [iterator]);
 
   const words = remoteWords ?? history.words;
-  const ref = useRef(null);
+  const [ref, setRef] = useState<HTMLElement | null>(null);
   const visible = useVisible(ref);
 
   useAsync(async () => {
@@ -62,7 +62,7 @@ export default (): JSX.Element => {
             ))}
           </ul>
           {!done && (
-            <div ref={ref}>
+            <div ref={(ref) => setRef(ref)}>
               <Loading className={styles.loading} />
             </div>
           )}
