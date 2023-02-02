@@ -10,8 +10,7 @@ import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-import { useVisible } from "../hooks/visible";
-import { useState } from "react";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -28,25 +27,25 @@ export default (): JSX.Element => {
         : undefined,
     [application, signedIn]
   );
-  const { value: remoteWords, done, next } = useAsyncIterator(iterator);
-  const { loading } = useAsync(next, [iterator]);
+  const {
+    value: remoteWords,
+    done,
+    next,
+    loading,
+  } = useAsyncIterator(iterator);
 
   const words = remoteWords ?? history.words;
-  const [loadingElement, setLoadingElement] = useState<HTMLElement | null>(
-    null
-  );
-  const visible = useVisible(loadingElement);
 
-  useAsync(async () => {
-    if (visible) {
-      await next();
-    }
-  }, [visible]);
+  const [ref] = useInfiniteScroll({
+    loading,
+    hasNextPage: !done,
+    onLoadMore: next,
+  });
 
   return (
     <main className={styles.container}>
       <Title className={styles.title}>Search History</Title>
-      {loading ? (
+      {!words ? (
         <Loading className={styles.loading} />
       ) : words.length ? (
         <div className={styles.wordListContainer}>
@@ -58,7 +57,7 @@ export default (): JSX.Element => {
             ))}
           </ul>
           {!done && (
-            <div ref={(ref) => setLoadingElement(ref)}>
+            <div ref={ref}>
               <Loading className={styles.loading} />
             </div>
           )}
