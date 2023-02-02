@@ -2,6 +2,7 @@
 
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
+import { Footer } from "../components/Footer";
 import { Loading } from "../components/Loading";
 import { Message } from "../components/Message";
 import { Title } from "../components/Title";
@@ -11,7 +12,6 @@ import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import configuration from "@/configuration.json";
-import { Footer } from "../components/Footer";
 
 export default (): JSX.Element => {
   const application = useApplication();
