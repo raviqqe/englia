@@ -34,6 +34,7 @@
 .wordList {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 1rem 0.7rem;
   flex: 1;
   margin: 0;
