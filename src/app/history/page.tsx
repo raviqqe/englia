@@ -35,15 +35,13 @@ export default (): JSX.Element => {
       ) : words.length ? (
         <div className={styles.wordListContainer}>
           <div className={styles.innerWordListContainer}>
-            {words && (
-              <ul className={styles.wordList}>
-                {words.map((word) => (
-                  <li key={word}>
-                    <WordLink word={word} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className={styles.wordList}>
+              {words.map((word) => (
+                <li key={word}>
+                  <WordLink word={word} />
+                </li>
+              ))}
+            </ul>
             {!done && <Loading className={styles.loading} ref={ref} />}
           </div>
         </div>
