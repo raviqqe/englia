@@ -4,11 +4,9 @@
   display: flex;
   align-items: center;
   gap: 0.4em;
-  flex-basis: auto;
   padding: 0.5rem 1rem;
   box-shadow: var(--box-shadow);
   border-radius: 2rem;
-  overflow: hidden;
 
   &:visited {
     color: inherit;
