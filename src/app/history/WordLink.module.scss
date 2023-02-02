@@ -1,0 +1,14 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--box-shadow);
+  border-radius: 2rem;
+  color: inherit;
+  text-decoration: none;
+
+  &:visited {
+    color: inherit;
+  }
+}

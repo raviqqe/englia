@@ -3,27 +3,28 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
+  padding: 2.5rem 1rem 1rem;
+  overflow: hidden;
+}
+
+.title,
+.loading,
+.message {
+  padding: 0 1rem;
+}
+
+.wordListContainer {
+  display: flex;
+  flex-direction: column;
   overflow: scroll;
-  padding: var(--page-padding);
+  gap: 0.5rem;
 }
 
 .wordList {
-  margin: 0;
-  font-size: 1.2rem;
-
-  > :not(:first-child) {
-    margin-top: 0.5rem;
-  }
-}
-
-.word {
-  color: inherit;
-  text-decoration: none;
   display: flex;
-  align-items: center;
-  gap: 0.4em;
-
-  &:visited {
-    color: inherit;
-  }
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.5rem 1rem 1rem;
+  list-style-type: none;
 }
