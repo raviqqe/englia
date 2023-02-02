@@ -19,7 +19,7 @@ export default (): JSX.Element => {
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: iterator } = useAsync(
+  const { value: iterator, loading } = useAsync(
     async () =>
       application && signedIn
         ? application.searchHistoryRepository.list()
@@ -33,8 +33,8 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title className={styles.title}>Search History</Title>
-      {!words ? (
-        <Loading />
+      {loading ? (
+        <Loading className={styles.loading} />
       ) : words.length ? (
         <ul className={styles.wordList}>
           {words.map((word) => (
@@ -44,7 +44,7 @@ export default (): JSX.Element => {
           ))}
         </ul>
       ) : (
-        <Message>
+        <Message className={styles.message}>
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
         </Message>

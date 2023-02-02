@@ -4,18 +4,21 @@
   gap: 1.5rem;
   flex: 1;
   padding: 2.5rem 1rem 1rem;
+  overflow: hidden;
 }
 
-.title {
+.title,
+.loading,
+.message {
   padding: 0 1rem;
 }
 
 .wordList {
   display: flex;
   flex-wrap: wrap;
-  gap: 10rem;
+  gap: 1rem;
   overflow: scroll;
   margin: 0;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
   list-style-type: none;
 }

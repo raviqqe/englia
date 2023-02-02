@@ -1,10 +1,15 @@
+import classNames from "classnames";
 import { BiLoaderAlt } from "react-icons/bi";
 import styles from "./Loading.module.scss";
 import { Message } from "./Message";
 
-export const Loading = (): JSX.Element => (
+interface IProps {
+  className?: string;
+}
+
+export const Loading = ({ className }: IProps): JSX.Element => (
   <Message>
-    <div className={styles.container}>
+    <div className={classNames(styles.container, className)}>
       <span className={styles.icon}>
         <BiLoaderAlt />
       </span>
