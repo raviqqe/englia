@@ -20,6 +20,7 @@
   composes: innerScrollShadow from "../common.module.scss";
   display: flex;
   flex-direction: column;
+  flex: 1;
   overflow: hidden;
 }
 
@@ -34,6 +35,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 0.7rem;
+  flex: 1;
   margin: 0;
   padding: 0.7rem 1rem 1rem;
   list-style-type: none;
