@@ -1,9 +1,8 @@
+import * as Sentry from "@sentry/nextjs";
 import { IErrorReporter } from "./error-reporter";
 
 export class SentryErrorReporter implements IErrorReporter {
-  public report(error: Error): void {
-    setTimeout(() => {
-      throw error;
-    }, 0);
+  public report(error: Error, metadata?: Record<string, unknown>): void {
+    Sentry.captureException(error, { extra: metadata });
   }
 }
