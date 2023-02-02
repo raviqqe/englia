@@ -40,7 +40,6 @@ export default (): JSX.Element => {
   const words = remoteWords ?? history.words;
   const ref = useRef(null);
   const visible = useVisible(ref);
-  console.log(visible);
 
   useAsync(async () => {
     if (visible) {
