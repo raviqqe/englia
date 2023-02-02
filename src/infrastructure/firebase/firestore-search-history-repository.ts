@@ -10,6 +10,7 @@ import {
   limit,
   orderBy,
   query,
+  runTransaction,
   setDoc,
   startAfter,
 } from "firebase/firestore";
@@ -34,13 +35,6 @@ export class FirestoreSearchHistoryRepository
     this.firestore = getFirestore(app);
   }
 
-  public async create(word: string): Promise<void> {
-    await setDoc(doc(this.collection(), word), {
-      time: new Date(),
-      word,
-    });
-  }
-
   public async *list(): AsyncIterator<string[], void> {
     const listQuery = query(
       this.collection(),
@@ -54,6 +48,21 @@ export class FirestoreSearchHistoryRepository
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
+  }
+
+  public async create(word: string): Promise<void> {
+    await setDoc(doc(this.collection(), word), {
+      time: new Date(),
+      word,
+    });
+  }
+
+  public async delete(): Promise<void> {
+    await runTransaction(this.firestore, async (transaction) => {
+      for (const snapshot of (await getDocs(this.collection())).docs) {
+        transaction.delete(snapshot.ref);
+      }
+    });
   }
 
   private collection(): CollectionReference<IWord> {

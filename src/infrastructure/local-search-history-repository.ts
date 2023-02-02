@@ -21,6 +21,10 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
     );
   }
 
+  public async delete(): Promise<void> {
+    await localforage.removeItem(key);
+  }
+
   private async getWords(): Promise<string[]> {
     return (await localforage.getItem<string[]>(key)) ?? [];
   }

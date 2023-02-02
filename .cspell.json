@@ -1,9 +1,10 @@
 {
   "words": [
-    "infini",
+    "deleter",
     "domhandler",
     "domutils",
     "firestore",
+    "infini",
     "localforage",
     "luxon",
     "nextjs"
