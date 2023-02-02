@@ -1,3 +1,10 @@
 {
-  "words": ["infini", "domhandler", "domutils", "firestore", "luxon"]
+  "words": [
+    "infini",
+    "domhandler",
+    "domutils",
+    "firestore",
+    "localforage",
+    "luxon"
+  ]
 }

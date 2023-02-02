@@ -8,23 +8,33 @@
 }
 
 .title,
-.loading,
 .message {
   padding: 0 1rem;
 }
 
+.loading {
+  padding: 0.7rem 1rem 1rem;
+}
+
 .wordListContainer {
+  composes: innerScrollShadow from "../common.module.scss";
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.innerWordListContainer {
   display: flex;
   flex-direction: column;
   overflow: scroll;
-  gap: 0.5rem;
+  flex: 1;
 }
 
 .wordList {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1rem 0.7rem;
   margin: 0;
-  padding: 0.5rem 1rem 1rem;
+  padding: 0.7rem 1rem 1rem;
   list-style-type: none;
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { useAsync, useEffectOnce } from "react-use";
-import { useLocalSearchHistory } from "@/app/hooks";
+import { useAsync } from "react-use";
 import { useApplication } from "@/app/hooks/application";
 
 interface IProps {
@@ -10,14 +9,11 @@ interface IProps {
 
 export const SaveSearchHistory = ({ word }: IProps): null => {
   const application = useApplication();
-  const history = useLocalSearchHistory();
 
-  useEffectOnce(() => history.save(word));
-  useAsync(async () => {
-    if (application?.authenticationController.isSignedIn()) {
-      await application.searchHistoryRepository.create(word);
-    }
-  }, [application]);
+  useAsync(
+    async () => application?.searchHistorySaver.save(word),
+    [application]
+  );
 
   return null;
 };
