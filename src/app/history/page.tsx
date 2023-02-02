@@ -31,7 +31,7 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title className={styles.title}>Search History</Title>
       {!words ? (
-        <Loading className={styles.initialLoading} ref={ref} />
+        <Loading className={styles.loading} ref={ref} />
       ) : words.length ? (
         <div className={styles.wordListContainer}>
           <div className={styles.innerWordListContainer}>

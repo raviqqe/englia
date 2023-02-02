@@ -1,7 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   flex: 1;
   padding: 2.5rem 1rem 1rem;
   overflow: hidden;
@@ -12,12 +12,8 @@
   padding: 0 1rem;
 }
 
-.initialLoading {
-  padding: 1rem;
-}
-
 .loading {
-  padding: 0 1rem 1rem;
+  padding: 0.7rem 1rem 1rem;
 }
 
 .wordListContainer {
@@ -39,6 +35,6 @@
   flex-wrap: wrap;
   gap: 1rem 0.7rem;
   margin: 0;
-  padding: 1rem;
+  padding: 0.7rem 1rem 1rem;
   list-style-type: none;
 }
