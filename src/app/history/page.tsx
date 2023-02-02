@@ -50,7 +50,7 @@ export default (): JSX.Element => {
             {!done && <Loading className={styles.loading} ref={ref} />}
             {!signedIn && (
               <Footer className={styles.footer}>
-                Local search history is limited to{" "}
+                The size of local search history is limited to{" "}
                 {configuration.localSearchHistoryLimit} words.
               </Footer>
             )}
@@ -61,12 +61,6 @@ export default (): JSX.Element => {
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
         </Message>
-      )}
-      {!signedIn && (
-        <div className={styles.footer}>
-          Local search history is limited to{" "}
-          {configuration.localSearchHistoryLimit} words.
-        </div>
       )}
     </main>
   );
