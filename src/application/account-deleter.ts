@@ -12,10 +12,10 @@ export class AccountDeleter {
 
   public async delete(): Promise<void> {
     if (await this.authenticationController.isSignedIn()) {
-      this.remoteSearchHistoryRepository.delete();
+      await this.remoteSearchHistoryRepository.delete();
       await this.authenticationController.deleteAccount();
     } else {
-      this.localSearchHistoryRepository.delete();
+      await this.localSearchHistoryRepository.delete();
     }
   }
 }
