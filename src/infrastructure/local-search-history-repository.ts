@@ -1,9 +1,9 @@
 import localforage from "localforage";
 import { take } from "lodash";
 import { ISearchHistoryRepository } from "./search-history-repository";
+import configuration from "@/configuration.json";
 
 const key = "search-history";
-const historyLimit = 20;
 
 export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -16,7 +16,7 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
       key,
       take(
         [word, ...(await this.getWords()).filter((other) => other !== word)],
-        historyLimit
+        configuration.localSearchHistoryLimit
       )
     );
   }

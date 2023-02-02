@@ -11,6 +11,7 @@ import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import configuration from "@/configuration.json";
+import { Footer } from "../components/Footer";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -47,6 +48,12 @@ export default (): JSX.Element => {
               ))}
             </ul>
             {!done && <Loading className={styles.loading} ref={ref} />}
+            {!signedIn && (
+              <Footer className={styles.footer}>
+                Local search history is limited to{" "}
+                {configuration.localSearchHistoryLimit} words.
+              </Footer>
+            )}
           </div>
         </div>
       ) : (
