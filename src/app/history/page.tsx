@@ -38,8 +38,10 @@ export default (): JSX.Element => {
   useAsync(next, [iterator]);
 
   const words = remoteWords ?? history.words;
-  const [ref, setRef] = useState<HTMLElement | null>(null);
-  const visible = useVisible(ref);
+  const [loadingElement, setLoadingElement] = useState<HTMLElement | null>(
+    null
+  );
+  const visible = useVisible(loadingElement);
 
   useAsync(async () => {
     if (visible) {
@@ -62,7 +64,7 @@ export default (): JSX.Element => {
             ))}
           </ul>
           {!done && (
-            <div ref={(ref) => setRef(ref)}>
+            <div ref={(ref) => setLoadingElement(ref)}>
               <Loading className={styles.loading} />
             </div>
           )}
