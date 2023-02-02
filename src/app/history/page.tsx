@@ -10,8 +10,6 @@ import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import { useAsyncIterator } from "../hooks/async-iterator";
-import InfiniteScroll from "react-infinite-scroll-component";
-import { useId } from "react";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -26,31 +24,23 @@ export default (): JSX.Element => {
       ? application.searchHistoryRepository.list()
       : undefined;
   }, [application, signedIn]);
-  const { value: remoteWords, done, next } = useAsyncIterator(iterator);
+  const { value: remoteWords, next } = useAsyncIterator(iterator);
   useAsync(next, [iterator]);
   const words = remoteWords ?? history.words;
-  const containerId = useId();
 
   return (
-    <main className={styles.container} id={containerId}>
+    <main className={styles.container}>
       <Title>Search History</Title>
       {!words ? (
         <Loading />
       ) : words.length ? (
-        <InfiniteScroll
-          style={{
-            display: "flex",
-          }}
-          dataLength={words.length}
-          hasMore={done}
-          loader={<Loading />}
-          next={next}
-          scrollableTarget={containerId}
-        >
+        <ul className={styles.wordList}>
           {words.map((word) => (
-            <WordLink key={word} word={word} />
+            <li key={word}>
+              <WordLink word={word} />
+            </li>
           ))}
-        </InfiniteScroll>
+        </ul>
       ) : (
         <Message>
           There is no search history yet. Start searching words in{" "}
