@@ -35,6 +35,16 @@
       transition: 0s;
     }
   }
+
+  &.disabled {
+    &:hover {
+      text-shadow: none;
+    }
+
+    &:after {
+      display: none;
+    }
+  }
 }
 
 .innerScrollShadow {

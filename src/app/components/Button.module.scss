@@ -12,6 +12,7 @@
 }
 
 .disabled {
+  composes: disabled from "../common.module.scss";
   opacity: 0.5;
 }
 
