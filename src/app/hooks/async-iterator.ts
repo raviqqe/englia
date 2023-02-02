@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export const useAsyncIterator = <T extends {}>(
+export const useAsyncIterator = <T>(
   iterator?: AsyncIterator<T[], void>
 ): {
   value: T[] | null;
@@ -31,10 +31,5 @@ export const useAsyncIterator = <T extends {}>(
     setArray((array) => [...(array ?? []), ...result.value]);
   }, [iterator]);
 
-  return {
-    value: array,
-    done,
-    loading,
-    next,
-  };
+  return { done, loading, next, value: array };
 };

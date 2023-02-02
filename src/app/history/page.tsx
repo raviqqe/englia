@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { Loading } from "../components/Loading";
 import { Message } from "../components/Message";
@@ -10,7 +12,6 @@ import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -20,13 +21,16 @@ export default (): JSX.Element => {
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: iterator } = useAsync(
-    async () =>
-      application && signedIn
-        ? application.searchHistoryRepository.list()
-        : undefined,
-    [application, signedIn]
-  );
+
+  const [iterator, setIterator] = useState<
+    AsyncIterator<string[], void> | undefined
+  >(undefined);
+  useEffect(() => {
+    if (application && signedIn) {
+      setIterator(application.searchHistoryRepository.list());
+    }
+  }, [application, signedIn]);
+
   const {
     value: remoteWords,
     done,
@@ -37,17 +41,15 @@ export default (): JSX.Element => {
   const words = remoteWords ?? history.words;
 
   const [ref] = useInfiniteScroll({
-    loading,
     hasNextPage: !done,
+    loading,
     onLoadMore: next,
   });
 
   return (
     <main className={styles.container}>
       <Title className={styles.title}>Search History</Title>
-      {!words ? (
-        <Loading className={styles.loading} />
-      ) : words.length ? (
+      {words.length ? (
         <div className={styles.wordListContainer}>
           <ul className={styles.wordList}>
             {words.map((word) => (
