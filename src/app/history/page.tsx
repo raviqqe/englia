@@ -30,18 +30,22 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title className={styles.title}>Search History</Title>
-      {!words || words.length ? (
+      {!words ? (
+        <Loading className={styles.initialLoading} ref={ref} />
+      ) : words.length ? (
         <div className={styles.wordListContainer}>
-          {words && (
-            <ul className={styles.wordList}>
-              {words.map((word) => (
-                <li key={word}>
-                  <WordLink word={word} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {!done && <Loading className={styles.loading} ref={ref} />}
+          <div className={styles.innerWordListContainer}>
+            {words && (
+              <ul className={styles.wordList}>
+                {words.map((word) => (
+                  <li key={word}>
+                    <WordLink word={word} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {!done && <Loading className={styles.loading} ref={ref} />}
+          </div>
         </div>
       ) : (
         <Message className={styles.message}>
