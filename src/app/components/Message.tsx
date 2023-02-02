@@ -14,3 +14,4 @@ export const Message = forwardRef(
     </div>
   )
 );
+Message.displayName = "Message";

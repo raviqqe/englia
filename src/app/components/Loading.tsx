@@ -20,3 +20,4 @@ export const Loading = forwardRef(
     </Message>
   )
 );
+Loading.displayName = "Loading";
