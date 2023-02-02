@@ -20,15 +20,13 @@ export const useAsyncIterator = <T>(
     }
 
     setLoading(true);
+
     const result = await iterator.next();
+
+    setArray((array) => [...(array ?? []), ...(result.value ?? [])]);
+    setDone(result.done ?? false);
+
     setLoading(false);
-
-    if (result.done) {
-      setDone(true);
-      return;
-    }
-
-    setArray((array) => [...(array ?? []), ...result.value]);
   }, [iterator]);
 
   return { done, loading, next, value: array };
