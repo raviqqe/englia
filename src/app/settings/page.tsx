@@ -2,6 +2,7 @@
 
 import { FaGoogle } from "react-icons/fa";
 import { useAsyncRetry } from "react-use";
+import { Footer } from "../components/Footer";
 import { Loading } from "../components/Loading";
 import { Title } from "../components/Title";
 import { useApplication } from "../hooks/application";
@@ -51,9 +52,9 @@ export default (): JSX.Element => {
           <DeleteAccountButton disabled={!signedIn} onClick={retry} />
         </SettingItem>
       </div>
-      <div className={styles.footer}>
+      <Footer className={styles.footer}>
         <WiktionaryNotice />
-      </div>
+      </Footer>
     </main>
   );
 };

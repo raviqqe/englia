@@ -3,12 +3,14 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
+  overflow: scroll;
   padding: var(--page-padding);
 }
 
 .items {
   display: flex;
   flex-direction: column;
+  flex: 1;
 
   > * {
     padding: 1.1rem;
@@ -18,5 +20,4 @@
 
 .footer {
   padding: 0 1rem;
-  font-size: 0.8rem;
 }

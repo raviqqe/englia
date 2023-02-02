@@ -16,25 +16,38 @@
   padding: 0.7rem 1rem 1rem;
 }
 
-.wordListContainer {
+.content {
   composes: innerScrollShadow from "../common.module.scss";
   display: flex;
   flex-direction: column;
+  flex: 1;
   overflow: hidden;
 }
 
-.innerWordListContainer {
+.innerContent {
   display: flex;
   flex-direction: column;
   overflow: scroll;
   flex: 1;
 }
 
+.wordListContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .wordList {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 1rem 0.7rem;
+  flex: 1;
   margin: 0;
   padding: 0.7rem 1rem 1rem;
   list-style-type: none;
+}
+
+.footer {
+  padding: 1rem;
 }
