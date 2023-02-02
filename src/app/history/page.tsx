@@ -38,16 +38,18 @@ export default (): JSX.Element => {
       {!words ? (
         <Loading className={styles.loading} ref={ref} />
       ) : words.length ? (
-        <div className={styles.wordListContainer}>
-          <div className={styles.innerWordListContainer}>
-            <ul className={styles.wordList}>
-              {words.map((word) => (
-                <li key={word}>
-                  <WordLink word={word} />
-                </li>
-              ))}
-            </ul>
-            {!done && <Loading className={styles.loading} ref={ref} />}
+        <div className={styles.content}>
+          <div className={styles.innerContent}>
+            <div className={styles.wordListContainer}>
+              <ul className={styles.wordList}>
+                {words.map((word) => (
+                  <li key={word}>
+                    <WordLink word={word} />
+                  </li>
+                ))}
+              </ul>
+              {!done && <Loading className={styles.loading} ref={ref} />}
+            </div>
             {!signedIn && (
               <Footer className={styles.footer}>
                 The size of local search history is limited to{" "}
