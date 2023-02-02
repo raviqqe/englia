@@ -1,10 +1,13 @@
-import classNames from "classnames";
+import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import styles from "./Button.module.scss";
+
+const classes = classNames.bind(styles);
 
 interface IProps {
   className?: string;
   icon?: ReactNode;
+  disabled?: boolean;
   children: ReactNode;
   onClick: () => void;
 }
@@ -12,10 +15,14 @@ interface IProps {
 export const Button = ({
   className,
   icon,
+  disabled,
   children,
   onClick,
 }: IProps): JSX.Element => (
-  <button className={classNames(styles.button, className)} onClick={onClick}>
+  <button
+    className={classes({ button: true, disabled }, className)}
+    onClick={onClick}
+  >
     {icon && <span className={styles.icon}>{icon}</span>}
     {children}
   </button>

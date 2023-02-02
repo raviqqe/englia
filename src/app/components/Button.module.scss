@@ -11,6 +11,10 @@
   box-shadow: var(--box-shadow);
 }
 
+.disabled {
+  opacity: 0.5;
+}
+
 .icon {
   font-size: 1.2em;
   margin-right: 0.4em;
