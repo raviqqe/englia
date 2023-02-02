@@ -5,6 +5,7 @@
     "domutils",
     "firestore",
     "localforage",
-    "luxon"
+    "luxon",
+    "nextjs"
   ]
 }
