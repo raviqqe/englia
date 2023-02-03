@@ -17,12 +17,13 @@ import configuration from "@/configuration.json";
 import { groupSavedWords } from "@/domain";
 import * as time from "@/domain/time";
 
-const getTimes = () => [
+const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
   { name: "This week", time: time.getThisWeek() },
   { name: "This month", time: time.getThisMonth() },
   { name: "This year", time: time.getThisYear() },
 ];
+const restTimeName: string = "Even before...";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -54,7 +55,7 @@ export default (): JSX.Element => {
           <div className={styles.innerContent}>
             <div className={styles.wordListContainer}>
               {zip(
-                [...times.map((time) => time.name), "Even before..."],
+                [...times.map((time) => time.name), restTimeName],
                 groupSavedWords(
                   words,
                   times.map((time) => time.time)
