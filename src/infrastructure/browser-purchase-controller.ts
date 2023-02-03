@@ -28,22 +28,9 @@ declare global {
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
-  public async purchaseSubscription(_userId: string): Promise<void> {
-    if (!window.getDigitalGoodsService) {
-      throw new Error("Digital Goods API is not available");
-    }
-
-    const service = await window.getDigitalGoodsService(
-      configuration.digitalGoods.googlePlay.serviceUrl
-    );
-
-    const [item] = await service.getDetails([
-      configuration.digitalGoods.googlePlay.subscriptionItemId,
-    ]);
-
-    if (!item) {
-      throw new Error("Subscription item is not defined");
-    }
+  public async purchaseSubscription(): Promise<void> {
+    const service = await this.getService();
+    const item = await this.getItem(service);
 
     const response = await new PaymentRequest(
       [
@@ -55,16 +42,47 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
+    // TODO Verify a purchase on backend.
+
     await response.complete();
+
+    // TODO Acknowledge a purchase on backend.
   }
 
-  public async isSubscriptionPurchased(_userId: string): Promise<boolean> {
-    // TODO
-    return false;
+  public async isSubscriptionPurchased(): Promise<boolean> {
+    const service = await this.getService();
+    const item = await this.getItem(service);
+    const purchases = await service.listPurchases();
+
+    return purchases.some((purchase) => purchase.itemId === item.itemId);
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async isAvailable(): Promise<boolean> {
     return !!window.getDigitalGoodsService;
+  }
+
+  private async getItem(
+    service: IDigitalGoodsService
+  ): Promise<IDigitalGoodsItem> {
+    const [item] = await service.getDetails([
+      configuration.digitalGoods.googlePlay.subscriptionItemId,
+    ]);
+
+    if (!item) {
+      throw new Error("Subscription item is not defined");
+    }
+
+    return item;
+  }
+
+  private getService(): Promise<IDigitalGoodsService> {
+    if (!window.getDigitalGoodsService) {
+      throw new Error("Digital Goods API is not available");
+    }
+
+    return window.getDigitalGoodsService(
+      configuration.digitalGoods.googlePlay.serviceUrl
+    );
   }
 }
