@@ -14,13 +14,13 @@ it("groups nothing with times", () => {
 });
 
 it("groups a word with no time", () => {
-  const word = { word: "foo", time: new Date() };
+  const word = { time: new Date(), word: "foo" };
 
   expect(groupSavedWords([word], [])).toEqual([[word]]);
 });
 
 it("groups a word with a time", () => {
-  const word = { word: "foo", time: new Date() };
+  const word = { time: new Date(), word: "foo" };
 
   expect(groupSavedWords([word], [word.time])).toEqual([[word], []]);
 });
@@ -28,12 +28,12 @@ it("groups a word with a time", () => {
 it("groups words with a time", () => {
   const words = [
     {
-      word: "foo",
       time: new Date(0),
+      word: "foo",
     },
     {
-      word: "bar",
       time: new Date(1),
+      word: "bar",
     },
   ];
 
@@ -46,12 +46,12 @@ it("groups words with a time", () => {
 it("groups words with times", () => {
   const words = [
     {
-      word: "foo",
       time: new Date(0),
+      word: "foo",
     },
     {
-      word: "bar",
       time: new Date(1),
+      word: "bar",
     },
   ];
 

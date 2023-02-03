@@ -17,7 +17,7 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
       key,
       take(
         [
-          { word, time: new Date() },
+          { time: new Date(), word },
           ...(await this.getWords()).filter((saved) => saved.word !== word),
         ],
         configuration.localSearchHistoryLimit

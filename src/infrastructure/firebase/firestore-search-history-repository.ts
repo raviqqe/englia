@@ -1,4 +1,3 @@
-import { ISavedWord } from "@/domain/saved-word";
 import { FirebaseApp } from "firebase/app";
 import { Auth, getAuth } from "firebase/auth";
 import {
@@ -17,6 +16,7 @@ import {
 } from "firebase/firestore";
 import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
+import { ISavedWord } from "@/domain/saved-word";
 
 const batchSize = 50;
 
