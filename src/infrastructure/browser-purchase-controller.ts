@@ -1,6 +1,7 @@
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
 
+// https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
   // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
@@ -9,14 +10,20 @@ declare global {
 
   interface IDigitalGoodsService {
     getDetails(itemIds: string[]): Promise<IDigitalGoodsItem[]>;
+    listPurchases(): Promise<IDigitalGoodsPurchase[]>;
   }
 
   interface IDigitalGoodsItem {
     itemId: string;
-    itemType: "product" | "subscription";
+    itemType?: "product" | "subscription";
     title: string;
-    description: string;
+    description?: string;
     price: PaymentCurrencyAmount;
+  }
+
+  interface IDigitalGoodsPurchase {
+    itemId: string;
+    purchaseToken: string;
   }
 }
 
