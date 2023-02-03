@@ -43,8 +43,8 @@ export default (): JSX.Element => {
             <div className={styles.wordListContainer}>
               <ul className={styles.wordList}>
                 {words.map((word) => (
-                  <li key={word}>
-                    <WordLink word={word} />
+                  <li key={word.word}>
+                    <WordLink word={word.word} />
                   </li>
                 ))}
               </ul>
