@@ -1,4 +1,4 @@
-export default () => (
+export default (): JSX.Element => (
   <main>
     <h1>Privacy Policy</h1>
     <p>Last updated: February 03, 2023</p>
