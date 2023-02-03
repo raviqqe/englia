@@ -6,8 +6,8 @@ interface IProps {
 }
 
 export const WordGroup = ({ title, children }: IProps): JSX.Element => (
-  <div>
+  <section>
     <h2>{title}</h2>
     {children}
-  </div>
+  </section>
 );
