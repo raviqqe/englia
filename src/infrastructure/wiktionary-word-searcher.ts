@@ -3,9 +3,18 @@ import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
+// spell-checker: disable-next-line
+const notFoundErrorCode = "missingtitle";
 
-interface IWiktionaryData {
+interface IWiktionarySuccess {
   parse: { text: string };
+}
+
+interface IWiktionaryError {
+  error: {
+    code: string;
+    info: string;
+  };
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
@@ -27,7 +36,15 @@ export class WiktionaryWordSearcher implements IWordSearcher {
           page: word,
         }).toString()
     );
-    const json = (await response.json()) as IWiktionaryData;
+    const json = (await response.json()) as
+      | IWiktionarySuccess
+      | IWiktionaryError;
+
+    if ("error" in json && json.error.code === notFoundErrorCode) {
+      return [];
+    } else if ("error" in json) {
+      throw new Error(json.error.info);
+    }
 
     return wiktionary.parse(json.parse.text);
   }
