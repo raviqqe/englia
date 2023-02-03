@@ -9,5 +9,11 @@
     "messagingSenderId": "10219855167",
     "appId": "1:10219855167:web:932c301eda6480f2ee078a",
     "measurementId": "G-R09FGQNEEK"
+  },
+  "digitalGoods": {
+    "googlePlay": {
+      "serviceUrl": "https://play.google.com/billing",
+      "subscriptionItemId": "subscription"
+    }
   }
 }

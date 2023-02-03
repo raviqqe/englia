@@ -1,19 +1,52 @@
 import { IPurchaseController } from "./purchase-controller";
+import configuration from "@/configuration.json";
 
 declare global {
-  interface IDigitalGoodsService {}
-
   // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
     getDigitalGoodsService: (url: string) => Promise<IDigitalGoodsService>;
+  }
+
+  interface IDigitalGoodsService {
+    getDetails(itemIds: string[]): Promise<IDigitalGoodsItem[]>;
+  }
+
+  interface IDigitalGoodsItem {
+    itemId: string;
+    itemType: "product" | "subscription";
+    title: string;
+    description: string;
+    price: PaymentCurrencyAmount;
   }
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
   public async purchaseSubscription(_userId: string): Promise<void> {
     const service = await window.getDigitalGoodsService(
-      "https://play.google.com/billing"
+      configuration.digitalGoods.googlePlay.serviceUrl
     );
+
+    const [item] = await service.getDetails([
+      configuration.digitalGoods.googlePlay.subscriptionItemId,
+    ]);
+
+    if (!item) {
+      throw new Error("Subscription item is not defined");
+    }
+
+    const response = await new PaymentRequest(
+      [
+        {
+          supportedMethods: "https://play.google.com/billing",
+          data: {
+            sku: item.itemId,
+          },
+        },
+      ],
+      undefined as unknown as PaymentDetailsInit
+    ).show();
+
+    await response.complete("success");
   }
 
   public async isSubscriptionPurchased(_userId: string): Promise<boolean> {
