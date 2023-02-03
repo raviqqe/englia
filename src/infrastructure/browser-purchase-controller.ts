@@ -64,6 +64,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     }
 
     // TODO Acknowledge a purchase on backend.
+    await fetch("/api/acknowledge-subscription");
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
