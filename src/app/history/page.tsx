@@ -22,7 +22,7 @@ const getTimes = (): { name: string; time: Date }[] => [
   { name: "This month", time: time.getThisMonth() },
   { name: "This year", time: time.getThisYear() },
 ];
-const restTimeName: string = "Even before...";
+const restTimeName = "Even before...";
 
 export default (): JSX.Element => {
   const application = useApplication();
