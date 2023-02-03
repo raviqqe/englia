@@ -11,7 +11,7 @@ export const groupSavedWords = (
   const groups = [];
 
   for (const time of times) {
-    let index = words.findIndex((word) => word.time > time);
+    let index = words.findIndex((word) => word.time < time);
     index = index >= 0 ? index : words.length;
 
     groups.push(words.slice(0, index));

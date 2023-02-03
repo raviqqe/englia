@@ -28,11 +28,11 @@ it("groups a word with a time", () => {
 it("groups words with a time", () => {
   const words = [
     {
-      time: new Date(0),
+      time: new Date(1),
       word: "foo",
     },
     {
-      time: new Date(1),
+      time: new Date(0),
       word: "bar",
     },
   ];
@@ -46,11 +46,11 @@ it("groups words with a time", () => {
 it("groups words with times", () => {
   const words = [
     {
-      time: new Date(0),
+      time: new Date(1),
       word: "foo",
     },
     {
-      time: new Date(1),
+      time: new Date(0),
       word: "bar",
     },
   ];

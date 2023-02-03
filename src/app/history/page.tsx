@@ -1,5 +1,6 @@
 "use client";
 
+import { zip } from "lodash";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { Footer } from "../components/Footer";
@@ -8,10 +9,20 @@ import { Message } from "../components/Message";
 import { Title } from "../components/Title";
 import { useApplication } from "../hooks/application";
 import { useAsyncIterator } from "../hooks/async-iterator";
+import { WordGroup } from "./WordGroup";
 import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import configuration from "@/configuration.json";
+import { groupSavedWords } from "@/domain";
+import * as time from "@/domain/time";
+
+const getTimes = () => [
+  { name: "Today", time: time.getToday() },
+  { name: "This week", time: time.getThisWeek() },
+  { name: "This month", time: time.getThisMonth() },
+  { name: "This year", time: time.getThisYear() },
+];
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -31,6 +42,7 @@ export default (): JSX.Element => {
     loading,
     onLoadMore: next,
   });
+  const times = getTimes();
 
   return (
     <main className={styles.container}>
@@ -41,13 +53,25 @@ export default (): JSX.Element => {
         <div className={styles.content}>
           <div className={styles.innerContent}>
             <div className={styles.wordListContainer}>
-              <ul className={styles.wordList}>
-                {words.map((word) => (
-                  <li key={word.word}>
-                    <WordLink word={word.word} />
-                  </li>
-                ))}
-              </ul>
+              {zip(
+                [...times.map((time) => time.name), "Even before..."],
+                groupSavedWords(
+                  words,
+                  times.map((time) => time.time)
+                )
+              ).map(([name, words]) =>
+                name && words?.length ? (
+                  <WordGroup key={name} title={name}>
+                    <ul className={styles.wordList}>
+                      {words.map((word) => (
+                        <li key={word.word}>
+                          <WordLink word={word.word} />
+                        </li>
+                      ))}
+                    </ul>
+                  </WordGroup>
+                ) : null
+              )}
               {!done && <Loading className={styles.loading} ref={ref} />}
             </div>
             {!signedIn && (
