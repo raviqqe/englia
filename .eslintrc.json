@@ -2,7 +2,7 @@
   "extends": ["next/core-web-vitals", "@raviqqe"],
   "overrides": [
     {
-      "files": "src/app/**/{head,layout,loading,page}.tsx",
+      "files": ["src/app/**/{head,layout,loading,page}.tsx", "src/pages/api/*"],
       "rules": {
         "import/no-anonymous-default-export": "off",
         "import/no-default-export": "off",

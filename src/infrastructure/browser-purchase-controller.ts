@@ -1,6 +1,6 @@
+import { IErrorReporter } from "./error-reporter";
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
-import { IErrorReporter } from "./error-reporter";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -48,12 +48,14 @@ export class BrowserPurchaseController implements IPurchaseController {
     try {
       // TODO Create ApiClient.
       const { ok } = await fetch(`/api/verify-subscription`, {
-        method: "post",
+        body: JSON.stringify({
+          token: (response.details as { purchaseToken: string }).purchaseToken,
+        }),
         headers: {
           accept: "application/json",
           "content-type": "application/json",
         },
-        body: JSON.stringify({ token: response.details.purchaseToken }),
+        method: "post",
       });
 
       await response.complete(ok ? "success" : "fail");

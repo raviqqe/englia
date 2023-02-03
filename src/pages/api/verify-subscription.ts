@@ -1,13 +1,13 @@
+import { google } from "googleapis";
 import type { NextApiRequest, NextApiResponse } from "next";
 import configuration from "@/configuration.json";
-import { google } from "googleapis";
 
 // TODO Validate requests with Zod.
 export default async (
   request: NextApiRequest,
   response: NextApiResponse<null>
 ): Promise<void> => {
-  await verifySubscription(request.body.token.toString());
+  await verifySubscription((request.body as { token: string }).token);
 
   response.json(null);
 };
@@ -26,13 +26,15 @@ const verifySubscription = async (token: string): Promise<void> => {
 
   if (purchase.subscriptionState !== "SUBSCRIPTION_STATE_ACTIVE") {
     throw new Error(
-      `Unexpected subscription state: ${purchase.subscriptionState}`
+      `Unexpected subscription state: ${String(purchase.subscriptionState)}`
     );
   } else if (
     purchase.acknowledgementState !== "ACKNOWLEDGEMENT_STATE_PENDING"
   ) {
     throw new Error(
-      `Unexpected acknowledgement state: ${purchase.acknowledgementState}`
+      `Unexpected acknowledgement state: ${String(
+        purchase.acknowledgementState
+      )}`
     );
   }
 };
