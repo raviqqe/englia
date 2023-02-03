@@ -1,3 +1,4 @@
 export interface IPurchaseController {
-  purchaseSubscription(): Promise<void>;
+  purchaseSubscription(userId: string): Promise<void>;
+  isSubscriptionPurchased(userId: string): Promise<boolean>;
 }
