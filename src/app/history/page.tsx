@@ -10,7 +10,6 @@ import { Title } from "../components/Title";
 import { useApplication } from "../hooks/application";
 import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordGroup } from "./WordGroup";
-import { WordLink } from "./WordLink";
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link";
 import configuration from "@/configuration.json";
@@ -52,36 +51,30 @@ export default (): JSX.Element => {
         <Loading className={styles.loading} ref={ref} />
       ) : words.length ? (
         <div className={styles.content}>
-          <div className={styles.innerContent}>
-            <div className={styles.wordListContainer}>
-              {zip(
-                [...times.map((time) => time.name), restTimeName],
-                groupSavedWords(
-                  words,
-                  times.map((time) => time.time)
-                )
-              ).map(([name, words]) =>
-                name && words?.length ? (
-                  <WordGroup key={name} title={name}>
-                    <ul className={styles.wordList}>
-                      {words.map((word) => (
-                        <li key={word.word}>
-                          <WordLink word={word.word} />
-                        </li>
-                      ))}
-                    </ul>
-                  </WordGroup>
-                ) : null
-              )}
-              {!done && <Loading className={styles.loading} ref={ref} />}
-            </div>
-            {!signedIn && (
-              <Footer className={styles.footer}>
-                The size of local search history is limited to{" "}
-                {configuration.localSearchHistoryLimit} words.
-              </Footer>
+          <div className={styles.wordGroups}>
+            {zip(
+              [...times.map((time) => time.name), restTimeName],
+              groupSavedWords(
+                words,
+                times.map((time) => time.time)
+              )
+            ).map(([name, words]) =>
+              name && words?.length ? (
+                <WordGroup
+                  key={name}
+                  title={name}
+                  words={words.map(({ word }) => word)}
+                />
+              ) : null
             )}
+            {!done && <Loading className={styles.loading} ref={ref} />}
           </div>
+          {!signedIn && (
+            <Footer className={styles.footer}>
+              The size of local search history is limited to{" "}
+              {configuration.localSearchHistoryLimit} words.
+            </Footer>
+          )}
         </div>
       ) : (
         <Message className={styles.message}>

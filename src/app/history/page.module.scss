@@ -3,48 +3,30 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  padding: 2.5rem 1rem 1rem;
-  overflow: hidden;
+  padding: var(--page-padding);
+  overflow: scroll;
 }
 
 .title,
 .message {
-  padding: 0 1rem;
+  padding: 0;
 }
 
 .loading {
-  padding: 0.7rem 1rem 1rem;
+  padding: 0rem;
 }
 
 .content {
-  composes: innerScrollShadow from "../common.module.scss";
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  overflow: hidden;
-}
-
-.innerContent {
-  display: flex;
-  flex-direction: column;
-  overflow: scroll;
-  flex: 1;
-}
-
-.wordListContainer {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.wordList {
+.wordGroups {
   display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 1rem 0.7rem;
-  margin: 0;
-  padding: 0.7rem 1rem 1rem;
-  list-style-type: none;
+  flex-direction: column;
+  flex: 1;
+  gap: 2rem;
 }
 
 .footer {
