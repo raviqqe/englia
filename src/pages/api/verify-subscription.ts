@@ -21,6 +21,7 @@ const verifySubscription = async (token: string): Promise<void> => {
       token,
     });
 
+  // TODO Save a token in Firestore.
   // TODO Remove an old linkedPurchaseToken if any.
 
   if (purchase.subscriptionState !== "SUBSCRIPTION_STATE_ACTIVE") {
