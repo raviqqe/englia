@@ -13,15 +13,16 @@ import {
   runTransaction,
   setDoc,
   startAfter,
+  Timestamp,
 } from "firebase/firestore";
 import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
+import { ISavedWord } from "@/domain/saved-word";
 
 const batchSize = 50;
 
-interface IWord {
-  time: Date;
-  word: string;
+interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
+  time: Timestamp;
 }
 
 export class FirestoreSearchHistoryRepository
@@ -35,7 +36,7 @@ export class FirestoreSearchHistoryRepository
     this.firestore = getFirestore(app);
   }
 
-  public async *list(): AsyncIterator<string[], void> {
+  public async *list(): AsyncIterator<ISavedWord[], void> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
@@ -44,7 +45,11 @@ export class FirestoreSearchHistoryRepository
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => snapshot.data().word);
+      yield result.docs.map((snapshot) => {
+        const word = snapshot.data();
+
+        return { ...word, time: word.time.toDate() };
+      });
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
@@ -52,7 +57,7 @@ export class FirestoreSearchHistoryRepository
 
   public async create(word: string): Promise<void> {
     await setDoc(doc(this.collection(), word), {
-      time: new Date(),
+      time: Timestamp.now(),
       word,
     });
   }
@@ -65,7 +70,7 @@ export class FirestoreSearchHistoryRepository
     });
   }
 
-  private collection(): CollectionReference<IWord> {
+  private collection(): CollectionReference<ISavedWordDocument> {
     const user = this.auth.currentUser;
 
     if (!user) {
@@ -75,6 +80,6 @@ export class FirestoreSearchHistoryRepository
     return collection(
       this.firestore,
       `version/1/users/${user.uid}/words`
-    ) as CollectionReference<IWord>;
+    ) as CollectionReference<ISavedWordDocument>;
   }
 }

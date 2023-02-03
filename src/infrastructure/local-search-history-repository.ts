@@ -2,12 +2,13 @@ import localforage from "localforage";
 import { take } from "lodash";
 import { ISearchHistoryRepository } from "./search-history-repository";
 import configuration from "@/configuration.json";
+import { ISavedWord } from "@/domain/saved-word";
 
-const key = "search-history";
+const key = "search-history-v2";
 
 export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
   // eslint-disable-next-line @typescript-eslint/require-await
-  public async *list(): AsyncIterator<string[], void> {
+  public async *list(): AsyncIterator<ISavedWord[], void> {
     yield this.getWords();
   }
 
@@ -15,7 +16,10 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
     await localforage.setItem(
       key,
       take(
-        [word, ...(await this.getWords()).filter((other) => other !== word)],
+        [
+          { time: new Date(), word },
+          ...(await this.getWords()).filter((saved) => saved.word !== word),
+        ],
         configuration.localSearchHistoryLimit
       )
     );
@@ -25,7 +29,7 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
     await localforage.removeItem(key);
   }
 
-  private async getWords(): Promise<string[]> {
-    return (await localforage.getItem<string[]>(key)) ?? [];
+  private async getWords(): Promise<ISavedWord[]> {
+    return (await localforage.getItem<ISavedWord[]>(key)) ?? [];
   }
 }

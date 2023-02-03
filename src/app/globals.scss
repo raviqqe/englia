@@ -3,10 +3,12 @@
   --border-radius: 0.2rem;
   --box-shadow: 0.15rem 0.15rem 0.5rem rgba(0, 0, 0, 0.2);
 
+  --primary-color: cadetblue;
+
   --primary-text-color: #363636;
   --secondary-text-color: gray;
 
-  --primary-interactive-color: cadetblue;
+  --primary-interactive-color: var(--primary-color);
   --secondary-interactive-color: gray;
   --dangerous-interactive-color: crimson;
 
