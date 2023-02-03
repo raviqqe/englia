@@ -3,6 +3,7 @@ import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
+// spell-checker: disable-next-line
 const notFoundErrorCode = "missingtitle";
 
 interface IWiktionarySuccess {
