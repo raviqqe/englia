@@ -1,5 +1,6 @@
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
+import { IErrorReporter } from "./error-reporter";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -28,6 +29,8 @@ declare global {
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
+  constructor(private readonly errorReporter: IErrorReporter) {}
+
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
     const item = await this.getItem(service);
@@ -42,9 +45,23 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
-    // TODO Verify a purchase on backend.
+    try {
+      // TODO Create ApiClient.
+      const { ok } = await fetch(`/api/verify-subscription`, {
+        method: "post",
+        headers: {
+          accept: "application/json",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ token: response.details.purchaseToken }),
+      });
 
-    await response.complete();
+      await response.complete(ok ? "success" : "fail");
+    } catch (error) {
+      this.errorReporter.report(error as Error);
+      await response.complete("fail");
+      return;
+    }
 
     // TODO Acknowledge a purchase on backend.
   }
