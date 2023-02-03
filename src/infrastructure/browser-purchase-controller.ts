@@ -41,10 +41,8 @@ export class BrowserPurchaseController implements IPurchaseController {
     const response = await new PaymentRequest(
       [
         {
+          data: { sku: item.itemId },
           supportedMethods: "https://play.google.com/billing",
-          data: {
-            sku: item.itemId,
-          },
         },
       ],
       undefined as unknown as PaymentDetailsInit
@@ -58,6 +56,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     return false;
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async isAvailable(): Promise<boolean> {
     return !!window.getDigitalGoodsService;
   }
