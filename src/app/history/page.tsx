@@ -70,7 +70,7 @@ export default (): JSX.Element => {
             {!done && <Loading className={styles.loading} ref={ref} />}
           </div>
           {!signedIn && (
-            <Footer className={styles.footer}>
+            <Footer>
               The size of local search history is limited to{" "}
               {configuration.localSearchHistoryLimit} words.
             </Footer>
