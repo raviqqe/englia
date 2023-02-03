@@ -3,8 +3,6 @@ import { Loading } from "@/app/components/Loading";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
-    <div className={styles.loadingContainer}>
-      <Loading />
-    </div>
+    <Loading className={styles.loading} />
   </main>
 );
