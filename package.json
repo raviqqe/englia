@@ -23,6 +23,7 @@
     "domutils": "^3.0.1",
     "firebase": "^9.16.0",
     "fuse.js": "^6.6.2",
+    "googleapis": "^110.0.0",
     "htmlparser2": "^8.0.1",
     "localforage": "^1.10.0",
     "lodash": "^4.17.21",
