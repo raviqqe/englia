@@ -1,6 +1,6 @@
+import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
-import { InternalApiClient } from "./internal-api-client";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
