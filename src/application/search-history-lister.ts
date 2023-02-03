@@ -1,3 +1,4 @@
+import { ISavedWord } from "@/domain/saved-word";
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
@@ -10,7 +11,7 @@ export class SearchHistoryLister {
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository
   ) {}
 
-  public async list(): Promise<AsyncIterator<string[], void>> {
+  public async list(): Promise<AsyncIterator<ISavedWord[], void>> {
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;

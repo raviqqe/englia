@@ -1,52 +1,31 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2.5rem;
   flex: 1;
-  padding: 2.5rem 1rem 1rem;
-  overflow: hidden;
+  padding: var(--page-padding);
+  overflow: scroll;
 }
 
 .title,
 .message {
-  padding: 0 1rem;
+  padding: 0;
 }
 
 .loading {
-  padding: 0.7rem 1rem 1rem;
+  padding: 0rem;
 }
 
 .content {
-  composes: innerScrollShadow from "../common.module.scss";
   display: flex;
   flex-direction: column;
   flex: 1;
-  overflow: hidden;
+  gap: 2.5rem;
 }
 
-.innerContent {
-  display: flex;
-  flex-direction: column;
-  overflow: scroll;
-  flex: 1;
-}
-
-.wordListContainer {
+.wordGroups {
   display: flex;
   flex-direction: column;
   flex: 1;
-}
-
-.wordList {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 1rem 0.7rem;
-  margin: 0;
-  padding: 0.7rem 1rem 1rem;
-  list-style-type: none;
-}
-
-.footer {
-  padding: 1rem;
+  gap: 2.2rem;
 }
