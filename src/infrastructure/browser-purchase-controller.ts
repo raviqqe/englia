@@ -1,4 +1,3 @@
-import { IErrorReporter } from "./error-reporter";
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
 
@@ -29,8 +28,6 @@ declare global {
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
-  constructor(private readonly errorReporter: IErrorReporter) {}
-
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
     const item = await this.getItem(service);
@@ -60,9 +57,9 @@ export class BrowserPurchaseController implements IPurchaseController {
 
       await response.complete(ok ? "success" : "fail");
     } catch (error) {
-      this.errorReporter.report(error as Error);
       await response.complete("fail");
-      return;
+
+      throw error;
     }
 
     // TODO Acknowledge a purchase on backend.
