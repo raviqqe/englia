@@ -12,6 +12,7 @@
   },
   "digitalGoods": {
     "googlePlay": {
+      "packageName": "org.code2d.dictionary",
       "serviceUrl": "https://play.google.com/billing",
       "subscriptionItemId": "subscription"
     }
