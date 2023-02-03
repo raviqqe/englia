@@ -10,6 +10,7 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
+import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
@@ -27,6 +28,7 @@ export interface IClientApplication {
 
 export interface IServerApplication {
   errorRepoter: IErrorReporter;
+  googlePlayPurchaseManager: GooglePlayPurchaseManager;
   wordSearcher: IWordSearcher;
 }
 
@@ -74,6 +76,7 @@ export const initializeServerApplication =
 
     return {
       errorRepoter,
+      googlePlayPurchaseManager: new GooglePlayPurchaseManager(errorRepoter),
       wordSearcher: new FallbackWordSearcher(
         [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
         errorRepoter
