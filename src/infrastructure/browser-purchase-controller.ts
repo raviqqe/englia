@@ -4,7 +4,7 @@ import configuration from "@/configuration.json";
 declare global {
   // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
-    getDigitalGoodsService: (url: string) => Promise<IDigitalGoodsService>;
+    getDigitalGoodsService?: (url: string) => Promise<IDigitalGoodsService>;
   }
 
   interface IDigitalGoodsService {
@@ -22,6 +22,10 @@ declare global {
 
 export class BrowserPurchaseController implements IPurchaseController {
   public async purchaseSubscription(_userId: string): Promise<void> {
+    if (!window.getDigitalGoodsService) {
+      throw new Error("Digital Goods API is not available");
+    }
+
     const service = await window.getDigitalGoodsService(
       configuration.digitalGoods.googlePlay.serviceUrl
     );
@@ -55,6 +59,6 @@ export class BrowserPurchaseController implements IPurchaseController {
   }
 
   public async isAvailable(): Promise<boolean> {
-    return "getDigitalGoodsService" in window;
+    return !!window.getDigitalGoodsService;
   }
 }
