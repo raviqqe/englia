@@ -45,18 +45,11 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
-    try {
-      // TODO Create ApiClient.
-      const ok = await this.internalApiClient.verifySubscription(
-        (response.details as { purchaseToken: string }).purchaseToken
-      );
+    const verified = await this.internalApiClient.verifySubscription(
+      (response.details as { purchaseToken: string }).purchaseToken
+    );
 
-      await response.complete(ok ? "success" : "fail");
-    } catch (error) {
-      await response.complete("fail");
-
-      throw error;
-    }
+    await response.complete(verified ? "success" : "fail");
 
     // TODO Acknowledge a purchase on backend.
     await fetch("/api/acknowledge-subscription");
