@@ -28,7 +28,15 @@ const verifySubscription = async (token: string): Promise<void> => {
 
   // TODO Remove an old linkedPurchaseToken if any.
 
-  if (purchase.acknowledgementState !== "ACKNOWLEDGEMENT_STATE_PENDING") {
-    throw new Error("Unexpected acknowledgement state");
+  if (purchase.subscriptionState !== "SUBSCRIPTION_STATE_ACTIVE") {
+    throw new Error(
+      `Unexpected subscription state: ${purchase.subscriptionState}`
+    );
+  } else if (
+    purchase.acknowledgementState !== "ACKNOWLEDGEMENT_STATE_PENDING"
+  ) {
+    throw new Error(
+      `Unexpected acknowledgement state: ${purchase.acknowledgementState}`
+    );
   }
 };
