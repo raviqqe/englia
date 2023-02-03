@@ -2,6 +2,7 @@ import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
 import configuration from "./configuration.json";
+import { IErrorReporter } from "./infrastructure";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
@@ -9,6 +10,7 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
+import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
@@ -24,6 +26,7 @@ export interface IClientApplication {
 }
 
 export interface IServerApplication {
+  errorRepoter: IErrorReporter;
   wordSearcher: IWordSearcher;
 }
 
@@ -48,7 +51,9 @@ export const initializeClientApplication =
         remoteSearchHistoryRepository
       ),
       authenticationController,
-      purchaseController: new BrowserPurchaseController(),
+      purchaseController: new BrowserPurchaseController(
+        new InternalApiClient()
+      ),
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,
         localSearchHistoryRepository,
@@ -64,9 +69,14 @@ export const initializeClientApplication =
 
 export const initializeServerApplication =
   // eslint-disable-next-line @typescript-eslint/require-await
-  async (): Promise<IServerApplication> => ({
-    wordSearcher: new FallbackWordSearcher(
-      [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
-      new SentryErrorReporter()
-    ),
-  });
+  async (): Promise<IServerApplication> => {
+    const errorRepoter = new SentryErrorReporter();
+
+    return {
+      errorRepoter,
+      wordSearcher: new FallbackWordSearcher(
+        [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
+        errorRepoter
+      ),
+    };
+  };

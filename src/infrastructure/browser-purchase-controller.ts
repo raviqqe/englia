@@ -1,5 +1,6 @@
 import { IPurchaseController } from "./purchase-controller";
 import configuration from "@/configuration.json";
+import { InternalApiClient } from "./internal-api-client";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -28,6 +29,8 @@ declare global {
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
+  constructor(private readonly internalApiClient: InternalApiClient) {}
+
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
     const item = await this.getItem(service);
@@ -44,16 +47,9 @@ export class BrowserPurchaseController implements IPurchaseController {
 
     try {
       // TODO Create ApiClient.
-      const { ok } = await fetch(`/api/verify-subscription`, {
-        body: JSON.stringify({
-          token: (response.details as { purchaseToken: string }).purchaseToken,
-        }),
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json",
-        },
-        method: "post",
-      });
+      const ok = await this.internalApiClient.verifySubscription(
+        (response.details as { purchaseToken: string }).purchaseToken
+      );
 
       await response.complete(ok ? "success" : "fail");
     } catch (error) {
