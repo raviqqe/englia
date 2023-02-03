@@ -48,7 +48,7 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
-    await response.complete("success");
+    await response.complete();
   }
 
   public async isSubscriptionPurchased(_userId: string): Promise<boolean> {
