@@ -43,13 +43,13 @@ export const parse = (html: string): IWordDefinition[] => {
 const parseLanguages = (range: IRange): Record<string, IRange> => {
   const ranges = segmentRange(
     range,
-    (node) => hasTag(node, "h2") && cssSelect.selectOne(`span[id]`, node)
+    (node) => hasTag(node, "h2") && cssSelect.selectOne("span[id]", node)
   );
 
   return Object.fromEntries(
     compact(
       ranges.map((range): [string, IRange] | null => {
-        const node = cssSelect.selectOne(`span[id]`, range.start);
+        const node = cssSelect.selectOne("span[id]", range.start);
 
         if (!isElement(node)) {
           return null;
@@ -71,7 +71,7 @@ const parseEtymologies = (range: IRange): IRange[] =>
   segmentRange(range, isEtymology);
 
 const isEtymology = (node: ChildNode) =>
-  hasTag(node, "h3") && cssSelect.selectOne(`span[id^="Etymology"]`, node);
+  hasTag(node, "h3") && cssSelect.selectOne('span[id^="Etymology"]', node);
 
 const parseEtymology = (
   range: IRange,
@@ -132,7 +132,7 @@ const getPronunciation = (range: IRange): string | null => {
     range,
     (node) =>
       hasAnyTag(node, ["h3", "h4"]) &&
-      cssSelect.selectOne(`span[id="Pronunciation"]`, node)
+      cssSelect.selectOne('span[id="Pronunciation"]', node)
   );
 
   if (!node) {
@@ -140,7 +140,7 @@ const getPronunciation = (range: IRange): string | null => {
   }
 
   node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ul"));
-  node = cssSelect.selectOne(`span[class="IPA"]`, node);
+  node = cssSelect.selectOne('span[class="IPA"]', node);
 
   return node ? domutils.textContent(node) : null;
 };
@@ -175,7 +175,7 @@ const getPartOfSpeech = (range: IRange): string | null => {
 };
 
 const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne(`span[class="mw-headline"]`, node);
+  cssSelect.selectOne('span[class="mw-headline"]', node);
 
 const parseDefinitions = (range: IRange): ChildNode[] => {
   let node = parseUntil(
@@ -242,7 +242,7 @@ const segmentRange = (
 };
 
 const getWordNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne(`strong[class~="headword"]`, node);
+  cssSelect.selectOne('strong[class~="headword"]', node);
 
 const parseUntil = (
   range: IRange,
