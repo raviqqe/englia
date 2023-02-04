@@ -67,6 +67,7 @@ export class GooglePlayPurchaseManager {
   }
 
   private async getPurchase(token: string) {
+    // spell-checker: disable-next-line
     const { data: purchase } = await this.client.purchases.subscriptionsv2.get({
       packageName: configuration.digitalGoods.googlePlay.packageName,
       token,
