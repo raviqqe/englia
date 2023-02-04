@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Menu } from "./Menu";
-import { ApplicationProvider } from "@/app/hooks";
 import styles from "./layout.module.scss";
+import { ApplicationProvider } from "@/app/hooks";
 
 interface IProps {
   children: ReactNode;
