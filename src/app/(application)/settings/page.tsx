@@ -10,6 +10,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { LegalNotice } from "./LegalNotice";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -51,6 +52,7 @@ export default (): JSX.Element => {
         </SettingItem>
       </div>
       <Footer className={styles.footer}>
+        <LegalNotice />
         <WiktionaryNotice />
       </Footer>
     </main>
