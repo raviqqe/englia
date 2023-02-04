@@ -13,20 +13,30 @@ interface IProps {
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => (
-  <main className={styles.container}>
-    <SearchBar autoFocus={!word} />
-    {word ? (
-      <Suspense fallback={<Loading className={styles.loading} />}>
-        <div className={styles.definition}>
-          {/* @ts-expect-error server component */}
-          <WordDefinitionList word={word} />
+export default ({ params: { word } }: IProps): JSX.Element => {
+  // TODO Remove this hack when SSG is fixed in Next.js.
+  word = word === "[word]" ? "" : word;
+
+  return (
+    <main className={styles.container}>
+      <SearchBar autoFocus={!word} />
+      {word ? (
+        <Suspense fallback={<Loading className={styles.loading} />}>
+          <div className={styles.definition}>
+            {/* @ts-expect-error server component */}
+            <WordDefinitionList word={word} />
+          </div>
+        </Suspense>
+      ) : (
+        <div className={styles.icon}>
+          <Image
+            alt="logo"
+            height={iconSize}
+            src="/icon.svg"
+            width={iconSize}
+          />
         </div>
-      </Suspense>
-    ) : (
-      <div className={styles.icon}>
-        <Image alt="logo" height={iconSize} src="/icon.svg" width={iconSize} />
-      </div>
-    )}
-  </main>
-);
+      )}
+    </main>
+  );
+};
