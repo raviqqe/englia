@@ -14,6 +14,7 @@ import * as time from "@/domain/time";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
+  { name: "Yesterday", time: time.getYesterday() },
   { name: "This week", time: time.getThisWeek() },
   { name: "This month", time: time.getThisMonth() },
   { name: "This year", time: time.getThisYear() },

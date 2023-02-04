@@ -1,7 +1,9 @@
-.container {
-  font-size: 0.8rem;
-  color: var(--secondary-text-color);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+@layer footer {
+  .container {
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }
