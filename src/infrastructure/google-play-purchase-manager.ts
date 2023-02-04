@@ -53,7 +53,7 @@ export class GooglePlayPurchaseManager {
     const purchase = await this.getPurchase(token);
 
     if (
-      purchase.subscriptionState === pendingSubscriptionState ||
+      purchase.subscriptionState !== activeSubscriptionState ||
       purchase.acknowledgementState !== pendingAcknowledgementState
     ) {
       return;
