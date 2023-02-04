@@ -25,7 +25,7 @@ export default (): JSX.Element => (
       TERMS, DO NOT LOG INTO AND/OR USE THE SITE.
     </p>
     <p>
-      These terms require the use of arbitration Section 10. on an individual
+      These terms require the use of arbitration Section 10.2 on an individual
       basis to resolve disputes and also limit the remedies available to you in
       the event of a dispute.
     </p>
