@@ -1,20 +1,24 @@
-.container {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
+@layer message, loading;
 
-.icon {
-  line-height: 0;
-  animation: spin 1s infinite linear;
+@layer loading {
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
 
-  @keyframes spin {
-    from {
-      transform: rotate(0deg);
-    }
+  .icon {
+    line-height: 0;
+    animation: spin 1s infinite linear;
 
-    to {
-      transform: rotate(360deg);
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
   }
 }

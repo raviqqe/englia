@@ -1,4 +1,4 @@
-@layer base {
+@layer button {
   .button {
     composes: buttonEffect from "../common.module.scss";
     display: flex;
