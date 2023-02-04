@@ -1,5 +1,5 @@
 .container {
   background: white;
-  max-width: 800px;
+  max-width: var(--page-width);
   overflow: scroll;
 }

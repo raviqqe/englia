@@ -3,25 +3,20 @@ import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
-import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
+import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
 import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller";
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
-import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
+import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
-import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
-import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
-import { IWordSearcher } from "./infrastructure/word-searcher";
+import { IPurchaseController } from "./infrastructure/purchase-controller";
 
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
   authenticationController: IAuthenticationController;
+  purchaseController: IPurchaseController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
-}
-
-export interface IServerApplication {
-  wordSearcher: IWordSearcher;
 }
 
 export const initializeClientApplication =
@@ -45,6 +40,9 @@ export const initializeClientApplication =
         remoteSearchHistoryRepository
       ),
       authenticationController,
+      purchaseController: new BrowserPurchaseController(
+        new InternalApiClient()
+      ),
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,
         localSearchHistoryRepository,
@@ -57,12 +55,3 @@ export const initializeClientApplication =
       ),
     };
   };
-
-export const initializeServerApplication =
-  // eslint-disable-next-line @typescript-eslint/require-await
-  async (): Promise<IServerApplication> => ({
-    wordSearcher: new FallbackWordSearcher(
-      [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
-      new SentryErrorReporter()
-    ),
-  });
