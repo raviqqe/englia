@@ -19,6 +19,7 @@ export class GooglePlayPurchaseManager {
 
     // TODO Save a token in Firestore.
     // TODO Remove an old linkedPurchaseToken if any.
+    // Is supporting subscription upgrade and downgrade flows necessary?
 
     if (
       ![activeSubscriptionState, pendingSubscriptionState].includes(
