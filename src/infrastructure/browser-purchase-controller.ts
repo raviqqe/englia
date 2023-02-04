@@ -50,7 +50,7 @@ export class BrowserPurchaseController implements IPurchaseController {
 
     await response.complete(verified ? "success" : "fail");
 
-    await this.internalApiClient.acknowlegeSubscription(token);
+    await this.internalApiClient.acknowledgeSubscription(token);
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
