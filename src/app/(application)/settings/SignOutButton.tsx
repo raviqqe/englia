@@ -1,9 +1,9 @@
 "use client";
 
 import { MdLogout } from "react-icons/md";
+import styles from "./SignOutButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import styles from "./SignOutButton.module.scss";
 
 interface IProps {
   onClick?: () => void;

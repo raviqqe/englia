@@ -2,14 +2,14 @@
 
 import { FaGoogle } from "react-icons/fa";
 import { useAsyncRetry } from "react-use";
-import { Footer, Loading, Title } from "@/app/components";
-import { useApplication } from "@/app/hooks";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
+import { Footer, Loading, Title } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 export default (): JSX.Element => {
   const application = useApplication();
