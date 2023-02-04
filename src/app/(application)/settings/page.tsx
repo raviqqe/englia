@@ -2,10 +2,8 @@
 
 import { FaGoogle } from "react-icons/fa";
 import { useAsyncRetry } from "react-use";
-import { Footer } from "../components/Footer";
-import { Loading } from "../components/Loading";
-import { Title } from "../components/Title";
-import { useApplication } from "../hooks/application";
+import { Footer, Loading, Title } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
