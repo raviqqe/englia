@@ -1,9 +1,9 @@
 "use client";
 
 import { MdDeleteForever } from "react-icons/md";
-import { Button } from "../components/Button";
-import { useApplication } from "../hooks/application";
 import styles from "./DeleteAccountButton.module.scss";
+import { Button } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   disabled?: boolean;

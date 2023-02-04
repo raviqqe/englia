@@ -1,8 +1,8 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Button } from "../components/Button";
-import { useApplication } from "../hooks/application";
+import { Button } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 import { AuthenticationProvider } from "@/infrastructure/authentication-controller";
 
 interface IProps {
