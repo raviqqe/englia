@@ -1,6 +1,7 @@
 import styles from "./page.module.scss";
 import configuration from "@/configuration.json";
 
+// https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
   <main className={styles.container}>
     <h1>Privacy Policy</h1>
