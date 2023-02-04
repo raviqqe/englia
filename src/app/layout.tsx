@@ -1,8 +1,5 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
-import { Menu } from "./Menu";
-import { ApplicationProvider } from "./hooks";
-import styles from "./layout.module.scss";
 import "./globals.scss";
 
 const font = Inter({ subsets: ["latin"] });
@@ -12,15 +9,8 @@ interface IProps {
 }
 
 export default ({ children }: IProps): JSX.Element => (
-  <ApplicationProvider>
-    <html lang="en">
-      <head />
-      <body className={font.className}>
-        <div className={styles.container}>
-          <Menu />
-          {children}
-        </div>
-      </body>
-    </html>
-  </ApplicationProvider>
+  <html lang="en">
+    <head />
+    <body className={font.className}>{children}</body>
+  </html>
 );
