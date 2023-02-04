@@ -1,6 +1,6 @@
 import { androidpublisher_v3, google } from "googleapis";
-import configuration from "@/configuration.json";
 import { IErrorReporter } from "./error-reporter";
+import configuration from "@/configuration.json";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
 const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
@@ -9,7 +9,7 @@ export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
 
   constructor(apiKey: string, private readonly errorReporter: IErrorReporter) {
-    this.client = google.androidpublisher({ version: "v3", auth: apiKey });
+    this.client = google.androidpublisher({ auth: apiKey, version: "v3" });
   }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
