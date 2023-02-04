@@ -36,10 +36,10 @@ export default (): JSX.Element => (
       <li>
         <p>
           <strong>Affiliate</strong> means an entity that controls, is
-          controlled by or is under common control with a party, where
-          &quot;control&quot; means ownership of 50% or more of the shares,
-          equity interest or other securities entitled to vote for election of
-          directors or other managing authority.
+          controlled by or is under common control with a party, where "control"
+          means ownership of 50% or more of the shares, equity interest or other
+          securities entitled to vote for election of directors or other
+          managing authority.
         </p>
       </li>
       <li>
@@ -50,9 +50,8 @@ export default (): JSX.Element => (
       </li>
       <li>
         <p>
-          <strong>Company</strong> (referred to as either &quot;the
-          Company&quot;, &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in
-          this Agreement) refers to {configuration.name}.
+          <strong>Company</strong> (referred to as either "the Company", "We",
+          "Us" or "Our" in this Agreement) refers to {configuration.name}.
         </p>
       </li>
       <li>
@@ -405,8 +404,8 @@ export default (): JSX.Element => (
     </p>
     <p>
       We will let You know via email and/or a prominent notice on Our Service,
-      prior to the change becoming effective and update the &quot;Last
-      updated&quot; date at the top of this Privacy Policy.
+      prior to the change becoming effective and update the "Last updated" date
+      at the top of this Privacy Policy.
     </p>
     <p>
       You are advised to review this Privacy Policy periodically for any
