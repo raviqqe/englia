@@ -15,7 +15,7 @@ interface IProps {
 
 export default ({ params: { word } }: IProps): JSX.Element => {
   // TODO Remove this hack when SSG is fixed in Next.js.
-  word = word === "[word]" ? "" : word;
+  word = decodeURI(word) === "[word]" ? "" : word;
 
   return (
     <main className={styles.container}>
