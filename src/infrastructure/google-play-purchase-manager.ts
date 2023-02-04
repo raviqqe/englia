@@ -1,4 +1,4 @@
-import { google } from "googleapis";
+import { androidpublisher_v3, google } from "googleapis";
 import configuration from "@/configuration.json";
 import { IErrorReporter } from "./error-reporter";
 
@@ -6,7 +6,11 @@ const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
 const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
 
 export class GooglePlayPurchaseManager {
-  constructor(private readonly errorReporter: IErrorReporter) {}
+  private readonly client: androidpublisher_v3.Androidpublisher;
+
+  constructor(apiKey: string, private readonly errorReporter: IErrorReporter) {
+    this.client = google.androidpublisher({ version: "v3", auth: apiKey });
+  }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
   public async verifySubscription(token: string): Promise<boolean> {
@@ -47,7 +51,7 @@ export class GooglePlayPurchaseManager {
       return;
     }
 
-    await google.androidpublisher("v3").purchases.subscriptions.acknowledge({
+    await this.client.purchases.subscriptions.acknowledge({
       packageName: configuration.digitalGoods.googlePlay.packageName,
       subscriptionId: configuration.digitalGoods.googlePlay.subscriptionItemId,
       token,
@@ -55,12 +59,10 @@ export class GooglePlayPurchaseManager {
   }
 
   private async getPurchase(token: string) {
-    const { data: purchase } = await google
-      .androidpublisher("v3")
-      .purchases.subscriptionsv2.get({
-        packageName: configuration.digitalGoods.googlePlay.packageName,
-        token,
-      });
+    const { data: purchase } = await this.client.purchases.subscriptionsv2.get({
+      packageName: configuration.digitalGoods.googlePlay.packageName,
+      token,
+    });
 
     return purchase;
   }

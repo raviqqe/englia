@@ -72,11 +72,16 @@ export const initializeClientApplication =
 export const initializeServerApplication =
   // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => {
+    const googlePlayDeveloperApiKey =
+      process.env.GOOGLE_PLAY_DEVELOPER_API_KEY ?? "";
     const errorRepoter = new SentryErrorReporter();
 
     return {
       errorRepoter,
-      googlePlayPurchaseManager: new GooglePlayPurchaseManager(errorRepoter),
+      googlePlayPurchaseManager: new GooglePlayPurchaseManager(
+        googlePlayDeveloperApiKey,
+        errorRepoter
+      ),
       wordSearcher: new FallbackWordSearcher(
         [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
         errorRepoter
