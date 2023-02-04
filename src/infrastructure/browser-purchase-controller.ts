@@ -45,13 +45,12 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
-    const verified = await this.internalApiClient.verifySubscription(
-      (response.details as { purchaseToken: string }).purchaseToken
-    );
+    const token = (response.details as { purchaseToken: string }).purchaseToken;
+    const verified = await this.internalApiClient.verifySubscription(token);
 
     await response.complete(verified ? "success" : "fail");
 
-    await this.internalApiClient.acknowlegeSubscription();
+    await this.internalApiClient.acknowlegeSubscription(token);
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {

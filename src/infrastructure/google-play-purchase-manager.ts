@@ -40,10 +40,7 @@ export class GooglePlayPurchaseManager {
     return true;
   }
 
-  public async acknowledgeSubscription(
-    subscriptionId: string,
-    token: string
-  ): Promise<void> {
+  public async acknowledgeSubscription(token: string): Promise<void> {
     const purchase = await this.getPurchase(token);
 
     if (purchase.acknowledgementState === pendingAcknowledgementState) {
@@ -52,7 +49,7 @@ export class GooglePlayPurchaseManager {
 
     await google.androidpublisher("v3").purchases.subscriptions.acknowledge({
       packageName: configuration.digitalGoods.googlePlay.packageName,
-      subscriptionId,
+      subscriptionId: configuration.digitalGoods.googlePlay.subscriptionItemId,
       token,
     });
   }

@@ -5,8 +5,8 @@ export class InternalApiClient {
     return (await this.post("/api/verify-subscription", { token })) as boolean;
   }
 
-  public async acknowlegeSubscription(): Promise<void> {
-    await this.post("/api/acknowledge-subscription", {});
+  public async acknowlegeSubscription(token: string): Promise<void> {
+    await this.post("/api/acknowledge-subscription", { token });
   }
 
   private async post(path: string, body: unknown): Promise<unknown> {

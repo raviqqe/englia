@@ -7,12 +7,9 @@ export default async (
   response: NextApiResponse<null>
 ): Promise<void> => {
   const application = await initializeServerApplication();
-  const { itemId, token } = request.body as { itemId: string; token: string };
+  const { token } = request.body as { token: string };
 
-  await application.googlePlayPurchaseManager.acknowledgeSubscription(
-    itemId,
-    token
-  );
+  await application.googlePlayPurchaseManager.acknowledgeSubscription(token);
 
   response.json(null);
 };
