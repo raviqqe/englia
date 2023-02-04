@@ -1,4 +1,5 @@
 import styles from "./page.module.scss";
+import configuration from "@/configuration.json";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
@@ -42,15 +43,15 @@ export default (): JSX.Element => (
       </li>
       <li>
         <p>
-          <strong>Application</strong> refers to InfiniDict, the software
-          program provided by the Company.
+          <strong>Application</strong> refers to {configuration.name}, the
+          software program provided by the Company.
         </p>
       </li>
       <li>
         <p>
           <strong>Company</strong> (referred to as either &quot;the
           Company&quot;, &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in
-          this Agreement) refers to InfiniDict.
+          this Agreement) refers to {configuration.name}.
         </p>
       </li>
       <li>
