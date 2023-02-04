@@ -3,6 +3,7 @@
 import { FaGoogle } from "react-icons/fa";
 import { useAsyncRetry } from "react-use";
 import { DeleteAccountButton } from "./DeleteAccountButton";
+import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
@@ -51,6 +52,7 @@ export default (): JSX.Element => {
         </SettingItem>
       </div>
       <Footer className={styles.footer}>
+        <LegalNotice />
         <WiktionaryNotice />
       </Footer>
     </main>

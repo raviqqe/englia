@@ -1,5 +1,6 @@
 {
   "name": "InfiniDict",
+  "owner": "Yota Toyama",
   "localSearchHistoryLimit": 20,
   "firebase": {
     "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
