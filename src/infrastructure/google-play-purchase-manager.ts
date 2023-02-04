@@ -3,6 +3,7 @@ import { IErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
+const pendingSubscriptionState = "SUBSCRIPTION_STATE_PENDING"; // used for cash payment
 const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
 
 export class GooglePlayPurchaseManager {
@@ -19,7 +20,11 @@ export class GooglePlayPurchaseManager {
     // TODO Save a token in Firestore.
     // TODO Remove an old linkedPurchaseToken if any.
 
-    if (purchase.subscriptionState !== activeSubscriptionState) {
+    if (
+      ![activeSubscriptionState, pendingSubscriptionState].includes(
+        purchase.subscriptionState ?? ""
+      )
+    ) {
       this.errorReporter.report(
         new Error(
           `Unexpected subscription state: ${String(purchase.subscriptionState)}`
@@ -47,7 +52,10 @@ export class GooglePlayPurchaseManager {
   public async acknowledgeSubscription(token: string): Promise<void> {
     const purchase = await this.getPurchase(token);
 
-    if (purchase.acknowledgementState === pendingAcknowledgementState) {
+    if (
+      purchase.subscriptionState === pendingSubscriptionState ||
+      purchase.acknowledgementState !== pendingAcknowledgementState
+    ) {
       return;
     }
 
