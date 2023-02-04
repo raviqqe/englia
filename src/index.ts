@@ -27,7 +27,7 @@ export interface IClientApplication {
 }
 
 export interface IServerApplication {
-  errorRepoter: IErrorReporter;
+  errorReporter: IErrorReporter;
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
   wordSearcher: IWordSearcher;
 }
@@ -74,17 +74,17 @@ export const initializeServerApplication =
   async (): Promise<IServerApplication> => {
     const googlePlayDeveloperApiKey =
       process.env.GOOGLE_PLAY_DEVELOPER_API_KEY ?? "";
-    const errorRepoter = new SentryErrorReporter();
+    const errorReporter = new SentryErrorReporter();
 
     return {
-      errorRepoter,
+      errorReporter,
       googlePlayPurchaseManager: new GooglePlayPurchaseManager(
         googlePlayDeveloperApiKey,
-        errorRepoter
+        errorReporter
       ),
       wordSearcher: new FallbackWordSearcher(
         [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
-        errorRepoter
+        errorReporter
       ),
     };
   };
