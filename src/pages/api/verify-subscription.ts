@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { initializeServerApplication } from "@/index";
+import { initializeServerApplication } from "@/server";
 
 // TODO Validate requests with Zod.
 export default async (
