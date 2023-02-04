@@ -3,15 +3,11 @@
 import { zip } from "lodash";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
-import { Footer } from "../components/Footer";
-import { Loading } from "../components/Loading";
-import { Message } from "../components/Message";
-import { Title } from "../components/Title";
-import { useApplication } from "../hooks/application";
-import { useAsyncIterator } from "../hooks/async-iterator";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
+import { Footer, Loading, Message, Title } from "@/app/components";
 import { Link } from "@/app/components/Link";
+import { useApplication, useAsyncIterator } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords } from "@/domain";
 import * as time from "@/domain/time";

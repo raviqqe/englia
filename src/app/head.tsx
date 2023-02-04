@@ -1,8 +1,9 @@
 import { Pwa } from "./Pwa";
+import configuration from "@/configuration.json";
 
 export default (): JSX.Element => (
   <>
-    <title>InfiniDict</title>
+    <title>{configuration.name}</title>
     <meta
       content="width=device-width,initial-scale=1,maximum-scale=1"
       name="viewport"

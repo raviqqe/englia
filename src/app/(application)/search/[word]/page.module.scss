@@ -19,7 +19,7 @@
 }
 
 .definition {
-  composes: innerScrollShadow from "../../common.module.scss";
+  composes: innerScrollShadow from "@/app/common.module.scss";
   display: flex;
   flex-direction: column;
   flex: 1;
