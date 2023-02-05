@@ -1,4 +1,4 @@
-import firebase from "firebase-admin/app";
+import * as firebase from "firebase-admin/app";
 import { IErrorReporter } from "./infrastructure";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";

@@ -1,10 +1,10 @@
-import firebase from "firebase-admin/app";
+import { App } from "firebase-admin/app";
 import { Auth, getAuth } from "firebase-admin/auth";
 
 export class HttpRequestAuthorizer {
   private readonly auth: Auth;
 
-  constructor(app: firebase.App) {
+  constructor(app: App) {
     this.auth = getAuth(app);
   }
 
