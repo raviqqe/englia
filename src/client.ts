@@ -10,7 +10,7 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "./infrastructure/firebase/firestore-current-user-repository";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
-import { GooglePlayPurcahseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller";
+import { GooglePlayPurchaseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
@@ -47,7 +47,7 @@ export const initializeClientApplication =
       configuration.googlePlay.serviceUrl,
       configuration.googlePlay.subscriptionId,
       new InternalApiClient(firebaseApp),
-      new GooglePlayPurcahseCancellationController(
+      new GooglePlayPurchaseCancellationController(
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId
       )
