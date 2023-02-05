@@ -20,6 +20,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
             <li>Infinite search history</li>
             <li>Extra word information (in development)</li>
           </ul>
+          <p>Currently, a premium plan is available only for Android apps.</p>
         </>
       }
       title="Premium plan"
