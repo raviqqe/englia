@@ -23,7 +23,7 @@ export class HttpRequestAuthorizer {
       throw new Error("Token not defined");
     }
 
-    const { uid } = await this.auth.verifyIdToken(token);
+    const { uid } = await this.auth.verifyIdToken(token, true);
 
     return uid;
   }
