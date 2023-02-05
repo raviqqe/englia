@@ -4,6 +4,7 @@ import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
+import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
@@ -14,6 +15,7 @@ const googlePlayDeveloperApiKey: string =
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
+  httpRequestAuthorizer: HttpRequestAuthorizer;
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
   userRepository: IUserRepository;
   wordSearcher: IWordSearcher;
@@ -29,6 +31,7 @@ export const initializeServerApplication =
 
     return {
       errorReporter,
+      httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       googlePlayPurchaseManager: new GooglePlayPurchaseManager(
         googlePlayDeveloperApiKey,
         errorReporter
