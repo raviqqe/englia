@@ -31,11 +31,11 @@ export const initializeServerApplication =
 
     return {
       errorReporter,
-      httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       googlePlayPurchaseManager: new GooglePlayPurchaseManager(
         googlePlayDeveloperApiKey,
         errorReporter
       ),
+      httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
       wordSearcher: new FallbackWordSearcher(
         [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],

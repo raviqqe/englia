@@ -18,12 +18,12 @@ export class InternalApiClient {
   }
 
   private async post(path: string, body: unknown): Promise<unknown> {
-    const token = this.auth.currentUser?.getIdToken();
+    const token = await this.auth.currentUser?.getIdToken();
 
     return ky
       .post(path, {
-        json: body,
         headers: token ? { authorization: "Bearer " + token } : {},
+        json: body,
       })
       .json();
   }
