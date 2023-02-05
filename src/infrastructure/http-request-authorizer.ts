@@ -14,7 +14,7 @@ export class HttpRequestAuthorizer {
     const header = headers.authorization;
 
     if (!header || Array.isArray(header)) {
-      throw new Error(`Invalid authorization header: ` + String(header));
+      throw new Error("Invalid authorization header: " + String(header));
     }
 
     const token = header.replace(/^Bearer /, "").trim();
