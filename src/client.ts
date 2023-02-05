@@ -31,7 +31,7 @@ export const initializeClientApplication =
       firebaseApp
     );
     const localSearchHistoryRepository = new LocalSearchHistoryRepository(
-      configuration.localSearchHistoryLimit
+      configuration.searchHistoryLimit
     );
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
       firebaseApp

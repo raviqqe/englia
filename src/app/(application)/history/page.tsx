@@ -69,7 +69,7 @@ export default (): JSX.Element => {
           {!signedIn && (
             <Footer>
               The size of local search history is limited to{" "}
-              {configuration.localSearchHistoryLimit} words.
+              {configuration.searchHistoryLimit} words.
             </Footer>
           )}
         </div>
