@@ -1,3 +1,3 @@
-import { redirect } from "next/navigation";
+import Page from "./search/page";
 
-export default (): JSX.Element => redirect("/search");
+export default (): JSX.Element => <Page />;

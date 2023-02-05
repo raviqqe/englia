@@ -9,7 +9,7 @@ export default (): JSX.Element => (
       name="viewport"
     />
     <meta
-      content="English dictionary with infinite history"
+      content="Search, learn, and memorize English words."
       name="description"
     />
     <link href="/icon.svg" rel="icon" />
