@@ -30,7 +30,9 @@ export const initializeClientApplication =
     const authenticationController = new FirebaseAuthenticationController(
       firebaseApp
     );
-    const localSearchHistoryRepository = new LocalSearchHistoryRepository();
+    const localSearchHistoryRepository = new LocalSearchHistoryRepository(
+      configuration.localSearchHistoryLimit
+    );
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
       firebaseApp
     );
