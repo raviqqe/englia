@@ -1,0 +1,34 @@
+import { useApplication } from "@/app/hooks";
+import { useAsyncRetry } from "react-use";
+import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
+import { SettingItem } from "./SettingItem";
+import { SubscribeButton } from "./SubscribeButton";
+
+export const SubscriptionSettingItem = (): JSX.Element => {
+  const application = useApplication();
+  const { value: subscribed, retry } = useAsyncRetry(
+    async () => application?.subscriptionChecker.check(),
+    [application]
+  );
+
+  return (
+    <SettingItem
+      description={
+        <>
+          <p>Subscription to a premium plan enables:</p>
+          <ul>
+            <li>Infinite search history</li>
+            <li>Extra word information (in development)</li>
+          </ul>
+        </>
+      }
+      title="Premium plan"
+    >
+      {subscribed ? (
+        <CancelSubscriptionButton />
+      ) : (
+        <SubscribeButton onClick={retry} />
+      )}
+    </SettingItem>
+  );
+};

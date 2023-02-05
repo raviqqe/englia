@@ -1,7 +1,7 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
-import { useAsync, useAsyncRetry } from "react-use";
+import { useAsyncRetry } from "react-use";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
@@ -11,17 +11,16 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { SubscribeButton } from "./SubscribeButton";
-import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 
 export default (): JSX.Element => {
   const application = useApplication();
-  const signInState = useAsyncRetry(
+  const {
+    value: signedIn,
+    loading,
+    retry,
+  } = useAsyncRetry(
     async () => application?.authenticationController.isSignedIn(),
-    [application]
-  );
-  const subscriptionState = useAsync(
-    async () => application?.subscriptionChecker.check(),
     [application]
   );
 
@@ -32,24 +31,6 @@ export default (): JSX.Element => {
         <SettingItem
           description={
             <>
-              <p>Subscription to a premium plan enables:</p>
-              <ul>
-                <li>Infinite search history</li>
-                <li>Extra word information (in development)</li>
-              </ul>
-            </>
-          }
-          title="Premium plan"
-        >
-          {subscriptionState.value ? (
-            <CancelSubscriptionButton />
-          ) : (
-            <SubscribeButton />
-          )}
-        </SettingItem>
-        <SettingItem
-          description={
-            <>
               Device sync synchronizes application data, such as search history,
               among multiple devices and web apps. It requires sign-in to
               confirm your identity.
@@ -57,29 +38,27 @@ export default (): JSX.Element => {
           }
           title="Device sync"
         >
-          {signInState.loading ? (
+          {loading ? (
             <Loading />
-          ) : signInState.value ? (
-            <SignOutButton onClick={signInState.retry} />
+          ) : signedIn ? (
+            <SignOutButton onClick={retry} />
           ) : (
             <SignInButton
               icon={<FaGoogle />}
               name="Google"
-              onClick={signInState.retry}
+              onClick={retry}
               provider="google"
             />
           )}
         </SettingItem>
+        <SubscriptionSettingItem />
         <SettingItem
           description={
             <>This deletes all data associated with the current account.</>
           }
           title="Delete account"
         >
-          <DeleteAccountButton
-            disabled={!signInState.value}
-            onClick={signInState.retry}
-          />
+          <DeleteAccountButton onClick={retry} />
         </SettingItem>
       </div>
       <Footer className={styles.footer}>
