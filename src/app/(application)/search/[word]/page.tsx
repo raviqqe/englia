@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
 import { WordDefinitionList } from "./WordDefinitionList";
 import styles from "./page.module.scss";
-import { Loading } from "@/app/components/Loading";
+import { Loading } from "@/app/components";
 
 const iconSize = 512;
 

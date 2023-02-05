@@ -1,4 +1,4 @@
-import { ExternalLink } from "@/app/components/ExternalLink";
+import { ExternalLink } from "@/app/components";
 
 export const LegalNotice = (): JSX.Element => (
   <span>
