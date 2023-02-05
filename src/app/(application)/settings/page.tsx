@@ -1,7 +1,7 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
-import { useAsyncRetry } from "react-use";
+import { useAsync, useAsyncRetry } from "react-use";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
@@ -12,6 +12,7 @@ import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 import { SubscribeButton } from "./SubscribeButton";
+import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -21,6 +22,10 @@ export default (): JSX.Element => {
     retry,
   } = useAsyncRetry(
     async () => application?.authenticationController.isSignedIn(),
+    [application]
+  );
+  const { value: subscribed } = useAsync(
+    async () => application?.purchaseController.isSubscriptionPurchased(),
     [application]
   );
 
@@ -40,7 +45,7 @@ export default (): JSX.Element => {
           }
           title="Premium plan"
         >
-          <SubscribeButton />
+          {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
         </SettingItem>
         <SettingItem
           description={

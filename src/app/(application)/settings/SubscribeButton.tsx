@@ -8,7 +8,7 @@ import { useAsync } from "react-use";
 export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();
   const { value: subscriptionAvailable } = useAsync(async () =>
-    application?.purchaseController.isAvailable()
+    application?.subscriptionAvailabililtyChecker.check()
   );
 
   return (

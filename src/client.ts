@@ -1,6 +1,8 @@
 import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
+import { SubscriptionAvailabililtyChecker } from "./application/subscription-availability-checker";
+import { SubscriptionChecker } from "./application/subscription-checker";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
@@ -15,10 +17,11 @@ import { IPurchaseController } from "./infrastructure/purchase-controller";
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
   authenticationController: IAuthenticationController;
-  currentUserRepository: FirestoreCurrentUserRepository;
   purchaseController: IPurchaseController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
+  subscriptionAvailabililtyChecker: SubscriptionAvailabililtyChecker;
+  subscriptionChecker: SubscriptionChecker;
 }
 
 export const initializeClientApplication =
@@ -36,6 +39,14 @@ export const initializeClientApplication =
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
       firebaseApp
     );
+    const currentUserRepository = new FirestoreCurrentUserRepository(
+      firebaseApp
+    );
+    const purchaseController = new BrowserPurchaseController(
+      configuration.googlePlay.serviceUrl,
+      configuration.googlePlay.subscriptionId,
+      new InternalApiClient(firebaseApp)
+    );
 
     return {
       accountDeleter: new AccountDeleter(
@@ -44,12 +55,7 @@ export const initializeClientApplication =
         remoteSearchHistoryRepository
       ),
       authenticationController,
-      currentUserRepository: new FirestoreCurrentUserRepository(firebaseApp),
-      purchaseController: new BrowserPurchaseController(
-        configuration.googlePlay.serviceUrl,
-        configuration.googlePlay.subscriptionId,
-        new InternalApiClient(firebaseApp)
-      ),
+      purchaseController,
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,
         localSearchHistoryRepository,
@@ -59,6 +65,15 @@ export const initializeClientApplication =
         authenticationController,
         localSearchHistoryRepository,
         remoteSearchHistoryRepository
+      ),
+      subscriptionAvailabililtyChecker: new SubscriptionAvailabililtyChecker(
+        authenticationController,
+        currentUserRepository,
+        purchaseController
+      ),
+      subscriptionChecker: new SubscriptionChecker(
+        authenticationController,
+        currentUserRepository
       ),
     };
   };
