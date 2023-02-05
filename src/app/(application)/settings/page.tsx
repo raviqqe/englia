@@ -33,7 +33,6 @@ export default (): JSX.Element => {
             <>
               <p>Subscription to a premium plan enables:</p>
               <ul>
-                <li>Device sync</li>
                 <li>Infinite search history</li>
                 <li>Extra word information (in development)</li>
               </ul>
