@@ -3,7 +3,6 @@ import {
   Firestore,
   getFirestore,
   DocumentReference,
-  DocumentData,
 } from "firebase-admin/firestore";
 import { IUserRepository } from "../user-repository";
 import { IUser } from "@/domain";
@@ -27,7 +26,7 @@ export class FirestoreUserRepository implements IUserRepository {
     await this.getDocument(id).set(data);
   }
 
-  private getDocument(id: string): DocumentReference<DocumentData> {
+  private getDocument(id: string): DocumentReference {
     return this.firestore.doc(collectionPath + id);
   }
 }
