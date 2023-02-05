@@ -30,13 +30,13 @@ export default (): JSX.Element => {
       <div className={styles.items}>
         <SettingItem
           description={
-            <div>
-              Subscription to a premium plan enables:
+            <>
+              <p>Subscription to a premium plan enables:</p>
               <ul>
                 <li>Device sync</li>
                 <li>Infinite search history</li>
               </ul>
-            </div>
+            </>
           }
           title="Premium plan"
         >

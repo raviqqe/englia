@@ -15,7 +15,7 @@ export const SettingItem = ({
   <section className={styles.container}>
     <div className={styles.definition}>
       <h2 className={styles.title}>{title}</h2>
-      {description && <p className={styles.description}>{description}</p>}
+      {description && <div className={styles.description}>{description}</div>}
     </div>
     <div className={styles.input}>{children}</div>
   </section>
