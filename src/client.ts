@@ -30,7 +30,9 @@ export const initializeClientApplication =
     const authenticationController = new FirebaseAuthenticationController(
       firebaseApp
     );
-    const localSearchHistoryRepository = new LocalSearchHistoryRepository();
+    const localSearchHistoryRepository = new LocalSearchHistoryRepository(
+      configuration.localSearchHistoryLimit
+    );
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
       firebaseApp
     );
@@ -44,6 +46,8 @@ export const initializeClientApplication =
       authenticationController,
       currentUserRepository: new FirestoreCurrentUserRepository(firebaseApp),
       purchaseController: new BrowserPurchaseController(
+        configuration.googlePlay.serviceUrl,
+        configuration.googlePlay.subscriptionId,
         new InternalApiClient(firebaseApp)
       ),
       searchHistoryLister: new SearchHistoryLister(

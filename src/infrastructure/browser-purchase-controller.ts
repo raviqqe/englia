@@ -1,6 +1,5 @@
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseController } from "./purchase-controller";
-import configuration from "@/configuration.json";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -29,7 +28,11 @@ declare global {
 }
 
 export class BrowserPurchaseController implements IPurchaseController {
-  constructor(private readonly internalApiClient: InternalApiClient) {}
+  constructor(
+    private readonly serviceUrl: string,
+    private readonly itemId: string,
+    private readonly internalApiClient: InternalApiClient
+  ) {}
 
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
@@ -39,7 +42,7 @@ export class BrowserPurchaseController implements IPurchaseController {
       [
         {
           data: { sku: item.itemId },
-          supportedMethods: "https://play.google.com/billing",
+          supportedMethods: this.serviceUrl,
         },
       ],
       undefined as unknown as PaymentDetailsInit
@@ -69,9 +72,7 @@ export class BrowserPurchaseController implements IPurchaseController {
   private async getItem(
     service: IDigitalGoodsService
   ): Promise<IDigitalGoodsItem> {
-    const [item] = await service.getDetails([
-      configuration.digitalGoods.googlePlay.subscriptionItemId,
-    ]);
+    const [item] = await service.getDetails([this.itemId]);
 
     if (!item) {
       throw new Error("Subscription item is not defined");
@@ -85,8 +86,6 @@ export class BrowserPurchaseController implements IPurchaseController {
       throw new Error("Digital Goods API is not available");
     }
 
-    return window.getDigitalGoodsService(
-      configuration.digitalGoods.googlePlay.serviceUrl
-    );
+    return window.getDigitalGoodsService(this.serviceUrl);
   }
 }

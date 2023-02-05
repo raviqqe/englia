@@ -11,11 +11,9 @@
     "appId": "1:10219855167:web:932c301eda6480f2ee078a",
     "measurementId": "G-R09FGQNEEK"
   },
-  "digitalGoods": {
-    "googlePlay": {
-      "packageName": "org.code2d.dictionary",
-      "serviceUrl": "https://play.google.com/billing",
-      "subscriptionItemId": "subscription"
-    }
+  "googlePlay": {
+    "packageName": "org.code2d.dictionary",
+    "serviceUrl": "https://play.google.com/billing",
+    "subscriptionId": "subscription"
   }
 }
