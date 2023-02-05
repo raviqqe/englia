@@ -1,3 +1,3 @@
-export interface IPurcahseCancellationController {
+export interface IPurchaseCancellationController {
   cancel(): Promise<void>;
 }

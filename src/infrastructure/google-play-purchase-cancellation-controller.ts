@@ -1,9 +1,9 @@
-import { IPurcahseCancellationController } from "./purchase-cancellation-controller";
+import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 
 const baseUrl = "https://play.google.com/store/account/subscriptions";
 
 export class GooglePlayPurchaseCancellationController
-  implements IPurcahseCancellationController
+  implements IPurchaseCancellationController
 {
   constructor(
     private readonly packageName: string,
