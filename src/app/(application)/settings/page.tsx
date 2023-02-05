@@ -67,9 +67,7 @@ export default (): JSX.Element => {
         </SettingItem>
         <SettingItem
           description={
-            <>
-              This action deletes all data associated with the current account.
-            </>
+            <>This deletes all data associated with the current account.</>
           }
           title="Delete account"
         >
