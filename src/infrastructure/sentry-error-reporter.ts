@@ -2,7 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import { IErrorReporter } from "./error-reporter";
 
 export class SentryErrorReporter implements IErrorReporter {
-  public report(error: Error, metadata?: Record<string, unknown>): void {
+  public report(error: unknown, metadata?: Record<string, unknown>): void {
     Sentry.captureException(error, { extra: metadata });
   }
 }
