@@ -5,7 +5,11 @@ import { RiHeartAddFill } from "react-icons/ri";
 import { useApplication } from "@/app/hooks";
 import { useAsync } from "react-use";
 
-export const SubscribeButton = (): JSX.Element => {
+interface IProps {
+  onClick?: () => void;
+}
+
+export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
   const application = useApplication();
   const { value: subscriptionAvailable } = useAsync(async () =>
     application?.subscriptionAvailabililtyChecker.check()
@@ -17,6 +21,7 @@ export const SubscribeButton = (): JSX.Element => {
       disabled={!subscriptionAvailable}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
+        onClick?.();
       }}
     >
       Subscribe

@@ -16,16 +16,12 @@ import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 
 export default (): JSX.Element => {
   const application = useApplication();
-  const {
-    value: signedIn,
-    loading,
-    retry,
-  } = useAsyncRetry(
+  const signInState = useAsyncRetry(
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: subscribed } = useAsync(
-    async () => application?.purchaseController.isSubscriptionPurchased(),
+  const subscriptionState = useAsync(
+    async () => application?.subscriptionChecker.check(),
     [application]
   );
 
@@ -45,7 +41,11 @@ export default (): JSX.Element => {
           }
           title="Premium plan"
         >
-          {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
+          {subscriptionState.value ? (
+            <CancelSubscriptionButton />
+          ) : (
+            <SubscribeButton />
+          )}
         </SettingItem>
         <SettingItem
           description={
@@ -57,15 +57,15 @@ export default (): JSX.Element => {
           }
           title="Device sync"
         >
-          {loading ? (
+          {signInState.loading ? (
             <Loading />
-          ) : signedIn ? (
-            <SignOutButton onClick={retry} />
+          ) : signInState.value ? (
+            <SignOutButton onClick={signInState.retry} />
           ) : (
             <SignInButton
               icon={<FaGoogle />}
               name="Google"
-              onClick={retry}
+              onClick={signInState.retry}
               provider="google"
             />
           )}
@@ -76,7 +76,10 @@ export default (): JSX.Element => {
           }
           title="Delete account"
         >
-          <DeleteAccountButton disabled={!signedIn} onClick={retry} />
+          <DeleteAccountButton
+            disabled={!signInState.value}
+            onClick={signInState.retry}
+          />
         </SettingItem>
       </div>
       <Footer className={styles.footer}>
