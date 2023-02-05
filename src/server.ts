@@ -1,3 +1,4 @@
+import { ServiceAccount } from "firebase-admin";
 import configuration from "./configuration.json";
 import { IErrorReporter } from "./infrastructure";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
@@ -28,7 +29,7 @@ export const initializeServerApplication =
   // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => {
     const firebaseApp = new FirebaseAdminInitializer(
-      JSON.parse(firebaseServiceAccount)
+      JSON.parse(firebaseServiceAccount) as ServiceAccount
     ).initialize();
     const errorReporter = new SentryErrorReporter();
 
