@@ -1,17 +1,16 @@
-import { useRouter } from "next/navigation";
+"use client";
+
 import styles from "./CancelSubscriptionButton.module.scss";
 import { Button } from "@/app/components";
-
-// TODO
-const cancelSubscriptionUrl = "https://google.com";
+import { useApplication } from "@/app/hooks";
 
 export const CancelSubscriptionButton = (): JSX.Element => {
-  const router = useRouter();
+  const application = useApplication();
 
   return (
     <Button
       className={styles.button}
-      onClick={() => router.push(cancelSubscriptionUrl)}
+      onClick={() => application?.purchaseController.cancelSubscription()}
     >
       Cancel
     </Button>

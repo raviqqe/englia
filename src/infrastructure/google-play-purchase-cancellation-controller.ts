@@ -10,13 +10,14 @@ export class GooglePlayPurcahseCancellationController
     private readonly itemId: string
   ) {}
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async cancel(): Promise<void> {
     window.open(
       baseUrl +
         "?" +
         new URLSearchParams({
-          sku: this.itemId,
           package: this.packageName,
+          sku: this.itemId,
         }).toString(),
       "_blank"
     );
