@@ -68,8 +68,10 @@ export default (): JSX.Element => {
           </div>
           {!signedIn && (
             <Footer>
-              The size of local search history is limited to{" "}
-              {configuration.searchHistoryLimit} words.
+              The size of search history in a free plan is limited to{" "}
+              {configuration.searchHistoryLimit} words. Upgrade to a premium
+              plan for infinite search history in{" "}
+              <Link href="/settings">a settings page</Link>!
             </Footer>
           )}
         </div>
