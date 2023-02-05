@@ -8,8 +8,16 @@ export class HttpRequestAuthorizer {
     this.auth = getAuth(app);
   }
 
-  public async authorize(authorizationHeader?: string): Promise<string> {
-    const token = authorizationHeader?.replace(/^Bearer /, "").trim();
+  public async authorize(
+    headers: Record<string, string | string[] | undefined>
+  ): Promise<string> {
+    const header = headers.authorization;
+
+    if (!header || Array.isArray(header)) {
+      throw new Error("Invalid authorization header: " + header);
+    }
+
+    const token = header.replace(/^Bearer /, "").trim();
 
     if (!token) {
       throw new Error("Token not defined");

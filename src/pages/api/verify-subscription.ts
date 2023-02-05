@@ -9,9 +9,7 @@ export default async (
   const { httpRequestAuthorizer, googlePlayPurchaseManager, userRepository } =
     await initializeServerApplication();
 
-  const userId = await httpRequestAuthorizer.authorize(
-    request.headers.authorization
-  );
+  const userId = await httpRequestAuthorizer.authorize(request.headers);
   const verified = await googlePlayPurchaseManager.verifySubscription(
     (request.body as { token: string }).token
   );
