@@ -45,8 +45,6 @@ export class GooglePlayPurchaseManager {
       return false;
     }
 
-    // TODO Save a subscription in Firestore.
-
     return true;
   }
 
