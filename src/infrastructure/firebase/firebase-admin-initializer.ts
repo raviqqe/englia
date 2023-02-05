@@ -9,11 +9,11 @@ export class FirebaseAdminInitializer {
 
     return (
       app ??
-      initializeApp({
-        credential: this.serviceAccount
-          ? credential.cert(this.serviceAccount)
-          : undefined,
-      })
+      initializeApp(
+        this.serviceAccount
+          ? { credential: credential.cert(this.serviceAccount) }
+          : {}
+      )
     );
   }
 }
