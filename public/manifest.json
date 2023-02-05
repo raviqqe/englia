@@ -1,7 +1,7 @@
 {
   "name": "InfiniDict",
   "short_name": "InfiniDict",
-  "description": "Search, learn, memorize English words.",
+  "description": "Search, learn, and memorize English words.",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "en",
