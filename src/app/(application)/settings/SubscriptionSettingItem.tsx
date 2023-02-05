@@ -1,8 +1,8 @@
-import { useApplication } from "@/app/hooks";
 import { useAsyncRetry } from "react-use";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
+import { useApplication } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const application = useApplication();

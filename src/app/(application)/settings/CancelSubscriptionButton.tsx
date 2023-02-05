@@ -1,6 +1,6 @@
-import { Button } from "@/app/components";
 import { useRouter } from "next/navigation";
 import styles from "./CancelSubscriptionButton.module.scss";
+import { Button } from "@/app/components";
 
 // TODO
 const cancelSubscriptionUrl = "https://google.com";

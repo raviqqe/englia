@@ -7,11 +7,11 @@ import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 
 export default (): JSX.Element => {
   const application = useApplication();

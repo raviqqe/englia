@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@/app/components";
 import { RiHeartAddFill } from "react-icons/ri";
-import { useApplication } from "@/app/hooks";
 import { useAsync } from "react-use";
+import { Button } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   onClick?: () => void;
@@ -17,8 +17,8 @@ export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
 
   return (
     <Button
-      icon={<RiHeartAddFill />}
       disabled={!subscriptionAvailable}
+      icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
         onClick?.();
