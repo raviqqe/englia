@@ -2,7 +2,7 @@ import { IAuthenticationController } from "@/infrastructure";
 import { ICurrentUserRepository } from "@/infrastructure/current-user-repository";
 import { IPurchaseController } from "@/infrastructure/purchase-controller";
 
-export class SubscriptionAvailabililtyChecker {
+export class SubscriptionAvailabilityChecker {
   constructor(
     private readonly authenticationController: IAuthenticationController,
     private readonly currentUserRepository: ICurrentUserRepository,

@@ -1,7 +1,7 @@
 import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
-import { SubscriptionAvailabililtyChecker } from "./application/subscription-availability-checker";
+import { SubscriptionAvailabilityChecker } from "./application/subscription-availability-checker";
 import { SubscriptionChecker } from "./application/subscription-checker";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
@@ -20,7 +20,7 @@ export interface IClientApplication {
   purchaseController: IPurchaseController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
-  subscriptionAvailabililtyChecker: SubscriptionAvailabililtyChecker;
+  subscriptionAvailabilityChecker: SubscriptionAvailabilityChecker;
   subscriptionChecker: SubscriptionChecker;
 }
 
@@ -66,7 +66,7 @@ export const initializeClientApplication =
         localSearchHistoryRepository,
         remoteSearchHistoryRepository
       ),
-      subscriptionAvailabililtyChecker: new SubscriptionAvailabililtyChecker(
+      subscriptionAvailabilityChecker: new SubscriptionAvailabilityChecker(
         authenticationController,
         currentUserRepository,
         purchaseController
