@@ -17,9 +17,7 @@ export class FirestoreUserRepository implements IUserRepository {
   }
 
   public async get(id: string): Promise<IUser> {
-    const document = await this.getDocument(id).get();
-
-    return { subscribed: false, ...document.data() };
+    return { subscribed: false, ...(await this.getDocument(id).get()).data() };
   }
 
   public async set(id: string, data: IUser): Promise<void> {
