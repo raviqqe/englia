@@ -11,6 +11,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { SubscribeButton } from "./SubscribeButton";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -27,6 +28,20 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title>Settings</Title>
       <div className={styles.items}>
+        <SettingItem
+          description={
+            <div>
+              Subscription to a premium plan enables:
+              <ul>
+                <li>Device sync</li>
+                <li>Infinite search history</li>
+              </ul>
+            </div>
+          }
+          title="Premium"
+        >
+          <SubscribeButton />
+        </SettingItem>
         <SettingItem
           description="Enabling device sync requires sign-in."
           title="Device sync"

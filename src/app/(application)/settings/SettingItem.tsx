@@ -3,7 +3,7 @@ import styles from "./SettingItem.module.scss";
 
 interface IProps {
   title: string;
-  description?: string;
+  description?: ReactNode;
   children: ReactNode;
 }
 
