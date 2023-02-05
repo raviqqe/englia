@@ -46,6 +46,8 @@ export const initializeClientApplication =
       authenticationController,
       currentUserRepository: new FirestoreCurrentUserRepository(firebaseApp),
       purchaseController: new BrowserPurchaseController(
+        configuration.googlePlay.serviceUrl,
+        configuration.googlePlay.subscriptionId,
         new InternalApiClient(firebaseApp)
       ),
       searchHistoryLister: new SearchHistoryLister(

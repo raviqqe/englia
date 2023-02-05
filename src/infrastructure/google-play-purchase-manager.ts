@@ -1,6 +1,5 @@
 import { androidpublisher_v3, google } from "googleapis";
 import { IErrorReporter } from "./error-reporter";
-import configuration from "@/configuration.json";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
 const pendingSubscriptionState = "SUBSCRIPTION_STATE_PENDING"; // used for cash payment
@@ -9,7 +8,12 @@ const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
 
-  constructor(apiKey: string, private readonly errorReporter: IErrorReporter) {
+  constructor(
+    apiKey: string,
+    private readonly packageName: string,
+    private readonly subscriptionId: string,
+    private readonly errorReporter: IErrorReporter
+  ) {
     this.client = google.androidpublisher({ auth: apiKey, version: "v3" });
   }
 
@@ -59,8 +63,8 @@ export class GooglePlayPurchaseManager {
     }
 
     await this.client.purchases.subscriptions.acknowledge({
-      packageName: configuration.digitalGoods.googlePlay.packageName,
-      subscriptionId: configuration.digitalGoods.googlePlay.subscriptionItemId,
+      packageName: this.packageName,
+      subscriptionId: this.subscriptionId,
       token,
     });
   }
@@ -68,7 +72,7 @@ export class GooglePlayPurchaseManager {
   private async getPurchase(token: string) {
     // spell-checker: disable-next-line
     const { data: purchase } = await this.client.purchases.subscriptionsv2.get({
-      packageName: configuration.digitalGoods.googlePlay.packageName,
+      packageName: this.packageName,
       token,
     });
 

@@ -9,6 +9,7 @@ import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
+import configuration from "./configuration.json";
 
 const googlePlayDeveloperApiKey: string =
   process.env.GOOGLE_PLAY_DEVELOPER_API_KEY ?? "";
@@ -33,6 +34,8 @@ export const initializeServerApplication =
       errorReporter,
       googlePlayPurchaseManager: new GooglePlayPurchaseManager(
         googlePlayDeveloperApiKey,
+        configuration.googlePlay.packageName,
+        configuration.googlePlay.subscriptionId,
         errorReporter
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
