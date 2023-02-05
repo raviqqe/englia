@@ -3,7 +3,6 @@ import { Auth, getAuth } from "firebase/auth";
 import {
   doc,
   collection,
-  CollectionReference,
   Firestore,
   getDoc,
   getFirestore,
@@ -28,13 +27,7 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
     }
 
     const document = await getDoc(
-      doc(
-        collection(
-          this.firestore,
-          "version/1/users"
-        ) as CollectionReference<IUser>,
-        user.uid
-      )
+      doc(collection(this.firestore, "version/1/users"), user.uid)
     );
 
     return { subscribed: false, ...document.data() };
