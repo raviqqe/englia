@@ -13,6 +13,8 @@ import { IWordSearcher } from "./infrastructure/word-searcher";
 
 const googlePlayDeveloperApiKey: string =
   process.env.GOOGLE_PLAY_DEVELOPER_API_KEY ?? "";
+const firebaseServiceAccount: string =
+  process.env.FIREBASE_SERVICE_ACCOUNT ?? "{}";
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -25,7 +27,9 @@ export interface IServerApplication {
 export const initializeServerApplication =
   // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => {
-    const firebaseApp = new FirebaseAdminInitializer().initialize();
+    const firebaseApp = new FirebaseAdminInitializer(
+      JSON.parse(firebaseServiceAccount)
+    ).initialize();
     const errorReporter = new SentryErrorReporter();
 
     return {

@@ -1,5 +1,4 @@
-import { credential } from "firebase-admin";
-import { ServiceAccount } from "firebase-admin/app";
+import { credential, ServiceAccount } from "firebase-admin";
 import { App, getApps, initializeApp } from "firebase-admin/app";
 
 export class FirebaseAdminInitializer {
