@@ -35,6 +35,7 @@ export default (): JSX.Element => {
               <ul>
                 <li>Device sync</li>
                 <li>Infinite search history</li>
+                <li>Extra word information (in development)</li>
               </ul>
             </>
           }
