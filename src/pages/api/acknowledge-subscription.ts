@@ -6,10 +6,14 @@ export default async (
   request: NextApiRequest,
   response: NextApiResponse<null>
 ): Promise<void> => {
-  const application = await initializeServerApplication();
+  const { httpRequestAuthorizer, googlePlayPurchaseManager } =
+    await initializeServerApplication();
+
+  await httpRequestAuthorizer.authorize(request.headers);
+
   const { token } = request.body as { token: string };
 
-  await application.googlePlayPurchaseManager.acknowledgeSubscription(token);
+  await googlePlayPurchaseManager.acknowledgeSubscription(token);
 
   response.json(null);
 };

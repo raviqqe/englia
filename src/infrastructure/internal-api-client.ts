@@ -1,6 +1,14 @@
+import { FirebaseApp } from "firebase/app";
+import { Auth, getAuth } from "firebase/auth";
 import ky from "ky";
 
 export class InternalApiClient {
+  private readonly auth: Auth;
+
+  constructor(app: FirebaseApp) {
+    this.auth = getAuth(app);
+  }
+
   public async verifySubscription(token: string): Promise<boolean> {
     return (await this.post("/api/verify-subscription", { token })) as boolean;
   }
@@ -10,6 +18,13 @@ export class InternalApiClient {
   }
 
   private async post(path: string, body: unknown): Promise<unknown> {
-    return ky.post(path, { json: body }).json();
+    const token = await this.auth.currentUser?.getIdToken();
+
+    return ky
+      .post(path, {
+        headers: token ? { authorization: "Bearer " + token } : {},
+        json: body,
+      })
+      .json();
   }
 }
