@@ -38,7 +38,7 @@ export default (): JSX.Element => {
               </ul>
             </div>
           }
-          title="Premium"
+          title="Premium plan"
         >
           <SubscribeButton />
         </SettingItem>
