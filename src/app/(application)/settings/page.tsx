@@ -43,7 +43,13 @@ export default (): JSX.Element => {
           <SubscribeButton />
         </SettingItem>
         <SettingItem
-          description="Enabling device sync requires sign-in."
+          description={
+            <>
+              Device sync synchronizes application data, such as search history,
+              among multiple devices and web apps. It requires sign-in to
+              confirm your identity.
+            </>
+          }
           title="Device sync"
         >
           {loading ? (
@@ -60,7 +66,11 @@ export default (): JSX.Element => {
           )}
         </SettingItem>
         <SettingItem
-          description="This action deletes all data associated with the current account."
+          description={
+            <>
+              This action deletes all data associated with the current account.
+            </>
+          }
           title="Delete account"
         >
           <DeleteAccountButton disabled={!signedIn} onClick={retry} />
