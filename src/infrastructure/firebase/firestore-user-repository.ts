@@ -1,4 +1,4 @@
-import firebase from "firebase-admin/app";
+import { App } from "firebase-admin/app";
 import {
   Firestore,
   getFirestore,
@@ -12,7 +12,7 @@ const collectionPath = "version/1/users/";
 export class FirestoreUserRepository implements IUserRepository {
   private readonly firestore: Firestore;
 
-  constructor(app: firebase.App) {
+  constructor(app: App) {
     this.firestore = getFirestore(app);
   }
 
