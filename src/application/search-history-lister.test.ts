@@ -26,7 +26,7 @@ it("lists a word", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists two words", async () => {
+it("lists two words in a batch", async () => {
   const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
@@ -43,13 +43,34 @@ it("lists two words", async () => {
     [Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(words);
+  expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists two words from two batches", async () => {
-  const word = { word: "foo", time: new Date() };
+it("lists two words in two batches", async () => {
+  const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
-    yield [word];
+    yield words;
+  });
+
+  const iterator = new SearchHistoryLister(
+    authenticationController,
+    localSearchHistoryRepository,
+    remoteSearchHistoryRepository,
+    2
+  )
+    .list()
+    [Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(words);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
+it("lists a word from a batch of two words", async () => {
+  const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
+
+  localSearchHistoryRepository.list.mockImplementation(async function* () {
+    yield words;
   });
 
   const iterator = new SearchHistoryLister(
@@ -61,6 +82,6 @@ it("lists two words from two batches", async () => {
     .list()
     [Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([word]);
+  expect((await iterator.next()).value).toEqual([words[0]]);
   expect((await iterator.next()).done).toEqual(true);
 });
