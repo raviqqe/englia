@@ -49,7 +49,6 @@
     "@types/react-dom": "^18.0.10",
     "@vitejs/plugin-react": "^3.1.0",
     "@vitest/coverage-c8": "^0.28.3",
-    "bubblewrap": "^0.2.0",
     "encoding": "^0.1.13",
     "eslint": "^8.32.0",
     "eslint-config-next": "^13.1.4",
