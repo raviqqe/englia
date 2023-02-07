@@ -24,8 +24,8 @@ const restTimeName = "Even before...";
 export default (): JSX.Element => {
   const application = useApplication();
 
-  const { value: signedIn } = useAsync(
-    async () => application?.authenticationController.isSignedIn(),
+  const { value: subscribed } = useAsync(
+    async () => application?.subscriptionChecker.check(),
     [application]
   );
   const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
@@ -66,7 +66,7 @@ export default (): JSX.Element => {
             )}
             {!done && <Loading className={styles.loading} ref={ref} />}
           </div>
-          {!signedIn && (
+          {!subscribed && (
             <Footer>
               The size of search history is limited to{" "}
               {configuration.searchHistoryLimit} words in a free plan. Upgrade
