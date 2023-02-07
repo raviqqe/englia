@@ -25,7 +25,7 @@ export const useAsyncIterable = <T>(
 
     setArray((array) => [
       ...(array ?? []),
-      ...(result.value ? result.value : []),
+      ...(result.done ? [] : result.value),
     ]);
     setDone(result.done ?? false);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { zip } from "lodash";
+import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { WordGroup } from "./WordGroup";
@@ -8,7 +9,7 @@ import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { groupSavedWords } from "@/domain";
+import { groupSavedWords, ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
 
 const getTimes = (): { name: string; time: Date }[] => [
@@ -27,11 +28,11 @@ export default (): JSX.Element => {
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
-  const { value: iterator } = useAsync(
-    async () => application?.searchHistoryLister.list(),
+  const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
+    () => application?.searchHistoryLister.list(),
     [application]
   );
-  const { value: words, done, next, loading } = useAsyncIterable(iterator);
+  const { value: words, done, next, loading } = useAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
