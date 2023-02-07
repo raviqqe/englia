@@ -8,6 +8,8 @@
     "build:tsc": "tsc",
     "build:svg": "svgo asset/icon.svg -o public/icon.svg",
     "build:png": "scripts/build_png.sh",
+    "init:android": "bubblewrap init --manifest=https://dictionary.code2d.org/manifest.json",
+    "build:android": "bubblewrap build",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest --coverage",
