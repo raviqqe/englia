@@ -22,6 +22,7 @@ export class SearchHistoryLister {
     for await (let words of repository.list()) {
       words = words.slice(0, limit);
       limit -= words.length;
+
       yield words;
     }
   }
