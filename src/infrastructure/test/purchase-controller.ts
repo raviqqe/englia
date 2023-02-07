@@ -1,7 +1,7 @@
 import { IPurchaseController } from "../purchase-controller";
-import { vi } from "vitest";
+import { Mocked, vi } from "vitest";
 
-export const purcahseController: IPurchaseController = {
+export const purchaseController: Mocked<IPurchaseController> = {
   purchaseSubscription: vi.fn(async () => {}),
   cancelSubscription: vi.fn(async () => {}),
   isSubscriptionPurchased: vi.fn(async () => false),

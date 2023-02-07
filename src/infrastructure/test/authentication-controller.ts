@@ -1,8 +1,11 @@
-import { IAuthenticationController } from "../authentication-controller";
-import { vi } from "vitest";
+import {
+  AuthenticationProvider,
+  IAuthenticationController,
+} from "../authentication-controller";
+import { Mocked, vi } from "vitest";
 
-export const authenticationController: IAuthenticationController = {
-  signIn: vi.fn(async () => {}),
+export const authenticationController: Mocked<IAuthenticationController> = {
+  signIn: vi.fn(async (_: AuthenticationProvider) => {}),
   signOut: vi.fn(async () => {}),
   deleteAccount: vi.fn(async () => {}),
   isSignedIn: vi.fn(async () => false),
