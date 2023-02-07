@@ -36,7 +36,7 @@ export class FirestoreSearchHistoryRepository
     this.firestore = getFirestore(app);
   }
 
-  public async *list(): AsyncIterator<ISavedWord[], void> {
+  public async *list(): AsyncIterable<ISavedWord[]> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),

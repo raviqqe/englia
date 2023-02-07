@@ -1,0 +1,45 @@
+import { it, expect } from "vitest";
+import { SubscriptionChecker } from "./subscription-checker";
+import {
+  authenticationController,
+  currentUserRepository,
+} from "@/infrastructure/test";
+
+for (const testCase of [
+  {
+    signedIn: false,
+    subscribed: false,
+    userSubscribed: false,
+  },
+  {
+    signedIn: false,
+    subscribed: false,
+    userSubscribed: true,
+  },
+  {
+    signedIn: true,
+    subscribed: false,
+    userSubscribed: false,
+  },
+  {
+    signedIn: true,
+    subscribed: true,
+    userSubscribed: true,
+  },
+]) {
+  it(`checks if subscription is enabled: ${JSON.stringify(
+    testCase
+  )}`, async () => {
+    authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
+    currentUserRepository.get.mockResolvedValue({
+      subscribed: testCase.userSubscribed,
+    });
+
+    expect(
+      await new SubscriptionChecker(
+        authenticationController,
+        currentUserRepository
+      ).check()
+    ).toEqual(testCase.subscribed);
+  });
+}

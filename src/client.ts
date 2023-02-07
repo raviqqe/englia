@@ -1,6 +1,8 @@
 import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
+import { SubscriptionAvailabilityChecker } from "./application/subscription-availability-checker";
+import { SubscriptionChecker } from "./application/subscription-checker";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
@@ -8,6 +10,7 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "./infrastructure/firebase/firestore-current-user-repository";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
+import { GooglePlayPurchaseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
@@ -15,10 +18,11 @@ import { IPurchaseController } from "./infrastructure/purchase-controller";
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
   authenticationController: IAuthenticationController;
-  currentUserRepository: FirestoreCurrentUserRepository;
   purchaseController: IPurchaseController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
+  subscriptionAvailabilityChecker: SubscriptionAvailabilityChecker;
+  subscriptionChecker: SubscriptionChecker;
 }
 
 export const initializeClientApplication =
@@ -31,10 +35,22 @@ export const initializeClientApplication =
       firebaseApp
     );
     const localSearchHistoryRepository = new LocalSearchHistoryRepository(
-      configuration.localSearchHistoryLimit
+      configuration.searchHistoryLimit
     );
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
       firebaseApp
+    );
+    const currentUserRepository = new FirestoreCurrentUserRepository(
+      firebaseApp
+    );
+    const purchaseController = new BrowserPurchaseController(
+      configuration.googlePlay.serviceUrl,
+      configuration.googlePlay.subscriptionId,
+      new InternalApiClient(firebaseApp),
+      new GooglePlayPurchaseCancellationController(
+        configuration.googlePlay.packageName,
+        configuration.googlePlay.subscriptionId
+      )
     );
 
     return {
@@ -44,21 +60,26 @@ export const initializeClientApplication =
         remoteSearchHistoryRepository
       ),
       authenticationController,
-      currentUserRepository: new FirestoreCurrentUserRepository(firebaseApp),
-      purchaseController: new BrowserPurchaseController(
-        configuration.googlePlay.serviceUrl,
-        configuration.googlePlay.subscriptionId,
-        new InternalApiClient(firebaseApp)
-      ),
+      purchaseController,
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,
         localSearchHistoryRepository,
-        remoteSearchHistoryRepository
+        remoteSearchHistoryRepository,
+        configuration.searchHistoryLimit
       ),
       searchHistorySaver: new SearchHistorySaver(
         authenticationController,
         localSearchHistoryRepository,
         remoteSearchHistoryRepository
+      ),
+      subscriptionAvailabilityChecker: new SubscriptionAvailabilityChecker(
+        authenticationController,
+        currentUserRepository,
+        purchaseController
+      ),
+      subscriptionChecker: new SubscriptionChecker(
+        authenticationController,
+        currentUserRepository
       ),
     };
   };

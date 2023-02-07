@@ -1,4 +1,5 @@
 import { InternalApiClient } from "./internal-api-client";
+import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPurchaseController } from "./purchase-controller";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
@@ -31,7 +32,8 @@ export class BrowserPurchaseController implements IPurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
-    private readonly internalApiClient: InternalApiClient
+    private readonly internalApiClient: InternalApiClient,
+    private readonly purchaseCancellationController: IPurchaseCancellationController
   ) {}
 
   public async purchaseSubscription(): Promise<void> {
@@ -54,6 +56,10 @@ export class BrowserPurchaseController implements IPurchaseController {
     await response.complete(verified ? "success" : "fail");
 
     await this.internalApiClient.acknowledgeSubscription(token);
+  }
+
+  public async cancelSubscription(): Promise<void> {
+    await this.purchaseCancellationController.cancel();
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {

@@ -8,14 +8,21 @@ export class SearchHistoryLister {
   constructor(
     private readonly authenticationController: IAuthenticationController,
     private readonly localSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository
+    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
+    private readonly searchHistoryLimit: number
   ) {}
 
-  public async list(): Promise<AsyncIterator<ISavedWord[], void>> {
+  public async *list(): AsyncIterable<ISavedWord[]> {
+    let limit = this.searchHistoryLimit;
+
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    return repository.list();
+    for await (let words of repository.list()) {
+      words = words.slice(0, limit);
+      limit -= words.length;
+      yield words;
+    }
   }
 }

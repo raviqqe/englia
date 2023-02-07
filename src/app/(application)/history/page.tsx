@@ -1,15 +1,15 @@
 "use client";
 
 import { zip } from "lodash";
+import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
-import { Footer, Loading, Message, Title } from "@/app/components";
-import { Link } from "@/app/components/Link";
-import { useApplication, useAsyncIterator } from "@/app/hooks";
+import { Footer, Link, Loading, Message, Title } from "@/app/components";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { groupSavedWords } from "@/domain";
+import { groupSavedWords, ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
 
 const getTimes = (): { name: string; time: Date }[] => [
@@ -24,15 +24,15 @@ const restTimeName = "Even before...";
 export default (): JSX.Element => {
   const application = useApplication();
 
-  const { value: signedIn } = useAsync(
-    async () => application?.authenticationController.isSignedIn(),
+  const { value: subscribed } = useAsync(
+    async () => application?.subscriptionChecker.check(),
     [application]
   );
-  const { value: iterator } = useAsync(
-    async () => application?.searchHistoryLister.list(),
+  const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
+    () => application?.searchHistoryLister.list(),
     [application]
   );
-  const { value: words, done, next, loading } = useAsyncIterator(iterator);
+  const { value: words, done, next, loading } = useAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
@@ -66,10 +66,12 @@ export default (): JSX.Element => {
             )}
             {!done && <Loading className={styles.loading} ref={ref} />}
           </div>
-          {!signedIn && (
+          {!subscribed && (
             <Footer>
-              The size of local search history is limited to{" "}
-              {configuration.localSearchHistoryLimit} words.
+              The size of search history is limited to{" "}
+              {configuration.searchHistoryLimit} words in a free plan. Upgrade
+              to a premium plan for infinite search history in{" "}
+              <Link href="/settings">a settings page</Link>!
             </Footer>
           )}
         </div>

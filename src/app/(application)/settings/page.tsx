@@ -7,6 +7,7 @@ import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Loading, Title } from "@/app/components";
@@ -28,7 +29,13 @@ export default (): JSX.Element => {
       <Title>Settings</Title>
       <div className={styles.items}>
         <SettingItem
-          description="Enabling device sync requires sign-in."
+          description={
+            <>
+              Device sync synchronizes application data, such as search history,
+              among multiple devices and web apps. It requires sign-in to
+              confirm your identity.
+            </>
+          }
           title="Device sync"
         >
           {loading ? (
@@ -44,11 +51,14 @@ export default (): JSX.Element => {
             />
           )}
         </SettingItem>
+        <SubscriptionSettingItem />
         <SettingItem
-          description="This action deletes all data associated with the current account."
+          description={
+            <>This deletes all data associated with the current account.</>
+          }
           title="Delete account"
         >
-          <DeleteAccountButton disabled={!signedIn} onClick={retry} />
+          <DeleteAccountButton onClick={retry} />
         </SettingItem>
       </div>
       <Footer className={styles.footer}>
