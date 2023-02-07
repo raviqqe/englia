@@ -1,13 +1,13 @@
 import { it, expect } from "vitest";
+import { SearchHistoryLister } from "./search-history-lister";
 import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
-import { SearchHistoryLister } from "./search-history-lister";
 
 it("lists a word", async () => {
-  const word = { word: "foo", time: new Date() };
+  const word = { time: new Date(), word: "foo" };
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
     yield [word];
@@ -27,7 +27,7 @@ it("lists a word", async () => {
 });
 
 it("lists two words in a batch", async () => {
-  const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
+  const words = ["foo", "bar"].map((word) => ({ time: new Date(), word }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
     yield words;
@@ -47,7 +47,7 @@ it("lists two words in a batch", async () => {
 });
 
 it("lists two words in two batches", async () => {
-  const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
+  const words = ["foo", "bar"].map((word) => ({ time: new Date(), word }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
     yield [words[0]!];
@@ -69,7 +69,7 @@ it("lists two words in two batches", async () => {
 });
 
 it("lists a word from a batch of two words", async () => {
-  const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
+  const words = ["foo", "bar"].map((word) => ({ time: new Date(), word }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
     yield words;
