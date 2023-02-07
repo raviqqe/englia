@@ -11,7 +11,9 @@ for (const testCase of [
   { signedIn: true, userSubscribed: false, subscribed: false },
   { signedIn: true, userSubscribed: true, subscribed: true },
 ]) {
-  it("checks if a user has subscribed a paied plan ${testCase}", async () => {
+  it(`checks if subscription is enabled: ${JSON.stringify(
+    testCase
+  )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
     currentUserRepository.get.mockResolvedValue({
       subscribed: testCase.userSubscribed,
