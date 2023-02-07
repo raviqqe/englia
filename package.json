@@ -38,6 +38,7 @@
     "react-use": "^17.4.0"
   },
   "devDependencies": {
+    "@bubblewrap/cli": "^1.18.1",
     "@raviqqe/eslint-config": "^1.0.15",
     "@raviqqe/react-tsconfig": "^1.0.7",
     "@sentry/cli": "^2.12.0",
