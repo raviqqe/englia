@@ -50,7 +50,8 @@ it("lists two words in two batches", async () => {
   const words = ["foo", "bar"].map((word) => ({ word, time: new Date() }));
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
-    yield words;
+    yield [words[0]!];
+    yield [words[1]!];
   });
 
   const iterator = new SearchHistoryLister(
@@ -62,7 +63,8 @@ it("lists two words in two batches", async () => {
     .list()
     [Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual(words);
+  expect((await iterator.next()).value).toEqual([words[0]]);
+  expect((await iterator.next()).value).toEqual([words[1]]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
