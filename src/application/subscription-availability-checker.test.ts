@@ -1,46 +1,46 @@
+import { it, expect } from "vitest";
+import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
 import {
   authenticationController,
   currentUserRepository,
   purchaseController,
 } from "@/infrastructure/test";
-import { it, expect } from "vitest";
-import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
 
 for (const testCase of [
   {
+    available: false,
     signedIn: false,
-    userSubscribed: false,
     subscriptionAvailable: false,
     subscriptionPurchased: false,
-    available: false,
+    userSubscribed: false,
   },
   {
+    available: false,
     signedIn: true,
-    userSubscribed: false,
     subscriptionAvailable: false,
     subscriptionPurchased: false,
-    available: false,
+    userSubscribed: false,
   },
   {
+    available: false,
     signedIn: true,
+    subscriptionAvailable: false,
+    subscriptionPurchased: false,
     userSubscribed: true,
-    subscriptionAvailable: false,
-    subscriptionPurchased: false,
-    available: false,
   },
   {
+    available: true,
     signedIn: true,
-    userSubscribed: false,
     subscriptionAvailable: true,
     subscriptionPurchased: false,
-    available: true,
+    userSubscribed: false,
   },
   {
+    available: false,
     signedIn: true,
-    userSubscribed: false,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    available: false,
+    userSubscribed: false,
   },
 ]) {
   it(`checks if subscription is available: ${JSON.stringify(

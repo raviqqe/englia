@@ -1,15 +1,31 @@
+import { it, expect } from "vitest";
+import { SubscriptionChecker } from "./subscription-checker";
 import {
   authenticationController,
   currentUserRepository,
 } from "@/infrastructure/test";
-import { it, expect } from "vitest";
-import { SubscriptionChecker } from "./subscription-checker";
 
 for (const testCase of [
-  { signedIn: false, userSubscribed: false, subscribed: false },
-  { signedIn: false, userSubscribed: true, subscribed: false },
-  { signedIn: true, userSubscribed: false, subscribed: false },
-  { signedIn: true, userSubscribed: true, subscribed: true },
+  {
+    signedIn: false,
+    subscribed: false,
+    userSubscribed: false,
+  },
+  {
+    signedIn: false,
+    subscribed: false,
+    userSubscribed: true,
+  },
+  {
+    signedIn: true,
+    subscribed: false,
+    userSubscribed: false,
+  },
+  {
+    signedIn: true,
+    subscribed: true,
+    userSubscribed: true,
+  },
 ]) {
   it(`checks if subscription is enabled: ${JSON.stringify(
     testCase
