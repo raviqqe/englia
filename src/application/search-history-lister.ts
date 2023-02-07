@@ -16,8 +16,8 @@ export class SearchHistoryLister {
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (const word of repository.list()) {
-      yield word;
+    for await (const words of repository.list()) {
+      yield words;
     }
   }
 }
