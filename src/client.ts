@@ -64,7 +64,8 @@ export const initializeClientApplication =
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,
         localSearchHistoryRepository,
-        remoteSearchHistoryRepository
+        remoteSearchHistoryRepository,
+        configuration.searchHistoryLimit
       ),
       searchHistorySaver: new SearchHistorySaver(
         authenticationController,
