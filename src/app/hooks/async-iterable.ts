@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-export const useAsyncIterator = <T>(
-  iterator?: AsyncIterator<T[], void>
+export const useAsyncIterable = <T>(
+  iterable?: AsyncIterable<T[]>
 ): {
   value: T[] | null;
   done: boolean;
@@ -12,16 +12,16 @@ export const useAsyncIterator = <T>(
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => setArray(null), [iterator]);
+  useEffect(() => setArray(null), [iterable]);
 
   const next = useCallback(async () => {
-    if (!iterator) {
+    if (!iterable) {
       return;
     }
 
     setLoading(true);
 
-    const result = await iterator.next();
+    const result = await iterable[Symbol.asyncIterator]().next();
 
     setArray((array) => [
       ...(array ?? []),
@@ -30,7 +30,7 @@ export const useAsyncIterator = <T>(
     setDone(result.done ?? false);
 
     setLoading(false);
-  }, [iterator]);
+  }, [iterable]);
 
   return { done, loading, next, value: array };
 };

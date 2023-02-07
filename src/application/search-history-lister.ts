@@ -11,11 +11,13 @@ export class SearchHistoryLister {
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository
   ) {}
 
-  public async list(): Promise<AsyncIterator<ISavedWord[], void>> {
+  public async *list(): AsyncIterable<ISavedWord[]> {
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    return repository.list();
+    for await (const word of repository.list()) {
+      yield word;
+    }
   }
 }

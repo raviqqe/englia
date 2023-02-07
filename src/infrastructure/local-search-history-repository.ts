@@ -9,7 +9,7 @@ export class LocalSearchHistoryRepository implements ISearchHistoryRepository {
   constructor(private readonly searchHistoryLimit: number) {}
 
   // eslint-disable-next-line @typescript-eslint/require-await
-  public async *list(): AsyncIterator<ISavedWord[], void> {
+  public async *list(): AsyncIterable<ISavedWord[]> {
     yield this.getWords();
   }
 

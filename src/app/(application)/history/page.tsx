@@ -6,7 +6,7 @@ import { useAsync } from "react-use";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import { useApplication, useAsyncIterator } from "@/app/hooks";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords } from "@/domain";
 import * as time from "@/domain/time";
@@ -31,7 +31,7 @@ export default (): JSX.Element => {
     async () => application?.searchHistoryLister.list(),
     [application]
   );
-  const { value: words, done, next, loading } = useAsyncIterator(iterator);
+  const { value: words, done, next, loading } = useAsyncIterable(iterator);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
