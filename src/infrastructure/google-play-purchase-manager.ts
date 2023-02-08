@@ -3,7 +3,7 @@ import { IErrorReporter } from "./error-reporter";
 
 enum SubscriptionState {
   Active = "SUBSCRIPTION_STATE_ACTIVE",
-  GracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
+  InGracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
   Pending = "SUBSCRIPTION_STATE_PENDING", // used for cash payment
 }
 
@@ -101,7 +101,7 @@ export class GooglePlayPurchaseManager {
   ): boolean {
     return [
       SubscriptionState.Active,
-      SubscriptionState.GracePeriod,
+      SubscriptionState.InGracePeriod,
       SubscriptionState.Pending,
     ].includes(purchase.subscriptionState as SubscriptionState);
   }
