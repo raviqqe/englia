@@ -58,23 +58,23 @@ export class BrowserPurchaseController implements IPurchaseController {
       return;
     }
 
+    let token: string;
+
     try {
-      const token = (response.details as { purchaseToken: string })
-        .purchaseToken;
+      token = (response.details as { purchaseToken: string }).purchaseToken;
       const verified = await this.internalApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");
-
-      // TODO Move this outside of try block.
-      await this.internalApiClient.acknowledgeSubscription(token);
     } catch (error) {
       this.errorReporter.report(error, {
         item,
         purchaseResponse: response.details,
       });
-
       await response.complete("fail");
+      return;
     }
+
+    await this.internalApiClient.acknowledgeSubscription(token);
   }
 
   public async cancelSubscription(): Promise<void> {
