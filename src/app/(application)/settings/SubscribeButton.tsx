@@ -5,11 +5,7 @@ import { useAsync } from "react-use";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
-interface IProps {
-  onClick?: () => void;
-}
-
-export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
+export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();
   const { value: subscriptionAvailable } = useAsync(
     async () => application?.subscriptionAvailabilityChecker.check(),
@@ -22,7 +18,7 @@ export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
       icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
-        onClick?.();
+        window.location.reload();
       }}
     >
       Subscribe

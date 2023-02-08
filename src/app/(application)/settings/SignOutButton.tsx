@@ -5,11 +5,7 @@ import styles from "./SignOutButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
-interface IProps {
-  onClick?: () => void;
-}
-
-export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
+export const SignOutButton = (): JSX.Element => {
   const application = useApplication();
 
   return (
@@ -22,7 +18,7 @@ export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
         }
 
         await application.authenticationController.signOut();
-        onClick?.();
+        window.location.reload();
       }}
     >
       Sign out

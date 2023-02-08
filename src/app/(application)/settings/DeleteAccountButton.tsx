@@ -5,11 +5,7 @@ import styles from "./DeleteAccountButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
-interface IProps {
-  onClick?: () => void;
-}
-
-export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
+export const DeleteAccountButton = (): JSX.Element => {
   const application = useApplication();
 
   return (
@@ -25,7 +21,7 @@ export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
         }
 
         await application.accountDeleter.delete();
-        onClick?.();
+        window.location.reload();
       }}
     >
       Delete

@@ -9,15 +9,9 @@ interface IProps {
   icon: ReactNode;
   name: string;
   provider: AuthenticationProvider;
-  onClick?: () => void;
 }
 
-export const SignInButton = ({
-  icon,
-  name,
-  provider,
-  onClick,
-}: IProps): JSX.Element => {
+export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
   const application = useApplication();
 
   return (
@@ -25,7 +19,7 @@ export const SignInButton = ({
       icon={icon}
       onClick={async () => {
         await application?.authenticationController.signIn(provider);
-        onClick?.();
+        window.location.reload();
       }}
     >
       Sign in with {name}

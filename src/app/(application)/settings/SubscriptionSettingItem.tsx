@@ -1,12 +1,13 @@
-import { useAsyncRetry } from "react-use";
+import { useAsync } from "react-use";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
+import { Loading } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const application = useApplication();
-  const { value: subscribed, retry } = useAsyncRetry(
+  const { value: subscribed, loading } = useAsync(
     async () => application?.subscriptionChecker.check(),
     [application]
   );
@@ -27,10 +28,12 @@ export const SubscriptionSettingItem = (): JSX.Element => {
       }
       title="Premium plan"
     >
-      {subscribed ? (
+      {loading ? (
+        <Loading />
+      ) : subscribed ? (
         <CancelSubscriptionButton />
       ) : (
-        <SubscribeButton onClick={retry} />
+        <SubscribeButton />
       )}
     </SettingItem>
   );
