@@ -2,8 +2,11 @@ import { androidpublisher_v3, GoogleApis, Auth } from "googleapis";
 import { IErrorReporter } from "./error-reporter";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
+const gracePeriodSubscriptionState = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD";
 const pendingSubscriptionState = "SUBSCRIPTION_STATE_PENDING"; // used for cash payment
+
 const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
+const acknowledgedAcknowledgementState = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
 
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
@@ -40,15 +43,7 @@ export class GooglePlayPurchaseManager {
   public async verifySubscription(token: string): Promise<boolean> {
     const purchase = await this.getPurchase(token);
 
-    // TODO Save a token in Firestore.
-    // TODO Remove an old linkedPurchaseToken if any.
-    // Is supporting subscription upgrade and downgrade flows necessary?
-
-    if (
-      ![activeSubscriptionState, pendingSubscriptionState].includes(
-        purchase.subscriptionState ?? ""
-      )
-    ) {
+    if (!this.isSubscriptionStateValid(purchase)) {
       this.errorReporter.report(
         new Error(
           `Unexpected subscription state: ${String(purchase.subscriptionState)}`
@@ -86,6 +81,25 @@ export class GooglePlayPurchaseManager {
       subscriptionId: this.subscriptionId,
       token,
     });
+  }
+
+  public async getSubscriptionStatus(token: string): Promise<boolean> {
+    const purchase = await this.getPurchase(token);
+
+    return (
+      this.isSubscriptionStateValid(purchase) &&
+      purchase.acknowledgementState === acknowledgedAcknowledgementState
+    );
+  }
+
+  private isSubscriptionStateValid(
+    purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2
+  ): boolean {
+    return [
+      activeSubscriptionState,
+      gracePeriodSubscriptionState,
+      pendingSubscriptionState,
+    ].includes(purchase.subscriptionState ?? "");
   }
 
   private async getPurchase(token: string) {

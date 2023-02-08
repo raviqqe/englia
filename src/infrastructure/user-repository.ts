@@ -1,7 +1,7 @@
 import * as domain from "@/domain";
 
-interface IUser extends Partial<domain.IUser> {
-  subscriptionToken?: string;
+export interface IUser extends domain.IUser {
+  subscriptionToken: string | null;
 }
 
 export interface IUserRepository {

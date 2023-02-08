@@ -4,8 +4,7 @@ import {
   getFirestore,
   DocumentReference,
 } from "firebase-admin/firestore";
-import { IUserRepository } from "../user-repository";
-import { IUser } from "@/domain";
+import { IUserRepository, IUser } from "../user-repository";
 
 const collectionPath = "version/1/users/";
 
@@ -17,7 +16,11 @@ export class FirestoreUserRepository implements IUserRepository {
   }
 
   public async get(id: string): Promise<IUser> {
-    return { subscribed: false, ...(await this.getDocument(id).get()).data() };
+    return {
+      subscribed: false,
+      subscriptionToken: null,
+      ...(await this.getDocument(id).get()).data(),
+    };
   }
 
   public async set(id: string, data: IUser): Promise<void> {
