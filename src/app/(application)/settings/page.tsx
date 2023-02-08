@@ -15,14 +15,15 @@ import { useApplication } from "@/app/hooks";
 
 export default (): JSX.Element => {
   const application = useApplication();
-  useAsync(
-    async () => application?.internalApiClient.updateSubscriptionStatus(),
-    [application]
-  );
   const { value: signedIn, loading } = useAsync(
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
+  useAsync(async () => {
+    if (signedIn) {
+      application?.internalApiClient.updateSubscriptionStatus();
+    }
+  }, [application, signedIn]);
 
   return (
     <main className={styles.container}>
