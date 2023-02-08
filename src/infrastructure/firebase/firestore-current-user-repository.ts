@@ -27,7 +27,7 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
     }
 
     const document = await getDoc(
-      doc(collection(this.firestore, "/users"), user.uid)
+      doc(collection(this.firestore, "users"), user.uid)
     );
 
     return { subscribed: false, ...document.data() };
