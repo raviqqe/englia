@@ -1,4 +1,4 @@
-import { androidpublisher_v3, google } from "googleapis";
+import { androidpublisher_v3, GoogleApis } from "googleapis";
 import { IErrorReporter } from "./error-reporter";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
@@ -8,13 +8,34 @@ const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
 
-  constructor(
-    apiKey: string,
+  public static async build(
+    packageName: string,
+    subscriptionId: string,
+    errorReporter: IErrorReporter
+  ): Promise<GooglePlayPurchaseManager> {
+    const google = new GoogleApis();
+
+    google.options({
+      auth: await new google.auth.GoogleAuth({
+        scopes: ["https://www.googleapis.com/auth/androidpublisher"],
+      }).getClient(),
+    });
+
+    return new GooglePlayPurchaseManager(
+      packageName,
+      subscriptionId,
+      google,
+      errorReporter
+    );
+  }
+
+  private constructor(
     private readonly packageName: string,
     private readonly subscriptionId: string,
+    google: GoogleApis,
     private readonly errorReporter: IErrorReporter
   ) {
-    this.client = google.androidpublisher({ auth: apiKey, version: "v3" });
+    this.client = google.androidpublisher("v3");
   }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
