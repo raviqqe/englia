@@ -11,8 +11,9 @@ interface IProps {
 
 export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
   const application = useApplication();
-  const { value: subscriptionAvailable } = useAsync(async () =>
-    application?.subscriptionAvailabilityChecker.check()
+  const { value: subscriptionAvailable } = useAsync(
+    async () => application?.subscriptionAvailabilityChecker.check(),
+    [application]
   );
 
   return (
