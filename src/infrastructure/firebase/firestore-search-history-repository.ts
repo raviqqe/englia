@@ -79,7 +79,7 @@ export class FirestoreSearchHistoryRepository
 
     return collection(
       this.firestore,
-      `version/1/users/${user.uid}/words`
+      `/users/${user.uid}/words`
     ) as CollectionReference<ISavedWordDocument>;
   }
 }

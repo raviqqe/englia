@@ -6,7 +6,7 @@ import {
 } from "firebase-admin/firestore";
 import { IUserRepository, IUser } from "../user-repository";
 
-const collectionPath = "version/1/users/";
+const collectionPath = "/users/";
 
 export class FirestoreUserRepository implements IUserRepository {
   private readonly firestore: Firestore;
