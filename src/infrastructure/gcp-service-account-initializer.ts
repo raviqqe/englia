@@ -2,9 +2,9 @@ import { existsSync } from "fs";
 import { writeFile } from "fs/promises";
 
 export class GcpServiceAccountInitializer {
-  public async initialize(name: string): Promise<void> {
-    const path = process.env.GOOGLE_APPLICATION_CREDENTIALS;
-    const json = process.env[name];
+  public async initialize(pathName: string, jsonName: string): Promise<void> {
+    const path = process.env[pathName];
+    const json = process.env[jsonName];
 
     if (!path || !json) {
       return;

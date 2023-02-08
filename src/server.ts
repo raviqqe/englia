@@ -1,4 +1,3 @@
-import { ServiceAccount } from "firebase-admin";
 import configuration from "./configuration.json";
 import { IErrorReporter } from "./infrastructure";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
@@ -13,8 +12,8 @@ import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
-const firebaseServiceAccount: string | null =
-  process.env.FIREBASE_SERVICE_ACCOUNT ?? null;
+const googleServiceAccountPathName = "GOOGLE_APPLICATION_CREDENTIALS";
+const googleServiceAccountJsonName = "GOOGLE_SERVICE_ACCOUNT";
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -27,15 +26,11 @@ export interface IServerApplication {
 export const initializeServerApplication =
   async (): Promise<IServerApplication> => {
     await new GcpServiceAccountInitializer().initialize(
-      "GOOGLE_APPLICATION_CREDENTIALS",
-      "GOOGLE_SERVICE_ACCOUNT"
+      googleServiceAccountPathName,
+      googleServiceAccountJsonName
     );
 
-    const firebaseApp = new FirebaseAdminInitializer(
-      firebaseServiceAccount
-        ? (JSON.parse(firebaseServiceAccount) as ServiceAccount)
-        : undefined
-    ).initialize();
+    const firebaseApp = new FirebaseAdminInitializer().initialize();
     const errorReporter = new SentryErrorReporter();
 
     return {
