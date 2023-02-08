@@ -14,6 +14,7 @@ import { GooglePlayPurchaseCancellationController } from "./infrastructure/googl
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
+import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
@@ -27,6 +28,7 @@ export interface IClientApplication {
 
 export const initializeClientApplication =
   async (): Promise<IClientApplication> => {
+    const errorReporter = new SentryErrorReporter();
     const firebaseApp = await new FirebaseInitializer(
       configuration.firebase
     ).initialize();
@@ -50,7 +52,8 @@ export const initializeClientApplication =
       new GooglePlayPurchaseCancellationController(
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId
-      )
+      ),
+      errorReporter
     );
 
     return {
