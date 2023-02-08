@@ -1,15 +1,18 @@
 import { existsSync } from "fs";
 import { writeFile } from "fs/promises";
+import { join } from "path";
+
+const basePath = "/tmp";
 
 export class GoogleServiceAccountInitializer {
-  public async initialize(pathName: string, jsonName: string): Promise<void> {
-    const path = process.env[pathName];
-    const json = process.env[jsonName];
+  public async initialize(name: string): Promise<string> {
+    const path = join(basePath, name + ".json");
+    const json = process.env[name];
 
-    if (!path || !json || existsSync(path)) {
-      return;
+    if (json && !existsSync(path)) {
+      await writeFile(path, json);
     }
 
-    await writeFile(path, json);
+    return path;
   }
 }
