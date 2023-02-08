@@ -4,7 +4,7 @@ import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
-import { GcpServiceAccountInitializer } from "./infrastructure/gcp-service-account-initializer";
+import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
@@ -25,7 +25,7 @@ export interface IServerApplication {
 
 export const initializeServerApplication =
   async (): Promise<IServerApplication> => {
-    await new GcpServiceAccountInitializer().initialize(
+    await new GoogleServiceAccountInitializer().initialize(
       googleServiceAccountPathName,
       googleServiceAccountJsonName
     );
