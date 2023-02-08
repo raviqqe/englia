@@ -10,12 +10,14 @@ export default async (
     await initializeServerApplication();
 
   const userId = await httpRequestAuthorizer.authorize(request.headers);
-  const verified = await googlePlayPurchaseManager.verifySubscription(
-    (request.body as { token: string }).token
-  );
+  const { token } = request.body as { token: string };
+  const verified = await googlePlayPurchaseManager.verifySubscription(token);
 
   if (verified) {
-    await userRepository.set(userId, { subscribed: true });
+    await userRepository.set(userId, {
+      subscribed: true,
+      subscriptionToken: token,
+    });
   }
 
   response.json(verified);
