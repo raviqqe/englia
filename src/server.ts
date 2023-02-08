@@ -12,8 +12,6 @@ import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
-const googlePlayDeveloperApiKey: string =
-  process.env.GOOGLE_PLAY_DEVELOPER_API_KEY ?? "";
 const firebaseServiceAccount: string | null =
   process.env.FIREBASE_SERVICE_ACCOUNT ?? null;
 
@@ -26,7 +24,6 @@ export interface IServerApplication {
 }
 
 export const initializeServerApplication =
-  // eslint-disable-next-line @typescript-eslint/require-await
   async (): Promise<IServerApplication> => {
     const firebaseApp = new FirebaseAdminInitializer(
       firebaseServiceAccount
@@ -37,8 +34,7 @@ export const initializeServerApplication =
 
     return {
       errorReporter,
-      googlePlayPurchaseManager: new GooglePlayPurchaseManager(
-        googlePlayDeveloperApiKey,
+      googlePlayPurchaseManager: await GooglePlayPurchaseManager.build(
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId,
         errorReporter
