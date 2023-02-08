@@ -6,9 +6,7 @@ export class GcpServiceAccountInitializer {
     const path = process.env[pathName];
     const json = process.env[jsonName];
 
-    if (!path || !json) {
-      return;
-    } else if (existsSync(path)) {
+    if (!path || !json || existsSync(path)) {
       return;
     }
 
