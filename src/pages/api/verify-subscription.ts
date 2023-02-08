@@ -18,8 +18,8 @@ export default async (
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
   if (verified) {
     await userRepository.set(userId, {
+      googlePlayPurchaseToken: token,
       subscribed: true,
-      subscriptionToken: token,
     });
   }
 

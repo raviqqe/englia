@@ -1,7 +1,6 @@
 "use client";
 
 import { MdDeleteForever } from "react-icons/md";
-import styles from "./DeleteAccountButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
@@ -10,7 +9,6 @@ export const DeleteAccountButton = (): JSX.Element => {
 
   return (
     <Button
-      className={styles.button}
       icon={<MdDeleteForever />}
       onClick={async () => {
         if (
@@ -23,6 +21,7 @@ export const DeleteAccountButton = (): JSX.Element => {
         await application.accountDeleter.delete();
         window.location.reload();
       }}
+      theme="dangerous"
     >
       Delete
     </Button>

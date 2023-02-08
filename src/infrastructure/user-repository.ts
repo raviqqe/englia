@@ -1,7 +1,7 @@
 import * as domain from "@/domain";
 
 export interface IUser extends domain.IUser {
-  subscriptionToken: string | null;
+  googlePlayPurchaseToken: string | null;
 }
 
 export interface IUserRepository {

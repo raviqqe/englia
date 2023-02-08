@@ -1,7 +1,6 @@
 "use client";
 
 import { MdLogout } from "react-icons/md";
-import styles from "./SignOutButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
@@ -10,7 +9,6 @@ export const SignOutButton = (): JSX.Element => {
 
   return (
     <Button
-      className={styles.button}
       icon={<MdLogout />}
       onClick={async () => {
         if (!application) {
@@ -20,6 +18,7 @@ export const SignOutButton = (): JSX.Element => {
         await application.authenticationController.signOut();
         window.location.reload();
       }}
+      theme="secondary"
     >
       Sign out
     </Button>

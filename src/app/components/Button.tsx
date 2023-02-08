@@ -5,22 +5,22 @@ import styles from "./Button.module.scss";
 const classes = classNames.bind(styles);
 
 interface IProps {
-  className?: string;
   icon?: ReactNode;
+  theme?: "primary" | "secondary" | "dangerous";
   disabled?: boolean;
   children: ReactNode;
   onClick: () => void;
 }
 
 export const Button = ({
-  className,
   icon,
+  theme,
   disabled,
   children,
   onClick,
 }: IProps): JSX.Element => (
   <button
-    className={classes({ button: true, disabled }, className)}
+    className={classes({ button: true, disabled }, theme)}
     onClick={disabled ? undefined : onClick}
   >
     {icon && <span className={styles.icon}>{icon}</span>}
