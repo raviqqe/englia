@@ -14,7 +14,7 @@ export default async (
   const verified = await googlePlayPurchaseManager.verifySubscription(token);
 
   // TODO Remove an old linkedPurchaseToken if any.
-  // Is supporting subscription upgrade and downgrade flows necessary?
+  // TODO Is supporting subscription upgrade and downgrade flows necessary?
   if (verified) {
     await userRepository.set(userId, {
       subscribed: true,
