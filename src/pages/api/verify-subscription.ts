@@ -19,7 +19,7 @@ export default async (
   if (verified) {
     await userRepository.set(userId, {
       subscribed: true,
-      subscriptionToken: token,
+      googlePlayPurchaseToken: token,
     });
   }
 

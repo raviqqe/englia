@@ -12,11 +12,11 @@ export default async (
   const userId = await httpRequestAuthorizer.authorize(request.headers);
   const user = await userRepository.get(userId);
 
-  if (user.subscriptionToken) {
+  if (user.googlePlayPurchaseToken) {
     await userRepository.set(userId, {
       ...user,
       subscribed: await googlePlayPurchaseManager.getSubscriptionStatus(
-        user.subscriptionToken
+        user.googlePlayPurchaseToken
       ),
     });
   }
