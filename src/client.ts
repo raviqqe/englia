@@ -19,6 +19,7 @@ import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
   authenticationController: IAuthenticationController;
+  internalApiClient: InternalApiClient;
   purchaseController: IPurchaseController;
   searchHistoryLister: SearchHistoryLister;
   searchHistorySaver: SearchHistorySaver;
@@ -45,10 +46,11 @@ export const initializeClientApplication =
     const currentUserRepository = new FirestoreCurrentUserRepository(
       firebaseApp
     );
+    const internalApiClient = new InternalApiClient(firebaseApp);
     const purchaseController = new BrowserPurchaseController(
       configuration.googlePlay.serviceUrl,
       configuration.googlePlay.subscriptionId,
-      new InternalApiClient(firebaseApp),
+      internalApiClient,
       new GooglePlayPurchaseCancellationController(
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId
@@ -63,6 +65,7 @@ export const initializeClientApplication =
         remoteSearchHistoryRepository
       ),
       authenticationController,
+      internalApiClient,
       purchaseController,
       searchHistoryLister: new SearchHistoryLister(
         authenticationController,

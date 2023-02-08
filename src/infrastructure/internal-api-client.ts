@@ -17,6 +17,10 @@ export class InternalApiClient {
     await this.post("/api/acknowledge-subscription", { token });
   }
 
+  public async updateSubscriptionStatus(): Promise<void> {
+    await this.post("/api/update-subscription-status", null);
+  }
+
   private async post(path: string, body: unknown): Promise<unknown> {
     const token = await this.auth.currentUser?.getIdToken();
 

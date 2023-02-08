@@ -15,6 +15,10 @@ import { useApplication } from "@/app/hooks";
 
 export default (): JSX.Element => {
   const application = useApplication();
+  useAsync(
+    async () => application?.internalApiClient.updateSubscriptionStatus(),
+    [application]
+  );
   const { value: signedIn, loading } = useAsync(
     async () => application?.authenticationController.isSignedIn(),
     [application]
