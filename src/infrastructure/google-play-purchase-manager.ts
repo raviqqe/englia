@@ -20,6 +20,7 @@ export class GooglePlayPurchaseManager {
   public static async build(
     packageName: string,
     subscriptionId: string,
+    projectId: string,
     errorReporter: IErrorReporter
   ): Promise<GooglePlayPurchaseManager> {
     return new GooglePlayPurchaseManager(
@@ -27,6 +28,7 @@ export class GooglePlayPurchaseManager {
       subscriptionId,
       new GoogleApis({
         auth: await new Auth.GoogleAuth({
+          projectId,
           scopes: ["https://www.googleapis.com/auth/androidpublisher"],
         }).getClient(),
       }),
