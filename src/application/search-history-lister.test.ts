@@ -84,7 +84,7 @@ it("lists a word from a batch of two words", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists infinite words from a remote repository", async () => {
+it("lists infinite words from a remote repository for a subscribed user", async () => {
   const word = { time: new Date(), word: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
