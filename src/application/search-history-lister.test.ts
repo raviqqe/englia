@@ -7,6 +7,15 @@ import {
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
 
+const buildLister = (searchHistoryLimit: number) =>
+  new SearchHistoryLister(
+    authenticationController,
+    currentUserRepository,
+    localSearchHistoryRepository,
+    remoteSearchHistoryRepository,
+    searchHistoryLimit
+  );
+
 it("lists a word from a local repository", async () => {
   const word = { time: new Date(), word: "foo" };
 
@@ -14,14 +23,7 @@ it("lists a word from a local repository", async () => {
     yield [word];
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    1
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([word]);
   expect((await iterator.next()).done).toEqual(true);
@@ -35,14 +37,7 @@ it("lists a word from a remote repository", async () => {
     yield [word];
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    1
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([word]);
   expect((await iterator.next()).done).toEqual(true);
@@ -55,14 +50,7 @@ it("lists two words in a batch", async () => {
     yield words;
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    2
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(words);
   expect((await iterator.next()).done).toEqual(true);
@@ -76,14 +64,7 @@ it("lists two words in two batches", async () => {
     yield [words[1]!];
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    2
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([words[0]]);
   expect((await iterator.next()).value).toEqual([words[1]]);
@@ -97,14 +78,7 @@ it("lists a word from a batch of two words", async () => {
     yield words;
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    1
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([words[0]]);
   expect((await iterator.next()).done).toEqual(true);
@@ -120,14 +94,7 @@ it("lists infinite words from a remote repository", async () => {
     }
   });
 
-  const iterator = new SearchHistoryLister(
-    authenticationController,
-    localSearchHistoryRepository,
-    remoteSearchHistoryRepository,
-    1
-  )
-    .list()
-    [Symbol.asyncIterator]();
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([word]);
   expect((await iterator.next()).value).toEqual([word]);
