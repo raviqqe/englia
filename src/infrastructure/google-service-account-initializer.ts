@@ -6,7 +6,7 @@ const basePath = "/tmp";
 
 export class GoogleServiceAccountInitializer {
   public async initialize(name: string): Promise<string> {
-    const path = join(basePath, name + ".json");
+    const path = join(basePath, name.toLowerCase() + ".json");
     const json = process.env[name];
 
     if (json && !existsSync(path)) {
