@@ -12,8 +12,9 @@ import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
-const googleServiceAccountPathName = "GOOGLE_APPLICATION_CREDENTIALS";
-const googleServiceAccountJsonName = "GOOGLE_SERVICE_ACCOUNT";
+const googlePlayDeveloperApiKeyName =
+  "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
+const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -25,21 +26,25 @@ export interface IServerApplication {
 
 export const initializeServerApplication =
   async (): Promise<IServerApplication> => {
-    await new GoogleServiceAccountInitializer().initialize(
-      googleServiceAccountPathName,
-      googleServiceAccountJsonName
+    const serviceAccountInitializer = new GoogleServiceAccountInitializer();
+    const googlePlayDeveloperApiKeyPath =
+      await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
+    const firebaseKeyPath = await serviceAccountInitializer.initialize(
+      firebaseKeyName
     );
 
-    const firebaseApp = new FirebaseAdminInitializer().initialize();
+    const firebaseApp = new FirebaseAdminInitializer(
+      firebaseKeyPath
+    ).initialize();
     const errorReporter = new SentryErrorReporter();
 
     return {
       errorReporter,
       googlePlayPurchaseManager: await GooglePlayPurchaseManager.build(
+        errorReporter,
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId,
-        configuration.googlePlay.projectId,
-        errorReporter
+        googlePlayDeveloperApiKeyPath
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
