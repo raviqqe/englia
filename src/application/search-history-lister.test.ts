@@ -6,10 +6,31 @@ import {
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
 
-it("lists a word", async () => {
+it("lists a word from a local repository", async () => {
   const word = { time: new Date(), word: "foo" };
 
   localSearchHistoryRepository.list.mockImplementation(async function* () {
+    yield [word];
+  });
+
+  const iterator = new SearchHistoryLister(
+    authenticationController,
+    localSearchHistoryRepository,
+    remoteSearchHistoryRepository,
+    1
+  )
+    .list()
+    [Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([word]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
+it("lists a word from a remote repository", async () => {
+  const word = { time: new Date(), word: "foo" };
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  remoteSearchHistoryRepository.list.mockImplementation(async function* () {
     yield [word];
   });
 
