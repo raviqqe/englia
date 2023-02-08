@@ -9,7 +9,6 @@ export const SignOutButton = (): JSX.Element => {
 
   return (
     <Button
-      theme="secondary"
       icon={<MdLogout />}
       onClick={async () => {
         if (!application) {
@@ -19,6 +18,7 @@ export const SignOutButton = (): JSX.Element => {
         await application.authenticationController.signOut();
         window.location.reload();
       }}
+      theme="secondary"
     >
       Sign out
     </Button>

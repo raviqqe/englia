@@ -9,7 +9,6 @@ export const DeleteAccountButton = (): JSX.Element => {
 
   return (
     <Button
-      theme="dangerous"
       icon={<MdDeleteForever />}
       onClick={async () => {
         if (
@@ -22,6 +21,7 @@ export const DeleteAccountButton = (): JSX.Element => {
         await application.accountDeleter.delete();
         window.location.reload();
       }}
+      theme="dangerous"
     >
       Delete
     </Button>

@@ -8,8 +8,8 @@ export const CancelSubscriptionButton = (): JSX.Element => {
 
   return (
     <Button
-      theme="secondary"
       onClick={() => application?.purchaseController.cancelSubscription()}
+      theme="secondary"
     >
       Cancel
     </Button>
