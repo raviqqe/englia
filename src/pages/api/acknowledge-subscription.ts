@@ -10,9 +10,7 @@ export default async (
     await initializeServerApplication();
 
   await httpRequestAuthorizer.authorize(request.headers);
-
   const { token } = request.body as { token: string };
-
   await googlePlayPurchaseManager.acknowledgeSubscription(token);
 
   response.json(null);
