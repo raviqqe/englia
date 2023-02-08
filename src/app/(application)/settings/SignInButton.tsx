@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
@@ -14,14 +13,13 @@ interface IProps {
 
 export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
   const application = useApplication();
-  const router = useRouter();
 
   return (
     <Button
       icon={icon}
       onClick={async () => {
         await application?.authenticationController.signIn(provider);
-        router.refresh();
+        window.location.reload();
       }}
     >
       Sign in with {name}

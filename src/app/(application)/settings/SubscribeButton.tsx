@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { RiHeartAddFill } from "react-icons/ri";
 import { useAsync } from "react-use";
 import { Button } from "@/app/components";
@@ -12,7 +11,6 @@ export const SubscribeButton = (): JSX.Element => {
     async () => application?.subscriptionAvailabilityChecker.check(),
     [application]
   );
-  const router = useRouter();
 
   return (
     <Button
@@ -20,7 +18,7 @@ export const SubscribeButton = (): JSX.Element => {
       icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
-        router.refresh();
+        window.location.reload();
       }}
     >
       Subscribe

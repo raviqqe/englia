@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { MdLogout } from "react-icons/md";
 import styles from "./SignOutButton.module.scss";
 import { Button } from "@/app/components";
@@ -8,7 +7,6 @@ import { useApplication } from "@/app/hooks";
 
 export const SignOutButton = (): JSX.Element => {
   const application = useApplication();
-  const router = useRouter();
 
   return (
     <Button
@@ -20,7 +18,7 @@ export const SignOutButton = (): JSX.Element => {
         }
 
         await application.authenticationController.signOut();
-        router.refresh();
+        window.location.reload();
       }}
     >
       Sign out

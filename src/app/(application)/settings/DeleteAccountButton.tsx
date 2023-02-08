@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { MdDeleteForever } from "react-icons/md";
 import styles from "./DeleteAccountButton.module.scss";
 import { Button } from "@/app/components";
@@ -8,7 +7,6 @@ import { useApplication } from "@/app/hooks";
 
 export const DeleteAccountButton = (): JSX.Element => {
   const application = useApplication();
-  const router = useRouter();
 
   return (
     <Button
@@ -23,7 +21,7 @@ export const DeleteAccountButton = (): JSX.Element => {
         }
 
         await application.accountDeleter.delete();
-        router.refresh();
+        window.location.reload();
       }}
     >
       Delete
