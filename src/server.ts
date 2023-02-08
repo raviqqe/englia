@@ -38,6 +38,7 @@ export const initializeServerApplication =
       googlePlayPurchaseManager: await GooglePlayPurchaseManager.build(
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId,
+        configuration.googlePlay.projectId,
         errorReporter
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),

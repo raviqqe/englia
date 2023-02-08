@@ -12,6 +12,7 @@
     "measurementId": "G-R09FGQNEEK"
   },
   "googlePlay": {
+    "projectId": "pc-api-6212867447094961227-547",
     "packageName": "org.code2d.dictionary",
     "serviceUrl": "https://play.google.com/billing",
     "subscriptionId": "subscription"

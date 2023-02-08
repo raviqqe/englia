@@ -1,4 +1,4 @@
-import { androidpublisher_v3, GoogleApis } from "googleapis";
+import { androidpublisher_v3, GoogleApis, Auth } from "googleapis";
 import { IErrorReporter } from "./error-reporter";
 
 const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
@@ -20,20 +20,18 @@ export class GooglePlayPurchaseManager {
   public static async build(
     packageName: string,
     subscriptionId: string,
+    projectId: string,
     errorReporter: IErrorReporter
   ): Promise<GooglePlayPurchaseManager> {
-    const google = new GoogleApis();
-
-    google.options({
-      auth: await new google.auth.GoogleAuth({
-        scopes: ["https://www.googleapis.com/auth/androidpublisher"],
-      }).getClient(),
-    });
-
     return new GooglePlayPurchaseManager(
       packageName,
       subscriptionId,
-      google,
+      new GoogleApis({
+        auth: await new Auth.GoogleAuth({
+          projectId,
+          scopes: ["https://www.googleapis.com/auth/androidpublisher"],
+        }).getClient(),
+      }),
       errorReporter
     );
   }
