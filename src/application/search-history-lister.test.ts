@@ -87,6 +87,7 @@ it("lists a word from a batch of two words", async () => {
 it("lists infinite words from a remote repository", async () => {
   const word = { time: new Date(), word: "foo" };
 
+  authenticationController.isSignedIn.mockResolvedValue(true);
   currentUserRepository.get.mockResolvedValue({ subscribed: true });
   remoteSearchHistoryRepository.list.mockImplementation(async function* () {
     while (true) {

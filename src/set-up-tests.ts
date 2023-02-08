@@ -1,5 +1,5 @@
-import { beforeEach, vi } from "vitest";
+import { afterEach, vi } from "vitest";
 
-beforeEach(() => {
-  vi.resetAllMocks();
+afterEach(() => {
+  vi.restoreAllMocks();
 });
