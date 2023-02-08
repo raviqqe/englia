@@ -1,12 +1,16 @@
 import { androidpublisher_v3, GoogleApis, Auth } from "googleapis";
 import { IErrorReporter } from "./error-reporter";
 
-const activeSubscriptionState = "SUBSCRIPTION_STATE_ACTIVE";
-const gracePeriodSubscriptionState = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD";
-const pendingSubscriptionState = "SUBSCRIPTION_STATE_PENDING"; // used for cash payment
+enum SubscriptionState {
+  Active = "SUBSCRIPTION_STATE_ACTIVE",
+  GracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
+  Pending = "SUBSCRIPTION_STATE_PENDING", // used for cash payment
+}
 
-const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
-const acknowledgedAcknowledgementState = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
+enum AcknowledgeState {
+  Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
+  Acknowledged = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED",
+}
 
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
@@ -51,7 +55,7 @@ export class GooglePlayPurchaseManager {
       );
 
       return false;
-    } else if (purchase.acknowledgementState !== pendingAcknowledgementState) {
+    } else if (purchase.acknowledgementState !== AcknowledgeState.Pending) {
       this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(
@@ -70,8 +74,8 @@ export class GooglePlayPurchaseManager {
     const purchase = await this.getPurchase(token);
 
     if (
-      purchase.subscriptionState !== activeSubscriptionState ||
-      purchase.acknowledgementState !== pendingAcknowledgementState
+      purchase.subscriptionState !== SubscriptionState.Active ||
+      purchase.acknowledgementState !== AcknowledgeState.Pending
     ) {
       return;
     }
@@ -88,7 +92,7 @@ export class GooglePlayPurchaseManager {
 
     return (
       this.isSubscriptionStateValid(purchase) &&
-      purchase.acknowledgementState === acknowledgedAcknowledgementState
+      purchase.acknowledgementState === AcknowledgeState.Acknowledged
     );
   }
 
@@ -96,10 +100,10 @@ export class GooglePlayPurchaseManager {
     purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2
   ): boolean {
     return [
-      activeSubscriptionState,
-      gracePeriodSubscriptionState,
-      pendingSubscriptionState,
-    ].includes(purchase.subscriptionState ?? "");
+      SubscriptionState.Active,
+      SubscriptionState.GracePeriod,
+      SubscriptionState.Pending,
+    ].includes(purchase.subscriptionState as SubscriptionState);
   }
 
   private async getPurchase(token: string) {
