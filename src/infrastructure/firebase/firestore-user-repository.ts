@@ -1,10 +1,10 @@
+import { join } from "path";
 import { App } from "firebase-admin/app";
 import {
   Firestore,
   getFirestore,
   DocumentReference,
 } from "firebase-admin/firestore";
-import { join } from "path";
 import { IUserRepository, IUser } from "../user-repository";
 
 const collectionPath = "users";
