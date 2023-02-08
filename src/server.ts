@@ -1,4 +1,3 @@
-import { ServiceAccount } from "firebase-admin";
 import configuration from "./configuration.json";
 import { IErrorReporter } from "./infrastructure";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
@@ -6,14 +5,15 @@ import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-adm
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
+import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
-const firebaseServiceAccount: string | null =
-  process.env.FIREBASE_SERVICE_ACCOUNT ?? null;
+const googleServiceAccountPathName = "GOOGLE_APPLICATION_CREDENTIALS";
+const googleServiceAccountJsonName = "GOOGLE_SERVICE_ACCOUNT";
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -25,11 +25,12 @@ export interface IServerApplication {
 
 export const initializeServerApplication =
   async (): Promise<IServerApplication> => {
-    const firebaseApp = new FirebaseAdminInitializer(
-      firebaseServiceAccount
-        ? (JSON.parse(firebaseServiceAccount) as ServiceAccount)
-        : undefined
-    ).initialize();
+    await new GoogleServiceAccountInitializer().initialize(
+      googleServiceAccountPathName,
+      googleServiceAccountJsonName
+    );
+
+    const firebaseApp = new FirebaseAdminInitializer().initialize();
     const errorReporter = new SentryErrorReporter();
 
     return {
