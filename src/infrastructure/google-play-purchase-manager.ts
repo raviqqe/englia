@@ -8,6 +8,15 @@ const pendingAcknowledgementState = "ACKNOWLEDGEMENT_STATE_PENDING";
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
 
+  private constructor(
+    private readonly packageName: string,
+    private readonly subscriptionId: string,
+    google: GoogleApis,
+    private readonly errorReporter: IErrorReporter
+  ) {
+    this.client = google.androidpublisher("v3");
+  }
+
   public static async build(
     packageName: string,
     subscriptionId: string,
@@ -27,15 +36,6 @@ export class GooglePlayPurchaseManager {
       google,
       errorReporter
     );
-  }
-
-  private constructor(
-    private readonly packageName: string,
-    private readonly subscriptionId: string,
-    google: GoogleApis,
-    private readonly errorReporter: IErrorReporter
-  ) {
-    this.client = google.androidpublisher("v3");
   }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
