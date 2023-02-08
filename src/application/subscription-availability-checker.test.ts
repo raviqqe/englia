@@ -36,7 +36,7 @@ for (const testCase of [
     userSubscribed: false,
   },
   {
-    available: false,
+    available: true,
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,

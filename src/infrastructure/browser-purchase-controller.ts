@@ -1,3 +1,4 @@
+import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPurchaseController } from "./purchase-controller";
@@ -33,7 +34,8 @@ export class BrowserPurchaseController implements IPurchaseController {
     private readonly serviceUrl: string,
     private readonly itemId: string,
     private readonly internalApiClient: InternalApiClient,
-    private readonly purchaseCancellationController: IPurchaseCancellationController
+    private readonly purchaseCancellationController: IPurchaseCancellationController,
+    private readonly errorReporter: IErrorReporter
   ) {}
 
   public async purchaseSubscription(): Promise<void> {
@@ -50,12 +52,23 @@ export class BrowserPurchaseController implements IPurchaseController {
       undefined as unknown as PaymentDetailsInit
     ).show();
 
-    const token = (response.details as { purchaseToken: string }).purchaseToken;
-    const verified = await this.internalApiClient.verifySubscription(token);
+    try {
+      const token = (response.details as { purchaseToken: string })
+        .purchaseToken;
+      const verified = await this.internalApiClient.verifySubscription(token);
 
-    await response.complete(verified ? "success" : "fail");
+      await response.complete(verified ? "success" : "fail");
 
-    await this.internalApiClient.acknowledgeSubscription(token);
+      // TODO Move this outside of try block.
+      await this.internalApiClient.acknowledgeSubscription(token);
+    } catch (error) {
+      this.errorReporter.report(error, {
+        item,
+        purchaseResponse: response.details,
+      });
+
+      await response.complete("fail");
+    }
   }
 
   public async cancelSubscription(): Promise<void> {
