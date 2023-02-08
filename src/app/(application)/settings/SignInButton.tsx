@@ -1,10 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 import { AuthenticationProvider } from "@/infrastructure/authentication-controller";
-import { useRouter } from "next/navigation";
 
 interface IProps {
   icon: ReactNode;

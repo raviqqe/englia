@@ -1,10 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { MdDeleteForever } from "react-icons/md";
 import styles from "./DeleteAccountButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { useRouter } from "next/navigation";
 
 export const DeleteAccountButton = (): JSX.Element => {
   const application = useApplication();

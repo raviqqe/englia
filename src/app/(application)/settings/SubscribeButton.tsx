@@ -1,10 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { RiHeartAddFill } from "react-icons/ri";
 import { useAsync } from "react-use";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { useRouter } from "next/navigation";
 
 export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();
