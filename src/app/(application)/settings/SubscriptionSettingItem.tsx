@@ -1,7 +1,7 @@
 import { useAsync } from "react-use";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
-import { ubscribeButton } from "./SubscribeButton";
+import { SubscribeButton } from "./SubscribeButton";
 import { Loading } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
