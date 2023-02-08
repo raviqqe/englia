@@ -1,3 +1,4 @@
+import { join } from "path";
 import { App } from "firebase-admin/app";
 import {
   Firestore,
@@ -6,7 +7,7 @@ import {
 } from "firebase-admin/firestore";
 import { IUserRepository, IUser } from "../user-repository";
 
-const collectionPath = "version/1/users/";
+const collectionPath = "users";
 
 export class FirestoreUserRepository implements IUserRepository {
   private readonly firestore: Firestore;
@@ -28,6 +29,6 @@ export class FirestoreUserRepository implements IUserRepository {
   }
 
   private getDocument(id: string): DocumentReference {
-    return this.firestore.doc(collectionPath + id);
+    return this.firestore.doc(join(collectionPath, id));
   }
 }
