@@ -13,7 +13,7 @@ export class SubscriptionAvailabilityChecker {
     return (
       (await this.authenticationController.isSignedIn()) &&
       !(await this.currentUserRepository.get()).subscribed &&
-      (await this.purchaseController.isAvailable())
+      this.purchaseController.isAvailable()
     );
   }
 }
