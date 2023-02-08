@@ -4,8 +4,8 @@ import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
-import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
+import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
