@@ -18,17 +18,17 @@ export class GooglePlayPurchaseManager {
   }
 
   public static async build(
+    errorReporter: IErrorReporter,
     packageName: string,
     subscriptionId: string,
-    projectId: string,
-    errorReporter: IErrorReporter
+    keyFile?: string
   ): Promise<GooglePlayPurchaseManager> {
     return new GooglePlayPurchaseManager(
       packageName,
       subscriptionId,
       new GoogleApis({
         auth: await new Auth.GoogleAuth({
-          projectId,
+          keyFile,
           scopes: ["https://www.googleapis.com/auth/androidpublisher"],
         }).getClient(),
       }),

@@ -5,11 +5,13 @@ import { join } from "path";
 const basePath = "/tmp";
 
 export class GoogleServiceAccountInitializer {
-  public async initialize(name: string): Promise<string> {
+  public async initialize(name: string): Promise<string | undefined> {
     const path = join(basePath, name.toLowerCase() + ".json");
     const json = process.env[name];
 
-    if (json && !existsSync(path)) {
+    if (!json) {
+      return undefined;
+    } else if (!existsSync(path)) {
       await writeFile(path, json);
     }
 

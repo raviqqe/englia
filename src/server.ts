@@ -41,10 +41,10 @@ export const initializeServerApplication =
     return {
       errorReporter,
       googlePlayPurchaseManager: await GooglePlayPurchaseManager.build(
+        errorReporter,
         configuration.googlePlay.packageName,
         configuration.googlePlay.subscriptionId,
-        googlePlayDeveloperApiKeyPath,
-        errorReporter
+        googlePlayDeveloperApiKeyPath
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
