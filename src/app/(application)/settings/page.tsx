@@ -1,7 +1,7 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
-import { useAsyncRetry } from "react-use";
+import { useAsync } from "react-use";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
@@ -15,11 +15,7 @@ import { useApplication } from "@/app/hooks";
 
 export default (): JSX.Element => {
   const application = useApplication();
-  const {
-    value: signedIn,
-    loading,
-    retry,
-  } = useAsyncRetry(
+  const { value: signedIn, loading } = useAsync(
     async () => application?.authenticationController.isSignedIn(),
     [application]
   );
@@ -41,14 +37,9 @@ export default (): JSX.Element => {
           {loading ? (
             <Loading />
           ) : signedIn ? (
-            <SignOutButton onClick={retry} />
+            <SignOutButton />
           ) : (
-            <SignInButton
-              icon={<FaGoogle />}
-              name="Google"
-              onClick={retry}
-              provider="google"
-            />
+            <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
           )}
         </SettingItem>
         <SubscriptionSettingItem />
@@ -58,7 +49,7 @@ export default (): JSX.Element => {
           }
           title="Delete account"
         >
-          <DeleteAccountButton onClick={retry} />
+          <DeleteAccountButton />
         </SettingItem>
       </div>
       <Footer className={styles.footer}>

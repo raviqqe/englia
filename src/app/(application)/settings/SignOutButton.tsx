@@ -4,13 +4,11 @@ import { MdLogout } from "react-icons/md";
 import styles from "./SignOutButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { useRouter } from "next/navigation";
 
-interface IProps {
-  onClick?: () => void;
-}
-
-export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
+export const SignOutButton = (): JSX.Element => {
   const application = useApplication();
+  const router = useRouter();
 
   return (
     <Button
@@ -22,7 +20,7 @@ export const SignOutButton = ({ onClick }: IProps): JSX.Element => {
         }
 
         await application.authenticationController.signOut();
-        onClick?.();
+        router.refresh();
       }}
     >
       Sign out

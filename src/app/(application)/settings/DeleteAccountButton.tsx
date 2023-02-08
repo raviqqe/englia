@@ -4,13 +4,11 @@ import { MdDeleteForever } from "react-icons/md";
 import styles from "./DeleteAccountButton.module.scss";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { useRouter } from "next/navigation";
 
-interface IProps {
-  onClick?: () => void;
-}
-
-export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
+export const DeleteAccountButton = (): JSX.Element => {
   const application = useApplication();
+  const router = useRouter();
 
   return (
     <Button
@@ -25,7 +23,7 @@ export const DeleteAccountButton = ({ onClick }: IProps): JSX.Element => {
         }
 
         await application.accountDeleter.delete();
-        onClick?.();
+        router.refresh();
       }}
     >
       Delete
