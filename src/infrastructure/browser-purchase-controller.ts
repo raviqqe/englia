@@ -41,16 +41,22 @@ export class BrowserPurchaseController implements IPurchaseController {
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
     const item = await this.getItem(service);
+    let response: PaymentResponse;
 
-    const response = await new PaymentRequest(
-      [
-        {
-          data: { sku: item.itemId },
-          supportedMethods: this.serviceUrl,
-        },
-      ],
-      undefined as unknown as PaymentDetailsInit
-    ).show();
+    try {
+      response = await new PaymentRequest(
+        [
+          {
+            data: { sku: item.itemId },
+            supportedMethods: this.serviceUrl,
+          },
+        ],
+        undefined as unknown as PaymentDetailsInit
+      ).show();
+    } catch (error) {
+      this.errorReporter.report(error);
+      return;
+    }
 
     try {
       const token = (response.details as { purchaseToken: string })
