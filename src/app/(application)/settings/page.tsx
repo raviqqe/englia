@@ -21,7 +21,7 @@ export default (): JSX.Element => {
   );
   useAsync(async () => {
     if (signedIn) {
-      application?.internalApiClient.updateSubscriptionStatus();
+      await application?.internalApiClient.updateSubscriptionStatus();
     }
   }, [application, signedIn]);
 
