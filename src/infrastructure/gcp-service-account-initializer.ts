@@ -10,6 +10,6 @@ export class GcpServiceAccountInitializer {
       return;
     }
 
-    await writeFile(path, json, "utf-8");
+    await writeFile(path, json);
   }
 }
