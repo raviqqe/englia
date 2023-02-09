@@ -56,14 +56,14 @@ for (const testCase of [
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    user: { ...user, subscribed: false, googlePlayPurchaseToken: token },
+    user: { ...user, googlePlayPurchaseToken: token, subscribed: false },
   },
   {
     available: false,
     signedIn: false,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    user: { ...user, subscribed: true, googlePlayPurchaseToken: token },
+    user: { ...user, googlePlayPurchaseToken: token, subscribed: true },
   },
 ]) {
   it(`checks if subscription is available: ${JSON.stringify(

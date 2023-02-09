@@ -1,8 +1,8 @@
-import { IUser } from "@/domain";
 import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPurchaseController } from "./purchase-controller";
+import { IUser } from "@/domain";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -95,7 +95,7 @@ export class BrowserPurchaseController implements IPurchaseController {
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
-    return !!this.getPurchase();
+    return !!(await this.getPurchase());
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
