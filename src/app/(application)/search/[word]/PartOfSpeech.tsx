@@ -21,7 +21,7 @@ export const PartOfSpeech = ({
               {attribute.value && (
                 <span className={styles.attributeValue}>{attribute.value}</span>
               )}
-              {index !== attributes.length - 1 ? ", " : ""}
+              {index !== attributes.length - 1 ? ", " : null}
             </span>
           ))}
         </p>
