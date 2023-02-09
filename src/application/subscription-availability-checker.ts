@@ -10,10 +10,16 @@ export class SubscriptionAvailabilityChecker {
   ) {}
 
   public async check(): Promise<boolean> {
+    if (await this.authenticationController.isSignedIn()) {
+      return false;
+    }
+
+    const user = await this.currentUserRepository.get();
+
     return (
-      (await this.authenticationController.isSignedIn()) &&
-      !(await this.currentUserRepository.get()).subscribed &&
-      this.purchaseController.isAvailable()
+      !user.subscribed &&
+      (await this.purchaseController.isAvailable()) &&
+      (await this.purchaseController.isSubscriptionPurchased())
     );
   }
 }
