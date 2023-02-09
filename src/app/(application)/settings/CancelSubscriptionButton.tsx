@@ -1,8 +1,8 @@
 "use client";
 
+import { RxCross2 } from "react-icons/rx";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { RxCross2 } from "react-icons/rx";
 
 export const CancelSubscriptionButton = (): JSX.Element => {
   const application = useApplication();
