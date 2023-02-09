@@ -1,7 +1,7 @@
 import { isNumber } from "lodash";
+import { PartOfSpeech } from "./PartOfSpeech";
 import styles from "./WordDefinition.module.scss";
 import { IWordDefinition } from "@/domain";
-import { PartOfSpeech } from "./PartOfSpeech";
 
 interface IProps {
   definition: IWordDefinition;

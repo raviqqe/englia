@@ -24,7 +24,13 @@ export default ({ params: { word } }: IProps): JSX.Element => {
     <main className={styles.container}>
       <SearchBar autoFocus={!word} />
       {word ? (
-        <Suspense fallback={<Loading className={styles.loading} />}>
+        <Suspense
+          fallback={
+            <div className={styles.loading}>
+              <Loading />
+            </div>
+          }
+        >
           <div className={styles.definition}>
             {/* @ts-expect-error server component */}
             <WordDefinitionList rich={subscribed} word={word} />
