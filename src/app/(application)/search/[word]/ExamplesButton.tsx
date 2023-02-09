@@ -12,6 +12,5 @@ interface IProps {
 export const ExamplesButton = ({ on, onClick }: IProps): JSX.Element => (
   <button className={styles.container} onClick={onClick}>
     <VscTriangleUp className={classes("icon", { on })} />
-    examples
   </button>
 );
