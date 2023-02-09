@@ -245,16 +245,15 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
 };
 
 const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
-  if (!isElement(node) || !hasTag(node, "li")) {
+  if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
     return null;
   }
 
-  let element =
-    node.children.find(
-      (node) =>
-        node.type === ElementType.Tag &&
-        ["dl", "ol", "ul"].includes(node.tagName)
-    ) ?? null;
+  const examples = getExamples(node);
+
+  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+    hasAnyTag(node, ["dl", "ol", "ul"])
+  );
 
   while (element) {
     domutils.removeElement(element);
@@ -263,7 +262,40 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
 
   const description = normalizeText(domutils.textContent(node));
 
-  return description ? { description } : null;
+  if (!description) {
+    return null;
+  }
+
+  return { description, examples };
+};
+
+const getExamples = (node: ChildNode): string[] => {
+  if (!isElement(node) || !node.firstChild) {
+    return [];
+  }
+
+  const element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+    hasTag(node, "ul")
+  );
+
+  return isElement(element) ? compact(element.children.map(getExample)) : [];
+};
+
+const getExample = (node: ChildNode): string | null => {
+  if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
+    return null;
+  }
+
+  const element = cssSelect.selectOne("dl", node);
+
+  return isElement(element)
+    ? normalizeText(
+        element.children
+          .filter((node) => hasTag(node, "dd"))
+          .map((node) => normalizeText(domutils.textContent(node)))
+          .join("; ")
+      ) || null
+    : null;
 };
 
 const segmentRange = (

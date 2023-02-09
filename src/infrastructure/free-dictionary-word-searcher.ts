@@ -30,6 +30,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
               attributes: [],
               definitions: meaning.definitions.map((definition) => ({
                 description: definition.definition,
+                examples: [],
               })),
               partOfSpeech: meaning.partOfSpeech,
             })),
