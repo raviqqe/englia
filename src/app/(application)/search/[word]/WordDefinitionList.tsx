@@ -21,10 +21,10 @@ export const WordDefinitionList = async ({
         <>
           {definitions.map((definition, index) => (
             <WordDefinition
-              rich={rich}
               definition={definition}
               index={definitions.length > 1 ? index : undefined}
               key={index}
+              rich={rich}
             />
           ))}
           <SaveSearchHistory word={definitions[0].word} />

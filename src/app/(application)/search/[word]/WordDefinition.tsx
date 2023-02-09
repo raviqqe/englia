@@ -31,7 +31,7 @@ export const WordDefinition = ({
               <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
               {rich &&
                 attributes.map((attribute) => (
-                  <span className={styles.attribute}>
+                  <span className={styles.attribute} key={attribute.name}>
                     <i>{attribute.name}</i>
                     {attribute.value && ": " + attribute.value}
                   </span>

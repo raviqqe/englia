@@ -118,7 +118,7 @@ const parseEtymology = (
 const getWord = (
   range: IRange
 ): { word: string; attributes: IAttribute[] } | null => {
-  let node = parseUntil(
+  const node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
@@ -131,12 +131,12 @@ const getWord = (
 
   return wordNode
     ? {
-        word: domutils.textContent(wordNode),
         attributes: compact(
           parseAttributes({ end: null, start: node.firstChild }).map(
             getAttribute
           )
         ),
+        word: domutils.textContent(wordNode),
       }
     : null;
 };
