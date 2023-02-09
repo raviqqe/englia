@@ -14,33 +14,80 @@ exports[`parses a page of apple 1`] = `
         "definitions": [
           {
             "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. [from 9th c.]",
+            "examples": [
+              "I prayed pieres to pulle adown an apple.",
+              "I have so often heard Mr. Woodhouse recommend a baked apple. I believe it is the only way that Mr. Woodhouse thinks the fruit thoroughly wholesome. We have apple dumplings, however, very often. Patty makes an excellent apple-dumpling.",
+              "Close by and under cover, I watched the juicing process. Apples were washed, then tipped, stalks and all, into the crusher and reduced to pulp.",
+            ],
           },
           {
             "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc. [from 9th c.]",
+            "examples": [
+              "Venemous apples wherwith they poyson theyr arrows.",
+              "This apple is called in high Dutch, Zyꝛbel: in low Dutch, Pijn appel: in Engliſh, Pine apple, Clogge, and Cone. […] The whole Cone or apple being boiled with freſh Horehound, ſaith Galen, and afterwards boyled againe with a little hony till the decoction be come to the thicknes of hony, maketh an excellent medicine for the clenſing of the chest and lungs.",
+              "The fruite or Apples of Palme-trees (eſpecially ſuch as grow in ſalt grounds neare the Sea ſides, as in Cyrene of Affrica, and Indea, and not in Egypt, Cyprus, Syria, Helvetia, and Aſsiria do fatten and feed Hogges.",
+              "In Persia there grows a deadly tree, whose Apples are Poison, and present death.",
+              "The fly injects her juices into the oak-leaf, to raise an apple for hatching her young.",
+              "It [Otaheite] is remarkable for producing great quantities of that delicious fruit we called apples, which are found in none of the others, except Eimeo.",
+              "It is generally thought, that the curled topped potatoe proceeds from a neglect of raising fresh sorts from the apple or [potato-]seed.",
+              "Hippomane mancinella. (Manchineel-tree.) Dr. Peysonnel relates that a soldier, who was a slave with the Turks, eat some of the apples of this tree, and was soon seized with a swelling and pain of the abdomen.",
+              "One kind of apple or gall, inhabited only by one grub, is hard and woody on the outside, resembling a little wooden ball, of a yellowish color, but internally it is of a soft, spongy texture.",
+              "The cross-bill will have seeds from the apple, or cone of the fir—the green-finch, seeds from the uplands, or door of barn, or rick-yard.",
+              "The \\"apple\\" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
+            ],
           },
           {
             "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
+            "examples": [
+              "[…] shrugging up her Shoulders, to shew the tempting Apples of her white Breasts, Then suddainly lets them sink again, to hide them, blushing, as if this had been done by chance.",
+              "[…] count-palatine of the Rhine, who shall carry the globe or imperial apple; and, on his left, the marquis of Brandenburg carrying the scepter.",
+              "The arms of Upland were a \\"golden apple,\\" or globe, surrounded with a belt, in allusion to the monarchy.",
+              "Andy picked up his two grenades and followed the line into the pits. The apples felt strangely heavy in his hands, and when he looked at them one was as ugly and lethal-looking as the other.",
+              "A peasant blouse that showed the tops of those lovely little apples.",
+              "Contrary to Henricus Martellus, Behaim included the tropics [on his globe...]. Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
+            ],
           },
           {
             "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit. [from 11th c.]",
+            "examples": [
+              "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
+              "Sharon you've got a husband; And a family and a farm; I've got the apple of temptation; And a diamond snake around my arm",
+              "Woman ate the apple, and discovered sex, and lost all shame, and lift up her fig—leaf, and she must suffer the pains of hell. Monthly.",
+            ],
           },
           {
             "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree. [from 15th c.]",
+            "examples": [
+              "If the grafted portion of an Apple or other tree were examined after one hundred years, the old cut surfaces would still be present, for mature or ripened wood, being dead, never unites.",
+              "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
+              "Used to be apple orchards, used to be the river and irrigation ditches that watered the apples, used to be mining towns.",
+              "Other fruit trees, like apples, need well-drained soil.",
+            ],
           },
           {
             "description": "The wood of the apple tree. [from 19th c.]",
+            "examples": [],
           },
           {
             "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs. [from 20th c.]",
+            "examples": [],
           },
           {
             "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+            "examples": [
+              "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
+              "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
+            ],
           },
           {
             "description": "(ice hockey, slang) An assist.",
+            "examples": [],
           },
           {
             "description": "(slang) A CB radio enthusiast.",
+            "examples": [
+              "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
+            ],
           },
         ],
         "partOfSpeech": "noun",
@@ -63,9 +110,21 @@ exports[`parses a page of apple 1`] = `
         "definitions": [
           {
             "description": "(transitive, intransitive) To make or become apple-like.",
+            "examples": [
+              "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
+              "He glanced at me, his cheeks appled in the impish grin I was learning to recognise as the clever under-side of his broad and gentle smile.",
+              "A large smile appled his full cheeks as the four sprytes eagerly served themselves from the seeds and thinly sliced fruits.",
+              "She smiled, and her cheeks appled up and her teeth were big and flat and her mouth was wide and spacious like an open invitation.",
+            ],
           },
           {
             "description": "(obsolete) To form buds, bulbs, or fruit.",
+            "examples": [
+              "Either they floure, or they apple or els be ready to bring forth fruit.",
+              "You may now sow upon moderate hot-beds, a few of the small Salad feeds, such as White Mustard, Rape, Cresses, and Cabbage Lettuces, and you may also sow upon other hot-beds, not to be drawn until they are pretty large and well appled, Radishes and Turnips, observing to sow them very thin, that the plants may have room to swell and grow;",
+              "The cabbage turnep is of two kinds; one apples above ground, and the other in it.",
+              "Other cultivators, however, advise \\"that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
+            ],
           },
         ],
         "partOfSpeech": "verb",
@@ -95,45 +154,68 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(uncountable) A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
+            "examples": [],
           },
           {
             "description": "(countable) An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
+            "examples": [
+              "We toted in the wood and got the fire going nice and comfortable. Lord James still set in one of the chairs and Applegate had cabbaged the other and was hugging the stove.",
+            ],
           },
           {
             "description": "(countable) The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
+            "examples": [
+              "Efforts to fight the fires in New South Wales and Victoria were hampered as large fires converged and created their own violent weather systems. The fire created dry lightning storms so severe that planes had to be grounded.",
+            ],
           },
           {
             "description": "(uncountable, alchemy, philosophy) The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
+            "examples": [],
           },
           {
             "description": "(countable, Britain) A heater or stove used in place of a real fire (such as an electric fire).",
+            "examples": [],
           },
           {
             "description": "(countable) The elements necessary to start a fire.",
+            "examples": [],
           },
           {
             "description": "(uncountable) The bullets or other projectiles fired from a gun or other ranged weapon.",
+            "examples": [],
           },
           {
             "description": "(countable) A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
+            "examples": [],
           },
           {
             "description": "(astronautics) An instance of firing one or more rocket engines.",
+            "examples": [],
           },
           {
             "description": "Strength of passion, whether love or hate.",
+            "examples": [],
           },
           {
             "description": "Liveliness of imagination or fancy; intellectual and moral enthusiasm.",
+            "examples": [
+              "And bless their critic with a poet's fire.",
+            ],
           },
           {
             "description": "Splendour; brilliancy; lustre; hence, a star.",
+            "examples": [
+              "Stars, hide your fires.",
+              "As in a zodiac representing the heavenly fires.",
+            ],
           },
           {
             "description": "A severe trial; anything inflaming or provoking.",
+            "examples": [],
           },
           {
             "description": "Red coloration in a piece of opal.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -162,63 +244,104 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(transitive) To set (something, often a building) on fire.",
+            "examples": [
+              "[\\"]Then I slipped up again with a box of matches, fired my heap of paper and rubbish, put the chairs and bedding thereby, led the gas to the affair, by means of an india-rubber tube, and waving a farewell to the room left it for the last time.\\" / \\"You fired the house!\\" exclaimed Kemp. / \\"Fired the house. It was the only way to cover my trail – and no doubt it was insured.[\\"]",
+              "That lamp was the mummy of a woman tied to a stout stake let into the rock, and he had fired her hair.",
+              "It was long a question of debate, whether the burning of the South Side ghetto was accidental, or whether it was done by the Mercenaries; but it is definitely settled now that the ghetto was fired by the Mercenaries under orders from their chiefs.",
+            ],
           },
           {
             "description": "(transitive) To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
+            "examples": [],
           },
           {
             "description": "(transitive) To drive away by setting a fire.",
+            "examples": [
+              "Till my bad angel fire my good one out.",
+            ],
           },
           {
             "description": "(transitive) To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
+            "examples": [
+              "The first, obvious choice was hysterical and fantastic Blanche – had there not been her timidity, her fear of being ‘fired’ […].",
+            ],
           },
           {
             "description": "(transitive, by extension) To terminate a contract with a client; to drop a client.",
+            "examples": [
+              "Don't be hesitant to fire a client - cull out the deadwood. If a client doesn't meet the above criteria, you are better off without him. You don't do your best work for a client you'd rather not have.",
+              "Maintaining a collegial attitude even when doing the more difficult business work, like firing a client, is another part. If you are struggling through the relationship, the client might be struggling as well, so firing them may be mutually beneficial, and you should try and do it on the best of terms.",
+            ],
           },
           {
             "description": "(transitive) To shoot (a gun, rocket/missile, or analogous device).",
+            "examples": [],
           },
           {
             "description": "(intransitive) To shoot a gun, cannon, or similar weapon.",
+            "examples": [],
           },
           {
             "description": "(astronautics) To operate a rocket engine to produce thrust.",
+            "examples": [],
           },
           {
             "description": "(transitive, mining) To set off an explosive in a mine.",
+            "examples": [
+              "\`Now are you both ready?' I said, as people do when they are going to fire a mine.",
+            ],
           },
           {
             "description": "(transitive, sports) To shoot; to attempt to score a goal.",
+            "examples": [
+              "Andrey Arshavin equalised with a superb volley into the corner before Nicklas Bendtner coolly fired Arsenal in front.",
+            ],
           },
           {
             "description": "(intransitive, physiology) To cause an action potential in a cell.",
+            "examples": [],
           },
           {
             "description": "(transitive) To forcibly direct (something).",
+            "examples": [],
           },
           {
             "description": "(transitive, intransitive, computer sciences, software engineering) To initiate an event (by means of an event handler).",
+            "examples": [],
           },
           {
             "description": "(transitive) To inflame; to irritate, as the passions.",
+            "examples": [],
           },
           {
             "description": "(intransitive, dated) To be irritated or inflamed with passion.",
+            "examples": [
+              "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — \\"That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
+            ],
           },
           {
             "description": "To animate; to give life or spirit to.",
+            "examples": [],
           },
           {
             "description": "To feed or serve the fire of.",
+            "examples": [
+              "We left with the \\"Blue Train\\", dead on time. This time I fired all the way. […] The next day took me home again on No. E.16 with Henri Dutertre. I fired from Paris to Calais.",
+            ],
           },
           {
             "description": "(transitive) To light up as if by fire; to illuminate.",
+            "examples": [
+              "[The sun] fires the proud tops of the eastern pines.",
+            ],
           },
           {
             "description": "(transitive, farriery) To cauterize.",
+            "examples": [],
           },
           {
             "description": "(intransitive, dated) To catch fire; to be kindled.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -239,6 +362,7 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(slang) Amazing; excellent.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "adjective",
@@ -276,57 +400,100 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "(transitive or intransitive) To look at and interpret letters or other information that is written.",
+            "examples": [
+              "During the whole time of his abode in the university he generally spent thirteen hours of the day in study; by which assiduity besides an exact dispatch of the whole course of philosophy, he read over in a manner all classic authors that are extant […]",
+              "She reads Playgirl magazine, goes to a male-strip joint and then complains about sexual harassment on the job.",
+              "On this occasion he was carrying in his right hand a copy of the English-language China News, an odd touch because the President did not read English.",
+            ],
           },
           {
             "description": "(transitive or intransitive) To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object)",
+            "examples": [
+              "In the old days, to my commonplace and unobserving mind, he gave no evidences of genius whatsoever. He never read me any of his manuscripts, […], and therefore my lack of detection of his promise may in some degree be pardoned.",
+              "He read the letter aloud. Sophia listened with the studied air of one for whom, even in these days, a title possessed some surreptitious allurement. […]",
+            ],
           },
           {
             "description": "(transitive) To read work(s) written by (a named author).",
+            "examples": [],
           },
           {
             "description": "(transitive) To interpret, or infer a meaning, significance, thought, intention, etc., from.",
+            "examples": [],
           },
           {
             "description": "To consist of certain text.",
+            "examples": [],
           },
           {
             "description": "(ergative) Of text, etc., to be interpreted or read in a particular way.",
+            "examples": [],
           },
           {
             "description": "(transitive) To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
+            "examples": [
+              "In Livy, it is nearly certain that for Pylleon we should read Pteleon, as this place is mentioned in connection with Antron.",
+            ],
           },
           {
             "description": "(informal, usually ironic) Used after a euphemism to introduce the intended, more blunt meaning of a term.",
+            "examples": [
+              "Eliminate illogical (read: stupid) answer choices.",
+            ],
           },
           {
             "description": "(transitive, telecommunications) To be able to hear what another person is saying over a radio connection.",
+            "examples": [
+              "Hello, HAL. Do you read me, HAL?",
+            ],
           },
           {
             "description": "(transitive, rail transport) To observe and comprehend (a displayed signal).",
+            "examples": [],
           },
           {
             "description": "(transitive, Commonwealth, except Scotland) To make a special study of, as by perusing textbooks.",
+            "examples": [
+              "Crabbe wanted him to go to England, to read for a degree there.",
+            ],
           },
           {
             "description": "(computing, transitive) To fetch data from (a storage medium, etc.).",
+            "examples": [],
           },
           {
             "description": "(transitive, LGBT) To recognise (someone) as being transgender.",
+            "examples": [],
           },
           {
             "description": "(at first especially in the black LGBT community) To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
+            "examples": [
+              "Snapping, we are told, comes from reading, or exposing hidden flaws in a person's life, and out of reading comes shade […]",
+              "CB [a black gay person being quoted]: \\"So, one time I read him and we were standing downstairs at the front desk in the dorm and I read him and there was this little bell […] .\\" In the first example, the interviewee [CB] used snapping to read his white friend in a playful way, […] .",
+              "[One] assumes that such language contests are racially motivated—black folks talking back to white folks. However, the ball world makes it clear that blacks can read each other too.",
+            ],
           },
           {
             "description": "(go) To imagine sequences of potential moves and responses without actually placing stones.",
+            "examples": [],
           },
           {
             "description": "(obsolete) To think, believe; to consider (that).",
+            "examples": [
+              "But now, faire Ladie, comfort to you make, / And read […] / That short reuenge the man may ouertake […]",
+            ],
           },
           {
             "description": "(obsolete) To advise; to counsel. See rede.",
+            "examples": [
+              "This is the wandring wood, this Errours den,A monster vile, whom God and man does hate:Therefore I read beware.",
+            ],
           },
           {
             "description": "(obsolete) To tell; to declare; to recite.",
+            "examples": [
+              "But read how art thou named, and of what kin.",
+            ],
           },
         ],
         "partOfSpeech": "verb",
@@ -341,18 +508,31 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "A reading or an act of reading, especially of an actor's part of a play or a piece of stored data.",
+            "examples": [
+              "One newswoman here lets magazines for a penny a read.",
+              "And when he finishes supper / Planning to have a read at the evening paper / It's Put a screw in this wall— / He has no time at all […]",
+              "In other words, the system can do 1200 reads per second with no writes, the average write is twice as slow as the average read, and the relationship is linear.",
+            ],
           },
           {
             "description": "(in combination) Something to be read; a written work.",
+            "examples": [],
           },
           {
             "description": "A person's interpretation or impression of something.",
+            "examples": [],
           },
           {
             "description": "(at first especially in the black LGBT community) An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
+            "examples": [
+              "[As] Corey points out, \\"if you and I are both black queens then we can't call each other black queens because that's not a read. That's a [fact].\\"",
+              "Like most African-American women, Pearlie Mae uses snapping in many of the same ways that black gay men use it: to accentuate a read.",
+              "I learned that it was acceptable to be witty, especially if you were one of the wearblackallthetime, deconstructivist, radical, feministbitchydiva girls who could give a harsh read (i.e., critique) or throw shade […] .",
+            ],
           },
           {
             "description": "(biochemistry) The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -368,6 +548,7 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "inflection of read:",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -397,24 +578,38 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "Healthy.",
+            "examples": [
+              "on the 29th of September 1840, in consideration that the plaintiff, at the request of the defendant, had bought of the defendant a certain horse, at a certain price, to wit, 30l., the defendant promised plaintiff that the horse did not exceed five years off, and that it was sound in wind and limb, perfect in vision, and free from vice; […]",
+            ],
           },
           {
             "description": "Complete, solid, or secure.",
+            "examples": [
+              "The brasswork here, how rich it is in beams, And how, besides, it makes the whole house sound.",
+              "Refurbishing Okehampton station, kept basically sound under ownership by Devon Council, remains a work in progress and scheduled for completion next spring.",
+            ],
           },
           {
             "description": "(mathematics, logic) Having the property of soundness.",
+            "examples": [
+              "With fresh material, taxonomic conclusions are leavened by recognition that the material examined reflects the site it occupied; a herbarium packet gives one only a small fraction of the data desirable for sound conclusions. Herbarium material does not, indeed, allow one to extrapolate safely: what you see is what you get […]",
+            ],
           },
           {
             "description": "(Britain, Ireland, slang) Good; acceptable; decent.",
+            "examples": [],
           },
           {
             "description": "(of sleep) Quiet and deep.",
+            "examples": [],
           },
           {
             "description": "Heavy; laid on with force.",
+            "examples": [],
           },
           {
             "description": "Founded in law; legal; valid; not defective.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "adjective",
@@ -433,6 +628,9 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "Soundly.",
+            "examples": [
+              "So ſound he ſlept, that nought mought him awake.",
+            ],
           },
         ],
         "partOfSpeech": "adverb",
@@ -442,6 +640,7 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(Britain, Ireland, slang) Yes; used to show agreement or understanding, generally without much enthusiasm.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "interjection",
@@ -466,21 +665,36 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "A sensation perceived by the ear caused by the vibration of air or some other medium.",
+            "examples": [
+              "The warlike sound Of trumpets loud and clarions.",
+            ],
           },
           {
             "description": "A vibration capable of causing such sensations.",
+            "examples": [
+              "In trumpets for assisting the hearing, all reverbation of the trumpet must be avoided. It must be made thick, of the least elastic materials, and covered with cloth externally. For all reverbation lasts for a short time, and produces new sounds which mix with those which are coming in.",
+              "It was April 22, 1831, and a young man was walking down Whitehall in the direction of Parliament Street. […]. He halted opposite the Privy Gardens, and, with his face turned skywards, listened until the sound of the Tower guns smote again on the ear and dispelled his doubts.",
+            ],
           },
           {
             "description": "(music) A distinctive style and sonority of a particular musician, orchestra, &.",
+            "examples": [
+              "He looks like he's got it, maybe. Listen to those kids!There's no maybe about it. That's it, that's the sound.",
+            ],
           },
           {
             "description": "Noise without meaning; empty noise.",
+            "examples": [
+              "For let us conſider this Prepoſition as to its meaning, (for it is the ſence, and not ſound, that is and muſt be the Principle or common Notion) […]",
+            ],
           },
           {
             "description": "Earshot, distance within which a certain noise may be heard.",
+            "examples": [],
           },
           {
             "description": "(phonetics) A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -503,24 +717,37 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(intransitive) To produce a sound.",
+            "examples": [],
           },
           {
             "description": "(copulative) To convey an impression by one's sound.",
+            "examples": [
+              "How silver-sweet sound lovers' tongues!",
+            ],
           },
           {
             "description": "(intransitive) To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
+            "examples": [
+              "For from you ſounded out the worde of the Lord, not in Macedonia & in Achaia onely: but your faith alſo which is towarde God, ſpred abroade in all quarters, that we nede not to ſpeake any thing.",
+            ],
           },
           {
             "description": "(intransitive, obsolete) To resound.",
+            "examples": [],
           },
           {
             "description": "(intransitive, law, often with in) To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
+            "examples": [
+              "[…] there can be no doubt that claims brought pursuant to § 1983 sound in tort.",
+            ],
           },
           {
             "description": "(transitive) To cause to produce a sound.",
+            "examples": [],
           },
           {
             "description": "(transitive, phonetics, of a vowel or consonant) To pronounce.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -541,9 +768,11 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(geography) A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
+            "examples": [],
           },
           {
             "description": "The air bladder of a fish.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -572,15 +801,24 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(intransitive) Dive downwards, used of a whale.",
+            "examples": [],
           },
           {
             "description": "To ascertain, or try to ascertain, the thoughts, motives, and purposes of (a person); to examine; to try; to test; to probe.",
+            "examples": [
+              "Tell me moreouer, haſt thou ſounded him,If he appeale the Duke on ancient malice,Or worthily as a good ſubiect ſhouldOn ſome knowne ground of treacherie in him.",
+              "I was in Jeſt: And by that offer meant to ſound your breaſt.",
+            ],
           },
           {
             "description": "Test; ascertain the depth of water with a sounding line or other device.",
+            "examples": [
+              "As when the Sea-man […] All fearefull foldes his ſailes, and ſounds the maine,Lifting his prayers to the heauens for aid,Againſt the terrour of the winds and waues.",
+            ],
           },
           {
             "description": "(medicine) To examine with the instrument called a sound or sonde, or by auscultation or percussion.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -595,6 +833,7 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "A long, thin probe for sounding or dilating body cavities or canals such as the urethra; a sonde.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
