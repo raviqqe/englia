@@ -274,7 +274,7 @@ const getExamples = (node: ChildNode): string[] => {
     return [];
   }
 
-  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+  const element = parseUntil({ end: null, start: node.firstChild }, (node) =>
     hasTag(node, "ul")
   );
 
