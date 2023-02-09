@@ -3,6 +3,12 @@
 exports[`parses a page of apple 1`] = `
 [
   {
+    "attributes": [
+      {
+        "name": "plural",
+        "value": "apples",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -60,6 +66,16 @@ exports[`parses a page of apple 1`] = `
 exports[`parses a page of fire 1`] = `
 [
   {
+    "attributes": [
+      {
+        "name": "countable and uncountable",
+        "value": null,
+      },
+      {
+        "name": "plural",
+        "value": "fires",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -113,6 +129,20 @@ exports[`parses a page of fire 1`] = `
     "word": "fire",
   },
   {
+    "attributes": [
+      {
+        "name": "third-person singular simple present",
+        "value": "fires",
+      },
+      {
+        "name": "present participle",
+        "value": "firing",
+      },
+      {
+        "name": "simple past and past participle",
+        "value": "fired",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -184,6 +214,12 @@ exports[`parses a page of fire 1`] = `
     "word": "fire",
   },
   {
+    "attributes": [
+      {
+        "name": "not comparable",
+        "value": null,
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -203,6 +239,28 @@ exports[`parses a page of fire 1`] = `
 exports[`parses a page of read 1`] = `
 [
   {
+    "attributes": [
+      {
+        "name": "third-person singular simple present",
+        "value": "reads",
+      },
+      {
+        "name": "present participle",
+        "value": "reading",
+      },
+      {
+        "name": "simple past",
+        "value": "read",
+      },
+      {
+        "name": "past participle",
+        "value": "read",
+      },
+      {
+        "name": "or",
+        "value": "( archaic, dialectal ) readen",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -288,6 +346,7 @@ exports[`parses a page of read 1`] = `
     "word": "read",
   },
   {
+    "attributes": [],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -307,6 +366,16 @@ exports[`parses a page of read 1`] = `
 exports[`parses a page of sound 1`] = `
 [
   {
+    "attributes": [
+      {
+        "name": "comparative",
+        "value": "sounder",
+      },
+      {
+        "name": "superlative",
+        "value": "soundest",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -355,6 +424,16 @@ exports[`parses a page of sound 1`] = `
     "word": "sound",
   },
   {
+    "attributes": [
+      {
+        "name": "countable and uncountable",
+        "value": null,
+      },
+      {
+        "name": "plural",
+        "value": "sounds",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -410,6 +489,12 @@ exports[`parses a page of sound 1`] = `
     "word": "sound",
   },
   {
+    "attributes": [
+      {
+        "name": "plural",
+        "value": "sounds",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
@@ -427,6 +512,20 @@ exports[`parses a page of sound 1`] = `
     "word": "sound",
   },
   {
+    "attributes": [
+      {
+        "name": "third-person singular simple present",
+        "value": "sounds",
+      },
+      {
+        "name": "present participle",
+        "value": "sounding",
+      },
+      {
+        "name": "simple past and past participle",
+        "value": "sounded",
+      },
+    ],
     "partsOfSpeech": [
       {
         "definitions": [
