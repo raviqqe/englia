@@ -4,6 +4,7 @@ import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
 import {
+  IAttribute,
   IPartOfSpeechDefinition,
   IWordDefinition,
   normalizeText,
@@ -114,29 +115,32 @@ const parseEtymology = (
 
 const getWord = (
   range: IRange
-): { word: string; attributes: string | null } | null => {
+): { word: string; attributes: IAttribute[] } | null => {
   let node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
 
-  if (!node) {
+  if (!node || node.type !== ElementType.Tag || !node.firstChild) {
     return null;
   }
 
-  const wholeText = domutils.textContent(node).trim();
-  node = getWordNode(node);
+  const wordNode = getWordNode(node);
 
-  if (!node) {
-    return null;
-  }
+  return wordNode
+    ? {
+        word: domutils.textContent(node),
+        attributes: parseAttributes({ end: null, start: node.firstChild }),
+      }
+    : null;
+};
 
-  const word = domutils.textContent(node);
-  const attributes = normalizeText(
-    wholeText.replace(new RegExp(`^${word}`), "")
-  );
+const parseAttributes = (range: IRange): IAttribute[] => {
+  return [];
+};
 
-  return { word, attributes: attributes || null };
+const getAttribute = (range: IRange): IAttribute | null => {
+  return null;
 };
 
 const getPronunciation = (range: IRange): string | null => {
