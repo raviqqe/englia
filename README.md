@@ -10,3 +10,23 @@ English dictionary for English learners.
 - [Vercel](https://vercel.com/raviqqe/dictionary)
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
 - [PWABuilder](https://www.pwabuilder.com/)
+
+## Manual testing
+
+### Re-subscription in app
+
+1. Sign in.
+1. Subscribe a premium plan.
+1. Cancel a subscription.
+1. See a premium plan cancelled.
+1. Re-subscribe a premium plan.
+1. See a premium plan re-subscribed.
+
+### Re-subscription by Google Play
+
+1. Sign in.
+1. Subscribe a premium plan.
+1. Cancel a subscription.
+1. See a premium plan cancelled.
+1. Re-subscribe a premium plan on Google Play.
+1. See a premium plan re-subscribed.
