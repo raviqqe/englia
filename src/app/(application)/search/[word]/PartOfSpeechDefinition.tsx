@@ -1,10 +1,10 @@
 "use client";
 
-import { IPartOfSpeechDefinition } from "@/domain";
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
+import { IPartOfSpeechDefinition } from "@/domain";
 
 const classes = classNames.bind(styles);
 

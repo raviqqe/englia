@@ -1,7 +1,6 @@
 import styles from "./PartOfSpeech.module.scss";
-import { IPartOfSpeech } from "@/domain";
-import { ExamplesButton } from "./ExamplesButton";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
+import { IPartOfSpeech } from "@/domain";
 
 interface IProps {
   partOfSpeech: IPartOfSpeech;
