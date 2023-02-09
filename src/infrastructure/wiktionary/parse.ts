@@ -263,7 +263,7 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
 
   const description = normalizeText(domutils.textContent(node));
 
-  return description ? { description } : null;
+  return description ? { description, examples: [] } : null;
 };
 
 const segmentRange = (
