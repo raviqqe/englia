@@ -34,6 +34,7 @@ export class BrowserPurchaseController implements IPurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
+    private readonly getToken: (user: IUser) => string | null,
     private readonly internalApiClient: InternalApiClient,
     private readonly purchaseCancellationController: IPurchaseCancellationController,
     private readonly errorReporter: IErrorReporter
@@ -84,11 +85,12 @@ export class BrowserPurchaseController implements IPurchaseController {
 
   public async isSubscriptionPurchasedByUser(user: IUser): Promise<boolean> {
     const purchase = await this.getPurchase();
+    const token = this.getToken(user);
 
     return !!(
       purchase &&
-      user.googlePlayPurchaseToken &&
-      (await this.getPurchase())?.purchaseToken === user.googlePlayPurchaseToken
+      token &&
+      (await this.getPurchase())?.purchaseToken === token
     );
   }
 
