@@ -19,7 +19,7 @@ import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
 import { ISavedWord } from "@/domain/saved-word";
 
-const batchSize = 10;
+const batchSize = 50;
 
 interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
   time: Timestamp;
