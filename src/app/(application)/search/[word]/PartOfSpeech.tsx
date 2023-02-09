@@ -1,5 +1,7 @@
 import styles from "./PartOfSpeech.module.scss";
 import { IPartOfSpeech } from "@/domain";
+import { ExamplesButton } from "./ExamplesButton";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 
 interface IProps {
   partOfSpeech: IPartOfSpeech;
@@ -33,16 +35,9 @@ export const PartOfSpeech = ({
       )}
     </div>
     <ol className={styles.definitionList}>
-      {definitions.map(({ description, examples }) => (
-        <li key={description}>
-          {description}
-          {rich && examples.length && (
-            <ul className={styles.examples}>
-              {examples.map((example) => (
-                <li>{example}</li>
-              ))}
-            </ul>
-          )}
+      {definitions.map((definition) => (
+        <li key={definition.description}>
+          <PartOfSpeechDefinition definition={definition} rich={rich} />
         </li>
       ))}
     </ol>

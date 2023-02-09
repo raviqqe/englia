@@ -1,0 +1,19 @@
+.container {
+  font-size: 0.9em;
+  background: inherit;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.icon {
+  --base-translate: translateY(0.25em);
+  font-size: 1.2em;
+  transition: all 0.2s;
+  transform: var(--base-translate) rotate(180deg);
+  margin-right: 0.15em;
+
+  &.on {
+    transform: var(--base-translate) rotate(0deg);
+  }
+}
