@@ -27,16 +27,24 @@ export const WordDefinition = ({
       {definition.partsOfSpeech.map(
         ({ attributes, partOfSpeech, definitions }) => (
           <li className={styles.meaning} key={partOfSpeech}>
-            <span>
+            <div>
               <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
-              {rich &&
-                attributes.map((attribute) => (
-                  <span className={styles.attribute} key={attribute.name}>
-                    <i>{attribute.name}</i>
-                    {attribute.value && ": " + attribute.value}
-                  </span>
-                ))}
-            </span>
+              {rich && (
+                <p className={styles.attributes}>
+                  {attributes.map((attribute, index) => (
+                    <span key={attribute.name}>
+                      <i>{attribute.name}</i>{" "}
+                      {attribute.value && (
+                        <span className={styles.attributeValue}>
+                          {attribute.value}
+                        </span>
+                      )}
+                      {index !== attributes.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
             <ol className={styles.definitionList}>
               {definitions.map((definition) => (
                 <li key={definition.description}>{definition.description}</li>
