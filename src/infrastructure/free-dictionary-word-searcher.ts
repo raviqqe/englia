@@ -27,6 +27,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
       ? ((await response.json()) as IFreeDictionaryApiWord[]).map(
           (definition) => ({
             partsOfSpeech: definition.meanings.map((meaning) => ({
+              attributes: [],
               definitions: meaning.definitions.map((definition) => ({
                 description: definition.definition,
               })),

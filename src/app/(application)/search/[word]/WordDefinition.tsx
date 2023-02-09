@@ -4,10 +4,15 @@ import { IWordDefinition } from "@/domain";
 
 interface IProps {
   definition: IWordDefinition;
+  rich?: boolean;
   index?: number;
 }
 
-export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
+export const WordDefinition = ({
+  definition,
+  rich,
+  index,
+}: IProps): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.wordContainer}>
       <h1 className={styles.word}>
@@ -19,16 +24,35 @@ export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
       )}
     </div>
     <ul className={styles.meaningList}>
-      {definition.partsOfSpeech.map(({ partOfSpeech, definitions }) => (
-        <li className={styles.meaning} key={partOfSpeech}>
-          <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
-          <ol className={styles.definitionList}>
-            {definitions.map((definition) => (
-              <li key={definition.description}>{definition.description}</li>
-            ))}
-          </ol>
-        </li>
-      ))}
+      {definition.partsOfSpeech.map(
+        ({ attributes, partOfSpeech, definitions }) => (
+          <li className={styles.meaning} key={partOfSpeech}>
+            <div>
+              <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
+              {rich && (
+                <p className={styles.attributes}>
+                  {attributes.map((attribute, index) => (
+                    <span key={attribute.name}>
+                      <i>{attribute.name}</i>{" "}
+                      {attribute.value && (
+                        <span className={styles.attributeValue}>
+                          {attribute.value}
+                        </span>
+                      )}
+                      {index !== attributes.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+            <ol className={styles.definitionList}>
+              {definitions.map((definition) => (
+                <li key={definition.description}>{definition.description}</li>
+              ))}
+            </ol>
+          </li>
+        )
+      )}
     </ul>
   </div>
 );

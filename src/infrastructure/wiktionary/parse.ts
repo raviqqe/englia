@@ -4,6 +4,7 @@ import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
 import {
+  IAttribute,
   IPartOfSpeechDefinition,
   IWordDefinition,
   normalizeText,
@@ -94,13 +95,15 @@ const parseEtymology = (
   return {
     partsOfSpeech: compact(
       parsePartsOfSpeech(range).map((range) => {
+        const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
         const definitions = compact(
           parseDefinitions(range).map((node) => getDefinition(node))
         );
 
-        return partOfSpeech && definitions.length
+        return word && partOfSpeech && definitions.length
           ? {
+              attributes: word.attributes,
               definitions,
               partOfSpeech,
             }
@@ -108,23 +111,70 @@ const parseEtymology = (
       })
     ),
     pronunciation: getPronunciation(range) ?? defaultPronunciation,
-    word,
+    word: word.word,
   };
 };
 
-const getWord = (range: IRange): string | null => {
-  let node = parseUntil(
+const getWord = (
+  range: IRange
+): { word: string; attributes: IAttribute[] } | null => {
+  const node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
+
+  if (!node || node.type !== ElementType.Tag || !node.firstChild) {
+    return null;
+  }
+
+  const wordNode = getWordNode(node);
+
+  return wordNode
+    ? {
+        attributes: compact(
+          parseAttributes({ end: null, start: node.firstChild }).map(
+            getAttribute
+          )
+        ),
+        word: domutils.textContent(wordNode),
+      }
+    : null;
+};
+
+const parseAttributes = (range: IRange): IRange[] =>
+  segmentRange(
+    range,
+    (node) =>
+      node.type === ElementType.Text &&
+      ["(", ","].some((character) => node.data.includes(character)) &&
+      node.next &&
+      hasTag(node.next, "i")
+  );
+
+const getAttribute = (range: IRange): IAttribute | null => {
+  let node = parseUntil(range, (node) => hasTag(node, "i"));
 
   if (!node) {
     return null;
   }
 
-  node = getWordNode(node);
+  const name = normalizeText(domutils.textContent(node));
+  node = node.next;
 
-  return node ? domutils.textContent(node) : null;
+  if (!node) {
+    return null;
+  }
+
+  let value = "";
+
+  while (node && node !== range.end) {
+    value += domutils.textContent(node);
+    node = node.next;
+  }
+
+  value = normalizeText(normalizeText(value).replace(/[(),]*$/, ""));
+
+  return { name, value: value || null };
 };
 
 const getPronunciation = (range: IRange): string | null => {

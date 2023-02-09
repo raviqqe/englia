@@ -19,7 +19,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
           <p>Subscription to a premium plan enables:</p>
           <ul>
             <li>Infinite search history</li>
-            <li>Extra word information (in development)</li>
+            <li>Extra word information</li>
           </ul>
           <p>
             Currently, a premium plan is available only through Android apps.
