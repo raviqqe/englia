@@ -33,8 +33,17 @@ export const PartOfSpeech = ({
       )}
     </div>
     <ol className={styles.definitionList}>
-      {definitions.map((definition) => (
-        <li key={definition.description}>{definition.description}</li>
+      {definitions.map(({ description, examples }) => (
+        <li key={description}>
+          {description}
+          {rich && examples.length && (
+            <ul>
+              {examples.map((example) => (
+                <li>{example}</li>
+              ))}
+            </ul>
+          )}
+        </li>
       ))}
     </ol>
   </div>
