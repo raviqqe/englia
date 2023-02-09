@@ -30,6 +30,10 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
       doc(collection(this.firestore, "users"), user.uid)
     );
 
-    return { subscribed: false, ...document.data() };
+    return {
+      subscribed: false,
+      googlePlayPurchaseToken: null,
+      ...document.data(),
+    };
   }
 }

@@ -4,6 +4,7 @@ import {
   authenticationController,
   currentUserRepository,
 } from "@/infrastructure/test";
+import { user } from "@/domain/test";
 
 for (const testCase of [
   {
@@ -32,6 +33,7 @@ for (const testCase of [
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
     currentUserRepository.get.mockResolvedValue({
+      ...user,
       subscribed: testCase.userSubscribed,
     });
 

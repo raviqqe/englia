@@ -6,6 +6,7 @@ import {
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
+import { user } from "@/domain/test";
 
 const buildLister = (searchHistoryLimit: number) =>
   new SearchHistoryLister(
@@ -88,7 +89,10 @@ it("lists infinite words from a remote repository for a subscribed user", async 
   const word = { time: new Date(), word: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
-  currentUserRepository.get.mockResolvedValue({ subscribed: true });
+  currentUserRepository.get.mockResolvedValue({
+    ...user,
+    subscribed: true,
+  });
   remoteSearchHistoryRepository.list.mockImplementation(async function* () {
     while (true) {
       yield [word];
