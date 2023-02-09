@@ -108,11 +108,13 @@ const parseEtymology = (
       })
     ),
     pronunciation: getPronunciation(range) ?? defaultPronunciation,
-    word,
+    ...word,
   };
 };
 
-const getWord = (range: IRange): string | null => {
+const getWord = (
+  range: IRange
+): { word: string; attributes: string | null } | null => {
   let node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
@@ -122,9 +124,19 @@ const getWord = (range: IRange): string | null => {
     return null;
   }
 
+  const wholeText = domutils.textContent(node).trim();
   node = getWordNode(node);
 
-  return node ? domutils.textContent(node) : null;
+  if (!node) {
+    return null;
+  }
+
+  const word = domutils.textContent(node);
+  const attributes = normalizeText(
+    wholeText.replace(new RegExp(`^${word}`), "")
+  );
+
+  return { word, attributes: attributes || null };
 };
 
 const getPronunciation = (range: IRange): string | null => {
