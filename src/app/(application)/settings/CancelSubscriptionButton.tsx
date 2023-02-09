@@ -1,8 +1,8 @@
 "use client";
 
+import { MdOutlineCancel } from "react-icons/md";
 import { Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { MdOutlineCancel } from "react-icons/md";
 
 export const CancelSubscriptionButton = (): JSX.Element => {
   const application = useApplication();
