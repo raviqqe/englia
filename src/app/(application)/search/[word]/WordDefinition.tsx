@@ -4,10 +4,15 @@ import { IWordDefinition } from "@/domain";
 
 interface IProps {
   definition: IWordDefinition;
+  attributesShown: boolean;
   index?: number;
 }
 
-export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
+export const WordDefinition = ({
+  definition,
+  attributesShown,
+  index,
+}: IProps): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.wordContainer}>
       <h1 className={styles.word}>
@@ -19,16 +24,27 @@ export const WordDefinition = ({ definition, index }: IProps): JSX.Element => (
       )}
     </div>
     <ul className={styles.meaningList}>
-      {definition.partsOfSpeech.map(({ partOfSpeech, definitions }) => (
-        <li className={styles.meaning} key={partOfSpeech}>
-          <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
-          <ol className={styles.definitionList}>
-            {definitions.map((definition) => (
-              <li key={definition.description}>{definition.description}</li>
-            ))}
-          </ol>
-        </li>
-      ))}
+      {definition.partsOfSpeech.map(
+        ({ attributes, partOfSpeech, definitions }) => (
+          <li className={styles.meaning} key={partOfSpeech}>
+            <span>
+              <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
+              {attributesShown &&
+                attributes.map((attribute) => (
+                  <span className={styles.attribute}>
+                    <i>{attribute.name}</i>
+                    {attribute.value && ": " + attribute.value}
+                  </span>
+                ))}
+            </span>
+            <ol className={styles.definitionList}>
+              {definitions.map((definition) => (
+                <li key={definition.description}>{definition.description}</li>
+              ))}
+            </ol>
+          </li>
+        )
+      )}
     </ul>
   </div>
 );

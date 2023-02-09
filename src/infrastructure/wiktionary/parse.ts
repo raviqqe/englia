@@ -95,13 +95,15 @@ const parseEtymology = (
   return {
     partsOfSpeech: compact(
       parsePartsOfSpeech(range).map((range) => {
+        const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
         const definitions = compact(
           parseDefinitions(range).map((node) => getDefinition(node))
         );
 
-        return partOfSpeech && definitions.length
+        return word && partOfSpeech && definitions.length
           ? {
+              attributes: word.attributes,
               definitions,
               partOfSpeech,
             }
@@ -109,7 +111,7 @@ const parseEtymology = (
       })
     ),
     pronunciation: getPronunciation(range) ?? defaultPronunciation,
-    ...word,
+    word: word.word,
   };
 };
 
