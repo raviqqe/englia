@@ -129,18 +129,43 @@ const getWord = (
 
   return wordNode
     ? {
-        word: domutils.textContent(node),
-        attributes: parseAttributes({ end: null, start: node.firstChild }),
+        word: domutils.textContent(wordNode),
+        attributes: compact(
+          parseAttributes({ end: null, start: node.firstChild }).map(
+            getAttribute
+          )
+        ),
       }
     : null;
 };
 
-const parseAttributes = (range: IRange): IAttribute[] => {
-  return [];
-};
+const parseAttributes = (range: IRange): IRange[] =>
+  segmentRange(range, (node) => hasTag(node, "i"));
 
 const getAttribute = (range: IRange): IAttribute | null => {
-  return null;
+  let node = parseUntil(range, (node) => hasTag(node, "i"));
+
+  if (!node) {
+    return null;
+  }
+
+  const name = normalizeText(domutils.textContent(node));
+  node = node.next;
+
+  if (!node) {
+    return null;
+  }
+
+  let value = "";
+
+  while (node && node !== range.end) {
+    value += " " + domutils.textContent(node);
+    node = node.next;
+  }
+
+  value = normalizeText(normalizeText(value).replace(/[(),]*$/, ""));
+
+  return { name, value: value || null };
 };
 
 const getPronunciation = (range: IRange): string | null => {
