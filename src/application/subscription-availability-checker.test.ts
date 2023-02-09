@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { it, expect, beforeEach } from "vitest";
 import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
 import { user } from "@/domain/test";
 import {
@@ -7,51 +7,70 @@ import {
   purchaseController,
 } from "@/infrastructure/test";
 
+const token = "foo";
+
+beforeEach(() => {
+  purchaseController.isSubscriptionPurchasedByUser.mockImplementation(
+    async (user) => user.googlePlayPurchaseToken === token
+  );
+});
+
 for (const testCase of [
   {
     available: false,
     signedIn: false,
     subscriptionAvailable: false,
     subscriptionPurchased: false,
-    userSubscribed: false,
+    user: { ...user, subscribed: false },
   },
   {
     available: false,
     signedIn: true,
     subscriptionAvailable: false,
     subscriptionPurchased: false,
-    userSubscribed: false,
+    user: { ...user, subscribed: false },
   },
   {
     available: false,
     signedIn: true,
     subscriptionAvailable: false,
     subscriptionPurchased: false,
-    userSubscribed: true,
+    user: { ...user, subscribed: true },
   },
   {
     available: true,
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: false,
-    userSubscribed: false,
+    user: { ...user, subscribed: false },
+  },
+  {
+    available: false,
+    signedIn: true,
+    subscriptionAvailable: true,
+    subscriptionPurchased: true,
+    user: { ...user, subscribed: false },
   },
   {
     available: true,
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    userSubscribed: false,
+    user: { ...user, subscribed: false, googlePlayPurchaseToken: token },
+  },
+  {
+    available: false,
+    signedIn: false,
+    subscriptionAvailable: true,
+    subscriptionPurchased: true,
+    user: { ...user, subscribed: true, googlePlayPurchaseToken: token },
   },
 ]) {
   it(`checks if subscription is available: ${JSON.stringify(
     testCase
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
-    currentUserRepository.get.mockResolvedValue({
-      ...user,
-      subscribed: testCase.userSubscribed,
-    });
+    currentUserRepository.get.mockResolvedValue(testCase.user);
     purchaseController.isAvailable.mockResolvedValue(
       testCase.subscriptionAvailable
     );
