@@ -18,8 +18,8 @@ export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
   const [, setSubscribed] = useCookie("subscribed");
 
   useAsync(async () => {
-    if (await value?.subscriptionChecker.check()) {
-      setSubscribed("true");
+    if (value) {
+      setSubscribed((await value.subscriptionChecker.check()).toString());
     }
   }, [value]);
 

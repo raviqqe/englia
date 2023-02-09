@@ -15,12 +15,16 @@
 
   --page-width: 810px;
   --page-padding: 2.5rem 2rem;
+
+  --font-size: 16px;
+  --small-font-size: 0.9rem;
+  --smallest-font-size: 0.8rem;
 }
 
 html {
   color: var(--primary-text-color);
   background: whitesmoke;
-  font-size: 16px;
+  font-size: var(--font-size);
   height: 100dvh;
 }
 
