@@ -1,4 +1,5 @@
 import { isNumber } from "lodash";
+import { PartOfSpeech } from "./PartOfSpeech";
 import styles from "./WordDefinition.module.scss";
 import { IWordDefinition } from "@/domain";
 
@@ -24,35 +25,11 @@ export const WordDefinition = ({
       )}
     </div>
     <ul className={styles.meaningList}>
-      {definition.partsOfSpeech.map(
-        ({ attributes, partOfSpeech, definitions }) => (
-          <li className={styles.meaning} key={partOfSpeech}>
-            <div>
-              <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
-              {rich && (
-                <p className={styles.attributes}>
-                  {attributes.map((attribute, index) => (
-                    <span key={attribute.name}>
-                      <i>{attribute.name}</i>{" "}
-                      {attribute.value && (
-                        <span className={styles.attributeValue}>
-                          {attribute.value}
-                        </span>
-                      )}
-                      {index !== attributes.length - 1 ? ", " : ""}
-                    </span>
-                  ))}
-                </p>
-              )}
-            </div>
-            <ol className={styles.definitionList}>
-              {definitions.map((definition) => (
-                <li key={definition.description}>{definition.description}</li>
-              ))}
-            </ol>
-          </li>
-        )
-      )}
+      {definition.partsOfSpeech.map((partOfSpeech) => (
+        <li key={partOfSpeech.partOfSpeech}>
+          <PartOfSpeech partOfSpeech={partOfSpeech} rich={rich} />
+        </li>
+      ))}
     </ul>
   </div>
 );

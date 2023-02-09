@@ -10,13 +10,11 @@ interface IProps {
 
 export const Loading = forwardRef(
   ({ className }: IProps, ref: Ref<HTMLDivElement>): JSX.Element => (
-    <Message ref={ref}>
-      <div className={classNames(styles.container, className)}>
-        <span className={styles.icon}>
-          <BiLoaderAlt />
-        </span>
-        Loading...
-      </div>
+    <Message className={classNames(styles.container, className)} ref={ref}>
+      <span className={styles.icon}>
+        <BiLoaderAlt />
+      </span>
+      Loading...
     </Message>
   )
 );
