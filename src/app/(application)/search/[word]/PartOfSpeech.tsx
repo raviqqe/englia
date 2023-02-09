@@ -17,9 +17,14 @@ export const PartOfSpeech = ({
         <p className={styles.attributes}>
           {attributes.map((attribute, index) => (
             <span key={attribute.name}>
-              <i>{attribute.name}</i>{" "}
+              <i>{attribute.name}</i>
               {attribute.value && (
-                <span className={styles.attributeValue}>{attribute.value}</span>
+                <>
+                  {" "}
+                  <span className={styles.attributeValue}>
+                    {attribute.value}
+                  </span>
+                </>
               )}
               {index !== attributes.length - 1 ? ", " : null}
             </span>
