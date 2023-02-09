@@ -37,7 +37,7 @@ export const PartOfSpeech = ({
         <li key={description}>
           {description}
           {rich && examples.length && (
-            <ul>
+            <ul className={styles.examples}>
               {examples.map((example) => (
                 <li>{example}</li>
               ))}
