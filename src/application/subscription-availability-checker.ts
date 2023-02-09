@@ -19,7 +19,7 @@ export class SubscriptionAvailabilityChecker {
     return (
       !user.subscribed &&
       (await this.purchaseController.isAvailable()) &&
-      (await this.purchaseController.isSubscriptionPurchased())
+      !(await this.purchaseController.isSubscriptionPurchased())
     );
   }
 }
