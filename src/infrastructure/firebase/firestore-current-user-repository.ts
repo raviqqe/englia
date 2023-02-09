@@ -31,8 +31,8 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
     );
 
     return {
-      subscribed: false,
       googlePlayPurchaseToken: null,
+      subscribed: false,
       ...document.data(),
     };
   }
