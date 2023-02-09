@@ -27,7 +27,7 @@ export const WordDefinition = ({
     <ul className={styles.meaningList}>
       {definition.partsOfSpeech.map((partOfSpeech) => (
         <li key={partOfSpeech.partOfSpeech}>
-          <PartOfSpeech partOfSpeech={partOfSpeech} />
+          <PartOfSpeech partOfSpeech={partOfSpeech} rich={rich} />
         </li>
       ))}
     </ul>
