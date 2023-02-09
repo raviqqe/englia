@@ -14,33 +14,43 @@ exports[`parses a page of apple 1`] = `
         "definitions": [
           {
             "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. [from 9th c.]",
+            "examples": [],
           },
           {
             "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc. [from 9th c.]",
+            "examples": [],
           },
           {
             "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
+            "examples": [],
           },
           {
             "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit. [from 11th c.]",
+            "examples": [],
           },
           {
             "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree. [from 15th c.]",
+            "examples": [],
           },
           {
             "description": "The wood of the apple tree. [from 19th c.]",
+            "examples": [],
           },
           {
             "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs. [from 20th c.]",
+            "examples": [],
           },
           {
             "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+            "examples": [],
           },
           {
             "description": "(ice hockey, slang) An assist.",
+            "examples": [],
           },
           {
             "description": "(slang) A CB radio enthusiast.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -63,9 +73,11 @@ exports[`parses a page of apple 1`] = `
         "definitions": [
           {
             "description": "(transitive, intransitive) To make or become apple-like.",
+            "examples": [],
           },
           {
             "description": "(obsolete) To form buds, bulbs, or fruit.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -95,45 +107,59 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(uncountable) A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
+            "examples": [],
           },
           {
             "description": "(countable) An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
+            "examples": [],
           },
           {
             "description": "(countable) The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
+            "examples": [],
           },
           {
             "description": "(uncountable, alchemy, philosophy) The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
+            "examples": [],
           },
           {
             "description": "(countable, Britain) A heater or stove used in place of a real fire (such as an electric fire).",
+            "examples": [],
           },
           {
             "description": "(countable) The elements necessary to start a fire.",
+            "examples": [],
           },
           {
             "description": "(uncountable) The bullets or other projectiles fired from a gun or other ranged weapon.",
+            "examples": [],
           },
           {
             "description": "(countable) A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
+            "examples": [],
           },
           {
             "description": "(astronautics) An instance of firing one or more rocket engines.",
+            "examples": [],
           },
           {
             "description": "Strength of passion, whether love or hate.",
+            "examples": [],
           },
           {
             "description": "Liveliness of imagination or fancy; intellectual and moral enthusiasm.",
+            "examples": [],
           },
           {
             "description": "Splendour; brilliancy; lustre; hence, a star.",
+            "examples": [],
           },
           {
             "description": "A severe trial; anything inflaming or provoking.",
+            "examples": [],
           },
           {
             "description": "Red coloration in a piece of opal.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -162,63 +188,83 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(transitive) To set (something, often a building) on fire.",
+            "examples": [],
           },
           {
             "description": "(transitive) To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
+            "examples": [],
           },
           {
             "description": "(transitive) To drive away by setting a fire.",
+            "examples": [],
           },
           {
             "description": "(transitive) To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
+            "examples": [],
           },
           {
             "description": "(transitive, by extension) To terminate a contract with a client; to drop a client.",
+            "examples": [],
           },
           {
             "description": "(transitive) To shoot (a gun, rocket/missile, or analogous device).",
+            "examples": [],
           },
           {
             "description": "(intransitive) To shoot a gun, cannon, or similar weapon.",
+            "examples": [],
           },
           {
             "description": "(astronautics) To operate a rocket engine to produce thrust.",
+            "examples": [],
           },
           {
             "description": "(transitive, mining) To set off an explosive in a mine.",
+            "examples": [],
           },
           {
             "description": "(transitive, sports) To shoot; to attempt to score a goal.",
+            "examples": [],
           },
           {
             "description": "(intransitive, physiology) To cause an action potential in a cell.",
+            "examples": [],
           },
           {
             "description": "(transitive) To forcibly direct (something).",
+            "examples": [],
           },
           {
             "description": "(transitive, intransitive, computer sciences, software engineering) To initiate an event (by means of an event handler).",
+            "examples": [],
           },
           {
             "description": "(transitive) To inflame; to irritate, as the passions.",
+            "examples": [],
           },
           {
             "description": "(intransitive, dated) To be irritated or inflamed with passion.",
+            "examples": [],
           },
           {
             "description": "To animate; to give life or spirit to.",
+            "examples": [],
           },
           {
             "description": "To feed or serve the fire of.",
+            "examples": [],
           },
           {
             "description": "(transitive) To light up as if by fire; to illuminate.",
+            "examples": [],
           },
           {
             "description": "(transitive, farriery) To cauterize.",
+            "examples": [],
           },
           {
             "description": "(intransitive, dated) To catch fire; to be kindled.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -239,6 +285,7 @@ exports[`parses a page of fire 1`] = `
         "definitions": [
           {
             "description": "(slang) Amazing; excellent.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "adjective",
@@ -276,57 +323,75 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "(transitive or intransitive) To look at and interpret letters or other information that is written.",
+            "examples": [],
           },
           {
             "description": "(transitive or intransitive) To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object)",
+            "examples": [],
           },
           {
             "description": "(transitive) To read work(s) written by (a named author).",
+            "examples": [],
           },
           {
             "description": "(transitive) To interpret, or infer a meaning, significance, thought, intention, etc., from.",
+            "examples": [],
           },
           {
             "description": "To consist of certain text.",
+            "examples": [],
           },
           {
             "description": "(ergative) Of text, etc., to be interpreted or read in a particular way.",
+            "examples": [],
           },
           {
             "description": "(transitive) To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
+            "examples": [],
           },
           {
             "description": "(informal, usually ironic) Used after a euphemism to introduce the intended, more blunt meaning of a term.",
+            "examples": [],
           },
           {
             "description": "(transitive, telecommunications) To be able to hear what another person is saying over a radio connection.",
+            "examples": [],
           },
           {
             "description": "(transitive, rail transport) To observe and comprehend (a displayed signal).",
+            "examples": [],
           },
           {
             "description": "(transitive, Commonwealth, except Scotland) To make a special study of, as by perusing textbooks.",
+            "examples": [],
           },
           {
             "description": "(computing, transitive) To fetch data from (a storage medium, etc.).",
+            "examples": [],
           },
           {
             "description": "(transitive, LGBT) To recognise (someone) as being transgender.",
+            "examples": [],
           },
           {
             "description": "(at first especially in the black LGBT community) To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
+            "examples": [],
           },
           {
             "description": "(go) To imagine sequences of potential moves and responses without actually placing stones.",
+            "examples": [],
           },
           {
             "description": "(obsolete) To think, believe; to consider (that).",
+            "examples": [],
           },
           {
             "description": "(obsolete) To advise; to counsel. See rede.",
+            "examples": [],
           },
           {
             "description": "(obsolete) To tell; to declare; to recite.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -341,18 +406,23 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "A reading or an act of reading, especially of an actor's part of a play or a piece of stored data.",
+            "examples": [],
           },
           {
             "description": "(in combination) Something to be read; a written work.",
+            "examples": [],
           },
           {
             "description": "A person's interpretation or impression of something.",
+            "examples": [],
           },
           {
             "description": "(at first especially in the black LGBT community) An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
+            "examples": [],
           },
           {
             "description": "(biochemistry) The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -368,6 +438,7 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "inflection of read:",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -397,24 +468,31 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "Healthy.",
+            "examples": [],
           },
           {
             "description": "Complete, solid, or secure.",
+            "examples": [],
           },
           {
             "description": "(mathematics, logic) Having the property of soundness.",
+            "examples": [],
           },
           {
             "description": "(Britain, Ireland, slang) Good; acceptable; decent.",
+            "examples": [],
           },
           {
             "description": "(of sleep) Quiet and deep.",
+            "examples": [],
           },
           {
             "description": "Heavy; laid on with force.",
+            "examples": [],
           },
           {
             "description": "Founded in law; legal; valid; not defective.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "adjective",
@@ -433,6 +511,7 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "Soundly.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "adverb",
@@ -442,6 +521,7 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(Britain, Ireland, slang) Yes; used to show agreement or understanding, generally without much enthusiasm.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "interjection",
@@ -466,21 +546,27 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "A sensation perceived by the ear caused by the vibration of air or some other medium.",
+            "examples": [],
           },
           {
             "description": "A vibration capable of causing such sensations.",
+            "examples": [],
           },
           {
             "description": "(music) A distinctive style and sonority of a particular musician, orchestra, &.",
+            "examples": [],
           },
           {
             "description": "Noise without meaning; empty noise.",
+            "examples": [],
           },
           {
             "description": "Earshot, distance within which a certain noise may be heard.",
+            "examples": [],
           },
           {
             "description": "(phonetics) A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -503,24 +589,31 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(intransitive) To produce a sound.",
+            "examples": [],
           },
           {
             "description": "(copulative) To convey an impression by one's sound.",
+            "examples": [],
           },
           {
             "description": "(intransitive) To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
+            "examples": [],
           },
           {
             "description": "(intransitive, obsolete) To resound.",
+            "examples": [],
           },
           {
             "description": "(intransitive, law, often with in) To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
+            "examples": [],
           },
           {
             "description": "(transitive) To cause to produce a sound.",
+            "examples": [],
           },
           {
             "description": "(transitive, phonetics, of a vowel or consonant) To pronounce.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -541,9 +634,11 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(geography) A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
+            "examples": [],
           },
           {
             "description": "The air bladder of a fish.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
@@ -572,15 +667,19 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "(intransitive) Dive downwards, used of a whale.",
+            "examples": [],
           },
           {
             "description": "To ascertain, or try to ascertain, the thoughts, motives, and purposes of (a person); to examine; to try; to test; to probe.",
+            "examples": [],
           },
           {
             "description": "Test; ascertain the depth of water with a sounding line or other device.",
+            "examples": [],
           },
           {
             "description": "(medicine) To examine with the instrument called a sound or sonde, or by auscultation or percussion.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "verb",
@@ -595,6 +694,7 @@ exports[`parses a page of sound 1`] = `
         "definitions": [
           {
             "description": "A long, thin probe for sounding or dilating body cavities or canals such as the urethra; a sonde.",
+            "examples": [],
           },
         ],
         "partOfSpeech": "noun",
