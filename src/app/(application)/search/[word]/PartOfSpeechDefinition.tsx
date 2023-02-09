@@ -21,14 +21,17 @@ export const PartOfSpeechDefinition = ({
 
   return (
     <div>
-      {description} <ExamplesButton on={examplesShown} onClick={toggle} />
-      {rich && examples.length ? (
+      {description}{" "}
+      {examples.length > 0 && (
+        <ExamplesButton on={examplesShown} onClick={toggle} />
+      )}
+      {rich && examples.length > 0 && (
         <ul className={classes("examples", { shown: examplesShown })}>
           {examples.map((example) => (
             <li key={example}>{example}</li>
           ))}
         </ul>
-      ) : null}
+      )}
     </div>
   );
 };
