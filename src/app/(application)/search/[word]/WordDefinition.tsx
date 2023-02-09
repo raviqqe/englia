@@ -4,13 +4,13 @@ import { IWordDefinition } from "@/domain";
 
 interface IProps {
   definition: IWordDefinition;
-  attributesShown: boolean;
+  rich?: boolean;
   index?: number;
 }
 
 export const WordDefinition = ({
   definition,
-  attributesShown,
+  rich,
   index,
 }: IProps): JSX.Element => (
   <div className={styles.container}>
@@ -29,7 +29,7 @@ export const WordDefinition = ({
           <li className={styles.meaning} key={partOfSpeech}>
             <span>
               <h2 className={styles.partOfSpeech}>{partOfSpeech}</h2>
-              {attributesShown &&
+              {rich &&
                 attributes.map((attribute) => (
                   <span className={styles.attribute}>
                     <i>{attribute.name}</i>

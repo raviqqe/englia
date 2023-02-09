@@ -5,9 +5,11 @@ import { initializeServerApplication } from "@/server";
 
 interface IProps {
   word: string;
+  rich?: boolean;
 }
 
 export const WordDefinitionList = async ({
+  rich,
   word,
 }: IProps): Promise<JSX.Element> => {
   const { wordSearcher } = await initializeServerApplication();
@@ -19,6 +21,7 @@ export const WordDefinitionList = async ({
         <>
           {definitions.map((definition, index) => (
             <WordDefinition
+              rich={rich}
               definition={definition}
               index={definitions.length > 1 ? index : undefined}
               key={index}
