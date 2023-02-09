@@ -168,7 +168,7 @@ const getAttribute = (range: IRange): IAttribute | null => {
   let value = "";
 
   while (node && node !== range.end) {
-    value += " " + domutils.textContent(node);
+    value += domutils.textContent(node);
     node = node.next;
   }
 
