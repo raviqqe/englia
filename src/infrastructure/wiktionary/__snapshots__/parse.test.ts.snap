@@ -14,23 +14,45 @@ exports[`parses a page of apple 1`] = `
         "definitions": [
           {
             "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. [from 9th c.]",
-            "examples": [],
+            "examples": [
+              "I prayed pieres to pulle adown an apple.",
+            ],
           },
           {
             "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc. [from 9th c.]",
-            "examples": [],
+            "examples": [
+              "Venemous apples wherwith they poyson theyr arrows.",
+              "In Persia there grows a deadly tree, whose Apples are Poison, and present death.",
+              "The fly injects her juices into the oak-leaf, to raise an apple for hatching her young.",
+              "It is generally thought, that the curled topped potatoe proceeds from a neglect of raising fresh sorts from the apple or [potato-]seed.",
+              "Hippomane mancinella. (Manchineel-tree.) Dr. Peysonnel relates that a soldier, who was a slave with the Turks, eat some of the apples of this tree, and was soon seized with a swelling and pain of the abdomen.",
+              "One kind of apple or gall, inhabited only by one grub, is hard and woody on the outside, resembling a little wooden ball, of a yellowish color, but internally it is of a soft, spongy texture.",
+              "The cross-bill will have seeds from the apple, or cone of the fir—the green-finch, seeds from the uplands, or door of barn, or rick-yard.",
+              "The \\"apple\\" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
+            ],
           },
           {
             "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
-            "examples": [],
+            "examples": [
+              "[…] shrugging up her Shoulders, to shew the tempting Apples of her white Breasts, Then suddainly lets them sink again, to hide them, blushing, as if this had been done by chance.",
+              "[…] count-palatine of the Rhine, who shall carry the globe or imperial apple; and, on his left, the marquis of Brandenburg carrying the scepter.",
+              "The arms of Upland were a \\"golden apple,\\" or globe, surrounded with a belt, in allusion to the monarchy.",
+              "Andy picked up his two grenades and followed the line into the pits. The apples felt strangely heavy in his hands, and when he looked at them one was as ugly and lethal-looking as the other.",
+              "A peasant blouse that showed the tops of those lovely little apples.",
+              "Contrary to Henricus Martellus, Behaim included the tropics [on his globe...]. Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
+            ],
           },
           {
             "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit. [from 11th c.]",
-            "examples": [],
+            "examples": [
+              "Sharon you've got a husband; And a family and a farm; I've got the apple of temptation; And a diamond snake around my arm",
+            ],
           },
           {
             "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree. [from 15th c.]",
-            "examples": [],
+            "examples": [
+              "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
+            ],
           },
           {
             "description": "The wood of the apple tree. [from 19th c.]",
@@ -50,7 +72,9 @@ exports[`parses a page of apple 1`] = `
           },
           {
             "description": "(slang) A CB radio enthusiast.",
-            "examples": [],
+            "examples": [
+              "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
+            ],
           },
         ],
         "partOfSpeech": "noun",
@@ -77,7 +101,10 @@ exports[`parses a page of apple 1`] = `
           },
           {
             "description": "(obsolete) To form buds, bulbs, or fruit.",
-            "examples": [],
+            "examples": [
+              "Either they floure, or they apple or els be ready to bring forth fruit.",
+              "The cabbage turnep is of two kinds; one apples above ground, and the other in it.",
+            ],
           },
         ],
         "partOfSpeech": "verb",
@@ -143,7 +170,9 @@ exports[`parses a page of fire 1`] = `
           },
           {
             "description": "Strength of passion, whether love or hate.",
-            "examples": [],
+            "examples": [
+              "He had fire in his temper.",
+            ],
           },
           {
             "description": "Liveliness of imagination or fancy; intellectual and moral enthusiasm.",
@@ -244,7 +273,9 @@ exports[`parses a page of fire 1`] = `
           },
           {
             "description": "(intransitive, dated) To be irritated or inflamed with passion.",
-            "examples": [],
+            "examples": [
+              "Love had fired my mind.",
+            ],
           },
           {
             "description": "To animate; to give life or spirit to.",
@@ -347,7 +378,9 @@ exports[`parses a page of read 1`] = `
           },
           {
             "description": "(transitive) To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
-            "examples": [],
+            "examples": [
+              "In Livy, it is nearly certain that for Pylleon we should read Pteleon, as this place is mentioned in connection with Antron.",
+            ],
           },
           {
             "description": "(informal, usually ironic) Used after a euphemism to introduce the intended, more blunt meaning of a term.",
@@ -375,7 +408,10 @@ exports[`parses a page of read 1`] = `
           },
           {
             "description": "(at first especially in the black LGBT community) To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
-            "examples": [],
+            "examples": [
+              "Snapping, we are told, comes from reading, or exposing hidden flaws in a person's life, and out of reading comes shade […]",
+              "[One] assumes that such language contests are racially motivated—black folks talking back to white folks. However, the ball world makes it clear that blacks can read each other too.",
+            ],
           },
           {
             "description": "(go) To imagine sequences of potential moves and responses without actually placing stones.",
@@ -387,7 +423,9 @@ exports[`parses a page of read 1`] = `
           },
           {
             "description": "(obsolete) To advise; to counsel. See rede.",
-            "examples": [],
+            "examples": [
+              "Therfore, I read thee, get to Gods word, and thereby trye all doctrine […]",
+            ],
           },
           {
             "description": "(obsolete) To tell; to declare; to recite.",
@@ -406,7 +444,11 @@ exports[`parses a page of read 1`] = `
         "definitions": [
           {
             "description": "A reading or an act of reading, especially of an actor's part of a play or a piece of stored data.",
-            "examples": [],
+            "examples": [
+              "One newswoman here lets magazines for a penny a read.",
+              "And when he finishes supper / Planning to have a read at the evening paper / It's Put a screw in this wall— / He has no time at all […]",
+              "In other words, the system can do 1200 reads per second with no writes, the average write is twice as slow as the average read, and the relationship is linear.",
+            ],
           },
           {
             "description": "(in combination) Something to be read; a written work.",
@@ -418,7 +460,9 @@ exports[`parses a page of read 1`] = `
           },
           {
             "description": "(at first especially in the black LGBT community) An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
-            "examples": [],
+            "examples": [
+              "[As] Corey points out, \\"if you and I are both black queens then we can't call each other black queens because that's not a read. That's a [fact].\\"",
+            ],
           },
           {
             "description": "(biochemistry) The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
@@ -554,7 +598,9 @@ exports[`parses a page of sound 1`] = `
           },
           {
             "description": "(music) A distinctive style and sonority of a particular musician, orchestra, &.",
-            "examples": [],
+            "examples": [
+              "He looks like he's got it, maybe. Listen to those kids!There's no maybe about it. That's it, that's the sound.",
+            ],
           },
           {
             "description": "Noise without meaning; empty noise.",
