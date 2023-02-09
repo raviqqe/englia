@@ -254,11 +254,7 @@ exports[`parses a page of read 1`] = `
       },
       {
         "name": "past participle",
-        "value": "read",
-      },
-      {
-        "name": "or",
-        "value": "( archaic, dialectal ) readen",
+        "value": "read or ( archaic, dialectal ) readen",
       },
     ],
     "partsOfSpeech": [

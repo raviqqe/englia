@@ -140,7 +140,14 @@ const getWord = (
 };
 
 const parseAttributes = (range: IRange): IRange[] =>
-  segmentRange(range, (node) => hasTag(node, "i"));
+  segmentRange(
+    range,
+    (node) =>
+      node.type === ElementType.Text &&
+      ["(", ","].some((character) => node.data.includes(character)) &&
+      node.next &&
+      hasTag(node.next, "i")
+  );
 
 const getAttribute = (range: IRange): IAttribute | null => {
   let node = parseUntil(range, (node) => hasTag(node, "i"));
