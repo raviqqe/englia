@@ -40,5 +40,3 @@ English dictionary for English learners.
 1. Sign in with another account.
 1. See a premium plan cancelled.
 1. See subscription disabled.
-1. Re-subscribe a premium plan.
-1. See a premium plan re-subscribed.
