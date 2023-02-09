@@ -17,7 +17,7 @@ English dictionary for English learners.
 
 1. Sign in.
 1. Subscribe a premium plan.
-1. Cancel a subscription.
+1. Cancel subscription.
 1. See a premium plan cancelled.
 1. Re-subscribe a premium plan.
 1. See a premium plan re-subscribed.
@@ -26,7 +26,19 @@ English dictionary for English learners.
 
 1. Sign in.
 1. Subscribe a premium plan.
-1. Cancel a subscription.
+1. Cancel subscription.
 1. See a premium plan cancelled.
 1. Re-subscribe a premium plan on Google Play.
+1. See a premium plan re-subscribed.
+
+### Subscription reuse prevention
+
+1. Sign in.
+1. Subscribe a premium plan.
+1. Sign out.
+1. See subscription disabled.
+1. Sign in with another account.
+1. See a premium plan cancelled.
+1. See subscription disabled.
+1. Re-subscribe a premium plan.
 1. See a premium plan re-subscribed.
