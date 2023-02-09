@@ -1,3 +1,4 @@
+import { IUser } from "@/domain";
 import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
@@ -81,17 +82,33 @@ export class BrowserPurchaseController implements IPurchaseController {
     await this.purchaseCancellationController.cancel();
   }
 
-  public async isSubscriptionPurchased(): Promise<boolean> {
-    const service = await this.getService();
-    const item = await this.getItem(service);
-    const purchases = await service.listPurchases();
+  public async isSubscriptionPurchasedByUser(user: IUser): Promise<boolean> {
+    const purchase = await this.getPurchase();
 
-    return purchases.some((purchase) => purchase.itemId === item.itemId);
+    return !!(
+      purchase &&
+      user.googlePlayPurchaseToken &&
+      (await this.getPurchase())?.purchaseToken === user.googlePlayPurchaseToken
+    );
+  }
+
+  public async isSubscriptionPurchased(): Promise<boolean> {
+    return !!this.getPurchase();
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async isAvailable(): Promise<boolean> {
     return !!window.getDigitalGoodsService;
+  }
+
+  private async getPurchase(): Promise<IDigitalGoodsPurchase | null> {
+    const service = await this.getService();
+    const item = await this.getItem(service);
+    const purchases = await service.listPurchases();
+
+    return (
+      purchases.find((purchase) => purchase.itemId === item.itemId) ?? null
+    );
   }
 
   private async getItem(
