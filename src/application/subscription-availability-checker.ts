@@ -10,7 +10,7 @@ export class SubscriptionAvailabilityChecker {
   ) {}
 
   public async check(): Promise<boolean> {
-    if (await this.authenticationController.isSignedIn()) {
+    if (!(await this.authenticationController.isSignedIn())) {
       return false;
     }
 
