@@ -1,0 +1,10 @@
+.examples {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.shown {
+  display: flex;
+}

@@ -1,4 +1,5 @@
 import styles from "./PartOfSpeech.module.scss";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 import { IPartOfSpeech } from "@/domain";
 
 interface IProps {
@@ -34,7 +35,9 @@ export const PartOfSpeech = ({
     </div>
     <ol className={styles.definitionList}>
       {definitions.map((definition) => (
-        <li key={definition.description}>{definition.description}</li>
+        <li key={definition.description}>
+          <PartOfSpeechDefinition definition={definition} rich={rich} />
+        </li>
       ))}
     </ol>
   </div>
