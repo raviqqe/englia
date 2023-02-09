@@ -1,5 +1,6 @@
 import { it, expect } from "vitest";
 import { SearchHistoryLister } from "./search-history-lister";
+import { user } from "@/domain/test";
 import {
   authenticationController,
   currentUserRepository,
@@ -88,7 +89,10 @@ it("lists infinite words from a remote repository for a subscribed user", async 
   const word = { time: new Date(), word: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
-  currentUserRepository.get.mockResolvedValue({ subscribed: true });
+  currentUserRepository.get.mockResolvedValue({
+    ...user,
+    subscribed: true,
+  });
   remoteSearchHistoryRepository.list.mockImplementation(async function* () {
     while (true) {
       yield [word];

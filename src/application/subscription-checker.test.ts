@@ -1,5 +1,6 @@
 import { it, expect } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
+import { user } from "@/domain/test";
 import {
   authenticationController,
   currentUserRepository,
@@ -32,6 +33,7 @@ for (const testCase of [
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
     currentUserRepository.get.mockResolvedValue({
+      ...user,
       subscribed: testCase.userSubscribed,
     });
 

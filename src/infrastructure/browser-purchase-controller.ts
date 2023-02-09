@@ -2,6 +2,7 @@ import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPurchaseController } from "./purchase-controller";
+import { IUser } from "@/domain";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -33,6 +34,7 @@ export class BrowserPurchaseController implements IPurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
+    private readonly getToken: (user: IUser) => string | null,
     private readonly internalApiClient: InternalApiClient,
     private readonly purchaseCancellationController: IPurchaseCancellationController,
     private readonly errorReporter: IErrorReporter
@@ -81,17 +83,34 @@ export class BrowserPurchaseController implements IPurchaseController {
     await this.purchaseCancellationController.cancel();
   }
 
-  public async isSubscriptionPurchased(): Promise<boolean> {
-    const service = await this.getService();
-    const item = await this.getItem(service);
-    const purchases = await service.listPurchases();
+  public async isSubscriptionPurchasedByUser(user: IUser): Promise<boolean> {
+    const purchase = await this.getPurchase();
+    const token = this.getToken(user);
 
-    return purchases.some((purchase) => purchase.itemId === item.itemId);
+    return !!(
+      purchase &&
+      token &&
+      (await this.getPurchase())?.purchaseToken === token
+    );
+  }
+
+  public async isSubscriptionPurchased(): Promise<boolean> {
+    return !!(await this.getPurchase());
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async isAvailable(): Promise<boolean> {
     return !!window.getDigitalGoodsService;
+  }
+
+  private async getPurchase(): Promise<IDigitalGoodsPurchase | null> {
+    const service = await this.getService();
+    const item = await this.getItem(service);
+    const purchases = await service.listPurchases();
+
+    return (
+      purchases.find((purchase) => purchase.itemId === item.itemId) ?? null
+    );
   }
 
   private async getItem(
