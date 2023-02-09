@@ -1,8 +1,4 @@
-import * as domain from "@/domain";
-
-export interface IUser extends domain.IUser {
-  googlePlayPurchaseToken: string | null;
-}
+import { IUser } from "@/domain";
 
 export interface IUserRepository {
   get(id: string): Promise<IUser>;
