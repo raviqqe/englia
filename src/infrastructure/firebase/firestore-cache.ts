@@ -1,36 +1,24 @@
-import { FirebaseApp } from "firebase/app";
-import {
-  doc,
-  collection,
-  Firestore,
-  getDoc,
-  getFirestore,
-} from "firebase/firestore";
-import { IUser } from "@/domain";
+import { App } from "firebase-admin/app";
+import { Firestore, getFirestore } from "firebase-admin/firestore";
+import { join } from "path";
 import { ICache } from "../cache";
 
 export class FirestoreCache<T> implements ICache<T> {
   private readonly firestore: Firestore;
 
-  constructor(private readonly collectionPath: string, app: FirebaseApp) {
+  constructor(private readonly collectionPath: string, app: App) {
     this.firestore = getFirestore(app);
   }
 
-  public async get(): Promise<IUser> {
-    const user = this.auth.currentUser;
+  public async get(id: string): Promise<T | null> {
+    const document = await this.firestore
+      .doc(join(this.collectionPath, id))
+      .get();
 
-    if (!user) {
-      throw new Error("User not authenticated");
-    }
+    return (document.data() as T) ?? null;
+  }
 
-    const document = await getDoc(
-      doc(collection(this.firestore, "users"), user.uid)
-    );
-
-    return {
-      googlePlayPurchaseToken: null,
-      subscribed: false,
-      ...document.data(),
-    };
+  public async set(id: string, data: T): Promise<void> {
+    await foo();
   }
 }
