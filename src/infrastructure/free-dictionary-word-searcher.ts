@@ -1,5 +1,5 @@
 import { IWordSearcher } from "./word-searcher";
-import { IWordDefinition } from "@/domain";
+import { IEtymology } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {
@@ -18,7 +18,7 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition[]> {
+  public async search(word: string): Promise<IEtymology[]> {
     const response = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
     );

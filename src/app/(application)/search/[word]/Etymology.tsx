@@ -1,16 +1,16 @@
 import { isNumber } from "lodash";
 import { PartOfSpeech } from "./PartOfSpeech";
-import styles from "./WordDefinition.module.scss";
-import { IWordDefinition } from "@/domain";
+import styles from "./Etymology.module.scss";
+import { IEtymology } from "@/domain";
 
 interface IProps {
-  definition: IWordDefinition;
+  etymology: IEtymology;
   rich?: boolean;
   index?: number;
 }
 
-export const WordDefinition = ({
-  definition,
+export const Etymology = ({
+  etymology: definition,
   rich,
   index,
 }: IProps): JSX.Element => (

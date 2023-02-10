@@ -7,7 +7,7 @@ import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
   IPartOfSpeechDefinition,
-  IWordDefinition,
+  IEtymology,
   normalizeText,
 } from "@/domain";
 
@@ -18,7 +18,7 @@ interface IRange {
   end: ChildNode | null; // exclusive
 }
 
-export const parse = (html: string): IWordDefinition[] => {
+export const parse = (html: string): IEtymology[] => {
   const node = parseDocument(html).firstChild;
 
   if (!isElement(node) || !node.firstChild) {
@@ -78,7 +78,7 @@ const isEtymology = (node: ChildNode) =>
 const parseEtymology = (
   range: IRange,
   defaultPronunciation: string | null
-): IWordDefinition | null => {
+): IEtymology | null => {
   const node = parseUntil(range, (node) => !isEtymology(node));
 
   if (!node) {

@@ -1,6 +1,6 @@
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
-import { IWordDefinition } from "@/domain";
+import { IEtymology } from "@/domain";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
@@ -18,7 +18,7 @@ interface IWiktionaryError {
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition[]> {
+  public async search(word: string): Promise<IEtymology[]> {
     word = word.trim();
 
     if (!word) {

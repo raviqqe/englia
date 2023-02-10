@@ -1,4 +1,4 @@
-import { IWordDefinition } from "@/domain";
+import { IEtymology } from "@/domain";
 import { IWordSearcher, IErrorReporter } from "@/infrastructure";
 
 export class FallbackWordSearcher implements IWordSearcher {
@@ -7,7 +7,7 @@ export class FallbackWordSearcher implements IWordSearcher {
     private readonly errorReporter: IErrorReporter
   ) {}
 
-  public async search(word: string): Promise<IWordDefinition[]> {
+  public async search(word: string): Promise<IEtymology[]> {
     let lastError: unknown = null;
 
     for (const searcher of this.searchers) {
