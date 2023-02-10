@@ -1,7 +1,7 @@
 "use client";
 
-import { ApplicationProvider } from "@/app/hooks";
 import { ReactNode } from "react";
+import { ApplicationProvider } from "@/app/hooks";
 
 interface IProps {
   children: ReactNode;
