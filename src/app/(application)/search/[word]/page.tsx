@@ -1,8 +1,10 @@
 import { cookies } from "next/headers";
 import Image from "next/image";
+import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
 import { WordDefinitionList } from "./WordDefinitionList";
 import styles from "./page.module.scss";
+import { Loading } from "@/app/components";
 
 const iconSize = 512;
 
@@ -22,10 +24,18 @@ export default ({ params: { word } }: IProps): JSX.Element => {
     <main className={styles.container}>
       <SearchBar autoFocus={!word} />
       {word ? (
-        <div className={styles.definition}>
-          {/* @ts-expect-error server component */}
-          <WordDefinitionList rich={subscribed} word={word} />
-        </div>
+        <Suspense
+          fallback={
+            <div className={styles.loading}>
+              <Loading />
+            </div>
+          }
+        >
+          <div className={styles.definition}>
+            {/* @ts-expect-error server component */}
+            <WordDefinitionList rich={subscribed} word={word} />
+          </div>
+        </Suspense>
       ) : (
         <div className={styles.icon}>
           <Image
