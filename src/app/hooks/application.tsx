@@ -15,13 +15,6 @@ interface IProps {
 
 export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
   const { value } = useAsync(initializeClientApplication, []);
-  const [, setSubscribed] = useCookie("subscribed");
-
-  useAsync(async () => {
-    if (value) {
-      setSubscribed((await value.subscriptionChecker.check()).toString());
-    }
-  }, [value]);
 
   return (
     <ApplicationContext.Provider value={value ?? null}>
