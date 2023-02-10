@@ -11,6 +11,8 @@ interface IProps {
   children: ReactNode;
 }
 
+// TODO When ApplicationProvider is applied at `/(application)/laytout.tsx`,
+// we can't SSR pages correctly especially in search pages. But why?
 export default ({ children }: IProps): JSX.Element => (
   <ApplicationProvider>
     <html lang="en">
