@@ -1,28 +1,25 @@
 import { IWordDefinition } from "@/domain";
 import { IWordSearcher, ICache } from "@/infrastructure";
 
-// TODO Rename this to IWordDefinition and put it into a domain directory.
-interface IWordResult {
-  definitions: IWordDefinition[];
-}
-
 export class CachedWordSearcher implements IWordSearcher {
   constructor(
     private readonly wordSearcher: IWordSearcher,
-    private readonly cache: ICache<IWordResult>
+    private readonly cache: ICache<IWordDefinition>
   ) {}
 
-  public async search(word: string): Promise<IWordDefinition[]> {
-    const result = await this.cache.get(word);
+  public async search(word: string): Promise<IWordDefinition | null> {
+    let definition = await this.cache.get(word);
 
-    if (result) {
-      return result.definitions;
+    if (definition) {
+      return definition;
     }
 
-    const definitions = await this.wordSearcher.search(word);
+    definition = await this.wordSearcher.search(word);
 
-    await this.cache.set(word, { definitions });
+    if (definition) {
+      await this.cache.set(word, definition);
+    }
 
-    return definitions;
+    return definition;
   }
 }

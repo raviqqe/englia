@@ -18,14 +18,16 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition[]> {
+  public async search(word: string): Promise<IWordDefinition | null> {
     const response = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
     );
 
     return response.status === 200
-      ? ((await response.json()) as IFreeDictionaryApiWord[]).map(
-          (definition) => ({
+      ? {
+          etymologies: (
+            (await response.json()) as IFreeDictionaryApiWord[]
+          ).map((definition) => ({
             partsOfSpeech: definition.meanings.map((meaning) => ({
               attributes: [],
               definitions: meaning.definitions.map((definition) => ({
@@ -36,8 +38,8 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
             })),
             pronunciation: definition.phonetic ?? null,
             word: definition.word,
-          })
-        )
-      : [];
+          })),
+        }
+      : null;
   }
 }

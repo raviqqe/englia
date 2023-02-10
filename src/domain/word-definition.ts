@@ -1,7 +1,5 @@
-import { IPartOfSpeech } from "./part-of-speech";
+import { IEtymology } from "./etymology";
 
 export interface IWordDefinition {
-  word: string;
-  pronunciation: string | null;
-  partsOfSpeech: IPartOfSpeech[];
+  etymologies: IEtymology[];
 }

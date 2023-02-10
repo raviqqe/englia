@@ -1,35 +1,18 @@
 .container {
+  overflow: scroll;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+
+  > * {
+    padding: 1.5rem 1rem;
+  }
+
+  > :not(:first-child) {
+    border-top: var(--border);
+  }
 }
 
-.wordContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.word {
+.emptyResult {
   margin: 0;
-  font-size: 2rem;
-}
-
-.index {
   color: var(--secondary-text-color);
-  font-size: 0.5em;
-  margin-left: 0.4em;
-}
-
-.phonetic {
-  color: var(--secondary-text-color);
-}
-
-.meaningList {
-  margin: 0;
-  padding-left: 0.8rem;
-  list-style-type: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
 }

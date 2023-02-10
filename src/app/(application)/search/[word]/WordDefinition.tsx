@@ -1,35 +1,39 @@
-import { isNumber } from "lodash";
-import { PartOfSpeech } from "./PartOfSpeech";
+import { Etymology } from "./Etymology";
+import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
-import { IWordDefinition } from "@/domain";
+import { initializeServerApplication } from "@/server";
 
 interface IProps {
-  definition: IWordDefinition;
+  word: string;
   rich?: boolean;
-  index?: number;
 }
 
-export const WordDefinition = ({
-  definition,
+export const WordDefinition = async ({
   rich,
-  index,
-}: IProps): JSX.Element => (
-  <div className={styles.container}>
-    <div className={styles.wordContainer}>
-      <h1 className={styles.word}>
-        {definition.word}
-        {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
-      </h1>
-      {definition.pronunciation && (
-        <div className={styles.phonetic}>{definition.pronunciation}</div>
+  word,
+}: IProps): Promise<JSX.Element> => {
+  const { wordSearcher } = await initializeServerApplication();
+  const definition = await wordSearcher.search(word);
+
+  return (
+    <div className={styles.container}>
+      {definition && definition.etymologies[0] ? (
+        <>
+          {definition.etymologies.map((etymology, index) => (
+            <Etymology
+              etymology={etymology}
+              index={definition.etymologies.length > 1 ? index : undefined}
+              key={index}
+              rich={rich}
+            />
+          ))}
+          <SaveSearchHistory word={definition.etymologies[0].word} />
+        </>
+      ) : (
+        <p className={styles.emptyResult}>
+          &quot;{word}&quot; is not found in our dictionary.
+        </p>
       )}
     </div>
-    <ul className={styles.meaningList}>
-      {definition.partsOfSpeech.map((partOfSpeech) => (
-        <li key={partOfSpeech.partOfSpeech}>
-          <PartOfSpeech partOfSpeech={partOfSpeech} rich={rich} />
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+  );
+};

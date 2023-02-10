@@ -7,8 +7,9 @@ import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
   IPartOfSpeechDefinition,
-  IWordDefinition,
+  IEtymology,
   normalizeText,
+  IWordDefinition,
 } from "@/domain";
 
 const englishId = "English";
@@ -18,11 +19,11 @@ interface IRange {
   end: ChildNode | null; // exclusive
 }
 
-export const parse = (html: string): IWordDefinition[] => {
+export const parse = (html: string): IWordDefinition | null => {
   const node = parseDocument(html).firstChild;
 
   if (!isElement(node) || !node.firstChild) {
-    return [];
+    return null;
   }
 
   const range = parseLanguages({ end: null, start: node.firstChild })[
@@ -30,16 +31,17 @@ export const parse = (html: string): IWordDefinition[] => {
   ];
 
   if (!range) {
-    return [];
+    return null;
   }
 
   const defaultPronunciation = getPronunciation(range);
-
-  return compact(
+  const etymologies = compact(
     parseEtymologies(range).map((range) =>
       parseEtymology(range, defaultPronunciation)
     )
   );
+
+  return etymologies.length ? { etymologies } : null;
 };
 
 const parseLanguages = (range: IRange): Record<string, IRange> => {
@@ -78,7 +80,7 @@ const isEtymology = (node: ChildNode) =>
 const parseEtymology = (
   range: IRange,
   defaultPronunciation: string | null
-): IWordDefinition | null => {
+): IEtymology | null => {
   const node = parseUntil(range, (node) => !isEtymology(node));
 
   if (!node) {

@@ -7,7 +7,7 @@ export class FallbackWordSearcher implements IWordSearcher {
     private readonly errorReporter: IErrorReporter
   ) {}
 
-  public async search(word: string): Promise<IWordDefinition[]> {
+  public async search(word: string): Promise<IWordDefinition | null> {
     let lastError: unknown = null;
 
     for (const searcher of this.searchers) {
