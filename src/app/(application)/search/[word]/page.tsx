@@ -22,7 +22,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <SearchBar autoFocus={!word} />
+      <SearchBar />
       {word ? (
         <Suspense
           fallback={

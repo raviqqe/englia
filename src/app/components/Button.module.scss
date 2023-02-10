@@ -6,7 +6,7 @@
   font-size: inherit;
   padding: 0.7em 1em;
   color: white;
-  border: none;
+  border: 0.1rem solid var(--primary-interactive-color);
   border-radius: 0.5em;
   box-shadow: var(--box-shadow);
 }
@@ -14,12 +14,13 @@
 .secondary {
   color: var(--secondary-text-color);
   background: white;
-  border: 0.1rem solid var(--secondary-interactive-color);
+  border-color: var(--secondary-interactive-color);
   box-shadow: var(--secondary-box-shadow);
 }
 
 .dangerous {
   background: var(--dangerous-interactive-color);
+  border-color: var(--dangerous-interactive-color);
 }
 
 .disabled {

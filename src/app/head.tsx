@@ -4,10 +4,7 @@ import configuration from "@/configuration.json";
 export default (): JSX.Element => (
   <>
     <title>{configuration.name}</title>
-    <meta
-      content="width=device-width,initial-scale=1,maximum-scale=1"
-      name="viewport"
-    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta
       content="Search, learn, and memorize English words."
       name="description"
