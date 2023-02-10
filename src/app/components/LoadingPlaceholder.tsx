@@ -10,7 +10,10 @@ interface IProps {
   loading?: boolean;
 }
 
-export const LoadingPlaceholder = ({ children, loading }: IProps): JSX.Element => (
+export const LoadingPlaceholder = ({
+  children,
+  loading,
+}: IProps): JSX.Element => (
   <div>
     <div className={classes("children", { hidden: loading })}>{children}</div>
     <div className={classes("loading", { hidden: !loading })}>
