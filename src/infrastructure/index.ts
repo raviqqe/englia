@@ -1,4 +1,5 @@
 export * from "./authentication-controller";
+export * from "./cache";
 export * from "./error-reporter";
 export * from "./search-history-repository";
 export * from "./word-searcher";

@@ -1,7 +1,10 @@
+import { CachedWordSearcher } from "./application/cached-word-searcher";
+import { FallbackWordSearcher } from "./application/fallback-word-searcher";
 import configuration from "./configuration.json";
+import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
-import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
+import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
@@ -15,6 +18,7 @@ import { IWordSearcher } from "./infrastructure/word-searcher";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
+const wordCacheVersion = 1;
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -48,9 +52,16 @@ export const initializeServerApplication =
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
-      wordSearcher: new FallbackWordSearcher(
-        [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
-        errorReporter
+      wordSearcher: new CachedWordSearcher(
+        new FallbackWordSearcher(
+          [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
+          errorReporter
+        ),
+        new FirestoreCache<{ definitions: IWordDefinition[] }>(
+          firebaseApp,
+          "words",
+          wordCacheVersion
+        )
       ),
     };
   };
