@@ -13,7 +13,7 @@ exports[`parses a page of apple 1`] = `
         ],
         "definitions": [
           {
-            "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. [from 9th c.]",
+            "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates.",
             "examples": [
               "I prayed pieres to pulle adown an apple.",
               "I have so often heard Mr. Woodhouse recommend a baked apple. I believe it is the only way that Mr. Woodhouse thinks the fruit thoroughly wholesome. We have apple dumplings, however, very often. Patty makes an excellent apple-dumpling.",
@@ -21,7 +21,7 @@ exports[`parses a page of apple 1`] = `
             ],
           },
           {
-            "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc. [from 9th c.]",
+            "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc.",
             "examples": [
               "Venemous apples wherwith they poyson theyr arrows.",
               "This apple is called in high Dutch, Zyꝛbel: in low Dutch, Pijn appel: in Engliſh, Pine apple, Clogge, and Cone. […] The whole Cone or apple being boiled with freſh Horehound, ſaith Galen, and afterwards boyled againe with a little hony till the decoction be come to the thicknes of hony, maketh an excellent medicine for the clenſing of the chest and lungs.",
@@ -48,7 +48,7 @@ exports[`parses a page of apple 1`] = `
             ],
           },
           {
-            "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit. [from 11th c.]",
+            "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
             "examples": [
               "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
               "Sharon you've got a husband; And a family and a farm; I've got the apple of temptation; And a diamond snake around my arm",
@@ -56,7 +56,7 @@ exports[`parses a page of apple 1`] = `
             ],
           },
           {
-            "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree. [from 15th c.]",
+            "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree.",
             "examples": [
               "If the grafted portion of an Apple or other tree were examined after one hundred years, the old cut surfaces would still be present, for mature or ripened wood, being dead, never unites.",
               "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
@@ -65,11 +65,11 @@ exports[`parses a page of apple 1`] = `
             ],
           },
           {
-            "description": "The wood of the apple tree. [from 19th c.]",
+            "description": "The wood of the apple tree.",
             "examples": [],
           },
           {
-            "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs. [from 20th c.]",
+            "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
             "examples": [],
           },
           {
