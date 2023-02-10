@@ -11,6 +11,10 @@ English dictionary for English learners.
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
 - [PWABuilder](https://www.pwabuilder.com/)
 
+## Performance
+
+- [PageSpeed Insights](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
+
 ## Manual testing
 
 ### Re-subscription in app
