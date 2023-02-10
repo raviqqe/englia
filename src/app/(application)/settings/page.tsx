@@ -11,8 +11,8 @@ import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Title } from "@/app/components";
-import { useApplication } from "@/app/hooks";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
+import { useApplication } from "@/app/hooks";
 
 export default (): JSX.Element => {
   const application = useApplication();
