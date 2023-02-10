@@ -13,21 +13,21 @@ export const EtymologyList = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
   const { wordSearcher } = await initializeServerApplication();
-  const etymologies = await wordSearcher.search(word);
+  const definition = await wordSearcher.search(word);
 
   return (
     <div className={styles.container}>
-      {etymologies[0] ? (
+      {definition && definition.etymologies[0] ? (
         <>
-          {etymologies.map((etymology, index) => (
+          {definition.etymologies.map((etymology, index) => (
             <Etymology
               etymology={etymology}
-              index={etymologies.length > 1 ? index : undefined}
+              index={definition.etymologies.length > 1 ? index : undefined}
               key={index}
               rich={rich}
             />
           ))}
-          <SaveSearchHistory word={etymologies[0].word} />
+          <SaveSearchHistory word={definition.etymologies[0].word} />
         </>
       ) : (
         <p className={styles.emptyResult}>

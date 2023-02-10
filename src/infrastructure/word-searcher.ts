@@ -1,5 +1,5 @@
-import { IEtymology } from "@/domain";
+import { IWordDefinition } from "@/domain";
 
 export interface IWordSearcher {
-  search: (word: string) => Promise<IEtymology[]>;
+  search: (word: string) => Promise<IWordDefinition | null>;
 }

@@ -1,6 +1,6 @@
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
-import { IEtymology } from "@/domain";
+import { IWordDefinition } from "@/domain";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
@@ -18,11 +18,11 @@ interface IWiktionaryError {
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IEtymology[]> {
+  public async search(word: string): Promise<IWordDefinition | null> {
     word = word.trim();
 
     if (!word) {
-      return [];
+      return null;
     }
 
     const response = await fetch(
@@ -41,7 +41,7 @@ export class WiktionaryWordSearcher implements IWordSearcher {
       | IWiktionaryError;
 
     if ("error" in json && json.error.code === notFoundErrorCode) {
-      return [];
+      return null;
     } else if ("error" in json) {
       throw new Error(json.error.info);
     }

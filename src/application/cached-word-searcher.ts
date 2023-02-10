@@ -1,4 +1,4 @@
-import { IEtymology, IWordDefinition } from "@/domain";
+import { IWordDefinition } from "@/domain";
 import { IWordSearcher, ICache } from "@/infrastructure";
 
 export class CachedWordSearcher implements IWordSearcher {
@@ -7,17 +7,19 @@ export class CachedWordSearcher implements IWordSearcher {
     private readonly cache: ICache<IWordDefinition>
   ) {}
 
-  public async search(word: string): Promise<IEtymology[]> {
-    const definition = await this.cache.get(word);
+  public async search(word: string): Promise<IWordDefinition | null> {
+    let definition = await this.cache.get(word);
 
     if (definition) {
-      return definition.etymologies;
+      return definition;
     }
 
-    const etymologies = await this.wordSearcher.search(word);
+    definition = await this.wordSearcher.search(word);
 
-    await this.cache.set(word, { etymologies });
+    if (definition) {
+      await this.cache.set(word, definition);
+    }
 
-    return etymologies;
+    return definition;
   }
 }

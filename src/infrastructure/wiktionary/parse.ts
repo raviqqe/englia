@@ -9,6 +9,7 @@ import {
   IPartOfSpeechDefinition,
   IEtymology,
   normalizeText,
+  IWordDefinition,
 } from "@/domain";
 
 const englishId = "English";
@@ -18,11 +19,11 @@ interface IRange {
   end: ChildNode | null; // exclusive
 }
 
-export const parse = (html: string): IEtymology[] => {
+export const parse = (html: string): IWordDefinition | null => {
   const node = parseDocument(html).firstChild;
 
   if (!isElement(node) || !node.firstChild) {
-    return [];
+    return null;
   }
 
   const range = parseLanguages({ end: null, start: node.firstChild })[
@@ -30,16 +31,18 @@ export const parse = (html: string): IEtymology[] => {
   ];
 
   if (!range) {
-    return [];
+    return null;
   }
 
   const defaultPronunciation = getPronunciation(range);
 
-  return compact(
-    parseEtymologies(range).map((range) =>
-      parseEtymology(range, defaultPronunciation)
-    )
-  );
+  return {
+    etymologies: compact(
+      parseEtymologies(range).map((range) =>
+        parseEtymology(range, defaultPronunciation)
+      )
+    ),
+  };
 };
 
 const parseLanguages = (range: IRange): Record<string, IRange> => {
