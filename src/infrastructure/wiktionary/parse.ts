@@ -3,6 +3,7 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
+import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
   IPartOfSpeechDefinition,
@@ -260,7 +261,9 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
     element = element.next;
   }
 
-  const description = normalizeText(domutils.textContent(node));
+  const description = normalizeText(
+    removeAnnotations(domutils.textContent(node))
+  );
 
   if (!description) {
     return null;
@@ -292,7 +295,9 @@ const getExample = (node: ChildNode): string | null => {
     ? normalizeText(
         element.children
           .filter((node) => hasTag(node, "dd"))
-          .map((node) => normalizeText(domutils.textContent(node)))
+          .map((node) =>
+            normalizeText(removeAnnotations(domutils.textContent(node)))
+          )
           .join("; ")
       ) || null
     : null;
