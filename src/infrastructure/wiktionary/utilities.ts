@@ -1,2 +1,4 @@
+import { normalizeText } from "@/domain";
+
 export const removeAnnotations = (text: string): string =>
-  text.replace(/\[[^\]]*\]/g, "");
+  normalizeText(text.replace(/\[[^\]]*\]/g, ""));
