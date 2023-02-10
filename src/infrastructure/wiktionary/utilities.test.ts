@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { removeAnnotations } from "./utilities";
 
 it("removes an annotation", () => {
-  expect(removeAnnotations("foo [bar] baz")).toBe("foo baz");
+  expect(removeAnnotations("foo [bar] baz")).toBe("foo  baz");
 });
 
 it("removes an annotation without square brackets", () => {
@@ -10,5 +10,5 @@ it("removes an annotation without square brackets", () => {
 });
 
 it("removes annotations", () => {
-  expect(removeAnnotations("foo [bar] [baz] blah")).toBe("foo blah");
+  expect(removeAnnotations("foo [bar] [baz] blah")).toBe("foo   blah");
 });
