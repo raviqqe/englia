@@ -2,8 +2,8 @@ import { useAsync } from "react-use";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
-import { Loading } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { LoadingCover } from "@/app/components/LoadingCover";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const application = useApplication();
@@ -28,13 +28,9 @@ export const SubscriptionSettingItem = (): JSX.Element => {
       }
       title="Premium plan"
     >
-      {loading ? (
-        <Loading />
-      ) : subscribed ? (
-        <CancelSubscriptionButton />
-      ) : (
-        <SubscribeButton />
-      )}
+      <LoadingCover loading={loading}>
+        {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
+      </LoadingCover>
     </SettingItem>
   );
 };
