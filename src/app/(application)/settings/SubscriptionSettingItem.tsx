@@ -3,7 +3,7 @@ import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
 import { useApplication } from "@/app/hooks";
-import { LoadingCover } from "@/app/components/LoadingCover";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const application = useApplication();
@@ -28,9 +28,9 @@ export const SubscriptionSettingItem = (): JSX.Element => {
       }
       title="Premium plan"
     >
-      <LoadingCover loading={loading}>
+      <LoadingPlaceholder loading={loading}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
-      </LoadingCover>
+      </LoadingPlaceholder>
     </SettingItem>
   );
 };

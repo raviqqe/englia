@@ -1,7 +1,7 @@
 import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import { Loading } from "./Loading";
-import styles from "./LoadingCover.module.scss";
+import styles from "./LoadingPlaceholder.module.scss";
 
 const classes = classNames.bind(styles);
 
@@ -10,7 +10,7 @@ interface IProps {
   loading?: boolean;
 }
 
-export const LoadingCover = ({ children, loading }: IProps): JSX.Element => (
+export const LoadingPlaceholder = ({ children, loading }: IProps): JSX.Element => (
   <div>
     <div className={classes("children", { hidden: loading })}>{children}</div>
     <div className={classes("loading", { hidden: !loading })}>

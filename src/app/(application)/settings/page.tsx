@@ -12,7 +12,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { LoadingCover } from "@/app/components/LoadingCover";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -40,7 +40,7 @@ export default (): JSX.Element => {
           }
           title="Device sync"
         >
-          <LoadingCover loading={loading}>
+          <LoadingPlaceholder loading={loading}>
             {signedIn ? (
               <SignOutButton />
             ) : (
@@ -50,7 +50,7 @@ export default (): JSX.Element => {
                 provider="google"
               />
             )}
-          </LoadingCover>
+          </LoadingPlaceholder>
         </SettingItem>
         <SubscriptionSettingItem />
         <SettingItem
