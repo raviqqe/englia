@@ -4,13 +4,13 @@ import styles from "./Menu.module.scss";
 
 export const Menu = (): JSX.Element => (
   <div className={styles.container}>
-    <Link className={styles.link} href="/search" aria-label="Search">
+    <Link aria-label="Search" className={styles.link} href="/search">
       <FaSearch />
     </Link>
-    <Link className={styles.link} href="/history" aria-label="Search history">
+    <Link aria-label="Search history" className={styles.link} href="/history">
       <FaHistory />
     </Link>
-    <Link className={styles.link} href="/settings" aria-label="Settings">
+    <Link aria-label="Settings" className={styles.link} href="/settings">
       <FaCog />
     </Link>
   </div>
