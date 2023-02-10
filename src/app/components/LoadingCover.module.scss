@@ -1,0 +1,17 @@
+.container {
+  position: relative;
+}
+
+.children {
+  &.hidden {
+    opacity: 0;
+  }
+}
+
+.loading {
+  position: absolute;
+
+  &.hidden {
+    opacity: 0;
+  }
+}
