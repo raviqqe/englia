@@ -10,8 +10,9 @@ import { SignOutButton } from "./SignOutButton";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { Footer, Loading, Title } from "@/app/components";
+import { Footer, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { LoadingCover } from "@/app/components/LoadingCover";
 
 export default (): JSX.Element => {
   const application = useApplication();
@@ -39,13 +40,17 @@ export default (): JSX.Element => {
           }
           title="Device sync"
         >
-          {loading ? (
-            <Loading />
-          ) : signedIn ? (
-            <SignOutButton />
-          ) : (
-            <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
-          )}
+          <LoadingCover loading={loading}>
+            {signedIn ? (
+              <SignOutButton />
+            ) : (
+              <SignInButton
+                icon={<FaGoogle />}
+                name="Google"
+                provider="google"
+              />
+            )}
+          </LoadingCover>
         </SettingItem>
         <SubscriptionSettingItem />
         <SettingItem
