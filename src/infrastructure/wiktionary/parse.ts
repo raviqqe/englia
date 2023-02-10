@@ -3,7 +3,7 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
-import { removeAnnotations } from "./utilities";
+import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
   IPartOfSpeechDefinition,
