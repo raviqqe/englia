@@ -20,7 +20,7 @@ export const Etymology = ({ etymology, rich, index }: IProps): JSX.Element => (
         <div className={styles.phonetic}>{etymology.pronunciation}</div>
       )}
     </div>
-    <ul className={styles.meaningList}>
+    <ul className={styles.partOfSpeechList}>
       {etymology.partsOfSpeech.map((partOfSpeech) => (
         <li key={partOfSpeech.partOfSpeech}>
           <PartOfSpeech partOfSpeech={partOfSpeech} rich={rich} />
