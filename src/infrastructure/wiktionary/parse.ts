@@ -261,7 +261,9 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
     element = element.next;
   }
 
-  const description = normalizeText(domutils.textContent(node));
+  const description = normalizeText(
+    removeAnnotations(domutils.textContent(node))
+  );
 
   if (!description) {
     return null;

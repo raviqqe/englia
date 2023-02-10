@@ -1,2 +1,2 @@
-export const normalizeText = (word: string): string =>
-  word.replace(/\s+/g, " ").trim();
+export const normalizeText = (text: string): string =>
+  text.replace(/\s+/g, " ").trim();

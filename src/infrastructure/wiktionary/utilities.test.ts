@@ -4,12 +4,22 @@ import { removeAnnotations } from "./utilities";
 for (const [input, output] of [
   ["[123]", ""] as const,
   ["[foo 123 baz]", ""],
+  ["[from foo]", ""],
+  ["[see foo]", ""],
   ["foo [123] baz", "foo  baz"],
   ["foo [123]] baz", "foo ] baz"],
   ["[123]foo[456]", "foo"],
 ]) {
   it(`removes annotations from ${JSON.stringify(input)}`, () => {
     expect(removeAnnotations(input)).toBe(output);
+  });
+}
+
+for (const punctuation of [",", "."]) {
+  it(`removes double ${punctuation}`, () => {
+    expect(removeAnnotations(punctuation + " " + punctuation)).toBe(
+      punctuation
+    );
   });
 }
 
