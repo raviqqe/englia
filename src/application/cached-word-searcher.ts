@@ -1,28 +1,23 @@
-import { IEtymology } from "@/domain";
+import { IEtymology, IWordDefinition } from "@/domain";
 import { IWordSearcher, ICache } from "@/infrastructure";
-
-// TODO Rename this to IWordDefinition and put it into a domain directory.
-interface IWordResult {
-  definitions: IEtymology[];
-}
 
 export class CachedWordSearcher implements IWordSearcher {
   constructor(
     private readonly wordSearcher: IWordSearcher,
-    private readonly cache: ICache<IWordResult>
+    private readonly cache: ICache<IWordDefinition>
   ) {}
 
   public async search(word: string): Promise<IEtymology[]> {
-    const result = await this.cache.get(word);
+    const definition = await this.cache.get(word);
 
-    if (result) {
-      return result.definitions;
+    if (definition) {
+      return definition.etymologies;
     }
 
-    const definitions = await this.wordSearcher.search(word);
+    const etymologies = await this.wordSearcher.search(word);
 
-    await this.cache.set(word, { definitions });
+    await this.cache.set(word, { etymologies: etymologies });
 
-    return definitions;
+    return etymologies;
   }
 }
