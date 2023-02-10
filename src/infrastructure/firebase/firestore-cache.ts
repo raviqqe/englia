@@ -3,9 +3,7 @@ import { App } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
 import { ICache } from "../cache";
 
-export class FirestoreCache<T extends Record<string, unknown>>
-  implements ICache<T>
-{
+export class FirestoreCache<T extends object> implements ICache<T> {
   private readonly firestore: Firestore;
 
   constructor(

@@ -16,7 +16,7 @@ export class CachedWordSearcher implements IWordSearcher {
 
     const etymologies = await this.wordSearcher.search(word);
 
-    await this.cache.set(word, { etymologies: etymologies });
+    await this.cache.set(word, { etymologies });
 
     return etymologies;
   }

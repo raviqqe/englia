@@ -1,7 +1,7 @@
 import { CachedWordSearcher } from "./application/cached-word-searcher";
 import { FallbackWordSearcher } from "./application/fallback-word-searcher";
 import configuration from "./configuration.json";
-import { IEtymology } from "./domain";
+import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
@@ -57,7 +57,7 @@ export const initializeServerApplication =
           [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
           errorReporter
         ),
-        new FirestoreCache<{ definitions: IEtymology[] }>(
+        new FirestoreCache<IWordDefinition>(
           firebaseApp,
           "words",
           wordCacheVersion

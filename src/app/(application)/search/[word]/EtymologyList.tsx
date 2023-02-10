@@ -1,6 +1,6 @@
-import { SaveSearchHistory } from "./SaveSearchHistory";
 import { Etymology } from "./Etymology";
 import styles from "./EtymologyList.module.scss";
+import { SaveSearchHistory } from "./SaveSearchHistory";
 import { initializeServerApplication } from "@/server";
 
 interface IProps {

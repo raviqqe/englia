@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import Image from "next/image";
 import { Suspense } from "react";
-import { SearchBar } from "./SearchBar";
 import { EtymologyList } from "./EtymologyList";
+import { SearchBar } from "./SearchBar";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
 
