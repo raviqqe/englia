@@ -1,5 +1,10 @@
 {
-  "extends": ["next/core-web-vitals", "@raviqqe"],
+  "plugins": ["jsx-a11y"],
+  "extends": [
+    "next/core-web-vitals",
+    "@raviqqe",
+    "plugin:jsx-a11y/recommended"
+  ],
   "overrides": [
     {
       "files": ["src/app/**/{head,layout,loading,page}.tsx", "src/pages/api/*"],
