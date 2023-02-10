@@ -9,9 +9,9 @@ export class FirestoreCache<T extends Record<string, unknown>>
   private readonly firestore: Firestore;
 
   constructor(
+    app: App,
     private readonly collectionPath: string,
-    private readonly version: number,
-    app: App
+    private readonly version: number
   ) {
     this.firestore = getFirestore(app);
   }

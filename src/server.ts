@@ -58,9 +58,9 @@ export const initializeServerApplication =
           errorReporter
         ),
         new FirestoreCache<{ definitions: IWordDefinition[] }>(
+          firebaseApp,
           "words",
-          wordCacheVersion,
-          firebaseApp
+          wordCacheVersion
         )
       ),
     };
