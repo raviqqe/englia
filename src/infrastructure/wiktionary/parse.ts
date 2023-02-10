@@ -9,6 +9,7 @@ import {
   IWordDefinition,
   normalizeText,
 } from "@/domain";
+import { removeAnnotations } from "./utilities";
 
 const englishId = "English";
 
@@ -292,7 +293,9 @@ const getExample = (node: ChildNode): string | null => {
     ? normalizeText(
         element.children
           .filter((node) => hasTag(node, "dd"))
-          .map((node) => normalizeText(domutils.textContent(node)))
+          .map((node) =>
+            normalizeText(removeAnnotations(domutils.textContent(node)))
+          )
           .join("; ")
       ) || null
     : null;
