@@ -18,7 +18,7 @@ import { IWordSearcher } from "./infrastructure/word-searcher";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
-const wordCacheVersion = 1;
+const wordCacheVersion = 2;
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
