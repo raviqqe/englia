@@ -35,14 +35,13 @@ export const parse = (html: string): IWordDefinition | null => {
   }
 
   const defaultPronunciation = getPronunciation(range);
+  const etymologies = compact(
+    parseEtymologies(range).map((range) =>
+      parseEtymology(range, defaultPronunciation)
+    )
+  );
 
-  return {
-    etymologies: compact(
-      parseEtymologies(range).map((range) =>
-        parseEtymology(range, defaultPronunciation)
-      )
-    ),
-  };
+  return etymologies.length ? { etymologies } : null;
 };
 
 const parseLanguages = (range: IRange): Record<string, IRange> => {
