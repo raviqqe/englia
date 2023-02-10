@@ -19,7 +19,10 @@ export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
 
   useAsync(async () => {
     if (value) {
-      setSubscribed((await value.subscriptionChecker.check()).toString());
+      setSubscribed((await value.subscriptionChecker.check()).toString(), {
+        sameSite: "strict",
+        secure: true,
+      });
     }
   }, [value]);
 
