@@ -15,11 +15,17 @@ interface IProps {
 
 export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
   const { value } = useAsync(initializeClientApplication, []);
-  const [, setSubscribed] = useCookie("subscribed");
+  const [subscribed, setSubscribed] = useCookie("subscribed");
 
   useAsync(async () => {
-    if (value) {
-      setSubscribed((await value.subscriptionChecker.check()).toString());
+    if (!value) {
+      return;
+    }
+
+    const data = (await value.subscriptionChecker.check()).toString();
+
+    if (subscribed !== data) {
+      setSubscribed(data);
     }
   }, [value]);
 
