@@ -3,13 +3,13 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash";
+import { removeAnnotations } from "./utilities";
 import {
   IAttribute,
   IPartOfSpeechDefinition,
   IWordDefinition,
   normalizeText,
 } from "@/domain";
-import { removeAnnotations } from "./utilities";
 
 const englishId = "English";
 
