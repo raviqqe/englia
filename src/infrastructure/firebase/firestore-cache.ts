@@ -1,6 +1,6 @@
+import { join } from "path";
 import { App } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
-import { join } from "path";
 import { ICache } from "../cache";
 
 export class FirestoreCache<T extends Record<string, unknown>>
