@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import Image from "next/image";
 import { Suspense } from "react";
-import { EtymologyList } from "./EtymologyList";
+import { WordDefinition } from "./WordDefinition";
 import { SearchBar } from "./SearchBar";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
@@ -33,7 +33,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         >
           <div className={styles.definition}>
             {/* @ts-expect-error server component */}
-            <EtymologyList rich={subscribed} word={word} />
+            <WordDefinition rich={subscribed} word={word} />
           </div>
         </Suspense>
       ) : (

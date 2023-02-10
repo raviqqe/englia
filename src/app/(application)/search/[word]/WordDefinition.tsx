@@ -1,5 +1,5 @@
 import { Etymology } from "./Etymology";
-import styles from "./EtymologyList.module.scss";
+import styles from "./WordDefinition.module.scss";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import { initializeServerApplication } from "@/server";
 
@@ -8,7 +8,7 @@ interface IProps {
   rich?: boolean;
 }
 
-export const EtymologyList = async ({
+export const WordDefinition = async ({
   rich,
   word,
 }: IProps): Promise<JSX.Element> => {
