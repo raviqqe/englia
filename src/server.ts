@@ -54,9 +54,3 @@ export const initializeServerApplication =
       ),
     };
   };
-
-export const initializeWordSearcher = (): IWordSearcher =>
-  new FallbackWordSearcher(
-    [new WiktionaryWordSearcher(), new FreeDictionaryWordSearcher()],
-    new SentryErrorReporter()
-  );
