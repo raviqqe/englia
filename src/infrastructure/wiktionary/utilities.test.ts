@@ -8,3 +8,7 @@ it("removes an annotation", () => {
 it("removes an annotation without square brackets", () => {
   expect(removeAnnotations("foo [bar]] baz")).toBe("foo ] baz");
 });
+
+it("removes annotations", () => {
+  expect(removeAnnotations("foo [bar] [baz] blah")).toBe("foo blah");
+});
