@@ -2,7 +2,7 @@ import { useAsync } from "react-use";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
-import { Loading } from "@/app/components";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useApplication } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
@@ -28,13 +28,9 @@ export const SubscriptionSettingItem = (): JSX.Element => {
       }
       title="Premium plan"
     >
-      {loading ? (
-        <Loading />
-      ) : subscribed ? (
-        <CancelSubscriptionButton />
-      ) : (
-        <SubscribeButton />
-      )}
+      <LoadingPlaceholder loading={loading}>
+        {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
+      </LoadingPlaceholder>
     </SettingItem>
   );
 };
