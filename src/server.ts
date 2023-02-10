@@ -1,8 +1,8 @@
 import { CachedWordSearcher } from "./application/cached-word-searcher";
+import { FallbackWordSearcher } from "./application/fallback-word-searcher";
 import configuration from "./configuration.json";
 import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
-import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.ts";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
@@ -18,6 +18,7 @@ import { IWordSearcher } from "./infrastructure/word-searcher";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
+const wordCacheVersion = 1;
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -58,6 +59,7 @@ export const initializeServerApplication =
         ),
         new FirestoreCache<{ definitions: IWordDefinition[] }>(
           "words",
+          wordCacheVersion,
           firebaseApp
         )
       ),

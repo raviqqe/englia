@@ -8,7 +8,11 @@ export class FirestoreCache<T extends Record<string, unknown>>
 {
   private readonly firestore: Firestore;
 
-  constructor(private readonly collectionPath: string, app: App) {
+  constructor(
+    private readonly collectionPath: string,
+    private readonly version: number,
+    app: App
+  ) {
     this.firestore = getFirestore(app);
   }
 
@@ -17,10 +21,14 @@ export class FirestoreCache<T extends Record<string, unknown>>
       .doc(join(this.collectionPath, id))
       .get();
 
-    return (document.data() as T) ?? null;
+    const data = document.data() as (T & { version: number }) | undefined;
+
+    return data && data.version === this.version ? data : null;
   }
 
   public async set(id: string, data: T): Promise<void> {
-    await this.firestore.doc(join(this.collectionPath, id)).set(data);
+    await this.firestore
+      .doc(join(this.collectionPath, id))
+      .set({ ...data, version: this.version });
   }
 }
