@@ -11,8 +11,9 @@ interface IProps {
   children: ReactNode;
 }
 
-// TODO When ApplicationProvider is applied at `/(application)/laytout.tsx`,
-// we can't SSR pages correctly especially in search pages. But why?
+// TODO When ApplicationProvider is applied at `(application)/laytout.tsx`,
+// we can't SSR pages fully, especially in search pages. But why?
+// You can see the difference in response sizes on prefetch.
 export default ({ children }: IProps): JSX.Element => (
   <ApplicationProvider>
     <html lang="en">
