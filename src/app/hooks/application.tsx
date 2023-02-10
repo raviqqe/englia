@@ -24,7 +24,7 @@ export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
 
     const data = (await value.subscriptionChecker.check()).toString();
 
-    if (subscribed !== data) {
+    if (data !== subscribed) {
       setSubscribed(data);
     }
   }, [value]);
