@@ -12,7 +12,9 @@ interface ISettings {
 }
 
 const initialSettings: ISettings = {
-  reload: () => {},
+  reload: () => {
+    // Do nothing.
+  },
   signedIn: null,
   subscribed: null,
   subscriptionAvailable: null,
@@ -69,15 +71,15 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     if (focused) {
       reload();
     }
-  }, [focused]);
+  }, [focused, reload]);
 
   return (
     <Context.Provider
       value={{
+        reload,
         signedIn: getBooleanState(signInState),
         subscribed: getBooleanState(subscriptionState),
         subscriptionAvailable: getBooleanState(subscriptionAvailabilityState),
-        reload,
       }}
     >
       {children}
