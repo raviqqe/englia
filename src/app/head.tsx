@@ -1,4 +1,4 @@
-import { Pwa } from "./Pwa";
+import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 
 export default (): JSX.Element => (
@@ -11,6 +11,6 @@ export default (): JSX.Element => (
     />
     <link href="/icon.svg" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
-    <Pwa />
+    <ServiceWorker />
   </>
 );
