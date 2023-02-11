@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 import { Button } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { useApplication, useSettings } from "@/app/hooks";
 import { AuthenticationProvider } from "@/infrastructure/authentication-controller";
 
 interface IProps {
@@ -13,13 +13,14 @@ interface IProps {
 
 export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
   const application = useApplication();
+  const { reload } = useSettings();
 
   return (
     <Button
       icon={icon}
       onClick={async () => {
         await application?.authenticationController.signIn(provider);
-        window.location.reload();
+        await reload();
       }}
     >
       Sign in with {name}

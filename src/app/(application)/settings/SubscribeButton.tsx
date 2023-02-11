@@ -1,16 +1,12 @@
 "use client";
 
 import { RiHeartAddFill } from "react-icons/ri";
-import { useAsync } from "react-use";
 import { Button } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { useApplication, useSettings } from "@/app/hooks";
 
 export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();
-  const { value: subscriptionAvailable } = useAsync(
-    async () => application?.subscriptionAvailabilityChecker.check(),
-    [application]
-  );
+  const { subscriptionAvailable, reload } = useSettings();
 
   return (
     <Button
@@ -18,7 +14,7 @@ export const SubscribeButton = (): JSX.Element => {
       icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
-        window.location.reload();
+        await reload();
       }}
     >
       Subscribe
