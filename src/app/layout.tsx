@@ -4,8 +4,11 @@ import "./global.scss";
 import configuration from "@/configuration.json";
 
 export const metadata = {
-  title: configuration.name,
+  creator: "Yota Toyama",
   description: configuration.description,
+  icons: { icon: "/icon.svg" },
+  keywords: ["Dictionary", "English", "Education"],
+  title: configuration.name,
 };
 
 const font = Inter({ subsets: ["latin"] });
