@@ -31,11 +31,7 @@ export const SearchBar = (): JSX.Element => {
 
   useDebounce(
     async () =>
-      setWords(
-        (await application?.internalApiClient.suggestWords(
-          normalizeText(word)
-        )) ?? []
-      ),
+      setWords((await application?.internalApiClient.suggestWords(word)) ?? []),
     searchDelay,
     [application, word]
   );

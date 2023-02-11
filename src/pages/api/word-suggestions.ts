@@ -1,11 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import index from "../../../data/fuse/index.json";
-import words from "../../../data/fuse/words.json";
-import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
-import { IWordSuggestionService } from "@/infrastructure/word-suggestion-service";
+import { WordSuggester } from "@/application/word-suggester";
+import { initializeWordSuggester } from "@/server";
 
-const wordSuggestionService: IWordSuggestionService =
-  new FuseWordSuggestionService(words, index);
+const wordSuggester: WordSuggester = initializeWordSuggester();
 
 // TODO Validate requests with Zod.
 export default async (
@@ -14,5 +11,5 @@ export default async (
 ): Promise<void> => {
   const { input = "" } = request.body as { input?: string };
 
-  response.json(await wordSuggestionService.suggest(input));
+  response.json(await wordSuggester.suggest(input));
 };
