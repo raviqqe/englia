@@ -14,7 +14,7 @@ export class FuseWordSuggestionService implements IWordSuggestionService {
     return this.fuse.search(text).map(({ item }) => item);
   }
 
-  public createIndex(words: string[]): object {
+  public static createIndex(words: string[]): object {
     return Fuse.createIndex(options.keys, words).toJSON();
   }
 }
