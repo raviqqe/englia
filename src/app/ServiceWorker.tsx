@@ -12,7 +12,7 @@ declare global {
 
 // TODO Remove this hack to install service workers.
 // https://github.com/shadowwalker/next-pwa/issues/424
-export const Pwa = (): null => {
+export const ServiceWorker = (): null => {
   useAsync(
     () => window.navigator.serviceWorker.register("/sw.js", { scope: "/" }),
     []
