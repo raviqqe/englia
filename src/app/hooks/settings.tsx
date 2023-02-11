@@ -61,7 +61,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
 
   return (
     <Context.Provider
-      value={{ reload, signedIn, subscriptionAvailable, subscribed }}
+      value={{ reload, signedIn, subscribed, subscriptionAvailable }}
     >
       {children}
     </Context.Provider>
