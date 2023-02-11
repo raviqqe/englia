@@ -4,6 +4,7 @@ import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle("Privacy Policy") };
 
+// TODO Use MDX.
 // https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
   <main className={styles.container}>

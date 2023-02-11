@@ -4,6 +4,7 @@ import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle("Terms of Use") };
 
+// TODO Use MDX.
 // https://www.termsofusegenerator.net/
 export default (): JSX.Element => (
   <main className={styles.container}>
