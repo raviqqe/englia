@@ -1,5 +1,5 @@
-import { initializeServerApplication, IServerApplication } from "@/server";
 import { CreateNextContextOptions } from "@trpc/server/adapters/next";
+import { initializeServerApplication, IServerApplication } from "@/server";
 
 export interface IContext {
   application: IServerApplication;

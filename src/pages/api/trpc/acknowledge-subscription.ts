@@ -1,6 +1,6 @@
+import { z } from "zod";
 import { authorizationMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { z } from "zod";
 
 export const acknowledgeSubscription = t.procedure
   .use(authorizationMiddleware)
