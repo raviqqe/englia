@@ -1,6 +1,10 @@
+import {
+  CreateTRPCProxyClient,
+  createTRPCProxyClient,
+  httpBatchLink,
+} from "@trpc/client";
 import { FirebaseApp } from "firebase/app";
 import { Auth, getAuth } from "firebase/auth";
-import { CreateTRPCProxyClient, createTRPCProxyClient, httpBatchLink } from "@trpc/client";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
@@ -16,7 +20,7 @@ export class InternalApiClient {
           headers: async () => {
             const token = await this.auth.currentUser?.getIdToken();
 
-            return token ? { authorization: "Bearer " + token } : {}
+            return token ? { authorization: "Bearer " + token } : {};
           },
         }),
       ],
