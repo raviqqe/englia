@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
-import got from "got";
+import { got } from "got";
 import { normalizeText } from "@/domain";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
 

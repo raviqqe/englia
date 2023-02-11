@@ -1,5 +1,6 @@
 import { CachedWordSearcher } from "./application/cached-word-searcher";
 import { FallbackWordSearcher } from "./application/fallback-word-searcher";
+import { WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
 import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
@@ -14,6 +15,7 @@ import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
+import { initializeWordSuggester } from "./server";
 
 export * from "./server/word-suggestion";
 
@@ -28,6 +30,7 @@ export interface IServerApplication {
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
   userRepository: IUserRepository;
   wordSearcher: IWordSearcher;
+  wordSuggester: WordSuggester;
 }
 
 export const initializeServerApplication =
@@ -65,5 +68,6 @@ export const initializeServerApplication =
           wordCacheVersion
         )
       ),
+      wordSuggester: initializeWordSuggester(),
     };
   };
