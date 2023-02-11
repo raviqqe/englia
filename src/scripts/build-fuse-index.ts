@@ -1,4 +1,3 @@
-import { existsSync } from "fs";
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import ky from "ky";
@@ -16,10 +15,7 @@ const dataDirectory = "data/fuse";
     .map(normalizeText)
     .filter(Boolean);
 
-  if (!existsSync(dataDirectory)) {
-    await mkdir(dataDirectory);
-  }
-
+  await mkdir(dataDirectory, { recursive: true });
   await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
   await writeFile(
     join(dataDirectory, "index.json"),
