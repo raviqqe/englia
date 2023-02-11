@@ -1,30 +1,42 @@
-import { useAsyncRetry } from "react-use";
+import { useSessionStorage } from "react-use";
 import { useApplication } from "./application";
 
 interface ISettings {
   signedIn: boolean | null;
   subscribed: boolean | null;
-  reload: () => void;
+  reload: (() => void) | null;
 }
 
 export const useSettigs = (): ISettings => {
   const application = useApplication();
-  const signInState = useAsyncRetry(
-    async () => application?.authenticationController.isSignedIn(),
-    [application]
+
+  const [signedIn, setSignedIn] = useSessionStorage<boolean | null>(
+    "signed-in",
+    null
   );
-  const subscriptionState = useAsyncRetry(async () => {
-    if (signInState.value) {
-      await application?.internalApiClient.updateSubscriptionStatus();
-    }
-  }, [application, signInState.value]);
+  const [subscribed, setSubscribed] = useSessionStorage<boolean | null>(
+    "subscribed",
+    null
+  );
 
   return {
-    signedIn: signInState.value ?? null,
-    subscribed: subscriptionState.value ?? null,
-    reload: () => {
-      signInState.retry();
-      subscriptionState.retry();
-    },
+    signedIn,
+    subscribed,
+    reload: application
+      ? async () => {
+          const signedIn =
+            await application.authenticationController.isSignedIn();
+
+          setSignedIn(signedIn);
+
+          if (!signedIn) {
+            return;
+          }
+
+          await application.internalApiClient.updateSubscriptionStatus();
+
+          setSubscribed(await application.subscriptionChecker.check());
+        }
+      : null,
   };
 };
