@@ -71,7 +71,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     if (focused) {
       reload();
     }
-  }, [focused, reload]);
+  }, [focused]);
 
   return (
     <Context.Provider
