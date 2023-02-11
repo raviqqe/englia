@@ -7,5 +7,5 @@ import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion
 export const initializeWordSuggester = (): WordSuggester =>
   new WordSuggester(
     new FuseWordSuggestionService(words, index),
-    configuration.wordSuggestionLimit
+    configuration.wordSuggestion.limit
   );

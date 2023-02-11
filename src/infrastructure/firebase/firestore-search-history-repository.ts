@@ -19,8 +19,6 @@ import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository";
 import { ISavedWord } from "@/domain/saved-word";
 
-const batchSize = 50;
-
 interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
   time: Timestamp;
 }
@@ -31,7 +29,7 @@ export class FirestoreSearchHistoryRepository
   private readonly auth: Auth;
   private readonly firestore: Firestore;
 
-  constructor(app: FirebaseApp) {
+  constructor(app: FirebaseApp, private readonly batchSize: number) {
     this.auth = getAuth(app);
     this.firestore = getFirestore(app);
   }
@@ -40,7 +38,7 @@ export class FirestoreSearchHistoryRepository
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
-      limit(batchSize)
+      limit(this.batchSize)
     );
     let result = await getDocs(listQuery);
 

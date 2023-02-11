@@ -1,8 +1,13 @@
 {
   "name": "InfiniDict",
   "owner": "Yota Toyama",
-  "searchHistoryLimit": 10,
-  "wordSuggestionLimit": 10,
+  "searchHistory": {
+    "limit": 10,
+    "queryBatchSize": 50
+  },
+  "wordSuggestion": {
+    "limit": 10
+  },
   "firebase": {
     "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
     "authDomain": "dictionary-d4b4f.firebaseapp.com",

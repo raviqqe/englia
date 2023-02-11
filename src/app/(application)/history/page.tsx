@@ -69,7 +69,7 @@ export default (): JSX.Element => {
           {!subscribed && (
             <Footer>
               The size of search history is limited to{" "}
-              {configuration.searchHistoryLimit} words in a free plan. Upgrade
+              {configuration.searchHistory.limit} words in a free plan. Upgrade
               to a premium plan for infinite search history in{" "}
               <Link href="/settings">a settings page</Link>!
             </Footer>
