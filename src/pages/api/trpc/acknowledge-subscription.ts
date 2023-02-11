@@ -5,9 +5,7 @@ import { t } from "./trpc";
 export const acknowledgeSubscription = t.procedure
   .use(authorizationMiddleware)
   .input(z.object({ token: z.string() }))
-  .output(z.null())
-  .mutation(async ({ ctx: { application }, input: { token } }) => {
-    await application.googlePlayPurchaseManager.acknowledgeSubscription(token);
-
-    return null;
-  });
+  .output(z.unknown())
+  .mutation(({ ctx: { application }, input: { token } }) =>
+    application.googlePlayPurchaseManager.acknowledgeSubscription(token)
+  );
