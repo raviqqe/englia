@@ -1,6 +1,6 @@
 import styles from "./page.module.scss";
-import configuration from "@/configuration.json";
 import { createTitle } from "@/app/utilities";
+import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle("Privacy Policy") };
 

@@ -10,7 +10,7 @@ export const generateMetadata = ({
   params: { word },
 }: {
   params: { word: string };
-}) => ({
+}): { title: string } => ({
   title: createTitle(word),
 });
 

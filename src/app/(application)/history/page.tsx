@@ -8,10 +8,10 @@ import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 import { groupSavedWords, ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
-import { createTitle } from "@/app/utilities";
 
 export const metadata = { title: createTitle("Search History") };
 
