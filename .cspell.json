@@ -9,6 +9,7 @@
     "localforage",
     "luxon",
     "nextjs",
-    "trpc"
+    "trpc",
+    "yota"
   ]
 }
