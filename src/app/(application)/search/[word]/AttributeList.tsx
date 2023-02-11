@@ -1,3 +1,5 @@
+"use client";
+
 import styles from "./AttributeList.module.scss";
 import { useSettings } from "@/app/hooks";
 import { IAttribute } from "@/domain";
