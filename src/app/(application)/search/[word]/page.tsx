@@ -18,6 +18,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   // TODO Remove this hack when SSG is fixed in Next.js.
   word = decodeURI(word) === "[word]" ? "" : word;
 
+  // Optimize out cookie check for an empty word.
   const subscribed =
     word && cookies().get("subscribed")?.value === true.toString();
 
