@@ -2,12 +2,13 @@
   "name": "web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "./build.sh",
     "build:tsc": "tsc",
     "build:svg": "svgo asset/icon.svg -o public/icon.svg",
-    "build:word-suggestions": "ts-node src/scripts/build-fuse-index.ts",
+    "build:word-suggestions": "tsx src/scripts/build-fuse-index.ts",
     "build:png": "scripts/build_png.sh",
     "start": "next start",
     "lint": "next lint",
@@ -60,6 +61,8 @@
     "sass": "^1.58.0",
     "svgo": "^3.0.2",
     "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.1.2",
+    "tsx": "^3.12.3",
     "typescript": "^4.9.4",
     "vite-tsconfig-paths": "^4.0.5",
     "vitest": "^0.28.3"

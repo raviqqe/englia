@@ -1,6 +1,6 @@
 import { normalizeText } from "@/domain";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
-import { writeFile } from "fs/promises";
+import { mkdir, stat, writeFile } from "fs/promises";
 import ky from "ky";
 import { join } from "path";
 
@@ -14,6 +14,10 @@ const dataDirectory = "data/fuse";
     .split("\n")
     .map(normalizeText)
     .filter(Boolean);
+
+  if (!(await stat(dataDirectory))) {
+    await mkdir(dataDirectory);
+  }
 
   await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
   await writeFile(
