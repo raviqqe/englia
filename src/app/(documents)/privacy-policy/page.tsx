@@ -1,6 +1,8 @@
 import styles from "./page.module.scss";
 import configuration from "@/configuration.json";
 
+export const metadata = { title: "Privacy Policy | " + configuration.name };
+
 // https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
   <main className={styles.container}>

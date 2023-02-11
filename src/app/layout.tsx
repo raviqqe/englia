@@ -1,6 +1,12 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
 import "./global.scss";
+import configuration from "@/configuration.json";
+
+export const metadata = {
+  title: configuration.name,
+  description: configuration.description,
+};
 
 const font = Inter({ subsets: ["latin"] });
 
