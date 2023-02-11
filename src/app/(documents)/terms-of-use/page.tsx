@@ -1,7 +1,8 @@
 import styles from "./page.module.scss";
 import configuration from "@/configuration.json";
+import { createTitle } from "@/app/utilities";
 
-export const metadata = { title: "Terms of Use | " + configuration.name };
+export const metadata = { title: createTitle("Terms of Use") };
 
 // https://www.termsofusegenerator.net/
 export default (): JSX.Element => (

@@ -1,7 +1,8 @@
 import styles from "./page.module.scss";
 import configuration from "@/configuration.json";
+import { createTitle } from "@/app/utilities";
 
-export const metadata = { title: "Privacy Policy | " + configuration.name };
+export const metadata = { title: createTitle("Privacy Policy") };
 
 // https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
