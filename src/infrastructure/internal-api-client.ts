@@ -16,12 +16,12 @@ export class InternalApiClient {
     this.trpcClient = createTRPCProxyClient<Router>({
       links: [
         httpBatchLink({
-          url: "/api/trpc",
           headers: async () => {
             const token = await this.auth.currentUser?.getIdToken();
 
             return token ? { authorization: "Bearer " + token } : {};
           },
+          url: "/api/trpc",
         }),
       ],
     });
