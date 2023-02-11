@@ -1,8 +1,8 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
 import "./global.scss";
-import configuration from "@/configuration.json";
 import { ServiceWorker } from "./ServiceWorker";
+import configuration from "@/configuration.json";
 
 export const metadata = {
   creator: "Yota Toyama",
