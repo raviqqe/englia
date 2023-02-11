@@ -4,6 +4,7 @@
 .vercel
 .vscode
 build
+data/*
 node_modules
 out
 public/*.js
