@@ -3,19 +3,19 @@ import { IWordSuggestionService } from "./word-suggestion-service";
 
 const options = { keys: [] };
 
-interface FuseIndex {
-  keys: ReadonlyArray<string>;
+interface IFuseIndex {
+  keys: readonly string[];
   records: unknown;
 }
 
 export class FuseWordSuggestionService implements IWordSuggestionService {
   private readonly fuse: Fuse<string>;
 
-  constructor(words: string[], index: FuseIndex) {
+  constructor(words: string[], index: IFuseIndex) {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));
   }
 
-  public static createIndex(words: string[]): FuseIndex {
+  public static createIndex(words: string[]): IFuseIndex {
     return Fuse.createIndex(options.keys, words).toJSON();
   }
 
