@@ -10,10 +10,10 @@ interface ISettings {
 }
 
 const Context = createContext<ISettings>({
+  reload: () => Promise.resolve(),
   signedIn: null,
   subscribed: null,
   subscriptionAvailable: null,
-  reload: () => Promise.resolve(),
 });
 
 export const useSettings = (): ISettings => useContext(Context);
@@ -61,7 +61,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
 
   return (
     <Context.Provider
-      value={{ signedIn, subscriptionAvailable, subscribed, reload }}
+      value={{ reload, signedIn, subscriptionAvailable, subscribed }}
     >
       {children}
     </Context.Provider>
