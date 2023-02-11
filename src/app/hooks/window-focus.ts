@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useEffectOnce } from "react-use";
 
 export const useWindowFocus = (): boolean => {
-  const [focused, setFocused] = useState(false);
+  const [focused, setFocused] = useState(true);
 
   const handleFocus = useCallback(() => setFocused(true), [setFocused]);
   const handleBlur = useCallback(() => setFocused(false), [setFocused]);
