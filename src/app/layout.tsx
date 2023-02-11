@@ -5,7 +5,6 @@ import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 
 export const metadata = {
-  creator: "Yota Toyama",
   description: configuration.description,
   icons: { icon: "/icon.svg" },
   keywords: ["Dictionary", "English", "Education"],
