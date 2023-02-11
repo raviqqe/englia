@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import Image from "next/image";
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
@@ -18,8 +17,6 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   // TODO Remove this hack when SSG is fixed in Next.js.
   word = decodeURI(word) === "[word]" ? "" : word;
 
-  const subscribed = cookies().get("subscribed")?.value === true.toString();
-
   return (
     <main className={styles.container}>
       <SearchBar />
@@ -33,7 +30,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         >
           <div className={styles.definition}>
             {/* @ts-expect-error server component */}
-            <WordDefinition rich={subscribed} word={word} />
+            <WordDefinition word={word} />
           </div>
         </Suspense>
       ) : (
