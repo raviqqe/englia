@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { useAsync, useDebounce } from "react-use";
+import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { normalizeText } from "@/domain";
 import { useApplication } from "@/app/hooks";
