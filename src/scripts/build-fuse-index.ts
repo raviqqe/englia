@@ -1,8 +1,9 @@
+import { existsSync } from "fs";
+import { mkdir, writeFile } from "fs/promises";
+import { join } from "path";
+import ky from "ky";
 import { normalizeText } from "@/domain";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
-import { mkdir, stat, writeFile } from "fs/promises";
-import ky from "ky";
-import { join } from "path";
 
 // TODO Use a bigger corpus.
 const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
@@ -15,7 +16,7 @@ const dataDirectory = "data/fuse";
     .map(normalizeText)
     .filter(Boolean);
 
-  if (!(await stat(dataDirectory))) {
+  if (!existsSync(dataDirectory)) {
     await mkdir(dataDirectory);
   }
 
@@ -24,4 +25,8 @@ const dataDirectory = "data/fuse";
     join(dataDirectory, "index.json"),
     JSON.stringify(FuseWordSuggestionService.createIndex(words))
   );
-})();
+})().catch((error) => {
+  // eslint-disable-next-line no-console
+  console.error(error);
+  process.exit(1);
+});

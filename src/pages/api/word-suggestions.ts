@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import index from "../../../data/fuse/index.json";
 import words from "../../../data/fuse/words.json";
-import { IWordSuggestionService } from "@/infrastructure/word-suggestion-service";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
+import { IWordSuggestionService } from "@/infrastructure/word-suggestion-service";
 
 const wordSuggestionService: IWordSuggestionService =
   new FuseWordSuggestionService(words, index);

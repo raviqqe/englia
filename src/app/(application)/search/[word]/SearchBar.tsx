@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
-import { normalizeText } from "@/domain";
 import { useApplication } from "@/app/hooks";
+import { normalizeText } from "@/domain";
 
 const prefetchDelay = 200;
 const searchDelay = 500;

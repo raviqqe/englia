@@ -10,11 +10,12 @@ export class FuseWordSuggestionService implements IWordSuggestionService {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));
   }
 
-  public async suggest(text: string): Promise<string[]> {
-    return this.fuse.search(text).map(({ item }) => item);
-  }
-
   public static createIndex(words: string[]): object {
     return Fuse.createIndex(options.keys, words).toJSON();
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async suggest(text: string): Promise<string[]> {
+    return this.fuse.search(text).map(({ item }) => item);
   }
 }
