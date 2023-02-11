@@ -2,10 +2,11 @@
 
 import { MdLogout } from "react-icons/md";
 import { Button } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { useApplication, useSettings } from "@/app/hooks";
 
 export const SignOutButton = (): JSX.Element => {
   const application = useApplication();
+  const { reload } = useSettings();
 
   return (
     <Button
@@ -16,7 +17,7 @@ export const SignOutButton = (): JSX.Element => {
         }
 
         await application.authenticationController.signOut();
-        window.location.reload();
+        reload();
       }}
       theme="secondary"
     >

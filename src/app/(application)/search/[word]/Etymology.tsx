@@ -5,11 +5,10 @@ import { IEtymology } from "@/domain";
 
 interface IProps {
   etymology: IEtymology;
-  rich?: boolean;
   index?: number;
 }
 
-export const Etymology = ({ etymology, rich, index }: IProps): JSX.Element => (
+export const Etymology = ({ etymology, index }: IProps): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.wordContainer}>
       <h1 className={styles.word}>
@@ -23,7 +22,7 @@ export const Etymology = ({ etymology, rich, index }: IProps): JSX.Element => (
     <ul className={styles.partOfSpeechList}>
       {etymology.partsOfSpeech.map((partOfSpeech) => (
         <li key={partOfSpeech.partOfSpeech}>
-          <PartOfSpeech partOfSpeech={partOfSpeech} rich={rich} />
+          <PartOfSpeech partOfSpeech={partOfSpeech} />
         </li>
       ))}
     </ul>

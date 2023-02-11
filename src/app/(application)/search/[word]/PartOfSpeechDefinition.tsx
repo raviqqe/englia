@@ -4,25 +4,25 @@ import classNames from "classnames/bind";
 import { useToggle } from "react-use";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
+import { useSettings } from "@/app/hooks";
 import { IPartOfSpeechDefinition } from "@/domain";
 
 const classes = classNames.bind(styles);
 
 interface IProps {
   definition: IPartOfSpeechDefinition;
-  rich?: boolean;
 }
 
 export const PartOfSpeechDefinition = ({
   definition: { description, examples },
-  rich,
 }: IProps): JSX.Element => {
   const [examplesShown, toggle] = useToggle(false);
+  const { subscribed } = useSettings();
 
   return (
     <div>
       {description}{" "}
-      {rich && examples.length > 0 && (
+      {subscribed && examples.length > 0 && (
         <ExamplesButton on={examplesShown} onClick={toggle} />
       )}
       <ul className={classes("examples", { shown: examplesShown })}>

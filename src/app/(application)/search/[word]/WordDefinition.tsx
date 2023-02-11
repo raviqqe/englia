@@ -5,11 +5,9 @@ import { initializeServerApplication } from "@/server";
 
 interface IProps {
   word: string;
-  rich?: boolean;
 }
 
 export const WordDefinition = async ({
-  rich,
   word,
 }: IProps): Promise<JSX.Element> => {
   const { wordSearcher } = await initializeServerApplication();
@@ -24,7 +22,6 @@ export const WordDefinition = async ({
               etymology={etymology}
               index={definition.etymologies.length > 1 ? index : undefined}
               key={index}
-              rich={rich}
             />
           ))}
           <SaveSearchHistory word={definition.etymologies[0].word} />

@@ -1,7 +1,6 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
-import { useAsync } from "react-use";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { LegalNotice } from "./LegalNotice";
 import { SettingItem } from "./SettingItem";
@@ -12,19 +11,10 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { Footer, Title } from "@/app/components";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
-import { useApplication } from "@/app/hooks";
+import { useSettings } from "@/app/hooks";
 
 export default (): JSX.Element => {
-  const application = useApplication();
-  const { value: signedIn, loading } = useAsync(
-    async () => application?.authenticationController.isSignedIn(),
-    [application]
-  );
-  useAsync(async () => {
-    if (signedIn) {
-      await application?.internalApiClient.updateSubscriptionStatus();
-    }
-  }, [application, signedIn]);
+  const { signedIn } = useSettings();
 
   return (
     <main className={styles.container}>
@@ -40,7 +30,7 @@ export default (): JSX.Element => {
           }
           title="Device sync"
         >
-          <LoadingPlaceholder loading={loading}>
+          <LoadingPlaceholder loading={signedIn === null}>
             {signedIn ? (
               <SignOutButton />
             ) : (
