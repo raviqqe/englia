@@ -4,8 +4,8 @@ import { t } from "./trpc";
 
 export const updateSubscriptionStatus = t.procedure
   .use(authorizationMiddleware)
-  .input(z.never())
-  .output(z.unknown())
+  .input(z.void())
+  .output(z.void())
   .mutation(async ({ ctx: { application, userId } }) => {
     const user = await application.userRepository.get(userId);
 
