@@ -4,15 +4,6 @@ import { SearchBar } from "./SearchBar";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
-import { createTitle } from "@/app/utilities";
-
-export const generateMetadata = ({
-  params,
-}: {
-  params?: { word: string };
-}): { title: string } => ({
-  title: createTitle(params?.word ?? ""),
-});
 
 const iconSize = 512;
 
