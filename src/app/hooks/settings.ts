@@ -4,7 +4,6 @@ import { useApplication } from "./application";
 interface ISettings {
   signedIn: boolean | null;
   subscribed: boolean | null;
-  loading: boolean;
   reload: () => void;
 }
 
@@ -23,7 +22,6 @@ export const useSettigs = (): ISettings => {
   return {
     signedIn: signInState.value ?? null,
     subscribed: subscriptionState.value ?? null,
-    loading: signInState.loading || subscriptionState.loading,
     reload: () => {
       signInState.retry();
       subscriptionState.retry();
