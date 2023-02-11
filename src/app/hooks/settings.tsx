@@ -1,25 +1,24 @@
-import { createContext, ReactNode, useCallback, useContext } from "react";
-import { useAsync, useSessionStorage } from "react-use";
+import { createContext, ReactNode, useContext } from "react";
+import { useAsyncRetry } from "react-use";
 import { useApplication } from "./application";
 
 interface ISettings {
   signedIn: boolean | null;
   subscribed: boolean | null;
   subscriptionAvailable: boolean | null;
-  reload: () => Promise<void>;
+  reload: () => void;
 }
 
-const Context = createContext<ISettings>({
-  reload: () => Promise.resolve(),
+const initialSettings: ISettings = {
+  reload: () => {},
   signedIn: null,
   subscribed: null,
   subscriptionAvailable: null,
-});
+};
+
+const Context = createContext(initialSettings);
 
 export const useSettings = (): ISettings => useContext(Context);
-
-const useBooleanSetting = (key: string) =>
-  useSessionStorage<boolean | null>(key, null);
 
 interface IProps {
   children: ReactNode;
@@ -28,41 +27,26 @@ interface IProps {
 export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   const application = useApplication();
 
-  const [signedIn, setSignedIn] = useBooleanSetting("signed-in");
-  const [subscriptionAvailable, setSubscriptionAvailable] = useBooleanSetting(
-    "subscription-available"
-  );
-  const [subscribed, setSubscribed] = useBooleanSetting("subscribed");
-
-  const reload = useCallback(async () => {
+  const { value, retry } = useAsyncRetry(async () => {
     if (!application) {
-      return;
+      return initialSettings;
     }
 
-    setSubscriptionAvailable(
-      await application.subscriptionAvailabilityChecker.check()
-    );
     const signedIn = await application.authenticationController.isSignedIn();
-    setSignedIn(signedIn);
+    const subscriptionAvailable =
+      await application.subscriptionAvailabilityChecker.check();
 
-    if (!signedIn) {
-      return;
+    if (signedIn) {
+      await application.internalApiClient.updateSubscriptionStatus();
     }
 
-    await application.internalApiClient.updateSubscriptionStatus();
-    setSubscribed(await application.subscriptionChecker.check());
-  }, [application, setSignedIn, setSubscribed, setSubscriptionAvailable]);
+    const subscribed = await application.subscriptionChecker.check();
 
-  useAsync(async () => {
-    if ([signedIn, subscribed, subscriptionAvailable].includes(null)) {
-      await reload();
-    }
-  }, [reload, signedIn, subscribed, subscriptionAvailable]);
+    return { signedIn, subscribed, subscriptionAvailable };
+  }, [application]);
 
   return (
-    <Context.Provider
-      value={{ reload, signedIn, subscribed, subscriptionAvailable }}
-    >
+    <Context.Provider value={{ ...initialSettings, ...value, reload: retry }}>
       {children}
     </Context.Provider>
   );
