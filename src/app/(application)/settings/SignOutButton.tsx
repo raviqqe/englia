@@ -17,7 +17,7 @@ export const SignOutButton = (): JSX.Element => {
         }
 
         await application.authenticationController.signOut();
-        await reload();
+        reload();
       }}
       theme="secondary"
     >

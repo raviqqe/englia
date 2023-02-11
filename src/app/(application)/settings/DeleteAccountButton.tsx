@@ -20,7 +20,7 @@ export const DeleteAccountButton = (): JSX.Element => {
         }
 
         await application.accountDeleter.delete();
-        await reload();
+        reload();
       }}
       theme="dangerous"
     >

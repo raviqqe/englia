@@ -20,7 +20,7 @@ export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
       icon={icon}
       onClick={async () => {
         await application?.authenticationController.signIn(provider);
-        await reload();
+        reload();
       }}
     >
       Sign in with {name}

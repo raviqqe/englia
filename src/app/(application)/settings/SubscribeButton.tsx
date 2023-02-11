@@ -14,7 +14,7 @@ export const SubscribeButton = (): JSX.Element => {
       icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();
-        await reload();
+        reload();
       }}
     >
       Subscribe
