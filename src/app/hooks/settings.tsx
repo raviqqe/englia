@@ -1,6 +1,8 @@
-import { createContext, ReactNode, useContext } from "react";
+import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
+import { AsyncState } from "react-use/lib/useAsyncFn";
 import { useApplication } from "./application";
+import { useWindowFocus } from "./window-focus";
 
 interface ISettings {
   signedIn: boolean | null;
@@ -24,29 +26,60 @@ interface IProps {
   children: ReactNode;
 }
 
+const getBooleanState = (state: AsyncState<boolean>): boolean | null =>
+  state.loading ? null : state.value ?? null;
+
 export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   const application = useApplication();
 
-  const { value, retry } = useAsyncRetry(async () => {
+  const signInState = useAsyncRetry(
+    async () => application?.authenticationController.isSignedIn(),
+    [application]
+  );
+  const subscriptionAvailabilityState = useAsyncRetry(
+    async () => application?.subscriptionAvailabilityChecker.check(),
+    [application]
+  );
+  const subscriptionState = useAsyncRetry(async () => {
     if (!application) {
-      return initialSettings;
+      return undefined;
     }
 
     const signedIn = await application.authenticationController.isSignedIn();
-    const subscriptionAvailable =
-      await application.subscriptionAvailabilityChecker.check();
 
     if (signedIn) {
       await application.internalApiClient.updateSubscriptionStatus();
     }
 
-    const subscribed = await application.subscriptionChecker.check();
-
-    return { signedIn, subscribed, subscriptionAvailable };
+    return application.subscriptionChecker.check();
   }, [application]);
 
+  const reload = () => {
+    for (const state of [
+      signInState,
+      subscriptionState,
+      subscriptionAvailabilityState,
+    ]) {
+      state.retry();
+    }
+  };
+
+  const focused = useWindowFocus();
+  useEffect(() => {
+    if (focused) {
+      reload();
+    }
+  }, [focused]);
+
   return (
-    <Context.Provider value={{ ...initialSettings, ...value, reload: retry }}>
+    <Context.Provider
+      value={{
+        signedIn: getBooleanState(signInState),
+        subscribed: getBooleanState(subscriptionState),
+        subscriptionAvailable: getBooleanState(subscriptionAvailabilityState),
+        reload,
+      }}
+    >
       {children}
     </Context.Provider>
   );
