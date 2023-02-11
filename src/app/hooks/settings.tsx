@@ -51,7 +51,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
 
     await application.internalApiClient.updateSubscriptionStatus();
     setSubscribed(await application.subscriptionChecker.check());
-  }, [application]);
+  }, [application, setSignedIn, setSubscribed, setSubscriptionAvailable]);
 
   useAsync(async () => {
     if ([signedIn, subscribed, subscriptionAvailable].includes(null)) {
