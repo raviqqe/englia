@@ -52,7 +52,7 @@ exports[`parses a page of apple 1`] = `
               "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
               "examples": [
                 "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
-                "Sharon you've got a husband; And a family and a farm; I've got the apple of temptation; And a diamond snake around my arm",
+                "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
                 "Woman ate the apple, and discovered sex, and lost all shame, and lift up her fig—leaf, and she must suffer the pains of hell. Monthly.",
               ],
             },

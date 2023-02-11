@@ -300,7 +300,7 @@ const getExample = (node: ChildNode): string | null => {
           .map((node) =>
             normalizeText(removeAnnotations(domutils.textContent(node)))
           )
-          .join("; ")
+          .join(" / ")
       ) || null
     : null;
 };
