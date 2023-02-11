@@ -7,11 +7,11 @@ import { Loading } from "@/app/components";
 import { createTitle } from "@/app/utilities";
 
 export const generateMetadata = ({
-  params: { word },
+  params,
 }: {
-  params: { word: string };
+  params?: { word: string };
 }): { title: string } => ({
-  title: createTitle(word),
+  title: createTitle(params?.word ?? ""),
 });
 
 const iconSize = 512;
