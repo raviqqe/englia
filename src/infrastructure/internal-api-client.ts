@@ -28,7 +28,7 @@ export class InternalApiClient {
   }
 
   public async suggestWords(input: string): Promise<string[]> {
-    return this.trpcClient.wordSuggestions.query({ input });
+    return this.trpcClient.suggestWords.query({ input });
   }
 
   public async verifySubscription(token: string): Promise<boolean> {

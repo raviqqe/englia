@@ -2,13 +2,13 @@ import { acknowledgeSubscription } from "./acknowledge-subscription";
 import { t } from "./trpc";
 import { updateSubscriptionStatus } from "./update-subscription-status";
 import { verifySubscription } from "./verify-subscription";
-import { wordSuggestions } from "./word-suggestions";
+import { suggestWords } from "./suggest-words";
 
 export const router = t.router({
   acknowledgeSubscription,
+  suggestWords,
   updateSubscriptionStatus,
   verifySubscription,
-  wordSuggestions,
 });
 
 export type Router = typeof router;
