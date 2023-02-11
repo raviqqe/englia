@@ -15,6 +15,8 @@ import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 
+export * from "./server/word-suggestion";
+
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";

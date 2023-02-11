@@ -38,10 +38,11 @@ export const initializeClientApplication =
       firebaseApp
     );
     const localSearchHistoryRepository = new LocalSearchHistoryRepository(
-      configuration.searchHistoryLimit
+      configuration.searchHistory.limit
     );
     const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
-      firebaseApp
+      firebaseApp,
+      configuration.searchHistory.queryBatchSize
     );
     const currentUserRepository = new FirestoreCurrentUserRepository(
       firebaseApp
@@ -73,7 +74,7 @@ export const initializeClientApplication =
         currentUserRepository,
         localSearchHistoryRepository,
         remoteSearchHistoryRepository,
-        configuration.searchHistoryLimit
+        configuration.searchHistory.limit
       ),
       searchHistorySaver: new SearchHistorySaver(
         authenticationController,

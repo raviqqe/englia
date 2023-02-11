@@ -9,6 +9,10 @@ export class InternalApiClient {
     this.auth = getAuth(app);
   }
 
+  public async suggestWords(input: string): Promise<string[]> {
+    return (await this.post("/api/word-suggestions", { input })) as string[];
+  }
+
   public async verifySubscription(token: string): Promise<boolean> {
     return (await this.post("/api/verify-subscription", { token })) as boolean;
   }

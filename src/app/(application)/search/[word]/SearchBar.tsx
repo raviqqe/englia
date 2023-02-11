@@ -1,10 +1,10 @@
 "use client";
 
-import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { useAsync, useDebounce } from "react-use";
+import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
+import { useApplication } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 
 const prefetchDelay = 200;
@@ -16,6 +16,7 @@ const createLink = (word: string): string =>
 export const SearchBar = (): JSX.Element => {
   const listId = useId();
   const router = useRouter();
+  const application = useApplication();
   const [word, setWord] = useState("");
 
   useDebounce(
@@ -26,26 +27,13 @@ export const SearchBar = (): JSX.Element => {
     [word]
   );
 
-  const { value: fuse } = useAsync(async () => {
-    const words = await (await fetch("/words.txt")).text();
-
-    return new Fuse(
-      words
-        .split("\n")
-        .map((word) => normalizeText(word))
-        .filter(Boolean)
-    );
-  }, []);
-
   const [words, setWords] = useState<string[]>([]);
 
   useDebounce(
-    () =>
-      setWords(
-        fuse?.search(normalizeText(word)).map((result) => result.item) ?? []
-      ),
+    async () =>
+      setWords((await application?.internalApiClient.suggestWords(word)) ?? []),
     searchDelay,
-    [fuse, word]
+    [application, word]
   );
 
   return (
