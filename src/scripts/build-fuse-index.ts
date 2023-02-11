@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
-import ky from "ky";
+import got from "got";
 import { normalizeText } from "@/domain";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service";
 
@@ -9,11 +9,8 @@ const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
 const dataDirectory = "data/fuse";
 
 (async () => {
-  const response = await ky.get(wordsUrl);
-  const words = (await response.text())
-    .split("\n")
-    .map(normalizeText)
-    .filter(Boolean);
+  const response = await got.get(wordsUrl);
+  const words = response.body.split("\n").map(normalizeText).filter(Boolean);
 
   await mkdir(dataDirectory, { recursive: true });
   await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
