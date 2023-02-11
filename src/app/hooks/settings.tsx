@@ -31,6 +31,9 @@ interface IProps {
 const getBooleanState = (state: AsyncState<boolean>): boolean | null =>
   state.loading ? null : state.value ?? null;
 
+const getCachedBooleanState = (state: AsyncState<boolean>): boolean | null =>
+  state.value ?? null;
+
 export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   const application = useApplication();
 
@@ -78,7 +81,8 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
       value={{
         reload,
         signedIn: getBooleanState(signInState),
-        subscribed: getBooleanState(subscriptionState),
+        // Use a cached value to prevent flickering on some UI.
+        subscribed: getCachedBooleanState(subscriptionState),
         subscriptionAvailable: getBooleanState(subscriptionAvailabilityState),
       }}
     >
