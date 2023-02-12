@@ -7,20 +7,23 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   constructor(private readonly repository: ISearchHistoryRepository) {}
 
   public async *list(): AsyncIterable<ISavedWord[]> {
-    if (this.words.length) {
-      yield this.words;
+    for await (const words of this.listRaw()) {
+      if (words.length) {
+        yield words;
+      }
     }
+  }
+
+  private async *listRaw(): AsyncIterable<ISavedWord[]> {
+    yield this.words;
 
     const length = this.words.length;
     this.words = [];
 
-    for await (let allWords of this.repository.list()) {
-      const words = allWords.slice(Math.max(length - this.words.length, 0));
-      this.words.push(...allWords);
-
-      if (words.length) {
-        yield words;
-      }
+    for await (const words of this.repository.list()) {
+      // Cache words first.
+      this.words.push(...words);
+      yield words.slice(Math.max(length - this.words.length + words.length, 0));
     }
   }
 
