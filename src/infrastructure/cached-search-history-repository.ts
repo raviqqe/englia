@@ -15,6 +15,7 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   }
 
   private async *listRaw(): AsyncIterable<ISavedWord[]> {
+    console.log(this.words);
     yield this.words;
 
     const length = this.words.length;

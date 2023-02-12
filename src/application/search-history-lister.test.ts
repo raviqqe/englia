@@ -7,11 +7,12 @@ import {
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
+import { SubscriptionChecker } from "./subscription-checker";
 
 const buildLister = (searchHistoryLimit: number) =>
   new SearchHistoryLister(
+    new SubscriptionChecker(authenticationController, currentUserRepository),
     authenticationController,
-    currentUserRepository,
     localSearchHistoryRepository,
     remoteSearchHistoryRepository,
     searchHistoryLimit

@@ -3,12 +3,12 @@ import {
   IAuthenticationController,
   ISearchHistoryRepository,
 } from "@/infrastructure";
-import { ICurrentUserRepository } from "@/infrastructure/current-user-repository";
+import { SubscriptionChecker } from "./subscription-checker";
 
 export class SearchHistoryLister {
   constructor(
+    private readonly subscriptionChecker: SubscriptionChecker,
     private readonly authenticationController: IAuthenticationController,
-    private readonly currentUserRepository: ICurrentUserRepository,
     private readonly localSearchHistoryRepository: ISearchHistoryRepository,
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
     private readonly searchHistoryLimit: number
@@ -17,10 +17,9 @@ export class SearchHistoryLister {
   public async *list(): AsyncIterable<ISavedWord[]> {
     const signedIn = await this.authenticationController.isSignedIn();
 
-    let limit =
-      signedIn && (await this.currentUserRepository.get()).subscribed
-        ? Infinity
-        : this.searchHistoryLimit;
+    let limit = (await this.subscriptionChecker.check())
+      ? Infinity
+      : this.searchHistoryLimit;
 
     const repository = signedIn
       ? this.remoteSearchHistoryRepository

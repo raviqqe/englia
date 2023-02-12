@@ -62,6 +62,10 @@ export const initializeClientApplication =
       ),
       errorReporter
     );
+    const subscriptionChecker = new SubscriptionChecker(
+      authenticationController,
+      currentUserRepository
+    );
 
     return {
       accountDeleter: new AccountDeleter(
@@ -73,8 +77,8 @@ export const initializeClientApplication =
       internalApiClient,
       purchaseController,
       searchHistoryLister: new SearchHistoryLister(
+        subscriptionChecker,
         authenticationController,
-        currentUserRepository,
         localSearchHistoryRepository,
         remoteSearchHistoryRepository,
         configuration.searchHistory.limit
@@ -89,9 +93,6 @@ export const initializeClientApplication =
         currentUserRepository,
         purchaseController
       ),
-      subscriptionChecker: new SubscriptionChecker(
-        authenticationController,
-        currentUserRepository
-      ),
+      subscriptionChecker,
     };
   };
