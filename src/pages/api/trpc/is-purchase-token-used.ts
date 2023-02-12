@@ -1,0 +1,11 @@
+import { z } from "zod";
+import { authorizationMiddleware } from "./middleware";
+import { t } from "./trpc";
+
+export const isPurchaseTokenUsed = t.procedure
+  .use(authorizationMiddleware)
+  .input(z.object({ token: z.string() }))
+  .output(z.boolean())
+  .query(async ({ ctx: { application }, input: { token } }) =>
+    application.userRepository.isPurchaseTokenUsed(token)
+  );

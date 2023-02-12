@@ -54,7 +54,6 @@ export const initializeClientApplication =
     const purchaseController = new BrowserPurchaseController(
       configuration.googlePlay.serviceUrl,
       configuration.googlePlay.subscriptionId,
-      (user) => user.googlePlayPurchaseToken,
       internalApiClient,
       new GooglePlayPurchaseCancellationController(
         configuration.googlePlay.packageName,

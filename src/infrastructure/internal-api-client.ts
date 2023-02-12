@@ -27,6 +27,10 @@ export class InternalApiClient {
     });
   }
 
+  public async isPurchaseTokenUsed(token: string): Promise<boolean> {
+    return this.trpcClient.isPurchaseTokenUsed.query({ token });
+  }
+
   public async suggestWords(input: string): Promise<string[]> {
     return this.trpcClient.suggestWords.query({ input });
   }
