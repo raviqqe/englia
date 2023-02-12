@@ -9,13 +9,17 @@ export const updateSubscriptionStatus = t.procedure
   .mutation(async ({ ctx: { application, userId } }) => {
     const user = await application.userRepository.get(userId);
 
-    if (user.googlePlayPurchaseToken) {
-      await application.userRepository.set(userId, {
-        ...user,
-        subscribed:
-          await application.googlePlayPurchaseManager.getSubscriptionStatus(
-            user.googlePlayPurchaseToken
-          ),
-      });
+    if (!user.googlePlayPurchaseToken) {
+      return;
     }
+
+    const subscribed =
+      await application.googlePlayPurchaseManager.getSubscriptionStatus(
+        user.googlePlayPurchaseToken
+      );
+
+    await application.userRepository.set(userId, {
+      googlePlayPurchaseToken: subscribed ? user.googlePlayPurchaseToken : null,
+      subscribed,
+    });
   });
