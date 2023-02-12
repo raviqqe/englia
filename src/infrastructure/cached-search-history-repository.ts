@@ -1,6 +1,5 @@
 import { ISearchHistoryRepository } from "./search-history-repository";
 import { ISavedWord } from "@/domain/saved-word";
-import { sleep } from "@/domain";
 
 export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   private words: ISavedWord[] = [];
@@ -31,10 +30,6 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   }
 
   private async *listRaw(): AsyncIterable<ISavedWord[]> {
-    // This is to yield before the first cached batch as a workaround for a bug
-    // in react-infinite-scroll-hook.
-    await sleep(1);
-
     yield this.words;
 
     const length = this.words.length;

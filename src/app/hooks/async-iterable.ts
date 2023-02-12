@@ -1,3 +1,4 @@
+import { sleep } from "@/domain";
 import { useCallback, useEffect, useState } from "react";
 
 export const useAsyncIterable = <T>(
@@ -21,6 +22,9 @@ export const useAsyncIterable = <T>(
 
     setLoading(true);
 
+    // This is to yield before the first cached batch as a workaround for a bug
+    // in react-infinite-scroll-hook.
+    await sleep(0);
     const result = await iterable[Symbol.asyncIterator]().next();
 
     setArray((array) => [
