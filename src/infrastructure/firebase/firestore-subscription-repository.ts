@@ -9,7 +9,7 @@ import {
   IPurchaseTokenRepository,
 } from "../subscription-repository";
 
-const collectionPath = "purchaseTokens";
+const collectionPath = "subscriptions";
 
 export class FirestoreSubscriptionRepository
   implements IPurchaseTokenRepository
