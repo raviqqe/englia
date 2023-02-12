@@ -1,12 +1,12 @@
 export const sleep = async (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
-export const defer = <T extends (...args: unknown[]) => Promise<any>>(
-  callback: T
-): ((...args: Parameters<T>) => Promise<ReturnType<T>>) => {
-  let cache: Promise<ReturnType<T>>;
+export const defer = <T, F extends (...args: unknown[]) => Promise<T>>(
+  callback: F
+): ((...args: Parameters<F>) => Promise<T>) => {
+  let cache: Promise<T>;
 
-  return async (...args: Parameters<T>): Promise<ReturnType<T>> => {
+  return async (...args: Parameters<F>): Promise<T> => {
     const lastCache = cache;
     cache = callback(args);
 
