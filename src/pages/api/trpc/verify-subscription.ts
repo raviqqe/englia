@@ -7,12 +7,12 @@ export const verifySubscription = t.procedure
   .input(z.object({ token: z.string() }))
   .output(z.boolean())
   .mutation(async ({ ctx: { application, userId }, input: { token } }) => {
-    const verified =
-      await application.googlePlayPurchaseManager.verifySubscription(token);
-
     if (await application.userRepository.isGooglePlayPurchaseTokenUsed(token)) {
       throw new Error("Google Play purchase token already used by other user");
     }
+
+    const verified =
+      await application.googlePlayPurchaseManager.verifySubscription(token);
 
     // TODO Remove an old linkedPurchaseToken if any.
     // TODO Is supporting subscription upgrade and downgrade flows necessary?
