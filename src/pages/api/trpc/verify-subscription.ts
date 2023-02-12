@@ -8,7 +8,7 @@ export const verifySubscription = t.procedure
   .output(z.boolean())
   .mutation(async ({ ctx: { application, userId }, input: { token } }) => {
     if (await application.userRepository.isPurchaseTokenUsed(token)) {
-      throw new Error("Google Play purchase token already used by other user");
+      throw new Error("Purchase token already used");
     }
 
     const verified =
