@@ -29,6 +29,17 @@ export class FirestoreUserRepository implements IUserRepository {
     await this.getDocument(id).set(data);
   }
 
+  public async isGooglePlayPurchaseTokenUsed(token: string): Promise<boolean> {
+    return (
+      (
+        await this.firestore
+          .collection(collectionPath)
+          .where("googlePlayPurchaseToken", "==", token)
+          .get()
+      ).docs.length > 0
+    );
+  }
+
   private getDocument(id: string): DocumentReference {
     return this.firestore.doc(join(collectionPath, id));
   }
