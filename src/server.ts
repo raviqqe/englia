@@ -6,11 +6,13 @@ import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
+import { FirestorePurchaseTokenRepository } from "./infrastructure/firebase/firestore-purchase-token-repository";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
+import { IPurchaseTokenRepository } from "./infrastructure/purchase-token-repository";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
@@ -28,6 +30,7 @@ export interface IServerApplication {
   errorReporter: IErrorReporter;
   httpRequestAuthorizer: HttpRequestAuthorizer;
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
+  purchaseTokenRepository: IPurchaseTokenRepository;
   userRepository: IUserRepository;
   wordSearcher: IWordSearcher;
   wordSuggester: WordSuggester;
@@ -56,6 +59,9 @@ export const initializeServerApplication =
         googlePlayDeveloperApiKeyPath
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
+      purchaseTokenRepository: new FirestorePurchaseTokenRepository(
+        firebaseApp
+      ),
       userRepository: new FirestoreUserRepository(firebaseApp),
       wordSearcher: new CachedWordSearcher(
         new FallbackWordSearcher(

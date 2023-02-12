@@ -30,7 +30,11 @@ export class FirestorePurchaseTokenRepository
     await this.collection.doc(token.token).set(token);
   }
 
-  public async findByToken(token: string): Promise<IPurchaseToken | null> {
+  public async delete(token: string): Promise<void> {
+    await this.collection.doc(token).delete();
+  }
+
+  public async find(token: string): Promise<IPurchaseToken | null> {
     return (await this.collection.doc(token).get()).data() ?? null;
   }
 
