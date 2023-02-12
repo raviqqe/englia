@@ -32,6 +32,7 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
       { time: new Date(), word },
       ...this.words.filter((saved) => saved.word !== word),
     ];
+
     await this.repository.create(word);
   }
 
