@@ -20,6 +20,12 @@ export class FirestorePurchaseTokenRepository
     this.firestore = getFirestore(app);
   }
 
+  private get collection(): CollectionReference<IPurchaseToken> {
+    return this.firestore.collection(
+      collectionPath
+    ) as CollectionReference<IPurchaseToken>;
+  }
+
   public async create(token: IPurchaseToken): Promise<void> {
     await this.collection.doc(token.token).set(token);
   }
@@ -34,11 +40,5 @@ export class FirestorePurchaseTokenRepository
         await this.collection.where("userId", "==", userId).get()
       ).docs[0]?.data() ?? null
     );
-  }
-
-  private get collection(): CollectionReference<IPurchaseToken> {
-    return this.firestore.collection(
-      collectionPath
-    ) as CollectionReference<IPurchaseToken>;
   }
 }
