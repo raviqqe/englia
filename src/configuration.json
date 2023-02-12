@@ -1,5 +1,6 @@
 {
   "name": "InfiniDict",
+  "description": "Search, learn, and memorize English words.",
   "owner": "Yota Toyama",
   "searchHistory": {
     "limit": 10,

@@ -1,6 +1,15 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
 import "./global.scss";
+import { ServiceWorker } from "./ServiceWorker";
+import configuration from "@/configuration.json";
+
+export const metadata = {
+  description: configuration.description,
+  icons: { icon: "/icon.svg" },
+  keywords: ["Dictionary", "English", "Education"],
+  title: configuration.name,
+};
 
 const font = Inter({ subsets: ["latin"] });
 
@@ -12,5 +21,6 @@ export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head />
     <body className={font.className}>{children}</body>
+    <ServiceWorker />
   </html>
 );

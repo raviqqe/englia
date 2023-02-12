@@ -12,6 +12,9 @@ import styles from "./page.module.scss";
 import { Footer, Title } from "@/app/components";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
+import { createTitle } from "@/app/utilities";
+
+export const metadata = { title: createTitle("Settings") };
 
 export default (): JSX.Element => {
   const { signedIn } = useSettings();

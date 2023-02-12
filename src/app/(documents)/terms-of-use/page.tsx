@@ -1,11 +1,15 @@
 import styles from "./page.module.scss";
+import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
+export const metadata = { title: createTitle("Terms of Use") };
+
+// TODO Use MDX.
 // https://www.termsofusegenerator.net/
 export default (): JSX.Element => (
   <main className={styles.container}>
     <h1>Terms of Use</h1>
-    <p>Version 1.0</p>
+    <p>Last updated: February 23, 2023</p>
     <p>
       The {configuration.name} website located at https://dictionary.code2d.org
       is a copyrighted work belonging to {configuration.owner}. Certain features

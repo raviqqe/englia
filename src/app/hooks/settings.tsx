@@ -1,8 +1,8 @@
 import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import { AsyncState } from "react-use/lib/useAsyncFn";
+import useWindowFocus from "use-window-focus";
 import { useApplication } from "./application";
-import { useWindowFocus } from "./window-focus";
 
 interface ISettings {
   signedIn: boolean | null;
