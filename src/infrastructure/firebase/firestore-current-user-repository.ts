@@ -26,14 +26,11 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
       throw new Error("User not authenticated");
     }
 
-    const document = await getDoc(
-      doc(collection(this.firestore, "users"), user.uid)
-    );
-
     return {
-      googlePlayPurchaseToken: null,
       subscribed: false,
-      ...document.data(),
+      ...(
+        await getDoc(doc(collection(this.firestore, "users"), user.uid))
+      ).data(),
     };
   }
 }

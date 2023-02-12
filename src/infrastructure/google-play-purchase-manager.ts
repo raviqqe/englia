@@ -106,7 +106,9 @@ export class GooglePlayPurchaseManager {
     ].includes(purchase.subscriptionState as SubscriptionState);
   }
 
-  private async getPurchase(token: string) {
+  private async getPurchase(
+    token: string
+  ): Promise<androidpublisher_v3.Schema$SubscriptionPurchaseV2> {
     // spell-checker: disable-next-line
     const { data: purchase } = await this.client.purchases.subscriptionsv2.get({
       packageName: this.packageName,

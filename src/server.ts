@@ -6,12 +6,14 @@ import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
+import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
+import { IPurchaseTokenRepository } from "./infrastructure/subscription-repository";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
@@ -28,6 +30,7 @@ export interface IServerApplication {
   errorReporter: IErrorReporter;
   httpRequestAuthorizer: HttpRequestAuthorizer;
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
+  subscriptionRepository: IPurchaseTokenRepository;
   userRepository: IUserRepository;
   wordSearcher: IWordSearcher;
   wordSuggester: WordSuggester;
@@ -56,6 +59,7 @@ export const initializeServerApplication =
         googlePlayDeveloperApiKeyPath
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
+      subscriptionRepository: new FirestoreSubscriptionRepository(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
       wordSearcher: new CachedWordSearcher(
         new FallbackWordSearcher(

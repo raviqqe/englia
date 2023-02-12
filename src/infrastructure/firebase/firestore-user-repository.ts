@@ -19,7 +19,6 @@ export class FirestoreUserRepository implements IUserRepository {
 
   public async get(id: string): Promise<IUser> {
     return {
-      googlePlayPurchaseToken: null,
       subscribed: false,
       ...(await this.getDocument(id).get()).data(),
     };
@@ -27,17 +26,6 @@ export class FirestoreUserRepository implements IUserRepository {
 
   public async set(id: string, data: IUser): Promise<void> {
     await this.getDocument(id).set(data);
-  }
-
-  public async isPurchaseTokenUsed(token: string): Promise<boolean> {
-    return (
-      (
-        await this.firestore
-          .collection(collectionPath)
-          .where("googlePlayPurchaseToken", "==", token)
-          .get()
-      ).docs.length > 0
-    );
   }
 
   private getDocument(id: string): DocumentReference {
