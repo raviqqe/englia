@@ -1,4 +1,4 @@
-import { it, expect, beforeEach } from "vitest";
+import { it, expect } from "vitest";
 import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
 import { user } from "@/domain/test";
 import {
@@ -8,12 +8,6 @@ import {
 } from "@/infrastructure/test";
 
 const token = "foo";
-
-beforeEach(() => {
-  purchaseController.isSubscriptionPurchasedByUser.mockImplementation(
-    async (user) => user.googlePlayPurchaseToken === token
-  );
-});
 
 for (const testCase of [
   {

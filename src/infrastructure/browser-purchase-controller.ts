@@ -2,7 +2,6 @@ import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPurchaseController } from "./purchase-controller";
-import { IUser } from "@/domain";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -34,7 +33,6 @@ export class BrowserPurchaseController implements IPurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
-    private readonly getToken: (user: IUser) => string | null,
     private readonly internalApiClient: InternalApiClient,
     private readonly purchaseCancellationController: IPurchaseCancellationController,
     private readonly errorReporter: IErrorReporter
@@ -83,22 +81,13 @@ export class BrowserPurchaseController implements IPurchaseController {
     await this.purchaseCancellationController.cancel();
   }
 
-  public async isSubscriptionPurchasedByUser(user: IUser): Promise<boolean> {
-    const purchase = await this.getPurchase();
-    const token = this.getToken(user);
-
-    if (purchase && token && token !== purchase.purchaseToken) {
-      this.errorReporter.report(new Error("Purchase token mismatch"), {
-        purchase,
-        user,
-      });
-    }
-
-    return !!(purchase && token && purchase.purchaseToken === token);
-  }
-
   public async isSubscriptionPurchased(): Promise<boolean> {
-    return !!(await this.getPurchase());
+    const purchase = await this.getPurchase();
+
+    return (
+      !!purchase &&
+      this.internalApiClient.isPurchaseTokenUsed(purchase.purchaseToken)
+    );
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
