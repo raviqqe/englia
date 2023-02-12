@@ -105,3 +105,31 @@ it("lists infinite words from a remote repository for a subscribed user", async 
   expect((await iterator.next()).value).toEqual([word]);
   expect((await iterator.next()).value).toEqual([word]);
 });
+
+it("caches subscription check", async () => {
+  const lister = buildLister(1);
+  const word = { time: new Date(), word: "foo" };
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  currentUserRepository.get.mockResolvedValue({ ...user, subscribed: true });
+  remoteSearchHistoryRepository.list.mockImplementation(async function* () {
+    yield [word, word];
+  });
+
+  let iterator = lister.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value.length).toBe(2);
+  expect((await iterator.next()).done).toEqual(true);
+
+  currentUserRepository.get.mockResolvedValue({ ...user, subscribed: false });
+
+  iterator = lister.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value.length).toBe(2);
+  expect((await iterator.next()).done).toEqual(true);
+
+  iterator = lister.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value.length).toBe(1);
+  expect((await iterator.next()).done).toEqual(true);
+});
