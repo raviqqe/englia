@@ -22,7 +22,5 @@ export const updateSubscriptionStatus = t.procedure
       await application.subscriptionRepository.delete(token.token);
     }
 
-    await application.userRepository.set(userId, {
-      subscribed,
-    });
+    await application.userRepository.set(userId, { subscribed });
   });

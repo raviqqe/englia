@@ -18,8 +18,8 @@ export const verifySubscription = t.procedure
     // TODO Is supporting subscription upgrade and downgrade flows necessary?
     // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
     if (verified) {
-      await application.userRepository.set(userId, { subscribed: true });
       await application.subscriptionRepository.create({ token, userId });
+      await application.userRepository.set(userId, { subscribed: true });
     }
 
     return verified;
