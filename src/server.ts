@@ -12,8 +12,8 @@ import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-wor
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
-import { IPurchaseTokenRepository } from "./infrastructure/subscription-repository";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
+import { IPurchaseTokenRepository } from "./infrastructure/subscription-repository";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
@@ -59,9 +59,7 @@ export const initializeServerApplication =
         googlePlayDeveloperApiKeyPath
       ),
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
-      subscriptionRepository: new FirestoreSubscriptionRepository(
-        firebaseApp
-      ),
+      subscriptionRepository: new FirestoreSubscriptionRepository(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
       wordSearcher: new CachedWordSearcher(
         new FallbackWordSearcher(
