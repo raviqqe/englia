@@ -7,7 +7,7 @@ export const verifySubscription = t.procedure
   .input(z.object({ token: z.string() }))
   .output(z.boolean())
   .mutation(async ({ ctx: { application, userId }, input: { token } }) => {
-    if (await application.purchaseTokenRepository.find(token)) {
+    if (await application.subscriptionRepository.findByToken(token)) {
       throw new Error("Purchase token already used");
     }
 
@@ -19,7 +19,7 @@ export const verifySubscription = t.procedure
     // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
     if (verified) {
       await application.userRepository.set(userId, { subscribed: true });
-      await application.purchaseTokenRepository.create({ token, userId });
+      await application.subscriptionRepository.create({ token, userId });
     }
 
     return verified;

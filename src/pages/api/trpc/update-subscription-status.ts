@@ -7,9 +7,7 @@ export const updateSubscriptionStatus = t.procedure
   .input(z.void())
   .output(z.void())
   .mutation(async ({ ctx: { application, userId } }) => {
-    const token = await application.purchaseTokenRepository.findByUserId(
-      userId
-    );
+    const token = await application.subscriptionRepository.findByUserId(userId);
 
     if (!token) {
       return;
@@ -21,7 +19,7 @@ export const updateSubscriptionStatus = t.procedure
       );
 
     if (!subscribed) {
-      await application.purchaseTokenRepository.delete(token.token);
+      await application.subscriptionRepository.delete(token.token);
     }
 
     await application.userRepository.set(userId, {

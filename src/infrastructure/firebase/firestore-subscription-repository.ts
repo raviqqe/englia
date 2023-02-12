@@ -5,13 +5,13 @@ import {
   CollectionReference,
 } from "firebase-admin/firestore";
 import {
-  IPurchaseToken,
+  ISubscription,
   IPurchaseTokenRepository,
-} from "../purchase-token-repository";
+} from "../subscription-repository";
 
 const collectionPath = "purchaseTokens";
 
-export class FirestorePurchaseTokenRepository
+export class FirestoreSubscriptionRepository
   implements IPurchaseTokenRepository
 {
   private readonly firestore: Firestore;
@@ -20,13 +20,13 @@ export class FirestorePurchaseTokenRepository
     this.firestore = getFirestore(app);
   }
 
-  private get collection(): CollectionReference<IPurchaseToken> {
+  private get collection(): CollectionReference<ISubscription> {
     return this.firestore.collection(
       collectionPath
-    ) as CollectionReference<IPurchaseToken>;
+    ) as CollectionReference<ISubscription>;
   }
 
-  public async create(token: IPurchaseToken): Promise<void> {
+  public async create(token: ISubscription): Promise<void> {
     await this.collection.doc(token.token).set(token);
   }
 
@@ -34,11 +34,11 @@ export class FirestorePurchaseTokenRepository
     await this.collection.doc(token).delete();
   }
 
-  public async find(token: string): Promise<IPurchaseToken | null> {
+  public async findByToken(token: string): Promise<ISubscription | null> {
     return (await this.collection.doc(token).get()).data() ?? null;
   }
 
-  public async findByUserId(userId: string): Promise<IPurchaseToken | null> {
+  public async findByUserId(userId: string): Promise<ISubscription | null> {
     return (
       (
         await this.collection.where("userId", "==", userId).get()

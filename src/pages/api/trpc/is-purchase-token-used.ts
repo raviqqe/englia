@@ -8,5 +8,5 @@ export const isPurchaseTokenUsed = t.procedure
   .output(z.boolean())
   .query(
     async ({ ctx: { application }, input: { token } }) =>
-      !!(await application.purchaseTokenRepository.find(token))
+      !!(await application.subscriptionRepository.findByToken(token))
   );
