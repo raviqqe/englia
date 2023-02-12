@@ -6,6 +6,7 @@ import { SubscriptionChecker } from "./application/subscription-checker";
 import configuration from "./configuration.json";
 import { IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
+import { CachedSearchHistoryRepository } from "./infrastructure/cached-search-history-repository";
 import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller";
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "./infrastructure/firebase/firestore-current-user-repository";
@@ -40,9 +41,11 @@ export const initializeClientApplication =
     const localSearchHistoryRepository = new LocalSearchHistoryRepository(
       configuration.searchHistory.limit
     );
-    const remoteSearchHistoryRepository = new FirestoreSearchHistoryRepository(
-      firebaseApp,
-      configuration.searchHistory.queryBatchSize
+    const remoteSearchHistoryRepository = new CachedSearchHistoryRepository(
+      new FirestoreSearchHistoryRepository(
+        firebaseApp,
+        configuration.searchHistory.queryBatchSize
+      )
     );
     const currentUserRepository = new FirestoreCurrentUserRepository(
       firebaseApp
@@ -59,6 +62,10 @@ export const initializeClientApplication =
       ),
       errorReporter
     );
+    const subscriptionChecker = new SubscriptionChecker(
+      authenticationController,
+      currentUserRepository
+    );
 
     return {
       accountDeleter: new AccountDeleter(
@@ -70,8 +77,8 @@ export const initializeClientApplication =
       internalApiClient,
       purchaseController,
       searchHistoryLister: new SearchHistoryLister(
+        subscriptionChecker,
         authenticationController,
-        currentUserRepository,
         localSearchHistoryRepository,
         remoteSearchHistoryRepository,
         configuration.searchHistory.limit
@@ -86,9 +93,6 @@ export const initializeClientApplication =
         currentUserRepository,
         purchaseController
       ),
-      subscriptionChecker: new SubscriptionChecker(
-        authenticationController,
-        currentUserRepository
-      ),
+      subscriptionChecker,
     };
   };

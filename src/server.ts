@@ -1,9 +1,9 @@
-import { CachedWordSearcher } from "./application/cached-word-searcher";
-import { FallbackWordSearcher } from "./application/fallback-word-searcher";
 import { WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
 import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
+import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
+import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";

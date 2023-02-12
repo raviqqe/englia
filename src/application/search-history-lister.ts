@@ -1,28 +1,30 @@
+import { SubscriptionChecker } from "./subscription-checker";
+import { defer } from "@/domain";
 import { ISavedWord } from "@/domain/saved-word";
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
 } from "@/infrastructure";
-import { ICurrentUserRepository } from "@/infrastructure/current-user-repository";
 
 export class SearchHistoryLister {
+  private readonly isUserSubscribed = defer(() =>
+    this.subscriptionChecker.check()
+  );
+
   constructor(
+    private readonly subscriptionChecker: SubscriptionChecker,
     private readonly authenticationController: IAuthenticationController,
-    private readonly currentUserRepository: ICurrentUserRepository,
     private readonly localSearchHistoryRepository: ISearchHistoryRepository,
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
     private readonly searchHistoryLimit: number
   ) {}
 
   public async *list(): AsyncIterable<ISavedWord[]> {
-    const signedIn = await this.authenticationController.isSignedIn();
+    let limit = (await this.isUserSubscribed())
+      ? Infinity
+      : this.searchHistoryLimit;
 
-    let limit =
-      signedIn && (await this.currentUserRepository.get()).subscribed
-        ? Infinity
-        : this.searchHistoryLimit;
-
-    const repository = signedIn
+    const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
