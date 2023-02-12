@@ -1,5 +1,5 @@
-import { CachedWordSearcher } from "./application/cached-word-searcher";
-import { FallbackWordSearcher } from "./application/fallback-word-searcher";
+import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
+import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
 import { IWordDefinition } from "./domain";
