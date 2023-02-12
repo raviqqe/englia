@@ -4,6 +4,7 @@ export interface IPurchaseToken {
 }
 
 export interface IPurchaseTokenRepository {
-  create(token: string, userId: string): Promise<void>;
-  find(token: string): Promise<void>;
+  create(token: IPurchaseToken): Promise<void>;
+  findByToken(token: string): Promise<IPurchaseToken | null>;
+  findByUserId(userId: string): Promise<IPurchaseToken | null>;
 }

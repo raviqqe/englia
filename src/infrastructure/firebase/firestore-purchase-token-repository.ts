@@ -1,11 +1,13 @@
-import { join } from "path";
 import { App } from "firebase-admin/app";
 import {
   Firestore,
   getFirestore,
-  DocumentReference,
+  CollectionReference,
 } from "firebase-admin/firestore";
-import { IPurchaseTokenRepository } from "../purchase-token-repository";
+import {
+  IPurchaseToken,
+  IPurchaseTokenRepository,
+} from "../purchase-token-repository";
 
 const collectionPath = "purchaseTokens";
 
@@ -18,30 +20,25 @@ export class FirestorePurchaseTokenRepository
     this.firestore = getFirestore(app);
   }
 
-  public async create(token: string, userId: string): Promise<void> {
-    await this.getDocument(token).set(data);
+  public async create(token: IPurchaseToken): Promise<void> {
+    await this.collection.doc(token.token).set(token);
   }
 
-  public async find(token: string): Promise<IPurchaseToken> {
-    return {
-      googlePlayPurchaseToken: null,
-      subscribed: false,
-      ...(await this.getDocument(id).get()).data(),
-    };
+  public async findByToken(token: string): Promise<IPurchaseToken | null> {
+    return (await this.collection.doc(token).get()).data() ?? null;
   }
 
-  public async isPurchaseTokenUsed(token: string): Promise<boolean> {
+  public async findByUserId(userId: string): Promise<IPurchaseToken | null> {
     return (
       (
-        await this.firestore
-          .collection(collectionPath)
-          .where("googlePlayPurchaseToken", "==", token)
-          .get()
-      ).docs.length > 0
+        await this.collection.where("userId", "==", userId).get()
+      ).docs[0]?.data() ?? null
     );
   }
 
-  private getDocument(id: string): DocumentReference {
-    return this.firestore.doc(join(collectionPath, id));
+  private get collection(): CollectionReference<IPurchaseToken> {
+    return this.firestore.collection(
+      collectionPath
+    ) as CollectionReference<IPurchaseToken>;
   }
 }
