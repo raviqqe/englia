@@ -87,11 +87,14 @@ export class BrowserPurchaseController implements IPurchaseController {
     const purchase = await this.getPurchase();
     const token = this.getToken(user);
 
-    return !!(
-      purchase &&
-      token &&
-      (await this.getPurchase())?.purchaseToken === token
-    );
+    if (token !== purchase?.purchaseToken) {
+      this.errorReporter.report(new Error("Token mismatch"), {
+        purchase,
+        user,
+      });
+    }
+
+    return !!(purchase && token && purchase.purchaseToken === token);
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
