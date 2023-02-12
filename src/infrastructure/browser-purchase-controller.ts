@@ -88,7 +88,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     const token = this.getToken(user);
 
     if (token !== purchase?.purchaseToken) {
-      this.errorReporter.report(new Error("Token mismatch"), {
+      this.errorReporter.report(new Error("Purchase token mismatch"), {
         purchase,
         user,
       });
