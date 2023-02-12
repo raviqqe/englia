@@ -26,8 +26,8 @@ export class FirestoreSubscriptionRepository
     ) as CollectionReference<ISubscription>;
   }
 
-  public async create(token: ISubscription): Promise<void> {
-    await this.collection.doc(token.token).set(token);
+  public async create(subscription: ISubscription): Promise<void> {
+    await this.collection.doc(subscription.token).set(subscription);
   }
 
   public async delete(token: string): Promise<void> {
