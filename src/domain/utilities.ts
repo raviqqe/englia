@@ -4,7 +4,7 @@ export const sleep = async (ms: number): Promise<void> =>
 export const defer = <T, F extends (...args: unknown[]) => Promise<T>>(
   callback: F
 ): ((...args: Parameters<F>) => Promise<T>) => {
-  let cache: Promise<T>;
+  let cache: Promise<T> | undefined = undefined;
 
   return async (...args: Parameters<F>): Promise<T> => {
     const lastCache = cache;

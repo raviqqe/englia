@@ -1,6 +1,6 @@
+import { it, expect } from "vitest";
 import { CachedSearchHistoryRepository } from "./cached-search-history-repository";
 import { searchHistoryRepository } from "./test/search-history-repository";
-import { it, expect } from "vitest";
 
 it("creates a word", async () => {
   const word = "foo";

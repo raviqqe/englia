@@ -1,5 +1,6 @@
 import { it, expect } from "vitest";
 import { SearchHistoryLister } from "./search-history-lister";
+import { SubscriptionChecker } from "./subscription-checker";
 import { user } from "@/domain/test";
 import {
   authenticationController,
@@ -7,7 +8,6 @@ import {
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
-import { SubscriptionChecker } from "./subscription-checker";
 
 const buildLister = (searchHistoryLimit: number) =>
   new SearchHistoryLister(
@@ -118,18 +118,18 @@ it("caches subscription check", async () => {
 
   let iterator = lister.list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value.length).toBe(2);
+  expect((await iterator.next()).value).toHaveLength(2);
   expect((await iterator.next()).done).toEqual(true);
 
   currentUserRepository.get.mockResolvedValue({ ...user, subscribed: false });
 
   iterator = lister.list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value.length).toBe(2);
+  expect((await iterator.next()).value).toHaveLength(2);
   expect((await iterator.next()).done).toEqual(true);
 
   iterator = lister.list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value.length).toBe(1);
+  expect((await iterator.next()).value).toHaveLength(1);
   expect((await iterator.next()).done).toEqual(true);
 });

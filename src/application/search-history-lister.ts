@@ -1,10 +1,10 @@
+import { SubscriptionChecker } from "./subscription-checker";
 import { defer } from "@/domain";
 import { ISavedWord } from "@/domain/saved-word";
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
 } from "@/infrastructure";
-import { SubscriptionChecker } from "./subscription-checker";
 
 export class SearchHistoryLister {
   private readonly isUserSubscribed = defer(() =>
