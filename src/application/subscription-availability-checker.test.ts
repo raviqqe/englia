@@ -46,7 +46,7 @@ for (const testCase of [
     user: { ...user, subscribed: false },
   },
   {
-    available: true,
+    available: false,
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
@@ -54,7 +54,7 @@ for (const testCase of [
   },
   {
     available: false,
-    signedIn: false,
+    signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
     user: { ...user, googlePlayPurchaseToken: token, subscribed: true },
