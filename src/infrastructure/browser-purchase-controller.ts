@@ -91,6 +91,10 @@ export class BrowserPurchaseController implements IPurchaseController {
   }
 
   public async isAvailable(): Promise<boolean> {
+    if (!window.getDigitalGoodsService) {
+      return false;
+    }
+
     try {
       await this.getService();
 
