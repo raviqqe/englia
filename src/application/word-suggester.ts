@@ -1,9 +1,9 @@
 import { normalizeText } from "@/domain";
-import { IWordSuggestionService } from "@/infrastructure";
+import { IWordSuggester } from "@/infrastructure";
 
 export class WordSuggester {
   constructor(
-    private readonly wordSuggestionService: IWordSuggestionService,
+    private readonly wordSuggestionService: IWordSuggester,
     private readonly wordLimit: number
   ) {}
 

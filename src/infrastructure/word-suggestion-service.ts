@@ -1,3 +1,3 @@
-export interface IWordSuggestionService {
+export interface IWordSuggester {
   suggest: (input: string) => Promise<string[]>;
 }
