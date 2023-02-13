@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./page.module.scss";
-import { Footer, Title } from "@/app/components";
+import { Title } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 import { createTitle } from "@/app/utilities";
 import { useEffect } from "react";
@@ -21,10 +21,6 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Title>Premium plan</Title>
       <div></div>
-      <Footer className={styles.footer}>
-        <LegalNotice />
-        <WiktionaryNotice />
-      </Footer>
     </main>
   );
 };
