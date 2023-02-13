@@ -7,13 +7,12 @@ import { createTitle } from "@/app/utilities";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
-import { CancelSubscriptionButton } from "../CancelSubscriptionButton";
 import { SubscribeButton } from "../SubscribeButton";
 
 export const metadata = { title: createTitle("Settings") };
 
 export default (): JSX.Element => {
-  const { signedIn, subscribed, reload } = useSettings();
+  const { signedIn, subscribed } = useSettings();
   const router = useRouter();
 
   useEffect(() => {
@@ -33,7 +32,7 @@ export default (): JSX.Element => {
         </ul>
       </div>
       <LoadingPlaceholder loading={subscribed === null}>
-        {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
+        <SubscribeButton />
       </LoadingPlaceholder>
     </main>
   );
