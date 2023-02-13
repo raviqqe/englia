@@ -9,7 +9,7 @@
   background: rgba(0, 0, 0, 0.5);
 
   > * {
-    max-width: calc(100dvw - 2rem);
+    max-width: var(--modal-width);
     max-height: calc(100dvh - 2rem);
     overflow: scroll;
     box-sizing: border-box;
