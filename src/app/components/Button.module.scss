@@ -9,6 +9,7 @@
   border: 0.1rem solid var(--primary-interactive-color);
   border-radius: 0.5em;
   box-shadow: var(--box-shadow);
+  flex-shrink: 0;
 }
 
 .secondary {

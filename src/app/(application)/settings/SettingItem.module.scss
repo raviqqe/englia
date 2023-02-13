@@ -3,7 +3,6 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 0;
 }
 
 .definition {
@@ -21,14 +20,6 @@
   margin-top: 0.8rem;
   max-width: 54ex;
   color: var(--secondary-text-color);
-
-  > :first-child {
-    margin-top: 0;
-  }
-
-  > :last-child {
-    margin-bottom: 0;
-  }
 }
 
 .input {

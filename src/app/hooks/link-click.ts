@@ -1,0 +1,12 @@
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect } from "react";
+
+export const useLinkClick = (href: string): (() => void) => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch(href);
+  }, [href]);
+
+  return useCallback(() => router.push(href), [href]);
+};
