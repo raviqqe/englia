@@ -90,7 +90,7 @@ it("lists infinite words from a remote repository for a subscribed user", async 
   const word = { time: new Date(), word: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
-  currentUserRepository.get.mockResolvedValue({
+  currentUserRepository.find.mockResolvedValue({
     ...user,
     subscribed: true,
   });
@@ -111,7 +111,7 @@ it("caches subscription check", async () => {
   const word = { time: new Date(), word: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
-  currentUserRepository.get.mockResolvedValue({ ...user, subscribed: true });
+  currentUserRepository.find.mockResolvedValue({ ...user, subscribed: true });
   remoteSearchHistoryRepository.list.mockImplementation(async function* () {
     yield [word, word];
   });
@@ -121,7 +121,7 @@ it("caches subscription check", async () => {
   expect((await iterator.next()).value).toHaveLength(2);
   expect((await iterator.next()).done).toEqual(true);
 
-  currentUserRepository.get.mockResolvedValue({ ...user, subscribed: false });
+  currentUserRepository.find.mockResolvedValue({ ...user, subscribed: false });
 
   iterator = lister.list()[Symbol.asyncIterator]();
 

@@ -10,7 +10,7 @@ export class SubscriptionChecker {
   public async check(): Promise<boolean> {
     return (
       (await this.authenticationController.isSignedIn()) &&
-      (await this.currentUserRepository.get()).subscribed
+      (await this.currentUserRepository.find()).subscribed
     );
   }
 }
