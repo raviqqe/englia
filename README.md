@@ -27,6 +27,7 @@ English dictionary for English learners.
 1. Set a URL.
 1. Set package ID.
 1. Set a version.
+1. Set a version code.
 1. Enable Google Play billing.
 1. Set a signing key.
 1. Click a "Download Package" button.
