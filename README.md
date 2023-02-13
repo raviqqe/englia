@@ -20,6 +20,7 @@ English dictionary for English learners.
 - Searching "apple"
   - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fsearch%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
+  - [Cambridge Dictionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.cambridge.org%2Fdictionary%2Fenglish%2Fapple)
 
 ## Release workflow
 
@@ -27,6 +28,7 @@ English dictionary for English learners.
 1. Set a URL.
 1. Set package ID.
 1. Set a version.
+1. Set a version code.
 1. Enable Google Play billing.
 1. Set a signing key.
 1. Click a "Download Package" button.
