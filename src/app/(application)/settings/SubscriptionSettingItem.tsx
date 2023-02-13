@@ -11,7 +11,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
     <SettingItem
       description={
         <>
-          <p>Subscription to a premium plan enables:</p>
+          <p>A premium plan provides:</p>
           <ul>
             <li>Infinite search history</li>
             <li>Extra word information</li>
