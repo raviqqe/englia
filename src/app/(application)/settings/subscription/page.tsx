@@ -2,7 +2,7 @@
 
 import styles from "./page.module.scss";
 import { Title } from "@/app/components";
-import { useSettings } from "@/app/hooks";
+import { useApplication, useSettings } from "@/app/hooks";
 import { createTitle } from "@/app/utilities";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -12,6 +12,7 @@ import { CancelButton } from "./CancelButton";
 export const metadata = { title: createTitle("Settings") };
 
 export default (): JSX.Element => {
+  const application = useApplication();
   const { signedIn, subscribed } = useSettings();
   const router = useRouter();
 
@@ -24,14 +25,17 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Premium plan</Title>
+      <div className={styles.price}>
+        {application?.purchaseController.getPrice()}
+      </div>
       <div>
-        <p>Subscription to a premium plan enables:</p>
+        <p>A premium plan provides:</p>
         <ul>
           <li>Infinite search history</li>
           <li>Extra word information</li>
         </ul>
       </div>
-      <div>
+      <div className={styles.button}>
         <SubscribeButton />
         <CancelButton />
       </div>

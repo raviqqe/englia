@@ -7,7 +7,7 @@ import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
-  const { subscribed, subscriptionAvailable } = useSettings();
+  const { subscribed } = useSettings();
 
   return (
     <SettingItem
@@ -18,11 +18,9 @@ export const SubscriptionSettingItem = (): JSX.Element => {
             <li>Infinite search history</li>
             <li>Extra word information</li>
           </ul>
-          {!subscriptionAvailable && (
-            <p>
-              Currently, a premium plan is available only through Android apps.
-            </p>
-          )}
+          <p>
+            Currently, a premium plan is available only through Android apps.
+          </p>
         </>
       }
       title="Premium plan"
