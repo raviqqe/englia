@@ -1,3 +1,5 @@
+"use client";
+
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
