@@ -15,6 +15,12 @@ English dictionary for English learners.
 
 - [PageSpeed Insights](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
 
+### Benchmarks
+
+- Searching "apple"
+  - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fsearch%2Fapple)
+  - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
+
 ## Manual testing
 
 ### Re-subscription in app
