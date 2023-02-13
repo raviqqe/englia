@@ -5,5 +5,7 @@ export * from "./Footer";
 export * from "./Link";
 export * from "./Loading";
 export * from "./Message";
+export * from "./Modal";
 export * from "./SubscribeButton";
+export * from "./SubscriptionDescription";
 export * from "./Title";

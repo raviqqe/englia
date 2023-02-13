@@ -8,7 +8,8 @@ import { useRouter } from "next/navigation";
 import { SubscribeButton } from "../SubscribeButton";
 import { CancelButton } from "./CancelButton";
 import { useAsync } from "react-use";
-import { Modal } from "@/app/components/Modal";
+import { Modal } from "@/app/components";
+import { SubscriptionDescription } from "@/app/components";
 
 export const SubscriptionModal = (): JSX.Element => {
   const application = useApplication();
@@ -38,6 +39,7 @@ export const SubscriptionModal = (): JSX.Element => {
             }).format(price.value)}
         </div>
         <div>
+          <SubscriptionDescription />
           <p>A premium plan provides:</p>
           <ul>
             <li>Infinite search history</li>
