@@ -7,6 +7,8 @@ export const SubscriptionDescription = (): JSX.Element => (
       <li>Infinite search history</li>
       <li>Extra word information</li>
     </ul>
-    <p>Currently, a premium plan is available only through Android apps.</p>
+    <p>
+      Currently, you can subscribe the premium plan only through Android apps.
+    </p>
   </div>
 );
