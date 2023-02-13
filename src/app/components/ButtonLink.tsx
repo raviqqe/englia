@@ -1,0 +1,19 @@
+"use client";
+
+import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { Button, IProps as IButtonProps } from "./Button";
+
+interface IProps extends Omit<IButtonProps, "onClick"> {
+  href: string;
+}
+
+export const ButtonLink = ({ href, ...rest }: IProps): JSX.Element => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch(href);
+  }, [href]);
+
+  return <Button {...rest} onClick={() => router.push(href)} />;
+};

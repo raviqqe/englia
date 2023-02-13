@@ -1,4 +1,5 @@
 export * from "./Button";
+export * from "./ButtonLink";
 export * from "./ExternalLink";
 export * from "./Footer";
 export * from "./Link";
