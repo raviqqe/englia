@@ -6,8 +6,8 @@ import { useSettings } from "@/app/hooks";
 import { createTitle } from "@/app/utilities";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { SubscribeButton } from "../SubscribeButton";
+import { CancelButton } from "./CancelButton";
 
 export const metadata = { title: createTitle("Settings") };
 
@@ -16,10 +16,10 @@ export default (): JSX.Element => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!signedIn) {
+    if (!signedIn || subscribed) {
       router.push("/settings");
     }
-  });
+  }, [signedIn, subscribed]);
 
   return (
     <main className={styles.container}>
@@ -31,9 +31,10 @@ export default (): JSX.Element => {
           <li>Extra word information</li>
         </ul>
       </div>
-      <LoadingPlaceholder loading={subscribed === null}>
+      <div>
         <SubscribeButton />
-      </LoadingPlaceholder>
+        <CancelButton />
+      </div>
     </main>
   );
 };
