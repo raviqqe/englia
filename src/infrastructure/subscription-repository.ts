@@ -1,6 +1,7 @@
 export interface ISubscription {
   token: string;
   userId: string;
+  cancelled: boolean;
 }
 
 export interface IPurchaseTokenRepository {
