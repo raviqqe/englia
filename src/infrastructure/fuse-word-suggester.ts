@@ -1,5 +1,5 @@
 import Fuse from "fuse.js";
-import { IWordSuggester } from "./word-suggestion-service";
+import { IWordSuggester } from "./word-suggester";
 
 const options = { keys: [] };
 
@@ -8,7 +8,7 @@ interface IFuseIndex {
   records: unknown;
 }
 
-export class FuseWordSuggestionService implements IWordSuggester {
+export class FuseWordSuggester implements IWordSuggester {
   private readonly fuse: Fuse<string>;
 
   constructor(words: string[], index: IFuseIndex) {

@@ -3,4 +3,4 @@ export * from "./cache";
 export * from "./error-reporter";
 export * from "./search-history-repository";
 export * from "./word-searcher";
-export * from "./word-suggestion-service";
+export * from "./word-suggester";

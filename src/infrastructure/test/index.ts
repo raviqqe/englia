@@ -3,4 +3,4 @@ export * from "./current-user-repository";
 export * from "./local-search-history-repository";
 export * from "./purchase-controller";
 export * from "./remote-search-history-repository";
-export * from "./word-suggestion-service";
+export * from "./word-suggester";
