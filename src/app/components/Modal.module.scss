@@ -1,0 +1,10 @@
+.container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100dvw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+}

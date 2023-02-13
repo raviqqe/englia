@@ -5,4 +5,11 @@
   flex: 1;
   overflow: scroll;
   padding: var(--page-padding);
+  background: white;
+  border-radius: 1rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
 }
