@@ -20,9 +20,8 @@ export const updateSubscriptionStatus = t.procedure
         subscription.token
       );
 
-    if (!subscribed) {
-      await application.subscriptionRepository.delete(subscription.token);
-    }
-
+    await application.subscriptionRepository.update(subscription.token, {
+      cancelled: !subscribed,
+    });
     await application.userRepository.update(userId, { subscribed });
   });
