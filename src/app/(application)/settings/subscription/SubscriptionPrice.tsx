@@ -4,23 +4,34 @@ import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
 import { useApplication } from "@/app/hooks";
+import { IPrice } from "@/infrastructure/purchase-controller";
+
+const defaultPrice: IPrice = { currency: "usd", value: 1 };
 
 export const SubscriptionPrice = (): JSX.Element => {
   const application = useApplication();
-  const { value: price = { currency: "usd", value: 0 }, loading } = useAsync(
+  const { value: price = defaultPrice, loading } = useAsync(
     async () => application?.purchaseController.getPrice(),
     []
   );
 
   return (
-    <LoadingPlaceholder loading={loading}>
-      <div className={styles.container}>
-        {new Intl.NumberFormat(undefined, {
-          currency: price.currency,
-          style: "currency",
-        }).format(price.value)}
-        <span className={styles.period}>per month</span>
-      </div>
-    </LoadingPlaceholder>
+    <div className={styles.container}>
+      <LoadingPlaceholder loading={loading}>
+        <div>
+          <span className={styles.price}>
+            {new Intl.NumberFormat(undefined, {
+              currency: price.currency,
+              style: "currency",
+            }).format(price.value)}
+          </span>
+          <span className={styles.period}>per month</span>
+        </div>
+      </LoadingPlaceholder>
+      <p className={styles.description}>
+        Subscription is renewed and charged for every month automatically.
+        Cancel anytime.
+      </p>
+    </div>
   );
 };
