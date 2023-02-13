@@ -1,19 +1,10 @@
 "use client";
 
-import { RiHeartAddFill } from "react-icons/ri";
-import { useSettings } from "@/app/hooks";
-import { ButtonLink } from "@/app/components";
+import { useLinkClick } from "@/app/hooks";
+import { SubscribeButton as Button } from "@/app/components";
 
 export const SubscribeButton = (): JSX.Element => {
-  const { subscriptionAvailable } = useSettings();
+  const onClick = useLinkClick("/settings/subscription");
 
-  return (
-    <ButtonLink
-      disabled={!subscriptionAvailable}
-      icon={<RiHeartAddFill />}
-      href="/settings/subscription"
-    >
-      Subscribe
-    </ButtonLink>
-  );
+  return <Button onClick={onClick} />;
 };

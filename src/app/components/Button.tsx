@@ -4,7 +4,7 @@ import styles from "./Button.module.scss";
 
 const classes = classNames.bind(styles);
 
-export interface IProps {
+interface IProps {
   icon?: ReactNode;
   theme?: "primary" | "secondary" | "dangerous";
   disabled?: boolean;
