@@ -11,5 +11,5 @@ export const isPurchaseTokenUsed = t.procedure
       token
     );
 
-    return !!subscription && !subscription.cancelled;
+    return !subscription?.cancelled;
   });
