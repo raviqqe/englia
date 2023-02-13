@@ -1,11 +1,11 @@
 "use client";
 
-import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
-import { useSettings } from "@/app/hooks";
 import { FaGoogle } from "react-icons/fa";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
+import { useSettings } from "@/app/hooks";
 
 export const DeviceSyncSettingItem = (): JSX.Element => {
   const { signedIn } = useSettings();

@@ -1,6 +1,7 @@
 export * from "./Button";
 export * from "./CancelButton";
 export * from "./ExternalLink";
+export * from "./LoadingPlaceholder";
 export * from "./Footer";
 export * from "./Link";
 export * from "./Loading";
