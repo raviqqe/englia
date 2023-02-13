@@ -7,6 +7,7 @@ import {
 import {
   ISubscription,
   IPurchaseTokenRepository,
+  ISubscriptionInput,
 } from "../subscription-repository";
 
 const collectionPath = "subscriptions";
@@ -26,12 +27,15 @@ export class FirestoreSubscriptionRepository
     ) as CollectionReference<ISubscription>;
   }
 
-  public async create(subscription: ISubscription): Promise<void> {
-    await this.collection.doc(subscription.token).set(subscription);
+  public async create(input: ISubscriptionInput): Promise<void> {
+    await this.collection.doc(input.token).set({ cancelled: false, ...input });
   }
 
-  public async delete(token: string): Promise<void> {
-    await this.collection.doc(token).delete();
+  public async update(
+    token: string,
+    data: Partial<ISubscription>
+  ): Promise<void> {
+    await this.collection.doc(token).update(data);
   }
 
   public async findByToken(token: string): Promise<ISubscription | null> {
