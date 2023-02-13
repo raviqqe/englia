@@ -13,11 +13,13 @@ import { SubscribeButton } from "../SubscribeButton";
 export const metadata = { title: createTitle("Settings") };
 
 export default (): JSX.Element => {
-  const { signedIn, reload } = useSettings();
+  const { signedIn, subscribed, reload } = useSettings();
   const router = useRouter();
 
   useEffect(() => {
-    router.push("/settings");
+    if (!signedIn) {
+      router.push("/settings");
+    }
   });
 
   return (
@@ -29,7 +31,6 @@ export default (): JSX.Element => {
           <li>Infinite search history</li>
           <li>Extra word information</li>
         </ul>
-        <p>Currently, a premium plan is available only through Android apps.</p>
       </div>
       <LoadingPlaceholder loading={subscribed === null}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
