@@ -11,7 +11,7 @@ it("creates a word", async () => {
   const iterable = repository.list()[Symbol.asyncIterator]();
 
   expect((await iterable.next()).value).toEqual([
-    expect.objectContaining({ word: word }),
+    expect.objectContaining({ word }),
   ]);
 });
 
