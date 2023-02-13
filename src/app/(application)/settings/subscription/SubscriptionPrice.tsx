@@ -5,11 +5,13 @@ import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 import { IPrice } from "@/infrastructure/purchase-controller";
+import { useLocale } from "@/app/hooks";
 
 const defaultPrice: IPrice = { currency: "usd", value: 1 };
 
 export const SubscriptionPrice = (): JSX.Element => {
   const application = useApplication();
+  const locale = useLocale();
   const { value: price = defaultPrice, loading } = useAsync(
     async () => application?.purchaseController.getPrice(),
     []
@@ -20,7 +22,7 @@ export const SubscriptionPrice = (): JSX.Element => {
       <LoadingPlaceholder loading={loading}>
         <div>
           <span className={styles.price}>
-            {new Intl.NumberFormat(undefined, {
+            {new Intl.NumberFormat(locale, {
               currency: price.currency,
               style: "currency",
             }).format(price.value)}
