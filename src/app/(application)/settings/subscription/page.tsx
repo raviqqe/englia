@@ -16,7 +16,7 @@ export default (): JSX.Element => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!signedIn || subscribed) {
+    if (signedIn === false || subscribed) {
       router.push("/settings");
     }
   }, [signedIn, subscribed]);
