@@ -11,7 +11,7 @@ export const verifySubscription = t.procedure
       token
     );
 
-    if (!subscription?.cancelled) {
+    if (subscription && !subscription?.cancelled) {
       throw new Error("Purchase token already used");
     }
 
