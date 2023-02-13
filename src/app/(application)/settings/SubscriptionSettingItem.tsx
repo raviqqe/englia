@@ -1,6 +1,9 @@
+"use client";
+
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
+import { SubscriptionDescription } from "@/app/components";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
@@ -8,21 +11,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
   const { subscribed } = useSettings();
 
   return (
-    <SettingItem
-      description={
-        <>
-          <p>Subscription to a premium plan enables:</p>
-          <ul>
-            <li>Infinite search history</li>
-            <li>Extra word information</li>
-          </ul>
-          <p>
-            Currently, a premium plan is available only through Android apps.
-          </p>
-        </>
-      }
-      title="Premium plan"
-    >
+    <SettingItem description={<SubscriptionDescription />} title="Premium plan">
       <LoadingPlaceholder loading={subscribed === null}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
       </LoadingPlaceholder>

@@ -1,0 +1,17 @@
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100dvw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+
+  > * {
+    max-width: var(--modal-width);
+    max-height: calc(100dvh - 2rem);
+    overflow: scroll;
+    box-sizing: border-box;
+  }
+}
