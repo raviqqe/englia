@@ -5,7 +5,7 @@ import { Title } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 import { createTitle } from "@/app/utilities";
 import { useEffect } from "react";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { SubscribeButton } from "../SubscribeButton";
 
