@@ -6,11 +6,10 @@ import { useApplication, useSettings } from "@/app/hooks";
 
 export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();
-  const { subscriptionAvailable, reload } = useSettings();
+  const { reload } = useSettings();
 
   return (
     <Button
-      disabled={!subscriptionAvailable}
       icon={<RiHeartAddFill />}
       onClick={async () => {
         await application?.purchaseController.purchaseSubscription();

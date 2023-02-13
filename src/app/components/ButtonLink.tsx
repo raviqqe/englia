@@ -8,6 +8,7 @@ interface IProps extends Omit<IButtonProps, "onClick"> {
   href: string;
 }
 
+// TODO Create rather useLinkClick.
 export const ButtonLink = ({ href, ...rest }: IProps): JSX.Element => {
   const router = useRouter();
 
