@@ -90,9 +90,16 @@ export class BrowserPurchaseController implements IPurchaseController {
     );
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
   public async isAvailable(): Promise<boolean> {
-    return !!window.getDigitalGoodsService;
+    try {
+      await this.getService();
+
+      return true;
+    } catch (error) {
+      this.errorReporter.report(error);
+
+      return false;
+    }
   }
 
   private async getPurchase(): Promise<IDigitalGoodsPurchase | null> {
