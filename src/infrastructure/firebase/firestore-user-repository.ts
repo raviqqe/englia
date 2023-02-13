@@ -17,14 +17,14 @@ export class FirestoreUserRepository implements IUserRepository {
     this.firestore = getFirestore(app);
   }
 
-  public async get(id: string): Promise<IUser> {
+  public async find(id: string): Promise<IUser> {
     return {
       subscribed: false,
       ...(await this.getDocument(id).get()).data(),
     };
   }
 
-  public async set(id: string, data: IUser): Promise<void> {
+  public async update(id: string, data: IUser): Promise<void> {
     await this.getDocument(id).set(data);
   }
 

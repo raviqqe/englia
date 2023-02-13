@@ -15,7 +15,7 @@ export const PartOfSpeech = ({
       <h2 className={styles.title}>{partOfSpeech}</h2>
       <AttributeList attributes={attributes} />
     </div>
-    <ol className={styles.definitionList}>
+    <ol className={styles.definitions}>
       {definitions.map((definition) => (
         <li key={definition.description}>
           <PartOfSpeechDefinition definition={definition} />

@@ -12,7 +12,7 @@ export class SubscriptionAvailabilityChecker {
   public async check(): Promise<boolean> {
     return (
       (await this.authenticationController.isSignedIn()) &&
-      !(await this.currentUserRepository.get()).subscribed &&
+      !(await this.currentUserRepository.find()).subscribed &&
       (await this.purchaseController.isAvailable()) &&
       !(await this.purchaseController.isSubscriptionPurchased())
     );

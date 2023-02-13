@@ -19,7 +19,7 @@ export const verifySubscription = t.procedure
     // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
     if (verified) {
       await application.subscriptionRepository.create({ token, userId });
-      await application.userRepository.set(userId, { subscribed: true });
+      await application.userRepository.update(userId, { subscribed: true });
     }
 
     return verified;

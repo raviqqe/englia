@@ -1,6 +1,6 @@
 import { IUser } from "@/domain";
 
 export interface IUserRepository {
-  get(id: string): Promise<IUser>;
-  set(id: string, data: IUser): Promise<void>;
+  find(id: string): Promise<IUser>;
+  update(id: string, data: IUser): Promise<void>;
 }

@@ -19,7 +19,7 @@ export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
     this.firestore = getFirestore(app);
   }
 
-  public async get(): Promise<IUser> {
+  public async find(): Promise<IUser> {
     const user = this.auth.currentUser;
 
     if (!user) {

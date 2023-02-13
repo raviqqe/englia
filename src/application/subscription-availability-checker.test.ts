@@ -64,7 +64,7 @@ for (const testCase of [
     testCase
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
-    currentUserRepository.get.mockResolvedValue(testCase.user);
+    currentUserRepository.find.mockResolvedValue(testCase.user);
     purchaseController.isAvailable.mockResolvedValue(
       testCase.subscriptionAvailable
     );
