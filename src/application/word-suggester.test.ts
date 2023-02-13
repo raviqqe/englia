@@ -11,7 +11,8 @@ it("normalizes input", async () => {
 it("limits suggestions", async () => {
   wordSuggester.suggest.mockResolvedValue(["foo", "bar", "baz"]);
 
-  expect(await new WordSuggester(wordSuggester, 2).suggest("")).toEqual(
-    ["foo", "bar"]
-  );
+  expect(await new WordSuggester(wordSuggester, 2).suggest("")).toEqual([
+    "foo",
+    "bar",
+  ]);
 });
