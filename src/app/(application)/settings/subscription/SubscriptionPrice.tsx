@@ -3,9 +3,8 @@
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { useApplication, useLocale } from "@/app/hooks";
 import { IPrice } from "@/infrastructure/purchase-controller";
-import { useLocale } from "@/app/hooks";
 
 const defaultPrice: IPrice = { currency: "usd", value: 1 };
 

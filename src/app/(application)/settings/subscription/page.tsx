@@ -1,10 +1,10 @@
-import { Modal, SubscriptionDescription, Title } from "@/app/components";
 import Page from "../page";
 import { CancelButton } from "./CancelButton";
-import styles from "./page.module.scss";
 import { SubscribeButton } from "./SubscribeButton";
 import { SubscriptionGuard } from "./SubscriptionGuard";
 import { SubscriptionPrice } from "./SubscriptionPrice";
+import styles from "./page.module.scss";
+import { Modal, SubscriptionDescription, Title } from "@/app/components";
 
 export default (): JSX.Element => (
   <>
