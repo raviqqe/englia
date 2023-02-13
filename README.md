@@ -9,7 +9,7 @@ English dictionary for English learners.
 - [Firebase](https://console.firebase.google.com/project/dictionary-d4b4f)
 - [Vercel](https://vercel.com/raviqqe/dictionary)
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
-- [PWABuilder](https://www.pwabuilder.com/)
+- [PWABuilder][pwa-builder]
 
 ## Performance
 
@@ -20,6 +20,16 @@ English dictionary for English learners.
 - Searching "apple"
   - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fsearch%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
+
+## Release workflow
+
+1. Go to [PWABuilder][pwa-builder].
+1. Set a URL.
+1. Set package ID.
+1. Set a version.
+1. Enable Google Play billing.
+1. Set a signing key.
+1. Click a "Download Package" button.
 
 ## Manual testing
 
@@ -62,3 +72,5 @@ Migrate those to automatic unit tests.
 1. Sign in with another account.
 1. Subscribe a premium plan.
 1. See a premium plan subscribed.
+
+[pwa-builder]: https://www.pwabuilder.com/
