@@ -5,13 +5,15 @@
   --secondary-box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.1);
 
   --primary-color: cadetblue;
+  --dangerous-color: crimson;
 
   --primary-text-color: #363636;
   --secondary-text-color: gray;
+  --dangerous-text-color: var(--dangerous-color);
 
   --primary-interactive-color: var(--primary-color);
   --secondary-interactive-color: lightgray;
-  --dangerous-interactive-color: crimson;
+  --dangerous-interactive-color: var(--dangerous-color);
 
   --page-width: 810px;
   --page-padding: 2.5rem 2rem;

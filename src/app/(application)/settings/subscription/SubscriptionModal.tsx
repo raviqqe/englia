@@ -24,7 +24,7 @@ export const SubscriptionModal = (): JSX.Element => {
       <main className={styles.container}>
         <Title>Premium plan</Title>
         <SubscriptionPrice />
-        <SubscriptionDescription />
+        <SubscriptionDescription detailed={true} />
         <div className={styles.buttons}>
           <CancelButton />
           <SubscribeButton />
