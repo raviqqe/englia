@@ -11,7 +11,7 @@ export default (): JSX.Element => (
     <Page />
     <Modal>
       <main className={styles.container}>
-        <Title>Premium plan</Title>
+        <Title>Premium plan 🎁</Title>
         <SubscriptionPrice />
         <SubscriptionDescription />
         <div className={styles.buttons}>

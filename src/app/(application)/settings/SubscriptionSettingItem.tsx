@@ -11,7 +11,10 @@ export const SubscriptionSettingItem = (): JSX.Element => {
   const { subscribed } = useSettings();
 
   return (
-    <SettingItem description={<SubscriptionDescription />} title="Premium plan">
+    <SettingItem
+      description={<SubscriptionDescription />}
+      title="Premium plan 🎁"
+    >
       <LoadingPlaceholder loading={subscribed === null}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
       </LoadingPlaceholder>
