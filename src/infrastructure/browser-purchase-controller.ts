@@ -1,7 +1,7 @@
 import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
-import { IPurchaseController } from "./purchase-controller";
+import { IPrice, IPurchaseController } from "./purchase-controller";
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -20,7 +20,7 @@ declare global {
     itemType?: "product" | "subscription";
     title: string;
     description?: string;
-    price: PaymentCurrencyAmount;
+    price: { currency: string; value: number };
   }
 
   interface IDigitalGoodsPurchase {
@@ -79,6 +79,12 @@ export class BrowserPurchaseController implements IPurchaseController {
 
   public async cancelSubscription(): Promise<void> {
     await this.purchaseCancellationController.cancel();
+  }
+
+  public async getPrice(): Promise<IPrice> {
+    const item = await this.getItem(await this.getService());
+
+    return item.price;
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {

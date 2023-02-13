@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { SubscribeButton } from "../SubscribeButton";
 import { CancelButton } from "./CancelButton";
+import { useAsync } from "react-use";
 
 export const metadata = { title: createTitle("Settings") };
 
@@ -22,11 +23,20 @@ export default (): JSX.Element => {
     }
   }, [signedIn, subscribed]);
 
+  const { value: price } = useAsync(
+    async () => application?.purchaseController.getPrice(),
+    []
+  );
+
   return (
     <main className={styles.container}>
       <Title>Premium plan</Title>
       <div className={styles.price}>
-        {application?.purchaseController.getPrice()}
+        {price &&
+          new Intl.NumberFormat(window.navigator.language, {
+            style: "currency",
+            currency: price.currency,
+          }).format(price.value)}
       </div>
       <div>
         <p>A premium plan provides:</p>
@@ -35,7 +45,7 @@ export default (): JSX.Element => {
           <li>Extra word information</li>
         </ul>
       </div>
-      <div className={styles.button}>
+      <div className={styles.buttons}>
         <SubscribeButton />
         <CancelButton />
       </div>
