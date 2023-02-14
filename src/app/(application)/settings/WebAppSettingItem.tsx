@@ -7,12 +7,10 @@ import { SettingItem } from "./SettingItem";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();
-  const [share, setShare] = useState<typeof window.navigator.share | null>(
-    null
-  );
+  const [shareable, setShareable] = useState(false);
 
   useEffectOnce(() => {
-    setShare(window.navigator.share);
+    setShareable(!!window.navigator.share);
   });
 
   return (
@@ -23,8 +21,8 @@ export const WebAppSettingItem = (): JSX.Element => {
       <Button
         icon={<LinkIcon />}
         onClick={() => {
-          if (share) {
-            share({ url: location.origin });
+          if (shareable) {
+            window.navigator.share({ url: location.origin });
           } else {
             window.open(location.origin, "_blank");
           }
