@@ -15,8 +15,8 @@ export default (): JSX.Element => (
     <div className={styles.items}>
       <DeviceSyncSettingItem />
       <SubscriptionSettingItem />
-      <WebAppSettingItem />
       <AccountDeletionSettingItem />
+      <WebAppSettingItem />
     </div>
     <Footer className={styles.footer}>
       <div>
