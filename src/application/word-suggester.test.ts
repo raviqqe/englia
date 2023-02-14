@@ -17,7 +17,7 @@ it("skips empty input", async () => {
 it("limits suggestions", async () => {
   wordSuggester.suggest.mockResolvedValue(["foo", "bar", "baz"]);
 
-  expect(await new WordSuggester(wordSuggester, 2).suggest("")).toEqual([
+  expect(await new WordSuggester(wordSuggester, 2).suggest("foo")).toEqual([
     "foo",
     "bar",
   ]);
