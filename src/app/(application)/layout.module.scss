@@ -4,11 +4,14 @@
   flex-direction: column;
   flex: 1;
   box-sizing: border-box;
-  max-width: var(--page-width);
   height: 100%;
   overflow: hidden;
 
   @media (pointer: coarse) {
     flex-direction: column-reverse;
+  }
+
+  @media (min-width: 810px) {
+    flex-direction: row;
   }
 }
