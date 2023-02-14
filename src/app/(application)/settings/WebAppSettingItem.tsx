@@ -17,7 +17,7 @@ export const WebAppSettingItem = (): JSX.Element | null => {
 
   return share ? (
     <SettingItem
-      description="This deletes all data associated with the current account."
+      description="Our web app works in any browsers on your personal computers."
       title="Web app"
     >
       <Button onClick={() => share?.({ url: location.origin })}>Open</Button>
