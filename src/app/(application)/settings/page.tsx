@@ -1,5 +1,6 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { DeviceSyncSettingItem } from "./DeviceSyncSettingItem";
+import { ShareLink } from "./ShareLink";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
@@ -18,7 +19,7 @@ export default (): JSX.Element => (
     </div>
     <Footer className={styles.footer}>
       <div>
-        <ExternalLink href="/">Web App</ExternalLink>・
+        <ShareLink />・
         <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
         <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>
       </div>
