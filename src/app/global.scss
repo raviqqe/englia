@@ -1,3 +1,5 @@
+@import "./variables.scss";
+
 :root {
   --border: 0.07rem solid lightgray;
   --border-radius: 0.2rem;
@@ -15,8 +17,9 @@
   --secondary-interactive-color: lightgray;
   --dangerous-interactive-color: var(--dangerous-color);
 
-  --page-width: 810px;
+  --page-width: 72rem;
   --page-padding: 2.5rem 2rem;
+  --tablet-width: $tablet-width;
 
   --modal-width: calc(100dvw - 2rem);
 

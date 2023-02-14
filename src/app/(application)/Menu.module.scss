@@ -1,15 +1,43 @@
+@import "@/app/variables.scss";
+
 .container {
   display: flex;
   background: var(--primary-interactive-color);
+
+  @media (min-width: $tablet-width) {
+    flex-direction: column;
+  }
 }
 
-.link {
-  composes: buttonEffect from "@/app/common.module.scss";
+.title {
   color: white;
+  font-size: 2.5rem;
   padding: 1rem;
-  text-decoration: none;
-  display: grid;
+  display: none;
   place-items: center;
+
+  @media (min-width: $tablet-width) {
+    display: grid;
+  }
+}
+
+.menuItems {
+  display: flex;
   flex: 1;
-  font-size: 1.2rem;
+
+  > * {
+    flex-grow: 1;
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+
+  @media (min-width: $tablet-width) {
+    flex-direction: column;
+
+    > * {
+      flex-grow: 0;
+      padding: 0.8rem 2.5rem;
+      font-size: 1rem;
+    }
+  }
 }

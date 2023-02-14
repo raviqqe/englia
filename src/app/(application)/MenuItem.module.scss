@@ -1,0 +1,28 @@
+@import "@/app/variables.scss";
+
+.container {
+  composes: buttonEffect from "@/app/common.module.scss";
+  color: white;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+
+  @media (min-width: $tablet-width) {
+    place-items: initial;
+  }
+}
+
+.content {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.name {
+  display: none;
+
+  @media (min-width: $tablet-width) {
+    display: initial;
+  }
+}
