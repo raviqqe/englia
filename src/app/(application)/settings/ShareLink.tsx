@@ -1,8 +1,8 @@
 "use client";
 
-import { ButtonLink, ExternalLink } from "@/app/components";
 import { useState } from "react";
 import { useEffectOnce, useLocation } from "react-use";
+import { ButtonLink, ExternalLink } from "@/app/components";
 
 export const ShareLink = (): JSX.Element | null => {
   const location = useLocation();

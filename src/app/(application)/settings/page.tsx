@@ -1,11 +1,11 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { DeviceSyncSettingItem } from "./DeviceSyncSettingItem";
+import { ShareLink } from "./ShareLink";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { ExternalLink, Footer, Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
-import { ShareLink } from "./ShareLink";
 
 export const metadata = { title: createTitle("Settings") };
 
