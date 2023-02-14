@@ -1,10 +1,9 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { DeviceSyncSettingItem } from "./DeviceSyncSettingItem";
-import { LegalNotice } from "./LegalNotice";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { Footer, Title } from "@/app/components";
+import { ExternalLink, Footer, Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
 
 export const metadata = { title: createTitle("Settings") };
@@ -18,7 +17,11 @@ export default (): JSX.Element => (
       <AccountDeletionSettingItem />
     </div>
     <Footer className={styles.footer}>
-      <LegalNotice />
+      <div>
+        <ExternalLink href="/">Web App</ExternalLink>・
+        <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
+        <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>
+      </div>
       <WiktionaryNotice />
     </Footer>
   </main>
