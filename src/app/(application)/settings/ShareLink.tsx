@@ -1,10 +1,11 @@
 "use client";
 
-import { ButtonLink } from "@/app/components";
+import { ButtonLink, ExternalLink } from "@/app/components";
 import { useState } from "react";
-import { useEffectOnce } from "react-use";
+import { useEffectOnce, useLocation } from "react-use";
 
 export const ShareLink = (): JSX.Element | null => {
+  const location = useLocation();
   const [shareable, setShareable] = useState(false);
 
   useEffectOnce(() => {
@@ -13,9 +14,11 @@ export const ShareLink = (): JSX.Element | null => {
 
   return shareable ? (
     <ButtonLink
-      onClick={() => window.navigator.share({ url: window.location.origin })}
+      onClick={() => window.navigator.share({ url: location.origin })}
     >
       Share
     </ButtonLink>
-  ) : null;
+  ) : (
+    <ExternalLink href={location.origin ?? ""}>Web App</ExternalLink>
+  );
 };

@@ -19,7 +19,7 @@ export default (): JSX.Element => (
     </div>
     <Footer className={styles.footer}>
       <div>
-        <ShareLink />
+        <ShareLink />・
         <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
         <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>
       </div>
