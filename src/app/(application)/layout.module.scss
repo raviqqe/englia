@@ -1,3 +1,5 @@
+@import "../variables.scss";
+
 .container {
   background: white;
   display: flex;
@@ -11,7 +13,7 @@
     flex-direction: column-reverse;
   }
 
-  @media (min-width: $page-width) {
+  @media (min-width: $tablet-width) {
     flex-direction: row;
   }
 }
