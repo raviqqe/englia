@@ -1,5 +1,5 @@
+import { LinkIcon } from "@/app/components";
 import Link from "next/link";
-import { HiOutlineExternalLink } from "react-icons/hi";
 import styles from "./WordLink.module.scss";
 
 interface IProps {
@@ -9,6 +9,6 @@ interface IProps {
 export const WordLink = ({ word }: IProps): JSX.Element => (
   <Link className={styles.container} href={`/search/${word}`}>
     {word}
-    <HiOutlineExternalLink />
+    <LinkIcon />
   </Link>
 );

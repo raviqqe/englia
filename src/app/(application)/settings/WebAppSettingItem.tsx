@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/app/components";
+import { Button, LinkIcon } from "@/app/components";
 import { useState } from "react";
 import { useEffectOnce, useLocation } from "react-use";
 import { SettingItem } from "./SettingItem";
 
-export const WebAppSettingItem = (): JSX.Element | null => {
+export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();
   const [share, setShare] = useState<typeof window.navigator.share | null>(
     null
@@ -15,12 +15,23 @@ export const WebAppSettingItem = (): JSX.Element | null => {
     setShare(window.navigator.share);
   });
 
-  return share ? (
+  return (
     <SettingItem
       description="Our web app works in any browsers on your computers."
       title="Web app"
     >
-      <Button onClick={() => share?.({ url: location.origin })}>Open</Button>
+      <Button
+        icon={<LinkIcon />}
+        onClick={() => {
+          if (share) {
+            share({ url: location.origin });
+          } else {
+            window.open(location.origin, "_blank");
+          }
+        }}
+      >
+        Open
+      </Button>
     </SettingItem>
-  ) : null;
+  );
 };
