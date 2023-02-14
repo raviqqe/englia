@@ -8,7 +8,25 @@ const nextConfig = {
     return [
       {
         source: "/:path*",
-        headers: [],
+        headers: [
+          {
+            key: "access-control-allow-origin",
+            value: "https://dictionary.code2d.org",
+          },
+          {
+            key: "content-security-policy",
+            value:
+              "default-src 'self' dictionary-d4b4f.firebaseapp.com *.google.com *.googleapis.com *.gstatic.com sentry.io; style-src 'self' 'unsafe-inline' *.googleapis.com; frame-ancestors 'none'",
+          },
+          {
+            key: "strict-transport-security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          {
+            key: "x-frame-options",
+            value: "DENY",
+          },
+        ],
       },
     ];
   },
