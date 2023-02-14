@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./Link.module.scss";
+import styles from "./ButtonLink.module.scss";
 
 interface IProps {
   children?: ReactNode;
