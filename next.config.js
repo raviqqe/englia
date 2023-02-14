@@ -23,6 +23,10 @@ const nextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           {
+            key: "x-dns-prefetch-control",
+            value: "on",
+          },
+          {
             key: "x-frame-options",
             value: "DENY",
           },
