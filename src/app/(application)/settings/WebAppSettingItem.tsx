@@ -17,7 +17,7 @@ export const WebAppSettingItem = (): JSX.Element | null => {
 
   return share ? (
     <SettingItem
-      description="Our web app works in any browsers on your desktops, laptops, or tablets."
+      description="Our web app works in any browsers on your computers."
       title="Web app"
     >
       <Button onClick={() => share?.({ url: location.origin })}>Open</Button>
