@@ -1,15 +1,26 @@
 "use client";
 
-import { useApplication, useSettings } from "@/app/hooks";
+import { Button } from "@/app/components";
+import { useState } from "react";
+import { useEffectOnce, useLocation } from "react-use";
 import { SettingItem } from "./SettingItem";
 
-export const WebAppSettingItem = (): JSX.Element => {
-  return (
+export const WebAppSettingItem = (): JSX.Element | null => {
+  const location = useLocation();
+  const [share, setShare] = useState<typeof window.navigator.share | null>(
+    null
+  );
+
+  useEffectOnce(() => {
+    setShare(window.navigator.share);
+  });
+
+  return share ? (
     <SettingItem
       description="This deletes all data associated with the current account."
       title="Web app"
     >
-      <DeleteAccountButton />
+      <Button onClick={() => share?.({ url: location.origin })}>Open</Button>
     </SettingItem>
-  );
+  ) : null;
 };
