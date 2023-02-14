@@ -1,9 +1,9 @@
 "use client";
 
-import { Button, LinkIcon, ShareIcon } from "@/app/components";
 import { useState } from "react";
 import { useEffectOnce, useLocation } from "react-use";
 import { SettingItem } from "./SettingItem";
+import { Button, LinkIcon, ShareIcon } from "@/app/components";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();
@@ -20,9 +20,9 @@ export const WebAppSettingItem = (): JSX.Element => {
     >
       <Button
         icon={shareable ? <ShareIcon /> : <LinkIcon />}
-        onClick={() => {
+        onClick={async () => {
           if (shareable) {
-            window.navigator.share({ url: location.origin });
+            await window.navigator.share({ url: location.origin });
           } else {
             window.open(location.origin, "_blank");
           }
