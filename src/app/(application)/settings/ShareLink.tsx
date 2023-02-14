@@ -16,7 +16,7 @@ export const ShareLink = (): JSX.Element | null => {
     <ButtonLink
       onClick={() => window.navigator.share({ url: location.origin })}
     >
-      Share
+      Web App
     </ButtonLink>
   ) : (
     <ExternalLink href={location.origin ?? ""}>Web App</ExternalLink>
