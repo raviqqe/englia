@@ -4,6 +4,28 @@
   display: flex;
   background: var(--primary-interactive-color);
 
+  @media (min-width: $tablet-width) {
+    flex-direction: column;
+  }
+}
+
+.title {
+  color: white;
+  font-size: 2.5rem;
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+
+  .infini {
+  }
+
+  .dict {
+  }
+}
+
+.menuItems {
+  display: flex;
+
   > * {
     flex-grow: 1;
     padding: 1rem;
