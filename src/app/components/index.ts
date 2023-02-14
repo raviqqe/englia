@@ -1,5 +1,4 @@
 export * from "./Button";
-export * from "./ButtonLink";
 export * from "./CancelButton";
 export * from "./ExternalLink";
 export * from "./LoadingPlaceholder";
