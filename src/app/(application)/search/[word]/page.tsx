@@ -3,7 +3,7 @@ import { SearchBar } from "./SearchBar";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
-import { SearchPromotion } from "@/app/components/SearchPromotion";
+import { SearchPromotion } from "./SearchPromotion";
 
 interface IProps {
   params: {
