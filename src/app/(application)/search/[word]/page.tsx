@@ -1,11 +1,9 @@
-import Image from "next/image";
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
-
-const iconSize = 512;
+import { SearchPromotion } from "@/app/components/SearchPromotion";
 
 interface IProps {
   params: {
@@ -35,12 +33,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         </Suspense>
       ) : (
         <div className={styles.icon}>
-          <Image
-            alt="logo"
-            height={iconSize}
-            src="/icon.svg"
-            width={iconSize}
-          />
+          <SearchPromotion />
         </div>
       )}
     </main>
