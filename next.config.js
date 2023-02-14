@@ -3,17 +3,13 @@ const withPwa = require("next-pwa")({ dest: "public" });
 
 const headers = [
   {
-    key: "access-control-allow-origin",
-    value: "https://dictionary.code2d.org",
-  },
-  {
     key: "content-security-policy",
     // Critical domains:
     //
     // - dictionary-d4b4f.firebaseapp.com, apis.google.com: OAuth popup by Firebase
     // - *.googleapis.com: Firestore API
     value:
-      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.gstatic.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' apis.google.com vercel.live; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' apis.google.com vercel.live; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
   },
   {
     key: "referrer-policy",

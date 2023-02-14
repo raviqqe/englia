@@ -8,9 +8,10 @@ export class WordSuggester {
   ) {}
 
   public async suggest(input: string): Promise<string[]> {
-    return (await this.wordSuggester.suggest(normalizeText(input))).slice(
-      0,
-      this.wordLimit
-    );
+    input = normalizeText(input);
+
+    return input
+      ? (await this.wordSuggester.suggest(input)).slice(0, this.wordLimit)
+      : [];
   }
 }
