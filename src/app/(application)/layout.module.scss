@@ -11,7 +11,7 @@
     flex-direction: column-reverse;
   }
 
-  @media (min-width: 810px) {
+  @media (min-width: $page-width) {
     flex-direction: row;
   }
 }
