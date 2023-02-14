@@ -4,6 +4,7 @@ import { SearchBar } from "./SearchBar";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
+import { SearchPromotion } from "@/app/components/SearchPromotion";
 
 const iconSize = 512;
 
@@ -35,12 +36,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         </Suspense>
       ) : (
         <div className={styles.icon}>
-          <Image
-            alt="logo"
-            height={iconSize}
-            src="/icon.svg"
-            width={iconSize}
-          />
+          <SearchPromotion />
         </div>
       )}
     </main>
