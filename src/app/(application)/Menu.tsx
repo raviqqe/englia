@@ -13,9 +13,9 @@ export const Menu = (): JSX.Element => (
       {configuration.name}
     </div>
     <div className={styles.menuItems}>
-      <MenuItem icon={<FaSearch />} name="Search" href="/search" />
-      <MenuItem icon={<FaHistory />} name="History" href="/history" />
-      <MenuItem icon={<FaCog />} name="Settings" href="/settings" />
+      <MenuItem href="/search" icon={<FaSearch />} name="Search" />
+      <MenuItem href="/history" icon={<FaHistory />} name="History" />
+      <MenuItem href="/settings" icon={<FaCog />} name="Settings" />
     </div>
   </nav>
 );
