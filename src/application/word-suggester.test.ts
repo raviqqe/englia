@@ -8,6 +8,12 @@ it("normalizes input", async () => {
   expect(wordSuggester.suggest).toHaveBeenCalledWith("foo bar");
 });
 
+it("skips empty input", async () => {
+  await new WordSuggester(wordSuggester, 0).suggest("");
+
+  expect(wordSuggester.suggest).not.toHaveBeenCalled();
+});
+
 it("limits suggestions", async () => {
   wordSuggester.suggest.mockResolvedValue(["foo", "bar", "baz"]);
 
