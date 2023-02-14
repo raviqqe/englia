@@ -1,7 +1,7 @@
 import classNames from "classnames/bind";
-import Link from "next/link";
 import { FaCog, FaHistory, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
+import { MenuItem } from "./MenuItem";
 
 const classes = classNames.bind(styles);
 
@@ -11,14 +11,8 @@ interface IProps {
 
 export const Menu = ({ vertical }: IProps): JSX.Element => (
   <nav className={classes("container", { vertical })}>
-    <Link aria-label="Search" className={styles.link} href="/search">
-      <FaSearch /> {vertical && "Search"}
-    </Link>
-    <Link aria-label="Search history" className={styles.link} href="/history">
-      <FaHistory /> {vertical && "History"}
-    </Link>
-    <Link aria-label="Settings" className={styles.link} href="/settings">
-      <FaCog /> {vertical && "Settings"}
-    </Link>
+    <MenuItem icon={<FaSearch />} name="Search" href="/search" />
+    <MenuItem icon={<FaHistory />} name="History" href="/history" />
+    <MenuItem icon={<FaCog />} name="Settings" href="/settings" />
   </nav>
 );

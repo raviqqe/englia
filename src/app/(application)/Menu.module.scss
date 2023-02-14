@@ -1,15 +1,22 @@
+@import "@/app/variables.scss";
+
 .container {
   display: flex;
   background: var(--primary-interactive-color);
-}
 
-.link {
-  composes: buttonEffect from "@/app/common.module.scss";
-  color: white;
-  padding: 1rem;
-  text-decoration: none;
-  display: grid;
-  place-items: center;
-  flex: 1;
-  font-size: 1.2rem;
+  > * {
+    flex-grow: 1;
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+
+  @media (min-width: $tablet-width) {
+    flex-direction: column;
+
+    > * {
+      flex-grow: 0;
+      padding: 0.5rem 2rem;
+      font-size: 1rem;
+    }
+  }
 }
