@@ -29,6 +29,7 @@ export const WebAppSettingItem = (): JSX.Element => {
             window.open(location.origin, "_blank");
           }
         }}
+        theme="secondary"
       >
         Open
       </Button>
