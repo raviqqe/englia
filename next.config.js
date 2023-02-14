@@ -3,10 +3,6 @@ const withPwa = require("next-pwa")({ dest: "public" });
 
 const headers = [
   {
-    key: "access-control-allow-origin",
-    value: "https://dictionary.code2d.org",
-  },
-  {
     key: "content-security-policy",
     // Critical domains:
     //
