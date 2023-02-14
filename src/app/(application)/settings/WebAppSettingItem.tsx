@@ -1,30 +1,15 @@
 "use client";
 
-import { MdDeleteForever } from "react-icons/md";
-import { Button } from "@/app/components";
 import { useApplication, useSettings } from "@/app/hooks";
+import { SettingItem } from "./SettingItem";
 
-export const DeleteAccountButton = (): JSX.Element => {
-  const application = useApplication();
-  const { reload } = useSettings();
-
+export const WebAppSettingItem = (): JSX.Element => {
   return (
-    <Button
-      icon={<MdDeleteForever />}
-      onClick={async () => {
-        if (
-          !application ||
-          !window.confirm("Are you sure to delete this account?")
-        ) {
-          return;
-        }
-
-        await application.accountDeleter.delete();
-        reload();
-      }}
-      theme="dangerous"
+    <SettingItem
+      description="This deletes all data associated with the current account."
+      title="Web app"
     >
-      Delete
-    </Button>
+      <DeleteAccountButton />
+    </SettingItem>
   );
 };
