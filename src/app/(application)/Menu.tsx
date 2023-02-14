@@ -5,7 +5,7 @@ import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import configuration from "@/configuration.json";
 
-const titleFont = Teko({ weight: "300", subsets: ["latin"] });
+const titleFont = Teko({ subsets: ["latin"], weight: "300" });
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
