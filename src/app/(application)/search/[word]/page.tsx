@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { SearchBar } from "./SearchBar";
+import { SearchPromotion } from "./SearchPromotion";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
-import { SearchPromotion } from "@/app/components/SearchPromotion";
 
 interface IProps {
   params: {
@@ -32,7 +32,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
           </div>
         </Suspense>
       ) : (
-        <div className={styles.icon}>
+        <div className={styles.promotion}>
           <SearchPromotion />
         </div>
       )}
