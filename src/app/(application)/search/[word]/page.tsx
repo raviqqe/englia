@@ -32,7 +32,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
           </div>
         </Suspense>
       ) : (
-        <div className={styles.icon}>
+        <div className={styles.promotion}>
           <SearchPromotion />
         </div>
       )}
