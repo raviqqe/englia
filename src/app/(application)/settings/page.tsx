@@ -5,6 +5,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { ExternalLink, Footer, Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
+import { ShareLink } from "./ShareLink";
 
 export const metadata = { title: createTitle("Settings") };
 
@@ -18,7 +19,7 @@ export default (): JSX.Element => (
     </div>
     <Footer className={styles.footer}>
       <div>
-        <ExternalLink href="/">Web App</ExternalLink>・
+        <ShareLink />
         <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
         <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>
       </div>
