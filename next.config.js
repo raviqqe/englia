@@ -9,7 +9,7 @@ const headers = [
   {
     key: "content-security-policy",
     value:
-      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.google.com *.googleapis.com *.gstatic.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' vercel.live; style-src 'self' 'unsafe-inline' *.googleapis.com; frame-ancestors 'none'",
+      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.gstatic.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' apis.google.com vercel.live; style-src 'self' 'unsafe-inline' *.googleapis.com; frame-ancestors 'none'",
   },
   {
     key: "referrer-policy",
