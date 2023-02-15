@@ -8,7 +8,7 @@ export const Pricing = (): JSX.Element => (
       <table className={styles.priceTable}>
         <tbody>
           <tr>
-            <th>Feature</th>
+            <th></th>
             <th>Free</th>
             <th>
               <span className={styles.premium}>Premium</span>

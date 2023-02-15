@@ -37,19 +37,29 @@
   th,
   td {
     border: var(--border);
-    border-right: none;
     border-left: none;
+    border-right: none;
     padding: 0.8rem 1rem;
     text-align: center;
 
-    &:nth-child(2),
-    &:nth-child(3) {
+    &:first-child {
+      background: whitesmoke;
+    }
+
+    &:not(:first-child) {
       width: 35%;
     }
   }
 
   th {
     background: whitesmoke;
+  }
+
+  tr:first-child {
+    th:first-child {
+      border: none;
+      background: transparent;
+    }
   }
 }
 
