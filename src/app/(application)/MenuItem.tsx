@@ -3,8 +3,8 @@
 import classNames from "classnames/bind";
 import Link from "next/link";
 import { ReactNode } from "react";
-import { useLocation } from "@/app/hooks";
 import styles from "./MenuItem.module.scss";
+import { useLocation } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
 

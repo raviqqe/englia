@@ -6,6 +6,7 @@ export const useLocation = (): LocationSensorState | null => {
   const [location, setLocation] = useState<LocationSensorState | null>(null);
   const trueLocation = useTrueLocation();
 
+  // Delay setting locations to avoid SSR mismatch.
   useEffect(() => {
     setLocation(trueLocation);
   }, [trueLocation]);
