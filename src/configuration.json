@@ -9,6 +9,9 @@
   "wordSuggestion": {
     "limit": 10
   },
+  "subscription": {
+    "price": 1
+  },
   "firebase": {
     "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
     "authDomain": "dictionary-d4b4f.firebaseapp.com",

@@ -1,5 +1,9 @@
 .container {
-  background: linear-gradient(to right bottom, tomato 40%, orange);
+  background: linear-gradient(
+    to right top,
+    steelblue 40%,
+    var(--primary-color)
+  );
   color: white;
   width: 100%;
   padding: var(--page-padding);

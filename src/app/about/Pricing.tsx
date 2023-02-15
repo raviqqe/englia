@@ -1,4 +1,5 @@
 import styles from "./Pricing.module.scss";
+import configuration from "@/configuration.json";
 
 export const Pricing = (): JSX.Element => (
   <section className={styles.container}>
@@ -11,6 +12,9 @@ export const Pricing = (): JSX.Element => (
             <th>Free</th>
             <th>
               <span className={styles.premium}>Premium</span>
+              <div className={styles.details}>
+                ${configuration.subscription.price} / month in US
+              </div>
             </th>
           </tr>
           <tr>

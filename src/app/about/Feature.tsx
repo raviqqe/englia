@@ -3,12 +3,12 @@ import styles from "./Feature.module.scss";
 
 interface IProps {
   title: ReactNode;
-  description: ReactNode;
+  children: ReactNode;
 }
 
-export const Feature = ({ title, description }: IProps): JSX.Element => (
+export const Feature = ({ title, children }: IProps): JSX.Element => (
   <li className={styles.container}>
     <h3 className={styles.title}>{title}</h3>
-    <p className={styles.description}>{description}</p>
+    <p className={styles.description}>{children}</p>
   </li>
 );
