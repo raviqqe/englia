@@ -28,7 +28,7 @@ export const Pricing = (): JSX.Element => (
           <tr>
             <td>Search history</td>
             <td>Limited to 10 words</td>
-            <td>Infinite</td>
+            <td>No limit</td>
           </tr>
         </tbody>
       </table>
