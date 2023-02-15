@@ -18,10 +18,9 @@ export const Pricing = (): JSX.Element => (
             <td>Basic</td>
             <td>
               Enhanced
-              <br />
-              <span className={styles.details}>
+              <div className={styles.details}>
                 variations, coutabilities, examples, etc.
-              </span>
+              </div>
             </td>
           </tr>
           <tr>
