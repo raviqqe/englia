@@ -11,7 +11,7 @@
     padding: var(--page-padding);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 }
 
@@ -59,12 +59,6 @@
   tr:first-child {
     th {
       font-size: 1.1rem;
-
-      &:first-child {
-        border: none;
-        background: transparent;
-        min-width: 10rem;
-      }
 
       &:not(:first-child) {
         min-width: 10rem;
