@@ -8,8 +8,8 @@ export const FeatureSet = (): JSX.Element => (
     <ul className={styles.features}>
       <Feature title="No ads, no distraction">
         Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
-        <s>hate</s> are not really interested in ads. Instead, a premium plan is
-        provided for extra buffs.
+        <s>hate</s> are not really interested in ads. Instead, we provide a
+        premium plan for extra buffs.
       </Feature>
       <Feature title="Fast word search">
         {configuration.name} is one of the fastest English dictionary on the
