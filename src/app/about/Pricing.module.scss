@@ -13,12 +13,40 @@
 }
 
 .title {
-  background: linear-gradient(to right, slateblue, purple);
-  background-clip: text;
-  color: transparent;
   margin: 0;
 }
 
+.premium {
+  background: linear-gradient(to right, slateblue, purple);
+  background-clip: text;
+  color: transparent;
+}
+
 .description {
+  color: var(--secondary-text-color);
+}
+
+.priceTable {
+  font-size: 1.2rem;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  th,
+  td {
+    border: var(--border);
+    padding: 0.5rem;
+    text-align: center;
+
+    &:first-child {
+      border-left: none;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+}
+
+.details {
   color: var(--secondary-text-color);
 }

@@ -1,7 +1,7 @@
 import { Features } from "./Features";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { PremiumPlan } from "./PremiumPlan";
+import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./page.module.scss";
 
@@ -10,7 +10,7 @@ export default (): JSX.Element => (
     <Header />
     <Splash />
     <Features />
-    <PremiumPlan />
+    <Pricing />
     <Footer />
   </main>
 );

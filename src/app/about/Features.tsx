@@ -7,7 +7,6 @@ export const Features = (): JSX.Element => (
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
       <Feature
-        title="Fast Word Search"
         description={
           <>
             {configuration.name} is one of the fastest English dictionary on the
@@ -15,8 +14,9 @@ export const Features = (): JSX.Element => (
             on desktops and laptops.
           </>
         }
+        title="Fast Word Search"
       />
-      <Feature title="Device Sync" description="hahahahah" />
+      <Feature description="hahahahah" title="Device Sync" />
     </ul>
   </section>
 );
