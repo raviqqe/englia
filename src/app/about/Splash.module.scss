@@ -13,7 +13,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 2rem;
-  min-height: 50dvh;
+  min-height: 50vh;
   padding: 1rem;
 
   @media (min-width: $phone-width) {
@@ -49,7 +49,7 @@
 .screen {
   background: white;
   width: 50%;
-  min-height: 80dvh;
+  min-height: 75vh;
   border: none;
   border-radius: 1rem;
   box-shadow: var(--box-shadow);
