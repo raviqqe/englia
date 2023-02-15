@@ -2,9 +2,9 @@
 
 import classNames from "classnames/bind";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import styles from "./MenuItem.module.scss";
-import { useLocation } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
 
@@ -15,13 +15,13 @@ interface IProps {
 }
 
 export const MenuItem = ({ icon, name, href }: IProps): JSX.Element => {
-  const location = useLocation();
+  const path = usePathname();
 
   return (
     <Link
       aria-label={name}
       className={classes("container", {
-        active: location?.pathname?.startsWith(href),
+        active: path?.startsWith(href),
       })}
       href={href}
     >
