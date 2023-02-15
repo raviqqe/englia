@@ -4,7 +4,7 @@ import { SectionTitle } from "./SectionTitle";
 export const Pricing = (): JSX.Element => (
   <section className={styles.container}>
     <div>
-      <SectionTitle>Pricing</SectionTitle>
+      <SectionTitle className={styles.title}>Pricing</SectionTitle>
       <table className={styles.priceTable}>
         <tbody>
           <tr>
