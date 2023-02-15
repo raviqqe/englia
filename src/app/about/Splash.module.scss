@@ -1,2 +1,13 @@
 .container {
+  height: 80vh;
+  display: flex;
+}
+
+.screen {
+  width: 50%;
+  height: 100%;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: var(--box-shadow);
+  pointer-events: none;
 }
