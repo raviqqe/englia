@@ -23,7 +23,7 @@ export const Pricing = (): JSX.Element => (
             <td>
               Enhanced
               <div className={styles.details}>
-                variations, coutabilities, examples, etc.
+                variations, countability, examples, etc.
               </div>
             </td>
           </tr>
