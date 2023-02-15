@@ -21,7 +21,7 @@ export const MenuItem = ({ icon, name, href }: IProps): JSX.Element => {
     <Link
       aria-label={name}
       className={classes("container", {
-        active: location.pathname === href,
+        active: location.pathname?.startsWith(href),
       })}
       href={href}
     >
