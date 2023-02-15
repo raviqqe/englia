@@ -9,7 +9,7 @@ const headers = [
     // - dictionary-d4b4f.firebaseapp.com, apis.google.com: OAuth popup by Firebase
     // - *.googleapis.com: Firestore API
     value:
-      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com vercel.live; style-src 'self' 'unsafe-inline'",
+      "default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io assets.vercel.com vitals.vercel-insights.com vercel.live; script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com vercel.live; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
   },
   {
     key: "referrer-policy",
@@ -30,6 +30,10 @@ const headers = [
   {
     key: "x-dns-prefetch-control",
     value: "on",
+  },
+  {
+    key: "x-frame-options",
+    value: "DENY",
   },
 ];
 
