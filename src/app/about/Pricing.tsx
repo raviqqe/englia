@@ -10,13 +10,15 @@ export const Pricing = (): JSX.Element => (
           <tr>
             <th>Feature</th>
             <th>Free</th>
-            <th className={styles.premium}>Premium</th>
+            <th>
+              <span className={styles.premium}>Premium</span>
+            </th>
           </tr>
           <tr>
             <td>Word search</td>
             <td>Basic</td>
             <td>
-              Richer information
+              Rich
               <br />
               <span className={styles.details}>
                 variations, coutabilities, examples etc.

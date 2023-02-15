@@ -34,16 +34,19 @@
   th,
   td {
     border: var(--border);
-    padding: 0.5rem;
+    border-right: none;
+    border-left: none;
+    padding: 0.5rem 1rem;
     text-align: center;
 
-    &:first-child {
-      border-left: none;
+    &:nth-child(2),
+    &:nth-child(3) {
+      width: 35%;
     }
+  }
 
-    &:last-child {
-      border-right: none;
-    }
+  th {
+    background: powderblue;
   }
 }
 
