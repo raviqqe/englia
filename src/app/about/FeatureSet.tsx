@@ -16,7 +16,15 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Fast word search"
       />
-      <Feature description="hahahahah" title="Device sync" />
+      <Feature
+        description={
+          <>
+            You can synchronize dictionary data across your devices and web
+            apps. Look back searched words anywhere anytime.
+          </>
+        }
+        title="Device sync"
+      />
     </ul>
   </section>
 );
