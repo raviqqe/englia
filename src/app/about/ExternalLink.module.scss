@@ -5,4 +5,8 @@
   &:hover {
     text-decoration: underline;
   }
+
+  @media (pointer: coarse) {
+    text-decoration: underline;
+  }
 }

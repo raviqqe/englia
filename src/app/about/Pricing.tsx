@@ -20,7 +20,7 @@ export const Pricing = (): JSX.Element => (
               Rich
               <br />
               <span className={styles.details}>
-                variations, coutabilities, examples etc.
+                variations, coutabilities, examples, etc.
               </span>
             </td>
           </tr>
