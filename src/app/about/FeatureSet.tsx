@@ -14,9 +14,9 @@ export const FeatureSet = (): JSX.Element => (
             on desktops and laptops.
           </>
         }
-        title="Fast Word Search"
+        title="Fast word search"
       />
-      <Feature description="hahahahah" title="Device Sync" />
+      <Feature description="hahahahah" title="Device sync" />
     </ul>
   </section>
 );
