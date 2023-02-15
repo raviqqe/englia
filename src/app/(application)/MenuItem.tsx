@@ -1,6 +1,12 @@
+"use client";
+
+import classNames from "classnames/bind";
 import Link from "next/link";
 import { ReactNode } from "react";
+import { useLocation } from "react-use";
 import styles from "./MenuItem.module.scss";
+
+const classes = classNames.bind(styles);
 
 interface IProps {
   icon: ReactNode;
@@ -8,11 +14,21 @@ interface IProps {
   href: string;
 }
 
-export const MenuItem = ({ icon, name, href }: IProps): JSX.Element => (
-  <Link aria-label={name} className={styles.container} href={href}>
-    <div className={styles.content}>
-      {icon}
-      <span className={styles.name}>{name}</span>
-    </div>
-  </Link>
-);
+export const MenuItem = ({ icon, name, href }: IProps): JSX.Element => {
+  const location = useLocation();
+
+  return (
+    <Link
+      aria-label={name}
+      className={classes("container", {
+        active: location.pathname === href,
+      })}
+      href={href}
+    >
+      <div className={styles.content}>
+        {icon}
+        <span className={styles.name}>{name}</span>
+      </div>
+    </Link>
+  );
+};
