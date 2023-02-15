@@ -9,11 +9,6 @@
   box-sizing: border-box;
 }
 
-.title {
-  font-size: 2rem;
-  margin: 0;
-}
-
 .features {
   list-style-type: none;
   display: flex;
@@ -24,6 +19,6 @@
   margin: 0;
 
   > * {
-    width: 16rem;
+    width: 20rem;
   }
 }
