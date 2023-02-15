@@ -1,5 +1,5 @@
-// TODO Why can't we use @app/components?
 import styles from "./Splash.module.scss";
+// TODO Why can't we use @app/components?
 import { SearchBar } from "@/app/components/SearchBar";
 
 export const Splash = (): JSX.Element => (
