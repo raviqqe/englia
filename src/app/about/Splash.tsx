@@ -1,6 +1,6 @@
 // TODO Why can't we use @app/components?
-import { SearchBar } from "@/app/components/SearchBar";
 import styles from "./Splash.module.scss";
+import { SearchBar } from "@/app/components/SearchBar";
 
 export const Splash = (): JSX.Element => (
   <section className={styles.container}>

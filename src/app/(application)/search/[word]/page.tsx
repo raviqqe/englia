@@ -3,8 +3,8 @@ import { SearchPromotion } from "./SearchPromotion";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 // TODO Why can't we use @app/components?
-import { SearchBar } from "@/app/components/SearchBar";
 import { Loading } from "@/app/components";
+import { SearchBar } from "@/app/components/SearchBar";
 
 interface IProps {
   params: {

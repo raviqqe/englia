@@ -1,6 +1,6 @@
-import styles from "./Header.module.scss";
 import Image from "next/image";
 import { ApplicationName } from "../components/ApplicationName";
+import styles from "./Header.module.scss";
 
 const logoSize = 32;
 
@@ -9,9 +9,9 @@ export const Header = (): JSX.Element => (
     <Image
       alt="logo"
       className={styles.logo}
+      height={logoSize}
       src="/icon.svg"
       width={logoSize}
-      height={logoSize}
     />
     <h1 className={styles.title}>
       <ApplicationName />
