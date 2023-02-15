@@ -1,10 +1,10 @@
 @import "@/app/variables.scss";
 
 .container {
-  padding: 1rem;
   display: grid;
   place-items: center;
   overflow: scroll;
+  padding: 1rem;
 
   @media (max-width: $phone-width) {
     padding: 0;
