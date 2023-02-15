@@ -1,3 +1,5 @@
+@import "@/app/variables";
+
 .container {
   width: 100%;
   display: flex;
@@ -5,6 +7,10 @@
   gap: 2rem;
   overflow-y: scroll;
   overflow-x: hidden;
+
+  @media (max-width: $phone-width) {
+    gap: 0;
+  }
 
   > * {
     flex-shrink: 0;
