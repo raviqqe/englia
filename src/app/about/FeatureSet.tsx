@@ -21,8 +21,8 @@ export const FeatureSet = (): JSX.Element => (
         Look back searched words anywhere anytime.
       </Feature>
       <Feature title="Infinite search history">
-        You can synchronize dictionary data across your devices and web apps.
-        Look back searched words anywhere anytime.
+        Review words you searched repeatedly if you can't remember them by
+        looking at them once. (like me ;)
       </Feature>
     </ul>
   </section>
