@@ -1,10 +1,9 @@
 import styles from "./Pricing.module.scss";
-import { SectionTitle } from "./SectionTitle";
 
 export const Pricing = (): JSX.Element => (
   <section className={styles.container}>
     <div>
-      <SectionTitle className={styles.title}>Pricing</SectionTitle>
+      <h2 className={styles.title}>Pricing</h2>
       <table className={styles.priceTable}>
         <tbody>
           <tr>

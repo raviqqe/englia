@@ -1,11 +1,10 @@
 import { Feature } from "./Feature";
 import styles from "./Features.module.scss";
 import configuration from "@/configuration.json";
-import { SectionTitle } from "./SectionTitle";
 
 export const Features = (): JSX.Element => (
   <section className={styles.container}>
-    <SectionTitle>Features</SectionTitle>
+    <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
       <Feature
         description={
