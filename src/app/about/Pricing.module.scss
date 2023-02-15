@@ -34,6 +34,7 @@
 .priceTable {
   border-collapse: collapse;
   border-spacing: 0;
+  --header-background-color: whitesmoke;
 
   th,
   td {
@@ -44,7 +45,7 @@
     text-align: center;
 
     &:first-child {
-      background: whitesmoke;
+      background: var(--header-background-color);
     }
 
     &:not(:first-child) {
@@ -53,18 +54,22 @@
   }
 
   th {
-    background: whitesmoke;
+    background: var(--header-background-color);
   }
 
   tr:first-child {
-    th:first-child {
-      border: none;
-      background: transparent;
-      min-width: 10rem;
-    }
+    th {
+      font-size: 1.1rem;
 
-    th:not(:first-child) {
-      min-width: 10rem;
+      &:first-child {
+        border: none;
+        background: transparent;
+        min-width: 10rem;
+      }
+
+      &:not(:first-child) {
+        min-width: 10rem;
+      }
     }
   }
 }
