@@ -4,11 +4,11 @@ import styles from "./Splash.module.scss";
 
 export const Splash = (): JSX.Element => (
   <section className={styles.container}>
-    <div>
-      <p>
+    <div className={styles.description}>
+      <p className={styles.headline}>
         Search, learn, and memorize words{" "}
-        <span className={styles.faster}>faster</span> and{" "}
-        <span className={styles.everywhere}>everywhere</span>.
+        <span className={styles.faster}>FASTER</span>{" "}
+        <span className={styles.everywhere}>EVERYWHERE</span>.
       </p>
       <SearchBar />
     </div>

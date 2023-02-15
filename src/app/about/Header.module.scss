@@ -2,10 +2,12 @@
   background: var(--primary-color);
   display: flex;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1rem 1rem 0.8rem;
 }
 
 .title {
   color: white;
   margin: 0;
+  line-height: 1;
+  font-size: 1.8rem;
 }
