@@ -59,8 +59,9 @@
       width: 35%;
     }
 
-    > * {
+    > span {
       display: inline-block;
+      white-space: nowrap;
     }
   }
 
@@ -83,10 +84,4 @@
   margin-top: 0.4rem;
   color: var(--secondary-text-color);
   font-size: 0.95rem;
-}
-
-.price {
-  composes: details;
-  color: white;
-  font-weight: 500;
 }

@@ -12,10 +12,12 @@ export const Pricing = (): JSX.Element => (
             <th>Free</th>
             <th>
               <span className={styles.premium}>Premium</span>
-              <div className={styles.price}>
-                ${configuration.subscription.price} / month in US
-              </div>
             </th>
+          </tr>
+          <tr>
+            <td>Price</td>
+            <td>$0</td>
+            <td>${configuration.subscription.price} per month in US</td>
           </tr>
           <tr>
             <td>Word information</td>
@@ -29,7 +31,10 @@ export const Pricing = (): JSX.Element => (
           </tr>
           <tr>
             <td>Search history</td>
-            <td>Limited to 10 words</td>
+            <td>
+              <span>Limited to</span>{" "}
+              <span>{configuration.searchHistory.limit} words</span>
+            </td>
             <td>No limit</td>
           </tr>
         </tbody>
