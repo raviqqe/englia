@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useLocation as useTrueLocation } from "react-use";
+import { useState } from "react";
+import { useAsync, useLocation as useTrueLocation } from "react-use";
 import { LocationSensorState } from "react-use/lib/useLocation";
 
 export const useLocation = (): LocationSensorState | null => {
@@ -7,7 +7,7 @@ export const useLocation = (): LocationSensorState | null => {
   const trueLocation = useTrueLocation();
 
   // Defer setting locations to avoid SSR mismatch.
-  useEffect(() => {
+  useAsync(async () => {
     setLocation(trueLocation);
   }, [trueLocation]);
 
