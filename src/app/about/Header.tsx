@@ -1,11 +1,7 @@
 import styles from "./Header.module.scss";
-import configuration from "@/configuration.json";
-import { Teko } from "@next/font/google";
-import classNames from "classnames";
 import Image from "next/image";
+import { ApplicationName } from "../components/ApplicationName";
 
-// TODO Dedup this with <Menu />.
-const titleFont = Teko({ subsets: ["latin"], weight: "300" });
 const logoSize = 32;
 
 export const Header = (): JSX.Element => (
@@ -17,8 +13,8 @@ export const Header = (): JSX.Element => (
       width={logoSize}
       height={logoSize}
     />
-    <h1 className={classNames(styles.title, titleFont.className)}>
-      {configuration.name}
+    <h1 className={styles.title}>
+      <ApplicationName />
     </h1>
   </header>
 );
