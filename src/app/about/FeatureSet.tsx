@@ -17,8 +17,8 @@ export const FeatureSet = (): JSX.Element => (
         desktops and laptops.
       </Feature>
       <Feature title="Device sync">
-        You can synchronize dictionary data across your devices and web apps.
-        Look back searched words anywhere anytime.
+        You can synchronize dictionary data across your devices and web apps. Go
+        over searched words anywhere anytime.
       </Feature>
       <Feature title="Infinite search history">
         Review words you searched repeatedly if you can't remember them by
