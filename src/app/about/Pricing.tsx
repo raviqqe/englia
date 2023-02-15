@@ -12,7 +12,7 @@ export const Pricing = (): JSX.Element => (
             <th>Free</th>
             <th>
               <span className={styles.premium}>Premium</span>
-              <div className={styles.details}>
+              <div className={styles.price}>
                 ${configuration.subscription.price} / month in US
               </div>
             </th>
