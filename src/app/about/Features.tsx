@@ -10,10 +10,9 @@ export const Features = (): JSX.Element => (
         title="Fast Word Search"
         description={
           <>
-            {configuration.name}
-            is one of the fastest English dictionary on the web. It works
-            ubiquitously on your mobile devices and web browsers on desktops and
-            laptops.
+            {configuration.name} is one of the fastest English dictionary on the
+            web. It works ubiquitously on your mobile devices and web browsers
+            on desktops and laptops.
           </>
         }
       />
