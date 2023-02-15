@@ -1,4 +1,4 @@
-import { Features } from "./Features";
+import { FeatureSet } from "./FeatureSet";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Pricing } from "./Pricing";
@@ -9,7 +9,7 @@ export default (): JSX.Element => (
   <main className={styles.container}>
     <Header />
     <Splash />
-    <Features />
+    <FeatureSet />
     <Pricing />
     <Footer />
   </main>

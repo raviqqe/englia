@@ -1,8 +1,8 @@
 import { Feature } from "./Feature";
-import styles from "./Features.module.scss";
+import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
 
-export const Features = (): JSX.Element => (
+export const FeatureSet = (): JSX.Element => (
   <section className={styles.container}>
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
