@@ -1,9 +1,10 @@
 import { ExternalLink } from "./ExternalLink";
 import styles from "./Footer.module.scss";
+import configuration from "@/configuration.json";
 
 export const Footer = (): JSX.Element => (
   <footer className={styles.container}>
-    <div>Copyright © 2023 Yota Toyama. All rights reserved.</div>
+    <div>Copyright © 2023 {configuration.author}. All rights reserved.</div>
     <div>
       <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
       <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>

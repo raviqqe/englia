@@ -12,9 +12,9 @@ export default (): JSX.Element => (
     <p>Last updated: February 23, 2023</p>
     <p>
       The {configuration.name} website located at https://dictionary.code2d.org
-      is a copyrighted work belonging to {configuration.owner}. Certain features
-      of the Site may be subject to additional guidelines, terms, or rules,
-      which will be posted on the Site in connection with such features.
+      is a copyrighted work belonging to {configuration.author}. Certain
+      features of the Site may be subject to additional guidelines, terms, or
+      rules, which will be posted on the Site in connection with such features.
     </p>
     <p>
       All such additional terms, guidelines, and rules are incorporated by
