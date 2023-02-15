@@ -6,7 +6,7 @@ export const FeatureSet = (): JSX.Element => (
   <section className={styles.container}>
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
-      <Feature title="No ads, no distraction">
+      <Feature title="No ads, no distractions">
         Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
         <s>hate</s> are not really interested in ads. Instead, we provide a
         premium plan for extra buffs.
