@@ -8,11 +8,11 @@ import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
-  const { subscribed } = useSettings();
+  const { subscribed, loading } = useSettings();
 
   return (
     <SettingItem description={<SubscriptionDescription />} title="Premium plan">
-      <LoadingPlaceholder loading={subscribed === null}>
+      <LoadingPlaceholder loading={loading.subscribed}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
       </LoadingPlaceholder>
     </SettingItem>
