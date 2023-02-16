@@ -11,7 +11,7 @@
     "build:png": "src/scripts/build_png.sh",
     "start": "next start",
     "lint": "next lint && npm run lint:css",
-    "lint:css": "stylelint '**/*.{,s}css'",
+    "lint:css": "stylelint 'src/**/*.{,s}css'",
     "test": "vitest --coverage",
     "deploy": "firebase deploy",
     "sentry:login": "sentry-cli login"
