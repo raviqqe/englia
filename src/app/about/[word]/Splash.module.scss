@@ -6,6 +6,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   padding: 1rem;
+  padding-right: 0;
 }
 
 .description {
@@ -50,7 +51,7 @@
   width: 50%;
   min-width: 24rem;
   height: 60vh;
-  border-radius: 1rem;
+  border-radius: 1rem 0 0 1rem;
   box-shadow: var(--box-shadow);
   flex: 1;
   padding: 0.5rem 1rem;
