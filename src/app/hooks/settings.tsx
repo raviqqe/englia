@@ -10,9 +10,9 @@ interface ISettings {
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
-  signedIn: boolean | null;
-  subscribed: boolean | null;
-  subscriptionAvailable: boolean | null;
+  signedIn: boolean;
+  subscribed: boolean;
+  subscriptionAvailable: boolean;
   reload: () => void;
 }
 
@@ -25,9 +25,9 @@ const initialSettings: ISettings = {
   reload: () => {
     // Do nothing.
   },
-  signedIn: null,
-  subscribed: null,
-  subscriptionAvailable: null,
+  signedIn: false,
+  subscribed: false,
+  subscriptionAvailable: false,
 };
 
 const Context = createContext(initialSettings);
@@ -37,12 +37,6 @@ export const useSettings = (): ISettings => useContext(Context);
 interface IProps {
   children: ReactNode;
 }
-
-const getBooleanState = (state: AsyncState<boolean>): boolean | null =>
-  state.loading ? null : state.value ?? null;
-
-const getCachedBooleanState = (state: AsyncState<boolean>): boolean | null =>
-  state.value ?? null;
 
 export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   const application = useApplication();
@@ -95,10 +89,10 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
           subscriptionAvailable: subscriptionAvailabilityState.loading,
         },
         reload,
-        signedIn: getBooleanState(signInState),
+        signedIn: !!signInState.value,
         // Use a cached value to prevent flickering on some UI.
-        subscribed: getCachedBooleanState(subscriptionState),
-        subscriptionAvailable: getBooleanState(subscriptionAvailabilityState),
+        subscribed: !!subscriptionState.value,
+        subscriptionAvailable: !!subscriptionAvailabilityState.value,
       }}
     >
       {children}
