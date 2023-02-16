@@ -3,6 +3,7 @@
 .container {
   display: grid;
   place-items: center;
+  overflow: scroll;
   padding: 1rem;
 
   @media (max-width: $phone-width) {
