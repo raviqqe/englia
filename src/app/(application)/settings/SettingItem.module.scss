@@ -2,11 +2,13 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.2rem 2rem;
 }
 
 .definition {
+  flex: 2.5;
   align-self: flex-start;
+  min-width: min(60ex, 100%);
 }
 
 .title {
@@ -17,11 +19,12 @@
 }
 
 .description {
-  margin-top: 0.8rem;
-  max-width: 64ex;
   color: var(--secondary-text-color);
+  margin-top: 0.8rem;
 }
 
 .input {
   align-self: flex-end;
+  flex: 1;
+  min-width: min(24ex, 100%);
 }
