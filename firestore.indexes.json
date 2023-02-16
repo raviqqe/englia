@@ -4,7 +4,7 @@
       "collectionGroup": "subscriptions",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "userId" },
+        { "fieldPath": "userId", "order": "ASCENDING" },
         { "fieldPath": "time", "order": "DESCENDING" }
       ]
     }
