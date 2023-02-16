@@ -5,14 +5,14 @@ import { useEffect } from "react";
 import { useSettings } from "@/app/hooks";
 
 export const SubscriptionGuard = (): null => {
-  const { signedIn, subscribed } = useSettings();
+  const { signedIn, subscribed, loading } = useSettings();
   const router = useRouter();
 
   useEffect(() => {
-    if (signedIn === false || subscribed) {
+    if (!loading.signedIn && !loading.subscribed && (!signedIn || subscribed)) {
       router.push("/settings");
     }
-  }, [signedIn, subscribed]);
+  }, [signedIn, subscribed, loading.signedIn, loading.subscribed]);
 
   return null;
 };

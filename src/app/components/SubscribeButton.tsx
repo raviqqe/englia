@@ -9,11 +9,16 @@ interface IProps {
 }
 
 export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
-  const { subscriptionAvailable } = useSettings();
+  const { subscribed, subscriptionAvailable, loading } = useSettings();
 
   return (
     <Button
-      disabled={!subscriptionAvailable}
+      disabled={
+        subscribed ||
+        !subscriptionAvailable ||
+        loading.subscribed ||
+        loading.subscriptionAvailable
+      }
       icon={<RiHeartAddFill />}
       onClick={onClick}
     >
