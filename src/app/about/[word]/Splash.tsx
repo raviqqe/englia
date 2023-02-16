@@ -15,7 +15,7 @@ export const Splash = ({ word }: IProps): JSX.Element => (
       <p className={styles.headline}>
         Search, learn, and memorize words{" "}
         <span className={styles.faster}>FASTER</span>{" "}
-        <span className={styles.everywhere}>EVERYWHERE</span>.
+        <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
       <SearchBar basePath="/about" />
     </div>
