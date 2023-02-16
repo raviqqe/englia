@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import styles from "./Splash.module.scss";
-// TODO Why can't we use @app/components?
 import { WordDefinition } from "@/app/(application)/search/[word]/WordDefinition";
-import { SearchBar, Loading } from "@/app/components";
+import { Loading } from "@/app/components";
+// TODO Why can't we use @app/components?
+import { SearchBar } from "@/app/components/SearchBar";
 
 interface IProps {
   word: string;
