@@ -1,10 +1,11 @@
 "use client";
 
 import { CancelButton as Button } from "@/app/components";
-import { useLinkClick } from "@/app/hooks";
+import { useLinkClick, useSettings } from "@/app/hooks";
 
 export const CancelButton = (): JSX.Element => {
+  const { loading } = useSettings();
   const onClick = useLinkClick("/settings");
 
-  return <Button onClick={onClick} />;
+  return <Button disabled={loading.subscribed} onClick={onClick} />;
 };
