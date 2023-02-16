@@ -5,6 +5,7 @@ export interface ISubscriptionInput {
 
 export interface ISubscription extends ISubscriptionInput {
   cancelled: boolean;
+  time: Date;
 }
 
 export interface IPurchaseTokenRepository {
