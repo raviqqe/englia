@@ -2,7 +2,7 @@ import { existsSync } from "fs";
 import { writeFile } from "fs/promises";
 import { join } from "path";
 
-const basePath = "/tmp";
+const basePath = "/tmp/infini-dict";
 
 export class GoogleServiceAccountInitializer {
   public async initialize(name: string): Promise<string | undefined> {
