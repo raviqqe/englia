@@ -9,9 +9,9 @@ export const Pricing = (): JSX.Element => (
         <tbody>
           <tr>
             <th></th>
-            <th>Free</th>
+            <th className={styles.free}>Free</th>
             <th>
-              <span className={styles.premium}>Premium</span>
+              <span>Premium</span>
             </th>
           </tr>
           <tr>

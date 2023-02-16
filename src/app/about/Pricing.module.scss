@@ -32,7 +32,7 @@
 }
 
 .title {
-  color: steelblue;
+  color: var(--primary-color);
   font-size: 1.7rem;
   margin: 0;
 
@@ -41,11 +41,8 @@
   }
 }
 
-.premium {
-  background: linear-gradient(to right, gold, goldenrod);
-  filter: brightness(1.2);
-  background-clip: text;
-  color: transparent;
+.free {
+  color: whitesmoke;
 }
 
 .description {
@@ -66,7 +63,7 @@
     }
 
     &:first-child {
-      color: steelblue;
+      color: var(--primary-color);
       font-weight: 600;
     }
 
@@ -82,7 +79,7 @@
 
   tr {
     &:first-child {
-      background: steelblue;
+      background: var(--primary-color);
       color: white;
       font-size: 1.3rem;
       font-weight: bold;

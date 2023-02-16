@@ -1,6 +1,7 @@
+@use "sass:color";
+
 .container {
-  background: linear-gradient(to right top, tomato 40%, gold);
-  color: white;
+  background: color.adjust(cadetblue, $lightness: 25%);
   width: 100%;
   padding: var(--page-padding);
   display: flex;
@@ -10,7 +11,9 @@
 }
 
 .title {
+  color: white;
   font-size: 1.2rem;
+  text-shadow: var(--text-shadow);
   margin: 0;
 }
 
