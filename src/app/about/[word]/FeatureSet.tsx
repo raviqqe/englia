@@ -29,8 +29,8 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Rocket"
             height={imageHeight}
-            width={1.2 * imageHeight}
             src="/undraw/rocket.svg"
+            width={1.2 * imageHeight}
           />
         }
         title="Fast word search"
@@ -43,8 +43,8 @@ export const FeatureSet = (): JSX.Element => (
         image={
           <Image
             alt="Device sync"
-            src="/undraw/sync.svg"
             height={imageHeight}
+            src="/undraw/sync.svg"
             width={1.2 * imageHeight}
           />
         }
@@ -57,8 +57,8 @@ export const FeatureSet = (): JSX.Element => (
         image={
           <Image
             alt="Search history"
-            src="/undraw/history.svg"
             height={imageHeight}
+            src="/undraw/history.svg"
             width={1.1 * imageHeight}
           />
         }
