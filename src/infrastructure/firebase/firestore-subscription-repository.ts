@@ -7,7 +7,7 @@ import {
 } from "firebase-admin/firestore";
 import {
   ISubscription,
-  IPurchaseTokenRepository,
+  ISubscriptionRepository,
   ISubscriptionInput,
   ISubscriptionUpdate,
 } from "../subscription-repository";
@@ -19,7 +19,7 @@ interface ISubscriptionDocument extends Omit<ISubscription, "time"> {
 }
 
 export class FirestoreSubscriptionRepository
-  implements IPurchaseTokenRepository
+  implements ISubscriptionRepository
 {
   private readonly firestore: Firestore;
 

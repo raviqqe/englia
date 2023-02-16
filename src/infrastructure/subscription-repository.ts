@@ -11,7 +11,7 @@ export interface ISubscription extends ISubscriptionInput, ISubscriptionUpdate {
   time: Date;
 }
 
-export interface IPurchaseTokenRepository {
+export interface ISubscriptionRepository {
   create(input: ISubscriptionInput): Promise<void>;
   update(token: string, data: Partial<ISubscriptionUpdate>): Promise<void>;
   findByToken(token: string): Promise<ISubscription | null>;
