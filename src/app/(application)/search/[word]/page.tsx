@@ -6,6 +6,9 @@ import { Loading } from "@/app/components";
 // TODO Why can't we use @app/components?
 import { SearchBar } from "@/app/components/SearchBar";
 
+// This is never rendered on clients.
+const defaultWord = "a";
+
 interface IProps {
   params: {
     word: string;
@@ -14,7 +17,7 @@ interface IProps {
 
 export default ({ params: { word } }: IProps): JSX.Element => {
   // On SSG, Next.js passes a slug of `[word]`.
-  word = decodeURI(word) === "[word]" ? "" : word;
+  word = decodeURI(word) === "[word]" ? defaultWord : word;
 
   return (
     <main className={styles.container}>
