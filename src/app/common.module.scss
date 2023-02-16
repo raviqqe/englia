@@ -7,7 +7,7 @@
     text-shadow: 0 0 0.5rem white;
   }
 
-  &:after {
+  &::after {
     --lighting-size: 150%;
 
     content: "";
@@ -26,7 +26,7 @@
   &:active {
     text-shadow: none;
 
-    &:after {
+    &::after {
       top: 0;
       left: 0;
       width: 0;
@@ -41,7 +41,7 @@
       text-shadow: none;
     }
 
-    &:after {
+    &::after {
       display: none;
     }
   }
@@ -60,6 +60,7 @@
     left: 0;
     width: 100%;
     height: 100%;
+
     // TODO Can we modify this for shadows to start from full opacity?
     box-shadow: inset 0 calc(2 * var(--shadow-size)) var(--shadow-size)
         calc(0px - var(--shadow-size)) var(--shadow-color),
