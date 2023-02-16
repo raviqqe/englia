@@ -9,6 +9,7 @@ import {
   ISubscription,
   IPurchaseTokenRepository,
   ISubscriptionInput,
+  ISubscriptionUpdate,
 } from "../subscription-repository";
 
 const collectionPath = "subscriptions";
@@ -42,13 +43,9 @@ export class FirestoreSubscriptionRepository
 
   public async update(
     token: string,
-    data: Partial<ISubscription>
+    data: Partial<ISubscriptionUpdate>
   ): Promise<void> {
     await this.collection.doc(token).update(data);
-  }
-
-  public async delete(token: string): Promise<void> {
-    await this.collection.doc(token).delete();
   }
 
   public async findByToken(token: string): Promise<ISubscription | null> {
