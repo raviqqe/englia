@@ -3,7 +3,6 @@
 .container {
   background: white;
   display: flex;
-  flex-direction: column;
   flex: 1;
   box-sizing: border-box;
   max-width: var(--page-width);
@@ -14,7 +13,7 @@
     flex-direction: column-reverse;
   }
 
-  @media (min-width: $tablet-width) {
-    flex-direction: row;
+  @media (max-width: $tablet-width) {
+    flex-direction: column;
   }
 }
