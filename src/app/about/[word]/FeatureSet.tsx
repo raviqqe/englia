@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
-import Image from "next/image";
 
 export const FeatureSet = (): JSX.Element => (
   <section className={styles.container}>
