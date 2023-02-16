@@ -2,13 +2,13 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .definition {
   flex: 2.5;
   align-self: flex-start;
-  min-width: min(64ex, 100%);
+  min-width: min(60ex, 100%);
 }
 
 .title {
