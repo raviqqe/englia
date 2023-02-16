@@ -8,6 +8,7 @@
 .definition {
   flex: 2.5;
   align-self: flex-start;
+  min-width: min(64ex, 100%);
 }
 
 .title {
@@ -20,7 +21,6 @@
 .description {
   color: var(--secondary-text-color);
   margin-top: 0.8rem;
-  min-width: 64ex;
 }
 
 .input {
