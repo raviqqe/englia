@@ -1,0 +1,26 @@
+.container {
+  background: var(--primary-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem 0 1rem;
+  position: sticky;
+  top: 0;
+  box-shadow: var(--box-shadow);
+  z-index: var(--max-z-index);
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title {
+  color: white;
+  margin: 0;
+  line-height: 1;
+  font-size: 1.8rem;
+  padding: 1rem 0 0.8rem;
+}

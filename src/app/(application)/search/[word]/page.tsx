@@ -1,9 +1,10 @@
 import { Suspense } from "react";
-import { SearchBar } from "./SearchBar";
 import { SearchPromotion } from "./SearchPromotion";
 import { WordDefinition } from "./WordDefinition";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
+// TODO Why can't we use @app/components?
+import { SearchBar } from "@/app/components/SearchBar";
 
 interface IProps {
   params: {
@@ -17,7 +18,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <SearchBar />
+      <SearchBar basePath="/search" />
       {word ? (
         <Suspense
           fallback={

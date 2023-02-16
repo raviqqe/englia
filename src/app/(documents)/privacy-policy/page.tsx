@@ -9,7 +9,7 @@ export const metadata = { title: createTitle("Privacy Policy") };
 export default (): JSX.Element => (
   <main className={styles.container}>
     <h1>Privacy Policy</h1>
-    <p>Last updated: February 03, 2023</p>
+    <p>Last updated: February 3, 2023</p>
     <p>
       This Privacy Policy describes Our policies and procedures on the
       collection, use and disclosure of Your information when You use the

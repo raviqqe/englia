@@ -1,17 +1,14 @@
-import { Teko } from "@next/font/google";
-import classNames from "classnames";
+import Link from "next/link";
 import { FaCog, FaHistory, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
-import configuration from "@/configuration.json";
-
-const titleFont = Teko({ subsets: ["latin"], weight: "300" });
+import { ApplicationName } from "@/app/components";
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <div className={classNames(styles.title, titleFont.className)}>
-      {configuration.name}
-    </div>
+    <Link className={styles.title} href="/about">
+      <ApplicationName />
+    </Link>
     <div className={styles.menuItems}>
       <MenuItem href="/search" icon={<FaSearch />} name="Search" />
       <MenuItem href="/history" icon={<FaHistory />} name="History" />

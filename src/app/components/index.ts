@@ -1,3 +1,4 @@
+export * from "./ApplicationName";
 export * from "./Button";
 export * from "./CancelButton";
 export * from "./ExternalLink";
@@ -8,6 +9,7 @@ export * from "./Loading";
 export * from "./LoadingPlaceholder";
 export * from "./Message";
 export * from "./Modal";
+export * from "./SearchBar";
 export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./Title";

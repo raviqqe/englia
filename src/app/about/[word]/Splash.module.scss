@@ -1,0 +1,63 @@
+@import "@/app/variables";
+
+.container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  padding-right: 0;
+}
+
+.description {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 30vh;
+  padding: 2rem;
+
+  @media (max-width: $phone-width) {
+    padding: 1rem;
+  }
+}
+
+.headline {
+  font-weight: bold;
+  color: var(--color-primary);
+  margin: 0;
+  font-size: 3rem;
+
+  @media (max-width: $tablet-width) {
+    font-size: 2.5rem;
+  }
+
+  @media (max-width: $phone-width) {
+    font-size: 2rem;
+  }
+}
+
+.faster {
+  color: tomato;
+}
+
+.anywhere {
+  color: var(--primary-color);
+}
+
+.wordDefinition {
+  background: white;
+  width: 50%;
+  min-width: 24rem;
+  height: 60vh;
+  border-radius: 1rem 0 0 1rem;
+  box-shadow: var(--box-shadow);
+  flex: 1;
+  padding: 0.5rem 1rem;
+  overflow: scroll;
+}
+
+.loading {
+  padding: 1.5rem 1rem;
+}

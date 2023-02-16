@@ -18,6 +18,8 @@ jobs:
       - run: npm run build
         if: github.actor != 'dependabot[bot]'
         env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: npm run lint
       - run: npm run test

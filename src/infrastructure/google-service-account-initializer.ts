@@ -1,8 +1,8 @@
 import { existsSync } from "fs";
-import { writeFile } from "fs/promises";
+import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 
-const basePath = "/tmp";
+const basePath = "/tmp/infini-dict";
 
 export class GoogleServiceAccountInitializer {
   public async initialize(name: string): Promise<string | undefined> {
@@ -12,6 +12,7 @@ export class GoogleServiceAccountInitializer {
     if (!json) {
       return undefined;
     } else if (!existsSync(path)) {
+      await mkdir(basePath, { recursive: true });
       await writeFile(path, json);
     }
 
