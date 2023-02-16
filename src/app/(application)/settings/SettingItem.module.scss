@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .definition {
@@ -18,10 +18,11 @@
 
 .description {
   margin-top: 0.8rem;
-  width: 50ex;
+  width: 64ex;
   color: var(--secondary-text-color);
 }
 
 .input {
   align-self: flex-end;
+  width: 24ex;
 }
