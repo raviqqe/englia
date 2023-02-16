@@ -2,6 +2,6 @@
 
 set -e
 
-for file in asset/**/*.svg; do
+for file in $(git ls-files 'asset/**.svg'); do
   svgo $file -o $(echo $file | sed 's/^asset/public/')
 done
