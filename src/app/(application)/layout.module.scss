@@ -9,11 +9,11 @@
   height: 100%;
   overflow: hidden;
 
-  @media (pointer: coarse) {
-    flex-direction: column-reverse;
-  }
-
   @media (max-width: $tablet-width) {
     flex-direction: column;
+  }
+
+  @media (pointer: coarse) {
+    flex-direction: column-reverse;
   }
 }
