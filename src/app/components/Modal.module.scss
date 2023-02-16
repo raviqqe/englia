@@ -6,7 +6,7 @@
   height: 100dvh;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(0 0 0 / 50%);
 
   > * {
     max-width: var(--modal-width);

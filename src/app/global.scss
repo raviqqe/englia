@@ -1,34 +1,26 @@
-@import "./variables.scss";
+@import "./variables";
 
 :root {
   --border: 0.07rem solid lightgray;
   --border-radius: 0.2rem;
-  --box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.2);
-  --secondary-box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.1);
-
+  --box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 20%);
+  --secondary-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
   --primary-color: cadetblue;
   --dangerous-color: crimson;
-
   --primary-text-color: #363636;
   --secondary-text-color: gray;
   --dangerous-text-color: var(--dangerous-color);
-
-  --text-shadow: 0 0.05rem 0.2rem rgba(0, 0, 0, 0.2);
-
+  --text-shadow: 0 0.05rem 0.2rem rgb(0 0 0 / 20%);
   --primary-interactive-color: var(--primary-color);
   --secondary-interactive-color: lightgray;
   --dangerous-interactive-color: var(--dangerous-color);
-
   --page-width: 72rem;
   --page-padding: 2.5rem 2rem;
   --tablet-width: $tablet-width;
-
   --modal-width: calc(100dvw - 2rem);
-
   --font-size: 16px;
   --small-font-size: 0.9rem;
   --smallest-font-size: 0.8rem;
-
   --max-z-index: 65536;
 }
 
