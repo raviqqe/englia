@@ -4,10 +4,9 @@
   color: white;
   text-decoration: none;
   display: grid;
-  place-items: center;
 
-  @media (min-width: $tablet-width) {
-    place-items: initial;
+  @media (max-width: $tablet-width) {
+    place-items: center;
   }
 
   &.active {
@@ -23,9 +22,7 @@
 }
 
 .name {
-  display: none;
-
-  @media (min-width: $tablet-width) {
-    display: initial;
+  @media (max-width: $tablet-width) {
+    display: none;
   }
 }
