@@ -17,7 +17,7 @@ export const Splash = ({ word }: IProps): JSX.Element => (
         <span className={styles.faster}>FASTER</span>{" "}
         <span className={styles.everywhere}>EVERYWHERE</span>.
       </p>
-      <SearchBar />
+      <SearchBar basePath="/about" />
     </div>
     <div className={styles.wordDefinition}>
       <Suspense

@@ -18,7 +18,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <SearchBar />
+      <SearchBar basePath="/search" />
       {word ? (
         <Suspense
           fallback={

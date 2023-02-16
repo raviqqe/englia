@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
+import { sanitizeInput } from "../utilities";
 import styles from "./SearchBar.module.scss";
 import { useApplication } from "@/app/hooks";
 import { normalizeText } from "@/domain";
@@ -10,14 +11,21 @@ import { normalizeText } from "@/domain";
 const prefetchDelay = 200;
 const searchDelay = 500;
 
-const createLink = (word: string): string =>
-  `/search/${normalizeText(word).toLowerCase()}`;
+interface IProps {
+  basePath: string;
+}
 
-export const SearchBar = (): JSX.Element => {
+export const SearchBar = ({ basePath }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const application = useApplication();
   const [word, setWord] = useState("");
+
+  const createLink = useCallback(
+    (word: string): string =>
+      basePath + "/" + normalizeText(sanitizeInput(word)).toLowerCase(),
+    [basePath]
+  );
 
   useDebounce(
     () => {
