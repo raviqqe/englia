@@ -26,5 +26,5 @@
 .input {
   align-self: flex-end;
   flex: 1;
-  min-width: 24ex;
+  min-width: min(24ex, 100%);
 }
