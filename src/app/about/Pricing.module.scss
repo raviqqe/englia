@@ -16,7 +16,7 @@
     box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.2rem;
     padding: var(--page-padding);
 
     @media (max-width: $tablet-width) {
@@ -39,6 +39,11 @@
   @media (max-width: $phone-width) {
     padding: 0 1.5rem;
   }
+}
+
+.description {
+  color: var(--secondary-text-color);
+  margin: 0;
 }
 
 .free {

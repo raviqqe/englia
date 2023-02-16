@@ -5,6 +5,10 @@ export const Pricing = (): JSX.Element => (
   <section className={styles.container}>
     <div>
       <h2 className={styles.title}>Pricing</h2>
+      <p className={styles.description}>
+        All basic features including unlimited search are available in a free
+        plan.
+      </p>
       <table className={styles.priceTable}>
         <tbody>
           <tr>
@@ -18,6 +22,11 @@ export const Pricing = (): JSX.Element => (
             <td>Price</td>
             <td>$0</td>
             <td>${configuration.subscription.price} per month in US</td>
+          </tr>
+          <tr>
+            <td>Word search</td>
+            <td>Unlimited</td>
+            <td>Unlimited</td>
           </tr>
           <tr>
             <td>Word information</td>
