@@ -5,18 +5,26 @@ import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./page.module.scss";
 
+// This is never rendered on clients.
+const defaultWord = "a";
+
 interface IProps {
   params: {
     word: string;
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => (
-  <main className={styles.container}>
-    <Header />
-    <Splash word={word} />
-    <FeatureSet />
-    <Pricing />
-    <Footer />
-  </main>
-);
+export default ({ params: { word } }: IProps): JSX.Element => {
+  // On SSG, Next.js passes a slug of `[word]`.
+  word = decodeURI(word) === "[word]" ? defaultWord : word;
+
+  return (
+    <main className={styles.container}>
+      <Header />
+      <Splash word={word} />
+      <FeatureSet />
+      <Pricing />
+      <Footer />
+    </main>
+  );
+};
