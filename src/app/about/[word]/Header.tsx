@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { ApplicationName } from "@/app/components";
 import { AppLink } from "./AppLink";
 import styles from "./Header.module.scss";
+import { ApplicationName } from "@/app/components";
 
 const logoSize = 32;
 
