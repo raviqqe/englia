@@ -11,12 +11,17 @@ interface IProps {
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => (
-  <main className={styles.container}>
-    <Header />
-    <Splash word={word} />
-    <FeatureSet />
-    <Pricing />
-    <Footer />
-  </main>
-);
+export default ({ params: { word } }: IProps): JSX.Element => {
+  // On SSG, Next.js passes a slug of `[word]`.
+  word = decodeURI(word) === "[word]" ? "" : word;
+
+  return (
+    <main className={styles.container}>
+      <Header />
+      <Splash word={word} />
+      <FeatureSet />
+      <Pricing />
+      <Footer />
+    </main>
+  );
+};
