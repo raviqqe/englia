@@ -44,14 +44,14 @@
   color: var(--primary-color);
 }
 
-.screen {
+.wordDefinition {
   background: white;
   width: 50%;
+  min-width: 24rem;
   min-height: 75vh;
-  border: none;
   border-radius: 1rem;
   box-shadow: var(--box-shadow);
-  pointer-events: none;
-  min-width: 24rem;
   flex: 1;
+  padding: 0.5rem 1rem;
+  overflow: scroll;
 }

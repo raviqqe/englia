@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ApplicationName } from "../components/ApplicationName";
+import { ApplicationName } from "@/app/components";
 import { AppLink } from "./AppLink";
 import styles from "./Header.module.scss";
 

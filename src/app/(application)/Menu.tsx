@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaCog, FaHistory, FaSearch } from "react-icons/fa";
-import { ApplicationName } from "../components/ApplicationName";
+import { ApplicationName } from "@/app/components";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 
