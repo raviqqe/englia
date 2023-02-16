@@ -1,4 +1,12 @@
 {
-  "indexes": [],
+  "indexes": [
+    [
+      {
+        "collectionGroup": "subscriptions",
+        "queryScope": "COLLECTION",
+        "fields": [{ "fieldPath": "userId" }, { "fieldPath": "time" }]
+      }
+    ]
+  ],
   "fieldOverrides": []
 }
