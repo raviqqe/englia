@@ -9,7 +9,7 @@ interface IProps {
 
 export const Feature = ({ title, image, children }: IProps): JSX.Element => (
   <li className={styles.container}>
-    {image}
+    <div className={styles.image}>{image}</div>
     <h3 className={styles.title}>{title}</h3>
     <p className={styles.description}>{children}</p>
   </li>

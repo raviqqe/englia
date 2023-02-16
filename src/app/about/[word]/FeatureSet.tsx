@@ -3,12 +3,21 @@ import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
 
+const imageHeight = 200;
+
 export const FeatureSet = (): JSX.Element => (
   <section className={styles.container}>
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
       <Feature
-        image={<Image alt="Study" src="/undraw/study.svg" />}
+        image={
+          <Image
+            alt="Study"
+            height={imageHeight}
+            src="/undraw/study.svg"
+            width={imageHeight}
+          />
+        }
         title="No ads, no distractions"
       >
         Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
@@ -16,7 +25,14 @@ export const FeatureSet = (): JSX.Element => (
         premium plan for extra buffs.
       </Feature>
       <Feature
-        image={<Image alt="Rocket" src="/undraw/rocket.svg" />}
+        image={
+          <Image
+            alt="Rocket"
+            height={imageHeight}
+            width={1.2 * imageHeight}
+            src="/undraw/rocket.svg"
+          />
+        }
         title="Fast word search"
       >
         {configuration.name} is one of the fastest English dictionary on the
@@ -24,14 +40,28 @@ export const FeatureSet = (): JSX.Element => (
         desktops and laptops.
       </Feature>
       <Feature
-        image={<Image alt="Device sync" src="/undraw/sync.svg" />}
+        image={
+          <Image
+            alt="Device sync"
+            src="/undraw/sync.svg"
+            height={imageHeight}
+            width={1.2 * imageHeight}
+          />
+        }
         title="Device sync"
       >
         You can synchronize dictionary data across your devices and web apps. Go
         over searched words anywhere anytime.
       </Feature>
       <Feature
-        image={<Image alt="Search history" src="/undraw/history.svg" />}
+        image={
+          <Image
+            alt="Search history"
+            src="/undraw/history.svg"
+            height={imageHeight}
+            width={1.1 * imageHeight}
+          />
+        }
         title="Infinite search history"
       >
         Review words you searched repeatedly if you can't remember them by
