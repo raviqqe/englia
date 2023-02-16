@@ -7,6 +7,7 @@ interface IProps {
   word: string;
 }
 
+// TODO Move this to @/app/components.
 export const WordDefinition = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
