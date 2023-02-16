@@ -1,26 +1,39 @@
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
+import Image from "next/image";
 
 export const FeatureSet = (): JSX.Element => (
   <section className={styles.container}>
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
-      <Feature title="No ads, no distractions">
+      <Feature
+        image={<Image alt="Study" src="/undraw/study.svg" />}
+        title="No ads, no distractions"
+      >
         Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
         <s>hate</s> are not really interested in ads. Instead, we provide a
         premium plan for extra buffs.
       </Feature>
-      <Feature title="Fast word search">
+      <Feature
+        image={<Image alt="Rocket" src="/undraw/rocket.svg" />}
+        title="Fast word search"
+      >
         {configuration.name} is one of the fastest English dictionary on the
         web. It works ubiquitously on your mobile devices and web browsers on
         desktops and laptops.
       </Feature>
-      <Feature title="Device sync">
+      <Feature
+        image={<Image alt="Device sync" src="/undraw/sync.svg" />}
+        title="Device sync"
+      >
         You can synchronize dictionary data across your devices and web apps. Go
         over searched words anywhere anytime.
       </Feature>
-      <Feature title="Infinite search history">
+      <Feature
+        image={<Image alt="Search history" src="/undraw/history.svg" />}
+        title="Infinite search history"
+      >
         Review words you searched repeatedly if you can't remember them by
         looking at them once. (like me ;)
       </Feature>
