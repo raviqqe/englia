@@ -35,15 +35,18 @@
   color: var(--primary-color);
   font-size: 1.7rem;
   margin: 0;
-
-  @media (max-width: $phone-width) {
-    padding: 0 1.5rem;
-  }
 }
 
 .description {
   color: var(--secondary-text-color);
   margin: 0;
+}
+
+.title,
+.description {
+  @media (max-width: $phone-width) {
+    padding: 0 1.5rem;
+  }
 }
 
 .free {

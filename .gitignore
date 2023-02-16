@@ -7,7 +7,7 @@ build
 data/*
 node_modules
 out
-public/*.js
-public/*.map
-public/*.svg
-public/*.txt
+public/**/*.js
+public/**/*.map
+public/**/*.svg
+public/**/*.txt
