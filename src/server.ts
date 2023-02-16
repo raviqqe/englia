@@ -13,7 +13,7 @@ import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
-import { IPurchaseTokenRepository } from "./infrastructure/subscription-repository";
+import { ISubscriptionRepository } from "./infrastructure/subscription-repository";
 import { IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
@@ -30,7 +30,7 @@ export interface IServerApplication {
   errorReporter: IErrorReporter;
   httpRequestAuthorizer: HttpRequestAuthorizer;
   googlePlayPurchaseManager: GooglePlayPurchaseManager;
-  subscriptionRepository: IPurchaseTokenRepository;
+  subscriptionRepository: ISubscriptionRepository;
   userRepository: IUserRepository;
   wordSearcher: IWordSearcher;
   wordSuggester: WordSuggester;
