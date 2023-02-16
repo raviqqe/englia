@@ -37,6 +37,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
 
   const [words, setWords] = useState<string[]>([]);
 
+  // TODO Inject a word suggestion handler.
   useDebounce(
     async () =>
       setWords((await application?.internalApiClient.suggestWords(word)) ?? []),
