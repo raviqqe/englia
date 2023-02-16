@@ -24,8 +24,8 @@ export class FirestoreUserRepository implements IUserRepository {
     };
   }
 
-  public async update(id: string, data: IUser): Promise<void> {
-    await this.getDocument(id).set(data);
+  public async update(id: string, data: Partial<IUser>): Promise<void> {
+    await this.getDocument(id).update(data);
   }
 
   private getDocument(id: string): DocumentReference {
