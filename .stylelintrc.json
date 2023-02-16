@@ -1,3 +1,7 @@
 {
-  "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"]
+  "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
+  "rules": {
+    "selector-class-pattern": [true, "[a-zA-Z0-9]+"],
+    "value-keyword-case": false
+  }
 }
