@@ -5,6 +5,11 @@ import useWindowFocus from "use-window-focus";
 import { useApplication } from "./application";
 
 interface ISettings {
+  loading: {
+    signedIn: boolean;
+    subscribed: boolean;
+    subscriptionAvailable: boolean;
+  };
   signedIn: boolean | null;
   subscribed: boolean | null;
   subscriptionAvailable: boolean | null;
@@ -12,6 +17,11 @@ interface ISettings {
 }
 
 const initialSettings: ISettings = {
+  loading: {
+    signedIn: false,
+    subscribed: false,
+    subscriptionAvailable: false,
+  },
   reload: () => {
     // Do nothing.
   },
@@ -79,6 +89,11 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   return (
     <Context.Provider
       value={{
+        loading: {
+          signedIn: signInState.loading,
+          subscribed: subscriptionState.loading,
+          subscriptionAvailable: subscriptionAvailabilityState.loading,
+        },
         reload,
         signedIn: getBooleanState(signInState),
         // Use a cached value to prevent flickering on some UI.
