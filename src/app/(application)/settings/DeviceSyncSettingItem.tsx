@@ -8,7 +8,7 @@ import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
 export const DeviceSyncSettingItem = (): JSX.Element => {
-  const { signedIn } = useSettings();
+  const { signedIn, loading } = useSettings();
 
   return (
     <SettingItem
@@ -21,7 +21,7 @@ export const DeviceSyncSettingItem = (): JSX.Element => {
       }
       title="Device sync"
     >
-      <LoadingPlaceholder loading={signedIn === null}>
+      <LoadingPlaceholder loading={loading.signedIn}>
         {signedIn ? (
           <SignOutButton />
         ) : (
