@@ -6,6 +6,7 @@
 }
 
 .definition {
+  flex: 2.5;
   align-self: flex-start;
 }
 
@@ -17,12 +18,13 @@
 }
 
 .description {
-  margin-top: 0.8rem;
-  width: 64ex;
   color: var(--secondary-text-color);
+  margin-top: 0.8rem;
+  min-width: 64ex;
 }
 
 .input {
   align-self: flex-end;
-  width: 24ex;
+  flex: 1;
+  min-width: 18ex;
 }
