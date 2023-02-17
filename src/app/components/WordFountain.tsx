@@ -1,5 +1,6 @@
 "use client";
 
+import css from "noop-tag";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
 import { useState } from "react";
@@ -15,9 +16,10 @@ const getWordStyle = (
   moveName: string,
   emergeName: string,
   random: number
-): string => `
+): string => css`
   .${className} {
-    animation: ${moveName} 30s ease-out forwards, ${emergeName} 1s ease-out forwards;
+    animation: ${moveName} 30s ease-out forwards,
+      ${emergeName} 1s ease-out forwards;
   }
 
   @keyframes ${moveName} {
