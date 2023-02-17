@@ -1,11 +1,90 @@
 "use client";
 
-import { useRaf } from "react-use";
-import words from "../../../data/fuse/words.json";
+import classNames from "classnames";
+import { sampleSize } from "lodash";
+import { useState } from "react";
+import { useRafLoop } from "react-use";
+import allWords from "../../../data/fuse/words.json";
+import styles from "./WordFountain.module.scss";
+
+const interval = 2000;
+const probability = 0.8;
+
+const getWordStyle = (
+  className: string,
+  moveName: string,
+  emergeName: string,
+  random: number
+): string => `
+  @keyframes ${moveName} {
+    from {
+      transform: translate(-20vw, 0) rotate(${360 * random}deg);
+    }
+
+    to {
+      transform: translate(100vw, 100vh)
+        rotate(${360 * ((100 * random) % 1)}deg);
+    }
+  }
+
+  .${className} {
+    animation: ${moveName} 20s linear forwards, ${emergeName} 1s linear forwards;
+  }
+
+  @keyframes ${emergeName} {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: ${random};
+    }
+  }
+`;
 
 export const WordFountain = (): JSX.Element => {
-  const raf = useRaf(1000);
-  const words = useWords();
+  const [time, setTime] = useState(0);
+  const [words, setWords] = useState<{ word: string; random: number }[]>([]);
 
-  return <div></div>;
+  useRafLoop((elapsedTime) => {
+    if (elapsedTime - time < interval) {
+      return;
+    }
+
+    setTime(elapsedTime);
+
+    if (Math.random() > probability) {
+      return;
+    }
+
+    setWords([
+      ...words,
+      ...sampleSize(allWords).map((word) => ({
+        word,
+        random: Math.random(),
+      })),
+    ]);
+  });
+
+  return (
+    <div className={styles.container}>
+      {words.map(({ word, random }) => {
+        const className = "word-" + word;
+
+        return (
+          <div className={classNames(styles.word, className)} key={word}>
+            {word}
+            <style>
+              {getWordStyle(
+                className,
+                className + "-move",
+                className + "-emerge",
+                random
+              )}
+            </style>
+          </div>
+        );
+      })}
+    </div>
+  );
 };
