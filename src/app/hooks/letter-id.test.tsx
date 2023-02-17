@@ -1,5 +1,5 @@
-import { it, expect } from "vitest";
 import { act, render } from "@testing-library/react";
+import { it, expect } from "vitest";
 import { useLetterId } from "./letter-id";
 
 it("creates an ID", async () => {
