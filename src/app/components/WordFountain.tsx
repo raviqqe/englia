@@ -11,6 +11,8 @@ import styles from "./WordFountain.module.scss";
 const interval = 2000;
 const probability = 0.8;
 
+const shift = (x: number): number => (100 * x) % 1;
+
 const getWordStyle = (
   className: string,
   moveName: string,
@@ -28,8 +30,8 @@ const getWordStyle = (
     }
 
     to {
-      transform: translate(${100 * random}vw, ${(10000 * random) % 100}vh)
-        rotate(${360 * ((100 * random) % 1)}deg);
+      transform: translate(${100 * random}vw, ${100 * shift(random)}vh)
+        rotate(${360 * shift(random)}deg);
     }
   }
 
