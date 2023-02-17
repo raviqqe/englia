@@ -16,19 +16,19 @@ const getWordStyle = (
   emergeName: string,
   random: number
 ): string => `
+  .${className} {
+    animation: ${moveName} 30s linear forwards, ${emergeName} 1s linear forwards;
+  }
+
   @keyframes ${moveName} {
     from {
       transform: translate(-20vw, 0) rotate(${360 * random}deg);
     }
 
     to {
-      transform: translate(100vw, 100vh)
+      transform: translate(${100 * random}vw, ${(10000 * random) % 100}vh)
         rotate(${360 * ((100 * random) % 1)}deg);
     }
-  }
-
-  .${className} {
-    animation: ${moveName} 20s linear forwards, ${emergeName} 1s linear forwards;
   }
 
   @keyframes ${emergeName} {
@@ -37,7 +37,7 @@ const getWordStyle = (
     }
 
     to {
-      opacity: ${random};
+      opacity: ${0.8 * random + 0.2};
     }
   }
 `;
