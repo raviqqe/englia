@@ -6,7 +6,7 @@ import configuration from "@/configuration.json";
 const imageHeight = 200;
 
 export const FeatureSet = (): JSX.Element => (
-  <section className={styles.container}>
+  <section className={styles.container} id="features">
     <h2 className={styles.title}>Features</h2>
     <ul className={styles.features}>
       <Feature
