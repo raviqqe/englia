@@ -4,6 +4,7 @@ import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./page.module.scss";
+import { WordFountain } from "@/app/components/WordFountain";
 
 // This is never rendered on clients.
 const defaultWord = "a";
@@ -25,6 +26,9 @@ export default ({ params: { word } }: IProps): JSX.Element => {
       <FeatureSet />
       <Pricing />
       <Footer />
+      <div className={styles.background}>
+        <WordFountain />
+      </div>
     </main>
   );
 };
