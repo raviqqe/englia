@@ -7,9 +7,11 @@ import { useState } from "react";
 import { useRafLoop } from "react-use";
 import allWords from "../../../data/fuse/words.json";
 import styles from "./WordFountain.module.scss";
+import { Caveat } from "@next/font/google";
 
 const interval = 2000;
 const probability = 0.8;
+const font = Caveat({ subsets: ["latin"] });
 
 const shift = (x: number): number => (100 * x) % 1;
 
@@ -71,7 +73,7 @@ export const WordFountain = (): JSX.Element => {
   });
 
   return (
-    <div className={styles.container}>
+    <div className={classNames(styles.container, font.className)}>
       {words.map(({ word, random }) => {
         const className = "word-" + word;
 
