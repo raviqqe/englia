@@ -4,7 +4,7 @@ import { Caveat } from "@next/font/google";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
 import css from "noop-tag";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRafLoop } from "react-use";
 import allWords from "../../../data/fuse/words.json";
 import styles from "./WordFountain.module.scss";
@@ -15,40 +15,41 @@ const font = Caveat({ subsets: ["latin"] });
 
 const shift = (x: number): number => (100 * x) % 1;
 
-const getWordStyle = (
-  className: string,
-  moveName: string,
-  emergeName: string,
-  random: number
-): string => css`
-  .${className} {
-    animation: ${moveName} 30s ease-out forwards,
-      ${emergeName} 1s ease-out forwards;
-  }
+const getWordStyle = (className: string, random: number): string => {
+  const moveName = className + "-move";
+  const emergeName = className + "-emerge";
 
-  @keyframes ${moveName} {
-    from {
-      transform: translate(-20vw, 0) rotate(${360 * random}deg);
+  return css`
+    .${className} {
+      animation: ${moveName} 30s ease-out forwards,
+        ${emergeName} 1s ease-out forwards;
     }
 
-    to {
-      transform: translate(${100 * random}vw, ${100 * shift(random)}vh)
-        rotate(${360 * shift(random)}deg);
-    }
-  }
+    @keyframes ${moveName} {
+      from {
+        transform: translate(-20vw, 0) rotate(${360 * random}deg);
+      }
 
-  @keyframes ${emergeName} {
-    from {
-      opacity: 0;
+      to {
+        transform: translate(${100 * random}vw, ${100 * shift(random)}vh)
+          rotate(${360 * shift(random)}deg);
+      }
     }
 
-    to {
-      opacity: ${0.8 * shift(shift(random)) + 0.2};
+    @keyframes ${emergeName} {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: ${0.8 * shift(shift(random)) + 0.2};
+      }
     }
-  }
-`;
+  `;
+};
 
 export const WordFountain = (): JSX.Element => {
+  const id = useId();
   const [time, setTime] = useState(0);
   const [words, setWords] = useState<{ word: string; random: number }[]>([]);
 
@@ -75,19 +76,12 @@ export const WordFountain = (): JSX.Element => {
   return (
     <div className={classNames(styles.container, font.className)}>
       {words.map(({ word, random }) => {
-        const className = "word-" + word;
+        const className = id + "-" + word;
 
         return (
           <div className={className} key={word}>
             {word}
-            <style>
-              {getWordStyle(
-                className,
-                className + "-move",
-                className + "-emerge",
-                random
-              )}
-            </style>
+            <style>{getWordStyle(className, random)}</style>
           </div>
         );
       })}
