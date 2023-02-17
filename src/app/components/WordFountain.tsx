@@ -1,13 +1,13 @@
 "use client";
 
-import css from "noop-tag";
+import { Caveat } from "@next/font/google";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
+import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";
 import allWords from "../../../data/fuse/words.json";
 import styles from "./WordFountain.module.scss";
-import { Caveat } from "@next/font/google";
 
 const interval = 2000;
 const probability = 0.8;

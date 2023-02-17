@@ -1,9 +1,10 @@
 .container {
   position: relative;
+  overflow: hidden;
 
   > * {
     color: gainsboro;
-    font-size: 2rem;
+    font-size: 3rem;
     font-weight: bold;
     position: absolute;
     top: 15%;
