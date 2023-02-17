@@ -78,7 +78,7 @@ export const WordFountain = (): JSX.Element => {
         const className = "word-" + word;
 
         return (
-          <div className={classNames(styles.word, className)} key={word}>
+          <div className={className} key={word}>
             {word}
             <style>
               {getWordStyle(

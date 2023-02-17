@@ -1,12 +1,12 @@
 .container {
   position: relative;
-}
 
-.word {
-  color: gainsboro;
-  font-size: 2rem;
-  font-weight: bold;
-  position: absolute;
-  top: 15%;
-  left: 0;
+  > * {
+    color: gainsboro;
+    font-size: 2rem;
+    font-weight: bold;
+    position: absolute;
+    top: 15%;
+    left: 0;
+  }
 }
