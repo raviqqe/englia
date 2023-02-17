@@ -8,7 +8,7 @@ it("creates an ID", async () => {
   const Test = () => {
     id = useLetterId();
 
-    return <p data-testid="foo">{id}</p>;
+    return null;
   };
 
   act(() => {
