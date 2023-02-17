@@ -4,6 +4,10 @@ import { WordDefinition } from "@/app/(application)/search/[word]/WordDefinition
 import { Loading } from "@/app/components";
 // TODO Why can't we use @app/components?
 import { SearchBar } from "@/app/components/SearchBar";
+import classNames from "classnames/bind";
+
+const defaultWord = "infinity";
+const classes = classNames.bind(styles);
 
 interface IProps {
   word: string;
@@ -19,7 +23,7 @@ export const Splash = ({ word }: IProps): JSX.Element => (
       </p>
       <SearchBar basePath="/about" />
     </div>
-    <div className={styles.wordDefinition}>
+    <div className={classes("wordDefinition", { animated: !word })}>
       <Suspense
         fallback={
           <div className={styles.loading}>
@@ -28,7 +32,7 @@ export const Splash = ({ word }: IProps): JSX.Element => (
         }
       >
         {/* @ts-expect-error server component */}
-        <WordDefinition word={word} />
+        <WordDefinition word={word || defaultWord} />
       </Suspense>
     </div>
   </section>

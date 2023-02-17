@@ -7,6 +7,7 @@
   gap: 1rem;
   padding: 1rem;
   padding-right: 0;
+  min-height: 70vh;
 }
 
 .description {
@@ -55,7 +56,21 @@
   box-shadow: var(--box-shadow);
   flex: 1;
   padding: 0.5rem 1rem;
-  overflow: scroll;
+  overflow: hidden;
+
+  &.animated {
+    animation: animation 0.7s ease-out forwards;
+
+    @keyframes animation {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0%);
+      }
+    }
+  }
 }
 
 .loading {
