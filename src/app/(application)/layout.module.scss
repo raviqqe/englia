@@ -11,9 +11,9 @@
 
   @media (max-width: $tablet-width) {
     flex-direction: column;
-  }
 
-  @media (pointer: coarse) {
-    flex-direction: column-reverse;
+    @media (pointer: coarse) {
+      flex-direction: column-reverse;
+    }
   }
 }
