@@ -1,5 +1,11 @@
+"use client";
+
+import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import styles from "./Feature.module.scss";
+import { useVisible } from "@/app/hooks/visible";
+
+const classes = classNames.bind(styles);
 
 interface IProps {
   title: ReactNode;
@@ -7,10 +13,14 @@ interface IProps {
   children: ReactNode;
 }
 
-export const Feature = ({ title, image, children }: IProps): JSX.Element => (
-  <li className={styles.container}>
-    <div className={styles.image}>{image}</div>
-    <h3 className={styles.title}>{title}</h3>
-    <p className={styles.description}>{children}</p>
-  </li>
-);
+export const Feature = ({ title, image, children }: IProps): JSX.Element => {
+  const { ref, visible } = useVisible(0.3);
+
+  return (
+    <li className={classes("container", { visible })} ref={ref}>
+      <div className={styles.image}>{image}</div>
+      <h3 className={styles.title}>{title}</h3>
+      <p className={styles.description}>{children}</p>
+    </li>
+  );
+};
