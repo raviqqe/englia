@@ -1,8 +1,22 @@
 .container {
+  position: relative;
 }
 
 .word {
-  animation: spin 10s linear infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: move 60s linear infinite, spin 10s linear infinite;
+
+  @keyframes move {
+    0% {
+      transform: translate(0%, 0%);
+    }
+
+    100% {
+      transform: translate(100%, 100%);
+    }
+  }
 
   @keyframes spin {
     from {
