@@ -8,9 +8,25 @@
   background: white;
   border-radius: 1rem;
   box-shadow: var(--box-shadow);
+  opacity: 0;
 
   @media (max-width: $phone-width) {
     padding: 1.5rem;
+  }
+
+  &.visible {
+    animation: animation 0.5s ease-out forwards;
+
+    @keyframes animation {
+      from {
+        transform: translateY(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   }
 }
 

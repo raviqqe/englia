@@ -2,7 +2,7 @@ import styles from "./Pricing.module.scss";
 import configuration from "@/configuration.json";
 
 export const Pricing = (): JSX.Element => (
-  <section className={styles.container}>
+  <section className={styles.container} id="pricing">
     <div>
       <h2 className={styles.title}>Pricing</h2>
       <p className={styles.description}>
@@ -32,7 +32,7 @@ export const Pricing = (): JSX.Element => (
             <td>Word information</td>
             <td>Basic</td>
             <td>
-              Enhanced
+              <b>Enhanced</b>
               <div className={styles.details}>
                 variations, countability, examples, etc.
               </div>
@@ -44,7 +44,9 @@ export const Pricing = (): JSX.Element => (
               <span>Limited to</span>{" "}
               <span>{configuration.searchHistory.limit} words</span>
             </td>
-            <td>No limit</td>
+            <td>
+              <b>No limit</b>
+            </td>
           </tr>
         </tbody>
       </table>
