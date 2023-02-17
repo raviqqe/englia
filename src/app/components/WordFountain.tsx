@@ -66,8 +66,8 @@ export const WordFountain = (): JSX.Element => {
     setWords([
       ...words,
       ...sampleSize(allWords).map((word) => ({
-        word,
         random: Math.random(),
+        word,
       })),
     ]);
   });
