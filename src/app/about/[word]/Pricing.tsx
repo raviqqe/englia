@@ -32,7 +32,7 @@ export const Pricing = (): JSX.Element => (
             <td>Word information</td>
             <td>Basic</td>
             <td>
-              <em>Enhanced</em>
+              <b>Enhanced</b>
               <div className={styles.details}>
                 variations, countability, examples, etc.
               </div>
@@ -45,7 +45,7 @@ export const Pricing = (): JSX.Element => (
               <span>{configuration.searchHistory.limit} words</span>
             </td>
             <td>
-              <em>No limit</em>
+              <b>No limit</b>
             </td>
           </tr>
         </tbody>
