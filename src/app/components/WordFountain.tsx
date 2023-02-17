@@ -41,7 +41,7 @@ const getWordStyle = (
     }
 
     to {
-      opacity: ${0.8 * random + 0.2};
+      opacity: ${0.8 * shift(shift(random)) + 0.2};
     }
   }
 `;
