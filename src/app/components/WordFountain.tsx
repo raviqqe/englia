@@ -4,7 +4,7 @@ import { Caveat } from "@next/font/google";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
 import css from "noop-tag";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useRafLoop } from "react-use";
 import allWords from "../../../data/fuse/words.json";
 import styles from "./WordFountain.module.scss";
@@ -52,7 +52,8 @@ const getWordStyle = (className: string, random: number): string => {
 };
 
 export const WordFountain = (): JSX.Element => {
-  const id = useId();
+  const rawId = useId();
+  const id = useMemo(() => rawId.replace(/[^a-zA-Z]/g, ""), []);
   const [time, setTime] = useState(0);
   const [words, setWords] = useState<{ word: string; random: number }[]>([]);
 
