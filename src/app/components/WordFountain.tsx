@@ -17,7 +17,7 @@ const getWordStyle = (
   random: number
 ): string => `
   .${className} {
-    animation: ${moveName} 30s linear forwards, ${emergeName} 1s linear forwards;
+    animation: ${moveName} 30s ease-out forwards, ${emergeName} 1s ease-out forwards;
   }
 
   @keyframes ${moveName} {
