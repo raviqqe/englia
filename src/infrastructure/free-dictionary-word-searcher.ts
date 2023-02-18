@@ -2,31 +2,34 @@ import { HTTPError } from "got";
 import { IJsonHttpClient } from "./http";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
+import { z } from "zod";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
-interface IFreeDictionaryApiWord {
-  word: string;
-  phonetic?: string;
-  meanings: IFreeDictionaryApiMeaning[];
-}
-
-interface IFreeDictionaryApiMeaning {
-  partOfSpeech: string;
-  definitions: IFreeDictionaryApiDefinition[];
-}
-
-interface IFreeDictionaryApiDefinition {
-  definition: string;
-}
+const schema = z.array(
+  z.object({
+    word: z.string(),
+    phonetic: z.optional(z.string()),
+    meanings: z.array(
+      z.object({
+        partOfSpeech: z.string(),
+        definitions: z.array(
+          z.object({
+            definition: z.string(),
+          })
+        ),
+      })
+    ),
+  })
+);
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
   constructor(private readonly client: IJsonHttpClient) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {
-    let response: unknown;
+    let json: unknown;
 
     try {
-      response = await this.client.get(
+      json = await this.client.get(
         `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
       );
     } catch (error) {
@@ -38,7 +41,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
     }
 
     return {
-      etymologies: (response as IFreeDictionaryApiWord[]).map((definition) => ({
+      etymologies: schema.parse(json).map((definition) => ({
         partsOfSpeech: definition.meanings.map((meaning) => ({
           attributes: [],
           definitions: meaning.definitions.map((definition) => ({
