@@ -1,7 +1,7 @@
+import { IReadOnlyHttpClient } from "./read-only-http-client";
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import { IReadOnlyHttpClient } from "./read-only-http-client";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
