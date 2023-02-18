@@ -1,4 +1,4 @@
-import got from "got";
+import { got } from "got";
 import { ITextHttpClient } from "./text-http-client";
 
 export class GotTextHttpClient implements ITextHttpClient {

@@ -5,7 +5,6 @@ import { IErrorReporter } from "./infrastructure";
 import { CachedJsonHttpClient } from "./infrastructure/cached-json-http-client";
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
-import { GotJsonHttpClient } from "./infrastructure/got-json-http-client";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
@@ -13,6 +12,7 @@ import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-use
 import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
+import { GotJsonHttpClient } from "./infrastructure/got-json-http-client";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { ISubscriptionRepository } from "./infrastructure/subscription-repository";
