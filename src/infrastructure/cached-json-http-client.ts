@@ -1,9 +1,9 @@
 import { ICache } from "./cache";
-import { IReadOnlyHttpClient } from "./read-only-http-client";
+import { IJsonHttpClient } from "./json-http-client";
 
-export class CachedReadOnlyHttpClient implements IReadOnlyHttpClient {
+export class CachedJsonHttpClient implements IJsonHttpClient {
   constructor(
-    private readonly client: IReadOnlyHttpClient,
+    private readonly client: IJsonHttpClient,
     private readonly cache: ICache<unknown>
   ) {}
 

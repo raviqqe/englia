@@ -1,3 +1,3 @@
-export interface IReadOnlyHttpClient {
+export interface IJsonHttpClient {
   get: (url: string) => Promise<unknown>;
 }

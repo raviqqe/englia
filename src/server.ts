@@ -2,10 +2,10 @@ import { WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
 import { IWordDefinition } from "./domain";
 import { IErrorReporter } from "./infrastructure";
-import { CachedReadOnlyHttpClient } from "./infrastructure/cached-read-only-http-client";
+import { CachedJsonHttpClient } from "./infrastructure/cached-json-http-client";
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
-import { FetchReadOnlyHttpClient } from "./infrastructure/fetch-read-only-http-client";
+import { FetchJsonHttpClient } from "./infrastructure/fetch-json-http-client";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
@@ -68,8 +68,8 @@ export const initializeServerApplication =
         new FallbackWordSearcher(
           [
             new WiktionaryWordSearcher(
-              new CachedReadOnlyHttpClient(
-                new FetchReadOnlyHttpClient(),
+              new CachedJsonHttpClient(
+                new FetchJsonHttpClient(),
                 new FirestoreCache(
                   firebaseApp,
                   "wiktionary",

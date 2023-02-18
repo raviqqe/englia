@@ -1,4 +1,4 @@
-import { IReadOnlyHttpClient } from "./read-only-http-client";
+import { IJsonHttpClient } from "./json-http-client";
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
@@ -19,7 +19,7 @@ interface IWiktionaryError {
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
-  constructor(private readonly client: IReadOnlyHttpClient) {}
+  constructor(private readonly client: IJsonHttpClient) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {
     word = word.trim();
