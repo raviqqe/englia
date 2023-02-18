@@ -14,3 +14,4 @@ export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./Title";
 export * from "./WordFountain";
+export * from "./WordDefinition";
