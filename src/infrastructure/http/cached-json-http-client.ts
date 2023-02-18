@@ -1,5 +1,5 @@
-import { ICache } from "@/infrastructure/cache";
 import { IJsonHttpClient } from "./json-http-client";
+import { ICache } from "@/infrastructure/cache";
 
 export class CachedJsonHttpClient implements IJsonHttpClient {
   constructor(

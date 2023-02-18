@@ -1,5 +1,5 @@
-import { PopularWordFetcher } from "./popular-word-fetcher";
 import { ITextHttpClient } from "./http";
+import { PopularWordFetcher } from "./popular-word-fetcher";
 
 export class CacheInitializer {
   constructor(
