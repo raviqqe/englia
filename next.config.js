@@ -3,7 +3,7 @@ const withPwa = require("next-pwa")({ dest: "public" });
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
-    assets.vercel.com vitals.vercel-insights.com vercel.live; 
+    plausible.io assets.vercel.com vitals.vercel-insights.com vercel.live; 
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com plausible.io vercel.live;  
   style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
 `;
