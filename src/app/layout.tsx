@@ -3,7 +3,6 @@ import { ReactNode } from "react";
 import "./global.scss";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
-import Script from "next/script";
 
 export const metadata = {
   description: configuration.description,
@@ -23,11 +22,5 @@ export default ({ children }: IProps): JSX.Element => (
     <head />
     <body className={font.className}>{children}</body>
     <ServiceWorker />
-    <Script
-      data-domain={configuration.domain}
-      defer={true}
-      src="https://plausible.io/js/script.js"
-      strategy="afterInteractive"
-    />
   </html>
 );
