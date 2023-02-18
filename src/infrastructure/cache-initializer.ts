@@ -12,7 +12,7 @@ export class CacheInitializer {
     private readonly concurrency: number
   ) {}
 
-  public async initialize(offset: number = 0): Promise<void> {
+  public async initialize(offset = 0): Promise<void> {
     const words = await this.popularWordFetcher.fetch();
 
     for await (const index of asyncPool(
