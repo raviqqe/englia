@@ -12,6 +12,7 @@ new CommandRunner().run(async () => {
     new PopularWordFetcher(httpClient),
     httpClient,
     new ConsoleLogger(),
-    configuration.domain
+    configuration.domain,
+    10
   ).initialize();
 });
