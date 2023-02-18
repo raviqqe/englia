@@ -4,7 +4,7 @@ import { IPurchaseCancellationController } from "./purchase-cancellation-control
 import { IPrice, IPurchaseController } from "./purchase-controller";
 import { z } from "zod";
 
-const responseDetailsSchema = z.object({
+const responseDetailsType = z.object({
   purchaseToken: z.string(),
 });
 
@@ -66,7 +66,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     let token: string;
 
     try {
-      token = responseDetailsSchema.parse(response.details).purchaseToken;
+      token = responseDetailsType.parse(response.details).purchaseToken;
       const verified = await this.internalApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");

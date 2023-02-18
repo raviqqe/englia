@@ -8,7 +8,7 @@ const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
 const notFoundErrorCode = "missingtitle";
 
-const schema = z.union([
+const responseType = z.union([
   z.object({
     parse: z.object({
       text: z.string(),
@@ -32,7 +32,7 @@ export class WiktionaryWordSearcher implements IWordSearcher {
       return null;
     }
 
-    const json = schema.parse(
+    const json = responseType.parse(
       await this.client.get(
         apiUrl +
           "?" +

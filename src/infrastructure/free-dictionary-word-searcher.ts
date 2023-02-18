@@ -5,7 +5,7 @@ import { IWordDefinition } from "@/domain";
 import { z } from "zod";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
-const schema = z.array(
+const responseType = z.array(
   z.object({
     word: z.string(),
     phonetic: z.optional(z.string()),
@@ -41,7 +41,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
     }
 
     return {
-      etymologies: schema.parse(json).map((definition) => ({
+      etymologies: responseType.parse(json).map((definition) => ({
         partsOfSpeech: definition.meanings.map((meaning) => ({
           attributes: [],
           definitions: meaning.definitions.map((definition) => ({
