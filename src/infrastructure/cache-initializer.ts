@@ -13,8 +13,10 @@ export class CacheInitializer {
   public async initialize(): Promise<void> {
     const words = await this.popularWordFetcher.fetch();
 
-    for (const word of words) {
+    for (const [index, word] of words.entries()) {
       await this.client.get(this.createUrl(word));
+
+      this.logger.log({ index, total: words.length });
     }
   }
 
