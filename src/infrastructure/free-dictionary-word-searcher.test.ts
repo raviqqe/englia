@@ -9,5 +9,6 @@ it("searches a word", async () => {
 });
 
 it("searches a nonexistent word", async () => {
+  // spell-checker: disable-next-line
   expect(await searcher.search("applepen")).toBeNull();
 });
