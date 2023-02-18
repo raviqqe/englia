@@ -3,7 +3,7 @@ import { App } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
 import { ICache } from "../cache";
 
-const versionField = "version";
+const versionField = "__cacheVersion";
 
 export class FirestoreCache<T extends object> implements ICache<T> {
   private readonly firestore: Firestore;
