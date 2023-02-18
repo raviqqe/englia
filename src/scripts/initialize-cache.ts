@@ -4,6 +4,7 @@ import { CacheInitializer } from "@/infrastructure/cache-initializer";
 import { CommandRunner } from "@/infrastructure/command-runner";
 import { ConsoleLogger } from "@/infrastructure/console-logger";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
+import { z } from "zod";
 
 new CommandRunner().run(async () => {
   const httpClient = new GotTextHttpClient();
@@ -14,5 +15,5 @@ new CommandRunner().run(async () => {
     new ConsoleLogger(),
     configuration.domain,
     10
-  ).initialize();
+  ).initialize(z.number().parse(JSON.parse(process.argv[2] ?? "")));
 });
