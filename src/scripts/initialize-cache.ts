@@ -6,6 +6,8 @@ import { ConsoleLogger } from "@/infrastructure/console-logger";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 import { z } from "zod";
 
+const [, , index = "0"] = process.argv;
+
 new CommandRunner().run(async () => {
   const httpClient = new GotTextHttpClient();
 
@@ -15,5 +17,5 @@ new CommandRunner().run(async () => {
     new ConsoleLogger(),
     configuration.domain,
     10
-  ).initialize(z.number().parse(JSON.parse(process.argv[2] ?? "")));
+  ).initialize(z.number().parse(JSON.parse(index)));
 });
