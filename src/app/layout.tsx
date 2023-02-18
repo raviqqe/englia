@@ -1,8 +1,9 @@
 import { Inter } from "@next/font/google";
+import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
-import "./global.scss";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
+import "./global.scss";
 
 export const metadata = {
   description: configuration.description,
@@ -19,7 +20,9 @@ interface IProps {
 
 export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
-    <head />
+    <head>
+      <PlausibleProvider domain={configuration.domain} />
+    </head>
     <body className={font.className}>{children}</body>
     <ServiceWorker />
   </html>

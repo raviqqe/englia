@@ -11,7 +11,7 @@ export default (): JSX.Element => (
     <h1>Terms of Use</h1>
     <p>Last updated: February 23, 2023</p>
     <p>
-      The {configuration.name} website located at https://dictionary.code2d.org
+      The {configuration.name} website located at https://{configuration.domain}
       is a copyrighted work belonging to {configuration.author}. Certain
       features of the Site may be subject to additional guidelines, terms, or
       rules, which will be posted on the Site in connection with such features.
