@@ -5,7 +5,7 @@ import { IErrorReporter } from "./infrastructure";
 import { CachedJsonHttpClient } from "./infrastructure/cached-json-http-client";
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
-import { FetchJsonHttpClient } from "./infrastructure/fetch-json-http-client";
+import { GotJsonHttpClient } from "./infrastructure/got-json-http-client";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
@@ -69,7 +69,7 @@ export const initializeServerApplication =
           [
             new WiktionaryWordSearcher(
               new CachedJsonHttpClient(
-                new FetchJsonHttpClient(),
+                new GotJsonHttpClient(),
                 new FirestoreCache(
                   firebaseApp,
                   "wiktionary",
