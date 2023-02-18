@@ -1,8 +1,8 @@
+import { z } from "zod";
 import { IJsonHttpClient } from "./http";
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import { z } from "zod";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
