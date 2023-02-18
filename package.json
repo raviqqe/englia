@@ -9,7 +9,7 @@
     "build:svg": "src/scripts/build_svg.sh",
     "build:word-suggestion": "tsx src/scripts/build-fuse-index.ts",
     "build:png": "src/scripts/build_png.sh",
-    "initialize:cache": "tsx src/scripts/initialize-cache.ts",
+    "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css",
     "lint:js": "next lint",
