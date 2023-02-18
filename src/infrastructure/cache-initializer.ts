@@ -1,7 +1,7 @@
+import asyncPool from "tiny-async-pool";
 import { ITextHttpClient } from "./http";
 import { ILogger } from "./logger";
 import { PopularWordFetcher } from "./popular-word-fetcher";
-import asyncPool from "tiny-async-pool";
 
 export class CacheInitializer {
   constructor(
