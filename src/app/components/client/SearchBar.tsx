@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
-import { sanitizeInput } from "../utilities";
+import { sanitizeInput } from "@/app/utilities";
 import styles from "./SearchBar.module.scss";
 import { useApplication } from "@/app/hooks";
 import { normalizeText } from "@/domain";
