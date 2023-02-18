@@ -1,5 +1,5 @@
 export class CommandRunner {
-  public async run(run: () => Promise<void>): Promise<void> {
+  public run(run: () => Promise<void>): void {
     run().catch((error) => {
       // eslint-disable-next-line no-console
       console.error(error);
