@@ -1,45 +1,58 @@
+import { HTTPError } from "got";
+import { z } from "zod";
+import { IJsonHttpClient } from "./http";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
-interface IFreeDictionaryApiWord {
-  word: string;
-  phonetic?: string;
-  meanings: IFreeDictionaryApiMeaning[];
-}
-
-interface IFreeDictionaryApiMeaning {
-  partOfSpeech: string;
-  definitions: IFreeDictionaryApiDefinition[];
-}
-
-interface IFreeDictionaryApiDefinition {
-  definition: string;
-}
+const responseType = z.array(
+  z.object({
+    meanings: z.array(
+      z.object({
+        definitions: z.array(
+          z.object({
+            definition: z.string(),
+          })
+        ),
+        partOfSpeech: z.string(),
+      })
+    ),
+    phonetic: z.optional(z.string()),
+    word: z.string(),
+  })
+);
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
-  public async search(word: string): Promise<IWordDefinition | null> {
-    const response = await fetch(
-      `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
-    );
+  constructor(private readonly client: IJsonHttpClient) {}
 
-    return response.status === 200
-      ? {
-          etymologies: (
-            (await response.json()) as IFreeDictionaryApiWord[]
-          ).map((definition) => ({
-            partsOfSpeech: definition.meanings.map((meaning) => ({
-              attributes: [],
-              definitions: meaning.definitions.map((definition) => ({
-                description: definition.definition,
-                examples: [],
-              })),
-              partOfSpeech: meaning.partOfSpeech,
-            })),
-            pronunciation: definition.phonetic ?? null,
-            word: definition.word,
+  public async search(word: string): Promise<IWordDefinition | null> {
+    let json: unknown;
+
+    try {
+      json = await this.client.get(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+      );
+    } catch (error) {
+      if (error instanceof HTTPError && error.response.statusCode === 404) {
+        return null;
+      }
+
+      throw error;
+    }
+
+    return {
+      etymologies: responseType.parse(json).map((definition) => ({
+        partsOfSpeech: definition.meanings.map((meaning) => ({
+          attributes: [],
+          definitions: meaning.definitions.map((definition) => ({
+            description: definition.definition,
+            examples: [],
           })),
-        }
-      : null;
+          partOfSpeech: meaning.partOfSpeech,
+        })),
+        pronunciation: definition.phonetic ?? null,
+        word: definition.word,
+      })),
+    };
   }
 }

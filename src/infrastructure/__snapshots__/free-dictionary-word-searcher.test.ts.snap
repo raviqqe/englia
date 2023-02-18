@@ -1,0 +1,74 @@
+// Vitest Snapshot v1
+
+exports[`searches a word 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates.",
+              "examples": [],
+            },
+            {
+              "description": "Any of various tree-borne fruits or vegetables especially considered as resembling an apple; also (with qualifying words) used to form the names of other specific fruits such as custard apple, rose apple, thorn apple etc.",
+              "examples": [],
+            },
+            {
+              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
+              "examples": [],
+            },
+            {
+              "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree.",
+              "examples": [],
+            },
+            {
+              "description": "The wood of the apple tree.",
+              "examples": [],
+            },
+            {
+              "description": "(in the plural) Short for apples and pears, slang for stairs.",
+              "examples": [],
+            },
+            {
+              "description": "The ball in baseball.",
+              "examples": [],
+            },
+            {
+              "description": "When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
+              "examples": [],
+            },
+            {
+              "description": "A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+              "examples": [],
+            },
+            {
+              "description": "(ice hockey slang) An assist.",
+              "examples": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "To become apple-like.",
+              "examples": [],
+            },
+            {
+              "description": "To form buds.",
+              "examples": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈæp.əl/",
+      "word": "apple",
+    },
+  ],
+}
+`;

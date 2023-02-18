@@ -1,0 +1,139 @@
+// Vitest Snapshot v1
+
+exports[`searches a word 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "apples",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates.",
+              "examples": [
+                "I prayed pieres to pulle adown an apple.",
+                "I have so often heard Mr. Woodhouse recommend a baked apple. I believe it is the only way that Mr. Woodhouse thinks the fruit thoroughly wholesome. We have apple dumplings, however, very often. Patty makes an excellent apple-dumpling.",
+                "Close by and under cover, I watched the juicing process. Apples were washed, then tipped, stalks and all, into the crusher and reduced to pulp.",
+              ],
+            },
+            {
+              "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc.",
+              "examples": [
+                "Venemous apples wherwith they poyson theyr arrows.",
+                "This apple is called in high Dutch, Zyꝛbel: in low Dutch, Pijn appel: in Engliſh, Pine apple, Clogge, and Cone. […] The whole Cone or apple being boiled with freſh Horehound, ſaith Galen, and afterwards boyled againe with a little hony till the decoction be come to the thicknes of hony, maketh an excellent medicine for the clenſing of the chest and lungs.",
+                "The fruite or Apples of Palme-trees (eſpecially ſuch as grow in ſalt grounds neare the Sea ſides, as in Cyrene of Affrica, and Indea, and not in Egypt, Cyprus, Syria, Helvetia, and Aſsiria do fatten and feed Hogges.",
+                "In Persia there grows a deadly tree, whose Apples are Poison, and present death.",
+                "The fly injects her juices into the oak-leaf, to raise an apple for hatching her young.",
+                "It [Otaheite] is remarkable for producing great quantities of that delicious fruit we called apples, which are found in none of the others, except Eimeo.",
+                "It is generally thought, that the curled topped potatoe proceeds from a neglect of raising fresh sorts from the apple or [potato-]seed.",
+                "Hippomane mancinella. (Manchineel-tree.) Dr. Peysonnel relates that a soldier, who was a slave with the Turks, eat some of the apples of this tree, and was soon seized with a swelling and pain of the abdomen.",
+                "One kind of apple or gall, inhabited only by one grub, is hard and woody on the outside, resembling a little wooden ball, of a yellowish color, but internally it is of a soft, spongy texture.",
+                "The cross-bill will have seeds from the apple, or cone of the fir—the green-finch, seeds from the uplands, or door of barn, or rick-yard.",
+                "The \\"apple\\" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
+              ],
+            },
+            {
+              "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
+              "examples": [
+                "[…] shrugging up her Shoulders, to shew the tempting Apples of her white Breasts, Then suddainly lets them sink again, to hide them, blushing, as if this had been done by chance.",
+                "[…] count-palatine of the Rhine, who shall carry the globe or imperial apple; and, on his left, the marquis of Brandenburg carrying the scepter.",
+                "The arms of Upland were a \\"golden apple,\\" or globe, surrounded with a belt, in allusion to the monarchy.",
+                "Andy picked up his two grenades and followed the line into the pits. The apples felt strangely heavy in his hands, and when he looked at them one was as ugly and lethal-looking as the other.",
+                "A peasant blouse that showed the tops of those lovely little apples.",
+                "Contrary to Henricus Martellus, Behaim included the tropics [on his globe...]. Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
+              ],
+            },
+            {
+              "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
+              "examples": [
+                "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
+                "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
+                "Woman ate the apple, and discovered sex, and lost all shame, and lift up her fig—leaf, and she must suffer the pains of hell. Monthly.",
+              ],
+            },
+            {
+              "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree.",
+              "examples": [
+                "If the grafted portion of an Apple or other tree were examined after one hundred years, the old cut surfaces would still be present, for mature or ripened wood, being dead, never unites.",
+                "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
+                "Used to be apple orchards, used to be the river and irrigation ditches that watered the apples, used to be mining towns.",
+                "Other fruit trees, like apples, need well-drained soil.",
+              ],
+            },
+            {
+              "description": "The wood of the apple tree.",
+              "examples": [],
+            },
+            {
+              "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
+              "examples": [],
+            },
+            {
+              "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+              "examples": [
+                "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
+                "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
+              ],
+            },
+            {
+              "description": "(ice hockey, slang) An assist.",
+              "examples": [],
+            },
+            {
+              "description": "(slang) A CB radio enthusiast.",
+              "examples": [
+                "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
+              ],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "apples",
+            },
+            {
+              "name": "present participle",
+              "value": "appling",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "appled",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "(transitive, intransitive) To make or become apple-like.",
+              "examples": [
+                "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
+                "He glanced at me, his cheeks appled in the impish grin I was learning to recognise as the clever under-side of his broad and gentle smile.",
+                "A large smile appled his full cheeks as the four sprytes eagerly served themselves from the seeds and thinly sliced fruits.",
+                "She smiled, and her cheeks appled up and her teeth were big and flat and her mouth was wide and spacious like an open invitation.",
+              ],
+            },
+            {
+              "description": "(obsolete) To form buds, bulbs, or fruit.",
+              "examples": [
+                "Either they floure, or they apple or els be ready to bring forth fruit.",
+                "You may now sow upon moderate hot-beds, a few of the small Salad feeds, such as White Mustard, Rape, Cresses, and Cabbage Lettuces, and you may also sow upon other hot-beds, not to be drawn until they are pretty large and well appled, Radishes and Turnips, observing to sow them very thin, that the plants may have room to swell and grow;",
+                "The cabbage turnep is of two kinds; one apples above ground, and the other in it.",
+                "Other cultivators, however, advise \\"that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
+              ],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈæp.əl/",
+      "word": "apple",
+    },
+  ],
+}
+`;

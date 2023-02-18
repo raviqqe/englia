@@ -1,16 +1,14 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
-import { got } from "got";
-import { normalizeText } from "@/domain";
+import { GotTextHttpClient } from "@/infrastructure";
+import { CommandRunner } from "@/infrastructure/command-runner";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
+import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 
-// TODO Use a bigger corpus.
-const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
 const dataDirectory = "data/fuse";
 
-(async () => {
-  const response = await got.get(wordsUrl);
-  const words = response.body.split("\n").map(normalizeText).filter(Boolean);
+new CommandRunner().run(async () => {
+  const words = await new PopularWordFetcher(new GotTextHttpClient()).fetch();
 
   await mkdir(dataDirectory, { recursive: true });
   await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
@@ -18,8 +16,4 @@ const dataDirectory = "data/fuse";
     join(dataDirectory, "index.json"),
     JSON.stringify(FuseWordSuggester.createIndex(words))
   );
-})().catch((error) => {
-  // eslint-disable-next-line no-console
-  console.error(error);
-  process.exit(1);
 });

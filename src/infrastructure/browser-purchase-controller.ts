@@ -1,7 +1,12 @@
+import { z } from "zod";
 import { IErrorReporter } from "./error-reporter";
 import { InternalApiClient } from "./internal-api-client";
 import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
 import { IPrice, IPurchaseController } from "./purchase-controller";
+
+const responseDetailsType = z.object({
+  purchaseToken: z.string(),
+});
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
@@ -61,7 +66,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     let token: string;
 
     try {
-      token = (response.details as { purchaseToken: string }).purchaseToken;
+      token = responseDetailsType.parse(response.details).purchaseToken;
       const verified = await this.internalApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");
