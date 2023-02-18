@@ -23,7 +23,7 @@ export default ({ children }: IProps): JSX.Element => (
     <body className={font.className}>{children}</body>
     <ServiceWorker />
     <script
-      data-domain="dictionary.code2d.org"
+      data-domain={configuration.domain}
       defer
       src="https://plausible.io/js/script.js"
     ></script>
