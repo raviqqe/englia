@@ -17,12 +17,8 @@ export class CacheInitializer {
 
     for await (const index of asyncPool(
       this.concurrency,
-      [...words.entries()],
+      [...words.entries()].filter(([index]) => !offset || index > offset),
       async ([index, word]) => {
-        if (offset && index < offset) {
-          return index;
-        }
-
         await this.client.get(this.createUrl(word));
         return index;
       }
