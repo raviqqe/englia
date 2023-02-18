@@ -6,8 +6,8 @@ import { sampleSize } from "lodash";
 import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";
-import allWords from "@/../data/fuse/words.json";
 import styles from "./WordFountain.module.scss";
+import allWords from "@/../data/fuse/words.json";
 import { useLetterId } from "@/app/hooks";
 
 const interval = 2000;
