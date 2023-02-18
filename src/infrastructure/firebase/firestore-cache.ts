@@ -31,6 +31,6 @@ export class FirestoreCache<T extends object> implements ICache<T> {
   }
 
   private convertId(id: string): string {
-    return id.replace("/", "_");
+    return id.replaceAll("/", "_");
   }
 }
