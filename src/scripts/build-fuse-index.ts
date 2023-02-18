@@ -2,8 +2,8 @@ import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import { got } from "got";
 import { normalizeText } from "@/domain";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { CommandRunner } from "@/infrastructure/command-runner";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 
 // TODO Use a bigger corpus.
 const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";

@@ -1,5 +1,3 @@
 export class CacheInitializer {
-  public async initialize(): Promise<void> {
-    return;
-  }
+  public async initialize(): Promise<void> {}
 }
