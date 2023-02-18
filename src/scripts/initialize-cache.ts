@@ -1,7 +1,7 @@
 import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer";
 import { CommandRunner } from "@/infrastructure/command-runner";
-import { GotTextHttpClient } from "@/infrastructure/got-text-http-client";
+import { GotTextHttpClient } from "@/infrastructure";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 
 new CommandRunner().run(async () => {

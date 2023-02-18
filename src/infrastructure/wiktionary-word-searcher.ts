@@ -1,4 +1,4 @@
-import { IJsonHttpClient } from "./json-http-client";
+import { IJsonHttpClient } from "./http";
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";

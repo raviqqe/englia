@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher";
-import { GotJsonHttpClient } from "./got-json-http-client";
+import { GotJsonHttpClient } from "./http";
 
 const searcher = new FreeDictionaryWordSearcher(new GotJsonHttpClient());
 

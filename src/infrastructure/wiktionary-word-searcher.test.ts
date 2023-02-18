@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { GotJsonHttpClient } from "./got-json-http-client";
+import { GotJsonHttpClient } from "./http";
 import { WiktionaryWordSearcher } from "./wiktionary-word-searcher";
 
 const searcher = new WiktionaryWordSearcher(new GotJsonHttpClient());

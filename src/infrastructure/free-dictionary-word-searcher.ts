@@ -1,5 +1,5 @@
 import { HTTPError } from "got";
-import { IJsonHttpClient } from "./json-http-client";
+import { IJsonHttpClient } from "./http";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
 

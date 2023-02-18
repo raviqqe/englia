@@ -1,4 +1,4 @@
-import { ITextHttpClient } from "./text-http-client";
+import { ITextHttpClient } from "./http";
 import { normalizeText } from "@/domain";
 
 // TODO Use a bigger corpus.

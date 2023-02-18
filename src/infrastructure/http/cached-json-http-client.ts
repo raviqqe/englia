@@ -1,4 +1,4 @@
-import { ICache } from "./cache";
+import { ICache } from "@/infrastructure/cache";
 import { IJsonHttpClient } from "./json-http-client";
 
 export class CachedJsonHttpClient implements IJsonHttpClient {
