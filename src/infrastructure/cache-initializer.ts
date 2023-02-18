@@ -12,12 +12,12 @@ export class CacheInitializer {
     private readonly concurrency: number
   ) {}
 
-  public async initialize(offset?: number): Promise<void> {
+  public async initialize(offset: number = 0): Promise<void> {
     const words = await this.popularWordFetcher.fetch();
 
     for await (const index of asyncPool(
       this.concurrency,
-      [...words.entries()].filter(([index]) => !offset || index > offset),
+      [...words.entries()].filter(([index]) => index > offset),
       async ([index, word]) => {
         await this.client.get(this.createUrl(word));
         return index;
