@@ -43,6 +43,7 @@
     "react-icons": "^4.7.1",
     "react-infinite-scroll-hook": "^4.0.4",
     "react-use": "^17.4.0",
+    "tiny-async-pool": "^2.1.0",
     "use-window-focus": "^1.4.2",
     "zod": "^3.20.6"
   },
