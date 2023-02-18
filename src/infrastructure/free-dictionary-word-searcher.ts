@@ -1,7 +1,7 @@
+import { HTTPError } from "got";
+import { IJsonHttpClient } from "./json-http-client";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import { IJsonHttpClient } from "./json-http-client";
-import { HTTPError } from "got";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {
