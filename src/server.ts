@@ -26,7 +26,8 @@ export * from "./server/word-suggestion";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
-const wordCacheVersion = 2;
+const wiktionaryApiVersion = 1;
+const wordDefinitionFormatVersion = 2;
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;
@@ -69,7 +70,11 @@ export const initializeServerApplication =
             new WiktionaryWordSearcher(
               new CachedReadOnlyHttpClient(
                 new FetchReadOnlyHttpClient(),
-                new FirestoreCache(firebaseApp, "wiktionary", wordCacheVersion)
+                new FirestoreCache(
+                  firebaseApp,
+                  "wiktionary",
+                  wiktionaryApiVersion
+                )
               )
             ),
             new FreeDictionaryWordSearcher(),
@@ -79,7 +84,7 @@ export const initializeServerApplication =
         new FirestoreCache<IWordDefinition>(
           firebaseApp,
           "words",
-          wordCacheVersion
+          wordDefinitionFormatVersion
         )
       ),
       wordSuggester: initializeWordSuggester(),
