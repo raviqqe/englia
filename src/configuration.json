@@ -1,7 +1,8 @@
 {
   "name": "InfiniDict",
-  "description": "Search, learn, and memorize English words.",
+  "description": "Fast, distraction-free, and ubiquitous English dictionary fo English learners. Search, learn, and memorize English words!",
   "author": "Yota Toyama",
+  "domain": "dictionary.code2d.org",
   "searchHistory": {
     "limit": 10,
     "queryBatchSize": 50
