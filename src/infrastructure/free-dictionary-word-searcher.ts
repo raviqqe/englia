@@ -7,18 +7,18 @@ import { IWordDefinition } from "@/domain";
 // https://github.com/meetDeveloper/freeDictionaryAPI
 const responseType = z.array(
   z.object({
-    word: z.string(),
-    phonetic: z.optional(z.string()),
     meanings: z.array(
       z.object({
-        partOfSpeech: z.string(),
         definitions: z.array(
           z.object({
             definition: z.string(),
           })
         ),
+        partOfSpeech: z.string(),
       })
     ),
+    phonetic: z.optional(z.string()),
+    word: z.string(),
   })
 );
 
