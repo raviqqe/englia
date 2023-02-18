@@ -1,13 +1,15 @@
 import { normalizeText } from "@/domain";
-import got from "got";
+import { ITextHttpClient } from "./text-http-client";
 
 // TODO Use a bigger corpus.
 const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
 
 export class PopularWordFetcher {
-  public async fetch(): Promise<string[]> {
-    const response = await got.get(wordsUrl);
+  constructor(private readonly client: ITextHttpClient) {}
 
-    return response.body.split("\n").map(normalizeText).filter(Boolean);
+  public async fetch(): Promise<string[]> {
+    const body = await this.client.get(wordsUrl);
+
+    return (body as string).split("\n").map(normalizeText).filter(Boolean);
   }
 }

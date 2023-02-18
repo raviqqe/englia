@@ -1,14 +1,15 @@
 import { PopularWordFetcher } from "./popular-word-fetcher";
-import { IReadOnlyHttpClient } from "./read-only-http-client";
+import { ITextHttpClient } from "./text-http-client";
 
 export class CacheInitializer {
   constructor(
-    private readonly client: IReadOnlyHttpClient,
+    private readonly popularWordFetcher: PopularWordFetcher,
+    private readonly client: ITextHttpClient,
     private readonly domain: string
   ) {}
 
   public async initialize(): Promise<void> {
-    for (const word of await new PopularWordFetcher().fetch()) {
+    for (const word of await this.popularWordFetcher.fetch()) {
       await this.client.get(this.createUrl(word));
     }
   }
