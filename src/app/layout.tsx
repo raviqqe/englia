@@ -1,9 +1,9 @@
 import { Inter } from "@next/font/google";
+import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
-import "./global.scss";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
-import PlausibleProvider from "next-plausible";
+import "./global.scss";
 
 export const metadata = {
   description: configuration.description,
