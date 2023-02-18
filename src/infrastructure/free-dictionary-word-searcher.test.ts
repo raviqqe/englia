@@ -2,10 +2,12 @@ import { expect, it } from "vitest";
 import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher";
 import { GotJsonHttpClient } from "./got-json-http-client";
 
+const searcher = new FreeDictionaryWordSearcher(new GotJsonHttpClient());
+
 it("searches a word", async () => {
-  expect(
-    await new FreeDictionaryWordSearcher(new GotJsonHttpClient()).search(
-      "apple"
-    )
-  ).toMatchSnapshot();
+  expect(await searcher.search("apple")).toMatchSnapshot();
+});
+
+it("searches a nonexistent word", async () => {
+  expect(await searcher.search("applepen")).toBeNull();
 });
