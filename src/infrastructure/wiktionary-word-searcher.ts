@@ -1,3 +1,4 @@
+import { IReadOnlyHttpClient } from "./read-only-http-client";
 import * as wiktionary from "./wiktionary";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
@@ -18,6 +19,8 @@ interface IWiktionaryError {
 }
 
 export class WiktionaryWordSearcher implements IWordSearcher {
+  constructor(private readonly client: IReadOnlyHttpClient) {}
+
   public async search(word: string): Promise<IWordDefinition | null> {
     word = word.trim();
 
@@ -25,7 +28,7 @@ export class WiktionaryWordSearcher implements IWordSearcher {
       return null;
     }
 
-    const response = await fetch(
+    const json = (await this.client.get(
       apiUrl +
         "?" +
         new URLSearchParams({
@@ -35,10 +38,7 @@ export class WiktionaryWordSearcher implements IWordSearcher {
           formatversion: "2",
           page: word,
         }).toString()
-    );
-    const json = (await response.json()) as
-      | IWiktionarySuccess
-      | IWiktionaryError;
+    )) as IWiktionarySuccess | IWiktionaryError;
 
     if ("error" in json && json.error.code === notFoundErrorCode) {
       return null;
