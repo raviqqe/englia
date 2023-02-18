@@ -52,6 +52,7 @@ export const initializeServerApplication =
       firebaseKeyPath
     ).initialize();
     const errorReporter = new SentryErrorReporter();
+    const jsonHttpClient = new GotJsonHttpClient();
 
     return {
       errorReporter,
@@ -69,7 +70,7 @@ export const initializeServerApplication =
           [
             new WiktionaryWordSearcher(
               new CachedJsonHttpClient(
-                new GotJsonHttpClient(),
+                jsonHttpClient,
                 new FirestoreCache(
                   firebaseApp,
                   "wiktionary",
@@ -77,7 +78,7 @@ export const initializeServerApplication =
                 )
               )
             ),
-            new FreeDictionaryWordSearcher(),
+            new FreeDictionaryWordSearcher(jsonHttpClient),
           ],
           errorReporter
         ),

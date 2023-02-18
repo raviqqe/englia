@@ -1,5 +1,6 @@
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
+import { IJsonHttpClient } from "./json-http-client";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 interface IFreeDictionaryApiWord {
@@ -18,28 +19,26 @@ interface IFreeDictionaryApiDefinition {
 }
 
 export class FreeDictionaryWordSearcher implements IWordSearcher {
+  constructor(private readonly client: IJsonHttpClient) {}
+
   public async search(word: string): Promise<IWordDefinition | null> {
-    const response = await fetch(
+    const response = await this.client.get(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
     );
 
-    return response.status === 200
-      ? {
-          etymologies: (
-            (await response.json()) as IFreeDictionaryApiWord[]
-          ).map((definition) => ({
-            partsOfSpeech: definition.meanings.map((meaning) => ({
-              attributes: [],
-              definitions: meaning.definitions.map((definition) => ({
-                description: definition.definition,
-                examples: [],
-              })),
-              partOfSpeech: meaning.partOfSpeech,
-            })),
-            pronunciation: definition.phonetic ?? null,
-            word: definition.word,
+    return {
+      etymologies: (response as IFreeDictionaryApiWord[]).map((definition) => ({
+        partsOfSpeech: definition.meanings.map((meaning) => ({
+          attributes: [],
+          definitions: meaning.definitions.map((definition) => ({
+            description: definition.definition,
+            examples: [],
           })),
-        }
-      : null;
+          partOfSpeech: meaning.partOfSpeech,
+        })),
+        pronunciation: definition.phonetic ?? null,
+        word: definition.word,
+      })),
+    };
   }
 }
