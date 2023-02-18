@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { authorizationMiddleware } from "./middleware";
+import { authorizationMiddleware, loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
 
 export const isPurchaseTokenUsed = t.procedure
+  .use(loggingMiddleware)
   .use(authorizationMiddleware)
   .input(z.object({ token: z.string() }))
   .output(z.boolean())
