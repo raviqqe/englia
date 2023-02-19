@@ -2,6 +2,7 @@ import { isNumber } from "lodash";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { IEtymology } from "@/domain";
+import { Pronunciation } from "./Pronunciation";
 
 interface IProps {
   etymology: IEtymology;
@@ -16,7 +17,10 @@ export const Etymology = ({ etymology, index }: IProps): JSX.Element => (
         {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
       </h1>
       {etymology.pronunciation && (
-        <div className={styles.phonetic}>{etymology.pronunciation}</div>
+        <Pronunciation
+          pronunciation={etymology.pronunciation}
+          word={etymology.word}
+        />
       )}
     </div>
     <ul className={styles.partsOfSpeech}>
