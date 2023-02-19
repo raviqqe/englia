@@ -1,8 +1,21 @@
 "use client";
 
+import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
 import styles from "./Pronunciation.module.scss";
 import { useSettings } from "@/app/hooks";
+
+const buildSsml = (word: string, pronunciation: string): string =>
+  `
+    <?xml version="1.0"?>
+    <speak version="1.0">
+      <voice>
+        <phoneme alphabet="ipa" ph="${pronunciation}">
+          ${word}
+        </phoneme>
+      </voice>
+    </speak>
+  `.trim();
 
 interface IProps {
   pronunciation: string;
@@ -19,8 +32,11 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
         <button
           className={styles.button}
           onClick={() =>
-            // TODO Pronounce an IPA phoneme but not a word.
-            window.speechSynthesis.speak(new SpeechSynthesisUtterance(word))
+            window.speechSynthesis.speak(
+              new SpeechSynthesisUtterance(
+                isChrome || isEdge ? buildSsml(word, pronunciation) : word
+              )
+            )
           }
         >
           <IoMdMegaphone />
