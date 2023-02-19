@@ -1,8 +1,8 @@
 import { isNumber } from "lodash";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
-import { IEtymology } from "@/domain";
 import { Pronunciation } from "./Pronunciation";
+import { IEtymology } from "@/domain";
 
 interface IProps {
   etymology: IEtymology;

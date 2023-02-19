@@ -1,7 +1,7 @@
 "use client";
 
-import styles from "./Pronunciation.module.scss";
 import { IoMdMegaphone } from "react-icons/io";
+import styles from "./Pronunciation.module.scss";
 import { useSettings } from "@/app/hooks";
 
 interface IProps {
