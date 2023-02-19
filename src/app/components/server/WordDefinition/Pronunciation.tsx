@@ -15,13 +15,24 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
   return (
     <div className={styles.container}>
       {pronunciation}
-      {subscribed && (
+      {true && (
         <button
           className={styles.button}
-          onClick={() =>
-            // TODO Pronounce an IPA phoneme but not a word.
-            window.speechSynthesis.speak(new SpeechSynthesisUtterance(word))
-          }
+          onClick={() => {
+            window.speechSynthesis.speak(
+              new SpeechSynthesisUtterance(
+                `<?xml version="1.0"?>
+                <speak version="1.0">
+                  <voice>
+                    <phoneme alphabet="ipa" ph="${pronunciation}">
+                      ${word}
+                    </phoneme>
+                  </voice>
+                </speak>
+                `
+              )
+            );
+          }}
         >
           <IoMdMegaphone />
         </button>
