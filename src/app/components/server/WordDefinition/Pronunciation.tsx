@@ -1,9 +1,9 @@
 "use client";
 
+import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
 import styles from "./Pronunciation.module.scss";
 import { useSettings } from "@/app/hooks";
-import { isChrome, isEdge } from "react-device-detect";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `
@@ -37,7 +37,6 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
                 isChrome || isEdge ? buildSsml(word, pronunciation) : word
               )
             )
-
           }
         >
           <IoMdMegaphone />
