@@ -16,13 +16,14 @@ const font = Caveat({ subsets: ["latin"] });
 
 const shift = (x: number): number => (100 * x) % 1;
 
-const getWordStyle = (className: string, random: number): string => {
+const getWordStyle = (className: string, seed: number): string => {
   const moveName = className + "-move";
   const emergeName = className + "-emerge";
 
-  const x = random;
-  const y = shift(x);
-  const z = shift(y);
+  const random = () => {
+    seed = shift(seed);
+    return seed;
+  };
 
   return css`
     .${className} {
@@ -32,11 +33,12 @@ const getWordStyle = (className: string, random: number): string => {
 
     @keyframes ${moveName} {
       from {
-        transform: translate(-20vw, 0) rotate(${360 * x}deg);
+        transform: translate(-20vw, 0) rotate(${360 * random()}deg);
       }
 
       to {
-        transform: translate(${100 * x}vw, ${100 * y}vh) rotate(${360 * y}deg);
+        transform: translate(${100 * random()}vw, ${100 * random()}vh)
+          rotate(${360 * random()}deg);
       }
     }
 
@@ -46,7 +48,7 @@ const getWordStyle = (className: string, random: number): string => {
       }
 
       to {
-        opacity: ${0.8 * z + 0.2};
+        opacity: ${0.8 * random() + 0.2};
       }
     }
   `;
