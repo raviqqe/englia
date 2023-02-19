@@ -1,6 +1,5 @@
-import { HTTPError } from "got";
 import { z } from "zod";
-import { IJsonHttpClient } from "./http";
+import { IJsonHttpClient, HttpError } from "./http";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
 
@@ -33,7 +32,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
         `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
       );
     } catch (error) {
-      if (error instanceof HTTPError && error.response.statusCode === 404) {
+      if (error instanceof HttpError && error.statusCode === 404) {
         return null;
       }
 
