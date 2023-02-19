@@ -6,6 +6,7 @@ export const SubscriptionDescription = (): JSX.Element => (
     <ul>
       <li>Infinite search history</li>
       <li>Extra word information</li>
+      <li>Pronunciation voice-over</li>
     </ul>
     <p>
       Currently, you can subscribe the premium plan only through Android apps.
