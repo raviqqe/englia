@@ -1,5 +1,5 @@
 import { SettingItem } from "./SettingItem";
-import { Link } from "@/app/components";
+import { ExternalLink } from "@/app/components";
 import configuration from "@/configuration.json";
 
 export const FeedbackSettingItem = (): JSX.Element => (
@@ -7,6 +7,6 @@ export const FeedbackSettingItem = (): JSX.Element => (
     description="We are still young. Give us feedback! 🥺"
     title="Feedback"
   >
-    <Link href={configuration.feedbackUrl}>Go to Form</Link>
+    <ExternalLink href={configuration.feedbackUrl}>Go to Form</ExternalLink>
   </SettingItem>
 );
