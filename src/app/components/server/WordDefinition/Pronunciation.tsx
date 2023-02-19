@@ -14,6 +14,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => (
     <button
       className={styles.button}
       onClick={() =>
+        // TODO Pronounce an IPA phoneme but not the word.
         window.speechSynthesis.speak(new SpeechSynthesisUtterance(word))
       }
     >
