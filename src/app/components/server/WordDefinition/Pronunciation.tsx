@@ -37,6 +37,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
                 isChrome || isEdge ? buildSsml(word, pronunciation) : word
               )
             )
+
           }
         >
           <IoMdMegaphone />
