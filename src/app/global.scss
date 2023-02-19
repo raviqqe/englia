@@ -2,9 +2,10 @@
 
 :root {
   --border: 0.07rem solid lightgray;
+  --thin-border: 0.04rem solid lightgray;
   --border-radius: 0.2rem;
   --box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 20%);
-  --secondary-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
+  --small-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
   --primary-color: cadetblue;
   --dangerous-color: crimson;
   --accent-color: tomato;
