@@ -1,8 +1,17 @@
-import { got } from "got";
+import { got, HTTPError } from "got";
+import { HttpError } from "./http-error";
 import { ITextHttpClient } from "./text-http-client";
 
 export class GotTextHttpClient implements ITextHttpClient {
   public async get(url: string): Promise<string> {
-    return (await got.get(url)).body;
+    try {
+      return (await got.get(url)).body;
+    } catch (error) {
+      if (error instanceof HTTPError) {
+        throw new HttpError(error, error.response.statusCode);
+      }
+
+      throw error;
+    }
   }
 }
