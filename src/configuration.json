@@ -27,5 +27,6 @@
     "packageName": "org.code2d.dictionary",
     "serviceUrl": "https://play.google.com/billing",
     "subscriptionId": "subscription"
-  }
+  },
+  "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9"
 }
