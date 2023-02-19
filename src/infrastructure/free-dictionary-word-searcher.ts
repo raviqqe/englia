@@ -1,8 +1,8 @@
-import { HTTPError } from "got";
 import { z } from "zod";
 import { IJsonHttpClient } from "./http";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
+import { HttpError } from "./http";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 const responseType = z.array(
@@ -33,7 +33,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
         `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
       );
     } catch (error) {
-      if (error instanceof HTTPError && error.response.statusCode === 404) {
+      if (error instanceof HttpError && error.statusCode === 404) {
         return null;
       }
 
