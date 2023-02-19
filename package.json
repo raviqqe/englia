@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "src/scripts/build.sh",
+    "postbuild": "next-sitemap",
     "build:tsc": "tsc",
     "build:svg": "src/scripts/build_svg.sh",
     "build:word-suggestion": "tsx src/scripts/build-fuse-index.ts",
@@ -37,6 +38,7 @@
     "luxon": "^3.2.1",
     "next": "^13.1.4",
     "next-plausible": "^3.7.2",
+    "next-sitemap": "^3.1.52",
     "noop-tag": "^2.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
