@@ -6,6 +6,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
 import { ExternalLink, Footer, Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
+import { FeedbackSettingItem } from "./FeedbackSettingItem";
 
 export const metadata = { title: createTitle("Settings") };
 
