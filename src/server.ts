@@ -67,9 +67,9 @@ export const initializeServerApplication =
       httpRequestAuthorizer: new HttpRequestAuthorizer(firebaseApp),
       subscriptionRepository: new FirestoreSubscriptionRepository(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
-      wordSearcher: new CachedWordSearcher(
-        new FallbackWordSearcher(
-          [
+      wordSearcher: new FallbackWordSearcher(
+        [
+          new CachedWordSearcher(
             new WiktionaryWordSearcher(
               new CachedJsonHttpClient(
                 jsonHttpClient,
@@ -80,15 +80,15 @@ export const initializeServerApplication =
                 )
               )
             ),
-            new FreeDictionaryWordSearcher(jsonHttpClient),
-          ],
-          errorReporter
-        ),
-        new FirestoreCache<IWordDefinition>(
-          firebaseApp,
-          "words",
-          wordDefinitionFormatVersion
-        )
+            new FirestoreCache<IWordDefinition>(
+              firebaseApp,
+              "words",
+              wordDefinitionFormatVersion
+            )
+          ),
+          new FreeDictionaryWordSearcher(jsonHttpClient),
+        ],
+        errorReporter
       ),
       wordSuggester: initializeWordSuggester(),
     };
