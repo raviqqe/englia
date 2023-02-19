@@ -1,4 +1,4 @@
-import { FirebaseApp } from "firebase/app";
+import { FirebaseApp, FirebaseError } from "firebase/app";
 import {
   Auth,
   deleteUser,
@@ -28,7 +28,18 @@ export class FirebaseAuthenticationController
   }
 
   public async signIn(_provider: AuthenticationProvider): Promise<void> {
-    await signInWithPopup(this.auth, new GoogleAuthProvider());
+    try {
+      await signInWithPopup(this.auth, new GoogleAuthProvider());
+    } catch (error) {
+      if (
+        error instanceof FirebaseError &&
+        error.code === "auth/popup-closed-by-user"
+      ) {
+        return;
+      }
+
+      throw error;
+    }
   }
 
   public async signOut(): Promise<void> {

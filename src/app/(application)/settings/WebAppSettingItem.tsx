@@ -22,7 +22,18 @@ export const WebAppSettingItem = (): JSX.Element => {
         icon={shareable ? <ShareIcon /> : <LinkIcon />}
         onClick={async () => {
           if (shareable) {
-            await window.navigator.share({ url: location.origin });
+            try {
+              await window.navigator.share({ url: location.origin });
+            } catch (error) {
+              if (
+                error instanceof Error &&
+                error.message === "Share cancelled"
+              ) {
+                return;
+              }
+
+              throw error;
+            }
           } else {
             window.open(location.origin, "_blank");
           }

@@ -1,6 +1,6 @@
 {
   "name": "InfiniDict",
-  "description": "Fast, distraction-free, and ubiquitous English dictionary. Search, learn, and memorize English words!",
+  "description": "Fast, distraction-free, and ubiquitous English dictionary with infinite search history. Search, learn, and memorize English words!",
   "author": "Yota Toyama",
   "domain": "dictionary.code2d.org",
   "searchHistory": {
@@ -27,5 +27,6 @@
     "packageName": "org.code2d.dictionary",
     "serviceUrl": "https://play.google.com/billing",
     "subscriptionId": "subscription"
-  }
+  },
+  "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9"
 }
