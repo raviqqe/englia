@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "src/scripts/build.sh",
+    "postbuild": "next-sitemap",
     "build:tsc": "tsc",
     "build:svg": "src/scripts/build_svg.sh",
     "build:word-suggestion": "tsx src/scripts/build-fuse-index.ts",
