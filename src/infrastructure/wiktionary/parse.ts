@@ -193,6 +193,11 @@ const getPronunciation = (range: IRange): string | null => {
   }
 
   node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ul"));
+
+  if (!node) {
+    return null;
+  }
+
   node = cssSelect.selectOne('span[class="IPA"]', node);
 
   return node ? domutils.textContent(node) : null;
