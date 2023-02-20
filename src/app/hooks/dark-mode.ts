@@ -8,7 +8,7 @@ export const useDarkMode = (): [boolean, (on: boolean) => void] => {
     "dark-mode",
     null
   );
-  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)");
+  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)", false);
 
   useEffect(() => {
     if (typeof darkMode !== "boolean") {
