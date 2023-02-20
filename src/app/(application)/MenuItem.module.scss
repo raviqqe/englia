@@ -10,7 +10,7 @@
   }
 
   &.active {
-    background: rgb(255 255 255 / 20%);
+    background: var(--active-filter-color);
   }
 }
 
