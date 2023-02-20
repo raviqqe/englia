@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { useLocalStorage, useMedia } from "react-use";
 
-const darkModeClass = "dark";
-
 export const useDarkMode = (): [boolean, (on: boolean) => void] => {
   const [darkMode, setDarkMode] = useLocalStorage<boolean | null>(
     "dark-mode",
@@ -13,10 +11,6 @@ export const useDarkMode = (): [boolean, (on: boolean) => void] => {
   useEffect(() => {
     if (typeof darkMode !== "boolean") {
       setDarkMode(prefersDarkMode);
-    } else if (darkMode) {
-      document.documentElement.classList.add(darkModeClass);
-    } else {
-      document.documentElement.classList.remove(darkModeClass);
     }
   }, [darkMode, prefersDarkMode]);
 
