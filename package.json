@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "src/scripts/build.sh",
+    "build": "src/scripts/build.sh && npm run lint",
     "postbuild": "next-sitemap",
     "build:tsc": "tsc",
     "build:svg": "src/scripts/build_svg.sh",
