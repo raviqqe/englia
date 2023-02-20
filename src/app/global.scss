@@ -1,7 +1,7 @@
 @use "sass:color";
 @import "./variables";
 
-@function darken($color) {
+@function dark-mode($color) {
   @return color.adjust(
     color.complement(color.invert($color, $weight: 100%)),
     $lightness: 15%
@@ -39,13 +39,13 @@
   --max-z-index: 65536;
 
   &.dark {
-    --border-color: #{darken($border-color)};
-    --background-color: #{darken($background-color)};
-    --card-background-color: #{darken($card-background-color)};
-    --primary-text-color: #{darken($primary-text-color)};
-    --secondary-text-color: #{darken($secondary-text-color)};
-    --inverted-text-color: #{darken($inverted-text-color)};
-    --shadow-color: #{darken($shadow-color)};
+    --border-color: #{dark-mode($border-color)};
+    --background-color: #{dark-mode($background-color)};
+    --card-background-color: #{dark-mode($card-background-color)};
+    --primary-text-color: #{dark-mode($primary-text-color)};
+    --secondary-text-color: #{dark-mode($secondary-text-color)};
+    --inverted-text-color: #{dark-mode($inverted-text-color)};
+    --shadow-color: #{dark-mode($shadow-color)};
   }
 }
 
