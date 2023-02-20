@@ -4,7 +4,7 @@
   transition: all 0.1s;
 
   &:hover {
-    text-shadow: 0 0 0.5rem white;
+    text-shadow: 0 0 0.5rem var(--inverted-text-color);
   }
 
   &::after {
@@ -52,7 +52,7 @@
 
   &::after {
     --shadow-size: 0.6rem;
-    --shadow-color: var(--inverted-text-color);
+    --shadow-color: var(--card-backround-color);
 
     content: "";
     position: absolute;
