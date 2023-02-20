@@ -1,6 +1,7 @@
 {
   "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
   "rules": {
+    "custom-property-empty-line-before": null,
     "scss/at-extend-no-missing-placeholder": null,
     "scss/dollar-variable-empty-line-before": null,
     "selector-class-pattern": "[a-zA-Z0-9]+",
