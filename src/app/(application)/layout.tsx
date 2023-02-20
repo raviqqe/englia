@@ -20,7 +20,9 @@ const Container = ({ children }: { children: ReactNode }): JSX.Element => {
   const { darkMode } = useSettings();
 
   return (
-    <div className={classes("container", { dark: darkMode })}>{children}</div>
+    <div className={classes("container", { dark: darkMode })}>
+      <div className={styles.content}>{children}</div>
+    </div>
   );
 };
 
