@@ -1,7 +1,7 @@
 @use "sass:color";
 @import "./variables";
 
-@function dark-mode($color, $lightness: 15%) {
+@function dark-mode-color($color, $lightness: 15%) {
   @return color.adjust(
     color.complement(color.invert($color, $weight: 100%)),
     $lightness: $lightness
@@ -50,13 +50,13 @@
 .darkTheme {
   @extend .lightTheme;
 
-  --border-color: #{dark-mode($border-color)};
-  --background-color: #{dark-mode($background-color)};
-  --card-background-color: #{dark-mode($card-background-color)};
-  --primary-text-color: #{dark-mode($primary-text-color)};
-  --secondary-text-color: #{dark-mode($secondary-text-color)};
-  --active-filter-color: #{dark-mode($active-filter-color)};
-  --secondary-interactive-color: #{dark-mode($secondary-interactive-color)};
+  --border-color: #{dark-mode-color($border-color)};
+  --background-color: #{dark-mode-color($background-color)};
+  --card-background-color: #{dark-mode-color($card-background-color)};
+  --primary-text-color: #{dark-mode-color($primary-text-color)};
+  --secondary-text-color: #{dark-mode-color($secondary-text-color)};
+  --active-filter-color: #{dark-mode-color($active-filter-color)};
+  --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 
   @include common-theme;
 }
