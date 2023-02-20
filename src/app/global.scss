@@ -19,9 +19,10 @@
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
   --dangerous-text-color: var(--dangerous-color);
+  --bright-text-color: #{$bright-text-color};
   --text-shadow: 0 0.05rem 0.2rem rgb(0 0 0 / 20%);
   --primary-interactive-color: var(--primary-color);
-  --secondary-interactive-color: lightgray;
+  --secondary-interactive-color: #{$secondary-interactive-color};
   --dangerous-interactive-color: var(--dangerous-color);
   --page-width: 72rem;
   --page-padding: 2.5rem 2rem;
