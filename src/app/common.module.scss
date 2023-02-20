@@ -8,7 +8,47 @@
   );
 }
 
-.darkMode {
+@mixin commonTheme {
+  --dangerous-text-color: var(--dangerous-color);
+  --primary-interactive-color: var(--primary-color);
+  --dangerous-interactive-color: var(--dangerous-color);
+  --border: 0.07rem solid var(--border-color);
+  --thin-border: 0.04rem solid var(--border-color);
+  --border-radius: 0.2rem;
+  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
+  --small-box-shadow: 0 0.1rem 0.3rem var(--shadow-color);
+  --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
+  --page-width: 72rem;
+  --page-padding: 2.5rem 2rem;
+  --tablet-width: #{$tablet-width};
+  --modal-width: calc(100dvw - 2rem);
+  --font-size: 16px;
+  --small-font-size: 0.9rem;
+  --smallest-font-size: 0.8rem;
+  --max-z-index: 65536;
+}
+
+.lightTheme {
+  --border-color: #{$border-color};
+  --shadow-color: #{$shadow-color};
+  --inverted-shadow-color: #{$inverted-shadow-color};
+  --background-color: #{$background-color};
+  --card-background-color: #{$card-background-color};
+  --primary-color: #{$primary-color};
+  --dangerous-color: #{$dangerous-color};
+  --accent-color: #{$accent-color};
+  --active-filter-color: #{$active-filter-color};
+  --primary-text-color: #{$primary-text-color};
+  --secondary-text-color: #{$secondary-text-color};
+  --inverted-text-color: #{$inverted-text-color};
+  --secondary-interactive-color: #{$secondary-interactive-color};
+
+  @include commonTheme;
+}
+
+.darkTheme {
+  @extend .lightTheme;
+
   --border-color: #{dark-mode($border-color)};
   --background-color: #{dark-mode($background-color)};
   --card-background-color: #{dark-mode($card-background-color)};
@@ -17,6 +57,8 @@
   --shadow-color: #{dark-mode($shadow-color)};
   --inverted-shadow-color: #{dark-mode($inverted-shadow-color)};
   --active-filter-color: #{dark-mode($active-filter-color)};
+
+  @include commonTheme;
 }
 
 .buttonEffect {
