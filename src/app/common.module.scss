@@ -56,6 +56,7 @@
   --primary-text-color: #{dark-mode($primary-text-color)};
   --secondary-text-color: #{dark-mode($secondary-text-color)};
   --active-filter-color: #{dark-mode($active-filter-color)};
+  --secondary-interactive-color: #{dark-mode($secondary-interactive-color)};
 
   @include common-theme;
 }
