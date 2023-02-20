@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import { Menu } from "./Menu";
 import styles from "./layout.module.scss";
@@ -8,7 +9,6 @@ import {
   SettingsProvider,
   useSettings,
 } from "@/app/hooks";
-import classNames from "classnames/bind";
 
 const classes = classNames.bind(styles);
 
