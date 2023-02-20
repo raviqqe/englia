@@ -27,7 +27,7 @@
 }
 
 .title {
-  color: var(--bright-text-color);
+  color: var(--inverted-text-color);
   margin: 0;
   line-height: 1;
   font-size: 2.2rem;
@@ -42,7 +42,7 @@
   }
 
   > * {
-    color: var(--bright-text-color);
+    color: var(--inverted-text-color);
     text-decoration: none;
 
     @media (pointer: coarse) {
@@ -50,7 +50,7 @@
     }
 
     &:visited {
-      color: var(--bright-text-color);
+      color: var(--inverted-text-color);
     }
 
     &:hover {

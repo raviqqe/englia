@@ -19,7 +19,7 @@
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
   --dangerous-text-color: var(--dangerous-color);
-  --bright-text-color: #{$bright-text-color};
+  --inverted-text-color: #{$inverted-text-color};
   --text-shadow: 0 0.05rem 0.2rem rgb(0 0 0 / 20%);
   --primary-interactive-color: var(--primary-color);
   --secondary-interactive-color: #{$secondary-interactive-color};
@@ -38,6 +38,7 @@
     --background-color: #{darken($background-color)};
     --primary-text-color: #{darken($primary-text-color)};
     --secondary-text-color: #{darken($secondary-text-color)};
+    --inverted-text-color: #{darken($inverted-text-color)};
   }
 }
 

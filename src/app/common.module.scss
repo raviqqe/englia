@@ -52,7 +52,7 @@
 
   &::after {
     --shadow-size: 0.6rem;
-    --shadow-color: var(--bright-text-color);
+    --shadow-color: var(--inverted-text-color);
 
     content: "";
     position: absolute;

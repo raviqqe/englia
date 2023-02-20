@@ -27,6 +27,6 @@
 .button {
   composes: buttonEffect from "@/app/common.module.scss";
   background: var(--primary-interactive-color);
-  color: var(--bright-text-color);
+  color: var(--inverted-text-color);
   border: none;
 }

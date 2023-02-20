@@ -50,7 +50,7 @@
 }
 
 .free {
-  color: var(--bright-text-color)smoke;
+  color: var(--inverted-text-color)smoke;
 }
 
 .priceTable {
@@ -88,7 +88,7 @@
   tr {
     &:first-child {
       background: var(--primary-color);
-      color: var(--bright-text-color);
+      color: var(--inverted-text-color);
       font-size: 1.3rem;
       font-weight: bold;
     }
