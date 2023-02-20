@@ -6,7 +6,7 @@
   box-shadow: var(--box-shadow);
   border: var(--border);
   border-radius: 2rem;
-  color: inherit;
+  color: var(--primary-text-color);
   text-decoration: none;
 
   &:visited {
