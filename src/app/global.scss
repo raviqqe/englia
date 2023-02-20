@@ -32,9 +32,10 @@
   --smallest-font-size: 0.8rem;
   --max-z-index: 65536;
 
-  .dark {
+  &.dark {
     --border-color: green;
     --background-color: red;
+    --primary-color: blue;
   }
 }
 
