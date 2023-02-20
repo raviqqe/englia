@@ -18,6 +18,7 @@
   --primary-text-color: #{dark-mode($primary-text-color)};
   --secondary-text-color: #{dark-mode($secondary-text-color)};
   --shadow-color: #{dark-mode($shadow-color)};
+  --inverted-shadow-color: #{dark-mode($inverted-shadow-color)};
   --active-filter-color: #{dark-mode($active-filter-color)};
 }
 
@@ -27,6 +28,7 @@
   --thin-border: 0.04rem solid var(--border-color);
   --border-radius: 0.2rem;
   --shadow-color: #{$shadow-color};
+  --inverted-shadow-color: #{$inverted-shadow-color};
   --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
   --small-box-shadow: 0 0.1rem 0.3rem var(--shadow-color);
   --background-color: #{$background-color};
