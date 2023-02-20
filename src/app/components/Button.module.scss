@@ -5,7 +5,7 @@
   background: var(--primary-interactive-color);
   font-size: inherit;
   padding: 0.7em 1em;
-  color: white;
+  color: var(--inverted-text-color);
   border: 0.1rem solid var(--primary-interactive-color);
   border-radius: 0.5em;
   box-shadow: var(--box-shadow);
@@ -14,7 +14,7 @@
 
 .secondary {
   color: var(--secondary-text-color);
-  background: white;
+  background: var(--card-background-color);
   border-color: var(--secondary-interactive-color);
   box-shadow: var(--small-box-shadow);
 }

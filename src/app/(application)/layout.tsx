@@ -1,9 +1,26 @@
 "use client";
 
+import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import { Menu } from "./Menu";
 import styles from "./layout.module.scss";
-import { ApplicationProvider, SettingsProvider } from "@/app/hooks";
+import {
+  ApplicationProvider,
+  SettingsProvider,
+  useSettings,
+} from "@/app/hooks";
+
+const classes = classNames.bind(styles);
+
+const Container = ({ children }: { children: ReactNode }): JSX.Element => {
+  const { darkMode } = useSettings();
+
+  return (
+    <div className={classes("container", { dark: darkMode })}>
+      <div className={styles.content}>{children}</div>
+    </div>
+  );
+};
 
 interface IProps {
   children: ReactNode;
@@ -12,10 +29,10 @@ interface IProps {
 export default ({ children }: IProps): JSX.Element => (
   <ApplicationProvider>
     <SettingsProvider>
-      <div className={styles.container}>
+      <Container>
         <Menu />
         {children}
-      </div>
+      </Container>
     </SettingsProvider>
   </ApplicationProvider>
 );

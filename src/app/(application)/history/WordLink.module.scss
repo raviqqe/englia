@@ -1,4 +1,6 @@
 .container {
+  --text-color: var(--primary-text-color);
+
   display: flex;
   align-items: center;
   gap: 0.4em;
@@ -6,10 +8,10 @@
   box-shadow: var(--box-shadow);
   border: var(--border);
   border-radius: 2rem;
-  color: inherit;
+  color: var(--text-color);
   text-decoration: none;
 
   &:visited {
-    color: inherit;
+    color: var(--text-color);
   }
 }
