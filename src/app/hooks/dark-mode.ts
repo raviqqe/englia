@@ -13,7 +13,6 @@ export const useDarkMode = (): [boolean, (on: boolean) => void] => {
   useEffect(() => {
     if (typeof darkMode !== "boolean") {
       setDarkMode(prefersDarkMode);
-      return;
     } else if (darkMode) {
       document.documentElement.classList.add(darkModeClass);
     } else {
