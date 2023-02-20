@@ -35,7 +35,8 @@
   &.dark {
     --border-color: #{darken($border-color)};
     --background-color: #{darken($background-color)};
-    --background-color: #{darken($background-color)};
+    --primary-text-color: #{darken($primary-text-color)};
+    --secondary-text-color: #{darken($secondary-text-color)};
   }
 }
 
