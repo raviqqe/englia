@@ -13,11 +13,11 @@
   --box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 20%);
   --small-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
   --background-color: #{$background-color};
-  --primary-color: cadetblue;
-  --dangerous-color: crimson;
-  --accent-color: tomato;
-  --primary-text-color: #363636;
-  --secondary-text-color: gray;
+  --primary-color: #{$primary-color};
+  --dangerous-color: #{$dangerous-color};
+  --accent-color: #{$accent-color};
+  --primary-text-color: #{$primary-text-color};
+  --secondary-text-color: #{$secondary-text-color};
   --dangerous-text-color: var(--dangerous-color);
   --text-shadow: 0 0.05rem 0.2rem rgb(0 0 0 / 20%);
   --primary-interactive-color: var(--primary-color);
@@ -34,6 +34,7 @@
 
   &.dark {
     --border-color: #{darken($border-color)};
+    --background-color: #{darken($background-color)};
     --background-color: #{darken($background-color)};
   }
 }
