@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $tablet-width: 810px; // iPad
 $phone-width: 500px; // > iPhone 13
 
@@ -9,6 +11,7 @@ $accent-color: tomato;
 $dangerous-color: crimson;
 $primary-text-color: #363636;
 $secondary-text-color: gray;
+$interactive-text-color: color.adjsut($primary-color, $lightness: -10%);
 $inverted-text-color: white;
 $secondary-interactive-color: lightgray;
 $shadow-color: rgba(0 0 0 / 20%);

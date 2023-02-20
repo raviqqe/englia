@@ -1,8 +1,9 @@
 .link {
-  color: var(--primary-interactive-color);
+  --text-color: var(--interactive-text-color);
+  color: var(--text-color);
   text-decoration: underline;
 
   &:visited {
-    color: var(--primary-interactive-color);
+    color: var(--text-color);
   }
 }
