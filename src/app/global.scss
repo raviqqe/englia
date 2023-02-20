@@ -1,10 +1,10 @@
 @use "sass:color";
 @import "./variables";
 
-@function dark-mode($color) {
+@function dark-mode($color, $lightness: 15%) {
   @return color.adjust(
     color.complement(color.invert($color, $weight: 100%)),
-    $lightness: 15%
+    $lightness: $lightness
   );
 }
 
@@ -39,6 +39,8 @@
   --max-z-index: 65536;
 
   &.dark {
+    --primary-color: #{dark-mode($primary-color, 10%)};
+    --dangerous-color: #{dark-mode($dangerous-color, 10%)};
     --border-color: #{dark-mode($border-color)};
     --background-color: #{dark-mode($background-color)};
     --card-background-color: #{dark-mode($card-background-color)};
