@@ -3,7 +3,8 @@ on:
   push:
     branches:
       - main
-  pull_request:
+  # TODO Enable tests on pull requests.
+  # pull_request:
 concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
