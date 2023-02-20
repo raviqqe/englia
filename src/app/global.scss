@@ -2,7 +2,10 @@
 @import "./variables";
 
 @function darken($color) {
-  @return color.complement(color.invert($color, $weight: 100%));
+  @return color.adjust(
+    color.complement(color.invert($color, $weight: 100%)),
+    $lightness: 15%
+  );
 }
 
 :root {
@@ -10,8 +13,9 @@
   --border: 0.07rem solid var(--border-color);
   --thin-border: 0.04rem solid var(--border-color);
   --border-radius: 0.2rem;
-  --box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 20%);
-  --small-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
+  --shadow-color: #{$shadow-color};
+  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
+  --small-box-shadow: 0 0.1rem 0.3rem var(--shadow-color);
   --background-color: #{$background-color};
   --card-background-color: #{$card-background-color};
   --primary-color: #{$primary-color};
@@ -21,7 +25,7 @@
   --secondary-text-color: #{$secondary-text-color};
   --dangerous-text-color: var(--dangerous-color);
   --inverted-text-color: #{$inverted-text-color};
-  --text-shadow: 0 0.05rem 0.2rem rgb(0 0 0 / 20%);
+  --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
   --primary-interactive-color: var(--primary-color);
   --secondary-interactive-color: #{$secondary-interactive-color};
   --dangerous-interactive-color: var(--dangerous-color);
@@ -41,6 +45,7 @@
     --primary-text-color: #{darken($primary-text-color)};
     --secondary-text-color: #{darken($secondary-text-color)};
     --inverted-text-color: #{darken($inverted-text-color)};
+    --shadow-color: #{darken($shadow-color)};
   }
 }
 

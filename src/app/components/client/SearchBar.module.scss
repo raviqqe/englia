@@ -13,6 +13,7 @@
 }
 
 .input {
+  background: var(--card-background-color);
   border: var(--border);
   border-radius: var(--border-radius) 0 0 var(--border-radius);
   flex: 1;
