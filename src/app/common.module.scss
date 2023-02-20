@@ -8,7 +8,7 @@
   );
 }
 
-@mixin commonTheme {
+@mixin common-theme {
   --dangerous-text-color: var(--dangerous-color);
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
@@ -43,7 +43,7 @@
   --inverted-text-color: #{$inverted-text-color};
   --secondary-interactive-color: #{$secondary-interactive-color};
 
-  @include commonTheme;
+  @include common-theme;
 }
 
 .darkTheme {
@@ -54,11 +54,9 @@
   --card-background-color: #{dark-mode($card-background-color)};
   --primary-text-color: #{dark-mode($primary-text-color)};
   --secondary-text-color: #{dark-mode($secondary-text-color)};
-  --shadow-color: #{dark-mode($shadow-color)};
-  --inverted-shadow-color: #{dark-mode($inverted-shadow-color)};
   --active-filter-color: #{dark-mode($active-filter-color)};
 
-  @include commonTheme;
+  @include common-theme;
 }
 
 .buttonEffect {
