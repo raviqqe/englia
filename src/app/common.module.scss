@@ -52,12 +52,12 @@
 .darkTheme {
   @extend .lightTheme;
 
+  --primary-color: #{color.adjust($primary-color, $lightness: -10%)};
   --border-color: #{dark-mode-color($border-color)};
   --background-color: #{dark-mode-color($background-color)};
   --card-background-color: #{dark-mode-color($card-background-color)};
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
-  --active-filter-color: #{dark-mode-color($active-filter-color)};
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 
   @include common-theme;
