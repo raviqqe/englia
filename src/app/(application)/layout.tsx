@@ -12,10 +12,6 @@ import classNames from "classnames/bind";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
-  children: ReactNode;
-}
-
 const Container = ({ children }: { children: ReactNode }): JSX.Element => {
   const { darkMode } = useSettings();
 
@@ -25,6 +21,10 @@ const Container = ({ children }: { children: ReactNode }): JSX.Element => {
     </div>
   );
 };
+
+interface IProps {
+  children: ReactNode;
+}
 
 export default ({ children }: IProps): JSX.Element => (
   <ApplicationProvider>
