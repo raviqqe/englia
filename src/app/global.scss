@@ -1,24 +1,6 @@
 @use "sass:color";
 @import "./variables";
 
-@function dark-mode($color, $lightness: 15%) {
-  @return color.adjust(
-    color.complement(color.invert($color, $weight: 100%)),
-    $lightness: $lightness
-  );
-}
-
-@mixin dark-mode {
-  --border-color: #{dark-mode($border-color)};
-  --background-color: #{dark-mode($background-color)};
-  --card-background-color: #{dark-mode($card-background-color)};
-  --primary-text-color: #{dark-mode($primary-text-color)};
-  --secondary-text-color: #{dark-mode($secondary-text-color)};
-  --shadow-color: #{dark-mode($shadow-color)};
-  --inverted-shadow-color: #{dark-mode($inverted-shadow-color)};
-  --active-filter-color: #{dark-mode($active-filter-color)};
-}
-
 :root {
   --border-color: #{$border-color};
   --border: 0.07rem solid var(--border-color);
@@ -50,14 +32,6 @@
   --small-font-size: 0.9rem;
   --smallest-font-size: 0.8rem;
   --max-z-index: 65536;
-
-  &.dark {
-    @include dark-mode;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    @include dark-mode;
-  }
 }
 
 html {
