@@ -1,7 +1,7 @@
 @import "@/app/variables";
 
 .container {
-  color: white;
+  color: var(--bright-text-color);
   text-decoration: none;
   display: grid;
 
