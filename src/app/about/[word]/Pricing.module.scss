@@ -11,7 +11,7 @@
   }
 
   > * {
-    background: white;
+    background: var(--card-background-color);
     border-radius: 0.5rem;
     box-shadow: var(--box-shadow);
     display: flex;

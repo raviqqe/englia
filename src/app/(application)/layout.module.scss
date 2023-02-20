@@ -1,7 +1,7 @@
 @import "@/app/variables";
 
 .container {
-  background: white;
+  background: var(--card-background-color);
   display: flex;
   flex: 1;
   box-sizing: border-box;

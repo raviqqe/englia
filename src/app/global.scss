@@ -13,6 +13,7 @@
   --box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 20%);
   --small-box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 10%);
   --background-color: #{$background-color};
+  --card-background-color: #{$card-background-color};
   --primary-color: #{$primary-color};
   --dangerous-color: #{$dangerous-color};
   --accent-color: #{$accent-color};
@@ -36,6 +37,7 @@
   &.dark {
     --border-color: #{darken($border-color)};
     --background-color: #{darken($background-color)};
+    --card-background-color: #{darken($card-background-color)};
     --primary-text-color: #{darken($primary-text-color)};
     --secondary-text-color: #{darken($secondary-text-color)};
     --inverted-text-color: #{darken($inverted-text-color)};

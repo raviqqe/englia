@@ -12,7 +12,7 @@
 
     content: "";
     pointer-events: none;
-    background: white;
+    background: var(--card-background-color);
     opacity: 0;
     position: absolute;
     top: calc(0px - var(--lighting-size));

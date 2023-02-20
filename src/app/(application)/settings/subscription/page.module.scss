@@ -5,7 +5,7 @@
   flex: 1;
   overflow: scroll;
   padding: var(--page-padding);
-  background: white;
+  background: var(--card-background-color);
   border-radius: 1rem;
   max-width: min(64rem, var(--modal-width));
 }

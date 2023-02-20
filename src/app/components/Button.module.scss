@@ -14,7 +14,7 @@
 
 .secondary {
   color: var(--secondary-text-color);
-  background: white;
+  background: var(--card-background-color);
   border-color: var(--secondary-interactive-color);
   box-shadow: var(--small-box-shadow);
 }
