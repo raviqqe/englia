@@ -17,3 +17,7 @@
     }
   }
 }
+
+.dark {
+  composes: darkMode from "../common.module.scss";
+}

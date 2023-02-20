@@ -1,18 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocalStorage, useMedia } from "react-use";
 
 export const useDarkMode = (): [boolean, (on: boolean) => void] => {
-  const [darkMode, setDarkMode] = useLocalStorage<boolean | null>(
-    "dark-mode",
-    null
-  );
-  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)", false);
+  const [darkMode, setDarkMode] = useState<boolean | null>(null);
+  const [persistedDarkMode, setPersistedDarkMode] = useLocalStorage<
+    boolean | null
+  >("dark-mode", null);
+  const prefersDark = useMedia("(prefers-color-scheme: dark)", false);
 
   useEffect(() => {
-    if (typeof darkMode !== "boolean") {
-      setDarkMode(prefersDarkMode);
-    }
-  }, [darkMode, prefersDarkMode]);
+    setDarkMode(persistedDarkMode ?? darkMode ?? prefersDark);
+  }, [darkMode, persistedDarkMode, prefersDark]);
 
-  return [darkMode ?? false, setDarkMode];
+  return [darkMode ?? false, setPersistedDarkMode];
 };
