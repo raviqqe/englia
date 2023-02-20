@@ -16,7 +16,7 @@
   --thin-border: 0.04rem solid var(--border-color);
   --border-radius: 0.2rem;
   --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
-  --small-box-shadow: 0 0.1rem 0.3rem var(--shadow-color);
+  --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
   --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
   --page-width: 72rem;
   --page-padding: 2.5rem 2rem;
@@ -33,6 +33,7 @@
 .lightTheme {
   --border-color: #{$border-color};
   --shadow-color: #{$shadow-color};
+  --small-shadow-color: #{$small-shadow-color};
   --inverted-shadow-color: #{$inverted-shadow-color};
   --background-color: #{$background-color};
   --card-background-color: #{$card-background-color};
@@ -42,6 +43,7 @@
   --active-filter-color: #{$active-filter-color};
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
+  --interactive-text-color: #{$interactive-text-color};
   --inverted-text-color: #{$inverted-text-color};
   --secondary-interactive-color: #{$secondary-interactive-color};
 
@@ -51,12 +53,14 @@
 .darkTheme {
   @extend .lightTheme;
 
+  --primary-color: #{color.adjust($primary-color, $lightness: -10%)};
+  --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
   --border-color: #{dark-mode-color($border-color)};
   --background-color: #{dark-mode-color($background-color)};
   --card-background-color: #{dark-mode-color($card-background-color)};
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
-  --active-filter-color: #{dark-mode-color($active-filter-color)};
+  --interactive-text-color: #{dark-mode-color($interactive-text-color)};
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 
   @include common-theme;
