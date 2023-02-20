@@ -9,9 +9,6 @@
 }
 
 @mixin dark-mode {
-  --primary-color: #{dark-mode($primary-color, -15%)};
-  --dangerous-color: #{dark-mode($dangerous-color, -15%)};
-  --accent-color: #{dark-mode($accent-color, 10%)};
   --border-color: #{dark-mode($border-color)};
   --background-color: #{dark-mode($background-color)};
   --card-background-color: #{dark-mode($card-background-color)};
