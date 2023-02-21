@@ -157,7 +157,7 @@ const parseAttributes = (range: IRange): IRange[] =>
     range,
     (node) =>
       node.type === ElementType.Text &&
-      ["(", ","].some((character) => node.data.includes(character)) &&
+      ["(", ",", ")"].some((character) => node.data.trim() === character) &&
       node.next &&
       hasTag(node.next, "i")
   );
