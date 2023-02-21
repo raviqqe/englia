@@ -1,6 +1,6 @@
+import { join } from "path";
 import { App } from "firebase-admin/app";
 import { getStorage, Storage } from "firebase-admin/storage";
-import { join } from "path";
 import { ICache } from "../cache";
 
 export class FirebaseStorageCache<T> implements ICache<T> {
@@ -19,7 +19,7 @@ export class FirebaseStorageCache<T> implements ICache<T> {
 
     const [buffer] = await file.download();
 
-    return JSON.parse(buffer.toString());
+    return JSON.parse(buffer.toString()) as T;
   }
 
   public async set(id: string, data: T): Promise<void> {
