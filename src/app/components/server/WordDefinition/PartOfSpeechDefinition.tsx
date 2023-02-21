@@ -14,7 +14,7 @@ interface IProps {
 }
 
 export const PartOfSpeechDefinition = ({
-  definition: { description, examples },
+  definition: { description, examples, subDefinitions },
 }: IProps): JSX.Element => {
   const [examplesShown, toggle] = useToggle(false);
   const { subscribed } = useSettings();
@@ -30,6 +30,15 @@ export const PartOfSpeechDefinition = ({
           <li key={example}>{example}</li>
         ))}
       </ul>
+      {subDefinitions.length > 0 && (
+        <ol>
+          {subDefinitions.map((definition) => (
+            <li key={definition.description}>
+              <PartOfSpeechDefinition definition={definition} />
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 };
