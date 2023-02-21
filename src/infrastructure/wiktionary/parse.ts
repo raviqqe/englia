@@ -157,7 +157,8 @@ const parseAttributes = (range: IRange): IRange[] =>
     const text = domutils.textContent(node).trim();
 
     return (
-      ["(", ",", ")"].includes(text) && node.next && hasTag(node.next, "i")
+      (["(", ","].includes(text) && node.next && hasTag(node.next, "i")) ||
+      text === ")"
     );
   });
 
