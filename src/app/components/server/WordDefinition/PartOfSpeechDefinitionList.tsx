@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 import styles from "./PartOfSpeechDefinitionList.module.scss";
 import { IPartOfSpeechDefinition } from "@/domain";

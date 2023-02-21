@@ -4,6 +4,7 @@ import classNames from "classnames/bind";
 import { useToggle } from "react-use";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
+// eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { useSettings } from "@/app/hooks";
 import { IPartOfSpeechDefinition } from "@/domain";
