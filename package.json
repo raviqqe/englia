@@ -10,7 +10,7 @@
     "build:svg": "src/scripts/build_svg.sh",
     "build:word-suggestion": "tsx src/scripts/build-fuse-index.ts",
     "build:png": "src/scripts/build_png.sh",
-    "build:wiktionary-fixture": "src/scripts/build-wiktionary-fixture.ts",
+    "build:wiktionary-fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
