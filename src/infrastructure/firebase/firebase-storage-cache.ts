@@ -1,5 +1,6 @@
 import { App } from "firebase-admin/app";
 import { getStorage, Storage } from "firebase-admin/storage";
+import { join } from "path";
 import { ICache } from "../cache";
 
 const versionField = "cache_version";
@@ -9,7 +10,7 @@ export class FirebaseStorageCache<T> implements ICache<T> {
 
   constructor(
     app: App,
-    private readonly bucketName: string,
+    private readonly directoryName: string,
     private readonly version: number
   ) {
     this.storage = getStorage(app);
@@ -38,7 +39,9 @@ export class FirebaseStorageCache<T> implements ICache<T> {
   }
 
   private getFile(id: string) {
-    return this.storage.bucket(this.bucketName).file(this.convertId(id));
+    return this.storage
+      .bucket()
+      .file(join(this.directoryName, this.convertId(id)));
   }
 
   private convertId(id: string): string {
