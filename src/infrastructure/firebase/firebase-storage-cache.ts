@@ -16,7 +16,13 @@ export class FirebaseStorageCache implements ICache<string> {
   }
 
   public async get(id: string): Promise<string | null> {
-    const response = await this.getFile(id).download();
+    const file = this.getFile(id);
+
+    if (!(await file.exists())[0]) {
+      return null;
+    }
+
+    const response = await file.download();
 
     return response.toString();
   }
