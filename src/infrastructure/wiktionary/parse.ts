@@ -110,9 +110,7 @@ const parseEtymology = (
       parsePartsOfSpeech(range).map((range) => {
         const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
-        const definitions = parseDefinitions(range).flatMap((node) =>
-          getDefinition(node)
-        );
+        const definitions = parseDefinitions(range).flatMap(getDefinition);
 
         return word && partOfSpeech && definitions.length
           ? {
