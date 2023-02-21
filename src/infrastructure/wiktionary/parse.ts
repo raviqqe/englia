@@ -255,6 +255,14 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
 
   node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ol"));
 
+  if (!node) {
+    return [];
+  }
+
+  return parseSubDefinitions(node);
+};
+
+const parseSubDefinitions = (node: ChildNode): ChildNode[] => {
   return isElement(node)
     ? node.children.filter((node) => hasTag(node, "li"))
     : [];
@@ -271,9 +279,7 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
   );
 
   if (element && isElement(element) && element.firstChild) {
-    return parseDefinitions({ end: null, start: element.firstChild }).flatMap(
-      getDefinition
-    );
+    return parseSubDefinitions(element).flatMap(getDefinition);
   }
 
   const examples = getExamples(node);
