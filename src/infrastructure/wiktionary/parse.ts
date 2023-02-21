@@ -262,11 +262,8 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
   return parseSubDefinitions(node);
 };
 
-const parseSubDefinitions = (node: ChildNode): ChildNode[] => {
-  return isElement(node)
-    ? node.children.filter((node) => hasTag(node, "li"))
-    : [];
-};
+const parseSubDefinitions = (node: ChildNode): ChildNode[] =>
+  isElement(node) ? node.children.filter((node) => hasTag(node, "li")) : [];
 
 // Definitions can be nested.
 const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {

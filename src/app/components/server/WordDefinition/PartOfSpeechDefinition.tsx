@@ -4,6 +4,7 @@ import classNames from "classnames/bind";
 import { useToggle } from "react-use";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { useSettings } from "@/app/hooks";
 import { IPartOfSpeechDefinition } from "@/domain";
 
@@ -25,20 +26,14 @@ export const PartOfSpeechDefinition = ({
       {subscribed && examples.length > 0 && (
         <ExamplesButton on={examplesShown} onClick={toggle} />
       )}
-      <ul className={classes("examples", { shown: examplesShown })}>
-        {examples.map((example) => (
-          <li key={example}>{example}</li>
-        ))}
-      </ul>
-      {subDefinitions.length > 0 && (
-        <ol>
-          {subDefinitions.map((definition) => (
-            <li key={definition.description}>
-              <PartOfSpeechDefinition definition={definition} />
-            </li>
+      {examples.length > 0 && (
+        <ul className={classes("examples", { shown: examplesShown })}>
+          {examples.map((example) => (
+            <li key={example}>{example}</li>
           ))}
-        </ol>
+        </ul>
       )}
+      <PartOfSpeechDefinitionList definitions={subDefinitions} />
     </div>
   );
 };
