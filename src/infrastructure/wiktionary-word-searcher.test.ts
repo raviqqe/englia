@@ -1,9 +1,12 @@
 import { expect, it } from "vitest";
 import { GotJsonHttpClient } from "./http";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "./wiktionary-word-searcher";
 
 const timeout = 10000;
-const searcher = new WiktionaryWordSearcher(new GotJsonHttpClient());
+const searcher = new WiktionaryWordSearcher(
+  new WiktionaryPageFetcher(new GotJsonHttpClient())
+);
 
 it(
   "searches a word",
