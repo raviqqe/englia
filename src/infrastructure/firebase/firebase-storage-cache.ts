@@ -4,7 +4,7 @@ import { ICache } from "../cache";
 
 const versionField = "cache_version";
 
-export class FirebaseStorageCache implements ICache<string> {
+export class FirebaseStorageCache<T> implements ICache<T> {
   private readonly storage: Storage;
 
   constructor(
@@ -15,7 +15,7 @@ export class FirebaseStorageCache implements ICache<string> {
     this.storage = getStorage(app);
   }
 
-  public async get(id: string): Promise<string | null> {
+  public async get(id: string): Promise<T | null> {
     const file = this.getFile(id);
 
     if (
@@ -27,13 +27,13 @@ export class FirebaseStorageCache implements ICache<string> {
 
     const [buffer] = await file.download();
 
-    return buffer.toString();
+    return JSON.parse(buffer.toString());
   }
 
-  public async set(id: string, data: string): Promise<void> {
+  public async set(id: string, data: T): Promise<void> {
     const file = this.getFile(id);
 
-    await file.save(data);
+    await file.save(JSON.stringify(data));
     await file.setMetadata({ [versionField]: this.version });
   }
 
