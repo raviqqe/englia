@@ -2,7 +2,7 @@ import { App } from "firebase-admin/app";
 import { getStorage, Storage } from "firebase-admin/storage";
 import { ICache } from "../cache";
 
-const versionLabel = "cache_version";
+const versionField = "cache_version";
 
 export class FirebaseStorageCache implements ICache<string> {
   private readonly storage: Storage;
@@ -18,20 +18,23 @@ export class FirebaseStorageCache implements ICache<string> {
   public async get(id: string): Promise<string | null> {
     const file = this.getFile(id);
 
-    if (!(await file.exists())[0]) {
+    if (
+      !(await file.exists())[0] ||
+      (await file.getMetadata())[0][versionField] !== this.version
+    ) {
       return null;
     }
 
-    const response = await file.download();
+    const [buffer] = await file.download();
 
-    return response.toString();
+    return buffer.toString();
   }
 
   public async set(id: string, data: string): Promise<void> {
     const file = this.getFile(id);
 
     await file.save(data);
-    await file.setMetadata({ [versionLabel]: this.version });
+    await file.setMetadata({ [versionField]: this.version });
   }
 
   private getFile(id: string) {
