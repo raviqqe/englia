@@ -110,8 +110,8 @@ const parseEtymology = (
       parsePartsOfSpeech(range).map((range) => {
         const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
-        const definitions = compact(
-          parseDefinitions(range).map((node) => getDefinition(node))
+        const definitions = parseDefinitions(range).flatMap((node) =>
+          getDefinition(node)
         );
 
         return word && partOfSpeech && definitions.length
@@ -262,9 +262,9 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     : [];
 };
 
-const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
+const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
   if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
-    return null;
+    return [];
   }
 
   const examples = getExamples(node);
@@ -283,10 +283,10 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   );
 
   if (!description) {
-    return null;
+    return [];
   }
 
-  return { description, examples };
+  return [{ description, examples }];
 };
 
 const getExamples = (node: ChildNode): string[] => {
