@@ -23,9 +23,7 @@ export class FirebaseStorageCache<T> implements ICache<T> {
   }
 
   public async set(id: string, data: T): Promise<void> {
-    const file = this.getFile(id);
-
-    await file.save(JSON.stringify(data));
+    await this.getFile(id).save(JSON.stringify(data));
   }
 
   private getFile(id: string) {
