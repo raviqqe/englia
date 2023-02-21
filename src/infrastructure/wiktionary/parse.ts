@@ -244,7 +244,7 @@ const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('span[class="mw-headline"]', node);
 
 const parseDefinitions = (range: IRange): ChildNode[] => {
-  let node = parseUntil(
+  const node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
