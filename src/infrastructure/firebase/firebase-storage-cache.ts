@@ -17,10 +17,9 @@ export class FirebaseStorageCache implements ICache<string> {
 
   public async get(id: string): Promise<string | null> {
     const file = this.storage.bucket(this.bucketName).file(this.convertId(id));
+    const response = await file.download();
 
-    await file.get();
-
-    return file;
+    return response.toString();
   }
 
   public async set(id: string, data: string): Promise<void> {
