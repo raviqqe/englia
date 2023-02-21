@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
+import { z } from "zod";
 import { GotJsonHttpClient } from "@/infrastructure";
 import { CommandRunner } from "@/infrastructure/command-runner";
-import { z } from "zod";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 
 const fixtureDirectory = "test";

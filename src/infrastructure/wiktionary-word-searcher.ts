@@ -1,7 +1,7 @@
 import * as wiktionary from "./wiktionary";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { IWordSearcher } from "./word-searcher";
 import { IWordDefinition } from "@/domain";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 
 export class WiktionaryWordSearcher implements IWordSearcher {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
