@@ -1,9 +1,8 @@
-import { join } from "path";
 import { App } from "firebase-admin/app";
 import { getStorage, Storage } from "firebase-admin/storage";
 import { ICache } from "../cache";
 
-const versionField = "__cacheVersion";
+const versionLabel = "cache_version";
 
 export class FirebaseStorageCache implements ICache<string> {
   private readonly storage: Storage;
@@ -21,16 +20,11 @@ export class FirebaseStorageCache implements ICache<string> {
       .bucket(this.bucketName)
       .get(this.convertId(id));
 
-    const data = file.data() as (T & { [versionField]: number }) | undefined;
-
-    return data && data[versionField] === this.version ? data : null;
+    return file;
   }
 
   public async set(id: string, data: string): Promise<void> {
-    await this.storage
-      .bucket(this.bucketName)
-      .create(this.convertId(id))
-      .set({ ...data, [versionField]: this.version });
+    await this.storage.bucket(this.bucketName).create(this.convertId(id), data);
   }
 
   private convertId(id: string): string {
