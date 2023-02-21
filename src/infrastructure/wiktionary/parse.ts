@@ -253,17 +253,20 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     return [];
   }
 
-  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ol"));
+  return parseSubDefinitions({ ...range, start: node });
+};
+
+const parseSubDefinitions = (range: IRange): ChildNode[] => {
+  const node = parseUntil(range, (node) => hasTag(node, "ol"));
 
   if (!node) {
     return [];
   }
 
-  return parseSubDefinitions(node);
+  return isElement(node)
+    ? node.children.filter((node) => hasTag(node, "li"))
+    : [];
 };
-
-const parseSubDefinitions = (node: ChildNode): ChildNode[] =>
-  isElement(node) ? node.children.filter((node) => hasTag(node, "li")) : [];
 
 // Definitions can be nested.
 const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
@@ -311,11 +314,11 @@ const getSubDefinitions = (node: ChildNode): IPartOfSpeechDefinition[] => {
     return [];
   }
 
-  const element = cssSelect.selectOne("ol", node);
-
-  return element && isElement(element) && element.firstChild
-    ? compact(parseSubDefinitions(element).flatMap(getDefinition))
-    : [];
+  return compact(
+    parseSubDefinitions({ end: null, start: node.firstChild }).flatMap(
+      getDefinition
+    )
+  );
 };
 
 const getExample = (node: ChildNode): string | null => {
