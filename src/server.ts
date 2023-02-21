@@ -30,7 +30,6 @@ export * from "./server/word-suggestion";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
-const wiktionaryApiVersion = 1;
 const wordDefinitionVersion = 3;
 
 export interface IServerApplication {
@@ -76,11 +75,7 @@ export const initializeServerApplication =
               new WiktionaryPageFetcher(
                 new CachedJsonHttpClient(
                   jsonHttpClient,
-                  new FirebaseStorageCache(
-                    firebaseApp,
-                    "wiktionary",
-                    wiktionaryApiVersion
-                  )
+                  new FirebaseStorageCache(firebaseApp, "wiktionary")
                 )
               )
             ),
