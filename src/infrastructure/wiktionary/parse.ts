@@ -153,14 +153,15 @@ const getWord = (
 };
 
 const parseAttributes = (range: IRange): IRange[] =>
-  segmentRange(
-    range,
-    (node) =>
-      node.type === ElementType.Text &&
-      ["(", ",", ")"].some((character) => node.data.trim() === character) &&
+  segmentRange(range, (node) => {
+    const text = domutils.textContent(node).trim();
+
+    return (
+      ["(", ",", ")"].some((character) => text === character) &&
       node.next &&
       hasTag(node.next, "i")
-  );
+    );
+  });
 
 const getAttribute = (range: IRange): IAttribute | null => {
   let node = parseUntil(range, (node) => hasTag(node, "i"));
