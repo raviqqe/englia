@@ -9,6 +9,7 @@ import {
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
+import { FirebaseStorageCache } from "./infrastructure/firebase/firebase-storage-cache";
 import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
 import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
@@ -75,7 +76,7 @@ export const initializeServerApplication =
               new WiktionaryPageFetcher(
                 new CachedJsonHttpClient(
                   jsonHttpClient,
-                  new FirestoreCache(
+                  new FirebaseStorageCache(
                     firebaseApp,
                     "wiktionary",
                     wiktionaryApiVersion
