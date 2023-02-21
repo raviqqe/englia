@@ -27,6 +27,13 @@ English dictionary for English learners.
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
   - [Cambridge Dictionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.cambridge.org%2Fdictionary%2Fenglish%2Fapple)
 
+## Channels
+
+- [Google Search](https://search.google.com/search-console?resource_id=https://dictionary.code2d.org/)
+- [AlternativesTo](https://alternativeto.net/software/infinidict/about/)
+- [Product Hunt](https://www.producthunt.com/)
+  - Not added yet.
+
 ## Release workflow
 
 1. Go to [PWABuilder][pwa-builder].
