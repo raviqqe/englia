@@ -110,7 +110,7 @@ const parseEtymology = (
       parsePartsOfSpeech(range).map((range) => {
         const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
-        const definitions = parseDefinitions(range).flatMap(getDefinition);
+        const definitions = compact(parseDefinitions(range).map(getDefinition));
 
         return word && partOfSpeech && definitions.length
           ? {
@@ -269,22 +269,14 @@ const parseSubDefinitions = (node: ChildNode): ChildNode[] => {
 };
 
 // Definitions can be nested.
-const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
+const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
-    return [];
-  }
-
-  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
-    hasTag(node, "ol")
-  );
-
-  if (element && isElement(element) && element.firstChild) {
-    return parseSubDefinitions(element).flatMap(getDefinition);
+    return null;
   }
 
   const examples = getExamples(node);
 
-  element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
     hasAnyTag(node, ["dl", "ol", "ul"])
   );
 
@@ -298,10 +290,19 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
   );
 
   if (!description) {
-    return [];
+    return null;
   }
 
-  return [{ description, examples }];
+  element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+    hasTag(node, "ol")
+  );
+
+  const subDefinitions =
+    element && isElement(element) && element.firstChild
+      ? compact(parseSubDefinitions(element).flatMap(getDefinition))
+      : [];
+
+  return { description, examples, subDefinitions };
 };
 
 const getExamples = (node: ChildNode): string[] => {
