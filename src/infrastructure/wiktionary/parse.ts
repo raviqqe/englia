@@ -260,6 +260,7 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     : [];
 };
 
+// Definitions can be nested.
 const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
   if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
     return [];
