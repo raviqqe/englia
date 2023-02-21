@@ -26,7 +26,6 @@ export class FirebaseStorageCache<T> implements ICache<T> {
     const file = this.getFile(id);
 
     await file.save(JSON.stringify(data));
-    await file.setMetadata({ [versionField]: this.version });
   }
 
   private getFile(id: string) {
