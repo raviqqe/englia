@@ -49,7 +49,29 @@ exports[`searches a word 1`] = `
                 "A peasant blouse that showed the tops of those lovely little apples.",
                 "Contrary to Henricus Martellus, Behaim included the tropics [on his globe...]. Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
               ],
-              "subDefinitions": [],
+              "subDefinitions": [
+                {
+                  "description": "(baseball, slang, obsolete) The ball in baseball.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "description": "(informal) When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "description": "The Adam's apple.",
+                  "examples": [
+                    "The sweat of fear and exertion was streaming down his face and chest, and his breath came in short, tearing, hard-drawn gasps and gulps, while the apple in his throat leaped up and down ceaselessly […]",
+                    "Elsie went away with her parents to Belgium and the convent-school on the twelfth, and as they left The Firs in the battered station cab surrounded by boxes and trunks, Willie could not speak. The apple in his throat rose and remained there […]",
+                    "The apple in his neck was hitting against his collar every time he drew breath and he tore at his collar nervously.",
+                    "The apple in his neck bobbles as he gulps. “You've got to be kidding.” “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars.\\"",
+                    "If the Hound had not been moving, the knife might have cored the apple of his throat; instead it only grazed his ribs, and wound up quivering in the wall near the door. He laughed then, a laugh as cold and hollow as if it had come from the bottom of a deep well.",
+                  ],
+                  "subDefinitions": [],
+                },
+              ],
             },
             {
               "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
