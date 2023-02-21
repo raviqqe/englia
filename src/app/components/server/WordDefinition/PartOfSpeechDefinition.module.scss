@@ -1,8 +1,13 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .examples {
   display: none;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: 0.5rem;
   padding-left: 1.5rem;
   list-style-type: disc;
 

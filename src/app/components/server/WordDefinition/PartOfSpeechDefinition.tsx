@@ -22,11 +22,13 @@ export const PartOfSpeechDefinition = ({
   const { subscribed } = useSettings();
 
   return (
-    <div>
-      {description}{" "}
-      {subscribed && examples.length > 0 && (
-        <ExamplesButton on={examplesShown} onClick={toggle} />
-      )}
+    <div className={styles.container}>
+      <div>
+        {description}{" "}
+        {subscribed && examples.length > 0 && (
+          <ExamplesButton on={examplesShown} onClick={toggle} />
+        )}
+      </div>
       {examples.length > 0 && (
         <ul className={classes("examples", { shown: examplesShown })}>
           {examples.map((example) => (
