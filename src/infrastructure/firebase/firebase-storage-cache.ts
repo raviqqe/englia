@@ -3,26 +3,17 @@ import { getStorage, Storage } from "firebase-admin/storage";
 import { join } from "path";
 import { ICache } from "../cache";
 
-const versionField = "cache_version";
-
 export class FirebaseStorageCache<T> implements ICache<T> {
   private readonly storage: Storage;
 
-  constructor(
-    app: App,
-    private readonly directoryName: string,
-    private readonly version: number
-  ) {
+  constructor(app: App, private readonly directoryName: string) {
     this.storage = getStorage(app);
   }
 
   public async get(id: string): Promise<T | null> {
     const file = this.getFile(id);
 
-    if (
-      !(await file.exists())[0] ||
-      (await file.getMetadata())[0][versionField] !== this.version
-    ) {
+    if (!(await file.exists())[0]) {
       return null;
     }
 
