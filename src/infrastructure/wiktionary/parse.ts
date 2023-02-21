@@ -266,9 +266,19 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition[] => {
     return [];
   }
 
+  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+    hasTag(node, "ol")
+  );
+
+  if (element && isElement(element) && element.firstChild) {
+    return parseDefinitions({ end: null, start: element.firstChild }).flatMap(
+      getDefinition
+    );
+  }
+
   const examples = getExamples(node);
 
-  let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
+  element = parseUntil({ end: null, start: node.firstChild }, (node) =>
     hasAnyTag(node, ["dl", "ol", "ul"])
   );
 
