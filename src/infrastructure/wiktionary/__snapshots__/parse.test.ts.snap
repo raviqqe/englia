@@ -865,7 +865,55 @@ exports[`parses a page of go 1`] = `
 }
 `;
 
-exports[`parses a page of hiking 1`] = `null`;
+exports[`parses a page of hiking 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "present participle of hike",
+              "examples": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+        {
+          "attributes": [
+            {
+              "name": "usually uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "hikings",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "Walking in the countryside for pleasure or sport.",
+              "examples": [
+                "Consulting the data provided by ARPS to the county, the county discovers that ARPS has erroneously stated that the parking area too was on solid ground when in fact the earth was ill suited to anything other than hikings.",
+              ],
+            },
+            {
+              "description": "The act by which something is hiked, or raised sharply.",
+              "examples": [
+                "Like in previous years, Government policies with regard to restraining price hikings have been dealing with curtailing credit supplies and bank liquidities […]",
+              ],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/ˈhaɪkɪŋ/",
+      "word": "hiking",
+    },
+  ],
+}
+`;
 
 exports[`parses a page of possess 1`] = `
 {
@@ -1095,9 +1143,73 @@ exports[`parses a page of read 1`] = `
 }
 `;
 
-exports[`parses a page of rectangular 1`] = `null`;
+exports[`parses a page of rectangular 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "not generally comparable",
+              "value": null,
+            },
+            {
+              "name": "comparative",
+              "value": "more rectangular",
+            },
+            {
+              "name": "superlative",
+              "value": "most rectangular",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "Having a shape like a rectangle.",
+              "examples": [],
+            },
+            {
+              "description": "Having axes that meet each other with right angles.",
+              "examples": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+      ],
+      "pronunciation": "/ɹɛkˈtæŋɡjəlɚ/",
+      "word": "rectangular",
+    },
+  ],
+}
+`;
 
-exports[`parses a page of savannah 1`] = `null`;
+exports[`parses a page of savannah 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "savannahs",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "Alternative spelling of savanna",
+              "examples": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": null,
+      "word": "savannah",
+    },
+  ],
+}
+`;
 
 exports[`parses a page of sound 1`] = `
 {
