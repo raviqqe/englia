@@ -1,6 +1,6 @@
 import { AttributeList } from "./AttributeList";
 import styles from "./PartOfSpeech.module.scss";
-import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { IPartOfSpeech } from "@/domain";
 
 interface IProps {
@@ -15,12 +15,6 @@ export const PartOfSpeech = ({
       <h2 className={styles.title}>{partOfSpeech}</h2>
       <AttributeList attributes={attributes} />
     </div>
-    <ol className={styles.definitions}>
-      {definitions.map((definition) => (
-        <li key={definition.description}>
-          <PartOfSpeechDefinition definition={definition} />
-        </li>
-      ))}
-    </ol>
+    <PartOfSpeechDefinitionList definitions={definitions} />
   </div>
 );

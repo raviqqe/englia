@@ -20,6 +20,7 @@ exports[`searches a word 1`] = `
                 "I have so often heard Mr. Woodhouse recommend a baked apple. I believe it is the only way that Mr. Woodhouse thinks the fruit thoroughly wholesome. We have apple dumplings, however, very often. Patty makes an excellent apple-dumpling.",
                 "Close by and under cover, I watched the juicing process. Apples were washed, then tipped, stalks and all, into the crusher and reduced to pulp.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc.",
@@ -36,6 +37,7 @@ exports[`searches a word 1`] = `
                 "The cross-bill will have seeds from the apple, or cone of the fir—the green-finch, seeds from the uplands, or door of barn, or rick-yard.",
                 "The \\"apple\\" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
@@ -47,6 +49,29 @@ exports[`searches a word 1`] = `
                 "A peasant blouse that showed the tops of those lovely little apples.",
                 "Contrary to Henricus Martellus, Behaim included the tropics [on his globe...]. Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
               ],
+              "subDefinitions": [
+                {
+                  "description": "(baseball, slang, obsolete) The ball in baseball.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "description": "(informal) When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "description": "The Adam's apple.",
+                  "examples": [
+                    "The sweat of fear and exertion was streaming down his face and chest, and his breath came in short, tearing, hard-drawn gasps and gulps, while the apple in his throat leaped up and down ceaselessly […]",
+                    "Elsie went away with her parents to Belgium and the convent-school on the twelfth, and as they left The Firs in the battered station cab surrounded by boxes and trunks, Willie could not speak. The apple in his throat rose and remained there […]",
+                    "The apple in his neck was hitting against his collar every time he drew breath and he tore at his collar nervously.",
+                    "The apple in his neck bobbles as he gulps. “You've got to be kidding.” “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars.\\"",
+                    "If the Hound had not been moving, the knife might have cored the apple of his throat; instead it only grazed his ribs, and wound up quivering in the wall near the door. He laughed then, a laugh as cold and hollow as if it had come from the bottom of a deep well.",
+                  ],
+                  "subDefinitions": [],
+                },
+              ],
             },
             {
               "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
@@ -55,6 +80,7 @@ exports[`searches a word 1`] = `
                 "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
                 "Woman ate the apple, and discovered sex, and lost all shame, and lift up her fig—leaf, and she must suffer the pains of hell. Monthly.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree.",
@@ -64,14 +90,17 @@ exports[`searches a word 1`] = `
                 "Used to be apple orchards, used to be the river and irrigation ditches that watered the apples, used to be mining towns.",
                 "Other fruit trees, like apples, need well-drained soil.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "The wood of the apple tree.",
               "examples": [],
+              "subDefinitions": [],
             },
             {
               "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
               "examples": [],
+              "subDefinitions": [],
             },
             {
               "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
@@ -79,16 +108,19 @@ exports[`searches a word 1`] = `
                 "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
                 "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "(ice hockey, slang) An assist.",
               "examples": [],
+              "subDefinitions": [],
             },
             {
               "description": "(slang) A CB radio enthusiast.",
               "examples": [
                 "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
               ],
+              "subDefinitions": [],
             },
           ],
           "partOfSpeech": "noun",
@@ -117,6 +149,7 @@ exports[`searches a word 1`] = `
                 "A large smile appled his full cheeks as the four sprytes eagerly served themselves from the seeds and thinly sliced fruits.",
                 "She smiled, and her cheeks appled up and her teeth were big and flat and her mouth was wide and spacious like an open invitation.",
               ],
+              "subDefinitions": [],
             },
             {
               "description": "(obsolete) To form buds, bulbs, or fruit.",
@@ -126,6 +159,7 @@ exports[`searches a word 1`] = `
                 "The cabbage turnep is of two kinds; one apples above ground, and the other in it.",
                 "Other cultivators, however, advise \\"that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
               ],
+              "subDefinitions": [],
             },
           ],
           "partOfSpeech": "verb",

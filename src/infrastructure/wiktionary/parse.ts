@@ -110,9 +110,7 @@ const parseEtymology = (
       parsePartsOfSpeech(range).map((range) => {
         const word = getWord(range);
         const partOfSpeech = getPartOfSpeech(range);
-        const definitions = compact(
-          parseDefinitions(range).map((node) => getDefinition(node))
-        );
+        const definitions = compact(parseDefinitions(range).map(getDefinition));
 
         return word && partOfSpeech && definitions.length
           ? {
@@ -246,7 +244,7 @@ const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('span[class="mw-headline"]', node);
 
 const parseDefinitions = (range: IRange): ChildNode[] => {
-  let node = parseUntil(
+  const node = parseUntil(
     range,
     (node) => hasTag(node, "p") && getWordNode(node)
   );
@@ -255,19 +253,29 @@ const parseDefinitions = (range: IRange): ChildNode[] => {
     return [];
   }
 
-  node = parseUntil({ ...range, start: node }, (node) => hasTag(node, "ol"));
+  return parseSubDefinitions({ ...range, start: node });
+};
+
+const parseSubDefinitions = (range: IRange): ChildNode[] => {
+  const node = parseUntil(range, (node) => hasTag(node, "ol"));
+
+  if (!node) {
+    return [];
+  }
 
   return isElement(node)
     ? node.children.filter((node) => hasTag(node, "li"))
     : [];
 };
 
+// Definitions can be nested.
 const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
   if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
     return null;
   }
 
   const examples = getExamples(node);
+  const subDefinitions = getSubDefinitions(node);
 
   let element = parseUntil({ end: null, start: node.firstChild }, (node) =>
     hasAnyTag(node, ["dl", "ol", "ul"])
@@ -286,7 +294,7 @@ const getDefinition = (node: ChildNode): IPartOfSpeechDefinition | null => {
     return null;
   }
 
-  return { description, examples };
+  return { description, examples, subDefinitions };
 };
 
 const getExamples = (node: ChildNode): string[] => {
@@ -299,6 +307,18 @@ const getExamples = (node: ChildNode): string[] => {
   );
 
   return isElement(element) ? compact(element.children.map(getExample)) : [];
+};
+
+const getSubDefinitions = (node: ChildNode): IPartOfSpeechDefinition[] => {
+  if (!isElement(node) || !hasTag(node, "li") || !node.firstChild) {
+    return [];
+  }
+
+  return compact(
+    parseSubDefinitions({ end: null, start: node.firstChild }).flatMap(
+      getDefinition
+    )
+  );
 };
 
 const getExample = (node: ChildNode): string | null => {
