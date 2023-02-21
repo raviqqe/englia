@@ -16,15 +16,19 @@ export class FirebaseStorageCache implements ICache<string> {
   }
 
   public async get(id: string): Promise<string | null> {
-    const file = await this.storage
-      .bucket(this.bucketName)
-      .get(this.convertId(id));
+    const file = this.storage.bucket(this.bucketName).file(this.convertId(id));
+
+    await file.get();
 
     return file;
   }
 
   public async set(id: string, data: string): Promise<void> {
-    await this.storage.bucket(this.bucketName).create(this.convertId(id), data);
+    await this.storage.bucket(this.bucketName).create(this.convertId(id));
+  }
+
+  private getFile(id: string): File {
+    return this.storage.bucket(this.bucketName).file(this.convertId(id));
   }
 
   private convertId(id: string): string {
