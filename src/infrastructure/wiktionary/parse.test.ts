@@ -3,7 +3,18 @@ import { resolve } from "path";
 import { it, expect } from "vitest";
 import { parse } from "./parse";
 
-for (const page of ["apple", "fire", "read", "sound"]) {
+for (const page of [
+  "apple",
+  "email",
+  "fire",
+  "go",
+  "hiking",
+  "read",
+  "possess",
+  "rectangular",
+  "savannah",
+  "sound",
+]) {
   it(`parses a page of ${page}`, async () => {
     expect(
       parse(

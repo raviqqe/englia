@@ -41,7 +41,17 @@ export const parse = (html: string): IWordDefinition | null => {
     )
   );
 
-  return etymologies.length ? { etymologies } : null;
+  if (etymologies.length) {
+    return { etymologies };
+  }
+
+  const etymology = parseEtymology(range, defaultPronunciation);
+
+  if (etymology) {
+    return { etymologies: [etymology] };
+  }
+
+  return null;
 };
 
 const parseLanguages = (range: IRange): Record<string, IRange> => {

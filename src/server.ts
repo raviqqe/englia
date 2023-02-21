@@ -19,6 +19,7 @@ import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer"
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { ISubscriptionRepository } from "./infrastructure/subscription-repository";
 import { IUserRepository } from "./infrastructure/user-repository";
+import { WiktionaryPageFetcher } from "./infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
 import { IWordSearcher } from "./infrastructure/word-searcher";
 import { initializeWordSuggester } from "./server";
@@ -71,12 +72,14 @@ export const initializeServerApplication =
         [
           new CachedWordSearcher(
             new WiktionaryWordSearcher(
-              new CachedJsonHttpClient(
-                jsonHttpClient,
-                new FirestoreCache(
-                  firebaseApp,
-                  "wiktionary",
-                  wiktionaryApiVersion
+              new WiktionaryPageFetcher(
+                new CachedJsonHttpClient(
+                  jsonHttpClient,
+                  new FirestoreCache(
+                    firebaseApp,
+                    "wiktionary",
+                    wiktionaryApiVersion
+                  )
                 )
               )
             ),
