@@ -24,10 +24,10 @@ export class FirebaseStorageCache implements ICache<string> {
   }
 
   public async set(id: string, data: string): Promise<void> {
-    await this.storage.bucket(this.bucketName).create(this.convertId(id));
+    await this.getFile(id).save(data);
   }
 
-  private getFile(id: string): File {
+  private getFile(id: string) {
     return this.storage.bucket(this.bucketName).file(this.convertId(id));
   }
 
