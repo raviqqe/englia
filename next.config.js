@@ -53,8 +53,4 @@ const nextConfig = {
   },
 };
 
-module.exports = withSentryConfig(
-  withPwa(nextConfig),
-  { silent: true },
-  { hideSourceMaps: true }
-);
+module.exports = withPwa(nextConfig);
