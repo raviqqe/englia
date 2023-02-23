@@ -9,7 +9,7 @@ import {
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
 import { IEtymology, IWordDefinition } from "@/domain";
-import { parseDocument } from "htmlparser2";
+import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode } from "domhandler";
 
 export const parse = (html: string): IWordDefinition | null => {
@@ -33,7 +33,17 @@ const language = (): Parser<ChildNode, IEtymology[]> =>
     ([, etymologies]) => etymologies
   );
 
-const etymology = (): Parser<ChildNode, IEtymology> => sequence(any());
+const etymology = (): Parser<ChildNode, IEtymology> =>
+  map(
+    sequence(etymologyHeadline, many(not(etymologyHeadline))),
+    () => undefined as unknown as IEtymology
+  );
+
+const etymologyHeadline = (): Parser<ChildNode, ChildNode> =>
+  token(
+    (node: ChildNode) =>
+      hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
+  );
 
 const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {
