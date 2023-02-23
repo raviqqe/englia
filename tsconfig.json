@@ -2,10 +2,11 @@
   "extends": "@raviqqe/react-tsconfig/tsconfig.json",
   "compilerOptions": {
     "baseUrl": ".",
-    "isolatedModules": true,
     "jsx": "preserve",
+    "outDir": "dist",
     "paths": { "@/*": ["./src/*"] },
-    "plugins": [{ "name": "next" }]
+    "plugins": [{ "name": "next" }],
+    "rootDir": "."
   },
   "include": [".next/types/**/*.ts", "next-env.d.ts", "src"],
   "exclude": ["node_modules"]
