@@ -1,4 +1,3 @@
-const { withSentryConfig } = require("@sentry/nextjs");
 const withPwa = require("next-pwa")({ dest: "public" });
 
 const contentSecurityPolicy = `
@@ -53,4 +52,5 @@ const nextConfig = {
   },
 };
 
+// TODO Use @sentry/nextjs.
 module.exports = withPwa(nextConfig);
