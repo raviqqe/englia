@@ -1,5 +1,4 @@
 const { withSentryConfig } = require("@sentry/nextjs");
-const withPwa = require("next-pwa")({ dest: "public" });
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
@@ -54,7 +53,7 @@ const nextConfig = {
 };
 
 module.exports = withSentryConfig(
-  withPwa(nextConfig),
+  nextConfig,
   { silent: true },
   { hideSourceMaps: true }
 );
