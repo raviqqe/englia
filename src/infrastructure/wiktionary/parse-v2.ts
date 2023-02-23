@@ -19,9 +19,16 @@ interface ILanguage {
   etymologies: IEtymology[];
 }
 
+const englishId = "English";
+
 export const parse = (html: string): IWordDefinition | null => {
-  const node = parseDocument(html).firstChild;
-  page()(iterableIterator(iterateNodes(node)));
+  const language = page()(
+    iterableIterator(iterateNodes(parseDocument(html).firstChild))
+  ).find(({ id }) => id === englishId);
+
+  if (language) {
+    return { etymologies: language.etymologies };
+  }
 
   return null;
 };
@@ -54,7 +61,7 @@ const languageHead = () =>
 const etymology = (): Parser<ChildNode, IEtymology> =>
   map(
     sequence(etymologyHead, many(not(choice(languageHead, etymologyHead)))),
-    ([, nodes]) => undefined as unknown as IEtymology
+    () => ({} as unknown as IEtymology)
   );
 
 const etymologyHead = (): Parser<ChildNode, ChildNode> =>
