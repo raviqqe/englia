@@ -68,7 +68,10 @@ const languageHead = () =>
 
 const etymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    sequence(etymologyHead, many(not(choice(languageHead, etymologyHead)))),
+    sequence(
+      etymologyHead(),
+      many(not(choice(languageHead(), etymologyHead())))
+    ),
     () => ({} as unknown as IEtymology)
   );
 
