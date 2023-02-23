@@ -1,16 +1,23 @@
+import * as domutils from "domutils";
 import {
-  any,
   iterableIterator,
   map,
   many,
   Parser,
   sequence,
   token,
+  not,
+  choice,
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
 import { IEtymology, IWordDefinition } from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
-import { ChildNode } from "domhandler";
+import { ChildNode, Element } from "domhandler";
+
+interface ILanguage {
+  id: string;
+  etymologies: IEtymology[];
+}
 
 export const parse = (html: string): IWordDefinition | null => {
   const node = parseDocument(html).firstChild;
@@ -19,27 +26,38 @@ export const parse = (html: string): IWordDefinition | null => {
   return null;
 };
 
-const page = (): Parser<ChildNode, IEtymology[][]> => many(language());
+const page = (): Parser<ChildNode, ILanguage[]> => many(language());
 
-const language = (): Parser<ChildNode, IEtymology[]> =>
-  map(
-    sequence<ChildNode, [ChildNode, IEtymology[]]>(
-      token(
-        (node: ChildNode) =>
-          hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
-      ),
-      many(etymology())
-    ),
-    ([, etymologies]) => etymologies
+const language = (): Parser<ChildNode, ILanguage> =>
+  map(sequence(languageHead(), many(etymology())), ([node, etymologies]) => {
+    const span = cssSelect.selectOne("span[id]", node);
+
+    if (!span || !isElement(span)) {
+      throw new Error("Failed to parse language");
+    }
+
+    const id = domutils.getAttributeValue(span, "id");
+
+    if (!id) {
+      throw new Error("Failed to parse language ID");
+    }
+
+    return { id, etymologies };
+  });
+
+const languageHead = () =>
+  token(
+    (node: ChildNode) =>
+      hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
   );
 
 const etymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    sequence(etymologyHeadline, many(not(etymologyHeadline))),
-    () => undefined as unknown as IEtymology
+    sequence(etymologyHead, many(not(choice(languageHead, etymologyHead)))),
+    ([, nodes]) => undefined as unknown as IEtymology
   );
 
-const etymologyHeadline = (): Parser<ChildNode, ChildNode> =>
+const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   token(
     (node: ChildNode) =>
       hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
