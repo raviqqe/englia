@@ -23,9 +23,15 @@ interface ILanguage {
 const englishId = "English";
 
 export const parse = (html: string): IWordDefinition | null => {
-  const language = page()(
-    iterableIterator(iterateNodes(parseDocument(html).firstChild))
-  ).find(({ id }) => id === englishId);
+  const node = parseDocument(html).firstChild;
+
+  if (!isElement(node)) {
+    return null;
+  }
+
+  const language = page()(iterableIterator(iterateNodes(node.firstChild))).find(
+    ({ id }) => id === englishId
+  );
 
   if (language) {
     return { etymologies: language.etymologies };
