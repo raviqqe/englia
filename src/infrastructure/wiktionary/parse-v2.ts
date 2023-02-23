@@ -66,14 +66,17 @@ const languageHead = () =>
       hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
   );
 
-const etymology = (): Parser<ChildNode, IEtymology> =>
-  map(
-    sequence(
-      etymologyHead(),
-      many(not(choice(languageHead(), etymologyHead())))
-    ),
+const etymology = (): Parser<ChildNode, IEtymology> => {
+  const separator = choice<ChildNode, [unknown, unknown]>(
+    languageHead(),
+    etymologyHead()
+  );
+
+  return map(
+    sequence(many(not(separator)), etymologyHead(), many(not(separator))),
     () => ({} as unknown as IEtymology)
   );
+};
 
 const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   token(
