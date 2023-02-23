@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext } from "react";
-import { useAsync } from "react-use";
+import { useAsync, useCookie } from "react-use";
 import { IClientApplication, initializeClientApplication } from "@/client";
 
 const ApplicationContext = createContext<IClientApplication | null>(null);
@@ -13,6 +13,16 @@ interface IProps {
 
 export const ApplicationProvider = ({ children }: IProps): JSX.Element => {
   const { value } = useAsync(initializeClientApplication, []);
+  const [, setSubscribed] = useCookie("subscribed");
+
+  useAsync(async () => {
+    if (value) {
+      setSubscribed((await value.subscriptionChecker.check()).toString(), {
+        sameSite: "strict",
+        secure: true,
+      });
+    }
+  }, [value]);
 
   return (
     <ApplicationContext.Provider value={value ?? null}>
