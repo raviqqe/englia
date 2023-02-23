@@ -52,6 +52,7 @@ export const initializeServerApplication =
     );
 
     const firebaseApp = new FirebaseAdminInitializer(
+      configuration.firebase.storageBucket,
       firebaseKeyPath
     ).initialize();
     const errorReporter = new SentryErrorReporter();

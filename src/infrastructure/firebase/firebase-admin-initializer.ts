@@ -1,8 +1,10 @@
 import { App, cert, getApps, initializeApp } from "firebase-admin/app";
-import configuration from "@/configuration.json";
 
 export class FirebaseAdminInitializer {
-  constructor(private readonly keyFile?: string) {}
+  constructor(
+    private readonly storageBucket: string,
+    private readonly keyFile?: string
+  ) {}
 
   public initialize(): App {
     const [app] = getApps();
@@ -12,8 +14,8 @@ export class FirebaseAdminInitializer {
       initializeApp(
         this.keyFile
           ? {
-              ...configuration.firebase,
               credential: cert(this.keyFile),
+              storageBucket: this.storageBucket,
             }
           : undefined
       )
