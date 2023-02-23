@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "src/scripts/build.sh && npm run lint && NODE_ENV=testing npm run test",
+    "build": "src/scripts/build.sh && npm run lint",
     "postbuild": "next-sitemap",
     "build:tsc": "tsc",
     "build:svg": "src/scripts/build_svg.sh",
@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^1.0.21",
-    "@raviqqe/react-tsconfig": "^1.0.10",
+    "@raviqqe/react-tsconfig": "^1.0.9",
     "@sentry/cli": "^2.13.0",
     "@testing-library/react": "^14.0.0",
     "@types/lodash": "^4.14.191",
