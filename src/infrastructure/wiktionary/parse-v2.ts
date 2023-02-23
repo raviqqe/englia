@@ -8,6 +8,7 @@ import {
   token,
   not,
   choice,
+  prefix,
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
 import { IEtymology, IWordDefinition } from "@/domain";
@@ -33,7 +34,8 @@ export const parse = (html: string): IWordDefinition | null => {
   return null;
 };
 
-const page = (): Parser<ChildNode, ILanguage[]> => many(language());
+const page = (): Parser<ChildNode, ILanguage[]> =>
+  prefix(many(not(languageHead())), many(language()));
 
 const language = (): Parser<ChildNode, ILanguage> =>
   map(sequence(languageHead(), many(etymology())), ([node, etymologies]) => {
