@@ -14,8 +14,8 @@ export class FirebaseAdminInitializer {
       initializeApp(
         this.keyFile
           ? {
-              storageBucket: this.storageBucket,
               credential: cert(this.keyFile),
+              storageBucket: this.storageBucket,
             }
           : undefined
       )
