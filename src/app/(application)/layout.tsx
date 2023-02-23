@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames/bind";
-import { ReactNode, Suspense } from "react";
+import { ReactNode } from "react";
 import { Menu } from "./Menu";
 import styles from "./layout.module.scss";
 import {
@@ -31,7 +31,7 @@ export default ({ children }: IProps): JSX.Element => (
     <SettingsProvider>
       <Container>
         <Menu />
-        <Suspense>{children}</Suspense>
+        {children}
       </Container>
     </SettingsProvider>
   </ApplicationProvider>
