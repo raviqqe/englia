@@ -2,6 +2,7 @@
   "extends": "@raviqqe/react-tsconfig/tsconfig.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "isolatedModules": true,
     "jsx": "preserve",
     "paths": { "@/*": ["./src/*"] },
     "plugins": [{ "name": "next" }]
