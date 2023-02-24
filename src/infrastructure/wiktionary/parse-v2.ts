@@ -206,7 +206,7 @@ const pronunciationHead = () =>
   token(
     (node: ChildNode) =>
       hasAnyTag(node, ["h3", "h4"]) &&
-      !!cssSelect.selectOne('span[id="Pronunciation"]', node)
+      !!cssSelect.selectOne('span[id^="Pronunciation"]', node)
   );
 
 export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
