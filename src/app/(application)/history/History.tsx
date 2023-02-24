@@ -21,7 +21,7 @@ const getTimes = (): { name: string; time: Date }[] => [
 ];
 const restTimeName = "Even before...";
 
-export default (): JSX.Element => {
+export const History = (): JSX.Element => {
   const application = useApplication();
 
   const { value: subscribed } = useAsync(

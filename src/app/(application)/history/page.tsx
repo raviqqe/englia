@@ -1,6 +1,6 @@
-import { createTitle } from "@/app/utilities";
 import { Metadata } from "next";
-import History from "./History";
+import { History } from "./History";
+import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle(["History"]) };
 
