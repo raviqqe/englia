@@ -169,6 +169,13 @@ it("parses parts of speech", () => {
       <strong class="headword">apple</strong>
     </p>
     <ol></ol>
+    <h3>
+      <span class="mw-headline" id="verb">Verb</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
   `;
 
   expect(many(partOfSpeech())(createInput(input))).toEqual([
@@ -176,6 +183,46 @@ it("parses parts of speech", () => {
       attributes: [],
       definitions: [],
       partOfSpeech: "noun",
+    },
+    {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "verb",
+    },
+  ]);
+});
+
+it("parses parts of speech with garbage sections", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+    <h4>
+      <span class="mw-headline" id="Foo">foo</span> 
+    </h4>
+    <h3>
+      <span class="mw-headline" id="Verb">verb</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(many(partOfSpeech())(createInput(input))).toEqual([
+    {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "noun",
+    },
+    {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "verb",
     },
   ]);
 });

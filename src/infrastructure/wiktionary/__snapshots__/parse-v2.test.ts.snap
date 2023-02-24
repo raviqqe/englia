@@ -98,6 +98,32 @@ exports[`parses a page of apple 1`] = `
           ],
           "partOfSpeech": "noun",
         },
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "(transitive, intransitive) To make or become apple-like.",
+              "examples": [
+                "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
+                "He glanced at me, his cheeks appled in the impish grin I was learning to recognise as the clever under-side of his broad and gentle smile.",
+                "A large smile appled his full cheeks as the four sprytes eagerly served themselves from the seeds and thinly sliced fruits.",
+                "She smiled, and her cheeks appled up and her teeth were big and flat and her mouth was wide and spacious like an open invitation.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(obsolete) To form buds, bulbs, or fruit.",
+              "examples": [
+                "Either they floure, or they apple or els be ready to bring forth fruit.",
+                "You may now sow upon moderate hot-beds, a few of the small Salad feeds, such as White Mustard, Rape, Cresses, and Cabbage Lettuces, and you may also sow upon other hot-beds, not to be drawn until they are pretty large and well appled, Radishes and Turnips, observing to sow them very thin, that the plants may have room to swell and grow;",
+                "The cabbage turnep is of two kinds; one apples above ground, and the other in it.",
+                "Other cultivators, however, advise \\"that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
       ],
       "pronunciation": "/ˈæp.əl/",
       "word": "apple",
@@ -163,7 +189,23 @@ exports[`parses a page of email 1`] = `
       "word": "email",
     },
     {
-      "partsOfSpeech": [],
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "(obsolete, rare) Enamel (“an opaque, glossy coating”).",
+              "examples": [
+                "Set Naples courser to an asse, / Fine emerawde vnto greene glasse: / Set rich rubye to redd emayle, / The raven's plume to peacocke's tayle: / [...] / There shall no less an oddes be seene, / In myne from everye other Queene!",
+                "It is reported, that the Pope long ſince gaue them [the people of Iceland] a diſpenſation to receiue the Sacrament in ale, inſomuch as for their vnceſſant froſts there, no wine but was turned to red emayle, as ſoone as euer it came amongſt them.In other words, the weather was so cold that wine froze and resembled red enamel.",
+                "Another part of this Earth being mixt with an equal part of its Salt, and put on the Fire to melt, in part pierc'd thro the Crucible, which was found on the outside, as it were, lin'd with a Brown Email, and the inside of the Crucible was cover'd with a Clear-Red Email.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
       "pronunciation": null,
       "word": "email",
     },
@@ -175,7 +217,98 @@ exports[`parses a page of fire 1`] = `
 {
   "etymologies": [
     {
-      "partsOfSpeech": [],
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(uncountable) A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(countable) An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
+              "examples": [
+                "We toted in the wood and got the fire going nice and comfortable. Lord James still set in one of the chairs and Applegate had cabbaged the other and was hugging the stove.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(countable) The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
+              "examples": [
+                "Efforts to fight the fires in New South Wales and Victoria were hampered as large fires converged and created their own violent weather systems. The fire created dry lightning storms so severe that planes had to be grounded.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(uncountable, alchemy, philosophy) The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(countable, Britain) A heater or stove used in place of a real fire (such as an electric fire).",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(countable) The elements necessary to start a fire.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(uncountable) The bullets or other projectiles fired from a gun or other ranged weapon.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(countable) A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(astronautics) An instance of firing one or more rocket engines.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "Strength of passion, whether love or hate.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "Liveliness of imagination or fancy; intellectual and moral enthusiasm.",
+              "examples": [
+                "And bless their critic with a poet's fire.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "description": "Splendour; brilliancy; lustre; hence, a star.",
+              "examples": [
+                "Stars, hide your fires.",
+                "As in a zodiac representing the heavenly fires.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "description": "A severe trial; anything inflaming or provoking.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "Red coloration in a piece of opal.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
       "pronunciation": null,
       "word": "fire",
     },
@@ -313,7 +446,19 @@ exports[`parses a page of fire 1`] = `
       "word": "fire",
     },
     {
-      "partsOfSpeech": [],
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "(slang) Amazing; excellent.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+      ],
       "pronunciation": null,
       "word": "fire",
     },
@@ -709,7 +854,24 @@ exports[`parses a page of go 1`] = `
       "word": "go",
     },
     {
-      "partsOfSpeech": [],
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(board games) A strategic board game, originally from China, in which two players (black and white) attempt to control the largest area of the board with their counters.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
       "pronunciation": null,
       "word": "go",
     },
@@ -922,7 +1084,19 @@ exports[`parses a page of read 1`] = `
       "word": "read",
     },
     {
-      "partsOfSpeech": [],
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "description": "inflection of read:",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
       "pronunciation": null,
       "word": "read",
     },

@@ -90,7 +90,7 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
       section(
         etymologyHead(),
         parallel(
-          word(),
+          prefix<ChildNode, string>(many(not(wordHead())), word()),
           sequence(option(pronunciation()), many(partOfSpeech()))
         )
       )
@@ -112,7 +112,7 @@ const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   );
 
 const word = (): Parser<ChildNode, string> =>
-  map(skipTo(wordHead()), (word) => {
+  map(prefix(many(textNode()), wordHead()), (word) => {
     const wordNode = getWordNode(word);
 
     if (!wordNode) {
@@ -182,7 +182,7 @@ const pronunciationHead = () =>
 export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
   map(
     prefix(
-      many(not(partOfSpeechHead())),
+      many(not(sequence(partOfSpeechHead(), word()))),
       section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
     ([partOfSpeech, [_, definitions]]): IPartOfSpeech => {
@@ -314,6 +314,9 @@ export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
+
+const textNode = () =>
+  token((node: ChildNode) => node.type === ElementType.Text);
 
 const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
   node.type === ElementType.Tag && tags.includes(node.tagName);
