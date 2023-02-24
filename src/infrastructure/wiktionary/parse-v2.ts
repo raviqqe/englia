@@ -25,6 +25,7 @@ import {
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
 import { removeAnnotations } from "./normalization";
+import { compact } from "lodash";
 
 interface ILanguage {
   id: string;
@@ -234,8 +235,10 @@ const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
 
 const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
 
-const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
-  map(
+const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
+  const parseExamples = option(examples());
+
+  return map(
     prefix(many(not(definitionNode())), definitionNode()),
     (node: ChildNode | null): IPartOfSpeechDefinition => {
       if (!isElement(node)) {
@@ -252,13 +255,51 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
 
       return {
         description: normalizeText(removeAnnotations(description)),
-        examples: [],
+        examples: parseExamples(iterableInput(iterateNodes(node))) ?? [],
         subDefinitions: [],
       };
     }
   );
+};
 
 const definitionNode = () => token((node: ChildNode) => hasTag(node, "li"));
+
+const examples = (): Parser<ChildNode, string[]> => {
+  const parseExamples = many(example());
+
+  return map(prefix(many(not(examplesNode())), examplesNode()), (node) => {
+    if (!isElement(node)) {
+      throw new Error("Not element");
+    }
+
+    // TODO Refactor removing compact.
+    return compact(parseExamples(iterableInput(iterateNodes(node.firstChild))));
+  });
+};
+
+const examplesNode = () => token((node: ChildNode) => hasTag(node, "ul"));
+
+const example = () =>
+  map(prefix(many(not(exampleNode())), exampleNode()), (node) => {
+    if (!node) {
+      throw new Error("Not element");
+    }
+
+    const element = cssSelect.selectOne("dl", node);
+
+    return isElement(element)
+      ? normalizeText(
+          element.children
+            .filter((node) => hasTag(node, "dd"))
+            .map((node) =>
+              normalizeText(removeAnnotations(domutils.textContent(node)))
+            )
+            .join(" / ")
+        ) || null
+      : null;
+  });
+
+const exampleNode = () => token((node: ChildNode) => hasTag(node, "li"));
 
 export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {

@@ -44,6 +44,7 @@ it("parses an etymology", () => {
     <p>
       <strong class="headword">apple</strong>
     </p>
+    <ol></ol>
   `;
 
   expect(etymology()(createInput(input))).toEqual({
@@ -74,6 +75,7 @@ it("parses an etymology with pronunciation", () => {
     <p>
       <strong class="headword">apple</strong>
     </p>
+    <ol></ol>
   `;
 
   expect(etymology()(createInput(input))).toEqual({
@@ -97,6 +99,7 @@ it("parses a part of speech", () => {
     <p>
       <strong class="headword">apple</strong>
     </p>
+    <ol></ol>
   `;
 
   expect(partOfSpeech()(createInput(input))).toEqual({
@@ -114,6 +117,7 @@ it("parses parts of speech", () => {
     <p>
       <strong class="headword">apple</strong>
     </p>
+    <ol></ol>
   `;
 
   expect(many(partOfSpeech())(createInput(input))).toEqual([
