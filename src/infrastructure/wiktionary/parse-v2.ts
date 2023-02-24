@@ -9,7 +9,6 @@ import {
   prefix,
   section,
   iterableInput,
-  parallel,
   option,
   surrounded,
   separatedBy,
@@ -110,10 +109,7 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    sequence(
-      option<ChildNode, string | null>(pronunciation()),
-      many(partOfSpeech())
-    ),
+    sequence(option(pronunciation()), many(partOfSpeech())),
     ([pronunciation, partsOfSpeech]): IEtymology => {
       const word = partsOfSpeech[0]?.word;
 
@@ -225,12 +221,12 @@ export const partOfSpeech = (): Parser<
       section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
     ([partOfSpeech, [{ word, attributes }, definitions]]) => ({
-      word,
       partOfSpeech: {
         attributes,
         definitions,
         partOfSpeech,
       },
+      word,
     })
   );
 
@@ -257,9 +253,9 @@ const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
 const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
   const parseDefinitions = many(definition());
 
-  return map(skipTo(element((element) => hasTag(element, "ol"))), (node) => {
-    return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
-  });
+  return map(skipTo(element((element) => hasTag(element, "ol"))), (node) =>
+    parseDefinitions(iterableInput(iterateNodes(node.firstChild)))
+  );
 };
 
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
@@ -293,11 +289,9 @@ const examples = (): Parser<ChildNode, string[]> => {
   const parseExamples = many(example());
 
   // TODO Refactor removing compact.
-  return map(skipTo(element((element) => hasTag(element, "ul"))), (element) => {
-    return compact(
-      parseExamples(iterableInput(iterateNodes(element.firstChild)))
-    );
-  });
+  return map(skipTo(element((element) => hasTag(element, "ul"))), (element) =>
+    compact(parseExamples(iterableInput(iterateNodes(element.firstChild))))
+  );
 };
 
 const example = (): Parser<ChildNode, string | null> =>
