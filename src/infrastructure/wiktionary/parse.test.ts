@@ -1,7 +1,7 @@
 import { readFile } from "fs/promises";
 import { resolve } from "path";
 import { it, expect } from "vitest";
-import { parse } from "./parse-v2";
+import { parse } from "./parse";
 
 for (const page of [
   "apple",
