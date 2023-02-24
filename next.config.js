@@ -45,7 +45,10 @@ const headers = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: { appDir: true },
+  experimental: {
+    appDir: true,
+    typedRoutes: true,
+  },
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: async () => {
