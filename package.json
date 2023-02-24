@@ -17,7 +17,7 @@
     "lint:js": "next lint",
     "lint:css": "stylelint 'src/**/*.{,s}css'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
-    "test": "vitest --coverage",
+    "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
     "deploy": "firebase deploy",
     "sentry:login": "sentry-cli login"

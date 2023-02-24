@@ -176,7 +176,7 @@ const pronunciationHead = () =>
       !!cssSelect.selectOne('span[id="Pronunciation"]', node)
   );
 
-const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
+export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
   map(
     prefix(
       many(not(partOfSpeechHead())),
@@ -223,7 +223,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
     }
   );
 
-const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
+export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {
     [Symbol.iterator]: () => ({
       next: () => {
