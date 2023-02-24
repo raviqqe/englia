@@ -67,6 +67,7 @@ it("parses an etymology with pronunciation", () => {
     <h3>
       <span class="mw-headline" id="Pronunciation">Pronunciation</span>
     </h3>
+    <ul></ul>
     <h3>
       <span class="mw-headline" id="Noun">Noun</span> 
     </h3>

@@ -11,6 +11,7 @@ import {
   section,
   iterableInput,
   parallel,
+  option,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import {
@@ -86,12 +87,18 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
   return map(
     prefix(
       many(not(etymologyHead())),
-      section(etymologyHead(), parallel(word(), many(partOfSpeech())))
+      section(
+        etymologyHead(),
+        parallel(
+          word(),
+          sequence(option(pronunciation()), many(partOfSpeech()))
+        )
+      )
     ),
-    ([, [word, partsOfSpeech]]): IEtymology => {
+    ([, [word, [pronunciation, partsOfSpeech]]]): IEtymology => {
       return {
         word,
-        pronunciation: null,
+        pronunciation,
         partsOfSpeech,
       };
     }
@@ -149,17 +156,16 @@ const attributeName = (): Parser<ChildNode, string> =>
 const pronunciation = (): Parser<ChildNode, string | null> =>
   map(
     prefix(
-      sequence(
-        many(not(pronunciationHead())),
+      many(not(pronunciationHead())),
+      section(
         pronunciationHead(),
-        not(ipaPronunciation())
-      ),
-      ipaPronunciation()
+        prefix(many(not(pronunciationList())), pronunciationList())
+      )
     ),
-    (pronunciation) => pronunciation
+    ([, pronunciation]) => pronunciation
   );
 
-const ipaPronunciation = (): Parser<ChildNode, string | null> =>
+const pronunciationList = (): Parser<ChildNode, string | null> =>
   map(
     token((node: ChildNode) => hasTag(node, "ul")),
     (node) => {
