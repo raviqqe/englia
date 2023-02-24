@@ -22,7 +22,6 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
-    "@next/font": "^13.1.4",
     "@sentry/nextjs": "^7.37.2",
     "@trpc/client": "^10.11.1",
     "@trpc/server": "^10.11.0",
