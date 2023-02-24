@@ -1,7 +1,7 @@
-import { CommandRunner } from "@/infrastructure/command-runner";
-import { parse } from "@/infrastructure/wiktionary/parse-v2";
 import { readFile } from "fs/promises";
 import { z } from "zod";
+import { CommandRunner } from "@/infrastructure/command-runner";
+import { parse } from "@/infrastructure/wiktionary/parse-v2";
 
 new CommandRunner().run(async () => {
   const [, , path] = z
@@ -10,5 +10,6 @@ new CommandRunner().run(async () => {
 
   const html = await readFile(path, "utf-8");
 
+  // eslint-disable-next-line no-console
   console.log(JSON.stringify(parse(html), null, 2));
 });

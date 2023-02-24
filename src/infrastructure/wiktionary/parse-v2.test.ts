@@ -1,3 +1,7 @@
+import { readFile } from "fs/promises";
+import { resolve } from "path";
+import { Input, iterableInput, many } from "@raviqqe/parsdown";
+import { ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {
@@ -7,14 +11,9 @@ import {
   parse,
   partOfSpeech,
 } from "./parse-v2";
-import { Input, iterableInput, many } from "@raviqqe/parsdown";
-import { ChildNode } from "domhandler";
-import { readFile } from "fs/promises";
-import { resolve } from "path";
 
-const createInput = (html: string): Input<ChildNode> => {
-  return iterableInput(iterateNodes(parseDocument(html).firstChild));
-};
+const createInput = (html: string): Input<ChildNode> =>
+  iterableInput(iterateNodes(parseDocument(html).firstChild));
 
 for (const page of [
   "apple",
@@ -55,8 +54,6 @@ it("parses an etymology", () => {
   `;
 
   expect(etymology()(createInput(input))).toEqual({
-    word: "apple",
-    pronunciation: null,
     partsOfSpeech: [
       {
         attributes: [],
@@ -64,6 +61,8 @@ it("parses an etymology", () => {
         partOfSpeech: "noun",
       },
     ],
+    pronunciation: null,
+    word: "apple",
   });
 });
 
@@ -93,8 +92,6 @@ it("parses etymologies", () => {
 
   expect(many(etymology())(createInput(input))).toEqual([
     {
-      word: "apple",
-      pronunciation: null,
       partsOfSpeech: [
         {
           attributes: [],
@@ -102,10 +99,10 @@ it("parses etymologies", () => {
           partOfSpeech: "noun",
         },
       ],
+      pronunciation: null,
+      word: "apple",
     },
     {
-      word: "apple",
-      pronunciation: null,
       partsOfSpeech: [
         {
           attributes: [],
@@ -113,6 +110,8 @@ it("parses etymologies", () => {
           partOfSpeech: "noun",
         },
       ],
+      pronunciation: null,
+      word: "apple",
     },
   ]);
 });
@@ -136,8 +135,6 @@ it("parses an etymology with pronunciation", () => {
   `;
 
   expect(etymology()(createInput(input))).toEqual({
-    word: "apple",
-    pronunciation: null,
     partsOfSpeech: [
       {
         attributes: [],
@@ -145,6 +142,8 @@ it("parses an etymology with pronunciation", () => {
         partOfSpeech: "noun",
       },
     ],
+    pronunciation: null,
+    word: "apple",
   });
 });
 

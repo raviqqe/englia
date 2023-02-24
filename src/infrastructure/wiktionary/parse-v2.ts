@@ -1,4 +1,3 @@
-import * as domutils from "domutils";
 import {
   map,
   many,
@@ -18,6 +17,11 @@ import {
   lazy,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
+import { ChildNode, Element } from "domhandler";
+import * as domutils from "domutils";
+import { ElementType, parseDocument } from "htmlparser2";
+import { compact } from "lodash";
+import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
   IEtymology,
@@ -26,10 +30,6 @@ import {
   IWordDefinition,
   normalizeText,
 } from "@/domain";
-import { ElementType, parseDocument } from "htmlparser2";
-import { ChildNode, Element } from "domhandler";
-import { removeAnnotations } from "./normalization";
-import { compact } from "lodash";
 
 interface ILanguage {
   id: string;
@@ -89,7 +89,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         throw new Error("Failed to parse language ID");
       }
 
-      return { id, etymologies };
+      return { etymologies, id };
     }
   );
 
@@ -99,17 +99,14 @@ const languageHead = () =>
       hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
   );
 
-export const etymology = (): Parser<ChildNode, IEtymology> => {
-  return map(
+export const etymology = (): Parser<ChildNode, IEtymology> =>
+  map(
     prefix(
       many(not(etymologyHead())),
       section(etymologyHead(), unwrappedEtymology())
     ),
-    ([, etymology]): IEtymology => {
-      return etymology;
-    }
+    ([, etymology]): IEtymology => etymology
   );
-};
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
   map(
@@ -120,13 +117,11 @@ const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
       ),
       sequence(option(pronunciation()), many(partOfSpeech()))
     ),
-    ([{ word }, [pronunciation, partsOfSpeech]]): IEtymology => {
-      return {
-        word,
-        pronunciation,
-        partsOfSpeech,
-      };
-    }
+    ([{ word }, [pronunciation, partsOfSpeech]]): IEtymology => ({
+      partsOfSpeech,
+      pronunciation,
+      word,
+    })
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
@@ -151,9 +146,9 @@ const word = (): Parser<
     }
 
     return {
-      word: domutils.textContent(wordNode),
       attributes:
         parseAttributes(iterableInput(iterateNodes(node.firstChild))) ?? [],
+      word: domutils.textContent(wordNode),
     };
   });
 };
@@ -171,8 +166,8 @@ export const attributes = (): Parser<ChildNode, IAttribute[]> =>
     rightParenthesis()
   );
 
-const attribute = (): Parser<ChildNode, IAttribute> => {
-  return map(
+const attribute = (): Parser<ChildNode, IAttribute> =>
+  map(
     section(attributeName(), many(not(choice(rightParenthesis(), comma())))),
     ([name, values]) => ({
       name,
@@ -184,7 +179,6 @@ const attribute = (): Parser<ChildNode, IAttribute> => {
         ) || null,
     })
   );
-};
 
 const attributeName = (): Parser<ChildNode, string> =>
   map(
@@ -224,13 +218,11 @@ export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
       many(not(sequence(partOfSpeechHead(), word()))),
       section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
-    ([partOfSpeech, [{ attributes }, definitions]]): IPartOfSpeech => {
-      return {
-        attributes,
-        definitions,
-        partOfSpeech,
-      };
-    }
+    ([partOfSpeech, [{ attributes }, definitions]]): IPartOfSpeech => ({
+      attributes,
+      definitions,
+      partOfSpeech,
+    })
   );
 
 const partOfSpeechHead = (): Parser<ChildNode, string> =>
@@ -319,10 +311,6 @@ const examplesNode = () => token((node: ChildNode) => hasTag(node, "ul"));
 
 const example = () =>
   map(skipTo(exampleNode()), (node) => {
-    if (!node) {
-      throw new Error("Not element");
-    }
-
     const element = cssSelect.selectOne("dl", node);
 
     return isElement(element)
@@ -339,23 +327,21 @@ const example = () =>
 
 const exampleNode = () => token((node: ChildNode) => hasTag(node, "li"));
 
-export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
-  return {
-    [Symbol.iterator]: () => ({
-      next: () => {
-        if (!node) {
-          return { done: true, value: undefined };
-        }
+export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => ({
+  [Symbol.iterator]: () => ({
+    next: () => {
+      if (!node) {
+        return { done: true, value: undefined };
+      }
 
-        const value = node;
+      const value = node;
 
-        node = node.next;
+      node = node.next;
 
-        return { done: false, value };
-      },
-    }),
-  };
-};
+      return { done: false, value };
+    },
+  }),
+});
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
