@@ -1,19 +1,19 @@
 import { readFile } from "fs/promises";
 import { resolve } from "path";
-import { Input, iterableInput, many } from "@raviqqe/parsdown";
+import { Input, many } from "@raviqqe/parsdown";
 import { ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {
   attributes,
   etymology,
-  iterateNodes,
+  nodeInput,
   parse,
   partOfSpeech,
 } from "./parse-v2";
 
 const createInput = (html: string): Input<ChildNode> =>
-  iterableInput(iterateNodes(parseDocument(html).firstChild));
+  nodeInput(parseDocument(html).firstChild);
 
 for (const page of [
   "apple",

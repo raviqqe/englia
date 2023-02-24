@@ -14,6 +14,7 @@ import {
   separatedBy,
   choice,
   lazy,
+  Input,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import { ChildNode, Element } from "domhandler";
@@ -44,7 +45,7 @@ export const parse = (html: string): IWordDefinition | null => {
     return null;
   }
 
-  const language = page()(iterableInput(iterateNodes(node.firstChild))).find(
+  const language = page()(nodeInput(node.firstChild)).find(
     ({ id }) => id === englishId
   );
 
@@ -75,7 +76,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         )
       )
     ),
-    ([node, etymologies]): ILanguage => {
+    ([node, etymologies]) => {
       const span = cssSelect.selectOne("span[id]", node);
 
       if (!span || !isElement(span)) {
@@ -104,7 +105,7 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
       many(not(etymologyHead())),
       section(etymologyHead(), unwrappedEtymology())
     ),
-    ([, etymology]): IEtymology => etymology
+    ([, etymology]) => etymology
   );
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
@@ -145,8 +146,7 @@ const word = (): Parser<
     }
 
     return {
-      attributes:
-        parseAttributes(iterableInput(iterateNodes(node.firstChild))) ?? [],
+      attributes: parseAttributes(nodeInput(node.firstChild)) ?? [],
       word: domutils.textContent(wordNode),
     };
   });
@@ -275,15 +275,13 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
 
       return {
         description: normalizeText(removeAnnotations(description)),
-        examples: parseExamples(iterableInput(iterateNodes(node))) ?? [],
-        subDefinitions:
-          parseDefinitions(iterableInput(iterateNodes(node))) ?? [],
+        examples: parseExamples(nodeInput(node)) ?? [],
+        subDefinitions: parseDefinitions(nodeInput(node)) ?? [],
       };
     }
   );
 };
 
-// TODO Refactor removing compact.
 const examples = (): Parser<ChildNode, string[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ul"))),
@@ -310,9 +308,7 @@ const inner = <V>(
   parent: Parser<ChildNode, Element>,
   child: Parser<ChildNode, V>
 ): Parser<ChildNode, V> =>
-  map(parent, (element) =>
-    child(iterableInput(iterateNodes(element.firstChild)))
-  );
+  map(parent, (element) => child(nodeInput(element.firstChild)));
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
@@ -354,18 +350,19 @@ const hasTag = (node: ChildNode, tag: string): boolean =>
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
 
-export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => ({
-  [Symbol.iterator]: () => ({
-    next: () => {
-      if (!node) {
-        return { done: true, value: undefined };
-      }
+export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
+  iterableInput<ChildNode>({
+    [Symbol.iterator]: () => ({
+      next: () => {
+        if (!node) {
+          return { done: true, value: undefined };
+        }
 
-      const value = node;
+        const value = node;
 
-      node = node.next;
+        node = node.next;
 
-      return { done: false, value };
-    },
-  }),
-});
+        return { done: false, value };
+      },
+    }),
+  });
