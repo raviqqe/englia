@@ -8,7 +8,7 @@ import { Metadata } from "next";
 import { createTitle } from "@/app/utilities";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
-  title: createTitle(word),
+  title: createTitle([word, "Search"]),
 });
 
 interface IProps {

@@ -3,7 +3,7 @@ import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 import { Metadata } from "next";
 
-export const metadata: Metadata = { title: createTitle("Terms of Use") };
+export const metadata: Metadata = { title: createTitle(["Terms of Use"]) };
 
 // TODO Use MDX.
 // https://www.termsofusegenerator.net/
