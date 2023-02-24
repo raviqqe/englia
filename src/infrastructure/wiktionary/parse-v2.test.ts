@@ -1,7 +1,7 @@
 import { parseDocument } from "htmlparser2";
 import { it, expect } from "vitest";
-import { iterateNodes, partOfSpeech } from "./parse-v2";
-import { Input, iterableInput } from "@raviqqe/parsdown";
+import { etymology, iterateNodes, partOfSpeech } from "./parse-v2";
+import { Input, iterableInput, many } from "@raviqqe/parsdown";
 import { ChildNode } from "domhandler";
 
 const createInput = (html: string): Input<ChildNode> => {
@@ -33,7 +33,33 @@ const createInput = (html: string): Input<ChildNode> => {
 //   });
 // }
 
-it("parses a part of speech section", () => {
+it("parses an etymology", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+  `;
+
+  expect(etymology()(createInput(input))).toEqual({
+    word: "apple",
+    pronunciation: null,
+    partsOfSpeech: [
+      {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+    ],
+  });
+});
+
+it("parses a part of speech", () => {
   const input = `
     <h3>
       <span class="mw-headline" id="Noun">Noun</span> 
@@ -48,4 +74,23 @@ it("parses a part of speech section", () => {
     definitions: [],
     partOfSpeech: "noun",
   });
+});
+
+it("parses parts of speech", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+  `;
+
+  expect(many(partOfSpeech())(createInput(input))).toEqual([
+    {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "noun",
+    },
+  ]);
 });

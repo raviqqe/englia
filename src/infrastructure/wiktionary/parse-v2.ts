@@ -82,7 +82,7 @@ const languageHead = () =>
       hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
   );
 
-const etymology = (): Parser<ChildNode, IEtymology> => {
+export const etymology = (): Parser<ChildNode, IEtymology> => {
   return map(
     prefix(
       many(not(etymologyHead())),
