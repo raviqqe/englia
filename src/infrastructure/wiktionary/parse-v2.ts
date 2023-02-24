@@ -1,5 +1,6 @@
 import * as domutils from "domutils";
 import {
+  any,
   map,
   many,
   Parser,
@@ -9,9 +10,8 @@ import {
   prefix,
   section,
   iterableInput,
-  head,
   parallel,
-} from "@raviqqe/parcom";
+} from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import {
   IAttribute,
@@ -127,7 +127,7 @@ const attribute = (): Parser<ChildNode, IAttribute> => {
       token((node: ChildNode) =>
         ["(", ","].includes(domutils.textContent(node))
       ),
-      section(attributeName(), many(not(head())))
+      section(attributeName(), many(any()))
     ),
     ([name, values]) => ({
       name,
