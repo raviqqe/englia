@@ -5,10 +5,10 @@ import { Loading } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { Metadata } from "next";
-import { createTitle } from "@/app/utilities";
+import { createTitle, decodeWordSlug } from "@/app/utilities";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
-  title: createTitle([word, "Search"]),
+  title: createTitle([decodeWordSlug(word, ""), "Search"]),
 });
 
 interface IProps {
@@ -18,8 +18,7 @@ interface IProps {
 }
 
 export default ({ params: { word } }: IProps): JSX.Element => {
-  // On SSG, Next.js passes a slug of `[word]`.
-  word = decodeURI(word) === "[word]" ? "" : word;
+  word = decodeWordSlug(word, "");
 
   return (
     <main className={styles.container}>
