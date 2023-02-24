@@ -21,7 +21,6 @@ import {
 } from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
-import { identity } from "lodash";
 
 interface ILanguage {
   id: string;
