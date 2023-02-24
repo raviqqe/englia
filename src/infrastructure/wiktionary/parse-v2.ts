@@ -139,10 +139,8 @@ const word = (): Parser<
   return map(prefix(many(textNode()), wordHead()), (node) => {
     const wordNode = getWordNode(node);
 
-    if (!wordNode) {
-      throw new Error("Word node not found");
-    } else if (!isElement(node)) {
-      throw new Error("Not element");
+    if (!wordNode || !isElement(node)) {
+      throw new Error("Word element not found");
     }
 
     return {
@@ -248,29 +246,21 @@ const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
 const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
   const parseDefinitions = many(definition());
 
-  return map(skipTo(definitionsNode()), (node) => {
-    if (!isElement(node)) {
-      throw new Error("Not element");
-    }
-
+  return map(skipTo(element((element) => hasTag(element, "ol"))), (node) => {
     return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
   });
 };
-
-const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
 
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   const parseExamples = option(examples());
   const parseDefinitions = lazy(() => option(definitions()));
 
   return map(
-    skipTo(definitionNode()),
-    (node: ChildNode | null): IPartOfSpeechDefinition => {
-      if (!isElement(node)) {
-        throw new Error("Not element");
-      }
-
-      node = node.firstChild;
+    skipTo(
+      element((element) => hasTag(element, "li") && element.children.length > 0)
+    ),
+    (element): IPartOfSpeechDefinition => {
+      let node = element.firstChild;
       let description = "";
 
       while (node && !hasAnyTag(node, ["dl", "ol", "ul"])) {
@@ -288,29 +278,19 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   );
 };
 
-const definitionNode = () =>
-  token(
-    (node: ChildNode) =>
-      hasTag(node, "li") && isElement(node) && node.children.length > 0
-  );
-
 const examples = (): Parser<ChildNode, string[]> => {
   const parseExamples = many(example());
 
-  return map(skipTo(examplesNode()), (node) => {
-    if (!isElement(node)) {
-      throw new Error("Not element");
-    }
-
-    // TODO Refactor removing compact.
-    return compact(parseExamples(iterableInput(iterateNodes(node.firstChild))));
+  // TODO Refactor removing compact.
+  return map(skipTo(element((element) => hasTag(element, "ul"))), (element) => {
+    return compact(
+      parseExamples(iterableInput(iterateNodes(element.firstChild)))
+    );
   });
 };
 
-const examplesNode = () => token((node: ChildNode) => hasTag(node, "ul"));
-
-const example = () =>
-  map(skipTo(exampleNode()), (node) => {
+const example = (): Parser<ChildNode, string | null> =>
+  map(skipTo(token((node: ChildNode) => hasTag(node, "li"))), (node) => {
     const element = cssSelect.selectOne("dl", node);
 
     return isElement(element)
@@ -324,24 +304,6 @@ const example = () =>
         ) || null
       : null;
   });
-
-const exampleNode = () => token((node: ChildNode) => hasTag(node, "li"));
-
-export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => ({
-  [Symbol.iterator]: () => ({
-    next: () => {
-      if (!node) {
-        return { done: true, value: undefined };
-      }
-
-      const value = node;
-
-      node = node.next;
-
-      return { done: false, value };
-    },
-  }),
-});
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
@@ -358,6 +320,22 @@ const comma = () => text(",");
 const text = (text: string): Parser<ChildNode, unknown> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
 
+const element = (
+  test: (element: Element) => boolean
+): Parser<ChildNode, Element> =>
+  map(
+    token((node: ChildNode) => isElement(node)),
+    (node) => {
+      if (!isElement(node)) {
+        throw new Error("Not element");
+      } else if (!test(node)) {
+        throw new Error("Invalid element");
+      }
+
+      return node;
+    }
+  );
+
 const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
   node.type === ElementType.Tag && tags.includes(node.tagName);
 
@@ -366,3 +344,19 @@ const hasTag = (node: ChildNode, tag: string): boolean =>
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
+
+export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => ({
+  [Symbol.iterator]: () => ({
+    next: () => {
+      if (!node) {
+        return { done: true, value: undefined };
+      }
+
+      const value = node;
+
+      node = node.next;
+
+      return { done: false, value };
+    },
+  }),
+});
