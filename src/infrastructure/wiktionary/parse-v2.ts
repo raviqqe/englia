@@ -186,7 +186,7 @@ export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
   map(
     prefix(
       many(not(partOfSpeechHead())),
-      section(partOfSpeechHead(), sequence(word(), many(definition())))
+      section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
     ([partOfSpeech, [_, definitions]]): IPartOfSpeech => {
       return {
@@ -217,9 +217,26 @@ const partOfSpeechHead = (): Parser<ChildNode, string> =>
 const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('span[class="mw-headline"]', node);
 
+const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
+  const parseDefinitions = many(definition());
+
+  return map(
+    prefix(many(not(definitionsNode())), definitionsNode()),
+    (node) => {
+      if (!isElement(node)) {
+        throw new Error("ul expected");
+      }
+
+      return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
+    }
+  );
+};
+
+const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
+
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
   map(
-    token((node: ChildNode) => hasTag(node, "li")),
+    prefix(many(not(definitionNode())), definitionNode()),
     (node): IPartOfSpeechDefinition => {
       const description = normalizeText(
         removeAnnotations(domutils.textContent(node))
@@ -228,6 +245,8 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
       return { description, examples: [], subDefinitions: [] };
     }
   );
+
+const definitionNode = () => token((node: ChildNode) => hasTag(node, "li"));
 
 export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {
