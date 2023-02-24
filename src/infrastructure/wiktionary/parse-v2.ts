@@ -16,11 +16,14 @@ import * as cssSelect from "css-select";
 import {
   IAttribute,
   IEtymology,
+  IPartOfSpeech,
+  IPartOfSpeechDefinition,
   IWordDefinition,
   normalizeText,
 } from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
+import { removeAnnotations } from "./normalization";
 
 interface ILanguage {
   id: string;
@@ -83,16 +86,13 @@ const etymology = (): Parser<ChildNode, IEtymology> => {
   return map(
     prefix(
       many(not(etymologyHead())),
-      section(
-        etymologyHead(),
-        sequence(many(not(word())), word(), parallel(pronunciation()))
-      )
+      section(etymologyHead(), parallel(word(), many(partOfSpeech())))
     ),
-    ([, [, word, [pronunciation]]]): IEtymology => {
+    ([, [word, partsOfSpeech]]): IEtymology => {
       return {
         word,
-        pronunciation,
-        partsOfSpeech: [],
+        pronunciation: null,
+        partsOfSpeech,
       };
     }
   );
@@ -105,18 +105,18 @@ const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   );
 
 const word = (): Parser<ChildNode, string> =>
-  map(
-    token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node)),
-    (word) => {
-      const wordNode = getWordNode(word);
+  map(prefix(many(not(wordHead())), wordHead()), (word) => {
+    const wordNode = getWordNode(word);
 
-      if (!wordNode) {
-        throw new Error("Word node not found");
-      }
-
-      return domutils.textContent(wordNode);
+    if (!wordNode) {
+      throw new Error("Word node not found");
     }
-  );
+
+    return domutils.textContent(wordNode);
+  });
+
+const wordHead = () =>
+  token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node));
 
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
@@ -174,6 +174,53 @@ const pronunciationHead = () =>
     (node: ChildNode) =>
       hasAnyTag(node, ["h3", "h4"]) &&
       !!cssSelect.selectOne('span[id="Pronunciation"]', node)
+  );
+
+const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
+  map(
+    prefix(
+      many(not(partOfSpeechHead())),
+      section(partOfSpeechHead(), sequence(word(), many(definition())))
+    ),
+    ([partOfSpeech, [_, definitions]]): IPartOfSpeech => {
+      return {
+        attributes: [],
+        definitions,
+        partOfSpeech,
+      };
+    }
+  );
+
+const partOfSpeechHead = (): Parser<ChildNode, string> =>
+  map(
+    token(
+      (node: ChildNode) =>
+        hasAnyTag(node, ["h3", "h4"]) && !!getPartOfSpeechNode(node)
+    ),
+    (node) => {
+      const element = getPartOfSpeechNode(node);
+
+      if (!element) {
+        throw new Error("Empty element");
+      }
+
+      return domutils.textContent(element).toLowerCase();
+    }
+  );
+
+const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
+  cssSelect.selectOne('span[class="mw-headline"]', node);
+
+const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
+  map(
+    token((node: ChildNode) => hasTag(node, "li")),
+    (node): IPartOfSpeechDefinition => {
+      const description = normalizeText(
+        removeAnnotations(domutils.textContent(node))
+      );
+
+      return { description, examples: [], subDefinitions: [] };
+    }
   );
 
 const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
