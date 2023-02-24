@@ -380,7 +380,7 @@ exports[`parses a page of fire 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/ˈfaɪ.ə/",
       "word": "fire",
     },
     {
@@ -526,7 +526,7 @@ exports[`parses a page of fire 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/ˈfaɪ.ə/",
       "word": "fire",
     },
     {
@@ -548,7 +548,7 @@ exports[`parses a page of fire 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/ˈfaɪ.ə/",
       "word": "fire",
     },
   ],
@@ -1732,7 +1732,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "interjection",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/saʊnd/",
       "word": "sound",
     },
     {
@@ -1852,7 +1852,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/saʊnd/",
       "word": "sound",
     },
     {
@@ -1879,7 +1879,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/saʊnd/",
       "word": "sound",
     },
     {
@@ -1945,7 +1945,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": null,
+      "pronunciation": "/saʊnd/",
       "word": "sound",
     },
   ],

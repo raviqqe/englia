@@ -66,7 +66,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         sequence(option(pronunciation()), many(etymology()))
       )
     ),
-    ([node, [_, etymologies]]) => {
+    ([node, [defaultPronunciation, etymologies]]) => {
       const span = cssSelect.selectOne("span[id]", node);
 
       if (!span || !isElement(span)) {
@@ -79,7 +79,13 @@ const language = (): Parser<ChildNode, ILanguage> =>
         throw new Error("Failed to parse language ID");
       }
 
-      return { id, etymologies };
+      return {
+        id,
+        etymologies: etymologies.map((etymology) => ({
+          ...etymology,
+          pronunciation: etymology.pronunciation ?? defaultPronunciation,
+        })),
+      };
     }
   );
 
