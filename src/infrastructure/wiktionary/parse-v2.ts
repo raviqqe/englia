@@ -49,11 +49,7 @@ export const parse = (html: string): IWordDefinition | null => {
     ({ id }) => id === englishId
   );
 
-  if (language) {
-    return { etymologies: language.etymologies };
-  }
-
-  return null;
+  return language ? { etymologies: language.etymologies } : null;
 };
 
 const page = (): Parser<ChildNode, ILanguage[]> => many(language());
@@ -80,7 +76,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         )
       )
     ),
-    ([node, etymologies]) => {
+    ([node, etymologies]): ILanguage => {
       const span = cssSelect.selectOne("span[id]", node);
 
       if (!span || !isElement(span)) {
