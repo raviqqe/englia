@@ -61,6 +61,56 @@ it("parses an etymology", () => {
   });
 });
 
+it("parses etymologies", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+    <h3>
+      <span class="mw-headline" id="Etymology_2">Etymology 2</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(many(etymology())(createInput(input))).toEqual([
+    {
+      word: "apple",
+      pronunciation: null,
+      partsOfSpeech: [
+        {
+          attributes: [],
+          definitions: [],
+          partOfSpeech: "noun",
+        },
+      ],
+    },
+    {
+      word: "apple",
+      pronunciation: null,
+      partsOfSpeech: [
+        {
+          attributes: [],
+          definitions: [],
+          partOfSpeech: "noun",
+        },
+      ],
+    },
+  ]);
+});
+
 it("parses an etymology with pronunciation", () => {
   const input = `
     <h3>
