@@ -1,14 +1,14 @@
 import * as domutils from "domutils";
 import {
-  iterableIterator,
   map,
   many,
   Parser,
   sequence,
   token,
   not,
-  choice,
   prefix,
+  section,
+  iterableInput,
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
 import { IEtymology, IWordDefinition } from "@/domain";
@@ -29,7 +29,7 @@ export const parse = (html: string): IWordDefinition | null => {
     return null;
   }
 
-  const language = page()(iterableIterator(iterateNodes(node.firstChild))).find(
+  const language = page()(iterableInput(iterateNodes(node.firstChild))).find(
     ({ id }) => id === englishId
   );
 
@@ -44,21 +44,27 @@ const page = (): Parser<ChildNode, ILanguage[]> =>
   prefix(many(not(languageHead())), many(language()));
 
 const language = (): Parser<ChildNode, ILanguage> =>
-  map(sequence(languageHead(), many(etymology())), ([node, etymologies]) => {
-    const span = cssSelect.selectOne("span[id]", node);
+  map(
+    prefix(
+      many(not(languageHead())),
+      section(languageHead(), many(etymology()))
+    ),
+    ([node, etymologies]) => {
+      const span = cssSelect.selectOne("span[id]", node);
 
-    if (!span || !isElement(span)) {
-      throw new Error("Failed to parse language");
+      if (!span || !isElement(span)) {
+        throw new Error("Failed to parse language");
+      }
+
+      const id = domutils.getAttributeValue(span, "id");
+
+      if (!id) {
+        throw new Error("Failed to parse language ID");
+      }
+
+      return { id, etymologies };
     }
-
-    const id = domutils.getAttributeValue(span, "id");
-
-    if (!id) {
-      throw new Error("Failed to parse language ID");
-    }
-
-    return { id, etymologies };
-  });
+  );
 
 const languageHead = () =>
   token(
@@ -67,22 +73,38 @@ const languageHead = () =>
   );
 
 const etymology = (): Parser<ChildNode, IEtymology> => {
-  const separator = choice<ChildNode, [unknown, unknown]>(
-    languageHead(),
-    etymologyHead()
-  );
-
   return map(
-    sequence(many(not(separator)), etymologyHead(), many(not(separator))),
-    () => ({} as unknown as IEtymology)
+    prefix(
+      many(not(etymologyHead())),
+      section(etymologyHead(), sequence(many(not(word())), word()))
+    ),
+    ([, [, word]]): IEtymology => {
+      const wordNode = getWordNode(word);
+
+      if (!wordNode) {
+        throw new Error("Word node not found");
+      }
+
+      return {
+        word: domutils.textContent(wordNode),
+        pronunciation: null,
+        partsOfSpeech: [],
+      };
+    }
   );
 };
+
+const word = (): Parser<ChildNode, ChildNode> =>
+  token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node));
 
 const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   token(
     (node: ChildNode) =>
       hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
   );
+
+const getWordNode = (node: ChildNode): ChildNode | null =>
+  cssSelect.selectOne('strong[class~="headword"]', node);
 
 const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {
