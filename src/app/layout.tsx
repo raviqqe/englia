@@ -1,6 +1,5 @@
 import { Inter } from "@next/font/google";
 import { ReactNode } from "react";
-import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -21,6 +20,5 @@ export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head />
     <body className={font.className}>{children}</body>
-    <ServiceWorker />
   </html>
 );
