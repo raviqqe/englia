@@ -250,13 +250,11 @@ const partOfSpeechHead = (): Parser<ChildNode, string> =>
 const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('span[class="mw-headline"]', node);
 
-const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
-  const parseDefinitions = many(definition());
-
-  return map(skipTo(element((element) => hasTag(element, "ol"))), (node) =>
-    parseDefinitions(iterableInput(iterateNodes(node.firstChild)))
+const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
+  inner(
+    skipTo(element((element) => hasTag(element, "ol"))),
+    many(definition())
   );
-};
 
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   const parseExamples = option(examples());
@@ -266,7 +264,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
     skipTo(
       element((element) => hasTag(element, "li") && element.children.length > 0)
     ),
-    (element): IPartOfSpeechDefinition => {
+    (element) => {
       let node = element.firstChild;
       let description = "";
 
@@ -285,14 +283,12 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   );
 };
 
-const examples = (): Parser<ChildNode, string[]> => {
-  const parseExamples = many(example());
-
-  // TODO Refactor removing compact.
-  return map(skipTo(element((element) => hasTag(element, "ul"))), (element) =>
-    compact(parseExamples(iterableInput(iterateNodes(element.firstChild))))
+// TODO Refactor removing compact.
+const examples = (): Parser<ChildNode, string[]> =>
+  inner(
+    skipTo(element((element) => hasTag(element, "ul"))),
+    map(many(example()), compact)
   );
-};
 
 const example = (): Parser<ChildNode, string | null> =>
   map(skipTo(token((node: ChildNode) => hasTag(node, "li"))), (node) => {
@@ -309,6 +305,14 @@ const example = (): Parser<ChildNode, string | null> =>
         ) || null
       : null;
   });
+
+const inner = <V>(
+  parent: Parser<ChildNode, Element>,
+  child: Parser<ChildNode, V>
+): Parser<ChildNode, V> =>
+  map(parent, (element) =>
+    child(iterableInput(iterateNodes(element.firstChild)))
+  );
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
