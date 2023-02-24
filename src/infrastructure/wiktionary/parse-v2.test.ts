@@ -59,6 +59,35 @@ it("parses an etymology", () => {
   });
 });
 
+it("parses an etymology with pronunciation", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Pronunciation">Pronunciation</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+  `;
+
+  expect(etymology()(createInput(input))).toEqual({
+    word: "apple",
+    pronunciation: null,
+    partsOfSpeech: [
+      {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+    ],
+  });
+});
+
 it("parses a part of speech", () => {
   const input = `
     <h3>
