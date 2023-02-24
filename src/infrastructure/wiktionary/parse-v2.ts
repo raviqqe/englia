@@ -61,9 +61,12 @@ const language = (): Parser<ChildNode, ILanguage> =>
   map(
     prefix(
       many(not(languageHead())),
-      section(languageHead(), many(etymology()))
+      section(
+        languageHead(),
+        sequence(option(pronunciation()), many(etymology()))
+      )
     ),
-    ([node, etymologies]) => {
+    ([node, [_, etymologies]]) => {
       const span = cssSelect.selectOne("span[id]", node);
 
       if (!span || !isElement(span)) {
@@ -177,7 +180,7 @@ const attributeName = (): Parser<ChildNode, string> =>
 const pronunciation = (): Parser<ChildNode, string | null> =>
   map(
     prefix(
-      many(not(pronunciationHead())),
+      many(not(choice(pronunciationHead(), etymologyHead()))),
       section(pronunciationHead(), skipTo(pronunciationList()))
     ),
     ([, pronunciation]) => pronunciation
