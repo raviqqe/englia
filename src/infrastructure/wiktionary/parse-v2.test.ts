@@ -1,37 +1,38 @@
 import { parseDocument } from "htmlparser2";
 import { it, expect } from "vitest";
-import { etymology, iterateNodes, partOfSpeech } from "./parse-v2";
+import { etymology, iterateNodes, parse, partOfSpeech } from "./parse-v2";
 import { Input, iterableInput, many } from "@raviqqe/parsdown";
 import { ChildNode } from "domhandler";
+import { readFile } from "fs/promises";
+import { resolve } from "path";
 
 const createInput = (html: string): Input<ChildNode> => {
   return iterableInput(iterateNodes(parseDocument(html).firstChild));
 };
 
-// TODO
-// for (const page of [
-//   "apple",
-//   "email",
-//   "fire",
-//   "go",
-//   "hiking",
-//   "read",
-//   "possess",
-//   "rectangular",
-//   "savannah",
-//   "sound",
-// ]) {
-//   it(`parses a page of ${page}`, async () => {
-//     expect(
-//       parse(
-//         await readFile(
-//           resolve(__dirname, `../../../test/${page}.html`),
-//           "utf-8"
-//         )
-//       )
-//     ).toMatchSnapshot();
-//   });
-// }
+for (const page of [
+  "apple",
+  "email",
+  "fire",
+  "go",
+  "hiking",
+  "read",
+  "possess",
+  "rectangular",
+  "savannah",
+  "sound",
+]) {
+  it(`parses a page of ${page}`, async () => {
+    expect(
+      parse(
+        await readFile(
+          resolve(__dirname, `../../../test/${page}.html`),
+          "utf-8"
+        )
+      )
+    ).toMatchSnapshot();
+  });
+}
 
 it("parses an etymology", () => {
   const input = `
