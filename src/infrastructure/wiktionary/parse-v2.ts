@@ -10,6 +10,7 @@ import {
   section,
   iterableInput,
   head,
+  parallel,
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
 import {
@@ -83,12 +84,15 @@ const etymology = (): Parser<ChildNode, IEtymology> => {
   return map(
     prefix(
       many(not(etymologyHead())),
-      section(etymologyHead(), sequence(many(not(word())), word()))
+      section(
+        etymologyHead(),
+        sequence(many(not(word())), word(), parallel(pronunciation()))
+      )
     ),
-    ([, [, word]]): IEtymology => {
+    ([, [, word, [pronunciation]]]): IEtymology => {
       return {
         word,
-        pronunciation: null,
+        pronunciation,
         partsOfSpeech: [],
       };
     }
