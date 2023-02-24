@@ -1,6 +1,3 @@
-const { withSentryConfig } = require("@sentry/nextjs");
-const withPwa = require("next-pwa")({ dest: "public" });
-
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
     plausible.io vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
@@ -53,8 +50,4 @@ const nextConfig = {
   },
 };
 
-module.exports = withSentryConfig(
-  withPwa(nextConfig),
-  { silent: true },
-  { hideSourceMaps: true }
-);
+module.exports = nextConfig;
