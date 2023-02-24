@@ -1,8 +1,9 @@
+import { Metadata } from "next";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
-export const metadata = { title: createTitle("Privacy Policy") };
+export const metadata: Metadata = { title: createTitle(["Privacy Policy"]) };
 
 // TODO Use MDX.
 // https://app.termsfeed.com/wizard/privacy-policy
