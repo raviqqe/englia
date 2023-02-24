@@ -9,11 +9,18 @@ import {
   prefix,
   section,
   iterableInput,
+  head,
 } from "@raviqqe/parcom";
 import * as cssSelect from "css-select";
-import { IEtymology, IWordDefinition } from "@/domain";
+import {
+  IAttribute,
+  IEtymology,
+  IWordDefinition,
+  normalizeText,
+} from "@/domain";
 import { ElementType, parseDocument } from "htmlparser2";
 import { ChildNode, Element } from "domhandler";
+import { identity } from "lodash";
 
 interface ILanguage {
   id: string;
@@ -88,6 +95,12 @@ const etymology = (): Parser<ChildNode, IEtymology> => {
   );
 };
 
+const etymologyHead = (): Parser<ChildNode, ChildNode> =>
+  token(
+    (node: ChildNode) =>
+      hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
+  );
+
 const word = (): Parser<ChildNode, string> =>
   map(
     token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node)),
@@ -102,14 +115,63 @@ const word = (): Parser<ChildNode, string> =>
     }
   );
 
-const etymologyHead = (): Parser<ChildNode, ChildNode> =>
-  token(
-    (node: ChildNode) =>
-      hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
-  );
-
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
+
+const attribute = (): Parser<ChildNode, IAttribute> => {
+  return map(
+    prefix(
+      token((node: ChildNode) =>
+        ["(", ","].includes(domutils.textContent(node))
+      ),
+      section(attributeName(), many(not(head())))
+    ),
+    ([name, values]) => ({
+      name,
+      value: normalizeText(
+        normalizeText(
+          values.map((value) => domutils.textContent(value)).join()
+        ).replace(/[(),]*$/, "")
+      ),
+    })
+  );
+};
+
+const attributeName = (): Parser<ChildNode, string> =>
+  map(
+    token((node: ChildNode) => hasTag(node, "i")),
+    (key) => normalizeText(domutils.textContent(key))
+  );
+
+const pronunciation = (): Parser<ChildNode, string | null> =>
+  map(
+    prefix(
+      sequence(
+        many(not(pronunciationHead())),
+        pronunciationHead(),
+        not(ipaPronunciation())
+      ),
+      ipaPronunciation()
+    ),
+    (pronunciation) => pronunciation
+  );
+
+const ipaPronunciation = (): Parser<ChildNode, string | null> =>
+  map(
+    token((node: ChildNode) => hasTag(node, "ul")),
+    (node) => {
+      const element = cssSelect.selectOne('span[class="IPA"]', node);
+
+      return element ? domutils.textContent(element) : null;
+    }
+  );
+
+const pronunciationHead = () =>
+  token(
+    (node: ChildNode) =>
+      hasAnyTag(node, ["h3", "h4"]) &&
+      !!cssSelect.selectOne('span[id="Pronunciation"]', node)
+  );
 
 const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
   return {
