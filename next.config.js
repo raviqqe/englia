@@ -1,4 +1,4 @@
-const withMdx = require("@next/mdx")({ extension: /\.mdx?$/ });
+const withMdx = require("@next/mdx")();
 const { withSentryConfig } = require("@sentry/nextjs");
 const withPwa = require("next-pwa")({ dest: "public" });
 
