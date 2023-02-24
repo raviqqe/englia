@@ -79,14 +79,8 @@ const etymology = (): Parser<ChildNode, IEtymology> => {
       section(etymologyHead(), sequence(many(not(word())), word()))
     ),
     ([, [, word]]): IEtymology => {
-      const wordNode = getWordNode(word);
-
-      if (!wordNode) {
-        throw new Error("Word node not found");
-      }
-
       return {
-        word: domutils.textContent(wordNode),
+        word,
         pronunciation: null,
         partsOfSpeech: [],
       };
@@ -94,8 +88,19 @@ const etymology = (): Parser<ChildNode, IEtymology> => {
   );
 };
 
-const word = (): Parser<ChildNode, ChildNode> =>
-  token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node));
+const word = (): Parser<ChildNode, string> =>
+  map(
+    token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node)),
+    (word) => {
+      const wordNode = getWordNode(word);
+
+      if (!wordNode) {
+        throw new Error("Word node not found");
+      }
+
+      return domutils.textContent(wordNode);
+    }
+  );
 
 const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   token(
