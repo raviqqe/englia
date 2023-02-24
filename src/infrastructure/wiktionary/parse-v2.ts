@@ -2,6 +2,7 @@ import * as domutils from "domutils";
 import {
   map,
   many,
+  many1,
   Parser,
   sequence,
   token,
@@ -63,10 +64,23 @@ const language = (): Parser<ChildNode, ILanguage> =>
       many(not(languageHead())),
       section(
         languageHead(),
-        sequence(option(pronunciation()), many(etymology()))
+        choice(
+          map(
+            sequence<ChildNode, [string | null, IEtymology[]]>(
+              option(pronunciation()),
+              many1(etymology())
+            ),
+            ([defaultPronunciation, etymologies]) =>
+              etymologies.map((etymology) => ({
+                ...etymology,
+                pronunciation: etymology.pronunciation ?? defaultPronunciation,
+              }))
+          ),
+          map(unwrappedEtymology(), (etymology) => [etymology])
+        )
       )
     ),
-    ([node, [defaultPronunciation, etymologies]]) => {
+    ([node, etymologies]) => {
       const span = cssSelect.selectOne("span[id]", node);
 
       if (!span || !isElement(span)) {
@@ -79,13 +93,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         throw new Error("Failed to parse language ID");
       }
 
-      return {
-        id,
-        etymologies: etymologies.map((etymology) => ({
-          ...etymology,
-          pronunciation: etymology.pronunciation ?? defaultPronunciation,
-        })),
-      };
+      return { id, etymologies };
     }
   );
 
@@ -99,18 +107,24 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
   return map(
     prefix(
       many(not(etymologyHead())),
-      section(
-        etymologyHead(),
-        parallel(
-          prefix<ChildNode, { word: string; attributes: IAttribute[] }>(
-            many(not(wordHead())),
-            word()
-          ),
-          sequence(option(pronunciation()), many(partOfSpeech()))
-        )
-      )
+      section(etymologyHead(), unwrappedEtymology())
     ),
-    ([, [{ word }, [pronunciation, partsOfSpeech]]]): IEtymology => {
+    ([, etymology]): IEtymology => {
+      return etymology;
+    }
+  );
+};
+
+const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
+  map(
+    parallel(
+      prefix<ChildNode, { word: string; attributes: IAttribute[] }>(
+        many(not(wordHead())),
+        word()
+      ),
+      sequence(option(pronunciation()), many(partOfSpeech()))
+    ),
+    ([{ word }, [pronunciation, partsOfSpeech]]): IEtymology => {
       return {
         word,
         pronunciation,
@@ -118,7 +132,6 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
       };
     }
   );
-};
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
   token(
