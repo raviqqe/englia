@@ -1,6 +1,5 @@
 import * as domutils from "domutils";
 import {
-  any,
   map,
   many,
   Parser,
@@ -12,6 +11,9 @@ import {
   iterableInput,
   parallel,
   option,
+  surrounded,
+  separatedBy,
+  choice,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import {
@@ -90,12 +92,15 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
       section(
         etymologyHead(),
         parallel(
-          prefix<ChildNode, string>(many(not(wordHead())), word()),
+          prefix<ChildNode, { word: string; attributes: IAttribute[] }>(
+            many(not(wordHead())),
+            word()
+          ),
           sequence(option(pronunciation()), many(partOfSpeech()))
         )
       )
     ),
-    ([, [word, [pronunciation, partsOfSpeech]]]): IEtymology => {
+    ([, [{ word }, [pronunciation, partsOfSpeech]]]): IEtymology => {
       return {
         word,
         pronunciation,
@@ -105,22 +110,34 @@ export const etymology = (): Parser<ChildNode, IEtymology> => {
   );
 };
 
-const etymologyHead = (): Parser<ChildNode, ChildNode> =>
+const etymologyHead = (): Parser<ChildNode, unknown> =>
   token(
     (node: ChildNode) =>
       hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
   );
 
-const word = (): Parser<ChildNode, string> =>
-  map(prefix(many(textNode()), wordHead()), (word) => {
-    const wordNode = getWordNode(word);
+const word = (): Parser<
+  ChildNode,
+  { word: string; attributes: IAttribute[] }
+> => {
+  const parseAttributes = option(attributes());
+
+  return map(prefix(many(textNode()), wordHead()), (node) => {
+    const wordNode = getWordNode(node);
 
     if (!wordNode) {
       throw new Error("Word node not found");
+    } else if (!isElement(node)) {
+      throw new Error("Not element");
     }
 
-    return domutils.textContent(wordNode);
+    return {
+      word: domutils.textContent(wordNode),
+      attributes:
+        parseAttributes(iterableInput(iterateNodes(node.firstChild))) ?? [],
+    };
   });
+};
 
 const wordHead = () =>
   token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node));
@@ -128,21 +145,24 @@ const wordHead = () =>
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
 
+export const attributes = (): Parser<ChildNode, IAttribute[]> =>
+  surrounded(
+    skipTo(leftParenthesis()),
+    separatedBy(attribute(), comma()),
+    rightParenthesis()
+  );
+
 const attribute = (): Parser<ChildNode, IAttribute> => {
   return map(
-    prefix(
-      token((node: ChildNode) =>
-        ["(", ","].includes(domutils.textContent(node))
-      ),
-      section(attributeName(), many(any()))
-    ),
+    section(attributeName(), many(not(choice(rightParenthesis(), comma())))),
     ([name, values]) => ({
       name,
-      value: normalizeText(
+      value:
         normalizeText(
-          values.map((value) => domutils.textContent(value)).join()
-        ).replace(/[(),]*$/, "")
-      ),
+          normalizeText(
+            values.map((value) => domutils.textContent(value)).join("")
+          ).replace(/[(),]*$/, "")
+        ) || null,
     })
   );
 };
@@ -150,7 +170,7 @@ const attribute = (): Parser<ChildNode, IAttribute> => {
 const attributeName = (): Parser<ChildNode, string> =>
   map(
     token((node: ChildNode) => hasTag(node, "i")),
-    (key) => normalizeText(domutils.textContent(key))
+    (name) => normalizeText(domutils.textContent(name))
   );
 
 const pronunciation = (): Parser<ChildNode, string | null> =>
@@ -185,9 +205,9 @@ export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
       many(not(sequence(partOfSpeechHead(), word()))),
       section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
-    ([partOfSpeech, [_, definitions]]): IPartOfSpeech => {
+    ([partOfSpeech, [{ attributes }, definitions]]): IPartOfSpeech => {
       return {
-        attributes: [],
+        attributes,
         definitions,
         partOfSpeech,
       };
@@ -317,6 +337,15 @@ const skipTo = <V>(parser: Parser<ChildNode, V>) =>
 
 const textNode = () =>
   token((node: ChildNode) => node.type === ElementType.Text);
+
+const leftParenthesis = () => text("(");
+
+const rightParenthesis = () => text(")");
+
+const comma = () => text(",");
+
+const text = (text: string): Parser<ChildNode, unknown> =>
+  token((node: ChildNode) => domutils.textContent(node).trim() === text);
 
 const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
   node.type === ElementType.Tag && tags.includes(node.tagName);

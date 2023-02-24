@@ -1,6 +1,12 @@
 import { parseDocument } from "htmlparser2";
-import { it, expect } from "vitest";
-import { etymology, iterateNodes, parse, partOfSpeech } from "./parse-v2";
+import { it, expect, describe } from "vitest";
+import {
+  attributes,
+  etymology,
+  iterateNodes,
+  parse,
+  partOfSpeech,
+} from "./parse-v2";
 import { Input, iterableInput, many } from "@raviqqe/parsdown";
 import { ChildNode } from "domhandler";
 import { readFile } from "fs/promises";
@@ -225,4 +231,27 @@ it("parses parts of speech with garbage sections", () => {
       partOfSpeech: "verb",
     },
   ]);
+});
+
+describe(attributes.name, () => {
+  it("parses an attribute", () => {
+    expect(attributes()(createInput("(<i>foo</i><b>bar</b>)"))).toEqual([
+      { name: "foo", value: "bar" },
+    ]);
+  });
+
+  it("parses attributes", () => {
+    expect(
+      attributes()(createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)"))
+    ).toEqual([
+      { name: "foo", value: "bar" },
+      { name: "baz", value: "blah" },
+    ]);
+  });
+
+  it("skips garbage", () => {
+    expect(
+      attributes()(createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)"))
+    ).toEqual([{ name: "foo", value: "bar" }]);
+  });
 });

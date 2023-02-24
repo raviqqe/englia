@@ -6,7 +6,12 @@ exports[`parses a page of apple 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "apples",
+            },
+          ],
           "definitions": [
             {
               "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates.",
@@ -99,7 +104,20 @@ exports[`parses a page of apple 1`] = `
           "partOfSpeech": "noun",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "apples",
+            },
+            {
+              "name": "present participle",
+              "value": "appling",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "appled",
+            },
+          ],
           "definitions": [
             {
               "description": "(transitive, intransitive) To make or become apple-like.",
@@ -138,7 +156,16 @@ exports[`parses a page of email 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "emails",
+            },
+          ],
           "definitions": [
             {
               "description": "(uncountable) A system for transferring messages from one computer to another, usually through a network.",
@@ -164,7 +191,20 @@ exports[`parses a page of email 1`] = `
           "partOfSpeech": "noun",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "emails",
+            },
+            {
+              "name": "present participle",
+              "value": "emailing",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "emailed",
+            },
+          ],
           "definitions": [
             {
               "description": "(transitive) To send an email or emails to.",
@@ -191,7 +231,12 @@ exports[`parses a page of email 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "emails",
+            },
+          ],
           "definitions": [
             {
               "description": "(obsolete, rare) Enamel (“an opaque, glossy coating”).",
@@ -219,7 +264,16 @@ exports[`parses a page of fire 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "fires",
+            },
+          ],
           "definitions": [
             {
               "description": "",
@@ -315,7 +369,20 @@ exports[`parses a page of fire 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "fires",
+            },
+            {
+              "name": "present participle",
+              "value": "firing",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "fired",
+            },
+          ],
           "definitions": [
             {
               "description": "(transitive) To set (something, often a building) on fire.",
@@ -448,7 +515,12 @@ exports[`parses a page of fire 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "not comparable",
+              "value": null,
+            },
+          ],
           "definitions": [
             {
               "description": "(slang) Amazing; excellent.",
@@ -735,7 +807,16 @@ exports[`parses a page of go 1`] = `
           "partOfSpeech": "verb",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "goes",
+            },
+          ],
           "definitions": [
             {
               "description": "(uncommon) The act of going.",
@@ -834,7 +915,12 @@ exports[`parses a page of go 1`] = `
           "partOfSpeech": "noun",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "not comparable",
+              "value": null,
+            },
+          ],
           "definitions": [
             {
               "description": "(postpositive, chiefly military and space flight) Working correctly and ready to commence operation; approved and able to be put into action.",
@@ -856,7 +942,12 @@ exports[`parses a page of go 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "uncountable",
+              "value": null,
+            },
+          ],
           "definitions": [
             {
               "description": "",
@@ -891,7 +982,20 @@ exports[`parses a page of possess 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "possesses",
+            },
+            {
+              "name": "present participle",
+              "value": "possessing",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "possessed",
+            },
+          ],
           "definitions": [
             {
               "description": "(transitive)",
@@ -1041,7 +1145,12 @@ exports[`parses a page of read 1`] = `
           "partOfSpeech": "verb",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "reads",
+            },
+          ],
           "definitions": [
             {
               "description": "A reading or an act of reading, especially of an actor's part of a play or a piece of stored data.",
@@ -1122,7 +1231,16 @@ exports[`parses a page of sound 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "comparative",
+              "value": "sounder",
+            },
+            {
+              "name": "superlative",
+              "value": "soundest",
+            },
+          ],
           "definitions": [
             {
               "description": "Healthy.",
@@ -1170,7 +1288,16 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "adjective",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "comparative",
+              "value": "more sound",
+            },
+            {
+              "name": "superlative",
+              "value": "most sound",
+            },
+          ],
           "definitions": [
             {
               "description": "Soundly.",
@@ -1200,7 +1327,16 @@ exports[`parses a page of sound 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "sounds",
+            },
+          ],
           "definitions": [
             {
               "description": "A sensation perceived by the ear caused by the vibration of air or some other medium.",
@@ -1245,7 +1381,20 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "noun",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "sounds",
+            },
+            {
+              "name": "present participle",
+              "value": "sounding",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "sounded",
+            },
+          ],
           "definitions": [
             {
               "description": "(intransitive) To produce a sound.",
@@ -1298,7 +1447,12 @@ exports[`parses a page of sound 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "sounds",
+            },
+          ],
           "definitions": [
             {
               "description": "(geography) A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
@@ -1320,7 +1474,20 @@ exports[`parses a page of sound 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "sounds",
+            },
+            {
+              "name": "present participle",
+              "value": "sounding",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "sounded",
+            },
+          ],
           "definitions": [
             {
               "description": "(intransitive) Dive downwards, used of a whale.",
@@ -1351,7 +1518,12 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "verb",
         },
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "sounds",
+            },
+          ],
           "definitions": [
             {
               "description": "A long, thin probe for sounding or dilating body cavities or canals such as the urethra; a sonde.",
