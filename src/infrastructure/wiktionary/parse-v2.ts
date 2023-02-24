@@ -14,6 +14,7 @@ import {
   surrounded,
   separatedBy,
   choice,
+  lazy,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import {
@@ -250,6 +251,7 @@ const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
 
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   const parseExamples = option(examples());
+  const parseDefinitions = lazy(() => option(definitions()));
 
   return map(
     skipTo(definitionNode()),
@@ -269,7 +271,8 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
       return {
         description: normalizeText(removeAnnotations(description)),
         examples: parseExamples(iterableInput(iterateNodes(node))) ?? [],
-        subDefinitions: [],
+        subDefinitions:
+          parseDefinitions(iterableInput(iterateNodes(node))) ?? [],
       };
     }
   );
