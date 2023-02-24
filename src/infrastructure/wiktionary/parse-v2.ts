@@ -224,7 +224,7 @@ const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
     prefix(many(not(definitionsNode())), definitionsNode()),
     (node) => {
       if (!isElement(node)) {
-        throw new Error("ul expected");
+        throw new Error("Not element");
       }
 
       return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
@@ -237,12 +237,24 @@ const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
   map(
     prefix(many(not(definitionNode())), definitionNode()),
-    (node): IPartOfSpeechDefinition => {
-      const description = normalizeText(
-        removeAnnotations(domutils.textContent(node))
-      );
+    (node: ChildNode | null): IPartOfSpeechDefinition => {
+      if (!isElement(node)) {
+        throw new Error("Not element");
+      }
 
-      return { description, examples: [], subDefinitions: [] };
+      node = node.firstChild;
+      let description = "";
+
+      while (node && !hasAnyTag(node, ["dl", "ol", "ul"])) {
+        description += domutils.textContent(node);
+        node = node.next;
+      }
+
+      return {
+        description: normalizeText(removeAnnotations(description)),
+        examples: [],
+        subDefinitions: [],
+      };
     }
   );
 
