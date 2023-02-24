@@ -1,3 +1,4 @@
+const withMdx = require("@next/mdx")({ extension: /\.mdx?$/ });
 const { withSentryConfig } = require("@sentry/nextjs");
 const withPwa = require("next-pwa")({ dest: "public" });
 
@@ -54,7 +55,7 @@ const nextConfig = {
 };
 
 module.exports = withSentryConfig(
-  withPwa(nextConfig),
+  withPwa(withMdx(nextConfig)),
   { silent: true },
   { hideSourceMaps: true }
 );
