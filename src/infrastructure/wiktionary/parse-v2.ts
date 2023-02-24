@@ -278,7 +278,11 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   );
 };
 
-const definitionNode = () => token((node: ChildNode) => hasTag(node, "li"));
+const definitionNode = () =>
+  token(
+    (node: ChildNode) =>
+      hasTag(node, "li") && isElement(node) && node.children.length > 0
+  );
 
 const examples = (): Parser<ChildNode, string[]> => {
   const parseExamples = many(example());
