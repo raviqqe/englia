@@ -1,8 +1,9 @@
+import { Metadata } from "next";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
-export const metadata = { title: createTitle("Terms of Use") };
+export const metadata: Metadata = { title: createTitle(["Terms of Use"]) };
 
 // TODO Use MDX.
 // https://www.termsofusegenerator.net/
