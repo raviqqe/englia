@@ -16,8 +16,9 @@ interface IProps {
 }
 
 export default ({ params: { word } }: IProps): JSX.Element => {
+  word = decodeURI(word);
   // On SSG, Next.js passes a slug of `[word]`.
-  word = decodeURI(word) === "[word]" ? defaultWord : word;
+  word = word === "[word]" ? defaultWord : word;
 
   return (
     <main className={styles.container}>
