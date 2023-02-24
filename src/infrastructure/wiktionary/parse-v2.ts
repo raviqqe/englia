@@ -52,8 +52,7 @@ export const parse = (html: string): IWordDefinition | null => {
   return null;
 };
 
-const page = (): Parser<ChildNode, ILanguage[]> =>
-  prefix(many(not(languageHead())), many(language()));
+const page = (): Parser<ChildNode, ILanguage[]> => many(language());
 
 const language = (): Parser<ChildNode, ILanguage> =>
   map(
@@ -113,7 +112,7 @@ const etymologyHead = (): Parser<ChildNode, ChildNode> =>
   );
 
 const word = (): Parser<ChildNode, string> =>
-  map(prefix(many(not(wordHead())), wordHead()), (word) => {
+  map(skipTo(wordHead()), (word) => {
     const wordNode = getWordNode(word);
 
     if (!wordNode) {
@@ -158,10 +157,7 @@ const pronunciation = (): Parser<ChildNode, string | null> =>
   map(
     prefix(
       many(not(pronunciationHead())),
-      section(
-        pronunciationHead(),
-        prefix(many(not(pronunciationList())), pronunciationList())
-      )
+      section(pronunciationHead(), skipTo(pronunciationList()))
     ),
     ([, pronunciation]) => pronunciation
   );
@@ -221,16 +217,13 @@ const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
 const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> => {
   const parseDefinitions = many(definition());
 
-  return map(
-    prefix(many(not(definitionsNode())), definitionsNode()),
-    (node) => {
-      if (!isElement(node)) {
-        throw new Error("Not element");
-      }
-
-      return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
+  return map(skipTo(definitionsNode()), (node) => {
+    if (!isElement(node)) {
+      throw new Error("Not element");
     }
-  );
+
+    return parseDefinitions(iterableInput(iterateNodes(node.firstChild)));
+  });
 };
 
 const definitionsNode = () => token((node: ChildNode) => hasTag(node, "ol"));
@@ -239,7 +232,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
   const parseExamples = option(examples());
 
   return map(
-    prefix(many(not(definitionNode())), definitionNode()),
+    skipTo(definitionNode()),
     (node: ChildNode | null): IPartOfSpeechDefinition => {
       if (!isElement(node)) {
         throw new Error("Not element");
@@ -267,7 +260,7 @@ const definitionNode = () => token((node: ChildNode) => hasTag(node, "li"));
 const examples = (): Parser<ChildNode, string[]> => {
   const parseExamples = many(example());
 
-  return map(prefix(many(not(examplesNode())), examplesNode()), (node) => {
+  return map(skipTo(examplesNode()), (node) => {
     if (!isElement(node)) {
       throw new Error("Not element");
     }
@@ -280,7 +273,7 @@ const examples = (): Parser<ChildNode, string[]> => {
 const examplesNode = () => token((node: ChildNode) => hasTag(node, "ul"));
 
 const example = () =>
-  map(prefix(many(not(exampleNode())), exampleNode()), (node) => {
+  map(skipTo(exampleNode()), (node) => {
     if (!node) {
       throw new Error("Not element");
     }
@@ -318,6 +311,9 @@ export const iterateNodes = (node: ChildNode | null): Iterable<ChildNode> => {
     }),
   };
 };
+
+const skipTo = <V>(parser: Parser<ChildNode, V>) =>
+  prefix(many(not(parser)), parser);
 
 const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
   node.type === ElementType.Tag && tags.includes(node.tagName);
