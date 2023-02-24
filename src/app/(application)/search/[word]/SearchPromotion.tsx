@@ -1,4 +1,4 @@
-import { Caveat } from "@next/font/google";
+import { Caveat } from "next/font/google";
 import classNames from "classnames";
 import { HiArrowCircleUp } from "react-icons/hi";
 import styles from "./SearchPromotion.module.scss";
