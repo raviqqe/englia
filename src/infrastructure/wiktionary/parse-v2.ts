@@ -110,18 +110,23 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    parallel(
-      prefix<ChildNode, { word: string; attributes: IAttribute[] }>(
-        many(not(wordHead())),
-        word()
-      ),
-      sequence(option(pronunciation()), many(partOfSpeech()))
+    sequence(
+      option<ChildNode, string | null>(pronunciation()),
+      many(partOfSpeech())
     ),
-    ([{ word }, [pronunciation, partsOfSpeech]]): IEtymology => ({
-      partsOfSpeech,
-      pronunciation,
-      word,
-    })
+    ([pronunciation, partsOfSpeech]): IEtymology => {
+      const word = partsOfSpeech[0]?.word;
+
+      if (!word) {
+        throw new Error("Word not defined");
+      }
+
+      return {
+        partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
+        pronunciation,
+        word,
+      };
+    }
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
@@ -210,16 +215,22 @@ const pronunciationHead = () =>
       !!cssSelect.selectOne('span[id^="Pronunciation"]', node)
   );
 
-export const partOfSpeech = (): Parser<ChildNode, IPartOfSpeech> =>
+export const partOfSpeech = (): Parser<
+  ChildNode,
+  { word: string; partOfSpeech: IPartOfSpeech }
+> =>
   map(
     prefix(
       many(not(sequence(partOfSpeechHead(), word()))),
       section(partOfSpeechHead(), sequence(word(), definitions()))
     ),
-    ([partOfSpeech, [{ attributes }, definitions]]): IPartOfSpeech => ({
-      attributes,
-      definitions,
-      partOfSpeech,
+    ([partOfSpeech, [{ word, attributes }, definitions]]) => ({
+      word,
+      partOfSpeech: {
+        attributes,
+        definitions,
+        partOfSpeech,
+      },
     })
   );
 

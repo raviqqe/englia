@@ -159,9 +159,12 @@ it("parses a part of speech", () => {
   `;
 
   expect(partOfSpeech()(createInput(input))).toEqual({
-    attributes: [],
-    definitions: [],
-    partOfSpeech: "noun",
+    partOfSpeech: {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "noun",
+    },
+    word: "apple",
   });
 });
 
@@ -185,14 +188,20 @@ it("parses parts of speech", () => {
 
   expect(many(partOfSpeech())(createInput(input))).toEqual([
     {
-      attributes: [],
-      definitions: [],
-      partOfSpeech: "noun",
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+      word: "apple",
     },
     {
-      attributes: [],
-      definitions: [],
-      partOfSpeech: "verb",
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "verb",
+      },
+      word: "apple",
     },
   ]);
 });
@@ -220,14 +229,20 @@ it("parses parts of speech with garbage sections", () => {
 
   expect(many(partOfSpeech())(createInput(input))).toEqual([
     {
-      attributes: [],
-      definitions: [],
-      partOfSpeech: "noun",
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+      word: "apple",
     },
     {
-      attributes: [],
-      definitions: [],
-      partOfSpeech: "verb",
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "verb",
+      },
+      word: "apple",
     },
   ]);
 });
