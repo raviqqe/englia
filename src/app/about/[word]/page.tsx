@@ -7,7 +7,6 @@ import styles from "./page.module.scss";
 import { WordFountain } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 
-// TODO Is this still necessary?
 export const dynamic = "force-static";
 
 // This is never rendered on clients.
