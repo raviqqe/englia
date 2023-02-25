@@ -11,6 +11,10 @@ service cloud.firestore {
 
       match /lists/{id} {
         allow read, write: if request.auth.uid == userId;
+
+        match /words/{word} {
+          allow read, write: if request.auth.uid == userId;
+        }
       }
     }
   }
