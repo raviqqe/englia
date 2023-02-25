@@ -1,3 +1,5 @@
+"use client";
+
 import { useApplication } from "@/app/hooks";
 import { FaPlus } from "react-icons/fa";
 import styles from "./CreateListButton.module.scss";
