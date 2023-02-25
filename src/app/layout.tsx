@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
@@ -5,10 +6,11 @@ import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
-export const metadata = {
+export const metadata: Metadata = {
   description: configuration.description,
   icons: { icon: "/icon.svg" },
   keywords: ["Dictionary", "English", "Education"],
+  manifest: "/manifest.json",
   title: configuration.name,
 };
 
