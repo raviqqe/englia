@@ -20,7 +20,7 @@ const getTimes = (): { name: string; time: Date }[] => [
 ];
 const restTimeName = "Even before...";
 
-export const History = (): JSX.Element => {
+export const Page = (): JSX.Element => {
   const application = useApplication();
   const { subscribed } = useSettings();
   const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
