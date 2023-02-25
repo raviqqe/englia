@@ -1,6 +1,6 @@
 "use client";
 
-import { Caveat } from "@next/font/google";
+import { Caveat } from "next/font/google";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
 import css from "noop-tag";
