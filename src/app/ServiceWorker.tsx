@@ -14,7 +14,7 @@ declare global {
 // https://github.com/shadowwalker/next-pwa/issues/424
 export const ServiceWorker = (): null => {
   useAsync(async () => {
-    if (window.origin === "localhost") {
+    if (window.location.hostname === "localhost") {
       return;
     }
 
