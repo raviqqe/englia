@@ -11,9 +11,9 @@ import styles from "./WordLists.module.scss";
 export const WordLists = (): JSX.Element => {
   const application = useApplication();
   const { signedIn } = useSettings();
-
-  const { value: iterable } = useAsync(async () =>
-    application?.wordListRepository.list()
+  const { value: iterable } = useAsync(
+    async () => application?.wordListRepository.list(),
+    [application]
   );
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
@@ -33,7 +33,7 @@ export const WordLists = (): JSX.Element => {
               <WordList list={list} />
             ))}
           </div>
-          <Loading ref={ref} />
+          {!done && <Loading ref={ref} />}
         </>
       ) : (
         <Message>Word lists require sign-in!</Message>
