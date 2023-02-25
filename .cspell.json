@@ -9,6 +9,8 @@
     "localforage",
     "luxon",
     "nextjs",
+    "parsdown",
+    "raviqqe",
     "ssml",
     "trpc",
     "yota"
