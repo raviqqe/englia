@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { createTitle } from "@/app/utilities";
-import { WordLists } from "./WordLists";
+import { Page } from "./ClientPage";
 
 export const metadata: Metadata = { title: createTitle(["Word Lists"]) };
 
-export default (): JSX.Element => <WordLists />;
+export default (): JSX.Element => <Page />;

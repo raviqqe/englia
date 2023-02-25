@@ -6,9 +6,9 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { CreateListButton } from "./CreateListButton";
 import { WordList } from "./WordList";
-import styles from "./WordLists.module.scss";
+import styles from "./page.module.scss";
 
-export const WordLists = (): JSX.Element => {
+export const Page = (): JSX.Element => {
   const application = useApplication();
   const { signedIn } = useSettings();
   const { value: iterable } = useAsync(
