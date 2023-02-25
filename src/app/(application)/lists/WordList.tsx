@@ -1,11 +1,10 @@
 "use client";
 
-import { Loading } from "@/app/components";
+import { Loading, WordLink } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
-import { WordLink } from "../history/WordLink";
 import styles from "./WordList.module.scss";
 
 interface IProps {
