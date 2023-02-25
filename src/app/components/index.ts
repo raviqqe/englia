@@ -12,3 +12,4 @@ export * from "./Modal";
 export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./Title";
+export * from "./WordLink";
