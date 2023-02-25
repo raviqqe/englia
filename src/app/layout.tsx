@@ -4,11 +4,13 @@ import { ReactNode } from "react";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
+import { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   description: configuration.description,
   icons: { icon: "/icon.svg" },
   keywords: ["Dictionary", "English", "Education"],
+  manifest: "/manifest.json",
   title: configuration.name,
 };
 
