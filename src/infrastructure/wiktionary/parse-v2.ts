@@ -138,22 +138,25 @@ const word = (): Parser<
 > => {
   const parseAttributes = option(attributes());
 
-  return map(prefix(many(textNode()), wordHead()), (node) => {
-    const wordNode = getWordNode(node);
+  return map(
+    prefix(
+      many(textNode()),
+      token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node))
+    ),
+    (node) => {
+      const wordNode = getWordNode(node);
 
-    if (!wordNode || !isElement(node)) {
-      throw new Error("Word element not found");
+      if (!wordNode || !isElement(node)) {
+        throw new Error("Word element not found");
+      }
+
+      return {
+        attributes: parseAttributes(nodeInput(node.firstChild)) ?? [],
+        word: domutils.textContent(wordNode),
+      };
     }
-
-    return {
-      attributes: parseAttributes(nodeInput(node.firstChild)) ?? [],
-      word: domutils.textContent(wordNode),
-    };
-  });
+  );
 };
-
-const wordHead = () =>
-  token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node));
 
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
