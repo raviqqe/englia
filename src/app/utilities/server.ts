@@ -1,7 +1,5 @@
-import { GotTextHttpClient } from "@/infrastructure";
-import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
-
+// TODO Use a list of popular words.
 export const generateWordStaticParams = async (): Promise<{ word: string }[]> =>
-  (await new PopularWordFetcher(new GotTextHttpClient()).fetch()).map(
-    (word) => ({ word })
-  );
+  ["apple", "banana", "cabbage", "come", "go", "read"].map((word) => ({
+    word,
+  }));
