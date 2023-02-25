@@ -28,15 +28,19 @@ export const Page = (): JSX.Element => {
       <Title className={styles.title}>Word lists</Title>
       {signedIn ? (
         <>
-          <div className={styles.lists}>
-            {sortBy(lists ?? [], ({ name }) => [
-              name.toLocaleLowerCase(),
-              name,
-            ]).map((list) => (
-              <WordList key={list.id} list={list} />
-            ))}
-            {done && <CreateListButton onCreate={retry} />}
-          </div>
+          {lists?.length && (
+            <ul className={styles.lists}>
+              {sortBy(lists, ({ name }) => [
+                name.toLocaleLowerCase(),
+                name,
+              ]).map((list) => (
+                <li key={list.id}>
+                  <WordList list={list} />
+                </li>
+              ))}
+              {done && <CreateListButton onCreate={retry} />}
+            </ul>
+          )}
           {!done && <Loading ref={ref} />}
         </>
       ) : (

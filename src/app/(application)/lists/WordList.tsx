@@ -40,11 +40,18 @@ export const WordList = ({ list }: IProps): JSX.Element => {
       <div className={styles.header}>
         <h2 className={styles.title}>{list.name}</h2>
         <ThreeDotMenu open={menuOpen} onOpen={() => setMenuOpen(true)}>
-          <MenuBox>
+          <MenuBox onMouseLeave={() => setMenuOpen(false)}>
             <FlatButton
               icon={<MdDriveFileRenameOutline />}
               onClick={() => {
+                const name = window.prompt("New list name?");
+
+                if (!name) {
+                  return;
+                }
+
                 // TODO Rename a word list.
+                setMenuOpen(false);
               }}
             >
               Rename
