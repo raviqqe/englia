@@ -3,11 +3,10 @@
 import { zip } from "lodash";
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useAsync } from "react-use";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
@@ -23,11 +22,7 @@ const restTimeName = "Even before...";
 
 export const History = (): JSX.Element => {
   const application = useApplication();
-
-  const { value: subscribed } = useAsync(
-    async () => application?.subscriptionChecker.check(),
-    [application]
-  );
+  const { subscribed } = useSettings();
   const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
     () => application?.searchHistoryLister.list(),
     [application]
