@@ -1,8 +1,8 @@
 "use client";
 
-import { Caveat } from "@next/font/google";
 import classNames from "classnames";
 import { sampleSize } from "lodash";
+import { Caveat } from "next/font/google";
 import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";

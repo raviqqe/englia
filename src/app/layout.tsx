@@ -1,4 +1,4 @@
-import { Inter } from "@next/font/google";
+import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
 import { ServiceWorker } from "./ServiceWorker";
