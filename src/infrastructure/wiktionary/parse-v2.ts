@@ -20,7 +20,7 @@ import * as cssSelect from "css-select";
 import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact } from "lodash";
+import { compact, flattenDeep } from "lodash";
 import { removeAnnotations } from "./normalization";
 import {
   IAttribute,
@@ -165,9 +165,17 @@ export const attributes = (): Parser<ChildNode, IAttribute[]> =>
     rightParenthesis()
   );
 
-const attribute = (): Parser<ChildNode, IAttribute> =>
+export const attribute = (): Parser<ChildNode, IAttribute> =>
   map(
-    section(attributeName(), many(not(choice(rightParenthesis(), comma())))),
+    sequence(
+      attributeName(),
+      many(
+        choice(
+          parentheses(),
+          not<ChildNode>(choice(leftParenthesis(), rightParenthesis(), comma()))
+        )
+      )
+    ),
     ([name, values]) => ({
       name,
       value:
@@ -316,13 +324,28 @@ const skipTo = <V>(parser: Parser<ChildNode, V>) =>
 const textNode = () =>
   token((node: ChildNode) => node.type === ElementType.Text);
 
+export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
+  map(
+    sequence(
+      leftParenthesis(),
+      many(
+        choice(
+          lazy(() => parentheses()),
+          not(rightParenthesis())
+        )
+      ),
+      rightParenthesis()
+    ),
+    flattenDeep
+  );
+
 const leftParenthesis = () => text("(");
 
 const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
 
-const text = (text: string): Parser<ChildNode, unknown> =>
+const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
 
 const element = (

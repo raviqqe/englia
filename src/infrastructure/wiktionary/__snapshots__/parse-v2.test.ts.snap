@@ -561,7 +561,24 @@ exports[`parses a page of go 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "goes",
+            },
+            {
+              "name": "present participle",
+              "value": "going",
+            },
+            {
+              "name": "simple past",
+              "value": "went or (archaic) yode",
+            },
+            {
+              "name": "past participle",
+              "value": "gone",
+            },
+          ],
           "definitions": [
             {
               "description": "To move:",
@@ -1471,7 +1488,24 @@ exports[`parses a page of read 1`] = `
     {
       "partsOfSpeech": [
         {
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "reads",
+            },
+            {
+              "name": "present participle",
+              "value": "reading",
+            },
+            {
+              "name": "simple past",
+              "value": "read",
+            },
+            {
+              "name": "past participle",
+              "value": "read or (archaic, dialectal) readen",
+            },
+          ],
           "definitions": [
             {
               "description": "(transitive or intransitive) To look at and interpret letters or other information that is written.",

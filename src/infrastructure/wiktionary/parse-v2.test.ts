@@ -5,9 +5,11 @@ import { ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {
+  attribute,
   attributes,
   etymology,
   nodeInput,
+  parentheses,
   parse,
   partOfSpeech,
 } from "./parse-v2";
@@ -267,5 +269,54 @@ describe(attributes.name, () => {
     expect(
       attributes()(createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)"))
     ).toEqual([{ name: "foo", value: "bar" }]);
+  });
+});
+
+describe(attribute.name, () => {
+  it("parses an attribute", () => {
+    expect(attribute()(createInput("<i>name</i>foo"))).toEqual({
+      name: "name",
+      value: "foo",
+    });
+  });
+
+  it("parses an attribute with an annotation", () => {
+    expect(
+      attribute()(
+        createInput("<i>name</i> <span>(</span>bar<span>)</span> foo")
+      )
+    ).toEqual({
+      name: "name",
+      value: "(bar) foo",
+    });
+  });
+
+  it("fails to parse an attribute with an incomplete annotation", () => {
+    expect(
+      attribute()(createInput("<i>name</i> bar<span>)</span> foo"))
+    ).toEqual({
+      name: "name",
+      value: "bar",
+    });
+  });
+});
+
+describe(parentheses.name, () => {
+  it("parses empty parentheses", () => {
+    expect(
+      parentheses()(createInput("<span>(</span><span>)</span>"))
+    ).toHaveLength(2);
+  });
+
+  it("parses parentheses with a word", () => {
+    expect(
+      parentheses()(createInput("<span>(</span>foo<span>)</span>"))
+    ).toHaveLength(3);
+  });
+
+  it("parses parentheses with words", () => {
+    expect(
+      parentheses()(createInput("<span>(</span>foo<br/>bar<span>)</span>"))
+    ).toHaveLength(5);
   });
 });
