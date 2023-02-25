@@ -8,7 +8,9 @@ interface IProps {
 export const WordLinkSet = ({ words }: IProps): JSX.Element => (
   <ul className={styles.container}>
     {words.map((word) => (
-      <WordLink key={word} word={word} />
+      <li key={word}>
+        <WordLink word={word} />
+      </li>
     ))}
   </ul>
 );
