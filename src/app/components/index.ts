@@ -13,3 +13,4 @@ export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./Title";
 export * from "./WordLink";
+export * from "./WordLinkSet";
