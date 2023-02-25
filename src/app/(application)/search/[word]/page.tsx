@@ -7,8 +7,6 @@ import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
 
-export const dynamic = "force-static";
-
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
 });

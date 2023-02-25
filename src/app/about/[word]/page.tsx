@@ -7,8 +7,6 @@ import styles from "./page.module.scss";
 import { WordFountain } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 
-export const dynamic = "force-static";
-
 // This is never rendered on clients.
 const defaultWord = "a";
 
