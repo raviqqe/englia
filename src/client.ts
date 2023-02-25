@@ -11,11 +11,13 @@ import { FirebaseAuthenticationController } from "./infrastructure/firebase/fire
 import { FirebaseInitializer } from "./infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "./infrastructure/firebase/firestore-current-user-repository";
 import { FirestoreSearchHistoryRepository } from "./infrastructure/firebase/firestore-search-history-repository";
+import { FirestoreWordListRepository } from "./infrastructure/firebase/firestore-word-list-repository";
 import { GooglePlayPurchaseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
 import { IPurchaseController } from "./infrastructure/purchase-controller";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
+import { IWordListRepository } from "./infrastructure/word-list-repository";
 
 export interface IClientApplication {
   accountDeleter: AccountDeleter;
@@ -26,6 +28,7 @@ export interface IClientApplication {
   searchHistorySaver: SearchHistorySaver;
   subscriptionAvailabilityChecker: SubscriptionAvailabilityChecker;
   subscriptionChecker: SubscriptionChecker;
+  wordListRepository: IWordListRepository;
 }
 
 export const initializeClientApplication =
@@ -93,5 +96,6 @@ export const initializeClientApplication =
         purchaseController
       ),
       subscriptionChecker,
+      wordListRepository: new FirestoreWordListRepository(firebaseApp),
     };
   };
