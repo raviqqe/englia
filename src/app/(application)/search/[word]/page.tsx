@@ -5,11 +5,8 @@ import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
-import {
-  createTitle,
-  decodeWordSlug,
-  generateWordStaticParams,
-} from "@/app/utilities";
+import { createTitle, decodeWordSlug } from "@/app/utilities";
+import { generateWordStaticParams } from "@/app/utilities/server";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
