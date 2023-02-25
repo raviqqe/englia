@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  FlatButton,
   Loading,
   MenuBox,
   Message,
@@ -10,6 +11,8 @@ import {
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
 import { useState } from "react";
+import { IoMdClose } from "react-icons/io";
+import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import styles from "./WordList.module.scss";
@@ -38,8 +41,21 @@ export const WordList = ({ list }: IProps): JSX.Element => {
         <h2 className={styles.title}>{list.name}</h2>
         <ThreeDotMenu open={menuOpen} onOpen={() => setMenuOpen(true)}>
           <MenuBox>
-            hello
-            <button onClick={() => setMenuOpen(false)}>x</button>
+            <FlatButton
+              icon={<MdDriveFileRenameOutline />}
+              onClick={() => {
+                // TODO Rename a word list.
+              }}
+            >
+              Rename
+            </FlatButton>
+            <FlatButton
+              icon={<IoMdClose />}
+              onClick={() => setMenuOpen(false)}
+              theme="secondary"
+            >
+              Close
+            </FlatButton>
           </MenuBox>
         </ThreeDotMenu>
       </div>

@@ -1,0 +1,21 @@
+.button {
+  composes: buttonEffect from "../common.module.scss";
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-shrink: 0;
+  padding: 0.7em 1em;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  color: var(--primary-text-color);
+}
+
+.secondary {
+  color: var(--secondary-text-color);
+}
+
+.icon {
+  font-size: 1.2em;
+  line-height: 0;
+}
