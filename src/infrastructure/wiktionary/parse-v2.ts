@@ -36,6 +36,7 @@ interface ILanguage {
   etymologies: IEtymology[];
 }
 
+const multiLineSeparator = " / ";
 const englishId = "English";
 
 export const parse = (html: string): IWordDefinition | null => {
@@ -310,7 +311,7 @@ const example = (): Parser<ChildNode, string | null> =>
             .map((node) =>
               normalizeText(removeAnnotations(domutils.textContent(node)))
             )
-            .join(" / ")
+            .join(multiLineSeparator)
         ) || null
       : null;
   });
