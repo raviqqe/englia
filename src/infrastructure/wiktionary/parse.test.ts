@@ -1,7 +1,21 @@
 import { readFile } from "fs/promises";
 import { resolve } from "path";
-import { it, expect } from "vitest";
-import { parse } from "./parse";
+import { Input, many } from "@raviqqe/parsdown";
+import { ChildNode } from "domhandler";
+import { parseDocument } from "htmlparser2";
+import { it, expect, describe } from "vitest";
+import {
+  attribute,
+  attributes,
+  etymology,
+  nodeInput,
+  parentheses,
+  parse,
+  partOfSpeech,
+} from "./parse";
+
+const createInput = (html: string): Input<ChildNode> =>
+  nodeInput(parseDocument(html).firstChild);
 
 for (const page of [
   "apple",
@@ -26,3 +40,283 @@ for (const page of [
     ).toMatchSnapshot();
   });
 }
+
+it("parses an etymology", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(etymology()(createInput(input))).toEqual({
+    partsOfSpeech: [
+      {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+    ],
+    pronunciation: null,
+    word: "apple",
+  });
+});
+
+it("parses etymologies", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+    <h3>
+      <span class="mw-headline" id="Etymology_2">Etymology 2</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(many(etymology())(createInput(input))).toEqual([
+    {
+      partsOfSpeech: [
+        {
+          attributes: [],
+          definitions: [],
+          partOfSpeech: "noun",
+        },
+      ],
+      pronunciation: null,
+      word: "apple",
+    },
+    {
+      partsOfSpeech: [
+        {
+          attributes: [],
+          definitions: [],
+          partOfSpeech: "noun",
+        },
+      ],
+      pronunciation: null,
+      word: "apple",
+    },
+  ]);
+});
+
+it("parses an etymology with pronunciation", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Etymology">Etymology</span>
+    </h3>
+    <h3>
+      <span class="mw-headline" id="Pronunciation">Pronunciation</span>
+    </h3>
+    <ul></ul>
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(etymology()(createInput(input))).toEqual({
+    partsOfSpeech: [
+      {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+    ],
+    pronunciation: null,
+    word: "apple",
+  });
+});
+
+it("parses a part of speech", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(partOfSpeech()(createInput(input))).toEqual({
+    partOfSpeech: {
+      attributes: [],
+      definitions: [],
+      partOfSpeech: "noun",
+    },
+    word: "apple",
+  });
+});
+
+it("parses parts of speech", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+    <h3>
+      <span class="mw-headline" id="verb">Verb</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(many(partOfSpeech())(createInput(input))).toEqual([
+    {
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+      word: "apple",
+    },
+    {
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "verb",
+      },
+      word: "apple",
+    },
+  ]);
+});
+
+it("parses parts of speech with garbage sections", () => {
+  const input = `
+    <h3>
+      <span class="mw-headline" id="Noun">Noun</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+    <h4>
+      <span class="mw-headline" id="Foo">foo</span> 
+    </h4>
+    <h3>
+      <span class="mw-headline" id="Verb">verb</span> 
+    </h3>
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+    <ol></ol>
+  `;
+
+  expect(many(partOfSpeech())(createInput(input))).toEqual([
+    {
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "noun",
+      },
+      word: "apple",
+    },
+    {
+      partOfSpeech: {
+        attributes: [],
+        definitions: [],
+        partOfSpeech: "verb",
+      },
+      word: "apple",
+    },
+  ]);
+});
+
+describe(attributes.name, () => {
+  it("parses an attribute", () => {
+    expect(attributes()(createInput("(<i>foo</i><b>bar</b>)"))).toEqual([
+      { name: "foo", value: "bar" },
+    ]);
+  });
+
+  it("parses attributes", () => {
+    expect(
+      attributes()(createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)"))
+    ).toEqual([
+      { name: "foo", value: "bar" },
+      { name: "baz", value: "blah" },
+    ]);
+  });
+
+  it("skips garbage", () => {
+    expect(
+      attributes()(createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)"))
+    ).toEqual([{ name: "foo", value: "bar" }]);
+  });
+});
+
+describe(attribute.name, () => {
+  it("parses an attribute", () => {
+    expect(attribute()(createInput("<i>name</i>foo"))).toEqual({
+      name: "name",
+      value: "foo",
+    });
+  });
+
+  it("parses an attribute with an annotation", () => {
+    expect(
+      attribute()(
+        createInput("<i>name</i> <span>(</span>bar<span>)</span> foo")
+      )
+    ).toEqual({
+      name: "name",
+      value: "(bar) foo",
+    });
+  });
+
+  it("fails to parse an attribute with an incomplete annotation", () => {
+    expect(
+      attribute()(createInput("<i>name</i> bar<span>)</span> foo"))
+    ).toEqual({
+      name: "name",
+      value: "bar",
+    });
+  });
+});
+
+describe(parentheses.name, () => {
+  it("parses empty parentheses", () => {
+    expect(
+      parentheses()(createInput("<span>(</span><span>)</span>"))
+    ).toHaveLength(2);
+  });
+
+  it("parses parentheses with a word", () => {
+    expect(
+      parentheses()(createInput("<span>(</span>foo<span>)</span>"))
+    ).toHaveLength(3);
+  });
+
+  it("parses parentheses with words", () => {
+    expect(
+      parentheses()(createInput("<span>(</span>foo<br/>bar<span>)</span>"))
+    ).toHaveLength(5);
+  });
+});
