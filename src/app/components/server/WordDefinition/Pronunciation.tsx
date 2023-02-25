@@ -4,6 +4,7 @@ import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
 import styles from "./Pronunciation.module.scss";
 import { useSettings } from "@/app/hooks";
+import { CircleButton } from "../../CircleButton";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `
@@ -29,8 +30,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
     <div className={styles.container}>
       {pronunciation}
       {subscribed && (
-        <button
-          className={styles.button}
+        <CircleButton
           onClick={() =>
             window.speechSynthesis.speak(
               new SpeechSynthesisUtterance(
@@ -40,7 +40,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
           }
         >
           <IoMdMegaphone />
-        </button>
+        </CircleButton>
       )}
     </div>
   );

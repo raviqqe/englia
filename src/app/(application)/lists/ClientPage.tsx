@@ -3,15 +3,16 @@
 import { Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useAsync } from "react-use";
+import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
 import { WordList } from "./WordList";
 import styles from "./page.module.scss";
+import { sortBy } from "lodash";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
   const { signedIn } = useSettings();
-  const { value: iterable } = useAsync(
+  const { value: iterable, retry } = useAsyncRetry(
     async () => application?.wordListRepository.list(),
     [application]
   );
@@ -28,10 +29,13 @@ export const Page = (): JSX.Element => {
       {signedIn ? (
         <>
           <div className={styles.lists}>
-            <CreateListButton />
-            {(lists ?? []).map((list) => (
+            {sortBy(lists ?? [], ({ name }) => [
+              name.toLocaleLowerCase(),
+              name,
+            ]).map((list) => (
               <WordList key={list.id} list={list} />
             ))}
+            {done && <CreateListButton onCreate={retry} />}
           </div>
           {!done && <Loading ref={ref} />}
         </>

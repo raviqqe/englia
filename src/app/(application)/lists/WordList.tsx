@@ -1,8 +1,15 @@
 "use client";
 
-import { Loading, WordLink } from "@/app/components";
+import {
+  Loading,
+  MenuBox,
+  Message,
+  ThreeDotMenu,
+  WordLinkSet,
+} from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
+import { useState } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import styles from "./WordList.module.scss";
@@ -23,16 +30,27 @@ export const WordList = ({ list }: IProps): JSX.Element => {
     loading,
     onLoadMore: next,
   });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>{list.name}</h2>
-      <div className={styles.words}>
-        {(words ?? []).map((word) => (
-          <WordLink key={word} word={word} />
-        ))}
-        {!done && <Loading ref={ref} />}
+      <div className={styles.header}>
+        <h2 className={styles.title}>{list.name}</h2>
+        <ThreeDotMenu open={menuOpen} onOpen={() => setMenuOpen(true)}>
+          <MenuBox>
+            hello
+            <button onClick={() => setMenuOpen(false)}>x</button>
+          </MenuBox>
+        </ThreeDotMenu>
       </div>
+      {!words ? null : words.length ? (
+        <div className={styles.words}>
+          <WordLinkSet words={words ?? []} />
+        </div>
+      ) : (
+        <Message>No word is in this list.</Message>
+      )}
+      {!done && <Loading ref={ref} />}
     </div>
   );
 };

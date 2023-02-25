@@ -4,7 +4,11 @@ import { useApplication } from "@/app/hooks";
 import { FaPlus } from "react-icons/fa";
 import styles from "./CreateListButton.module.scss";
 
-export const CreateListButton = (): JSX.Element => {
+interface IProps {
+  onCreate?: () => void;
+}
+
+export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
   const application = useApplication();
 
   return (
@@ -18,9 +22,10 @@ export const CreateListButton = (): JSX.Element => {
         }
 
         await application?.wordListRepository.create({ name });
+        onCreate?.();
       }}
     >
-      <FaPlus />
+      <FaPlus className={styles.icon} />
     </button>
   );
 };

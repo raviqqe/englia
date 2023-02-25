@@ -13,7 +13,10 @@ export const useAsyncIterable = <T>(
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => setArray(null), [iterable]);
+  useEffect(() => {
+    setArray(null);
+    setDone(false);
+  }, [iterable]);
 
   const next = useCallback(async () => {
     if (!iterable) {

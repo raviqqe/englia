@@ -23,7 +23,7 @@ interface IWordListWord {
 }
 
 const listBatchSize = 5;
-const wordBatchSize = 20;
+const wordBatchSize = 10;
 
 export class FirestoreWordListRepository implements IWordListRepository {
   private readonly auth: Auth;

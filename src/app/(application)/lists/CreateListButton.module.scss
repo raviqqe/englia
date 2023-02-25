@@ -1,3 +1,9 @@
 .container {
-  composes: container from "./WordList.module.scss";
+  composes: list from "./WordList.module.scss";
+  composes: buttonEffect from "@/app/common.module.scss";
+  color: var(--secondary-text-color);
+}
+
+.icon {
+  font-size: 1.5rem;
 }
