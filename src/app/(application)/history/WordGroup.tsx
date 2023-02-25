@@ -1,5 +1,5 @@
 import styles from "./WordGroup.module.scss";
-import { WordLink } from "./WordLink";
+import { WordLink } from "@/app/components";
 
 interface IProps {
   title: string;

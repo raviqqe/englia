@@ -1,6 +1,6 @@
 import Link from "next/link";
 import styles from "./WordLink.module.scss";
-import { LinkIcon } from "@/app/components";
+import { LinkIcon } from "./icons/LinkIcon";
 
 interface IProps {
   word: string;
