@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import { History } from "./History";
+import { Page } from "./ClientPage";
 import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle(["Search History"]) };
 
-export default (): JSX.Element => <History />;
+export default (): JSX.Element => <Page />;
