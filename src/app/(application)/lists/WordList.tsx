@@ -29,7 +29,7 @@ export const WordList = ({ list }: IProps): JSX.Element => {
       <h2 className={styles.title}>{list.name}</h2>
       <div className={styles.words}>
         {(words ?? []).map((word) => (
-          <WordLink word={word} />
+          <WordLink key={word} word={word} />
         ))}
         {!done && <Loading ref={ref} />}
       </div>

@@ -30,7 +30,7 @@ export const WordLists = (): JSX.Element => {
           <div className={styles.lists}>
             <CreateListButton />
             {(lists ?? []).map((list) => (
-              <WordList list={list} />
+              <WordList key={list.id} list={list} />
             ))}
           </div>
           {!done && <Loading ref={ref} />}
