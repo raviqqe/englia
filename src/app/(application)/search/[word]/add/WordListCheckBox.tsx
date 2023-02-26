@@ -2,7 +2,7 @@
 
 import { IWordList } from "@/domain";
 import { useId } from "react";
-import styles from "./WordListInput.module.scss";
+import styles from "./WordListCheckBox.module.scss";
 
 interface IProps {
   list: IWordList;
@@ -10,7 +10,7 @@ interface IProps {
   onChange: (checked: boolean) => void;
 }
 
-export const WordListInput = ({
+export const WordListCheckBox = ({
   list,
   checked,
   onChange,

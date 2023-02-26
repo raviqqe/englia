@@ -8,7 +8,7 @@ import { useState } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
-import { WordListInput } from "./WordListInput";
+import { WordListCheckBox } from "./WordListCheckBox";
 import { ButtonGroup } from "@/app/components/ButtonGroup";
 
 interface IProps {
@@ -35,7 +35,7 @@ export const AddToListModal = ({ word }: IProps): JSX.Element => {
       <Title>Add to lists</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <WordListInput
+          <WordListCheckBox
             list={list}
             checked={listIds.includes(list.id)}
             onChange={(checked) => {
