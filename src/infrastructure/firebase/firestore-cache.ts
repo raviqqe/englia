@@ -2,6 +2,7 @@ import { join } from "path";
 import { App } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
 import { ICache } from "../cache";
+import { formatJson } from "@/domain";
 
 const versionField = "__cacheVersion";
 
@@ -25,7 +26,9 @@ export class FirestoreCache<T extends object> implements ICache<T> {
       | (T & { [versionField]: number })
       | undefined;
 
-    return data && data[versionField] === this.version ? data : null;
+    return data && data[versionField] === this.version
+      ? formatJson(data)
+      : null;
   }
 
   public async set(id: string, data: T): Promise<void> {
