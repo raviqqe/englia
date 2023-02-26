@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTitle, decodeWordSlug, sanitizeInput } from ".";
+import { createTitle, decodeWordSlug, sanitizeInput } from "./utilities";
 import configuration from "@/configuration.json";
 
 describe(createTitle.name, () => {
