@@ -1,6 +1,6 @@
 "use client";
 
-import { Loading, Message, Title } from "@/app/components";
+import { Link, Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
@@ -44,7 +44,10 @@ export const Page = (): JSX.Element => {
           {!done && <Loading ref={ref} />}
         </>
       ) : (
-        <Message>Word lists require sign-in!</Message>
+        <Message>
+          Word lists require device sync. Go to{" "}
+          <Link href="/settings">Settings</Link> and enable device sync.
+        </Message>
       )}
     </main>
   );
