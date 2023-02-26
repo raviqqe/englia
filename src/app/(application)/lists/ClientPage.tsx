@@ -28,16 +28,20 @@ export const Page = (): JSX.Element => {
       <Title className={styles.title}>Word lists</Title>
       {signedIn ? (
         <>
-          <ul className={styles.lists}>
-            <li>
-              <CreateListButton onCreate={retry} />
-            </li>
-            {(lists ?? []).map((list) => (
-              <li key={list.id}>
-                <WordList list={list} onChange={retry} />
+          {lists?.length === 0 ? (
+            <Message>You have no word list yet.</Message>
+          ) : (
+            <ul className={styles.lists}>
+              <li>
+                <CreateListButton onCreate={retry} />
               </li>
-            ))}
-          </ul>
+              {(lists ?? []).map((list) => (
+                <li key={list.id}>
+                  <WordList list={list} onChange={retry} />
+                </li>
+              ))}
+            </ul>
+          )}
           {!done && <Loading ref={ref} />}
         </>
       ) : (
