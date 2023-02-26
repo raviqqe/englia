@@ -6,7 +6,7 @@ import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
 import { CancelButton } from "./CancelButton";
 import { WordListCheckBox } from "./WordListCheckBox";
-import { Loading, Title } from "@/app/components";
+import { Loading, NoWordListMessage, Title } from "@/app/components";
 import { ButtonGroup } from "@/app/components/ButtonGroup";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 
@@ -47,6 +47,7 @@ export const AddToListModal = ({ word }: IProps): JSX.Element => {
             }}
           />
         ))}
+        {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
       <ButtonGroup>
