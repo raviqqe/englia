@@ -1,0 +1,57 @@
+"use client";
+
+import styles from "./page.module.scss";
+import { Loading, Title } from "@/app/components";
+import { CancelButton } from "./CancelButton";
+import { AddButton } from "./AddButton";
+import { useState } from "react";
+import useInfiniteScroll from "react-infinite-scroll-hook";
+import { useAsync } from "react-use";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { WordListInput } from "./WordListInput";
+
+interface IProps {
+  word: string;
+}
+
+export const AddToListModal = ({ word }: IProps): JSX.Element => {
+  const application = useApplication();
+  const { value: iterable } = useAsync(
+    async () => application?.wordListRepository.list(),
+    [application]
+  );
+  const { value: lists, done, next, loading } = useAsyncIterable(iterable);
+  const [ref] = useInfiniteScroll({
+    hasNextPage: !done,
+    loading,
+    onLoadMore: next,
+  });
+
+  const [listIds, setListIds] = useState<string[]>([]);
+
+  return (
+    <main className={styles.container}>
+      <Title>Add to lists</Title>
+      <div className={styles.lists}>
+        {(lists ?? []).map((list) => (
+          <WordListInput
+            list={list}
+            checked={listIds.includes(list.id)}
+            onChange={(checked) => {
+              setListIds(() =>
+                checked
+                  ? [list.id, ...listIds]
+                  : listIds.filter((listId) => listId !== list.id)
+              );
+            }}
+          />
+        ))}
+        {!done && <Loading ref={ref} />}
+      </div>
+      <div className={styles.buttons}>
+        <CancelButton />
+        <AddButton disabled={!listIds.length} listIds={listIds} word={word} />
+      </div>
+    </main>
+  );
+};
