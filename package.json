@@ -51,6 +51,7 @@
     "react-icons": "^4.7.1",
     "react-infinite-scroll-hook": "^4.0.4",
     "react-use": "^17.4.0",
+    "sort-json": "^2.0.1",
     "tiny-async-pool": "^2.1.0",
     "use-window-focus": "^1.4.2",
     "zod": "^3.20.6"
@@ -66,6 +67,7 @@
     "@types/node": "^18.14.1",
     "@types/react": "^18.0.27",
     "@types/react-dom": "^18.0.11",
+    "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
     "@vitejs/plugin-react": "^3.1.0",
     "@vitest/coverage-c8": "^0.28.5",
