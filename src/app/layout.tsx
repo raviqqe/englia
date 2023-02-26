@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
+import { Axe } from "./Axe";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
@@ -27,5 +28,6 @@ export default ({ children }: IProps): JSX.Element => (
     </head>
     <body className={font.className}>{children}</body>
     <ServiceWorker />
+    <Axe />
   </html>
 );
