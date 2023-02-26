@@ -6,12 +6,11 @@ import { Splash } from "./Splash";
 import styles from "./page.module.scss";
 import { WordFountain } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
-import { generateWordStaticParams } from "@/app/utilities/server";
 
 // This is never rendered on clients.
 const defaultWord = "a";
 
-export const generateStaticParams = generateWordStaticParams;
+export const generateStaticParams = () => [];
 
 interface IProps {
   params: {
