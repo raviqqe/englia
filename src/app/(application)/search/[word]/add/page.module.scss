@@ -1,0 +1,17 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  overflow: scroll;
+  padding: var(--page-padding);
+  background: var(--card-background-color);
+  border-radius: 1rem;
+  max-width: min(64rem, var(--modal-width));
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

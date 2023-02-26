@@ -1,7 +1,7 @@
 "use client";
 
+import { AddIcon } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { FaPlus } from "react-icons/fa";
 import styles from "./CreateListButton.module.scss";
 
 interface IProps {
@@ -25,7 +25,7 @@ export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
         onCreate?.();
       }}
     >
-      <FaPlus className={styles.icon} />
+      <AddIcon className={styles.icon} />
     </button>
   );
 };

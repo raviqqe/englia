@@ -2,6 +2,7 @@
   overflow: scroll;
   display: flex;
   flex-direction: column;
+  position: relative;
 
   > * {
     padding: 1.5rem 1rem;
@@ -15,4 +16,10 @@
 .emptyResult {
   margin: 0;
   color: var(--secondary-text-color);
+}
+
+.buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
 }

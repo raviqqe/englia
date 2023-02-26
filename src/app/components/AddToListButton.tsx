@@ -1,19 +1,20 @@
 "use client";
 
-import { FaPlus } from "react-icons/fa";
-import { useLinkClick } from "../hooks";
+import { useLinkClick, useSettings } from "../hooks";
 import { CircleButton } from "./CircleButton";
+import { AddIcon } from "./icons";
 
 interface IProps {
   word: string;
 }
 
-export const AddToListButton = ({ word }: IProps): JSX.Element => {
+export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
+  const { signedIn } = useSettings();
   const onClick = useLinkClick(`/search/${word}/add`);
 
-  return (
+  return signedIn ? (
     <CircleButton onClick={onClick}>
-      <FaPlus />
+      <AddIcon />
     </CircleButton>
-  );
+  ) : null;
 };
