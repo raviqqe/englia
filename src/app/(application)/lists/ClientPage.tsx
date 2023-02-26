@@ -25,7 +25,7 @@ export const Page = (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title className={styles.title}>Word lists</Title>
+      <Title className={styles.title}>Word Lists</Title>
       {signedIn ? (
         <>
           <ul className={styles.lists}>
@@ -38,6 +38,7 @@ export const Page = (): JSX.Element => {
               </li>
             ))}
           </ul>
+          {!lists?.length && <Message>You have no word list yet.</Message>}
           {!done && <Loading ref={ref} />}
         </>
       ) : (
