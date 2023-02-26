@@ -31,7 +31,7 @@ export const AddToListModal = ({ word }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title>Add to lists</Title>
+      <Title>Add to Word Lists</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
           <WordListCheckBox
