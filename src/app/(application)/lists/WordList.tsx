@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  CloseIcon,
+  DeleteIcon,
   FlatButton,
   Loading,
   MenuBox,
@@ -11,7 +13,6 @@ import {
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
 import { useState } from "react";
-import { IoMdClose } from "react-icons/io";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
@@ -57,7 +58,16 @@ export const WordList = ({ list }: IProps): JSX.Element => {
               Rename
             </FlatButton>
             <FlatButton
-              icon={<IoMdClose />}
+              icon={<DeleteIcon />}
+              onClick={async () => {
+                await application?.wordListRepository.delete(list.id);
+                setMenuOpen(false);
+              }}
+            >
+              Delete
+            </FlatButton>
+            <FlatButton
+              icon={<CloseIcon />}
               onClick={() => setMenuOpen(false)}
               theme="secondary"
             >

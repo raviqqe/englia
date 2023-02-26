@@ -1,4 +1,4 @@
-export * from "./AddWordToListButton";
+export * from "./AddToListButton";
 export * from "./FlatButton";
 export * from "./ApplicationName";
 export * from "./Button";
