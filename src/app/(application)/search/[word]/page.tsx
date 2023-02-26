@@ -11,6 +11,7 @@ export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
 });
 
+// TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];
 
 interface IProps {
