@@ -7,7 +7,12 @@ interface IProps {
 }
 
 export const MenuBox = ({ children, onMouseLeave }: IProps): JSX.Element => (
-  <div className={styles.container} onMouseLeave={onMouseLeave} role="menu">
+  <div
+    className={styles.container}
+    onMouseLeave={onMouseLeave}
+    role="menu"
+    tabIndex={0}
+  >
     {children}
   </div>
 );
