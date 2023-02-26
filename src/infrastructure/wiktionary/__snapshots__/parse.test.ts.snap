@@ -2100,6 +2100,22 @@ exports[`parses a page of synapse 1`] = `
         {
           "attributes": [
             {
+              "name": "plural",
+              "value": "synapses",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "The junction between the terminal of a neuron and either another neuron or a muscle or gland cell, over which nerve impulses pass.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
               "name": "third-person singular simple present",
               "value": "synapses",
             },
