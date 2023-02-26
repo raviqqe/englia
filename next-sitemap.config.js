@@ -1,4 +1,4 @@
-import configuration from "./src/configuration.json";
+import configuration from "./src/configuration.json" assert { type: "json" };
 
 /** @type {import('next-sitemap').IConfig} */
 export default {
