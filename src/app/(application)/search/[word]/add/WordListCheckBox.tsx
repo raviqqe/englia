@@ -1,8 +1,8 @@
 "use client";
 
-import { IWordList } from "@/domain";
 import { useId } from "react";
 import styles from "./WordListCheckBox.module.scss";
+import { IWordList } from "@/domain";
 
 interface IProps {
   list: IWordList;
@@ -20,10 +20,10 @@ export const WordListCheckBox = ({
   return (
     <div className={styles.container}>
       <input
-        id={id}
-        type="checkbox"
         checked={checked}
+        id={id}
         onChange={(event) => onChange(event.currentTarget.checked)}
+        type="checkbox"
       />
       <label htmlFor={id}>{list.name}</label>
     </div>

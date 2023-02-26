@@ -1,8 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { AddIcon, Button } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-import { useRouter } from "next/navigation";
 
 interface IProps {
   listIds: string[];
@@ -16,8 +16,8 @@ export const AddButton = ({ listIds, word, disabled }: IProps): JSX.Element => {
 
   return (
     <Button
-      icon={<AddIcon />}
       disabled={disabled}
+      icon={<AddIcon />}
       onClick={async () => {
         for (const listId of listIds) {
           await application?.wordListRepository.createWord(listId, word);

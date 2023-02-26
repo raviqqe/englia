@@ -44,9 +44,10 @@ export class FirestoreWordListRepository implements IWordListRepository {
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => {
-        return { ...snapshot.data(), id: snapshot.id };
-      });
+      yield result.docs.map((snapshot) => ({
+        ...snapshot.data(),
+        id: snapshot.id,
+      }));
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
@@ -80,9 +81,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => {
-        return snapshot.data().word;
-      });
+      yield result.docs.map((snapshot) => snapshot.data().word);
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }

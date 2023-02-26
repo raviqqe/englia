@@ -1,5 +1,9 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import { MdDriveFileRenameOutline } from "react-icons/md";
+import useInfiniteScroll from "react-infinite-scroll-hook";
+import styles from "./WordList.module.scss";
 import {
   CloseIcon,
   DeleteIcon,
@@ -12,11 +16,6 @@ import {
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
-import { useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md";
-import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useAsync } from "react-use";
-import styles from "./WordList.module.scss";
 
 interface IProps {
   list: IWordList;
@@ -25,8 +24,8 @@ interface IProps {
 
 export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const application = useApplication();
-  const { value: iterable } = useAsync(
-    async () => application?.wordListRepository.listWords(list.id),
+  const iterable = useMemo(
+    () => application?.wordListRepository.listWords(list.id),
     [application]
   );
   const { value: words, done, next, loading } = useAsyncIterable(iterable);
@@ -41,7 +40,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
     <div className={styles.container}>
       <div className={styles.header}>
         <h2 className={styles.title}>{list.name}</h2>
-        <ThreeDotMenu open={menuOpen} onOpen={() => setMenuOpen(true)}>
+        <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
           <MenuBox onMouseLeave={() => setMenuOpen(false)}>
             <FlatButton
               icon={<MdDriveFileRenameOutline />}

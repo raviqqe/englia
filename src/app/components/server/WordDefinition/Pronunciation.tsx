@@ -2,9 +2,9 @@
 
 import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
+import { CircleButton } from "../../CircleButton";
 import styles from "./Pronunciation.module.scss";
 import { useSettings } from "@/app/hooks";
-import { CircleButton } from "../../CircleButton";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `

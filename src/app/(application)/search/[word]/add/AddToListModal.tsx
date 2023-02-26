@@ -1,15 +1,14 @@
 "use client";
 
-import styles from "./AddToListModal.module.scss";
-import { Loading, Title } from "@/app/components";
-import { CancelButton } from "./CancelButton";
-import { AddButton } from "./AddButton";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useAsync } from "react-use";
-import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { AddButton } from "./AddButton";
+import styles from "./AddToListModal.module.scss";
+import { CancelButton } from "./CancelButton";
 import { WordListCheckBox } from "./WordListCheckBox";
+import { Loading, Title } from "@/app/components";
 import { ButtonGroup } from "@/app/components/ButtonGroup";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
 
 interface IProps {
   word: string;
@@ -17,8 +16,8 @@ interface IProps {
 
 export const AddToListModal = ({ word }: IProps): JSX.Element => {
   const application = useApplication();
-  const { value: iterable } = useAsync(
-    async () => application?.wordListRepository.list(),
+  const iterable = useMemo(
+    () => application?.wordListRepository.list(),
     [application]
   );
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
@@ -36,8 +35,9 @@ export const AddToListModal = ({ word }: IProps): JSX.Element => {
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
           <WordListCheckBox
-            list={list}
             checked={listIds.includes(list.id)}
+            key={list.id}
+            list={list}
             onChange={(checked) => {
               setListIds(() =>
                 checked

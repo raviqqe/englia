@@ -1,7 +1,7 @@
 "use client";
 
-import { CancelButton as Button } from "@/app/components";
 import { useRouter } from "next/navigation";
+import { CancelButton as Button } from "@/app/components";
 
 export const CancelButton = (): JSX.Element => {
   const router = useRouter();
