@@ -5,12 +5,18 @@ import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
 import { WordList } from "./WordList";
 import styles from "./page.module.scss";
-import { Link, Loading, Message, Title } from "@/app/components";
+import {
+  Link,
+  Loading,
+  Message,
+  NoWordListMessage,
+  Title,
+} from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
-  const { signedIn } = useSettings();
+  const settings = useSettings();
   const { value: iterable, retry } = useAsyncRetry(
     // eslint-disable-next-line @typescript-eslint/require-await
     async () => application?.wordListRepository.list(),
@@ -26,7 +32,9 @@ export const Page = (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title className={styles.title}>Word Lists</Title>
-      {signedIn ? (
+      {settings.loading.signedIn ? (
+        <Loading />
+      ) : settings.signedIn ? (
         <>
           <ul className={styles.lists}>
             <li>
@@ -38,7 +46,7 @@ export const Page = (): JSX.Element => {
               </li>
             ))}
           </ul>
-          {!lists?.length && <Message>You have no word list yet.</Message>}
+          {lists?.length === 0 && <NoWordListMessage />}
           {!done && <Loading ref={ref} />}
         </>
       ) : (
