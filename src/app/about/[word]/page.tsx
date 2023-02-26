@@ -10,7 +10,7 @@ import { decodeWordSlug } from "@/app/utilities";
 // This is never rendered on clients.
 const defaultWord = "a";
 
-export const generateStaticParams = () => [];
+export const generateStaticParams = (): never[] => [];
 
 interface IProps {
   params: {

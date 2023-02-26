@@ -11,7 +11,7 @@ export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
 });
 
-export const generateStaticParams = () => [];
+export const generateStaticParams = (): never[] => [];
 
 interface IProps {
   params: {
