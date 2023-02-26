@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaCog, FaHistory, FaSearch } from "react-icons/fa";
+import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import { ApplicationName } from "@/app/components";
@@ -12,6 +12,7 @@ export const Menu = (): JSX.Element => (
     <div className={styles.menuItems}>
       <MenuItem href="/search" icon={<FaSearch />} name="Search" />
       <MenuItem href="/history" icon={<FaHistory />} name="History" />
+      <MenuItem href="/lists" icon={<FaList />} name="Lists" />
       <MenuItem href="/settings" icon={<FaCog />} name="Settings" />
     </div>
   </nav>

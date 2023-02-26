@@ -1,7 +1,6 @@
 "use client";
 
-import { MdDeleteForever } from "react-icons/md";
-import { Button } from "@/app/components";
+import { Button, DeleteIcon } from "@/app/components";
 import { useApplication, useSettings } from "@/app/hooks";
 
 export const DeleteAccountButton = (): JSX.Element => {
@@ -10,7 +9,7 @@ export const DeleteAccountButton = (): JSX.Element => {
 
   return (
     <Button
-      icon={<MdDeleteForever />}
+      icon={<DeleteIcon />}
       onClick={async () => {
         if (
           !application ||

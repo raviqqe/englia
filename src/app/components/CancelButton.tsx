@@ -1,5 +1,5 @@
-import { MdOutlineCancel } from "react-icons/md";
 import { Button } from "./Button";
+import { CloseIcon } from "./icons";
 
 interface IProps {
   disabled?: boolean;
@@ -7,7 +7,7 @@ interface IProps {
 }
 
 export const CancelButton = (props: IProps): JSX.Element => (
-  <Button icon={<MdOutlineCancel />} theme="secondary" {...props}>
+  <Button icon={<CloseIcon />} theme="secondary" {...props}>
     Cancel
   </Button>
 );
