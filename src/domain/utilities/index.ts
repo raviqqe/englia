@@ -1,5 +1,3 @@
-import sortJson from "sort-json";
-
 export const sleep = async (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -15,5 +13,3 @@ export const defer = <T, F extends (...args: never[]) => Promise<T>>(
     return lastCache ?? cache;
   };
 };
-
-export const formatJson = <T>(json: T): T => sortJson(json);
