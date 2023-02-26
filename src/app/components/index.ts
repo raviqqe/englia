@@ -12,7 +12,7 @@ export * from "./LoadingPlaceholder";
 export * from "./MenuBox";
 export * from "./Message";
 export * from "./Modal";
-export * from "./NoWordListMesssage";
+export * from "./NoWordListMessage";
 export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
