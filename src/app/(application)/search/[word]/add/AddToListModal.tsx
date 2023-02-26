@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./page.module.scss";
+import styles from "./AddToListModal.module.scss";
 import { Loading, Title } from "@/app/components";
 import { CancelButton } from "./CancelButton";
 import { AddButton } from "./AddButton";
@@ -9,6 +9,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsync } from "react-use";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { WordListInput } from "./WordListInput";
+import { ButtonGroup } from "@/app/components/ButtonGroup";
 
 interface IProps {
   word: string;
@@ -48,10 +49,10 @@ export const AddToListModal = ({ word }: IProps): JSX.Element => {
         ))}
         {!done && <Loading ref={ref} />}
       </div>
-      <div className={styles.buttons}>
+      <ButtonGroup>
         <CancelButton />
         <AddButton disabled={!listIds.length} listIds={listIds} word={word} />
-      </div>
+      </ButtonGroup>
     </main>
   );
 };

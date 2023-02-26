@@ -5,6 +5,7 @@ import { SubscriptionGuard } from "./SubscriptionGuard";
 import { SubscriptionPrice } from "./SubscriptionPrice";
 import styles from "./page.module.scss";
 import { Modal, SubscriptionDescription, Title } from "@/app/components";
+import { ButtonGroup } from "@/app/components/ButtonGroup";
 
 export default (): JSX.Element => (
   <>
@@ -14,10 +15,10 @@ export default (): JSX.Element => (
         <Title>Premium plan</Title>
         <SubscriptionPrice />
         <SubscriptionDescription />
-        <div className={styles.buttons}>
+        <ButtonGroup>
           <CancelButton />
           <SubscribeButton />
-        </div>
+        </ButtonGroup>
       </main>
     </Modal>
     <SubscriptionGuard />

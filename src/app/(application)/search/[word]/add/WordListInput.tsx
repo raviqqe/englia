@@ -1,3 +1,5 @@
+"use client";
+
 import { IWordList } from "@/domain";
 import { useId } from "react";
 import styles from "./WordListInput.module.scss";
