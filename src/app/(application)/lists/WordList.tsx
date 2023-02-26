@@ -80,7 +80,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
         </ThreeDotMenu>
       </div>
       {!words ? null : words.length ? (
-        <WordLinkSet words={words ?? []} />
+        <WordLinkSet words={words} />
       ) : (
         <Message>No word is in this list.</Message>
       )}
