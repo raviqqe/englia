@@ -2091,3 +2091,45 @@ exports[`parses a page of sound 1`] = `
   ],
 }
 `;
+
+exports[`parses a page of synapse 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "synapses",
+            },
+            {
+              "name": "present participle",
+              "value": "synapsing",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "synapsed",
+            },
+          ],
+          "definitions": [
+            {
+              "description": "(intransitive) To form a synapse.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "description": "(intransitive) To undergo synapsis.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈsɪnæps/",
+      "word": "synapse",
+    },
+  ],
+}
+`;
