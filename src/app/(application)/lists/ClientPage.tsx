@@ -35,12 +35,12 @@ export const Page = (): JSX.Element => {
                 name,
               ]).map((list) => (
                 <li key={list.id}>
-                  <WordList list={list} />
+                  <WordList list={list} onChange={retry} />
                 </li>
               ))}
-              {done && <CreateListButton onCreate={retry} />}
             </ul>
           )}
+          {done && <CreateListButton onCreate={retry} />}
           {!done && <Loading ref={ref} />}
         </>
       ) : (

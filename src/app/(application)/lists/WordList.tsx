@@ -20,9 +20,10 @@ import styles from "./WordList.module.scss";
 
 interface IProps {
   list: IWordList;
+  onChange?: () => void;
 }
 
-export const WordList = ({ list }: IProps): JSX.Element => {
+export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const application = useApplication();
   const { value: iterable } = useAsync(
     async () => application?.wordListRepository.listWords(list.id),
@@ -53,6 +54,7 @@ export const WordList = ({ list }: IProps): JSX.Element => {
 
                 await application?.wordListRepository.update(list.id, { name });
                 setMenuOpen(false);
+                onChange?.();
               }}
             >
               Rename
@@ -62,6 +64,7 @@ export const WordList = ({ list }: IProps): JSX.Element => {
               onClick={async () => {
                 await application?.wordListRepository.delete(list.id);
                 setMenuOpen(false);
+                onChange?.();
               }}
             >
               Delete
