@@ -1,5 +1,7 @@
+import configuration from "./src/configuration.json";
+
 /** @type {import('next-sitemap').IConfig} */
-module.exports = {
-  siteUrl: "https://" + require("./src/configuration.json").domain,
+export default {
+  siteUrl: "https://" + configuration.domain,
   generateRobotsTxt: true,
 };
