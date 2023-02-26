@@ -2,7 +2,7 @@
   composes: list from "./WordList.module.scss";
   composes: buttonEffect from "@/app/common.module.scss";
   color: var(--secondary-text-color);
-  flex-shrink: 0;
+  width: 100%;
 }
 
 .icon {
