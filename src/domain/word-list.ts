@@ -5,3 +5,5 @@ export interface IWordListInput {
 export interface IWordList extends IWordListInput {
   id: string;
 }
+
+export interface IWordListUpdate extends IWordListInput {}

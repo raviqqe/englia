@@ -13,10 +13,11 @@ import {
   query,
   setDoc,
   startAfter,
+  updateDoc,
 } from "firebase/firestore";
 import { last } from "lodash";
 import { IWordListRepository } from "../word-list-repository";
-import { IWordList, IWordListInput } from "@/domain";
+import { IWordList, IWordListInput, IWordListUpdate } from "@/domain";
 
 interface IWordListWord {
   word: string;
@@ -57,6 +58,13 @@ export class FirestoreWordListRepository implements IWordListRepository {
     await setDoc(doc(this.collection(), id), input);
 
     return id;
+  }
+
+  public async update(
+    id: string,
+    update: Partial<IWordListUpdate>
+  ): Promise<void> {
+    await updateDoc(doc(this.collection(), id), update);
   }
 
   public async delete(id: string): Promise<void> {

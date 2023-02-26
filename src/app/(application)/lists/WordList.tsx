@@ -44,14 +44,14 @@ export const WordList = ({ list }: IProps): JSX.Element => {
           <MenuBox onMouseLeave={() => setMenuOpen(false)}>
             <FlatButton
               icon={<MdDriveFileRenameOutline />}
-              onClick={() => {
-                const name = window.prompt("New list name?");
+              onClick={async () => {
+                const name = window.prompt("List name?");
 
                 if (!name) {
                   return;
                 }
 
-                // TODO Rename a word list.
+                await application?.wordListRepository.update(list.id, { name });
                 setMenuOpen(false);
               }}
             >
