@@ -7,7 +7,6 @@ import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
 import { WordList } from "./WordList";
 import styles from "./page.module.scss";
-import { sortBy } from "lodash";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
@@ -32,13 +31,11 @@ export const Page = (): JSX.Element => {
             <li>
               <CreateListButton onCreate={retry} />
             </li>
-            {sortBy(lists, ({ name }) => [name.toLocaleLowerCase(), name]).map(
-              (list) => (
-                <li key={list.id}>
-                  <WordList list={list} onChange={retry} />
-                </li>
-              )
-            )}
+            {(lists ?? []).map((list) => (
+              <li key={list.id}>
+                <WordList list={list} onChange={retry} />
+              </li>
+            ))}
           </ul>
           {!done && <Loading ref={ref} />}
         </>
