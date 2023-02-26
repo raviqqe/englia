@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { defer, sleep } from "./utilities";
+import { defer, sleep } from ".";
 
 it("sleeps", async () => {
   await sleep(0);
