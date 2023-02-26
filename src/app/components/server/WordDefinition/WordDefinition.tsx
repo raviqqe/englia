@@ -2,7 +2,6 @@ import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
 import { initializeServerApplication } from "@/server";
-import { AddToListButton } from "../../AddToListButton";
 
 interface IProps {
   word: string;
@@ -33,9 +32,6 @@ export const WordDefinition = async ({
           &quot;{word}&quot; is not found in our dictionary.
         </p>
       )}
-      <div className={styles.buttons}>
-        <AddToListButton word={word} />
-      </div>
     </div>
   );
 };
