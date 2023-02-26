@@ -47,7 +47,7 @@ export const initializeClientApplication =
     const remoteSearchHistoryRepository = new CachedSearchHistoryRepository(
       new FirestoreSearchHistoryRepository(
         firebaseApp,
-        configuration.searchHistory.queryBatchSize
+        configuration.searchHistory.batchSize
       )
     );
     const currentUserRepository = new FirestoreCurrentUserRepository(
@@ -96,6 +96,10 @@ export const initializeClientApplication =
         purchaseController
       ),
       subscriptionChecker,
-      wordListRepository: new FirestoreWordListRepository(firebaseApp),
+      wordListRepository: new FirestoreWordListRepository(
+        firebaseApp,
+        configuration.wordList.listBatchSize,
+        configuration.wordList.wordBatchSize
+      ),
     };
   };

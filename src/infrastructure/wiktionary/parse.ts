@@ -141,7 +141,7 @@ const word = (): Parser<
 
   return map(
     prefix(
-      many(textNode()),
+      many(blankNode()),
       token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node))
     ),
     (node) => {
@@ -325,8 +325,10 @@ const inner = <V>(
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
 
-const textNode = () =>
-  token((node: ChildNode) => node.type === ElementType.Text);
+const blankNode = () =>
+  token(
+    (node: ChildNode) => node.type === ElementType.Text || hasTag(node, "div")
+  );
 
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(

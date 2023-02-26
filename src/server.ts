@@ -30,7 +30,7 @@ export * from "./server/word-suggestion";
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
-const wordDefinitionVersion = 3;
+const wordDefinitionVersion = 4;
 
 export interface IServerApplication {
   errorReporter: IErrorReporter;

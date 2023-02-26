@@ -61,7 +61,14 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
             <FlatButton
               icon={<DeleteIcon />}
               onClick={async () => {
-                await application?.wordListRepository.delete(list.id);
+                if (
+                  !application ||
+                  !window.confirm("Are you sure to delete this list?")
+                ) {
+                  return;
+                }
+
+                await application.wordListRepository.delete(list.id);
                 setMenuOpen(false);
                 onChange?.();
               }}
