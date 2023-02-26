@@ -5,7 +5,11 @@
   "domain": "dictionary.code2d.org",
   "searchHistory": {
     "limit": 10,
-    "queryBatchSize": 50
+    "batchSize": 50
+  },
+  "wordList": {
+    "listBatchSize": 10,
+    "wordBatchSize": 20
   },
   "wordSuggestion": {
     "limit": 10

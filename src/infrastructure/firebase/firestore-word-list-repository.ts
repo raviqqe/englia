@@ -23,14 +23,15 @@ interface IWordListWord {
   word: string;
 }
 
-const listBatchSize = 5;
-const wordBatchSize = 10;
-
 export class FirestoreWordListRepository implements IWordListRepository {
   private readonly auth: Auth;
   private readonly firestore: Firestore;
 
-  constructor(app: FirebaseApp) {
+  constructor(
+    app: FirebaseApp,
+    private readonly listBatchSize: number,
+    private readonly wordBatchSize: number
+  ) {
     this.auth = getAuth(app);
     this.firestore = getFirestore(app);
   }
@@ -39,7 +40,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     const listQuery = query(
       this.collection(),
       orderBy("name"),
-      limit(listBatchSize)
+      limit(this.listBatchSize)
     );
     let result = await getDocs(listQuery);
 
@@ -76,7 +77,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     const listQuery = query(
       this.wordCollection(id),
       orderBy("word"),
-      limit(wordBatchSize)
+      limit(this.wordBatchSize)
     );
     let result = await getDocs(listQuery);
 
