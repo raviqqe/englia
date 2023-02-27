@@ -18,7 +18,7 @@ export const AccountSettingItem = (): JSX.Element => {
           word lists, among multiple devices and web apps.
         </>
       }
-      title="Device sync"
+      title="Account"
     >
       <LoadingPlaceholder loading={loading.signedIn}>
         {signedIn ? (
