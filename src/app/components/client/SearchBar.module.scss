@@ -1,8 +1,6 @@
 .container {
   display: flex;
-  overflow: hidden;
   box-shadow: var(--box-shadow);
-  border-radius: var(--border-radius);
   flex-shrink: 0;
   font-size: 1.1rem;
 
@@ -31,4 +29,5 @@
   background: var(--primary-interactive-color);
   color: var(--inverted-text-color);
   border: none;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }

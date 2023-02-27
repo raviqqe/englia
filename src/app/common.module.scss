@@ -73,7 +73,7 @@
   transition: all 0.1s;
 
   &:hover {
-    text-shadow: 0 0 0.5rem var(--inverted-text-color);
+    transform: scale(1.05);
   }
 
   &::after {
