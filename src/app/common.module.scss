@@ -52,7 +52,6 @@
 .darkTheme {
   @extend .lightTheme;
 
-  --primary-color: #{color.adjust($primary-color, $lightness: -10%)};
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
   --background-color: #{dark-mode-color($background-color)};

@@ -13,6 +13,7 @@ export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
 
   return (
     <button
+      aria-label="Create a new list"
       className={styles.container}
       onClick={async () => {
         const name = window.prompt("List name?");
