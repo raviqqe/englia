@@ -21,7 +21,7 @@ export const WordListLink = ({ list }: IProps): JSX.Element => {
 
   useAsync(async () => {
     if (!words) {
-      next();
+      await next();
     }
   }, [words]);
 
