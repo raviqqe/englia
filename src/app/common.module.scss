@@ -78,10 +78,8 @@
     transform: scale(1.05);
   }
 
-  &.disabled {
-    &:hover {
-      transform: none;
-    }
+  &.disabled:hover {
+    transform: none;
   }
 }
 
@@ -120,10 +118,8 @@
     }
   }
 
-  &.disabled {
-    &::after {
-      display: none;
-    }
+  &.disabled::after {
+    display: none;
   }
 }
 
