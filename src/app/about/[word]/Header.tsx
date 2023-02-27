@@ -13,7 +13,7 @@ export const Header = (): JSX.Element => (
         <Image
           alt="logo"
           height={logoSize}
-          src="/bare-icon.svg"
+          src="/light-icon.svg"
           width={logoSize}
         />
         <h1 className={styles.title}>

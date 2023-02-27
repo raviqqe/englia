@@ -88,7 +88,7 @@
     transform="translate(-1.6972402,-36.092893)"
   >
     <path
-      style="fill:none;fill-opacity:0.190476;stroke:#333333;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      style="fill:none;fill-opacity:0.190476;stroke:#aaaaaa;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
       d="M 29.104167,79.374999 V 127 L 108.47917,79.374999 V 127 Z"
       id="path115"
     />
@@ -99,12 +99,12 @@
       sodipodi:nodetypes="ccscc"
     />
     <path
-      style="fill:none;fill-opacity:0.190476;stroke:#333333;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      style="fill:none;fill-opacity:0.190476;stroke:#aaaaaa;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
       d="M 29.104166,79.374998 108.47917,127 v 0 0 0"
       id="path7026"
     />
     <path
-      style="fill:#4c7e80;fill-opacity:0;stroke:#333333;stroke-width:0;stroke-dasharray:none;stroke-opacity:0"
+      style="fill:#4c7e80;fill-opacity:0;stroke:#aaaaaa;stroke-width:0;stroke-dasharray:none;stroke-opacity:0"
       id="path2361"
       sodipodi:type="arc"
       sodipodi:cx="68.791664"
