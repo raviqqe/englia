@@ -1,10 +1,10 @@
 "use client";
 
-import { Loading, Title } from "@/app/components";
-import { useApplication } from "@/app/hooks";
 import { useAsync } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
+import { Loading, Title } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   params: { id: string };

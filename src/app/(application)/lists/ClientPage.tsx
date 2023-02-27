@@ -3,6 +3,7 @@
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
+import { WordListLink } from "./WordListLink";
 import styles from "./page.module.scss";
 import {
   Link,
@@ -12,7 +13,6 @@ import {
   Title,
 } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
-import { WordListLink } from "./WordListLink";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();

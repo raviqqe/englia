@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo } from "react";
+import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
-import { useAsync } from "react-use";
-import Link from "next/link";
 
 interface IProps {
   list: IWordList;

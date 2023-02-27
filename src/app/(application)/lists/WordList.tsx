@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
+import { WordListCard } from "./WordListCard";
 import {
   CloseIcon,
   DeleteIcon,
@@ -16,7 +17,6 @@ import {
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
-import { WordListCard } from "./WordListCard";
 
 interface IProps {
   list: IWordList;

@@ -5,6 +5,6 @@ interface IProps {
   children: ReactNode;
 }
 
-export const WordListCard = ({ children }: IProps): JSX.Element => {
-  return <div className={styles.container}>{children}</div>;
-};
+export const WordListCard = ({ children }: IProps): JSX.Element => (
+  <div className={styles.container}>{children}</div>
+);
