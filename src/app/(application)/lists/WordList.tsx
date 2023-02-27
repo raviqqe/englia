@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
@@ -35,6 +36,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
     onLoadMore: next,
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
 
   return (
     <div className={styles.container}>
@@ -70,7 +72,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
 
                 await application.wordListRepository.delete(list.id);
                 setMenuOpen(false);
-                onChange?.();
+                router.push("/lists");
               }}
             >
               Delete
