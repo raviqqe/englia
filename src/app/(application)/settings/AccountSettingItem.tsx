@@ -14,9 +14,8 @@ export const AccountSettingItem = (): JSX.Element => {
     <SettingItem
       description={
         <>
-          Device sync synchronizes application data, such as search history,
-          among multiple devices and web apps. It requires sign-in to confirm
-          your identity.
+          Sign in to synchronize application data, such as search history and
+          word lists, among multiple devices and web apps.
         </>
       }
       title="Device sync"
