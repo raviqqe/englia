@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
+import { LoadingText } from "@/app/components/LoadingText";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
 
@@ -29,11 +30,13 @@ export const WordListLink = ({ list }: IProps): JSX.Element => {
     <Link className={styles.container} href={"/lists/" + list.id}>
       <h2 className={styles.title}>{list.name}</h2>
       <div className={styles.words}>
-        {!words
-          ? "..."
-          : words.length
-          ? words.join(", ")
-          : "No word is in this list."}
+        {!words ? (
+          <LoadingText />
+        ) : words.length ? (
+          words.join(", ")
+        ) : (
+          "No word is in this list."
+        )}
       </div>
     </Link>
   );

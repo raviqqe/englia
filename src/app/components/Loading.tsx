@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { forwardRef, Ref } from "react";
 import { BiLoaderAlt } from "react-icons/bi";
 import styles from "./Loading.module.scss";
+import { LoadingText } from "./LoadingText";
 import { Message } from "./Message";
 
 interface IProps {
@@ -14,7 +15,7 @@ export const Loading = forwardRef(
       <span className={styles.icon}>
         <BiLoaderAlt />
       </span>
-      Loading...
+      <LoadingText />
     </Message>
   )
 );
