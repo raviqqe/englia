@@ -1,5 +1,5 @@
 .container {
-  composes: list from "./WordList.module.scss";
+  composes: card from "./WordListCard.module.scss";
   composes: buttonEffect from "@/app/common.module.scss";
   color: var(--secondary-text-color);
   width: 100%;

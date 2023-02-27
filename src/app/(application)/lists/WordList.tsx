@@ -16,6 +16,7 @@ import {
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
+import { WordListCard } from "./WordListCard";
 
 interface IProps {
   list: IWordList;
@@ -37,7 +38,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className={styles.container}>
+    <WordListCard>
       <div className={styles.header}>
         <h2 className={styles.title}>{list.name}</h2>
         <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
@@ -91,6 +92,6 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
         <Message>No word is in this list.</Message>
       )}
       {!done && <Loading ref={ref} />}
-    </div>
+    </WordListCard>
   );
 };

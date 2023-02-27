@@ -3,7 +3,6 @@
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
-import { WordList } from "./WordList";
 import styles from "./page.module.scss";
 import {
   Link,
@@ -13,6 +12,7 @@ import {
   Title,
 } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
+import { WordListLink } from "./WordListLink";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
@@ -31,7 +31,7 @@ export const Page = (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title className={styles.title}>Word Lists</Title>
+      <Title>Word Lists</Title>
       {settings.loading.signedIn ? (
         <Loading />
       ) : settings.signedIn ? (
@@ -42,7 +42,7 @@ export const Page = (): JSX.Element => {
             </li>
             {(lists ?? []).map((list) => (
               <li key={list.id}>
-                <WordList list={list} onChange={retry} />
+                <WordListLink list={list} />
               </li>
             ))}
           </ul>
