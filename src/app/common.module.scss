@@ -67,14 +67,29 @@
   @include common-theme;
 }
 
-.buttonEffect {
-  overflow: hidden;
-  position: relative;
+.buttonEffectBase {
   transition: all 0.1s;
+}
+
+.hoverButtonEffect {
+  composes: buttonEffectBase;
 
   &:hover {
     transform: scale(1.05);
   }
+
+  &.disabled {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.clickButtonEffect {
+  composes: buttonEffectBase;
+
+  overflow: hidden;
+  position: relative;
 
   &::after {
     --lighting-size: 150%;
@@ -106,10 +121,6 @@
   }
 
   &.disabled {
-    &:hover {
-      text-shadow: none;
-    }
-
     &::after {
       display: none;
     }

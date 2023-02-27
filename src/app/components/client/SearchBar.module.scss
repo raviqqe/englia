@@ -3,6 +3,8 @@
   box-shadow: var(--box-shadow);
   flex-shrink: 0;
   font-size: 1.1rem;
+  overflow: hidden;
+  border-radius: var(--border-radius);
 
   > * {
     font-size: inherit;
@@ -14,7 +16,6 @@
   color: var(--primary-text-color);
   background: var(--card-background-color);
   border: var(--border);
-  border-radius: var(--border-radius) 0 0 var(--border-radius);
   flex: 1;
   min-width: 0;
 
@@ -25,9 +26,8 @@
 }
 
 .button {
-  composes: buttonEffect from "@/app/common.module.scss";
+  composes: clickButtonEffect from "@/app/common.module.scss";
   background: var(--primary-interactive-color);
   color: var(--inverted-text-color);
   border: none;
-  border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
