@@ -3,7 +3,7 @@
 $phone-width: 500px; // > iPhone 13
 $tablet-width: 810px; // iPad
 
-$primary-color: color.adjust(cadetblue, $lightness: -10%);
+$primary-color: color.adjust(cadetblue, $lightness: -20%, $saturation: 5%);
 $accent-color: tomato;
 $dangerous-color: crimson;
 
