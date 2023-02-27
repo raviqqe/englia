@@ -1,7 +1,7 @@
 @use "sass:color";
 
-$tablet-width: 810px; // iPad
 $phone-width: 500px; // > iPhone 13
+$tablet-width: 810px; // iPad
 
 $primary-color: color.adjust(cadetblue, $lightness: -10%);
 $accent-color: tomato;
@@ -22,4 +22,4 @@ $shadow-color: rgba(0 0 0 / 20%);
 $small-shadow-color: rgba(0 0 0 / 10%);
 $inverted-shadow-color: white;
 
-$active-filter-color: rgb(255 255 255 / 20%);
+$active-filter-color: rgb(255 255 255 / 10%);
