@@ -31,6 +31,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
       {pronunciation}
       {subscribed && (
         <CircleButton
+          label="Pronunciation"
           onClick={() =>
             window.speechSynthesis.speak(
               new SpeechSynthesisUtterance(
