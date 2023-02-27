@@ -36,7 +36,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         >
           <div className={styles.definition}>
             {/* @ts-expect-error server component */}
-            <WordDefinition word={word} actionable={true} />
+            <WordDefinition actionable={true} word={word} />
           </div>
         </Suspense>
       ) : (

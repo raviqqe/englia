@@ -1,9 +1,9 @@
 import { isNumber } from "lodash";
+import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
 import { IEtymology } from "@/domain";
-import { AddToListButton } from "../../client";
 
 interface IProps {
   etymology: IEtymology;
