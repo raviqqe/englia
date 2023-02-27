@@ -6,8 +6,6 @@ import styles from "./page.module.scss";
 import { Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
-export const generateStaticParams = (): never[] => [];
-
 interface IProps {
   params: { id: string };
 }
