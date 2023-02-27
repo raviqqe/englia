@@ -1,6 +1,7 @@
 import { IWordList, IWordListInput, IWordListUpdate } from "@/domain";
 
 export interface IWordListRepository {
+  find(id: string): Promise<IWordList | null>;
   list(): AsyncIterable<IWordList[]>;
   create(input: IWordListInput): Promise<string>;
   update(id: string, update: Partial<IWordListUpdate>): Promise<void>;

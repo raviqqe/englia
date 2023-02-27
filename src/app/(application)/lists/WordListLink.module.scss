@@ -1,0 +1,18 @@
+.container {
+  composes: card from "./WordList.module.scss";
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+}
+
+.words {
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

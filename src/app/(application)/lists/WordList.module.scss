@@ -1,4 +1,4 @@
-.list {
+.card {
   background: var(--card-background-color);
   box-shadow: var(--box-shadow);
   border: var(--border);
@@ -8,7 +8,7 @@
 }
 
 .container {
-  composes: list;
+  composes: card;
   display: flex;
   flex-direction: column;
   gap: 1rem;
