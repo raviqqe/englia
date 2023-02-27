@@ -5,10 +5,12 @@ import { initializeServerApplication } from "@/server";
 
 interface IProps {
   word: string;
+  actionable?: boolean;
 }
 
 export const WordDefinition = async ({
   word,
+  actionable,
 }: IProps): Promise<JSX.Element> => {
   const { wordSearcher } = await initializeServerApplication();
   const definition = await wordSearcher.search(word);
@@ -19,6 +21,7 @@ export const WordDefinition = async ({
         <>
           {definition.etymologies.map((etymology, index) => (
             <Etymology
+              actionable={actionable}
               etymology={etymology}
               index={definition.etymologies.length > 1 ? index : undefined}
               key={index}
