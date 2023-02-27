@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
 import { Loading } from "@/app/components";
-import { AddToListButton, SearchBar } from "@/app/components/client";
+import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
 
@@ -36,10 +36,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         >
           <div className={styles.definition}>
             {/* @ts-expect-error server component */}
-            <WordDefinition word={word} />
-            <div className={styles.buttons}>
-              <AddToListButton word={word} />
-            </div>
+            <WordDefinition actionable={true} word={word} />
           </div>
         </Suspense>
       ) : (

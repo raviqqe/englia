@@ -1,4 +1,5 @@
 import { isNumber } from "lodash";
+import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
@@ -6,16 +7,28 @@ import { IEtymology } from "@/domain";
 
 interface IProps {
   etymology: IEtymology;
+  actionable?: boolean;
   index?: number;
 }
 
-export const Etymology = ({ etymology, index }: IProps): JSX.Element => (
+export const Etymology = ({
+  etymology,
+  actionable: actionsEnabled,
+  index,
+}: IProps): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.wordContainer}>
-      <h1 className={styles.word}>
-        {etymology.word}
-        {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
-      </h1>
+      <div className={styles.literal}>
+        <h1 className={styles.word}>
+          {etymology.word}
+          {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
+        </h1>
+        {actionsEnabled && (
+          <div className={styles.actions}>
+            <AddToListButton word={etymology.word} />
+          </div>
+        )}
+      </div>
       {etymology.pronunciation && (
         <Pronunciation
           pronunciation={etymology.pronunciation}
