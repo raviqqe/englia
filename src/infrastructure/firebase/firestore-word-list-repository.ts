@@ -6,6 +6,7 @@ import {
   deleteDoc,
   doc,
   Firestore,
+  getDoc,
   getDocs,
   getFirestore,
   limit,
@@ -34,6 +35,12 @@ export class FirestoreWordListRepository implements IWordListRepository {
   ) {
     this.auth = getAuth(app);
     this.firestore = getFirestore(app);
+  }
+
+  public async find(id: string): Promise<IWordList | null> {
+    const document = await getDoc(doc(this.collection(), id));
+
+    return document.exists() ? { ...document.data(), id: document.id } : null;
   }
 
   public async *list(): AsyncIterable<IWordList[]> {
