@@ -1,5 +1,5 @@
 .container {
-  composes: card from "./WordListCard.module.scss";
+  composes: card from "./WordList.module.scss";
   display: flex;
   flex-direction: column;
   gap: 1rem;

@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
-import { WordListCard } from "./WordListCard";
 import {
   CloseIcon,
   DeleteIcon,
@@ -38,7 +37,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <WordListCard>
+    <div className={styles.container}>
       <div className={styles.header}>
         <h2 className={styles.title}>{list.name}</h2>
         <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
@@ -92,6 +91,6 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
         <Message>No word is in this list.</Message>
       )}
       {!done && <Loading ref={ref} />}
-    </WordListCard>
+    </div>
   );
 };
