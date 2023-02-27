@@ -7,19 +7,18 @@ import { SignOutButton } from "./SignOutButton";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
-export const DeviceSyncSettingItem = (): JSX.Element => {
+export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
 
   return (
     <SettingItem
       description={
         <>
-          Device sync synchronizes application data, such as search history,
-          among multiple devices and web apps. It requires sign-in to confirm
-          your identity.
+          Sign in to synchronize application data, such as search history and
+          word lists, among multiple devices and web apps.
         </>
       }
-      title="Device sync"
+      title="Account"
     >
       <LoadingPlaceholder loading={loading.signedIn}>
         {signedIn ? (
