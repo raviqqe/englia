@@ -75,7 +75,9 @@
   composes: buttonEffectBase;
 
   &:hover {
-    transform: scale(1.05);
+    @media not all and (pointer: coarse) {
+      transform: scale(1.05);
+    }
   }
 
   &.disabled:hover {
