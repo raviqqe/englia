@@ -2,6 +2,9 @@ import Page from "../page";
 import { AddToListModal } from "./AddToListModal";
 import { Modal } from "@/app/components";
 
+// TODO Is this necessary to enable SSG?
+export const generateStaticParams = (): never[] => [];
+
 interface IProps {
   params: { word: string };
 }
