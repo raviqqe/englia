@@ -20,6 +20,7 @@ export const Button = ({
   onClick,
 }: IProps): JSX.Element => (
   <button
+    aria-disabled={disabled}
     className={classes({ button: true, disabled }, theme)}
     onClick={disabled ? undefined : onClick}
   >

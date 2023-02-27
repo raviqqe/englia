@@ -9,7 +9,7 @@
   },
   "wordList": {
     "listBatchSize": 10,
-    "wordBatchSize": 20
+    "wordBatchSize": 50
   },
   "wordSuggestion": {
     "limit": 10

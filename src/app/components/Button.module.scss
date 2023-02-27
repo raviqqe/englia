@@ -1,5 +1,6 @@
 .button {
-  composes: buttonEffect from "../common.module.scss";
+  composes: clickButtonEffect from "../common.module.scss";
+  composes: hoverButtonEffect from "../common.module.scss";
   display: flex;
   align-items: center;
   background: var(--primary-interactive-color);

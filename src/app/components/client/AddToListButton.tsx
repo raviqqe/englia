@@ -13,7 +13,7 @@ export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
   const onClick = useLinkClick(`/search/${word}/add`);
 
   return signedIn ? (
-    <CircleButton onClick={onClick}>
+    <CircleButton label="Add to lists" onClick={onClick}>
       <AddIcon />
     </CircleButton>
   ) : null;

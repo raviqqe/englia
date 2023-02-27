@@ -4,6 +4,7 @@
   display: flex;
   background: var(--primary-interactive-color);
   flex-direction: column;
+  box-shadow: var(--box-shadow);
 
   @media (max-width: $tablet-width) {
     flex-direction: row;

@@ -52,7 +52,6 @@
 .darkTheme {
   @extend .lightTheme;
 
-  --primary-color: #{color.adjust($primary-color, $lightness: -10%)};
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
   --background-color: #{dark-mode-color($background-color)};
@@ -68,14 +67,26 @@
   @include common-theme;
 }
 
-.buttonEffect {
-  overflow: hidden;
-  position: relative;
+.buttonEffectBase {
   transition: all 0.1s;
+}
+
+.hoverButtonEffect {
+  composes: buttonEffectBase;
 
   &:hover {
-    text-shadow: 0 0 0.5rem var(--inverted-text-color);
+    transform: scale(1.05);
   }
+
+  &.disabled:hover {
+    transform: none;
+  }
+}
+
+.clickButtonEffect {
+  composes: buttonEffectBase;
+  overflow: hidden;
+  position: relative;
 
   &::after {
     --lighting-size: 150%;
@@ -106,14 +117,8 @@
     }
   }
 
-  &.disabled {
-    &:hover {
-      text-shadow: none;
-    }
-
-    &::after {
-      display: none;
-    }
+  &.disabled::after {
+    display: none;
   }
 }
 

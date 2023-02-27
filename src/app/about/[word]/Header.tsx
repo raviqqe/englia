@@ -10,7 +10,12 @@ export const Header = (): JSX.Element => (
   <header className={styles.container}>
     <div className={styles.leftContainer}>
       <Link className={styles.titleContainer} href="/about">
-        <Image alt="logo" height={logoSize} src="/icon.svg" width={logoSize} />
+        <Image
+          alt="logo"
+          height={logoSize}
+          src="/light-icon.svg"
+          width={logoSize}
+        />
         <h1 className={styles.title}>
           <ApplicationName />
         </h1>

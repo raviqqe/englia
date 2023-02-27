@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+  width="134.18871mm"
+  height="134.18892mm"
+  viewBox="0 0 134.1887 134.18892"
+  version="1.1"
+  id="svg5"
+  sodipodi:docname="bare-icon.svg"
+  inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:svg="http://www.w3.org/2000/svg"
+>
+  <sodipodi:namedview
+    id="namedview7"
+    pagecolor="#505050"
+    bordercolor="#eeeeee"
+    borderopacity="1"
+    inkscape:showpageshadow="0"
+    inkscape:pageopacity="0"
+    inkscape:pagecheckerboard="true"
+    inkscape:deskcolor="#505050"
+    inkscape:document-units="mm"
+    showgrid="true"
+    showguides="true"
+    inkscape:zoom="1.1448114"
+    inkscape:cx="58.961677"
+    inkscape:cy="241.08775"
+    inkscape:window-width="1470"
+    inkscape:window-height="806"
+    inkscape:window-x="0"
+    inkscape:window-y="37"
+    inkscape:window-maximized="0"
+    inkscape:current-layer="layer1"
+  >
+    <inkscape:grid
+      type="xygrid"
+      id="grid9"
+      originx="-1.6972431"
+      originy="-36.092904"
+    />
+  </sodipodi:namedview>
+  <defs id="defs2">
+    <filter
+      style="color-interpolation-filters:sRGB"
+      inkscape:label="Drop Shadow"
+      id="filter39637"
+      x="-0.29798268"
+      y="-0.13243675"
+      width="1.6432095"
+      height="1.2858717"
+    >
+      <feFlood
+        flood-opacity="0.498039"
+        flood-color="rgb(78,78,78)"
+        result="flood"
+        id="feFlood39627"
+      />
+      <feComposite
+        in="flood"
+        in2="SourceGraphic"
+        operator="in"
+        result="composite1"
+        id="feComposite39629"
+      />
+      <feGaussianBlur
+        in="composite1"
+        stdDeviation="2.5"
+        result="blur"
+        id="feGaussianBlur39631"
+      />
+      <feOffset dx="2" dy="2" result="offset" id="feOffset39633" />
+      <feComposite
+        in="SourceGraphic"
+        in2="offset"
+        operator="over"
+        result="composite2"
+        id="feComposite39635"
+      />
+    </filter>
+  </defs>
+  <g
+    inkscape:label="Layer 1"
+    inkscape:groupmode="layer"
+    id="layer1"
+    transform="translate(-1.6972402,-36.092893)"
+  >
+    <path
+      style="fill:none;fill-opacity:0.190476;stroke:#aaaaaa;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      d="M 29.104167,79.374999 V 127 L 108.47917,79.374999 V 127 Z"
+      id="path115"
+    />
+    <path
+      style="fill:none;fill-opacity:0.190476;stroke:#ffffff;stroke-width:13.2292;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter39637)"
+      d="m 47.625,58.208333 v 95.249997 c 0,0 42.333332,0 42.333332,-42.33333 l 10e-7,-52.916667 z"
+      id="path956"
+      sodipodi:nodetypes="ccscc"
+    />
+    <path
+      style="fill:none;fill-opacity:0.190476;stroke:#aaaaaa;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      d="M 29.104166,79.374998 108.47917,127 v 0 0 0"
+      id="path7026"
+    />
+    <path
+      style="fill:#4c7e80;fill-opacity:0;stroke:#aaaaaa;stroke-width:0;stroke-dasharray:none;stroke-opacity:0"
+      id="path2361"
+      sodipodi:type="arc"
+      sodipodi:cx="68.791664"
+      sodipodi:cy="103.18749"
+      sodipodi:rx="67.094276"
+      sodipodi:ry="67.094276"
+      sodipodi:start="0"
+      sodipodi:end="6.2538893"
+      sodipodi:arc-type="slice"
+      d="M 135.88594,103.18749 A 67.094276,67.094276 0 0 1 69.283058,170.27997 67.094276,67.094276 0 0 1 1.7045856,104.17025 67.094276,67.094276 0 0 1 67.317587,36.109411 67.094276,67.094276 0 0 1 135.85715,101.22218 l -67.065486,1.96531 z"
+    />
+  </g>
+</svg>

@@ -16,6 +16,7 @@
   max-width: var(--page-width);
   height: 100%;
   overflow: hidden;
+  box-shadow: var(--box-shadow);
 
   @media (max-width: $tablet-width) {
     flex-direction: column;
