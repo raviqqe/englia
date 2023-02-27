@@ -3,7 +3,7 @@
 $tablet-width: 810px; // iPad
 $phone-width: 500px; // > iPhone 13
 
-$primary-color: cadetblue;
+$primary-color: color.adjust(cadetblue, $lightness: -5%);
 $accent-color: tomato;
 $dangerous-color: crimson;
 
@@ -13,7 +13,7 @@ $border-color: lightgray;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
-$interactive-text-color: color.adjust($primary-color, $lightness: -5%);
+$interactive-text-color: $primary-color;
 $inverted-text-color: white;
 
 $secondary-interactive-color: lightgray;
