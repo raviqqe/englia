@@ -16,7 +16,7 @@
   <sodipodi:namedview
     id="namedview7"
     pagecolor="#505050"
-    bordercolor="#eeeeee"
+    bordercolor="white"
     borderopacity="1"
     inkscape:showpageshadow="0"
     inkscape:pageopacity="0"
@@ -88,7 +88,7 @@
     transform="translate(10.583336,-23.817497)"
   >
     <ellipse
-      style="fill:#4c7e80;fill-opacity:1;stroke:#eeeeee;stroke-width:0;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      style="fill:#4c7e80;fill-opacity:1;stroke:white;stroke-width:0;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
       id="path1888"
       cy="103.1875"
       cx="68.791664"
@@ -96,18 +96,18 @@
       ry="79.370003"
     />
     <path
-      style="fill:none;stroke:#424242;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
+      style="fill:none;stroke:#6b6b6b;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
       d="M 29.104167,79.374999 V 127 L 108.47917,79.374999 V 127 Z"
       id="path115"
     />
     <path
-      style="fill:none;stroke:#eeeeee;stroke-width:13.2292;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter39637)"
+      style="fill:none;stroke:white;stroke-width:13.2292;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter39637)"
       d="m 47.625,58.208333 v 95.249997 c 0,0 42.333332,0 42.333332,-42.33333 l 10e-7,-52.916667 z"
       id="path956"
       sodipodi:nodetypes="ccscc"
     />
     <path
-      style="fill:none;fill-opacity:1;stroke:#424242;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+      style="fill:none;fill-opacity:1;stroke:#6b6b6b;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
       d="M 29.104166,79.374998 108.47917,127 v 0 0 0"
       id="path7026"
     />
