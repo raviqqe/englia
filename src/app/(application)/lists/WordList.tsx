@@ -16,6 +16,7 @@ import {
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
+import { useRouter } from "next/navigation";
 
 interface IProps {
   list: IWordList;
@@ -35,6 +36,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
     onLoadMore: next,
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
 
   return (
     <div className={styles.container}>
@@ -70,7 +72,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
 
                 await application.wordListRepository.delete(list.id);
                 setMenuOpen(false);
-                onChange?.();
+                router.push("/lists");
               }}
             >
               Delete
