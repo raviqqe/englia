@@ -7,7 +7,7 @@ import { SignOutButton } from "./SignOutButton";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 
-export const DeviceSyncSettingItem = (): JSX.Element => {
+export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
 
   return (

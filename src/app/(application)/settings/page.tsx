@@ -1,6 +1,6 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { DarkModeSettingItem } from "./DarkModeSettingItem";
-import { DeviceSyncSettingItem } from "./DeviceSyncSettingItem";
+import { AccountSettingItem } from "./AccountSettingItem";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WebAppSettingItem } from "./WebAppSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
@@ -15,7 +15,7 @@ export default (): JSX.Element => (
   <main className={styles.container}>
     <Title>Settings</Title>
     <div className={styles.items}>
-      <DeviceSyncSettingItem />
+      <AccountSettingItem />
       <SubscriptionSettingItem />
       <DarkModeSettingItem />
       <WebAppSettingItem />

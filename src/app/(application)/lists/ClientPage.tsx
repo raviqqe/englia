@@ -51,8 +51,8 @@ export const Page = (): JSX.Element => {
         </>
       ) : (
         <Message>
-          Word lists require device sync. Go to{" "}
-          <Link href="/settings">a settings page</Link> and enable device sync.
+          Word lists require account. Go to{" "}
+          <Link href="/settings">a settings page</Link> and enable account.
         </Message>
       )}
     </main>
