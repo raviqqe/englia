@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
@@ -16,7 +17,6 @@ import {
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
-import { useRouter } from "next/navigation";
 
 interface IProps {
   list: IWordList;
