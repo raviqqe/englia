@@ -38,7 +38,7 @@ export const Page = (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title className={styles.title}>Search History</Title>
+      <Title>Search History</Title>
       {!words ? (
         <Loading className={styles.loading} ref={ref} />
       ) : words.length ? (
@@ -59,7 +59,7 @@ export const Page = (): JSX.Element => {
                 />
               ) : null
             )}
-            {!done && <Loading className={styles.loading} ref={ref} />}
+            {!done && <Loading ref={ref} />}
           </div>
           {!subscribed && (
             <Footer>
@@ -71,7 +71,7 @@ export const Page = (): JSX.Element => {
           )}
         </div>
       ) : (
-        <Message className={styles.message}>
+        <Message>
           There is no search history yet. Start searching words in{" "}
           <Link href="/search">a search page</Link>!
         </Message>

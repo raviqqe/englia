@@ -4,7 +4,8 @@
     "baseUrl": ".",
     "jsx": "preserve",
     "paths": { "@/*": ["./src/*"] },
-    "plugins": [{ "name": "next" }]
+    "plugins": [{ "name": "next" }],
+    "strictNullChecks": true
   },
   "include": [".next/types/**/*.ts", "next-env.d.ts", "src"],
   "exclude": ["node_modules"]
