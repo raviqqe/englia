@@ -1,6 +1,6 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
-import { DarkModeSettingItem } from "./DarkModeSettingItem";
 import { AccountSettingItem } from "./AccountSettingItem";
+import { DarkModeSettingItem } from "./DarkModeSettingItem";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WebAppSettingItem } from "./WebAppSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
