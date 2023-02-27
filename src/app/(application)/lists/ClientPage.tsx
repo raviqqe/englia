@@ -51,8 +51,8 @@ export const Page = (): JSX.Element => {
         </>
       ) : (
         <Message>
-          Word lists require account. Go to{" "}
-          <Link href="/settings">a settings page</Link> and enable account.
+          Word lists require an account. Go to{" "}
+          <Link href="/settings">a settings page</Link> and sign in.
         </Message>
       )}
     </main>
