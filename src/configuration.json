@@ -8,6 +8,7 @@
     "batchSize": 50
   },
   "wordList": {
+    "limit": 5,
     "listBatchSize": 10,
     "wordBatchSize": 50
   },
