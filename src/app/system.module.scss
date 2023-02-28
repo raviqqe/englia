@@ -102,7 +102,7 @@ $tablet-width: 810px; // iPad
   $width: 0.5rem;
 
   box-shadow: inset $width $width rgba(0 0 0 / 50%),
-    inset -$width -$width rgba(0 0 0 / 50%);
+    inset calc(0 - $width) calc(0 - $width) rgba(0 0 0 / 50%);
 }
 
 @mixin common-button-effect {
