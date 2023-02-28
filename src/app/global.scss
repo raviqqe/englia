@@ -1,21 +1,7 @@
-@import "./variables";
-@import "./common.module";
+@import "./system.module";
 
 :root {
-  @extend .lightTheme;
-
-  --border-radius: 0.2rem;
-
-  --page-width: 72rem;
-  --page-padding: 2.5rem 2rem;
-  --modal-width: calc(100dvw - 2rem);
-
-  --font-size: 16px;
-  --small-font-size: 0.9rem;
-  --smallest-font-size: 0.8rem;
-
-  --modal-z-index: 1000;
-  --max-z-index: 65536;
+  @include light-theme;
 }
 
 html {

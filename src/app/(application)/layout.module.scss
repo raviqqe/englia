@@ -1,4 +1,4 @@
-@import "@/app/variables";
+@import "@/app/system.module";
 
 .container {
   background: var(--background-color);
@@ -28,5 +28,5 @@
 }
 
 .dark {
-  composes: darkTheme from "../common.module.scss";
+  @include dark-theme;
 }

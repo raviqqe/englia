@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "./variables";
+@import "./system";
 
 @function dark-mode-color($color, $lightness: 15%) {
   @return color.adjust(
@@ -7,6 +7,28 @@
     $lightness: $lightness
   );
 }
+
+$primary-color: color.adjust(cadetblue, $lightness: -15%, $saturation: 5%);
+$accent-color: tomato;
+$dangerous-color: crimson;
+
+$background-color: whitesmoke;
+$card-background-color: white;
+$border-color: lightgray;
+
+$primary-text-color: #363636;
+$secondary-text-color: dimgray;
+$interactive-text-color: $primary-color;
+$inverted-text-color: white;
+
+$secondary-interactive-color: lightgray;
+
+$shadow-color: rgba(0 0 0 / 20%);
+$small-shadow-color: rgba(0 0 0 / 10%);
+$inverted-shadow-color: white;
+
+$phone-width: 500px; // > iPhone 13
+$tablet-width: 810px; // iPad
 
 @mixin common-theme {
   --dangerous-text-color: var(--dangerous-color);
@@ -22,10 +44,21 @@
 
   --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
 
-  color: var(--primary-text-color);
+  --border-radius: 0.2rem;
+
+  --page-width: 72rem;
+  --page-padding: 2.5rem 2rem;
+  --modal-width: calc(100dvw - 2rem);
+
+  --font-size: 16px;
+  --small-font-size: 0.9rem;
+  --smallest-font-size: 0.8rem;
+
+  --modal-z-index: 1000;
+  --max-z-index: 65536;
 }
 
-.lightTheme {
+@mixin light-theme {
   --primary-color: #{$primary-color};
   --dangerous-color: #{$dangerous-color};
   --accent-color: #{$accent-color};
@@ -44,13 +77,12 @@
   --inverted-text-color: #{$inverted-text-color};
 
   --secondary-interactive-color: #{$secondary-interactive-color};
-  --active-filter-color: #{$active-filter-color};
 
   @include common-theme;
 }
 
-.darkTheme {
-  @extend .lightTheme;
+@mixin dark-theme {
+  @include light-theme;
 
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
@@ -67,12 +99,19 @@
   @include common-theme;
 }
 
-.buttonEffectBase {
+@mixin current-link {
+  $width: 0.5rem;
+
+  box-shadow: inset $width $width rgba(0 0 0 / 50%),
+    inset -$width -$width rgba(0 0 0 / 50%);
+}
+
+@mixin common-button-effect {
   transition: all 0.1s;
 }
 
 .hoverButtonEffect {
-  composes: buttonEffectBase;
+  @include common-button-effect;
 
   &:hover {
     @media not all and (pointer: coarse) {
@@ -86,7 +125,8 @@
 }
 
 .clickButtonEffect {
-  composes: buttonEffectBase;
+  @include common-button-effect;
+
   overflow: hidden;
   position: relative;
 
