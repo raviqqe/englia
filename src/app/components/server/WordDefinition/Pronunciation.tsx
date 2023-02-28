@@ -1,7 +1,7 @@
-import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
 import { CircleButton } from "../../CircleButton";
 import styles from "./Pronunciation.module.scss";
+import { isSsmlAvailable } from "@/app/utilities";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `
@@ -28,7 +28,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => (
       onClick={() =>
         window.speechSynthesis.speak(
           new SpeechSynthesisUtterance(
-            isChrome || isEdge ? buildSsml(word, pronunciation) : word
+            isSsmlAvailable() ? buildSsml(word, pronunciation) : word
           )
         )
       }

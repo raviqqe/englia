@@ -1,3 +1,12 @@
+import {
+  isAndroid,
+  isChrome,
+  isEdge,
+  isIOS,
+  isMacOs,
+  isWindows,
+} from "react-device-detect";
+
 import configuration from "@/configuration.json";
 
 export const createTitle = (sections: string[]): string =>
@@ -12,3 +21,6 @@ export const decodeWordSlug = (word: string, defaultWord: string): string => {
   // On SSG, Next.js passes a slug of `[word]`.
   return word === "[word]" ? defaultWord : word;
 };
+
+export const isSsmlAvailable = (): boolean =>
+  (isChrome && (isAndroid || isIOS || isMacOs || isWindows)) || isEdge;
