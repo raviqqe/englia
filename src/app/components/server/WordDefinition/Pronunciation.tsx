@@ -1,10 +1,7 @@
-"use client";
-
 import { isChrome, isEdge } from "react-device-detect";
 import { IoMdMegaphone } from "react-icons/io";
 import { CircleButton } from "../../CircleButton";
 import styles from "./Pronunciation.module.scss";
-import { useSettings } from "@/app/hooks";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `
@@ -24,12 +21,10 @@ interface IProps {
 }
 
 export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
-  const { subscribed } = useSettings();
-
   return (
     <div className={styles.container}>
       {pronunciation}
-      {subscribed && (
+      {
         <CircleButton
           label="Pronunciation"
           onClick={() =>
@@ -42,7 +37,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
         >
           <IoMdMegaphone />
         </CircleButton>
-      )}
+      }
     </div>
   );
 };

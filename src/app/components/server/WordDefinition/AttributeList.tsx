@@ -1,7 +1,4 @@
-"use client";
-
 import styles from "./AttributeList.module.scss";
-import { useSettings } from "@/app/hooks";
 import { IAttribute } from "@/domain";
 
 interface IProps {
@@ -9,9 +6,7 @@ interface IProps {
 }
 
 export const AttributeList = ({ attributes }: IProps): JSX.Element | null => {
-  const { subscribed } = useSettings();
-
-  return subscribed ? (
+  return (
     <p className={styles.container}>
       {attributes.map((attribute, index) => (
         <span key={attribute.name}>
@@ -26,5 +21,5 @@ export const AttributeList = ({ attributes }: IProps): JSX.Element | null => {
         </span>
       ))}
     </p>
-  ) : null;
+  );
 };
