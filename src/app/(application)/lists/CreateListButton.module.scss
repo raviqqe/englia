@@ -1,7 +1,7 @@
 .container {
   composes: card from "./WordList.module.scss";
-  composes: clickButtonEffect from "@/app/common.module.scss";
-  composes: hoverButtonEffect from "@/app/common.module.scss";
+  composes: clickButtonEffect from "@/app/system.module.scss";
+  composes: hoverButtonEffect from "@/app/system.module.scss";
   color: var(--secondary-text-color);
   width: 100%;
 }

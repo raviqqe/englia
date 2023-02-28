@@ -1,5 +1,5 @@
 .button {
-  composes: clickButtonEffect from "../common.module.scss";
+  composes: clickButtonEffect from "../system.module.scss";
   display: flex;
   align-items: center;
   gap: 0.5em;

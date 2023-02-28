@@ -27,7 +27,7 @@
 }
 
 .button {
-  composes: clickButtonEffect from "@/app/common.module.scss";
+  composes: clickButtonEffect from "@/app/system.module.scss";
   background: var(--primary-interactive-color);
   color: var(--inverted-text-color);
   border: none;
