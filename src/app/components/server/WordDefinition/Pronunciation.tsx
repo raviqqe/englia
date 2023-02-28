@@ -3,7 +3,6 @@
 import { IoMdMegaphone } from "react-icons/io";
 import { CircleButton } from "../../CircleButton";
 import styles from "./Pronunciation.module.scss";
-import { useSettings } from "@/app/hooks";
 import { isSsmlAvailable } from "@/app/utilities";
 
 const buildSsml = (word: string, pronunciation: string): string =>
@@ -23,26 +22,20 @@ interface IProps {
   word: string;
 }
 
-export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
-  const { subscribed } = useSettings();
-
-  return (
-    <div className={styles.container}>
-      {pronunciation}
-      {subscribed && (
-        <CircleButton
-          label="Pronunciation"
-          onClick={() =>
-            window.speechSynthesis.speak(
-              new SpeechSynthesisUtterance(
-                isSsmlAvailable() ? buildSsml(word, pronunciation) : word
-              )
-            )
-          }
-        >
-          <IoMdMegaphone />
-        </CircleButton>
-      )}
-    </div>
-  );
-};
+export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => (
+  <div className={styles.container}>
+    {pronunciation}
+    <CircleButton
+      label="Pronunciation"
+      onClick={() =>
+        window.speechSynthesis.speak(
+          new SpeechSynthesisUtterance(
+            isSsmlAvailable() ? buildSsml(word, pronunciation) : word
+          )
+        )
+      }
+    >
+      <IoMdMegaphone />
+    </CircleButton>
+  </div>
+);

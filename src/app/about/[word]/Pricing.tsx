@@ -24,19 +24,14 @@ export const Pricing = (): JSX.Element => (
             <td>${configuration.subscription.price} per month in US</td>
           </tr>
           <tr>
-            <td>Word search</td>
+            <td>Definition search</td>
             <td>Unlimited</td>
             <td>Unlimited</td>
           </tr>
           <tr>
             <td>Word information</td>
-            <td>Basic</td>
-            <td>
-              <b>Enhanced</b>
-              <div className={styles.details}>
-                variations, countability, examples, etc.
-              </div>
-            </td>
+            <td>All</td>
+            <td>All</td>
           </tr>
           <tr>
             <td>Search history</td>
@@ -45,7 +40,17 @@ export const Pricing = (): JSX.Element => (
               <span>{configuration.searchHistory.limit} words</span>
             </td>
             <td>
-              <b>No limit</b>
+              <b>Unlimited</b>
+            </td>
+          </tr>
+          <tr>
+            <td>Word lists</td>
+            <td>
+              <span>Limited to</span>{" "}
+              <span>{configuration.wordList.limit} lists</span>
+            </td>
+            <td>
+              <b>Unlimited</b>
             </td>
           </tr>
         </tbody>

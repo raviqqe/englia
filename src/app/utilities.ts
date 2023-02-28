@@ -6,7 +6,6 @@ import {
   isMacOs,
   isWindows,
 } from "react-device-detect";
-
 import configuration from "@/configuration.json";
 
 export const createTitle = (sections: string[]): string =>
