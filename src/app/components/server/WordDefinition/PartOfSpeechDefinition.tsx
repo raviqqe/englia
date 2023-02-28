@@ -6,7 +6,6 @@ import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 // eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { useSettings } from "@/app/hooks";
 import { IPartOfSpeechDefinition } from "@/domain";
 
 const classes = classNames.bind(styles);
@@ -19,13 +18,12 @@ export const PartOfSpeechDefinition = ({
   definition: { description, examples, subDefinitions },
 }: IProps): JSX.Element => {
   const [examplesShown, toggle] = useToggle(false);
-  const { subscribed } = useSettings();
 
   return (
     <div className={styles.container}>
       <div>
         {description}{" "}
-        {subscribed && examples.length > 0 && (
+        {examples.length > 0 && (
           <ExamplesButton on={examplesShown} onClick={toggle} />
         )}
       </div>
