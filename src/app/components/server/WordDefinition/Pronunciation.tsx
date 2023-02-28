@@ -20,24 +20,20 @@ interface IProps {
   word: string;
 }
 
-export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
-  return (
-    <div className={styles.container}>
-      {pronunciation}
-      {
-        <CircleButton
-          label="Pronunciation"
-          onClick={() =>
-            window.speechSynthesis.speak(
-              new SpeechSynthesisUtterance(
-                isChrome || isEdge ? buildSsml(word, pronunciation) : word
-              )
-            )
-          }
-        >
-          <IoMdMegaphone />
-        </CircleButton>
+export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => (
+  <div className={styles.container}>
+    {pronunciation}
+    <CircleButton
+      label="Pronunciation"
+      onClick={() =>
+        window.speechSynthesis.speak(
+          new SpeechSynthesisUtterance(
+            isChrome || isEdge ? buildSsml(word, pronunciation) : word
+          )
+        )
       }
-    </div>
-  );
-};
+    >
+      <IoMdMegaphone />
+    </CircleButton>
+  </div>
+);
