@@ -71,10 +71,6 @@
       font-weight: 600;
     }
 
-    &:not(:first-child) {
-      width: 35%;
-    }
-
     > span {
       display: inline-block;
       white-space: nowrap;
