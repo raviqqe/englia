@@ -35,7 +35,7 @@ export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => {
           onClick={() =>
             window.speechSynthesis.speak(
               new SpeechSynthesisUtterance(
-                isChrome || isEdge ? buildSsml(word, pronunciation) : word
+              isChrome &&  !isChromeOs || isEdge ? buildSsml(word, pronunciation) : word
               )
             )
           }
