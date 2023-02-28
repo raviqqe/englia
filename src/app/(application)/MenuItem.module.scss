@@ -9,7 +9,7 @@
     place-items: center;
   }
 
-  &.active {
+  &.current {
     background: var(--active-filter-color);
   }
 }
