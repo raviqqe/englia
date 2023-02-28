@@ -7,7 +7,7 @@
   );
 }
 
-$primary-color: color.adjust(cadetblue, $lightness: -15%, $saturation: 5%);
+$primary-color: color.adjust(cadetblue, $lightness: -10%);
 $accent-color: tomato;
 $dangerous-color: crimson;
 
@@ -21,6 +21,8 @@ $interactive-text-color: $primary-color;
 $inverted-text-color: white;
 
 $secondary-interactive-color: lightgray;
+
+$inverted-focus-color: rgba(255 255 255 / 40%);
 
 $shadow-color: rgba(0 0 0 / 20%);
 $small-shadow-color: rgba(0 0 0 / 10%);
@@ -77,6 +79,8 @@ $tablet-width: 810px; // iPad
 
   --secondary-interactive-color: #{$secondary-interactive-color};
 
+  --inverted-focus-color: #{$inverted-focus-color};
+
   @include common-theme;
 }
 
@@ -96,13 +100,6 @@ $tablet-width: 810px; // iPad
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 
   @include common-theme;
-}
-
-@mixin current-link {
-  $width: 0.5rem;
-
-  box-shadow: inset $width $width rgba(0 0 0 / 50%),
-    inset calc(0 - $width) calc(0 - $width) rgba(0 0 0 / 50%);
 }
 
 @mixin common-button-effect {
