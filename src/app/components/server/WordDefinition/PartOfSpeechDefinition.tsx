@@ -17,18 +17,18 @@ interface IProps {
 export const PartOfSpeechDefinition = ({
   definition: { description, examples, subDefinitions },
 }: IProps): JSX.Element => {
-  const [examplesShown, toggle] = useToggle(false);
+  const [examplesVisible, toggle] = useToggle(false);
 
   return (
     <div className={styles.container}>
       <div>
         {description}{" "}
         {examples.length > 0 && (
-          <ExamplesButton on={examplesShown} onClick={toggle} />
+          <ExamplesButton on={examplesVisible} onClick={toggle} />
         )}
       </div>
       {examples.length > 0 && (
-        <ul className={classes("examples", { shown: examplesShown })}>
+        <ul className={classes("examples", { shown: examplesVisible })}>
           {examples.map((example) => (
             <li key={example}>{example}</li>
           ))}
