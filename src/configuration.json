@@ -4,7 +4,7 @@
   "author": "Yota Toyama",
   "domain": "dictionary.code2d.org",
   "searchHistory": {
-    "limit": 10,
+    "limit": 20,
     "batchSize": 50
   },
   "wordList": {
