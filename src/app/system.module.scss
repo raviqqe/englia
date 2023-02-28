@@ -57,6 +57,10 @@ $tablet-width: 810px; // iPad
 
   --modal-z-index: 1000;
   --max-z-index: 65536;
+
+  color: var(--primary-text-color);
+  background: var(--background-color);
+  font-size: var(--font-size);
 }
 
 @mixin light-theme {
