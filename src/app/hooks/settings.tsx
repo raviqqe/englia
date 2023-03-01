@@ -5,13 +5,13 @@ import { useApplication } from "./application";
 import { useDarkMode } from "./dark-mode";
 
 interface ISettings {
-  darkMode: boolean;
+  darkMode: boolean | null;
   loading: {
     signedIn: boolean;
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
-  setDarkMode: (on: boolean) => void;
+  setDarkMode: (on: boolean | null) => void;
   signedIn: boolean;
   subscribed: boolean;
   subscriptionAvailable: boolean;
@@ -28,7 +28,7 @@ const initialSettings: ISettings = {
   reload: () => {
     // Do nothing.
   },
-  setDarkMode: (_: boolean) => {
+  setDarkMode: (_: boolean | null) => {
     // Do nothing.
   },
   signedIn: false,
