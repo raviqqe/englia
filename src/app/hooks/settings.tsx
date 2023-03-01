@@ -13,7 +13,7 @@ interface ISettings {
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
-  setTheme: (on: Theme | null) => void;
+  setTheme: (theme: Theme | null) => void;
   signedIn: boolean;
   subscribed: boolean;
   subscriptionAvailable: boolean;
