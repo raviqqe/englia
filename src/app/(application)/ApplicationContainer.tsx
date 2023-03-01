@@ -1,7 +1,7 @@
 "use client";
 
 import { useSettings } from "@/app/hooks";
-import classNames from "classnames";
+import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 
@@ -15,7 +15,16 @@ export const ApplicationContainer = ({
   const { darkMode } = useSettings();
 
   return (
-    <div className={classes("container", { dark: darkMode })}>
+    <div
+      className={classes(
+        "container",
+        darkMode === true
+          ? { dark: true }
+          : darkMode === false
+          ? { light: true }
+          : {}
+      )}
+    >
       <div className={styles.content}>{children}</div>
     </div>
   );
