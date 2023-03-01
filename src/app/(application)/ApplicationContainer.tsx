@@ -18,10 +18,10 @@ export const ApplicationContainer = ({
     <div
       className={classes(
         "container",
-        darkMode === true
-          ? { dark: true }
-          : darkMode === false
+        darkMode === false
           ? { light: true }
+          : darkMode === true
+          ? { dark: true }
           : {}
       )}
     >
