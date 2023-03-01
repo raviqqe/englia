@@ -1,6 +1,5 @@
 "use client";
 
-import { MdOutlineLightMode, MdOutlineNightlight } from "react-icons/md";
 import { useSettings } from "@/app/hooks";
 
 export const DarkModeButton = (): JSX.Element => {
@@ -12,12 +11,8 @@ export const DarkModeButton = (): JSX.Element => {
       onChange={(event) => setDarkMode(JSON.parse(event.currentTarget.value))}
     >
       <option value="null">System</option>
-      <option value="false">
-        <MdOutlineLightMode /> Light
-      </option>
-      <option value="true">
-        <MdOutlineNightlight /> Dark
-      </option>
+      <option value="false">Light</option>
+      <option value="true">Dark</option>
     </select>
   );
 };
