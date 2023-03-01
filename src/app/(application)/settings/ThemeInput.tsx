@@ -14,11 +14,11 @@ export const ThemeInput = (): JSX.Element => {
       onChange={(event) =>
         setTheme(
           z
-            .union([z.boolean(), z.null()])
-            .parse(JSON.parse(event.currentTarget.value))
+            .union([z.literal("light"), z.literal("dark"), z.literal("")])
+            .parse(event.currentTarget.value) || null
         )
       }
-      value={JSON.stringify(theme)}
+      value={theme ?? ""}
     >
       <option value="">System</option>
       <option value="light">Light ☼</option>

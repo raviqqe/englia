@@ -1,11 +1,14 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { useLocalStorage } from "react-use";
 
-export const useTheme = (): [boolean | null, (on: boolean | null) => void] => {
-  const [theme, setTheme] = useState<boolean | null>(null);
-  const [persistedTheme = null, setPersistedTheme] = useLocalStorage<
-    boolean | null
-  >("theme");
+export type Theme = "light" | "dark";
+
+export const useTheme = (): [Theme | null, (on: Theme | null) => void] => {
+  const [theme, setTheme] = useState<Theme | null>(null);
+  const [persistedTheme = null, setPersistedTheme] =
+    useLocalStorage<Theme | null>("theme");
 
   // Delay setting a theme for SSR.
   useEffect(() => {

@@ -4,16 +4,16 @@ import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
 import { useApplication } from "./application";
-import { useTheme } from "./theme";
+import { Theme, useTheme } from "./theme";
 
 interface ISettings {
-  theme: boolean | null;
+  theme: Theme | null;
   loading: {
     signedIn: boolean;
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
-  setTheme: (on: boolean | null) => void;
+  setTheme: (on: Theme | null) => void;
   signedIn: boolean;
   subscribed: boolean;
   subscriptionAvailable: boolean;
@@ -29,7 +29,7 @@ const initialSettings: ISettings = {
   reload: () => {
     // Do nothing.
   },
-  setTheme: (_: boolean | null) => {
+  setTheme: (_: Theme | null) => {
     // Do nothing.
   },
   signedIn: false,
