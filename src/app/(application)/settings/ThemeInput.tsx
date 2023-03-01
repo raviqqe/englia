@@ -21,8 +21,8 @@ export const ThemeInput = (): JSX.Element => {
       value={theme ?? ""}
     >
       <option value="">System</option>
-      <option value="light">Light ☼</option>
-      <option value="dark">Dark ☾</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
     </select>
   );
 };
