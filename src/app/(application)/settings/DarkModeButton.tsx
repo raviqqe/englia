@@ -14,8 +14,8 @@ export const DarkModeButton = (): JSX.Element => {
       onChange={(event) => setDarkMode(JSON.parse(event.currentTarget.value))}
     >
       <option value="null">System</option>
-      <option value="false">Light</option>
-      <option value="true">Dark</option>
+      <option value="false">Light ☼</option>
+      <option value="true">Dark ☾</option>
     </select>
   );
 };
