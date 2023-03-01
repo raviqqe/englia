@@ -1,17 +1,19 @@
+"use client";
+
 import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
 import { useApplication } from "./application";
-import { useDarkMode } from "./dark-mode";
+import { Theme, useTheme } from "./theme";
 
 interface ISettings {
-  darkMode: boolean;
+  theme: Theme | null;
   loading: {
     signedIn: boolean;
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
-  setDarkMode: (on: boolean) => void;
+  setTheme: (theme: Theme | null) => void;
   signedIn: boolean;
   subscribed: boolean;
   subscriptionAvailable: boolean;
@@ -19,7 +21,6 @@ interface ISettings {
 }
 
 const initialSettings: ISettings = {
-  darkMode: false,
   loading: {
     signedIn: false,
     subscribed: false,
@@ -28,12 +29,13 @@ const initialSettings: ISettings = {
   reload: () => {
     // Do nothing.
   },
-  setDarkMode: (_: boolean) => {
+  setTheme: (_: Theme | null) => {
     // Do nothing.
   },
   signedIn: false,
   subscribed: false,
   subscriptionAvailable: false,
+  theme: null,
 };
 
 const Context = createContext(initialSettings);
@@ -86,23 +88,23 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     }
   }, [focused]);
 
-  const [darkMode, setDarkMode] = useDarkMode();
+  const [theme, setTheme] = useTheme();
 
   return (
     <Context.Provider
       value={{
-        darkMode,
         loading: {
           signedIn: signInState.loading,
           subscribed: subscriptionState.loading,
           subscriptionAvailable: subscriptionAvailabilityState.loading,
         },
         reload,
-        setDarkMode,
+        setTheme,
         signedIn: !!signInState.value,
         // Use a cached value to prevent flickering on some UI.
         subscribed: !!subscriptionState.value,
         subscriptionAvailable: !!subscriptionAvailabilityState.value,
+        theme,
       }}
     >
       {children}

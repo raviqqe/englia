@@ -15,7 +15,7 @@
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
-    "lint:js": "next lint",
+    "lint:js": "eslint --cache 'src/**/*.ts{,x}'",
     "lint:css": "stylelint 'src/**/*.{,s}css'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
     "test": "vitest",

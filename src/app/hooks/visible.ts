@@ -1,3 +1,5 @@
+"use client";
+
 import { Ref, useEffect, useRef, useState } from "react";
 import { useIntersection } from "react-use";
 
