@@ -17,5 +17,5 @@ export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
-export * from "./WordLink";
-export * from "./WordLinkSet";
+export * from "./LinkWordPill";
+export * from "./LinkWordPillSet";

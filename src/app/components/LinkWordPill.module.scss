@@ -1,5 +1,5 @@
 .container {
-  composes: container from "./Pill.module.scss";
+  composes: container from "./WordPill.module.scss";
   text-decoration: none;
 
   &:visited {

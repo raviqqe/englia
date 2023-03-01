@@ -1,5 +1,5 @@
 import styles from "./WordGroup.module.scss";
-import { WordLinkSet } from "@/app/components";
+import { LinkWordPillSet } from "@/app/components";
 
 interface IProps {
   title: string;
@@ -10,7 +10,7 @@ export const WordGroup = ({ title, words }: IProps): JSX.Element => (
   <section className={styles.container}>
     <h2 className={styles.title}>{title}</h2>
     <div className={styles.words}>
-      <WordLinkSet words={words} />
+      <LinkWordPillSet words={words} />
     </div>
   </section>
 );

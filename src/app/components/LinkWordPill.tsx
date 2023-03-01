@@ -1,12 +1,12 @@
 import Link from "next/link";
-import styles from "./WordLink.module.scss";
+import styles from "./LinkWordPill.module.scss";
 import { LinkIcon } from "./icons/LinkIcon";
 
 interface IProps {
   word: string;
 }
 
-export const WordLink = ({ word }: IProps): JSX.Element => (
+export const LinkWordPill = ({ word }: IProps): JSX.Element => (
   <Link className={styles.container} href={`/search/${word}`}>
     {word}
     <LinkIcon />

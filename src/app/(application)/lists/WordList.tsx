@@ -13,7 +13,7 @@ import {
   MenuBox,
   Message,
   ThreeDotMenu,
-  WordLinkSet,
+  LinkWordPillSet,
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
@@ -88,7 +88,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
         </ThreeDotMenu>
       </div>
       {!words ? null : words.length ? (
-        <WordLinkSet words={words} />
+        <LinkWordPillSet words={words} />
       ) : (
         <Message>No word is in this list.</Message>
       )}
