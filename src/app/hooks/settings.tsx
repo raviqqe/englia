@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
