@@ -18,4 +18,4 @@ export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
 export * from "./LinkWordPill";
-export * from "./LinkWordPillSet";
+export * from "./WordPillSet";

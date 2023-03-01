@@ -7,7 +7,9 @@ interface IProps {
 }
 
 export const Pill = ({ children, onClick }: IProps): JSX.Element => (
-  <button className={styles.container} onClick={onClick}>
-    {children}
-  </button>
+  <li>
+    <button className={styles.container} onClick={onClick}>
+      {children}
+    </button>
+  </li>
 );

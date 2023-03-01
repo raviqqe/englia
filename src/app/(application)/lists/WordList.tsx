@@ -9,11 +9,12 @@ import {
   CloseIcon,
   DeleteIcon,
   FlatButton,
+  LinkWordPill,
   Loading,
   MenuBox,
   Message,
   ThreeDotMenu,
-  LinkWordPillSet,
+  WordPillSet,
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { IWordList } from "@/domain";
@@ -88,7 +89,11 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
         </ThreeDotMenu>
       </div>
       {!words ? null : words.length ? (
-        <LinkWordPillSet words={words} />
+        <WordPillSet>
+          {words.map((word) => (
+            <LinkWordPill word={word} />
+          ))}
+        </WordPillSet>
       ) : (
         <Message>No word is in this list.</Message>
       )}
