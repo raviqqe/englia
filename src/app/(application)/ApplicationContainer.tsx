@@ -1,9 +1,9 @@
 "use client";
 
-import { useSettings } from "@/app/hooks";
 import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
+import { useSettings } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
 
