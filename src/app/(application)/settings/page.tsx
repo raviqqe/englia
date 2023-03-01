@@ -1,6 +1,6 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { AccountSettingItem } from "./AccountSettingItem";
-import { DarkModeSettingItem } from "./DarkModeSettingItem";
+import { ThemeSettingItem } from "./ThemeSettingItem";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { WebAppSettingItem } from "./WebAppSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
@@ -17,7 +17,7 @@ export default (): JSX.Element => (
     <div className={styles.items}>
       <AccountSettingItem />
       <SubscriptionSettingItem />
-      <DarkModeSettingItem />
+      <ThemeSettingItem />
       <WebAppSettingItem />
       <AccountDeletionSettingItem />
     </div>

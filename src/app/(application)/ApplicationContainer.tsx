@@ -12,19 +12,10 @@ export const ApplicationContainer = ({
 }: {
   children: ReactNode;
 }): JSX.Element => {
-  const { darkMode } = useSettings();
+  const { theme } = useSettings();
 
   return (
-    <div
-      className={classes(
-        "container",
-        darkMode === false
-          ? { light: true }
-          : darkMode === true
-          ? { dark: true }
-          : {}
-      )}
-    >
+    <div className={classes("container", theme)}>
       <div className={styles.content}>{children}</div>
     </div>
   );
