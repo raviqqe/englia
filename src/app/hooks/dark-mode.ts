@@ -1,10 +1,19 @@
+import { useEffect, useState } from "react";
 import { useLocalStorage } from "react-use";
 
 export const useDarkMode = (): [
   boolean | null,
   (on: boolean | null) => void
 ] => {
-  const [darkMode, setDarkMode] = useLocalStorage<boolean | null>("dark-mode");
+  const [darkMode, setDarkMode] = useState<boolean | null>(null);
+  const [persistedDarkMode = null, setPersistedDarkMode] = useLocalStorage<
+    boolean | null
+  >("dark-mode");
 
-  return [darkMode ?? null, setDarkMode];
+  // Delay setting a dark mode value for SSR.
+  useEffect(() => {
+    setDarkMode(persistedDarkMode);
+  }, [persistedDarkMode]);
+
+  return [darkMode, setPersistedDarkMode];
 };
