@@ -12,7 +12,7 @@ export const WordGroup = ({ title, words }: IProps): JSX.Element => (
     <div className={styles.words}>
       <WordPillSet>
         {words.map((word) => (
-          <LinkWordPill word={word} />
+          <LinkWordPill key={word} word={word} />
         ))}
       </WordPillSet>
     </div>

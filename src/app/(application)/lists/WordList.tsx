@@ -91,7 +91,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
       {!words ? null : words.length ? (
         <WordPillSet>
           {words.map((word) => (
-            <LinkWordPill word={word} />
+            <LinkWordPill key={word} word={word} />
           ))}
         </WordPillSet>
       ) : (
