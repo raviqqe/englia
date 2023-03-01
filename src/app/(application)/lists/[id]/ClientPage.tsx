@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsyncRetry } from "react-use";
-import { WordList } from "./WordList";
+import { WordList } from "../WordList";
 import styles from "./page.module.scss";
 import { Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
