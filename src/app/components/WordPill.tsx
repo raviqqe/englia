@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./Pill.module.scss";
+import styles from "./WordPill.module.scss";
 
 interface IProps {
   children?: ReactNode;
