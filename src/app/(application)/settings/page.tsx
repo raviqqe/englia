@@ -1,7 +1,7 @@
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
 import { AccountSettingItem } from "./AccountSettingItem";
-import { ThemeSettingItem } from "./ThemeSettingItem";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
+import { ThemeSettingItem } from "./ThemeSettingItem";
 import { WebAppSettingItem } from "./WebAppSettingItem";
 import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";

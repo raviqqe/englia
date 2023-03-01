@@ -21,7 +21,6 @@ interface ISettings {
 }
 
 const initialSettings: ISettings = {
-  theme: false,
   loading: {
     signedIn: false,
     subscribed: false,
@@ -36,6 +35,7 @@ const initialSettings: ISettings = {
   signedIn: false,
   subscribed: false,
   subscriptionAvailable: false,
+  theme: null,
 };
 
 const Context = createContext(initialSettings);
@@ -93,7 +93,6 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
   return (
     <Context.Provider
       value={{
-        theme,
         loading: {
           signedIn: signInState.loading,
           subscribed: subscriptionState.loading,
@@ -105,6 +104,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
         // Use a cached value to prevent flickering on some UI.
         subscribed: !!subscriptionState.value,
         subscriptionAvailable: !!subscriptionAvailabilityState.value,
+        theme,
       }}
     >
       {children}
