@@ -1,8 +1,8 @@
-import { DarkModeButton } from "./DarkModeButton";
+import { DarkModeInput } from "./DarkModeInput";
 import { SettingItem } from "./SettingItem";
 
 export const DarkModeSettingItem = (): JSX.Element => (
   <SettingItem title="Dark mode">
-    <DarkModeButton />
+    <DarkModeInput />
   </SettingItem>
 );

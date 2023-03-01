@@ -1,9 +1,9 @@
 "use client";
 
 import { useSettings } from "@/app/hooks";
-import styles from "./DarkModeButton.module.scss";
+import styles from "./DarkModeInput.module.scss";
 
-export const DarkModeButton = (): JSX.Element => {
+export const DarkModeInput = (): JSX.Element => {
   const { darkMode, setDarkMode } = useSettings();
 
   return (
