@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useCallback } from "react";
 import { useEffectOnce, useInterval } from "react-use";
 import configuration from "@/configuration.json";
-import { useCallback } from "react";
 
 // TODO Remove this component when we have enough users.
 export const FunctionWarmer = (): null => {
