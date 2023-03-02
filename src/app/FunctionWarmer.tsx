@@ -6,6 +6,7 @@ import { useInterval } from "react-use";
 const interval = 5000;
 const paths = ["/about/infinity", "/search/infinity"];
 
+// TODO Remove this component when we have enough users.
 export const FunctionWarmer = (): null => {
   const router = useRouter();
 
