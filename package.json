@@ -71,7 +71,7 @@
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
     "@vitejs/plugin-react": "^3.1.0",
-    "@vitest/coverage-c8": "^0.29.1",
+    "@vitest/coverage-c8": "^0.29.2",
     "encoding": "^0.1.13",
     "eslint": "^8.35.0",
     "eslint-config-next": "^13.2.2",
