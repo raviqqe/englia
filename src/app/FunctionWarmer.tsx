@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useInterval } from "react-use";
 
 const interval = 5000;
-const paths = ["/about/infinity", "/search/infinity"];
+const paths = ["/about/jabberwock", "/search/jabberwock"];
 
 // TODO Remove this component when we have enough users.
 export const FunctionWarmer = (): null => {
