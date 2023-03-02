@@ -33,5 +33,9 @@
     "serviceUrl": "https://play.google.com/billing",
     "subscriptionId": "subscription"
   },
-  "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9"
+  "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
+  "warmUp": {
+    "interval": 5000,
+    "paths": ["/about", "/search"]
+  }
 }
