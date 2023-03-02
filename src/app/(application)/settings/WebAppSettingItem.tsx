@@ -27,7 +27,7 @@ export const WebAppSettingItem = (): JSX.Element => {
             } catch (error) {
               if (
                 error instanceof Error &&
-                error.message === "AbortError: Share canceled"
+                error.message === "Share canceled"
               ) {
                 return;
               }
