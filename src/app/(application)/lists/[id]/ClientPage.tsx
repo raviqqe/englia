@@ -6,7 +6,7 @@ import styles from "./page.module.scss";
 import { Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 
-const breadcrumbSeparator = " > ";
+const breadcrumbSeparator = " ▸ ";
 
 interface IProps {
   params: { id: string };
