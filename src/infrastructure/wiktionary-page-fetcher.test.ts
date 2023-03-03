@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { GotJsonHttpClient } from "./http.js";
+import { GotJsonHttpClient } from "./http/index.js";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 
 const timeout = 10000;

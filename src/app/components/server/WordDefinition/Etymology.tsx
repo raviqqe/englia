@@ -3,7 +3,7 @@ import { AddToListButton } from "../../client.js";
 import styles from "./Etymology.module.scss.js";
 import { PartOfSpeech } from "./PartOfSpeech.js";
 import { Pronunciation } from "./Pronunciation.js";
-import { IEtymology } from "@/domain.js";
+import { IEtymology } from "@/domain/index.js";
 
 interface IProps {
   etymology: IEtymology;

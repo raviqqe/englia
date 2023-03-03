@@ -1,5 +1,5 @@
 import asyncPool from "tiny-async-pool";
-import { ITextHttpClient } from "./http.js";
+import { ITextHttpClient } from "./http/index.js";
 import { ILogger } from "./logger.js";
 import { PopularWordFetcher } from "./popular-word-fetcher.js";
 

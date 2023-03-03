@@ -1,4 +1,4 @@
-import { normalizeText } from "@/domain.js";
+import { normalizeText } from "@/domain/index.js";
 import { IWordSuggester } from "@/infrastructure/index.js";
 
 export class WordSuggester {

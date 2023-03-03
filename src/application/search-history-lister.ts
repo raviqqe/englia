@@ -1,5 +1,5 @@
 import { SubscriptionChecker } from "./subscription-checker.js";
-import { defer } from "@/domain.js";
+import { defer } from "@/domain/index.js";
 import { ISavedWord } from "@/domain/saved-word.js";
 import {
   IAuthenticationController,

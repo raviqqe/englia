@@ -1,5 +1,5 @@
-import { ITextHttpClient } from "./http.js";
-import { normalizeText } from "@/domain.js";
+import { ITextHttpClient } from "./http/index.js";
+import { normalizeText } from "@/domain/index.js";
 
 // TODO Use a bigger corpus.
 const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
