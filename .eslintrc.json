@@ -1,5 +1,8 @@
 {
   "extends": ["next/core-web-vitals", "@raviqqe"],
+  "rules": {
+    "import/extensions": "off"
+  },
   "overrides": [
     {
       "files": [
