@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Button } from "@/app/components.js";
+import { Button } from "@/app/components/index.js";
 import { useApplication, useSettings } from "@/app/hooks/index.js";
 import { AuthenticationProvider } from "@/infrastructure/authentication-controller.js";
 

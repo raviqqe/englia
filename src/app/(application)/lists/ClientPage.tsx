@@ -11,7 +11,7 @@ import {
   Message,
   NoWordListMessage,
   Title,
-} from "@/app/components.js";
+} from "@/app/components/index.js";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks/index.js";
 
 export const Page = (): JSX.Element => {

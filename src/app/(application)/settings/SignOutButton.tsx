@@ -1,7 +1,7 @@
 "use client";
 
 import { MdLogout } from "react-icons/md";
-import { Button } from "@/app/components.js";
+import { Button } from "@/app/components/index.js";
 import { useApplication, useSettings } from "@/app/hooks/index.js";
 
 export const SignOutButton = (): JSX.Element => {

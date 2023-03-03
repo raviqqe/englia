@@ -1,14 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { AddButton } from "./AddButton.js";
 import styles from "./AddToListModal.module.scss";
 import { CancelButton } from "./CancelButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
-import { Loading, NoWordListMessage, Title } from "@/app/components.js";
+import { Loading, NoWordListMessage, Title } from "@/app/components/index.js";
 import { ButtonGroup } from "@/app/components/ButtonGroup.js";
 import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface IProps {
   word: string;

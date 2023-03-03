@@ -5,7 +5,7 @@ import { ThemeSettingItem } from "./ThemeSettingItem.js";
 import { WebAppSettingItem } from "./WebAppSettingItem.js";
 import { WiktionaryNotice } from "./WiktionaryNotice.js";
 import styles from "./page.module.scss";
-import { ExternalLink, Footer, Title } from "@/app/components.js";
+import { ExternalLink, Footer, Title } from "@/app/components/index.js";
 import { createTitle } from "@/app/utilities.js";
 import configuration from "@/configuration.json";
 

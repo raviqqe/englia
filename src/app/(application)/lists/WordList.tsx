@@ -14,7 +14,7 @@ import {
   Message,
   ThreeDotMenu,
   WordLinkSet,
-} from "@/app/components.js";
+} from "@/app/components/index.js";
 import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
 import { IWordList } from "@/domain/index.js";
 
