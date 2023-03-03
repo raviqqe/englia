@@ -4,7 +4,7 @@ import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
-} from "@/infrastructure/test.js";
+} from "@/infrastructure/test/index.js";
 
 it("deletes local data", async () => {
   await new AccountDeleter(
