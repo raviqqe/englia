@@ -1,6 +1,11 @@
 import { type WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
 import { type IWordDefinition } from "./domain";
+import {
+  type IErrorReporter,
+  CachedJsonHttpClient,
+  GotJsonHttpClient,
+} from "./infrastructure";
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
@@ -12,11 +17,6 @@ import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-wor
 import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
-import {
-  type IErrorReporter,
-  CachedJsonHttpClient,
-  GotJsonHttpClient,
-} from "./infrastructure";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
 import { type ISubscriptionRepository } from "./infrastructure/subscription-repository";
 import { type IUserRepository } from "./infrastructure/user-repository";
