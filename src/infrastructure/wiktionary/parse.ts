@@ -29,7 +29,7 @@ import {
   type IPartOfSpeechDefinition,
   type IWordDefinition,
   normalizeText,
-} from "@/domain/index";
+} from "@/domain";
 
 interface ILanguage {
   id: string;

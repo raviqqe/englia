@@ -1,5 +1,5 @@
 import styles from "./AttributeList.module.scss";
-import { type IAttribute } from "@/domain/index";
+import { type IAttribute } from "@/domain";
 
 interface IProps {
   attributes: IAttribute[];

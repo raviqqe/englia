@@ -1,8 +1,8 @@
 "use client";
 
 import { CircleButton } from "../CircleButton";
-import { AddIcon } from "../icons/index";
-import { useLinkClick, useSettings } from "@/app/hooks/index";
+import { AddIcon } from "../icons";
+import { useLinkClick, useSettings } from "@/app/hooks";
 
 interface IProps {
   word: string;

@@ -1,13 +1,13 @@
 import { it, expect } from "vitest";
 import { SearchHistoryLister } from "./search-history-lister";
 import { SubscriptionChecker } from "./subscription-checker";
-import { user } from "@/domain/test/index";
+import { user } from "@/domain/test";
 import {
   authenticationController,
   currentUserRepository,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
-} from "@/infrastructure/test/index";
+} from "@/infrastructure/test";
 
 const buildLister = (searchHistoryLimit: number) =>
   new SearchHistoryLister(

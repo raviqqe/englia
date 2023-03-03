@@ -3,7 +3,7 @@ import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer";
 import { CommandRunner } from "@/infrastructure/command-runner";
 import { ConsoleLogger } from "@/infrastructure/console-logger";
-import { GotTextHttpClient } from "@/infrastructure/index";
+import { GotTextHttpClient } from "@/infrastructure";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 
 const [, , offset = "0"] = process.argv;

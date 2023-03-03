@@ -1,4 +1,4 @@
-import { FaPlus } from "react-icons/fa/index";
+import { FaPlus } from "react-icons/fa";
 
 interface IProps {
   className?: string;

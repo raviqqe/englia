@@ -12,8 +12,8 @@ import {
   Loading,
   NoWordListMessage,
   Title,
-} from "@/app/components/index";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index";
+} from "@/app/components";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

@@ -12,12 +12,12 @@ import {
   Message,
   NoWordListMessage,
   Title,
-} from "@/app/components/index";
+} from "@/app/components";
 import {
   useApplication,
   useAsyncIterable,
   useSettings,
-} from "@/app/hooks/index";
+} from "@/app/hooks";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

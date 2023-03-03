@@ -1,7 +1,7 @@
 "use client";
 
-import { CancelButton as Button } from "@/app/components/index";
-import { useLinkClick, useSettings } from "@/app/hooks/index";
+import { CancelButton as Button } from "@/app/components";
+import { useLinkClick, useSettings } from "@/app/hooks";
 
 export const CancelButton = (): JSX.Element => {
   const { loading } = useSettings();

@@ -5,9 +5,9 @@ import defaultLink from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
-import { LoadingText } from "@/app/components/index";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index";
-import { type IWordList } from "@/domain/index";
+import { LoadingText } from "@/app/components";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { type IWordList } from "@/domain";
 
 const Link = defaultImport(defaultLink);
 

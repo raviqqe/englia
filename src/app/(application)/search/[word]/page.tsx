@@ -2,9 +2,9 @@ import { type Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
-import { SearchBar } from "@/app/components/client/index";
-import { Loading } from "@/app/components/index";
-import { WordDefinition } from "@/app/components/server/index";
+import { SearchBar } from "@/app/components/client";
+import { Loading } from "@/app/components";
+import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({

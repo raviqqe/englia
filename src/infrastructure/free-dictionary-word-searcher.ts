@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { type IJsonHttpClient, HttpError } from "./http/index";
+import { type IJsonHttpClient, HttpError } from "./http";
 import { type IWordSearcher } from "./word-searcher";
-import { type IWordDefinition } from "@/domain/index";
+import { type IWordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 const responseType = z.array(

@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import styles from "./WordListCheckBox.module.scss";
-import { type IWordList } from "@/domain/index";
+import { type IWordList } from "@/domain";
 
 interface IProps {
   list: IWordList;

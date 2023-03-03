@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { CommandRunner } from "@/infrastructure/command-runner";
-import { GotJsonHttpClient } from "@/infrastructure/index";
+import { GotJsonHttpClient } from "@/infrastructure";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 
 const fixtureDirectory = "test";

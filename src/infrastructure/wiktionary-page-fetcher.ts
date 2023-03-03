@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type IJsonHttpClient } from "./http/index";
+import { type IJsonHttpClient } from "./http";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line

@@ -1,5 +1,5 @@
 import asyncPool from "tiny-async-pool";
-import { type ITextHttpClient } from "./http/index";
+import { type ITextHttpClient } from "./http";
 import { type ILogger } from "./logger";
 import { type PopularWordFetcher } from "./popular-word-fetcher";
 

@@ -6,5 +6,5 @@ export * from "./part-of-speech-definition";
 export * from "./saved-word";
 export * from "./word-definition";
 export * from "./user";
-export * from "./utilities/index";
+export * from "./utilities";
 export * from "./etymology";

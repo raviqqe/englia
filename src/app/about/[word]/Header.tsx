@@ -3,7 +3,7 @@ import defaultImage from "next/image";
 import defaultLink from "next/link";
 import { AppLink } from "./AppLink";
 import styles from "./Header.module.scss";
-import { ApplicationName } from "@/app/components/index";
+import { ApplicationName } from "@/app/components";
 
 const Image = defaultImport(defaultImage);
 const Link = defaultImport(defaultLink);

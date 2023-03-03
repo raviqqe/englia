@@ -6,7 +6,7 @@ export * from "./CircleButton";
 export * from "./ExternalLink";
 export * from "./FlatButton";
 export * from "./Footer";
-export * from "./icons/index";
+export * from "./icons";
 export * from "./Link";
 export * from "./Loading";
 export * from "./LoadingPlaceholder";

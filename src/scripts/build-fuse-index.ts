@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { CommandRunner } from "@/infrastructure/command-runner";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
-import { GotTextHttpClient } from "@/infrastructure/index";
+import { GotTextHttpClient } from "@/infrastructure";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 
 const dataDirectory = "data/fuse";

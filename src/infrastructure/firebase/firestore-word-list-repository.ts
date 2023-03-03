@@ -22,7 +22,7 @@ import {
   type IWordList,
   type IWordListInput,
   type IWordListUpdate,
-} from "@/domain/index";
+} from "@/domain";
 
 interface IWordListWord {
   word: string;

@@ -6,7 +6,7 @@ import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 // eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { type IPartOfSpeechDefinition } from "@/domain/index";
+import { type IPartOfSpeechDefinition } from "@/domain";
 
 const classes = classNames.bind(styles);
 

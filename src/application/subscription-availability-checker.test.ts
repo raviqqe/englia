@@ -1,11 +1,11 @@
 import { it, expect } from "vitest";
 import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
-import { user } from "@/domain/test/index";
+import { user } from "@/domain/test";
 import {
   authenticationController,
   currentUserRepository,
   purchaseController,
-} from "@/infrastructure/test/index";
+} from "@/infrastructure/test";
 
 const token = "foo";
 

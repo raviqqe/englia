@@ -2,7 +2,7 @@ import {
   type IWordList,
   type IWordListInput,
   type IWordListUpdate,
-} from "@/domain/index";
+} from "@/domain";
 
 export interface IWordListRepository {
   find(id: string): Promise<IWordList | null>;

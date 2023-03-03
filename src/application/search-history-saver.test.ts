@@ -4,7 +4,7 @@ import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
-} from "@/infrastructure/test/index";
+} from "@/infrastructure/test";
 
 it("saves a word into a local repository", async () => {
   const word = "foo";

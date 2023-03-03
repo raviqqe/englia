@@ -9,7 +9,7 @@ import {
   Modal,
   SubscriptionDescription,
   Title,
-} from "@/app/components/index";
+} from "@/app/components";
 
 export default (): JSX.Element => (
   <>

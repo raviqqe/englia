@@ -1,5 +1,5 @@
 import { Button } from "./Button";
-import { CloseIcon } from "./icons/index";
+import { CloseIcon } from "./icons";
 
 interface IProps {
   disabled?: boolean;

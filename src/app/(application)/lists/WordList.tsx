@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md/index";
+import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
 import {
@@ -15,9 +15,9 @@ import {
   Message,
   ThreeDotMenu,
   WordLinkSet,
-} from "@/app/components/index";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index";
-import { type IWordList } from "@/domain/index";
+} from "@/app/components";
+import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { type IWordList } from "@/domain";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

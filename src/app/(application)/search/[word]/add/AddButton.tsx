@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AddIcon, Button } from "@/app/components/index";
-import { useApplication } from "@/app/hooks/index";
+import { AddIcon, Button } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   listIds: string[];

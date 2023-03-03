@@ -1,5 +1,5 @@
 import { type ICurrentUserRepository } from "@/infrastructure/current-user-repository";
-import { type IAuthenticationController } from "@/infrastructure/index";
+import { type IAuthenticationController } from "@/infrastructure";
 
 export class SubscriptionChecker {
   constructor(

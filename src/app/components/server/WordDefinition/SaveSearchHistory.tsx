@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { useApplication } from "@/app/hooks/index";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   word: string;

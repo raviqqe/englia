@@ -1,7 +1,7 @@
 import { AttributeList } from "./AttributeList";
 import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { type IPartOfSpeech } from "@/domain/index";
+import { type IPartOfSpeech } from "@/domain";
 
 interface IProps {
   partOfSpeech: IPartOfSpeech;

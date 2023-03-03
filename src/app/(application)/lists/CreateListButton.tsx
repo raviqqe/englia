@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./CreateListButton.module.scss";
-import { AddIcon } from "@/app/components/index";
-import { useApplication } from "@/app/hooks/index";
+import { AddIcon } from "@/app/components";
+import { useApplication } from "@/app/hooks";
 
 interface IProps {
   onCreate?: () => void;
