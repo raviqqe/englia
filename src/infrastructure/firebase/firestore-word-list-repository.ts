@@ -18,7 +18,7 @@ import {
 } from "firebase/firestore";
 import { last } from "lodash";
 import { IWordListRepository } from "../word-list-repository.js";
-import { IWordList, IWordListInput, IWordListUpdate } from "@/domain";
+import { IWordList, IWordListInput, IWordListUpdate } from "@/domain.js";
 
 interface IWordListWord {
   word: string;

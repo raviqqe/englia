@@ -5,11 +5,11 @@ import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup.js";
 import styles from "./page.module.scss.js";
-import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
-import configuration from "@/configuration.json";
-import { groupSavedWords, ISavedWord } from "@/domain";
-import * as time from "@/domain/time";
+import { Footer, Link, Loading, Message, Title } from "@/app/components.js";
+import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks.js";
+import configuration from "@/configuration.json.js";
+import { groupSavedWords, ISavedWord } from "@/domain.js";
+import * as time from "@/domain/time.js";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

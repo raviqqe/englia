@@ -1,5 +1,5 @@
 import styles from "./Pricing.module.scss.js";
-import configuration from "@/configuration.json";
+import configuration from "@/configuration.json.js";
 
 export const Pricing = (): JSX.Element => (
   <section className={styles.container} id="pricing">

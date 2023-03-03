@@ -1,7 +1,7 @@
 "use client";
 
-import { SubscribeButton as Button } from "@/app/components";
-import { useApplication, useSettings } from "@/app/hooks";
+import { SubscribeButton as Button } from "@/app/components.js";
+import { useApplication, useSettings } from "@/app/hooks.js";
 
 export const SubscribeButton = (): JSX.Element => {
   const application = useApplication();

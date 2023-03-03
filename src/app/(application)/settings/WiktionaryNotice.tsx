@@ -1,5 +1,5 @@
-import { ExternalLink } from "@/app/components";
-import configuration from "@/configuration.json";
+import { ExternalLink } from "@/app/components.js";
+import configuration from "@/configuration.json.js";
 
 export const WiktionaryNotice = (): JSX.Element => (
   <span>

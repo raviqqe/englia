@@ -17,7 +17,7 @@ import {
 } from "firebase/firestore";
 import { last } from "lodash";
 import { ISearchHistoryRepository } from "../search-history-repository.js";
-import { ISavedWord } from "@/domain/saved-word";
+import { ISavedWord } from "@/domain/saved-word.js";
 
 interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
   time: Timestamp;

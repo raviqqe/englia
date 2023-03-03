@@ -1,5 +1,5 @@
-import { IWordDefinition } from "@/domain";
-import { IWordSearcher, IErrorReporter } from "@/infrastructure";
+import { IWordDefinition } from "@/domain.js";
+import { IWordSearcher, IErrorReporter } from "@/infrastructure.js";
 
 export class FallbackWordSearcher implements IWordSearcher {
   constructor(

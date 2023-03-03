@@ -1,4 +1,4 @@
-import { ISavedWord } from "@/domain/saved-word";
+import { ISavedWord } from "@/domain/saved-word.js";
 
 export interface ISearchHistoryRepository {
   list(): AsyncIterable<ISavedWord[]>;

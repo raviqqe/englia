@@ -5,7 +5,7 @@ import {
 } from "@trpc/client";
 import { FirebaseApp } from "firebase/app";
 import { Auth, getAuth } from "firebase/auth";
-import type { Router } from "@/pages/api/trpc/router";
+import type { Router } from "@/pages/api/trpc/router.js";
 
 export class InternalApiClient {
   private readonly auth: Auth;

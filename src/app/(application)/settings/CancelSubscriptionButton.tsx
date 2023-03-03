@@ -1,7 +1,7 @@
 "use client";
 
-import { CancelButton } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { CancelButton } from "@/app/components.js";
+import { useApplication } from "@/app/hooks.js";
 
 export const CancelSubscriptionButton = (): JSX.Element => {
   const application = useApplication();

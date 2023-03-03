@@ -25,7 +25,7 @@ import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searche
 import { IWordSearcher } from "./infrastructure/word-searcher.js";
 import { initializeWordSuggester } from "./server.js";
 
-export * from "./server/word-suggestion";
+export * from "./server/word-suggestion.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

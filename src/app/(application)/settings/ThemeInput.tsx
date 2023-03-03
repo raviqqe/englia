@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import styles from "./ThemeInput.module.scss.js";
-import { useSettings } from "@/app/hooks";
+import { useSettings } from "@/app/hooks.js";
 
 export const ThemeInput = (): JSX.Element => {
   const { theme, setTheme } = useSettings();

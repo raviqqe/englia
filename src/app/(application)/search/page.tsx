@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Page from "./[word]/page.js";
-import { createTitle } from "@/app/utilities";
+import { createTitle } from "@/app/utilities.js";
 
 export const metadata: Metadata = { title: createTitle(["Search"]) };
 

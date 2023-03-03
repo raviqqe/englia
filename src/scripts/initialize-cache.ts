@@ -1,10 +1,10 @@
 import { z } from "zod";
-import configuration from "@/configuration.json";
-import { GotTextHttpClient } from "@/infrastructure";
-import { CacheInitializer } from "@/infrastructure/cache-initializer";
-import { CommandRunner } from "@/infrastructure/command-runner";
-import { ConsoleLogger } from "@/infrastructure/console-logger";
-import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
+import configuration from "@/configuration.json.js";
+import { GotTextHttpClient } from "@/infrastructure.js";
+import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
+import { CommandRunner } from "@/infrastructure/command-runner.js";
+import { ConsoleLogger } from "@/infrastructure/console-logger.js";
+import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher.js";
 
 const [, , offset = "0"] = process.argv;
 

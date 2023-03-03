@@ -1,7 +1,7 @@
 "use client";
 
-import { SubscribeButton as Button } from "@/app/components";
-import { useLinkClick } from "@/app/hooks";
+import { SubscribeButton as Button } from "@/app/components.js";
+import { useLinkClick } from "@/app/hooks.js";
 
 export const SubscribeButton = (): JSX.Element => {
   const onClick = useLinkClick("/settings/subscription");

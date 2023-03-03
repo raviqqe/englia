@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode, useContext } from "react";
 import { useAsync } from "react-use";
-import { IClientApplication, initializeClientApplication } from "@/client";
+import { IClientApplication, initializeClientApplication } from "@/client.js";
 
 const ApplicationContext = createContext<IClientApplication | null>(null);
 

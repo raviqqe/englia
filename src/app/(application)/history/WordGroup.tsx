@@ -1,5 +1,5 @@
 import styles from "./WordGroup.module.scss.js";
-import { WordLinkSet } from "@/app/components";
+import { WordLinkSet } from "@/app/components.js";
 
 interface IProps {
   title: string;

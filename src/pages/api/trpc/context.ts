@@ -1,5 +1,5 @@
 import { CreateNextContextOptions } from "@trpc/server/adapters/next";
-import { initializeServerApplication, IServerApplication } from "@/server";
+import { initializeServerApplication, IServerApplication } from "@/server.js";
 
 export interface IContext {
   application: IServerApplication;

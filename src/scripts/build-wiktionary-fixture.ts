@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { GotJsonHttpClient } from "@/infrastructure";
-import { CommandRunner } from "@/infrastructure/command-runner";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
+import { GotJsonHttpClient } from "@/infrastructure.js";
+import { CommandRunner } from "@/infrastructure/command-runner.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 
 const fixtureDirectory = "test";
 const argumentListType = z.tuple([z.string().min(1)]);

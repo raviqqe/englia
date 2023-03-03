@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { CommandRunner } from "@/infrastructure/command-runner";
-import { parse } from "@/infrastructure/wiktionary/parse";
+import { CommandRunner } from "@/infrastructure/command-runner.js";
+import { parse } from "@/infrastructure/wiktionary/parse.js";
 
 new CommandRunner().run(async () => {
   const [, , path] = z

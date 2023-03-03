@@ -1,5 +1,5 @@
 import { Teko } from "next/font/google";
-import configuration from "@/configuration.json";
+import configuration from "@/configuration.json.js";
 
 const font = Teko({ subsets: ["latin"], weight: "300" });
 

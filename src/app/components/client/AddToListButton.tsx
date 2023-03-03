@@ -2,7 +2,7 @@
 
 import { CircleButton } from "../CircleButton.js";
 import { AddIcon } from "../icons.js";
-import { useLinkClick, useSettings } from "@/app/hooks";
+import { useLinkClick, useSettings } from "@/app/hooks.js";
 
 interface IProps {
   word: string;

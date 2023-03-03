@@ -4,8 +4,8 @@ import { SubscribeButton } from "./SubscribeButton.js";
 import { SubscriptionGuard } from "./SubscriptionGuard.js";
 import { SubscriptionPrice } from "./SubscriptionPrice.js";
 import styles from "./page.module.scss.js";
-import { Modal, SubscriptionDescription, Title } from "@/app/components";
-import { ButtonGroup } from "@/app/components/ButtonGroup";
+import { Modal, SubscriptionDescription, Title } from "@/app/components.js";
+import { ButtonGroup } from "@/app/components/ButtonGroup.js";
 
 export default (): JSX.Element => (
   <>

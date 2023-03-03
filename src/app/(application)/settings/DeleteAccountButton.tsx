@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, DeleteIcon } from "@/app/components";
-import { useApplication, useSettings } from "@/app/hooks";
+import { Button, DeleteIcon } from "@/app/components.js";
+import { useApplication, useSettings } from "@/app/hooks.js";
 
 export const DeleteAccountButton = (): JSX.Element => {
   const application = useApplication();

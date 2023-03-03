@@ -1,7 +1,7 @@
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class AccountDeleter {
   constructor(

@@ -2,7 +2,7 @@ import { join } from "path";
 import { App } from "firebase-admin/app";
 import { Firestore, getFirestore } from "firebase-admin/firestore";
 import { ICache } from "../cache.js";
-import { formatJson } from "@/domain/utilities/server";
+import { formatJson } from "@/domain/utilities/server.js";
 
 const versionField = "__cacheVersion";
 

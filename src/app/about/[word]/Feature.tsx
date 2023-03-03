@@ -3,7 +3,7 @@
 import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import styles from "./Feature.module.scss.js";
-import { useVisible } from "@/app/hooks/visible";
+import { useVisible } from "@/app/hooks/visible.js";
 
 const classes = classNames.bind(styles);
 

@@ -4,8 +4,8 @@ import { Header } from "./Header.js";
 import { Pricing } from "./Pricing.js";
 import { Splash } from "./Splash.js";
 import styles from "./page.module.scss.js";
-import { WordFountain } from "@/app/components/client";
-import { decodeWordSlug } from "@/app/utilities";
+import { WordFountain } from "@/app/components/client.js";
+import { decodeWordSlug } from "@/app/utilities.js";
 
 // This is never rendered on clients.
 const defaultWord = "a";

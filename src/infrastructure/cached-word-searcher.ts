@@ -1,5 +1,5 @@
-import { IWordDefinition } from "@/domain";
-import { IWordSearcher, ICache } from "@/infrastructure";
+import { IWordDefinition } from "@/domain.js";
+import { IWordSearcher, ICache } from "@/infrastructure.js";
 
 export class CachedWordSearcher implements IWordSearcher {
   constructor(

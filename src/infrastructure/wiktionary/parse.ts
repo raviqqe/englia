@@ -29,7 +29,7 @@ import {
   IPartOfSpeechDefinition,
   IWordDefinition,
   normalizeText,
-} from "@/domain";
+} from "@/domain.js";
 
 interface ILanguage {
   id: string;

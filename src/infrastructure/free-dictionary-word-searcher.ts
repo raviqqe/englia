@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IJsonHttpClient, HttpError } from "./http.js";
 import { IWordSearcher } from "./word-searcher.js";
-import { IWordDefinition } from "@/domain";
+import { IWordDefinition } from "@/domain.js";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
 const responseType = z.array(
