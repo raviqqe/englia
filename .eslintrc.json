@@ -5,6 +5,12 @@
   },
   "overrides": [
     {
+      "files": ["src/app/components/index.ts", "src/infrastructure/index.ts"],
+      "rules": {
+        "canonical/no-unused-exports": "off"
+      }
+    },
+    {
       "files": [
         "src/app/**/{head,layout,loading,page}.tsx",
         "src/pages/api/**/*.ts"
