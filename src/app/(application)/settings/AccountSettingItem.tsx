@@ -4,7 +4,7 @@ import { FaGoogle } from "react-icons/fa/index.js";
 import { SettingItem } from "./SettingItem.js";
 import { SignInButton } from "./SignInButton.js";
 import { SignOutButton } from "./SignOutButton.js";
-import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.js";
+import { LoadingPlaceholder } from "@/app/components/index.js";
 import { useSettings } from "@/app/hooks/index.js";
 
 export const AccountSettingItem = (): JSX.Element => {

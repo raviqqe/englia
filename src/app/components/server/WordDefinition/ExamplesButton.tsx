@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { VscTriangleUp } from "react-icons/vsc";
+import { VscTriangleUp } from "react-icons/vsc/index.js";
 import styles from "./ExamplesButton.module.scss";
 
 const classes = classNames.bind(styles);

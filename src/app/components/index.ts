@@ -10,6 +10,7 @@ export * from "./icons/index.js";
 export * from "./Link.jsx";
 export * from "./Loading.jsx";
 export * from "./LoadingPlaceholder.jsx";
+export * from "./LoadingPlaceholder.jsx";
 export * from "./LoadingText.jsx";
 export * from "./MenuBox.jsx";
 export * from "./Message.jsx";
