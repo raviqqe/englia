@@ -1,4 +1,4 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { ReactNode } from "react";
 import { Loading } from "./Loading.js";
 import styles from "./LoadingPlaceholder.module.scss";

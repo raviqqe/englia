@@ -1,6 +1,6 @@
 "use client";
 
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { useToggle } from "react-use";
 import { ExamplesButton } from "./ExamplesButton.js";
 import styles from "./PartOfSpeechDefinition.module.scss";

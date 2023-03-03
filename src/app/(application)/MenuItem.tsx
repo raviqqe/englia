@@ -1,6 +1,6 @@
 "use client";
 
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";

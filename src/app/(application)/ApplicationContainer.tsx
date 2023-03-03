@@ -1,6 +1,6 @@
 "use client";
 
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 import { useSettings } from "@/app/hooks/index.js";
