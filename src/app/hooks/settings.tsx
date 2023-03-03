@@ -77,7 +77,6 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     return application.subscriptionChecker.check();
   }, [application]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const reload = useCallback(() => {
     for (const state of [
       signInState,
@@ -86,6 +85,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     ]) {
       state.retry();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const focused = useWindowFocus();
