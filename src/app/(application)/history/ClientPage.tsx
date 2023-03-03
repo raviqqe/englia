@@ -2,14 +2,27 @@
 
 import { zip } from "lodash";
 import { useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup.js";
 import styles from "./page.module.scss";
-import { Footer, Link, Loading, Message, Title } from "@/app/components/index.js";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks/index.js";
+import {
+  Footer,
+  Link,
+  Loading,
+  Message,
+  Title,
+} from "@/app/components/index.js";
+import {
+  useApplication,
+  useAsyncIterable,
+  useSettings,
+} from "@/app/hooks/index.js";
 import configuration from "@/configuration.json";
 import { groupSavedWords, ISavedWord } from "@/domain/index.js";
 import * as time from "@/domain/time.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

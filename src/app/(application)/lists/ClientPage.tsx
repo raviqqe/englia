@@ -1,6 +1,6 @@
 "use client";
 
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton.js";
 import { WordListLink } from "./WordListLink.js";
@@ -12,7 +12,14 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components/index.js";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks/index.js";
+import {
+  useApplication,
+  useAsyncIterable,
+  useSettings,
+} from "@/app/hooks/index.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
