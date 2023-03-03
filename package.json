@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@axe-core/react": "^4.6.0",
-    "@raviqqe/eslint-config": "^1.0.22",
+    "@raviqqe/eslint-config": "^1.2.1",
     "@raviqqe/react-tsconfig": "^1.0.12",
     "@sentry/cli": "^2.13.0",
     "@testing-library/react": "^14.0.0",
