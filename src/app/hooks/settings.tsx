@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useEffect } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useCallback,
+} from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
 import { useApplication } from "./application";
@@ -71,7 +77,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     return application.subscriptionChecker.check();
   }, [application]);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     for (const state of [
       signInState,
       subscriptionState,
@@ -79,14 +85,18 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     ]) {
       state.retry();
     }
-  };
+  }, [
+    signInState.retry,
+    subscriptionState.retry,
+    subscriptionAvailabilityState.retry,
+  ]);
 
   const focused = useWindowFocus();
   useEffect(() => {
     if (focused) {
       reload();
     }
-  }, [focused]);
+  }, [focused, reload]);
 
   const [theme, setTheme] = useTheme();
 

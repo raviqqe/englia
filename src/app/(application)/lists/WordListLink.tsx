@@ -16,7 +16,7 @@ export const WordListLink = ({ list }: IProps): JSX.Element => {
   const application = useApplication();
   const iterable = useMemo(
     () => application?.wordListRepository.listWords(list.id),
-    [application]
+    [application, list.id]
   );
   const { value: words, next } = useAsyncIterable(iterable);
 
