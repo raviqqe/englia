@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "preserve",
-    "moduleResoution": "node",
+    "moduleResolution": "node",
     "paths": { "@/*": ["./src/*"] },
     "plugins": [{ "name": "next" }]
   },
