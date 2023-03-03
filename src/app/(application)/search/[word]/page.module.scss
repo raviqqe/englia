@@ -6,7 +6,7 @@
   margin: 0;
   gap: 1rem;
   flex: 1;
-  overflow: hidden;
+  overflow: scroll;
 
   @media (pointer: coarse) {
     flex-direction: column-reverse;
@@ -20,17 +20,18 @@
 
 .searchBar {
   position: sticky;
+  top: 0;
+
+  @media (pointer: coarse) {
+    top: initial;
+    bottom: 0;
+  }
 }
 
 .definition {
   display: flex;
   flex-direction: column;
   flex: 1;
-  overflow: hidden;
-
-  > * {
-    overflow: scroll;
-  }
 }
 
 .promotion {
