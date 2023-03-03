@@ -1,4 +1,4 @@
-import { IAuthenticationController } from "@/infrastructure.js";
+import { IAuthenticationController } from "@/infrastructure/index.js";
 import { ICurrentUserRepository } from "@/infrastructure/current-user-repository.js";
 import { IPurchaseController } from "@/infrastructure/purchase-controller.js";
 

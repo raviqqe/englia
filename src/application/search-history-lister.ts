@@ -4,7 +4,7 @@ import { ISavedWord } from "@/domain/saved-word.js";
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
-} from "@/infrastructure.js";
+} from "@/infrastructure/index.js";
 
 export class SearchHistoryLister {
   private readonly isUserSubscribed = defer(() =>

@@ -5,7 +5,7 @@ import {
   IErrorReporter,
   CachedJsonHttpClient,
   GotJsonHttpClient,
-} from "./infrastructure.js";
+} from "./infrastructure/index.js";
 import { CachedWordSearcher } from "./infrastructure/cached-word-searcher.js";
 import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher.js";
 import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer.js";

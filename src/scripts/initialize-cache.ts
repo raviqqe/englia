@@ -1,6 +1,6 @@
 import { z } from "zod";
 import configuration from "@/configuration.json.js";
-import { GotTextHttpClient } from "@/infrastructure.js";
+import { GotTextHttpClient } from "@/infrastructure/index.js";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { CommandRunner } from "@/infrastructure/command-runner.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";

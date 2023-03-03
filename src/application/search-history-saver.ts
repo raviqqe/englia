@@ -1,7 +1,7 @@
 import {
   IAuthenticationController,
   ISearchHistoryRepository,
-} from "@/infrastructure.js";
+} from "@/infrastructure/index.js";
 
 export class SearchHistorySaver {
   constructor(
