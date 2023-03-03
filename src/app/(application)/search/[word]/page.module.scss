@@ -18,6 +18,10 @@
   flex: 1;
 }
 
+.searchBar {
+  position: sticky;
+}
+
 .definition {
   display: flex;
   flex-direction: column;
