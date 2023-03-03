@@ -2,23 +2,18 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { GotJsonHttpClient } from "@/infrastructure";
-import { CommandRunner } from "@/infrastructure/command-runner";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 
 const fixtureDirectory = "test";
-const argumentListType = z.tuple([z.string().min(1)]);
+const [word] = z.tuple([z.string().min(1)]).parse(process.argv.slice(2));
 
-new CommandRunner().run(async () => {
-  const [word] = argumentListType.parse(process.argv.slice(2));
+const page = await new WiktionaryPageFetcher(new GotJsonHttpClient()).fetch(
+  word
+);
 
-  const page = await new WiktionaryPageFetcher(new GotJsonHttpClient()).fetch(
-    word
-  );
+if (!page) {
+  throw new Error("Page not found for: " + word);
+}
 
-  if (!page) {
-    throw new Error("Page not found for: " + word);
-  }
-
-  await mkdir(fixtureDirectory, { recursive: true });
-  await writeFile(join(fixtureDirectory, word + ".html"), page);
-});
+await mkdir(fixtureDirectory, { recursive: true });
+await writeFile(join(fixtureDirectory, word + ".html"), page);
