@@ -1,3 +1,4 @@
+import { defaultImport } from "default-import";
 import { type Metadata } from "next";
 import { Inter } from "next/font/google";
 import defaultPlausibleProvider from "next-plausible";
@@ -7,7 +8,6 @@ import { FunctionWarmer } from "./FunctionWarmer.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";
 import "./global.scss";
-import { defaultImport } from "default-import";
 
 const PlausibleProvider = defaultImport(defaultPlausibleProvider);
 

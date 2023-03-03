@@ -8,7 +8,7 @@ export const useLinkClick = (href: string): (() => void) => {
 
   useEffect(() => {
     router.prefetch(href);
-  }, [href]);
+  }, [href, router]);
 
   return useCallback(() => router.push(href), [href]);
 };
