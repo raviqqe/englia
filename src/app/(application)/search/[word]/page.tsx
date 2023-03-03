@@ -6,6 +6,7 @@ import { Loading } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
+import classNames from "classnames";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
@@ -25,7 +26,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <div className={styles.searchBar}>
+      <div className={classNames(styles.searchBar, styles.top)}>
         <SearchBar basePath="/search" />
       </div>
       {word ? (
@@ -46,6 +47,9 @@ export default ({ params: { word } }: IProps): JSX.Element => {
           <SearchPromotion />
         </div>
       )}
+      <div className={classNames(styles.searchBar, styles.bottom)}>
+        <SearchBar basePath="/search" />
+      </div>
     </main>
   );
 };

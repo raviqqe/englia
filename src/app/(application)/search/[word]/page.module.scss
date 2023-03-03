@@ -7,10 +7,6 @@
   gap: 1rem;
   flex: 1;
   overflow: scroll;
-
-  @media (pointer: coarse) {
-    flex-direction: column-reverse;
-  }
 }
 
 .loading {
@@ -20,11 +16,22 @@
 
 .searchBar {
   position: sticky;
-  top: 0;
 
-  @media (pointer: coarse) {
-    top: initial;
+  &.top {
+    top: 0;
+
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  &.bottom {
+    display: none;
     bottom: 0;
+
+    @media (pointer: coarse) {
+      display: initial;
+    }
   }
 }
 
