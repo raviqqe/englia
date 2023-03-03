@@ -6,13 +6,7 @@ import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
-import {
-  Footer,
-  Link,
-  Loading,
-  Message,
-  Title,
-} from "@/app/components/index";
+import { Footer, Link, Loading, Message, Title } from "@/app/components/index";
 import {
   useApplication,
   useAsyncIterable,
