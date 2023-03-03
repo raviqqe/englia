@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { ReactNode } from "react";
-import styles from "./Footer.module.scss";
+import styles from "./Footer.module.scss.js";
 
 interface IProps {
   className?: string;

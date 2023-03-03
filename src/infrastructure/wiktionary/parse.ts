@@ -21,7 +21,7 @@ import { ChildNode, Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep } from "lodash";
-import { removeAnnotations } from "./normalization";
+import { removeAnnotations } from "./normalization.js";
 import {
   IAttribute,
   IEtymology,

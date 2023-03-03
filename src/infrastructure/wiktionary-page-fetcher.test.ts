@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { GotJsonHttpClient } from "./http";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
+import { GotJsonHttpClient } from "./http.js";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 
 const timeout = 10000;
 const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());

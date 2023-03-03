@@ -1,4 +1,4 @@
-import { ILogger } from "./logger";
+import { ILogger } from "./logger.js";
 
 export class ConsoleLogger implements ILogger {
   public log(...args: unknown[]): void {

@@ -1,5 +1,5 @@
 import Fuse from "fuse.js";
-import { IWordSuggester } from "./word-suggester";
+import { IWordSuggester } from "./word-suggester.js";
 
 const options = { keys: [] };
 

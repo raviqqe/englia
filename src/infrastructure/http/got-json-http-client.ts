@@ -1,6 +1,6 @@
 import { got, HTTPError } from "got";
-import { HttpError } from "./http-error";
-import { IJsonHttpClient } from "./json-http-client";
+import { HttpError } from "./http-error.js";
+import { IJsonHttpClient } from "./json-http-client.js";
 
 export class GotJsonHttpClient implements IJsonHttpClient {
   public async get(url: string): Promise<unknown> {

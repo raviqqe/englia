@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import styles from "./Splash.module.scss";
+import styles from "./Splash.module.scss.js";
 import { Link, Loading } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";

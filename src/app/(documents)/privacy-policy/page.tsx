@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import styles from "./page.module.scss";
+import styles from "./page.module.scss.js";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 

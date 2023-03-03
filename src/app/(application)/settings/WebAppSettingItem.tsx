@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useEffectOnce, useLocation } from "react-use";
-import { SettingItem } from "./SettingItem";
+import { SettingItem } from "./SettingItem.js";
 import { Button, LinkIcon, ShareIcon } from "@/app/components";
 
 export const WebAppSettingItem = (): JSX.Element => {

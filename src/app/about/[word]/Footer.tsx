@@ -1,5 +1,5 @@
-import { ExternalLink } from "./ExternalLink";
-import styles from "./Footer.module.scss";
+import { ExternalLink } from "./ExternalLink.js";
+import styles from "./Footer.module.scss.js";
 import configuration from "@/configuration.json";
 
 export const Footer = (): JSX.Element => (

@@ -1,4 +1,4 @@
-import { ISearchHistoryRepository } from "./search-history-repository";
+import { ISearchHistoryRepository } from "./search-history-repository.js";
 import { ISavedWord } from "@/domain/saved-word";
 
 export class CachedSearchHistoryRepository implements ISearchHistoryRepository {

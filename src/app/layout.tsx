@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { ReactNode } from "react";
-import { Axe } from "./Axe";
-import { FunctionWarmer } from "./FunctionWarmer";
-import { ServiceWorker } from "./ServiceWorker";
+import { Axe } from "./Axe.js";
+import { FunctionWarmer } from "./FunctionWarmer.js";
+import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";
 import "./global.scss";
 

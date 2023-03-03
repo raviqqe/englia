@@ -1,5 +1,5 @@
-import { WordLink } from "./WordLink";
-import styles from "./WordLinkSet.module.scss";
+import { WordLink } from "./WordLink.js";
+import styles from "./WordLinkSet.module.scss.js";
 
 interface IProps {
   words: string[];

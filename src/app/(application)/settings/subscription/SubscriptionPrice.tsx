@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsync } from "react-use";
-import styles from "./SubscriptionPrice.module.scss";
+import styles from "./SubscriptionPrice.module.scss.js";
 import { LoadingPlaceholder } from "@/app/components";
 import { useApplication, useLocale } from "@/app/hooks";
 import configuration from "@/configuration.json";

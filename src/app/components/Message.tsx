@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { forwardRef, ReactNode, Ref } from "react";
-import styles from "./Message.module.scss";
+import styles from "./Message.module.scss.js";
 
 interface IProps {
   className?: string;

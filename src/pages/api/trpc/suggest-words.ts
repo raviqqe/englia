@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { loggingMiddleware } from "./middleware";
-import { t } from "./trpc";
+import { loggingMiddleware } from "./middleware.js";
+import { t } from "./trpc.js";
 
 export const suggestWords = t.procedure
   .use(loggingMiddleware)

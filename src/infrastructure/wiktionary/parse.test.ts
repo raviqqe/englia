@@ -12,7 +12,7 @@ import {
   parentheses,
   parse,
   partOfSpeech,
-} from "./parse";
+} from "./parse.js";
 
 const createInput = (html: string): Input<ChildNode> =>
   nodeInput(parseDocument(html).firstChild);

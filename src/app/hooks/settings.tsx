@@ -3,8 +3,8 @@
 import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
-import { useApplication } from "./application";
-import { Theme, useTheme } from "./theme";
+import { useApplication } from "./application.js";
+import { Theme, useTheme } from "./theme.js";
 
 interface ISettings {
   theme: Theme | null;

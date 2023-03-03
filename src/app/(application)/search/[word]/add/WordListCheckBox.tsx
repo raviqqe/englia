@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import styles from "./WordListCheckBox.module.scss";
+import styles from "./WordListCheckBox.module.scss.js";
 import { IWordList } from "@/domain";
 
 interface IProps {

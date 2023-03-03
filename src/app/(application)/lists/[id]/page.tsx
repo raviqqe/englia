@@ -1,4 +1,4 @@
-import { Page } from "./ClientPage";
+import { Page } from "./ClientPage.js";
 
 // TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];

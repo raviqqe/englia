@@ -3,8 +3,8 @@
 import { zip } from "lodash";
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { WordGroup } from "./WordGroup";
-import styles from "./page.module.scss";
+import { WordGroup } from "./WordGroup.js";
+import styles from "./page.module.scss.js";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";

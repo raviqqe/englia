@@ -2,10 +2,10 @@
 
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
-import { ExamplesButton } from "./ExamplesButton";
-import styles from "./PartOfSpeechDefinition.module.scss";
+import { ExamplesButton } from "./ExamplesButton.js";
+import styles from "./PartOfSpeechDefinition.module.scss.js";
 // eslint-disable-next-line import/no-cycle
-import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
 import { IPartOfSpeechDefinition } from "@/domain";
 
 const classes = classNames.bind(styles);

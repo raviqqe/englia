@@ -1,5 +1,5 @@
-import Page from "../page";
-import { AddToListModal } from "./AddToListModal";
+import Page from "../page.js";
+import { AddToListModal } from "./AddToListModal.js";
 import { Modal } from "@/app/components";
 
 // TODO Is this necessary to enable SSG?

@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { AddButton } from "./AddButton";
-import styles from "./AddToListModal.module.scss";
-import { CancelButton } from "./CancelButton";
-import { WordListCheckBox } from "./WordListCheckBox";
+import { AddButton } from "./AddButton.js";
+import styles from "./AddToListModal.module.scss.js";
+import { CancelButton } from "./CancelButton.js";
+import { WordListCheckBox } from "./WordListCheckBox.js";
 import { Loading, NoWordListMessage, Title } from "@/app/components";
 import { ButtonGroup } from "@/app/components/ButtonGroup";
 import { useApplication, useAsyncIterable } from "@/app/hooks";

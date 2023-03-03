@@ -1,7 +1,7 @@
 "use client";
 
 import { z } from "zod";
-import styles from "./ThemeInput.module.scss";
+import styles from "./ThemeInput.module.scss.js";
 import { useSettings } from "@/app/hooks";
 
 export const ThemeInput = (): JSX.Element => {

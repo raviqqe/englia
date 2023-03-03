@@ -17,7 +17,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { last } from "lodash";
-import { IWordListRepository } from "../word-list-repository";
+import { IWordListRepository } from "../word-list-repository.js";
 import { IWordList, IWordListInput, IWordListUpdate } from "@/domain";
 
 interface IWordListWord {

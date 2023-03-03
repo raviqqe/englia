@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { AccountDeleter } from "./account-deleter";
+import { AccountDeleter } from "./account-deleter.js";
 import {
   authenticationController,
   localSearchHistoryRepository,

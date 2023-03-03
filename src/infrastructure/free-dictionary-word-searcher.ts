@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { IJsonHttpClient, HttpError } from "./http";
-import { IWordSearcher } from "./word-searcher";
+import { IJsonHttpClient, HttpError } from "./http.js";
+import { IWordSearcher } from "./word-searcher.js";
 import { IWordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI

@@ -1,8 +1,8 @@
 "use client";
 
-import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
-import { SettingItem } from "./SettingItem";
-import { SubscribeButton } from "./SubscribeButton";
+import { CancelSubscriptionButton } from "./CancelSubscriptionButton.js";
+import { SettingItem } from "./SettingItem.js";
+import { SubscribeButton } from "./SubscribeButton.js";
 import { SubscriptionDescription } from "@/app/components";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";

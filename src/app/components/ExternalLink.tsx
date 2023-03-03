@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Link } from "./Link";
+import { Link } from "./Link.js";
 
 interface IProps {
   href: string;

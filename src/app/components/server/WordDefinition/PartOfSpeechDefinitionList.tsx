@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-cycle
-import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
-import styles from "./PartOfSpeechDefinitionList.module.scss";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.js";
+import styles from "./PartOfSpeechDefinitionList.module.scss.js";
 import { IPartOfSpeechDefinition } from "@/domain";
 
 interface IProps {

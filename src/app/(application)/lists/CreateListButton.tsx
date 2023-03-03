@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./CreateListButton.module.scss";
+import styles from "./CreateListButton.module.scss.js";
 import { AddIcon } from "@/app/components";
 import { useApplication } from "@/app/hooks";
 

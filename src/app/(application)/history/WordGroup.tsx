@@ -1,4 +1,4 @@
-import styles from "./WordGroup.module.scss";
+import styles from "./WordGroup.module.scss.js";
 import { WordLinkSet } from "@/app/components";
 
 interface IProps {

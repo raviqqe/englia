@@ -1,6 +1,6 @@
-import * as wiktionary from "./wiktionary";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import { IWordSearcher } from "./word-searcher";
+import * as wiktionary from "./wiktionary.js";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import { IWordSearcher } from "./word-searcher.js";
 import { IWordDefinition } from "@/domain";
 
 export class WiktionaryWordSearcher implements IWordSearcher {

@@ -1,5 +1,5 @@
 import { Mocked, vi } from "vitest";
-import { ICurrentUserRepository } from "../current-user-repository";
+import { ICurrentUserRepository } from "../current-user-repository.js";
 import { user } from "@/domain/test";
 
 export const currentUserRepository: Mocked<ICurrentUserRepository> = {

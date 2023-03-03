@@ -9,7 +9,7 @@ import {
 import {
   AuthenticationProvider,
   IAuthenticationController,
-} from "../authentication-controller";
+} from "../authentication-controller.js";
 import { sleep } from "@/domain";
 
 const statusCheckDelay = 10;

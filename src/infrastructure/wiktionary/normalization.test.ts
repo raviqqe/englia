@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { removeAnnotations } from "./normalization";
+import { removeAnnotations } from "./normalization.js";
 
 for (const [input, output] of [
   ["[123]", ""] as const,

@@ -1,9 +1,9 @@
-import { FeatureSet } from "./FeatureSet";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
-import { Pricing } from "./Pricing";
-import { Splash } from "./Splash";
-import styles from "./page.module.scss";
+import { FeatureSet } from "./FeatureSet.js";
+import { Footer } from "./Footer.js";
+import { Header } from "./Header.js";
+import { Pricing } from "./Pricing.js";
+import { Splash } from "./Splash.js";
+import styles from "./page.module.scss.js";
 import { WordFountain } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 

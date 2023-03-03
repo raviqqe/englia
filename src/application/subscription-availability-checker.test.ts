@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker";
+import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker.js";
 import { user } from "@/domain/test";
 import {
   authenticationController,

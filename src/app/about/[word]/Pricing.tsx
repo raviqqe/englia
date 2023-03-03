@@ -1,4 +1,4 @@
-import styles from "./Pricing.module.scss";
+import styles from "./Pricing.module.scss.js";
 import configuration from "@/configuration.json";
 
 export const Pricing = (): JSX.Element => (

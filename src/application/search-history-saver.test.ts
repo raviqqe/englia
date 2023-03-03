@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { SearchHistorySaver } from "./search-history-saver";
+import { SearchHistorySaver } from "./search-history-saver.js";
 import {
   authenticationController,
   localSearchHistoryRepository,

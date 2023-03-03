@@ -1,9 +1,9 @@
 "use client";
 
 import { FaGoogle } from "react-icons/fa";
-import { SettingItem } from "./SettingItem";
-import { SignInButton } from "./SignInButton";
-import { SignOutButton } from "./SignOutButton";
+import { SettingItem } from "./SettingItem.js";
+import { SignInButton } from "./SignInButton.js";
+import { SignOutButton } from "./SignOutButton.js";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder";
 import { useSettings } from "@/app/hooks";
 

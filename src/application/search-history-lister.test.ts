@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
-import { SearchHistoryLister } from "./search-history-lister";
-import { SubscriptionChecker } from "./subscription-checker";
+import { SearchHistoryLister } from "./search-history-lister.js";
+import { SubscriptionChecker } from "./subscription-checker.js";
 import { user } from "@/domain/test";
 import {
   authenticationController,

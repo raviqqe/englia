@@ -7,7 +7,7 @@ import {
   getDoc,
   getFirestore,
 } from "firebase/firestore";
-import { ICurrentUserRepository } from "../current-user-repository";
+import { ICurrentUserRepository } from "../current-user-repository.js";
 import { IUser } from "@/domain";
 
 export class FirestoreCurrentUserRepository implements ICurrentUserRepository {

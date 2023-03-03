@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { WordSuggester } from "./word-suggester";
+import { WordSuggester } from "./word-suggester.js";
 import { wordSuggester } from "@/infrastructure/test";
 
 it("normalizes input", async () => {

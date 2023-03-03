@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { ReactNode } from "react";
-import styles from "./Title.module.scss";
+import styles from "./Title.module.scss.js";
 
 interface IProps {
   className?: string;

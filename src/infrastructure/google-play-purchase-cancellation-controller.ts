@@ -1,4 +1,4 @@
-import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
+import { IPurchaseCancellationController } from "./purchase-cancellation-controller.js";
 
 const baseUrl = "https://play.google.com/store/account/subscriptions";
 

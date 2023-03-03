@@ -1,4 +1,4 @@
-import { SubscriptionChecker } from "./subscription-checker";
+import { SubscriptionChecker } from "./subscription-checker.js";
 import { defer } from "@/domain";
 import { ISavedWord } from "@/domain/saved-word";
 import {
