@@ -1,9 +1,9 @@
 import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
-import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa/index.js";
+import defaultLink from "next/link";
+import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa/index";
 import styles from "./Menu.module.scss";
-import { MenuItem } from "./MenuItem.js";
-import { ApplicationName } from "@/app/components/index.js";
+import { MenuItem } from "./MenuItem";
+import { ApplicationName } from "@/app/components/index";
 
 const Link = defaultImport(defaultLink);
 

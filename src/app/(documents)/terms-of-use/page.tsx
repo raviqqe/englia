@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import styles from "./page.module.scss";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
 export const metadata: Metadata = { title: createTitle(["Terms of Use"]) };

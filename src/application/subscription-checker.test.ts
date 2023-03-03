@@ -1,10 +1,10 @@
 import { it, expect } from "vitest";
-import { SubscriptionChecker } from "./subscription-checker.js";
-import { user } from "@/domain/test/index.js";
+import { SubscriptionChecker } from "./subscription-checker";
+import { user } from "@/domain/test/index";
 import {
   authenticationController,
   currentUserRepository,
-} from "@/infrastructure/test/index.js";
+} from "@/infrastructure/test/index";
 
 for (const testCase of [
   {

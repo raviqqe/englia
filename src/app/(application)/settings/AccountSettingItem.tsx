@@ -1,11 +1,11 @@
 "use client";
 
-import { FaGoogle } from "react-icons/fa/index.js";
-import { SettingItem } from "./SettingItem.js";
-import { SignInButton } from "./SignInButton.js";
-import { SignOutButton } from "./SignOutButton.js";
-import { LoadingPlaceholder } from "@/app/components/index.js";
-import { useSettings } from "@/app/hooks/index.js";
+import { FaGoogle } from "react-icons/fa/index";
+import { SettingItem } from "./SettingItem";
+import { SignInButton } from "./SignInButton";
+import { SignOutButton } from "./SignOutButton";
+import { LoadingPlaceholder } from "@/app/components/index";
+import { useSettings } from "@/app/hooks/index";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

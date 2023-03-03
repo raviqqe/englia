@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
 export const useLinkClick = (href: string): (() => void) => {

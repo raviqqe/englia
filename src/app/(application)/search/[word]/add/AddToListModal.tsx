@@ -3,17 +3,17 @@
 import { defaultImport } from "default-import";
 import { useMemo, useState } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import { AddButton } from "./AddButton.js";
+import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
-import { CancelButton } from "./CancelButton.js";
-import { WordListCheckBox } from "./WordListCheckBox.js";
+import { CancelButton } from "./CancelButton";
+import { WordListCheckBox } from "./WordListCheckBox";
 import {
   ButtonGroup,
   Loading,
   NoWordListMessage,
   Title,
-} from "@/app/components/index.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
+} from "@/app/components/index";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

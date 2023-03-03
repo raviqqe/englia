@@ -1,7 +1,7 @@
 import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
+import defaultLink from "next/link";
 import styles from "./WordLink.module.scss";
-import { LinkIcon } from "./icons/LinkIcon.js";
+import { LinkIcon } from "./icons/LinkIcon";
 
 const Link = defaultImport(defaultLink);
 

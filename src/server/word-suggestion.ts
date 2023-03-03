@@ -1,8 +1,8 @@
 import index from "../../data/fuse/index.json";
 import words from "../../data/fuse/words.json";
-import { WordSuggester } from "@/application/word-suggester.js";
+import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 
 export const initializeWordSuggester = (): WordSuggester =>
   new WordSuggester(

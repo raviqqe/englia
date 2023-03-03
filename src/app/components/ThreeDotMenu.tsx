@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { BsThreeDots } from "react-icons/bs/index.js";
+import { BsThreeDots } from "react-icons/bs/index";
 import styles from "./ThreeDotMenu.module.scss";
 
 interface IProps {

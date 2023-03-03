@@ -1,7 +1,7 @@
 import { join } from "path";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { type ICache } from "../cache.js";
+import { type ICache } from "../cache";
 
 export class FirebaseStorageCache<T> implements ICache<T> {
   private readonly storage: Storage;

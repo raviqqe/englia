@@ -3,8 +3,8 @@
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
-import { CreateListButton } from "./CreateListButton.js";
-import { WordListLink } from "./WordListLink.js";
+import { CreateListButton } from "./CreateListButton";
+import { WordListLink } from "./WordListLink";
 import styles from "./page.module.scss";
 import {
   Link,
@@ -12,12 +12,12 @@ import {
   Message,
   NoWordListMessage,
   Title,
-} from "@/app/components/index.js";
+} from "@/app/components/index";
 import {
   useApplication,
   useAsyncIterable,
   useSettings,
-} from "@/app/hooks/index.js";
+} from "@/app/hooks/index";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

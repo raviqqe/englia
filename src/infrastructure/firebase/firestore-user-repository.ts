@@ -5,8 +5,8 @@ import {
   getFirestore,
   type DocumentReference,
 } from "firebase-admin/firestore";
-import { type IUserRepository } from "../user-repository.js";
-import { type IUser } from "@/domain/index.js";
+import { type IUserRepository } from "../user-repository";
+import { type IUser } from "@/domain/index";
 
 const collectionPath = "users";
 

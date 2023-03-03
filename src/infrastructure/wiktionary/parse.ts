@@ -21,7 +21,7 @@ import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep } from "lodash";
-import { removeAnnotations } from "./normalization.js";
+import { removeAnnotations } from "./normalization";
 import {
   type IAttribute,
   type IEtymology,
@@ -29,7 +29,7 @@ import {
   type IPartOfSpeechDefinition,
   type IWordDefinition,
   normalizeText,
-} from "@/domain/index.js";
+} from "@/domain/index";
 
 interface ILanguage {
   id: string;

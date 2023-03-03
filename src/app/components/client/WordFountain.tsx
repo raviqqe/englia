@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useRafLoop } from "react-use";
 import styles from "./WordFountain.module.scss";
 import allWords from "@/../data/fuse/words.json";
-import { useLetterId } from "@/app/hooks/index.js";
+import { useLetterId } from "@/app/hooks/index";
 
 const interval = 2000;
 const probability = 0.8;

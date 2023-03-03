@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { normalizeText } from "./normalization.js";
+import { normalizeText } from "./normalization";
 
 it("normalizes inner spaces", () => {
   expect(normalizeText("a  b")).toBe("a b");

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { authorizationMiddleware, loggingMiddleware } from "./middleware.js";
-import { t } from "./trpc.js";
+import { authorizationMiddleware, loggingMiddleware } from "./middleware";
+import { t } from "./trpc";
 
 export const updateSubscriptionStatus = t.procedure
   .use(loggingMiddleware)

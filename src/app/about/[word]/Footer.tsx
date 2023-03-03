@@ -1,4 +1,4 @@
-import { ExternalLink } from "./ExternalLink.js";
+import { ExternalLink } from "./ExternalLink";
 import styles from "./Footer.module.scss";
 import configuration from "@/configuration.json";
 

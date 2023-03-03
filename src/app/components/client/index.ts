@@ -1,5 +1,5 @@
 "use client";
 
-export * from "./AddToListButton.js";
-export * from "./SearchBar.js";
-export * from "./WordFountain.js";
+export * from "./AddToListButton";
+export * from "./SearchBar";
+export * from "./WordFountain";

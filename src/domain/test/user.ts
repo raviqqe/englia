@@ -1,4 +1,4 @@
-import { type IUser } from "../user.js";
+import { type IUser } from "../user";
 
 export const user: IUser = {
   subscribed: false,

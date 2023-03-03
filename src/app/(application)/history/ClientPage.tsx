@@ -4,7 +4,7 @@ import { defaultImport } from "default-import";
 import { zip } from "lodash";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import { WordGroup } from "./WordGroup.js";
+import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import {
   Footer,
@@ -12,15 +12,15 @@ import {
   Loading,
   Message,
   Title,
-} from "@/app/components/index.js";
+} from "@/app/components/index";
 import {
   useApplication,
   useAsyncIterable,
   useSettings,
-} from "@/app/hooks/index.js";
+} from "@/app/hooks/index";
 import configuration from "@/configuration.json";
-import { groupSavedWords, type ISavedWord } from "@/domain/index.js";
-import * as time from "@/domain/time.js";
+import { groupSavedWords, type ISavedWord } from "@/domain/index";
+import * as time from "@/domain/time";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { Page } from "./ClientPage.jsx";
-import { createTitle } from "@/app/utilities.js";
+import { Page } from "./ClientPage";
+import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle(["Search History"]) };
 

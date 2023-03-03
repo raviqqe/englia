@@ -1,9 +1,9 @@
 import classNames from "classnames";
 import { forwardRef, type Ref } from "react";
-import { BiLoaderAlt } from "react-icons/bi/index.js";
+import { BiLoaderAlt } from "react-icons/bi/index";
 import styles from "./Loading.module.scss";
-import { LoadingText } from "./LoadingText.js";
-import { Message } from "./Message.js";
+import { LoadingText } from "./LoadingText";
+import { Message } from "./Message";
 
 interface IProps {
   className?: string;

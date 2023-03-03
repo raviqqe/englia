@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useSettings } from "@/app/hooks/index.js";
+import { useSettings } from "@/app/hooks/index";
 
 export const SubscriptionGuard = (): null => {
   const { signedIn, subscribed, loading } = useSettings();

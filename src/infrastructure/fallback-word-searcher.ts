@@ -1,8 +1,8 @@
-import { type IWordDefinition } from "@/domain/index.js";
+import { type IWordDefinition } from "@/domain/index";
 import {
   type IWordSearcher,
   type IErrorReporter,
-} from "@/infrastructure/index.js";
+} from "@/infrastructure/index";
 
 export class FallbackWordSearcher implements IWordSearcher {
   constructor(

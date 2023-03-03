@@ -1,13 +1,13 @@
 "use client";
 
-import { CancelSubscriptionButton } from "./CancelSubscriptionButton.js";
-import { SettingItem } from "./SettingItem.js";
-import { SubscribeButton } from "./SubscribeButton.js";
+import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
+import { SettingItem } from "./SettingItem";
+import { SubscribeButton } from "./SubscribeButton";
 import {
   LoadingPlaceholder,
   SubscriptionDescription,
-} from "@/app/components/index.js";
-import { useSettings } from "@/app/hooks/index.js";
+} from "@/app/components/index";
+import { useSettings } from "@/app/hooks/index";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const { subscribed, loading } = useSettings();

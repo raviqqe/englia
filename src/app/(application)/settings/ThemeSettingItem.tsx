@@ -1,5 +1,5 @@
-import { SettingItem } from "./SettingItem.js";
-import { ThemeInput } from "./ThemeInput.js";
+import { SettingItem } from "./SettingItem";
+import { ThemeInput } from "./ThemeInput";
 
 export const ThemeSettingItem = (): JSX.Element => (
   <SettingItem title="Theme">

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useEffectOnce, useLocation } from "react-use";
-import { SettingItem } from "./SettingItem.js";
-import { Button, LinkIcon, ShareIcon } from "@/app/components/index.js";
+import { SettingItem } from "./SettingItem";
+import { Button, LinkIcon, ShareIcon } from "@/app/components/index";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();

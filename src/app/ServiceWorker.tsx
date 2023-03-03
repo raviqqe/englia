@@ -18,7 +18,7 @@ export const ServiceWorker = (): null => {
       return;
     }
 
-    await window.navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    await window.navigator.serviceWorker.register("/sw", { scope: "/" });
   }, []);
 
   return null;

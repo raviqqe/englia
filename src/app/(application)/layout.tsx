@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
-import { ApplicationContainer } from "./ApplicationContainer.jsx";
-import { Menu } from "./Menu.jsx";
-import { ApplicationProvider, SettingsProvider } from "@/app/hooks/index.js";
+import { ApplicationContainer } from "./ApplicationContainer";
+import { Menu } from "./Menu";
+import { ApplicationProvider, SettingsProvider } from "@/app/hooks/index";
 
 interface IProps {
   children: ReactNode;

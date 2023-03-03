@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "classnames/bind.js";
+import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./Feature.module.scss";
-import { useVisible } from "@/app/hooks/visible.js";
+import { useVisible } from "@/app/hooks/visible";
 
 const classes = classNames.bind(styles);
 

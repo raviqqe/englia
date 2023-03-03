@@ -9,8 +9,8 @@ import {
 import {
   type AuthenticationProvider,
   type IAuthenticationController,
-} from "../authentication-controller.js";
-import { sleep } from "@/domain/index.js";
+} from "../authentication-controller";
+import { sleep } from "@/domain/index";
 
 const statusCheckDelay = 10;
 

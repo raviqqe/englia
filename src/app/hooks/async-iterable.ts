@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { sleep } from "@/domain/index.js";
+import { sleep } from "@/domain/index";
 
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>

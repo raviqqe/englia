@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { groupSavedWords } from "./saved-word.js";
+import { groupSavedWords } from "./saved-word";
 
 it("groups nothing with no time", () => {
   expect(groupSavedWords([], [])).toEqual([[]]);

@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "classnames/bind.js";
+import classNames from "classnames/bind";
 import { useToggle } from "react-use";
-import { ExamplesButton } from "./ExamplesButton.js";
+import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 // eslint-disable-next-line import/no-cycle
-import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
-import { type IPartOfSpeechDefinition } from "@/domain/index.js";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
+import { type IPartOfSpeechDefinition } from "@/domain/index";
 
 const classes = classNames.bind(styles);
 

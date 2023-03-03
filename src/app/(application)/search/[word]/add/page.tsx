@@ -1,6 +1,6 @@
-import Page from "../page.js";
-import { AddToListModal } from "./AddToListModal.js";
-import { Modal } from "@/app/components/index.js";
+import Page from "../page";
+import { AddToListModal } from "./AddToListModal";
+import { Modal } from "@/app/components/index";
 
 // TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];

@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
-import { WordSuggester } from "./word-suggester.js";
-import { wordSuggester } from "@/infrastructure/test/index.js";
+import { WordSuggester } from "./word-suggester";
+import { wordSuggester } from "@/infrastructure/test/index";
 
 it("normalizes input", async () => {
   await new WordSuggester(wordSuggester, 0).suggest("foo  bar");

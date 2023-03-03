@@ -2,7 +2,7 @@ import { type Mocked, vi } from "vitest";
 import {
   type AuthenticationProvider,
   type IAuthenticationController,
-} from "../authentication-controller.js";
+} from "../authentication-controller";
 
 export const authenticationController: Mocked<IAuthenticationController> = {
   deleteAccount: vi.fn(async () => {}),

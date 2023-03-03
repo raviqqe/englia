@@ -5,7 +5,7 @@ import { useAsync } from "react-use";
 import {
   type IClientApplication,
   initializeClientApplication,
-} from "@/client.js";
+} from "@/client";
 
 const ApplicationContext = createContext<IClientApplication | null>(null);
 

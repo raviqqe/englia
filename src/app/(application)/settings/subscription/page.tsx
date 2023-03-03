@@ -1,15 +1,15 @@
-import Page from "../page.js";
-import { CancelButton } from "./CancelButton.js";
-import { SubscribeButton } from "./SubscribeButton.js";
-import { SubscriptionGuard } from "./SubscriptionGuard.js";
-import { SubscriptionPrice } from "./SubscriptionPrice.js";
+import Page from "../page";
+import { CancelButton } from "./CancelButton";
+import { SubscribeButton } from "./SubscribeButton";
+import { SubscriptionGuard } from "./SubscriptionGuard";
+import { SubscriptionPrice } from "./SubscriptionPrice";
 import styles from "./page.module.scss";
 import {
   ButtonGroup,
   Modal,
   SubscriptionDescription,
   Title,
-} from "@/app/components/index.js";
+} from "@/app/components/index";
 
 export default (): JSX.Element => (
   <>

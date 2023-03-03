@@ -1,8 +1,8 @@
 "use client";
 
-import { CircleButton } from "../CircleButton.js";
-import { AddIcon } from "../icons/index.js";
-import { useLinkClick, useSettings } from "@/app/hooks/index.js";
+import { CircleButton } from "../CircleButton";
+import { AddIcon } from "../icons/index";
+import { useLinkClick, useSettings } from "@/app/hooks/index";
 
 interface IProps {
   word: string;

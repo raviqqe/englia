@@ -1,10 +1,10 @@
-import { type SubscriptionChecker } from "./subscription-checker.js";
-import { defer } from "@/domain/index.js";
-import { type ISavedWord } from "@/domain/saved-word.js";
+import { type SubscriptionChecker } from "./subscription-checker";
+import { defer } from "@/domain/index";
+import { type ISavedWord } from "@/domain/saved-word";
 import {
   type IAuthenticationController,
   type ISearchHistoryRepository,
-} from "@/infrastructure/index.js";
+} from "@/infrastructure/index";
 
 export class SearchHistoryLister {
   private readonly isUserSubscribed = defer(() =>

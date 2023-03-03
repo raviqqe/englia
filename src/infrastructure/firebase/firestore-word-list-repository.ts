@@ -17,12 +17,12 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { last } from "lodash";
-import { type IWordListRepository } from "../word-list-repository.js";
+import { type IWordListRepository } from "../word-list-repository";
 import {
   type IWordList,
   type IWordListInput,
   type IWordListUpdate,
-} from "@/domain/index.js";
+} from "@/domain/index";
 
 interface IWordListWord {
   word: string;

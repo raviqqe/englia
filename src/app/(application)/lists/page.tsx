@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { Page } from "./ClientPage.js";
-import { createTitle } from "@/app/utilities.js";
+import { Page } from "./ClientPage";
+import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle(["Word Lists"]) };
 

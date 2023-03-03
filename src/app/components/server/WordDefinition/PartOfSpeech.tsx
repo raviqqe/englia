@@ -1,7 +1,7 @@
-import { AttributeList } from "./AttributeList.js";
+import { AttributeList } from "./AttributeList";
 import styles from "./PartOfSpeech.module.scss";
-import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
-import { type IPartOfSpeech } from "@/domain/index.js";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
+import { type IPartOfSpeech } from "@/domain/index";
 
 interface IProps {
   partOfSpeech: IPartOfSpeech;

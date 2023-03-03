@@ -1,5 +1,5 @@
-import { createNextApiHandler } from "@trpc/server/adapters/next/index.js";
-import { createContext } from "./context.js";
-import { router } from "./router.js";
+import { createNextApiHandler } from "@trpc/server/adapters/next/index";
+import { createContext } from "./context";
+import { router } from "./router";
 
 export default createNextApiHandler({ createContext, router });

@@ -1,5 +1,5 @@
-import { type IAttribute } from "./attribute.js";
-import { type IPartOfSpeechDefinition } from "./part-of-speech-definition.js";
+import { type IAttribute } from "./attribute";
+import { type IPartOfSpeechDefinition } from "./part-of-speech-definition";
 
 export interface IPartOfSpeech {
   attributes: IAttribute[];

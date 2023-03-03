@@ -1,5 +1,5 @@
-import { normalizeText } from "@/domain/index.js";
-import { type IWordSuggester } from "@/infrastructure/index.js";
+import { normalizeText } from "@/domain/index";
+import { type IWordSuggester } from "@/infrastructure/index";
 
 export class WordSuggester {
   constructor(

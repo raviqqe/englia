@@ -1,9 +1,9 @@
 "use client";
 
 import { defaultImport } from "default-import";
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md/index.js";
+import { MdDriveFileRenameOutline } from "react-icons/md/index";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
 import {
@@ -15,9 +15,9 @@ import {
   Message,
   ThreeDotMenu,
   WordLinkSet,
-} from "@/app/components/index.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
-import { type IWordList } from "@/domain/index.js";
+} from "@/app/components/index";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index";
+import { type IWordList } from "@/domain/index";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

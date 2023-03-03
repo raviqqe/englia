@@ -1,6 +1,6 @@
 import { defaultImport } from "default-import";
-import defaultFuse from "fuse.js";
-import { type IWordSuggester } from "./word-suggester.js";
+import defaultFuse from "fuse";
+import { type IWordSuggester } from "./word-suggester";
 
 const Fuse = defaultImport(defaultFuse);
 const createFuse = () => new Fuse<string>([]);

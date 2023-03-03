@@ -1,1 +1,1 @@
-export { parse } from "./parse.js";
+export { parse } from "./parse";

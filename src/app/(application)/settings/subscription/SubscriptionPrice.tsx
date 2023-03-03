@@ -2,10 +2,10 @@
 
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
-import { LoadingPlaceholder } from "@/app/components/index.js";
-import { useApplication, useLocale } from "@/app/hooks/index.js";
+import { LoadingPlaceholder } from "@/app/components/index";
+import { useApplication, useLocale } from "@/app/hooks/index";
 import configuration from "@/configuration.json";
-import { type IPrice } from "@/infrastructure/purchase-controller.js";
+import { type IPrice } from "@/infrastructure/purchase-controller";
 
 const defaultPrice: IPrice = {
   currency: "usd",

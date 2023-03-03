@@ -1,12 +1,12 @@
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
-import { AccountSettingItem } from "./AccountSettingItem.js";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
-import { ThemeSettingItem } from "./ThemeSettingItem.js";
-import { WebAppSettingItem } from "./WebAppSettingItem.js";
-import { WiktionaryNotice } from "./WiktionaryNotice.js";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
+import { AccountSettingItem } from "./AccountSettingItem";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
+import { ThemeSettingItem } from "./ThemeSettingItem";
+import { WebAppSettingItem } from "./WebAppSettingItem";
+import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { ExternalLink, Footer, Title } from "@/app/components/index.js";
-import { createTitle } from "@/app/utilities.js";
+import { ExternalLink, Footer, Title } from "@/app/components/index";
+import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle(["Settings"]) };

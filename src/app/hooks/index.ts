@@ -1,9 +1,9 @@
 "use client";
 
-export * from "./application.js";
-export * from "./async-iterable.js";
-export * from "./letter-id.js";
-export * from "./locale.js";
-export * from "./link-click.js";
-export * from "./settings.js";
-export * from "./visible.js";
+export * from "./application";
+export * from "./async-iterable";
+export * from "./letter-id";
+export * from "./locale";
+export * from "./link-click";
+export * from "./settings";
+export * from "./visible";

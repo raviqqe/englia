@@ -1,13 +1,13 @@
 "use client";
 
 import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
+import defaultLink from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
-import { LoadingText } from "@/app/components/index.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
-import { type IWordList } from "@/domain/index.js";
+import { LoadingText } from "@/app/components/index";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index";
+import { type IWordList } from "@/domain/index";
 
 const Link = defaultImport(defaultLink);
 

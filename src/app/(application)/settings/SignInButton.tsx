@@ -1,9 +1,9 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { Button } from "@/app/components/index.js";
-import { useApplication, useSettings } from "@/app/hooks/index.js";
-import { type AuthenticationProvider } from "@/infrastructure/authentication-controller.js";
+import { Button } from "@/app/components/index";
+import { useApplication, useSettings } from "@/app/hooks/index";
+import { type AuthenticationProvider } from "@/infrastructure/authentication-controller";
 
 interface IProps {
   icon: ReactNode;

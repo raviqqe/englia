@@ -7,8 +7,8 @@ import {
   getDoc,
   getFirestore,
 } from "firebase/firestore";
-import { type ICurrentUserRepository } from "../current-user-repository.js";
-import { type IUser } from "@/domain/index.js";
+import { type ICurrentUserRepository } from "../current-user-repository";
+import { type IUser } from "@/domain/index";
 
 export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
   private readonly auth: Auth;

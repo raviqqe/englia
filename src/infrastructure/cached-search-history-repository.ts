@@ -1,5 +1,5 @@
-import { type ISearchHistoryRepository } from "./search-history-repository.js";
-import { type ISavedWord } from "@/domain/saved-word.js";
+import { type ISearchHistoryRepository } from "./search-history-repository";
+import { type ISavedWord } from "@/domain/saved-word";
 
 export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   private words: ISavedWord[] = [];
