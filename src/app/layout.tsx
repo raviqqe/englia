@@ -1,15 +1,12 @@
-import { defaultImport } from "default-import";
 import { type Metadata } from "next";
 import { Inter } from "next/font/google";
-import defaultPlausibleProvider from "next-plausible";
+import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
-
-const PlausibleProvider = defaultImport(defaultPlausibleProvider);
 
 export const metadata: Metadata = {
   description: configuration.description,

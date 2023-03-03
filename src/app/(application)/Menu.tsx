@@ -1,11 +1,8 @@
-import { defaultImport } from "default-import";
-import defaultLink from "next/link";
+import Link from "next/link";
 import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import { ApplicationName } from "@/app/components";
-
-const Link = defaultImport(defaultLink);
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>

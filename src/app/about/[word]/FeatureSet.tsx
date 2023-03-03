@@ -1,10 +1,7 @@
-import { defaultImport } from "default-import";
-import defaultImage from "next/image";
+import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
-
-const Image = defaultImport(defaultImage);
 
 const imageHeight = 200;
 

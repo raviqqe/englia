@@ -1,8 +1,5 @@
-import { defaultImport } from "default-import";
-import defaultLink from "next/link";
+import Link from "next/link";
 import styles from "./AppLink.module.scss";
-
-const Link = defaultImport(defaultLink);
 
 export const AppLink = (): JSX.Element => (
   <Link className={styles.link} href="/">

@@ -1,8 +1,7 @@
 "use client";
 
-import { defaultImport } from "default-import";
 import { useMemo, useState } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
 import { CancelButton } from "./CancelButton";
@@ -14,8 +13,6 @@ import {
   Title,
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface IProps {
   word: string;

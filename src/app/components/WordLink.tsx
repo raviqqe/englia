@@ -1,9 +1,6 @@
-import { defaultImport } from "default-import";
-import defaultLink from "next/link";
+import Link from "next/link";
 import styles from "./WordLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon";
-
-const Link = defaultImport(defaultLink);
 
 interface IProps {
   word: string;

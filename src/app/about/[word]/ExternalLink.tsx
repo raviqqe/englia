@@ -1,9 +1,6 @@
-import { defaultImport } from "default-import";
-import defaultLink from "next/link";
+import Link from "next/link";
 import { type ReactNode } from "react";
 import styles from "./ExternalLink.module.scss";
-
-const Link = defaultImport(defaultLink);
 
 interface IProps {
   href: string;

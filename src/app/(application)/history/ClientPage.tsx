@@ -1,9 +1,8 @@
 "use client";
 
-import { defaultImport } from "default-import";
 import { zip } from "lodash";
 import { useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
@@ -11,8 +10,6 @@ import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

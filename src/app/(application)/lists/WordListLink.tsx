@@ -1,15 +1,12 @@
 "use client";
 
-import { defaultImport } from "default-import";
-import defaultLink from "next/link";
+import Link from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 import { type IWordList } from "@/domain";
-
-const Link = defaultImport(defaultLink);
 
 interface IProps {
   list: IWordList;
