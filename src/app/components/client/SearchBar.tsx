@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
@@ -7,7 +8,6 @@ import styles from "./SearchBar.module.scss";
 import { useApplication } from "@/app/hooks";
 import { sanitizeInput } from "@/app/utilities";
 import { normalizeText } from "@/domain";
-import classNames from "classnames";
 
 const prefetchDelay = 200;
 const searchDelay = 500;

@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { type Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
@@ -6,7 +7,6 @@ import { Loading } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
-import classNames from "classnames";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
   title: createTitle([decodeWordSlug(word, ""), "Search"]),
