@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
@@ -14,10 +13,9 @@ const searchDelay = 500;
 
 interface IProps {
   basePath: string;
-  className?: string;
 }
 
-export const SearchBar = ({ basePath, className }: IProps): JSX.Element => {
+export const SearchBar = ({ basePath }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const application = useApplication();
@@ -49,7 +47,7 @@ export const SearchBar = ({ basePath, className }: IProps): JSX.Element => {
 
   return (
     <form
-      className={classNames(styles.container, className)}
+      className={styles.container}
       onSubmit={(event) => {
         event.preventDefault();
 
