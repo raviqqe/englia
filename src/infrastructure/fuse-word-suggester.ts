@@ -1,7 +1,9 @@
 import defaultFuse from "fuse.js";
 import { IWordSuggester } from "./word-suggester.js";
+import { defaultImport } from "default-import";
 
 const Fuse = defaultImport(defaultFuse);
+const createFuse = () => new Fuse<string>([]);
 
 const options = { keys: [] };
 
@@ -11,7 +13,7 @@ interface IFuseIndex {
 }
 
 export class FuseWordSuggester implements IWordSuggester {
-  private readonly fuse: Fuse<string>;
+  private readonly fuse: ReturnType<typeof createFuse>;
 
   constructor(words: string[], index: IFuseIndex) {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));

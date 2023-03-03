@@ -1,4 +1,4 @@
-import * as wiktionary from "./wiktionary.js";
+import * as wiktionary from "./wiktionary/index.js";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 import { IWordSearcher } from "./word-searcher.js";
 import { IWordDefinition } from "@/domain/index.js";

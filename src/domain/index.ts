@@ -6,5 +6,5 @@ export * from "./part-of-speech-definition.js";
 export * from "./saved-word.js";
 export * from "./word-definition.js";
 export * from "./user.js";
-export * from "./utilities.js";
+export * from "./utilities/index.js";
 export * from "./etymology.js";
