@@ -85,7 +85,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     ]) {
       state.retry();
     }
-  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
+  }, []);
 
   const focused = useWindowFocus();
   useEffect(() => {
