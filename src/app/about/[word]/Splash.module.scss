@@ -51,8 +51,7 @@
 .wordDefinitionContainer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  align-items: stretch;
   background: var(--card-background-color);
   width: 50%;
   min-width: 24rem;
@@ -76,10 +75,15 @@
 }
 
 .wordDefinition {
-  composes: innerScrollShadow from "@/app/system.module.scss";
   flex: 1;
-  align-self: stretch;
   overflow: hidden;
+}
+
+.linkContainer {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  box-shadow: 0 0 1rem var(--card-background-color);
 }
 
 .loading {
