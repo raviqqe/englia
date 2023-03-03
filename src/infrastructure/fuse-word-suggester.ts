@@ -1,5 +1,5 @@
 import { defaultImport } from "default-import";
-import defaultFuse from "fuse";
+import defaultFuse from "fuse.js";
 import { type IWordSuggester } from "./word-suggester";
 
 const Fuse = defaultImport(defaultFuse);
