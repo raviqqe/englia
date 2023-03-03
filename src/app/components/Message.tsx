@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { forwardRef, ReactNode, Ref } from "react";
+import { forwardRef, type ReactNode, type Ref } from "react";
 import styles from "./Message.module.scss";
 
 interface IProps {

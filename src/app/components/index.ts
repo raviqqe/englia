@@ -1,5 +1,6 @@
 export * from "./ApplicationName";
 export * from "./Button";
+export * from "./ButtonGroup";
 export * from "./CancelButton";
 export * from "./CircleButton";
 export * from "./ExternalLink";
@@ -9,6 +10,7 @@ export * from "./icons";
 export * from "./Link";
 export * from "./Loading";
 export * from "./LoadingPlaceholder";
+export * from "./LoadingText";
 export * from "./MenuBox";
 export * from "./Message";
 export * from "./Modal";

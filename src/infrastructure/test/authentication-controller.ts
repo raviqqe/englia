@@ -1,7 +1,7 @@
-import { Mocked, vi } from "vitest";
+import { type Mocked, vi } from "vitest";
 import {
-  AuthenticationProvider,
-  IAuthenticationController,
+  type AuthenticationProvider,
+  type IAuthenticationController,
 } from "../authentication-controller";
 
 export const authenticationController: Mocked<IAuthenticationController> = {

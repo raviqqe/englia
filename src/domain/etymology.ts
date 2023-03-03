@@ -1,4 +1,4 @@
-import { IPartOfSpeech } from "./part-of-speech";
+import { type IPartOfSpeech } from "./part-of-speech";
 
 export interface IEtymology {
   word: string;

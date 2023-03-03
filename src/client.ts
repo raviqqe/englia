@@ -4,7 +4,7 @@ import { SearchHistorySaver } from "./application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "./application/subscription-availability-checker";
 import { SubscriptionChecker } from "./application/subscription-checker";
 import configuration from "./configuration.json";
-import { IAuthenticationController } from "./infrastructure/authentication-controller";
+import { type IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
 import { CachedSearchHistoryRepository } from "./infrastructure/cached-search-history-repository";
 import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller";
@@ -15,9 +15,9 @@ import { FirestoreWordListRepository } from "./infrastructure/firebase/firestore
 import { GooglePlayPurchaseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "./infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository";
-import { IPurchaseController } from "./infrastructure/purchase-controller";
+import { type IPurchaseController } from "./infrastructure/purchase-controller";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
-import { IWordListRepository } from "./infrastructure/word-list-repository";
+import { type IWordListRepository } from "./infrastructure/word-list-repository";
 
 export interface IClientApplication {
   accountDeleter: AccountDeleter;

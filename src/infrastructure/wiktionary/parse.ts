@@ -2,7 +2,7 @@ import {
   map,
   many,
   many1,
-  Parser,
+  type Parser,
   sequence,
   token,
   not,
@@ -14,20 +14,20 @@ import {
   separatedBy,
   choice,
   lazy,
-  Input,
+  type Input,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import { ChildNode, Element } from "domhandler";
+import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep } from "lodash";
 import { removeAnnotations } from "./normalization";
 import {
-  IAttribute,
-  IEtymology,
-  IPartOfSpeech,
-  IPartOfSpeechDefinition,
-  IWordDefinition,
+  type IAttribute,
+  type IEtymology,
+  type IPartOfSpeech,
+  type IPartOfSpeechDefinition,
+  type IWordDefinition,
   normalizeText,
 } from "@/domain";
 

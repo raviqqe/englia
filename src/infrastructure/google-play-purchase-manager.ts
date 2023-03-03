@@ -1,5 +1,5 @@
-import { androidpublisher_v3, GoogleApis, Auth } from "googleapis";
-import { IErrorReporter } from "./error-reporter";
+import { type androidpublisher_v3, GoogleApis, Auth } from "googleapis";
+import { type IErrorReporter } from "./error-reporter";
 
 enum SubscriptionState {
   Active = "SUBSCRIPTION_STATE_ACTIVE",

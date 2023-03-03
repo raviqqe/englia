@@ -1,7 +1,7 @@
 import { readFile } from "fs/promises";
 import { resolve } from "path";
-import { Input, many } from "@raviqqe/parsdown";
-import { ChildNode } from "domhandler";
+import { type Input, many } from "@raviqqe/parsdown";
+import { type ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {

@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import Page from "./[word]/page";
 import { createTitle } from "@/app/utilities";
 

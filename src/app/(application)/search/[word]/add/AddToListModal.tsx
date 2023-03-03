@@ -6,8 +6,12 @@ import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
 import { CancelButton } from "./CancelButton";
 import { WordListCheckBox } from "./WordListCheckBox";
-import { Loading, NoWordListMessage, Title } from "@/app/components";
-import { ButtonGroup } from "@/app/components/ButtonGroup";
+import {
+  ButtonGroup,
+  Loading,
+  NoWordListMessage,
+  Title,
+} from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
 
 interface IProps {

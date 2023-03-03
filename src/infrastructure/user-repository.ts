@@ -1,4 +1,4 @@
-import { IUser } from "@/domain";
+import { type IUser } from "@/domain";
 
 export interface IUserRepository {
   find(id: string): Promise<IUser>;

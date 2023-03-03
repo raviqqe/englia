@@ -1,10 +1,10 @@
 import {
-  CreateTRPCProxyClient,
+  type CreateTRPCProxyClient,
   createTRPCProxyClient,
   httpBatchLink,
 } from "@trpc/client";
-import { FirebaseApp } from "firebase/app";
-import { Auth, getAuth } from "firebase/auth";
+import { type FirebaseApp } from "firebase/app";
+import { type Auth, getAuth } from "firebase/auth";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {

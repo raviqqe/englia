@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
-import { LoadingText } from "@/app/components/LoadingText";
+import { LoadingText } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
-import { IWordList } from "@/domain";
+import { type IWordList } from "@/domain";
 
 interface IProps {
   list: IWordList;

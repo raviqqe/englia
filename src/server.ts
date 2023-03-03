@@ -1,8 +1,8 @@
-import { WordSuggester } from "./application/word-suggester";
+import { type WordSuggester } from "./application/word-suggester";
 import configuration from "./configuration.json";
-import { IWordDefinition } from "./domain";
+import { type IWordDefinition } from "./domain";
 import {
-  IErrorReporter,
+  type IErrorReporter,
   CachedJsonHttpClient,
   GotJsonHttpClient,
 } from "./infrastructure";
@@ -18,11 +18,11 @@ import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
-import { ISubscriptionRepository } from "./infrastructure/subscription-repository";
-import { IUserRepository } from "./infrastructure/user-repository";
+import { type ISubscriptionRepository } from "./infrastructure/subscription-repository";
+import { type IUserRepository } from "./infrastructure/user-repository";
 import { WiktionaryPageFetcher } from "./infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
-import { IWordSearcher } from "./infrastructure/word-searcher";
+import { type IWordSearcher } from "./infrastructure/word-searcher";
 import { initializeWordSuggester } from "./server";
 
 export * from "./server/word-suggestion";

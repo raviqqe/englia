@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { forwardRef, Ref } from "react";
+import { forwardRef, type Ref } from "react";
 import { BiLoaderAlt } from "react-icons/bi";
 import styles from "./Loading.module.scss";
 import { LoadingText } from "./LoadingText";

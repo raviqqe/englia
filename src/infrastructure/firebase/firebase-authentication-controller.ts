@@ -1,14 +1,14 @@
-import { FirebaseApp, FirebaseError } from "firebase/app";
+import { type FirebaseApp, FirebaseError } from "firebase/app";
 import {
-  Auth,
+  type Auth,
   deleteUser,
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
 } from "firebase/auth";
 import {
-  AuthenticationProvider,
-  IAuthenticationController,
+  type AuthenticationProvider,
+  type IAuthenticationController,
 } from "../authentication-controller";
 import { sleep } from "@/domain";
 
