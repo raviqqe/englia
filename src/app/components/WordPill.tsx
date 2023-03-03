@@ -2,14 +2,16 @@ import { ReactNode } from "react";
 import styles from "./WordPill.module.scss";
 
 interface IProps {
-  children?: ReactNode;
+  word: string;
+  icon: ReactNode;
   onClick: () => void;
 }
 
-export const Pill = ({ children, onClick }: IProps): JSX.Element => (
+export const WordPill = ({ word, icon, onClick }: IProps): JSX.Element => (
   <li>
     <button className={styles.container} onClick={onClick}>
-      {children}
+      {word}
+      {icon}
     </button>
   </li>
 );
