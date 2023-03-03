@@ -1,4 +1,4 @@
-import styles from "./AttributeList.module.scss.js";
+import styles from "./AttributeList.module.scss";
 import { IAttribute } from "@/domain/index.js";
 
 interface IProps {

@@ -4,7 +4,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton.js";
 import { WordListLink } from "./WordListLink.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import {
   Link,
   Loading,

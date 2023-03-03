@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./WordList.module.scss.js";
+import styles from "./WordList.module.scss";
 import {
   CloseIcon,
   DeleteIcon,

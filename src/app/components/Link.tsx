@@ -1,6 +1,6 @@
 import NextLink from "next/link";
 import { ReactNode } from "react";
-import styles from "./Link.module.scss.js";
+import styles from "./Link.module.scss";
 
 interface IProps {
   href: string;

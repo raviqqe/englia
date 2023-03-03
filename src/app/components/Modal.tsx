@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./Modal.module.scss.js";
+import styles from "./Modal.module.scss";
 
 interface IProps {
   children: ReactNode;

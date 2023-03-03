@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { Loading } from "@/app/components.js";
 import { SearchBar } from "@/app/components/client.js";
 import { WordDefinition } from "@/app/components/server.js";

@@ -6,7 +6,7 @@ import { Caveat } from "next/font/google";
 import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";
-import styles from "./WordFountain.module.scss.js";
+import styles from "./WordFountain.module.scss";
 import allWords from "@/../data/fuse/words.json";
 import { useLetterId } from "@/app/hooks.js";
 

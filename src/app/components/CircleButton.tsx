@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./CircleButton.module.scss.js";
+import styles from "./CircleButton.module.scss";
 
 interface IProps {
   children: ReactNode;

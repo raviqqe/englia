@@ -1,7 +1,7 @@
 import classNames from "classnames/bind";
 import { ReactNode } from "react";
 import { Loading } from "./Loading.js";
-import styles from "./LoadingPlaceholder.module.scss.js";
+import styles from "./LoadingPlaceholder.module.scss";
 
 const classes = classNames.bind(styles);
 

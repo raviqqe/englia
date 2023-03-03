@@ -1,6 +1,6 @@
 import { Etymology } from "./Etymology.js";
 import { SaveSearchHistory } from "./SaveSearchHistory.js";
-import styles from "./WordDefinition.module.scss.js";
+import styles from "./WordDefinition.module.scss";
 import { initializeServerApplication } from "@/server.js";
 
 interface IProps {

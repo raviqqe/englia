@@ -1,5 +1,5 @@
 import { AttributeList } from "./AttributeList.js";
-import styles from "./PartOfSpeech.module.scss.js";
+import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
 import { IPartOfSpeech } from "@/domain/index.js";
 

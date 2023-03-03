@@ -1,4 +1,4 @@
-import styles from "./SubscriptionDescription.module.scss.js";
+import styles from "./SubscriptionDescription.module.scss";
 
 export const SubscriptionDescription = (): JSX.Element => (
   <div className={styles.container}>

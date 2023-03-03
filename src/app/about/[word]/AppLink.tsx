@@ -1,5 +1,5 @@
 import Link from "next/link";
-import styles from "./AppLink.module.scss.js";
+import styles from "./AppLink.module.scss";
 
 export const AppLink = (): JSX.Element => (
   <Link className={styles.link} href="/">

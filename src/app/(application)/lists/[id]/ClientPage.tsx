@@ -2,7 +2,7 @@
 
 import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { Loading, Title } from "@/app/components.js";
 import { useApplication } from "@/app/hooks.js";
 
