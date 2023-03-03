@@ -10,5 +10,5 @@ export const useLinkClick = (href: string): (() => void) => {
     router.prefetch(href);
   }, [href, router]);
 
-  return useCallback(() => router.push(href), [href]);
+  return useCallback(() => router.push(href), [href, router]);
 };

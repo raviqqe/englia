@@ -12,7 +12,7 @@ export const SubscriptionGuard = (): null => {
     if (!loading.signedIn && !loading.subscribed && (!signedIn || subscribed)) {
       router.push("/settings");
     }
-  }, [signedIn, subscribed, loading.signedIn, loading.subscribed]);
+  }, [signedIn, subscribed, loading.signedIn, loading.subscribed, router]);
 
   return null;
 };
