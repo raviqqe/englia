@@ -7,11 +7,7 @@ import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import {
-  useApplication,
-  useAsyncIterable,
-  useSettings,
-} from "@/app/hooks";
+import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
