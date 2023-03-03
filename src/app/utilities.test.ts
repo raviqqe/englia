@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createTitle, decodeWordSlug, sanitizeInput } from "./utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {

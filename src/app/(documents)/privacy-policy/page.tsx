@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import styles from "./page.module.scss.js";
 import { createTitle } from "@/app/utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 export const metadata: Metadata = { title: createTitle(["Privacy Policy"]) };
 

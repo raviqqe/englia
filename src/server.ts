@@ -1,6 +1,6 @@
 import { WordSuggester } from "./application/word-suggester.js";
 import configuration from "./configuration.json";
-import { IWordDefinition } from "./domain.js";
+import { IWordDefinition } from "./domain/index.js";
 import {
   IErrorReporter,
   CachedJsonHttpClient,

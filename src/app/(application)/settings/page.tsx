@@ -7,7 +7,7 @@ import { WiktionaryNotice } from "./WiktionaryNotice.js";
 import styles from "./page.module.scss.js";
 import { ExternalLink, Footer, Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle(["Settings"]) };
 

@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { FunctionWarmer } from "./FunctionWarmer.js";
 import { ServiceWorker } from "./ServiceWorker.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import "./global.scss";
 
 export const metadata: Metadata = {

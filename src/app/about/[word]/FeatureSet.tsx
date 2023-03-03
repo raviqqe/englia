@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Feature } from "./Feature.js";
 import styles from "./FeatureSet.module.scss.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const imageHeight = 200;
 

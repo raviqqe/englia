@@ -1,1 +1,1 @@
-export * from "./WordDefinition";
+export * from "./WordDefinition.js";
