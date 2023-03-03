@@ -5,7 +5,7 @@ import { SettingItem } from "./SettingItem.js";
 import { SubscribeButton } from "./SubscribeButton.js";
 import { SubscriptionDescription } from "@/app/components.js";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.js";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/index.js";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
   const { subscribed, loading } = useSettings();

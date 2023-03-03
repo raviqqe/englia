@@ -8,7 +8,7 @@ import { CancelButton } from "./CancelButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
 import { Loading, NoWordListMessage, Title } from "@/app/components.js";
 import { ButtonGroup } from "@/app/components/ButtonGroup.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks.js";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
 
 interface IProps {
   word: string;

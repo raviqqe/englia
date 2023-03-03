@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 import { Button } from "@/app/components.js";
-import { useApplication, useSettings } from "@/app/hooks.js";
+import { useApplication, useSettings } from "@/app/hooks/index.js";
 import { AuthenticationProvider } from "@/infrastructure/authentication-controller.js";
 
 interface IProps {

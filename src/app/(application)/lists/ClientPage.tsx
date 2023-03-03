@@ -12,7 +12,7 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components.js";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks.js";
+import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks/index.js";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();

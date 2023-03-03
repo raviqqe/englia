@@ -15,7 +15,7 @@ import {
   ThreeDotMenu,
   WordLinkSet,
 } from "@/app/components.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks.js";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
 import { IWordList } from "@/domain/index.js";
 
 interface IProps {

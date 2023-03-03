@@ -5,7 +5,7 @@ import { SettingItem } from "./SettingItem.js";
 import { SignInButton } from "./SignInButton.js";
 import { SignOutButton } from "./SignOutButton.js";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.js";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/index.js";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

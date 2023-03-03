@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components/LoadingText.js";
-import { useApplication, useAsyncIterable } from "@/app/hooks.js";
+import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
 import { IWordList } from "@/domain/index.js";
 
 interface IProps {
