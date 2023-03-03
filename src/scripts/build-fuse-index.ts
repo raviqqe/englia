@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { GotTextHttpClient } from "@/infrastructure/index.js";
 import { CommandRunner } from "@/infrastructure/command-runner.js";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
+import { GotTextHttpClient } from "@/infrastructure/index.js";
 import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher.js";
 
 const dataDirectory = "data/fuse";

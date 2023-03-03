@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { GotJsonHttpClient } from "@/infrastructure/index.js";
 import { CommandRunner } from "@/infrastructure/command-runner.js";
+import { GotJsonHttpClient } from "@/infrastructure/index.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 
 const fixtureDirectory = "test";

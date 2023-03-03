@@ -1,6 +1,6 @@
 import {
-  FirebaseApp,
-  FirebaseOptions,
+  type FirebaseApp,
+  type FirebaseOptions,
   getApps,
   initializeApp,
 } from "firebase/app";

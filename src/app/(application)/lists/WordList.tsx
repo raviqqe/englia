@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation.js";
 import { useMemo, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
@@ -16,8 +17,7 @@ import {
   WordLinkSet,
 } from "@/app/components/index.js";
 import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
-import { IWordList } from "@/domain/index.js";
-import { defaultImport } from "default-import";
+import { type IWordList } from "@/domain/index.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

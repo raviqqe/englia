@@ -1,9 +1,9 @@
+import { defaultImport } from "default-import";
 import defaultImage from "next/image.js";
 import defaultLink from "next/link.js";
 import { AppLink } from "./AppLink.js";
 import styles from "./Header.module.scss";
 import { ApplicationName } from "@/app/components/index.js";
-import { defaultImport } from "default-import";
 
 const Image = defaultImport(defaultImage);
 const Link = defaultImport(defaultLink);

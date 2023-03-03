@@ -1,10 +1,10 @@
-import { FirebaseApp } from "firebase/app";
-import { Auth, getAuth } from "firebase/auth";
+import { type FirebaseApp } from "firebase/app";
+import { type Auth, getAuth } from "firebase/auth";
 import {
   collection,
-  CollectionReference,
+  type CollectionReference,
   doc,
-  Firestore,
+  type Firestore,
   getDocs,
   getFirestore,
   limit,
@@ -16,8 +16,8 @@ import {
   Timestamp,
 } from "firebase/firestore";
 import { last } from "lodash";
-import { ISearchHistoryRepository } from "../search-history-repository.js";
-import { ISavedWord } from "@/domain/saved-word.js";
+import { type ISearchHistoryRepository } from "../search-history-repository.js";
+import { type ISavedWord } from "@/domain/saved-word.js";
 
 interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
   time: Timestamp;

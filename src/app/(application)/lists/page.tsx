@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import { Page } from "./ClientPage.js";
 import { createTitle } from "@/app/utilities.js";
 

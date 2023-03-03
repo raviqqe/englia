@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import styles from "./Splash.module.scss";
-import { Link, Loading } from "@/app/components/index.js";
 import { SearchBar } from "@/app/components/client/index.js";
+import { Link, Loading } from "@/app/components/index.js";
 import { WordDefinition } from "@/app/components/server/index.js";
 
 interface IProps {

@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton.js";
@@ -17,7 +18,6 @@ import {
   useAsyncIterable,
   useSettings,
 } from "@/app/hooks/index.js";
-import { defaultImport } from "default-import";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

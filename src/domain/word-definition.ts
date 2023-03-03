@@ -1,4 +1,4 @@
-import { IEtymology } from "./etymology.js";
+import { type IEtymology } from "./etymology.js";
 
 export interface IWordDefinition {
   etymologies: IEtymology[];

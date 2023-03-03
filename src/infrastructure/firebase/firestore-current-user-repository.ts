@@ -1,14 +1,14 @@
-import { FirebaseApp } from "firebase/app";
-import { Auth, getAuth } from "firebase/auth";
+import { type FirebaseApp } from "firebase/app";
+import { type Auth, getAuth } from "firebase/auth";
 import {
   doc,
   collection,
-  Firestore,
+  type Firestore,
   getDoc,
   getFirestore,
 } from "firebase/firestore";
-import { ICurrentUserRepository } from "../current-user-repository.js";
-import { IUser } from "@/domain/index.js";
+import { type ICurrentUserRepository } from "../current-user-repository.js";
+import { type IUser } from "@/domain/index.js";
 
 export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
   private readonly auth: Auth;

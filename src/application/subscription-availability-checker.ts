@@ -1,6 +1,6 @@
-import { IAuthenticationController } from "@/infrastructure/index.js";
-import { ICurrentUserRepository } from "@/infrastructure/current-user-repository.js";
-import { IPurchaseController } from "@/infrastructure/purchase-controller.js";
+import { type ICurrentUserRepository } from "@/infrastructure/current-user-repository.js";
+import { type IAuthenticationController } from "@/infrastructure/index.js";
+import { type IPurchaseController } from "@/infrastructure/purchase-controller.js";
 
 export class SubscriptionAvailabilityChecker {
   constructor(

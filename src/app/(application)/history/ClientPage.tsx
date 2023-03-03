@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { zip } from "lodash";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -18,9 +19,8 @@ import {
   useSettings,
 } from "@/app/hooks/index.js";
 import configuration from "@/configuration.json";
-import { groupSavedWords, ISavedWord } from "@/domain/index.js";
+import { groupSavedWords, type ISavedWord } from "@/domain/index.js";
 import * as time from "@/domain/time.js";
-import { defaultImport } from "default-import";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

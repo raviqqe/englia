@@ -1,4 +1,8 @@
-import { IWordList, IWordListInput, IWordListUpdate } from "@/domain/index.js";
+import {
+  type IWordList,
+  type IWordListInput,
+  type IWordListUpdate,
+} from "@/domain/index.js";
 
 export interface IWordListRepository {
   find(id: string): Promise<IWordList | null>;

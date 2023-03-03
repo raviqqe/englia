@@ -1,8 +1,8 @@
+import { defaultImport } from "default-import";
 import defaultImage from "next/image.js";
 import { Feature } from "./Feature.js";
 import styles from "./FeatureSet.module.scss";
 import configuration from "@/configuration.json";
-import { defaultImport } from "default-import";
 
 const Image = defaultImport(defaultImage);
 

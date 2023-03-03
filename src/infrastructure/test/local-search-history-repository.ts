@@ -1,5 +1,5 @@
-import { Mocked, vi } from "vitest";
-import { ISearchHistoryRepository } from "../search-history-repository.js";
+import { type Mocked, vi } from "vitest";
+import { type ISearchHistoryRepository } from "../search-history-repository.js";
 
 export const localSearchHistoryRepository: Mocked<ISearchHistoryRepository> = {
   create: vi.fn(async (_: string) => {}),

@@ -4,7 +4,7 @@ import { SearchHistorySaver } from "./application/search-history-saver.js";
 import { SubscriptionAvailabilityChecker } from "./application/subscription-availability-checker.js";
 import { SubscriptionChecker } from "./application/subscription-checker.js";
 import configuration from "./configuration.json";
-import { IAuthenticationController } from "./infrastructure/authentication-controller.js";
+import { type IAuthenticationController } from "./infrastructure/authentication-controller.js";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller.js";
 import { CachedSearchHistoryRepository } from "./infrastructure/cached-search-history-repository.js";
 import { FirebaseAuthenticationController } from "./infrastructure/firebase/firebase-authentication-controller.js";
@@ -15,9 +15,9 @@ import { FirestoreWordListRepository } from "./infrastructure/firebase/firestore
 import { GooglePlayPurchaseCancellationController } from "./infrastructure/google-play-purchase-cancellation-controller.js";
 import { InternalApiClient } from "./infrastructure/internal-api-client.js";
 import { LocalSearchHistoryRepository } from "./infrastructure/local-search-history-repository.js";
-import { IPurchaseController } from "./infrastructure/purchase-controller.js";
+import { type IPurchaseController } from "./infrastructure/purchase-controller.js";
 import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter.js";
-import { IWordListRepository } from "./infrastructure/word-list-repository.js";
+import { type IWordListRepository } from "./infrastructure/word-list-repository.js";
 
 export interface IClientApplication {
   accountDeleter: AccountDeleter;

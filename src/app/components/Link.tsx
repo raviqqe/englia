@@ -1,7 +1,7 @@
-import defaultLink from "next/link.js";
-import { ReactNode } from "react";
-import styles from "./Link.module.scss";
 import { defaultImport } from "default-import";
+import defaultLink from "next/link.js";
+import { type ReactNode } from "react";
+import styles from "./Link.module.scss";
 
 const NextLink = defaultImport(defaultLink);
 

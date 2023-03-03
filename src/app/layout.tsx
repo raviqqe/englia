@@ -1,7 +1,7 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import { Inter } from "next/font/google";
 import defaultPlausibleProvider from "next-plausible";
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { FunctionWarmer } from "./FunctionWarmer.js";
 import { ServiceWorker } from "./ServiceWorker.js";
