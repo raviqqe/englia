@@ -1,4 +1,4 @@
-import { readFile } from "fs/promises";
+import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { CommandRunner } from "@/infrastructure/command-runner";
 import { parse } from "@/infrastructure/wiktionary/parse";
