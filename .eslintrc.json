@@ -7,6 +7,7 @@
         "src/pages/api/**/*.ts"
       ],
       "rules": {
+        "canonical/no-unused-exports": "off",
         "import/no-anonymous-default-export": "off",
         "import/no-default-export": "off",
         "react/display-name": "off"
