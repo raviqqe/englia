@@ -7,15 +7,17 @@ import styles from "./SearchBar.module.scss";
 import { useApplication } from "@/app/hooks";
 import { sanitizeInput } from "@/app/utilities";
 import { normalizeText } from "@/domain";
+import classNames from "classnames";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
 
 interface IProps {
   basePath: string;
+  className?: string;
 }
 
-export const SearchBar = ({ basePath }: IProps): JSX.Element => {
+export const SearchBar = ({ basePath, className }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const application = useApplication();
@@ -47,7 +49,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
 
   return (
     <form
-      className={styles.container}
+      className={classNames(styles.container, className)}
       onSubmit={(event) => {
         event.preventDefault();
 

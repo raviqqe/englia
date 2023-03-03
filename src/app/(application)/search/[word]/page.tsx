@@ -26,9 +26,10 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <div className={classNames(styles.searchBar, styles.top)}>
-        <SearchBar basePath="/search" />
-      </div>
+      <SearchBar
+        basePath="/search"
+        className={classNames(styles.searchBar, styles.top)}
+      />
       {word ? (
         <Suspense
           fallback={
@@ -47,9 +48,10 @@ export default ({ params: { word } }: IProps): JSX.Element => {
           <SearchPromotion />
         </div>
       )}
-      <div className={classNames(styles.searchBar, styles.bottom)}>
-        <SearchBar basePath="/search" />
-      </div>
+      <SearchBar
+        basePath="/search"
+        className={classNames(styles.searchBar, styles.bottom)}
+      />
     </main>
   );
 };
