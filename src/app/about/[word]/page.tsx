@@ -4,7 +4,7 @@ import { Header } from "./Header.js";
 import { Pricing } from "./Pricing.js";
 import { Splash } from "./Splash.js";
 import styles from "./page.module.scss";
-import { WordFountain } from "@/app/components/client.js";
+import { WordFountain } from "@/app/components/client/index.js";
 import { decodeWordSlug } from "@/app/utilities.js";
 
 // This is never rendered on clients.

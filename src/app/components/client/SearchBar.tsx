@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";

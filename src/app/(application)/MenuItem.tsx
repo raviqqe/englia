@@ -1,8 +1,8 @@
 "use client";
 
 import classNames from "classnames/bind.js";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "next/link.js";
+import { usePathname } from "next/navigation.js";
 import { ReactNode } from "react";
 import styles from "./MenuItem.module.scss";
 

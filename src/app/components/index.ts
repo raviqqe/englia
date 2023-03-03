@@ -5,7 +5,7 @@ export * from "./CircleButton.js";
 export * from "./ExternalLink.js";
 export * from "./FlatButton.js";
 export * from "./Footer.js";
-export * from "./icons.js";
+export * from "./icons/index.js";
 export * from "./Link.js";
 export * from "./Loading.js";
 export * from "./LoadingPlaceholder.js";

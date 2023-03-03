@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import { useCallback } from "react";
 import { useEffectOnce, useInterval } from "react-use";
 import configuration from "@/configuration.json";

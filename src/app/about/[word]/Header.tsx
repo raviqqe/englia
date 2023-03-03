@@ -1,8 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
+import defaultImage from "next/image.js";
+import defaultLink from "next/link.js";
 import { AppLink } from "./AppLink.js";
 import styles from "./Header.module.scss";
-import { ApplicationName } from "@/app/components.js";
+import { ApplicationName } from "@/app/components/index.js";
+import { defaultImport } from "default-import";
+
+const Image = defaultImport(defaultImage);
+const Link = defaultImport(defaultLink);
 
 const logoSize = 48;
 

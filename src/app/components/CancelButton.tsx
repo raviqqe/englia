@@ -1,5 +1,5 @@
 import { Button } from "./Button.js";
-import { CloseIcon } from "./icons.js";
+import { CloseIcon } from "./icons/index.js";
 
 interface IProps {
   disabled?: boolean;

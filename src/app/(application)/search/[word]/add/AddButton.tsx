@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import { AddIcon, Button } from "@/app/components.js";
 import { useApplication } from "@/app/hooks/index.js";
 

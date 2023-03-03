@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link.js";
 import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.js";
