@@ -8,7 +8,7 @@ import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
 import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { groupSavedWords, ISavedWord } from "@/domain";
+import { groupSavedWords, type ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
 
 const getTimes = (): { name: string; time: Date }[] => [

@@ -16,7 +16,7 @@ import {
   WordLinkSet,
 } from "@/app/components";
 import { useApplication, useAsyncIterable } from "@/app/hooks";
-import { IWordList } from "@/domain";
+import { type IWordList } from "@/domain";
 
 interface IProps {
   list: IWordList;

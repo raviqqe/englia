@@ -1,12 +1,22 @@
 {
   "extends": ["next/core-web-vitals", "@raviqqe"],
+  "rules": {
+    "import/extensions": "off"
+  },
   "overrides": [
+    {
+      "files": ["src/app/components/index.ts", "src/infrastructure/index.ts"],
+      "rules": {
+        "canonical/no-unused-exports": "off"
+      }
+    },
     {
       "files": [
         "src/app/**/{head,layout,loading,page}.tsx",
         "src/pages/api/**/*.ts"
       ],
       "rules": {
+        "canonical/no-unused-exports": "off",
         "import/no-anonymous-default-export": "off",
         "import/no-default-export": "off",
         "react/display-name": "off"

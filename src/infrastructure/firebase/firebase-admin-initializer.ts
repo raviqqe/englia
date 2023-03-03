@@ -1,4 +1,4 @@
-import { App, cert, getApps, initializeApp } from "firebase-admin/app";
+import { type App, cert, getApps, initializeApp } from "firebase-admin/app";
 
 export class FirebaseAdminInitializer {
   constructor(

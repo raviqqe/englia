@@ -1,9 +1,9 @@
-import { SubscriptionChecker } from "./subscription-checker";
+import { type SubscriptionChecker } from "./subscription-checker";
 import { defer } from "@/domain";
-import { ISavedWord } from "@/domain/saved-word";
+import { type ISavedWord } from "@/domain/saved-word";
 import {
-  IAuthenticationController,
-  ISearchHistoryRepository,
+  type IAuthenticationController,
+  type ISearchHistoryRepository,
 } from "@/infrastructure";
 
 export class SearchHistoryLister {

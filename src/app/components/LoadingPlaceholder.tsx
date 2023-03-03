@@ -1,5 +1,5 @@
 import classNames from "classnames/bind";
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Loading } from "./Loading";
 import styles from "./LoadingPlaceholder.module.scss";
 

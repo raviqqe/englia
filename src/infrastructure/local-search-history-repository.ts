@@ -1,7 +1,7 @@
 import localforage from "localforage";
 import { take } from "lodash";
-import { ISearchHistoryRepository } from "./search-history-repository";
-import { ISavedWord } from "@/domain/saved-word";
+import { type ISearchHistoryRepository } from "./search-history-repository";
+import { type ISavedWord } from "@/domain/saved-word";
 
 const key = "search-history-v2";
 

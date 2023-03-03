@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";

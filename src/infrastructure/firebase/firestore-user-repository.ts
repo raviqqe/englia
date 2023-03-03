@@ -1,12 +1,12 @@
 import { join } from "path";
-import { App } from "firebase-admin/app";
+import { type App } from "firebase-admin/app";
 import {
-  Firestore,
+  type Firestore,
   getFirestore,
-  DocumentReference,
+  type DocumentReference,
 } from "firebase-admin/firestore";
-import { IUserRepository } from "../user-repository";
-import { IUser } from "@/domain";
+import { type IUserRepository } from "../user-repository";
+import { type IUser } from "@/domain";
 
 const collectionPath = "users";
 

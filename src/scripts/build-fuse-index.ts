@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from "fs/promises";
-import { join } from "path";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { GotTextHttpClient } from "@/infrastructure";
 import { CommandRunner } from "@/infrastructure/command-runner";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";

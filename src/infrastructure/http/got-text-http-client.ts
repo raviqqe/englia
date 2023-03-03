@@ -1,6 +1,6 @@
 import { got, HTTPError } from "got";
 import { HttpError } from "./http-error";
-import { ITextHttpClient } from "./text-http-client";
+import { type ITextHttpClient } from "./text-http-client";
 
 export class GotTextHttpClient implements ITextHttpClient {
   public async get(url: string): Promise<string> {

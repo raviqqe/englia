@@ -1,5 +1,5 @@
-import { App } from "firebase-admin/app";
-import { Auth, getAuth } from "firebase-admin/auth";
+import { type App } from "firebase-admin/app";
+import { type Auth, getAuth } from "firebase-admin/auth";
 
 export class HttpRequestAuthorizer {
   private readonly auth: Auth;

@@ -1,11 +1,11 @@
-import { FirebaseApp } from "firebase/app";
-import { Auth, getAuth } from "firebase/auth";
+import { type FirebaseApp } from "firebase/app";
+import { type Auth, getAuth } from "firebase/auth";
 import {
   collection,
-  CollectionReference,
+  type CollectionReference,
   deleteDoc,
   doc,
-  Firestore,
+  type Firestore,
   getDoc,
   getDocs,
   getFirestore,
@@ -17,8 +17,12 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { last } from "lodash";
-import { IWordListRepository } from "../word-list-repository";
-import { IWordList, IWordListInput, IWordListUpdate } from "@/domain";
+import { type IWordListRepository } from "../word-list-repository";
+import {
+  type IWordList,
+  type IWordListInput,
+  type IWordListUpdate,
+} from "@/domain";
 
 interface IWordListWord {
   word: string;

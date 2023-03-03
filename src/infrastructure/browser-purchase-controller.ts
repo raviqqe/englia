@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { IErrorReporter } from "./error-reporter";
-import { InternalApiClient } from "./internal-api-client";
-import { IPurchaseCancellationController } from "./purchase-cancellation-controller";
-import { IPrice, IPurchaseController } from "./purchase-controller";
+import { type IErrorReporter } from "./error-reporter";
+import { type InternalApiClient } from "./internal-api-client";
+import { type IPurchaseCancellationController } from "./purchase-cancellation-controller";
+import { type IPrice, type IPurchaseController } from "./purchase-controller";
 
 const responseDetailsType = z.object({
   purchaseToken: z.string(),
