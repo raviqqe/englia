@@ -6,11 +6,7 @@
   margin: 0;
   gap: 1rem;
   flex: 1;
-  overflow: hidden;
-
-  @media (pointer: coarse) {
-    flex-direction: column-reverse;
-  }
+  overflow: scroll;
 }
 
 .loading {
@@ -18,16 +14,29 @@
   flex: 1;
 }
 
-.definition {
-  composes: innerScrollShadow from "@/app/system.module.scss";
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  overflow: hidden;
+.searchBar {
+  position: sticky;
 
-  > * {
-    overflow: scroll;
+  &.top {
+    top: 0;
+
+    @media (pointer: coarse) {
+      display: none;
+    }
   }
+
+  &.bottom {
+    display: none;
+    bottom: 0;
+
+    @media (pointer: coarse) {
+      display: initial;
+    }
+  }
+}
+
+.definition {
+  flex: 1;
 }
 
 .promotion {
