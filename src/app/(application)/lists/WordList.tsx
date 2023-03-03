@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation.js";
 import { useMemo, useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md";
+import { MdDriveFileRenameOutline } from "react-icons/md/index.js";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
 import {

@@ -7,7 +7,7 @@ import { AddButton } from "./AddButton.js";
 import styles from "./AddToListModal.module.scss";
 import { CancelButton } from "./CancelButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
-import { ButtonGroup } from "@/app/components/ButtonGroup.js";
+import { ButtonGroup } from "@/app/components/index.js";
 import { Loading, NoWordListMessage, Title } from "@/app/components/index.js";
 import { useApplication, useAsyncIterable } from "@/app/hooks/index.js";
 
