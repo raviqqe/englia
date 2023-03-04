@@ -269,28 +269,29 @@ const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
   );
 
 const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
-  const parseExamples = option(examples());
-  const parseDefinitions = lazy(() => option(definitions()));
-
-  return map(
+  return inner(
     skipTo(
       element((element) => hasTag(element, "li") && element.children.length > 0)
     ),
-    (element) => {
-      let node = element.firstChild;
-      let description = "";
+    map(
+      sequence(option(attributes()), option(examples()), option(definitions())),
+      ([attributes, examples, subDefinitions]) => {
+        // let node = element.firstChild;
+        // let description = "";
 
-      while (node && !hasAnyTag(node, ["dl", "ol", "ul"])) {
-        description += domutils.textContent(node);
-        node = node.next;
+        // while (node && !hasAnyTag(node, ["dl", "ol", "ul"])) {
+        //   description += domutils.textContent(node);
+        //   node = node.next;
+        // }
+
+        return {
+          attributes: attributes ?? [],
+          description: normalizeText(removeAnnotations(description)),
+          examples: examples ?? [],
+          subDefinitions: subDefinitions ?? [],
+        };
       }
-
-      return {
-        description: normalizeText(removeAnnotations(description)),
-        examples: parseExamples(nodeInput(node)) ?? [],
-        subDefinitions: parseDefinitions(nodeInput(node)) ?? [],
-      };
-    }
+    )
   );
 };
 
