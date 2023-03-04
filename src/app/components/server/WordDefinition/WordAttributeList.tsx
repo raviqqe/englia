@@ -1,11 +1,11 @@
-import styles from "./AttributeList.module.scss";
+import styles from "./WordAttributeList.module.scss";
 import { type IAttribute } from "@/domain";
 
 interface IProps {
   attributes: IAttribute[];
 }
 
-export const AttributeList = ({ attributes }: IProps): JSX.Element | null => (
+export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null => (
   <span className={styles.container}>
     {attributes.map((attribute, index) => (
       <span key={attribute.name}>
