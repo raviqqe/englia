@@ -54,14 +54,24 @@ exports[`parses a page of apple 1`] = `
               ],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(baseball, slang, obsolete) The ball in baseball.",
+                  "attributes": [
+                    {
+                      "name": "baseball, slang, obsolete",
+                      "value": null,
+                    },
+                  ],
+                  "description": "The ball in baseball.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(informal) When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
+                  "attributes": [
+                    {
+                      "name": "informal",
+                      "value": null,
+                    },
+                  ],
+                  "description": "When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
                   "examples": [],
                   "subDefinitions": [],
                 },
@@ -80,8 +90,13 @@ exports[`parses a page of apple 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
+              "attributes": [
+                {
+                  "name": "Christianity",
+                  "value": null,
+                },
+              ],
+              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
               "examples": [
                 "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
                 "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
@@ -107,14 +122,24 @@ exports[`parses a page of apple 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
+              "attributes": [
+                {
+                  "name": "in the plural, Cockney rhyming slang",
+                  "value": null,
+                },
+              ],
+              "description": "Short for apples and pears, slang for stairs.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+              "attributes": [
+                {
+                  "name": "derogatory, ethnic slur",
+                  "value": null,
+                },
+              ],
+              "description": "A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
               "examples": [
                 "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
                 "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
@@ -122,14 +147,24 @@ exports[`parses a page of apple 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(ice hockey, slang) An assist.",
+              "attributes": [
+                {
+                  "name": "ice hockey, slang",
+                  "value": null,
+                },
+              ],
+              "description": "An assist.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(slang) A CB radio enthusiast.",
+              "attributes": [
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A CB radio enthusiast.",
               "examples": [
                 "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
               ],
@@ -155,8 +190,13 @@ exports[`parses a page of apple 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive, intransitive) To make or become apple-like.",
+              "attributes": [
+                {
+                  "name": "transitive, intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To make or become apple-like.",
               "examples": [
                 "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
                 "He glanced at me, his cheeks appled in the impish grin I was learning to recognise as the clever under-side of his broad and gentle smile.",
@@ -166,8 +206,13 @@ exports[`parses a page of apple 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete) To form buds, bulbs, or fruit.",
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To form buds, bulbs, or fruit.",
               "examples": [
                 "Either they floure, or they apple or els be ready to bring forth fruit.",
                 "You may now sow upon moderate hot-beds, a few of the small Salad feeds, such as White Mustard, Rape, Cresses, and Cabbage Lettuces, and you may also sow upon other hot-beds, not to be drawn until they are pretty large and well appled, Radishes and Turnips, observing to sow them very thin, that the plants may have room to swell and grow;",
@@ -205,26 +250,46 @@ exports[`parses a page of email 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(uncountable) A system for transferring messages from one computer to another, usually through a network.",
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "A system for transferring messages from one computer to another, usually through a network.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(uncountable) A quantity of messages sent through an email system.",
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "A quantity of messages sent through an email system.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable) A message sent through an email system.",
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "A message sent through an email system.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable, informal) An email address.",
+              "attributes": [
+                {
+                  "name": "countable, informal",
+                  "value": null,
+                },
+              ],
+              "description": "An email address.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -248,20 +313,35 @@ exports[`parses a page of email 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive) To send an email or emails to.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To send an email or emails to.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, ditransitive) To send (something) through email.",
+              "attributes": [
+                {
+                  "name": "transitive, ditransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To send (something) through email.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To send, or compose and send, an email or emails.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To send, or compose and send, an email or emails.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -283,8 +363,13 @@ exports[`parses a page of email 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(obsolete, rare) Enamel (“an opaque, glossy coating”).",
+              "attributes": [
+                {
+                  "name": "obsolete, rare",
+                  "value": null,
+                },
+              ],
+              "description": "Enamel (“an opaque, glossy coating”).",
               "examples": [
                 "Set Naples courser to an asse, / Fine emerawde vnto greene glasse: / Set rich rubye to redd emayle, / The raven's plume to peacocke's tayle: / [...] / There shall no less an oddes be seene, / In myne from everye other Queene!",
                 "It is reported, that the Pope long ſince gaue them [the people of Iceland] a diſpenſation to receiue the Sacrament in ale, inſomuch as for their vnceſſant froſts there, no wine but was turned to red emayle, as ſoone as euer it came amongſt them. In other words, the weather was so cold that wine froze and resembled red enamel.",
@@ -321,60 +406,105 @@ exports[`parses a page of fire 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(uncountable) A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable) An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
               "examples": [
                 "We toted in the wood and got the fire going nice and comfortable. Lord James still set in one of the chairs and Applegate had cabbaged the other and was hugging the stove.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable) The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
               "examples": [
                 "Efforts to fight the fires in New South Wales and Victoria were hampered as large fires converged and created their own violent weather systems. The fire created dry lightning storms so severe that planes had to be grounded.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(uncountable, alchemy, philosophy) The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
+              "attributes": [
+                {
+                  "name": "uncountable, alchemy, philosophy",
+                  "value": null,
+                },
+              ],
+              "description": "The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable, Britain) A heater or stove used in place of a real fire (such as an electric fire).",
+              "attributes": [
+                {
+                  "name": "countable, Britain",
+                  "value": null,
+                },
+              ],
+              "description": "A heater or stove used in place of a real fire (such as an electric fire).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable) The elements necessary to start a fire.",
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "The elements necessary to start a fire.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(uncountable) The bullets or other projectiles fired from a gun or other ranged weapon.",
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "The bullets or other projectiles fired from a gun or other ranged weapon.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(countable) A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(astronautics) An instance of firing one or more rocket engines.",
+              "attributes": [
+                {
+                  "name": "astronautics",
+                  "value": null,
+                },
+              ],
+              "description": "An instance of firing one or more rocket engines.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -439,8 +569,13 @@ exports[`parses a page of fire 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive) To set (something, often a building) on fire.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To set (something, often a building) on fire.",
               "examples": [
                 "[\\"]Then I slipped up again with a box of matches, fired my heap of paper and rubbish, put the chairs and bedding thereby, led the gas to the affair, by means of an india-rubber tube, and waving a farewell to the room left it for the last time.\\" / \\"You fired the house!\\" exclaimed Kemp. / \\"Fired the house. It was the only way to cover my trail – and no doubt it was insured.[\\"]",
                 "That lamp was the mummy of a woman tied to a stout stake let into the rock, and he had fired her hair.",
@@ -449,30 +584,50 @@ exports[`parses a page of fire 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To drive away by setting a fire.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To drive away by setting a fire.",
               "examples": [
                 "Till my bad angel fire my good one out.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
               "examples": [
                 "The first, obvious choice was hysterical and fantastic Blanche – had there not been her timidity, her fear of being ‘fired’ […].",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, by extension) To terminate a contract with a client; to drop a client.",
+              "attributes": [
+                {
+                  "name": "transitive, by extension",
+                  "value": null,
+                },
+              ],
+              "description": "To terminate a contract with a client; to drop a client.",
               "examples": [
                 "Don't be hesitant to fire a client - cull out the deadwood. If a client doesn't meet the above criteria, you are better off without him. You don't do your best work for a client you'd rather not have.",
                 "Maintaining a collegial attitude even when doing the more difficult business work, like firing a client, is another part. If you are struggling through the relationship, the client might be struggling as well, so firing them may be mutually beneficial, and you should try and do it on the best of terms.",
@@ -480,66 +635,116 @@ exports[`parses a page of fire 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To shoot (a gun, rocket/missile, or analogous device).",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To shoot (a gun, rocket/missile, or analogous device).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To shoot a gun, cannon, or similar weapon.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To shoot a gun, cannon, or similar weapon.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(astronautics) To operate a rocket engine to produce thrust.",
+              "attributes": [
+                {
+                  "name": "astronautics",
+                  "value": null,
+                },
+              ],
+              "description": "To operate a rocket engine to produce thrust.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, mining) To set off an explosive in a mine.",
+              "attributes": [
+                {
+                  "name": "transitive, mining",
+                  "value": null,
+                },
+              ],
+              "description": "To set off an explosive in a mine.",
               "examples": [
                 "\`Now are you both ready?' I said, as people do when they are going to fire a mine.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, sports) To shoot; to attempt to score a goal.",
+              "attributes": [
+                {
+                  "name": "transitive, sports",
+                  "value": null,
+                },
+              ],
+              "description": "To shoot; to attempt to score a goal.",
               "examples": [
                 "Andrey Arshavin equalised with a superb volley into the corner before Nicklas Bendtner coolly fired Arsenal in front.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, physiology) To cause an action potential in a cell.",
+              "attributes": [
+                {
+                  "name": "intransitive, physiology",
+                  "value": null,
+                },
+              ],
+              "description": "To cause an action potential in a cell.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To forcibly direct (something).",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To forcibly direct (something).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, intransitive, computer sciences, software engineering) To initiate an event (by means of an event handler).",
+              "attributes": [
+                {
+                  "name": "transitive, intransitive, computer sciences, software engineering",
+                  "value": null,
+                },
+              ],
+              "description": "To initiate an event (by means of an event handler).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To inflame; to irritate, as the passions.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To inflame; to irritate, as the passions.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, dated) To be irritated or inflamed with passion.",
+              "attributes": [
+                {
+                  "name": "intransitive, dated",
+                  "value": null,
+                },
+              ],
+              "description": "To be irritated or inflamed with passion.",
               "examples": [
                 "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — \\"That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
               ],
@@ -560,22 +765,37 @@ exports[`parses a page of fire 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To light up as if by fire; to illuminate.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To light up as if by fire; to illuminate.",
               "examples": [
                 "[The sun] fires the proud tops of the eastern pines.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, farriery) To cauterize.",
+              "attributes": [
+                {
+                  "name": "transitive, farriery",
+                  "value": null,
+                },
+              ],
+              "description": "To cauterize.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, dated) To catch fire; to be kindled.",
+              "attributes": [
+                {
+                  "name": "intransitive, dated",
+                  "value": null,
+                },
+              ],
+              "description": "To catch fire; to be kindled.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -597,8 +817,13 @@ exports[`parses a page of fire 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(slang) Amazing; excellent.",
+              "attributes": [
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "Amazing; excellent.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -644,8 +869,13 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To move through space (especially to or through a place). (May be used of tangible things like people or cars, or intangible things like moods or information.)",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To move through space (especially to or through a place). (May be used of tangible things like people or cars, or intangible things like moods or information.)",
                   "examples": [
                     "She was so mad she wouldn't speak to me for quite a spell, but at last I coaxed her into going up to Miss Emmeline's room and fetching down a tintype of the missing Deacon man.",
                     "[...] there was a general sense of panic going through the house; [...]",
@@ -655,8 +885,13 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To move or travel through time (either literally—in a fictional or hypothetical situation in which time travel is possible—or in one's mind or knowledge of the historical record). (See also go back.)",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To move or travel through time (either literally—in a fictional or hypothetical situation in which time travel is possible—or in one's mind or knowledge of the historical record). (See also go back.)",
                   "examples": [
                     "You have to go all the way back to Herbert Hoover to see a performance in the Standard & Poors 500 equal to what we are experiencing right now.",
                     "\\"I don't know how to tell you this, Aubrey, but you can't go back to 1938 [...] the program won't accept any date that I input before 1941.\\" [...] \\"Well, I'll go to 1941, then.\\"",
@@ -664,8 +899,13 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To navigate (to a file or folder on a computer, a site on the internet, a memory, etc).",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To navigate (to a file or folder on a computer, a site on the internet, a memory, etc).",
                   "examples": [
                     "To access Office-related TechNet resources, go to www.microsoft.com/technet/prodtechnol/office.",
                     "Go to your earliest memory and to your favorite one, then to one that's difficult to consider.",
@@ -682,22 +922,37 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To move or travel in order to do something, or to do something while moving.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To move or travel in order to do something, or to do something while moving.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To leave; to move away.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To leave; to move away.",
                   "examples": [
                     "And following Dee, which Britons long ygone Did call diuine, that doth by Cheſter tend; [...]",
                   ],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(obsolete, intransitive) To walk; to travel on one's feet. [11th–19th c.]",
+                  "attributes": [
+                    {
+                      "name": "obsolete, intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To walk; to travel on one's feet. [11th–19th c.]",
                   "examples": [
                     "‘As for that,’ seyde Sir Trystram, ‘I may chose othir to ryde othir to go.’",
                     "Master Piercie our new President, was so sicke hee could neither goe nor stand.",
@@ -708,8 +963,13 @@ exports[`parses a page of go 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, chiefly of a machine) To work or function (properly); to move or perform (as required).",
+              "attributes": [
+                {
+                  "name": "intransitive, chiefly of a machine",
+                  "value": null,
+                },
+              ],
+              "description": "To work or function (properly); to move or perform (as required).",
               "examples": [
                 "'Although the lemon is now black and shrivelled the motor is still going strong. If I can make my small motor run for month after month on a single lemon, just imagine how much \\"juice\\" there must be in a whole sackful', Mr Ashill said.",
                 "[...] though his publisher swears black and blue that Kelder is still going strong and still remains an intensely private person.",
@@ -717,22 +977,37 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To start; to begin (an action or process).",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To start; to begin (an action or process).",
               "examples": [
                 "Be listening for my voice. Go when you hear my voice say go.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To take a turn, especially in a game.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To take a turn, especially in a game.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To attend.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To attend.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -742,8 +1017,13 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To proceed (often in a specified manner, indicating the perceived quality of an event or state).",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To proceed (often in a specified manner, indicating the perceived quality of an event or state).",
                   "examples": [
                     "How goes the night, boy?",
                     "I think, as the world goes, he was a good sort of man enough.",
@@ -753,8 +1033,13 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive, colloquial, with another verb, sometimes linked by and) To proceed (especially to do something foolish).",
+                  "attributes": [
+                    {
+                      "name": "intransitive, colloquial, with another verb, sometimes linked by and",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To proceed (especially to do something foolish).",
                   "examples": [
                     "And even if she had believed the story about a John Smith, she might go telling everyone in town about what she'd seen.",
                   ],
@@ -786,8 +1071,13 @@ exports[`parses a page of go 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To extend (from one point in time or space to another).",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To extend (from one point in time or space to another).",
               "examples": [
                 "I think those figures start from 1932 and go to 1941, inclusive, [...]",
                 "Even though they can give a basic fact such as 4×4, I don't know that this knowledge goes very deep for them.",
@@ -795,16 +1085,26 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To lead (to a place); to give access to.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To lead (to a place); to give access to.",
               "examples": [
                 "“Where does this door go?” Bev asked as she pointed to a door painted a darker green than the powder green color of the carpet. Janet answered. “That door goes to the back yard.”",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(copulative) To become. (The adjective that follows usually describes a negative state.)",
+              "attributes": [
+                {
+                  "name": "copulative",
+                  "value": null,
+                },
+              ],
+              "description": "To become. (The adjective that follows usually describes a negative state.)",
               "examples": [
                 "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that \\"you can't possibly explain the Hollywood communists away [...]\\"",
               ],
@@ -820,20 +1120,35 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, copulative) To continuously or habitually be in a state.",
+              "attributes": [
+                {
+                  "name": "intransitive, copulative",
+                  "value": null,
+                },
+              ],
+              "description": "To continuously or habitually be in a state.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(copulative) To come to (a certain condition or state).",
+              "attributes": [
+                {
+                  "name": "copulative",
+                  "value": null,
+                },
+              ],
+              "description": "To come to (a certain condition or state).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To change (from one value to another) in the meaning of wend.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To change (from one value to another) in the meaning of wend.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -846,8 +1161,13 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To tend (toward a result).",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To tend (toward a result).",
               "examples": [],
               "subDefinitions": [],
             },
@@ -866,8 +1186,13 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive, of time) To elapse, to pass; to slip away. (Compare go by.)",
+                  "attributes": [
+                    {
+                      "name": "intransitive, of time",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To elapse, to pass; to slip away. (Compare go by.)",
                   "examples": [
                     "But the days went and went, and she never came; and then I thought I would come here where you were.",
                     "The rest of the morning went quickly and before Su knew it Jean was knocking on the door [...]",
@@ -875,14 +1200,24 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To end or disappear. (Compare go away.)",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To end or disappear. (Compare go away.)",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To be spent or used up.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be spent or used up.",
                   "examples": [
                     "All I have is a sleeping bag right now. All my money goes to keep up the cars.",
                   ],
@@ -891,8 +1226,13 @@ exports[`parses a page of go 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To die.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To die.",
               "examples": [
                 "By Saint George, he's gone! That spear wound hath our master sped.",
                 "\\"Your father's gone.\\" \\"Okay, okay, the Gaffer's kicked off. What happened?\\"",
@@ -900,19 +1240,34 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, cricket) To be lost or out:",
+              "attributes": [
+                {
+                  "name": "intransitive, cricket",
+                  "value": null,
+                },
+              ],
+              "description": "To be lost or out:",
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive, cricket, of a wicket) To be lost.",
+                  "attributes": [
+                    {
+                      "name": "intransitive, cricket, of a wicket",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be lost.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive, cricket, of a batsman) To be out.",
+                  "attributes": [
+                    {
+                      "name": "intransitive, cricket, of a batsman",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be out.",
                   "examples": [],
                   "subDefinitions": [],
                 },
@@ -924,8 +1279,13 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To collapse or give way, to break apart.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To collapse or give way, to break apart.",
                   "examples": [
                     "I wonder if I hopped up and down, would the bridge go?",
                     "Sober-eyed commentators safe in their television studios interviewed engineers about the chances that the rest of the dam could go.",
@@ -934,36 +1294,61 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To break down or decay.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To break down or decay.",
                   "examples": [],
                   "subDefinitions": [],
                 },
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To be sold.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To be sold.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To be discarded or disposed of.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To be discarded or disposed of.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To be given, especially to be assigned or allotted.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To be given, especially to be assigned or allotted.",
               "examples": [
                 "If my money goes to education, I want a report card.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, intransitive) To survive or get by; to last or persist for a stated length of time.",
+              "attributes": [
+                {
+                  "name": "transitive, intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To survive or get by; to last or persist for a stated length of time.",
               "examples": [
                 "Against the Big Green, Princeton went the entire first and third quarters without gaining a first down, [...]",
                 "England have now gone four games without a win at Wembley, their longest sequence without a victory in 30 years, and still have much work to do to reach Euro 2012 as they prepare for a testing trip to face Bulgaria in Sofia in September.",
@@ -972,8 +1357,13 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, sports) To have a certain record.",
+              "attributes": [
+                {
+                  "name": "transitive, sports",
+                  "value": null,
+                },
+              ],
+              "description": "To have a certain record.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -983,22 +1373,37 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To have (final) authority; to be authoritative.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To have (final) authority; to be authoritative.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To be accepted.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be accepted.",
                   "examples": [
                     "[...] every of them, being gold, whole and weight, shall go and be current in payment throughout this his realm for the sum that they were coined for.",
                   ],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To be valid.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be valid.",
                   "examples": [
                     "[To job interviews, wear] muted colors. No pink or paisley (that goes for you too, guys!) [...]",
                   ],
@@ -1012,20 +1417,35 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(transitive, slang) To say (something, aloud or to oneself). (Often used in present tense.)",
+                  "attributes": [
+                    {
+                      "name": "transitive, slang",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To say (something, aloud or to oneself). (Often used in present tense.)",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(transitive) To make the (specified) sound.",
+                  "attributes": [
+                    {
+                      "name": "transitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To make the (specified) sound.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To sound; to make a noise.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To sound; to make a noise.",
                   "examples": [
                     "At 4pm, the phone went. It was The Sun: 'We hear your daughter's been expelled for cheating at her school exams...'She'd made a remark to a friend at the end of the German exam and had been pulled up for talking.As they left the exam room, she muttered that the teacher was a 'twat'. He heard and flipped—a pretty stupid thing to do, knowing the kids were tired and tense after exams. Instead of dropping it, the teacher complained to the Head and Deb was carpeted.",
                   ],
@@ -1040,8 +1460,13 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To resort (to).",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To resort (to).",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1060,14 +1485,24 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To make an effort, to subject oneself (to something).",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To make an effort, to subject oneself (to something).",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To work (through or over), especially mentally.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To work (through or over), especially mentally.",
                   "examples": [],
                   "subDefinitions": [],
                 },
@@ -1079,34 +1514,59 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive, often followed by a preposition) To fit.",
+                  "attributes": [
+                    {
+                      "name": "intransitive, often followed by a preposition",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To fit.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To be compatible, especially of colors or food and drink.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To be compatible, especially of colors or food and drink.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To belong (somewhere).",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To belong (somewhere).",
                   "examples": [],
                   "subDefinitions": [],
                 },
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To date.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To date.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To (begin to) date or have sex with (a particular race).",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To (begin to) date or have sex with (a particular race).",
               "examples": [
                 "You can date black, you can do white, on a slow night maybe even go for an Asian boy, but most likely you'll go Latino unless the aforementioned guys speak a little Spanish […]",
                 "I felt that was an insult to John Lennon, but I married her anyway. Thinking back, I should have gone Asian.",
@@ -1125,24 +1585,39 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(intransitive) To fight or attack.",
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To fight or attack.",
                   "examples": [
                     "You wanna go, little man?",
                   ],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(transitive, obsolete, US, slang) To fight.",
+                  "attributes": [
+                    {
+                      "name": "transitive, obsolete, US, slang",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To fight.",
                   "examples": [
                     "You've shown me his weak points, and I'll go him whether you stick by me or not.",
                   ],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(transitive, Australian slang) To attack.",
+                  "attributes": [
+                    {
+                      "name": "transitive, Australian slang",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To attack.",
                   "examples": [
                     "As big as me. Strong, too. I was itching to go him, And he had clouted Ernie.",
                     "Then I′m sure I heard him mutter ‘Why don′t you get fucked,’ under his breath. / It was at that moment that I became a true professional. Instead of going him, I announced the next song.",
@@ -1162,44 +1637,74 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To take (a particular part or share); to participate in to the extent of.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To take (a particular part or share); to participate in to the extent of.",
               "examples": [
                 "They were to go equal shares in the booty.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To yield or weigh.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To yield or weigh.",
               "examples": [
                 "This'll go three tons to the acre, or I'll eat my shirt.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, intransitive) To offer, bid or bet an amount; to pay.",
+              "attributes": [
+                {
+                  "name": "transitive, intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To offer, bid or bet an amount; to pay.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, colloquial) To enjoy. (Compare go for.)",
+              "attributes": [
+                {
+                  "name": "transitive, colloquial",
+                  "value": null,
+                },
+              ],
+              "description": "To enjoy. (Compare go for.)",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, colloquial) To urinate or defecate.",
+              "attributes": [
+                {
+                  "name": "intransitive, colloquial",
+                  "value": null,
+                },
+              ],
+              "description": "To urinate or defecate.",
               "examples": [
                 "Clarence was just as surprised to see Richard, and he went—right there in the doorway. I had slept through all this mayhem on the other side of the apartment. By the time I got up, these were all semi-comical memories and the urine had been cleaned up.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(imperative) Expressing encouragement or approval.",
+              "attributes": [
+                {
+                  "name": "imperative",
+                  "value": null,
+                },
+              ],
+              "description": "Expressing encouragement or approval.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1219,8 +1724,13 @@ exports[`parses a page of go 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(uncommon) The act of going.",
+              "attributes": [
+                {
+                  "name": "uncommon",
+                  "value": null,
+                },
+              ],
+              "description": "The act of going.",
               "examples": [
                 "The Apostles were to be the first of a line. They would multiply successors, and the successors would die and their successors after them, but the line would never fail; and the come and go of men would not matter, since it is the one Christ operating through all of them.",
                 "They talk easily together and they hear the come and go of the breeze in the soon to be turning burnt leaves of the high trees.",
@@ -1259,8 +1769,13 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(slang, dated) A circumstance or occurrence; an incident, often unexpected.",
+              "attributes": [
+                {
+                  "name": "slang, dated",
+                  "value": null,
+                },
+              ],
+              "description": "A circumstance or occurrence; an incident, often unexpected.",
               "examples": [
                 "“Well, this is a pretty go, is this here! An uncommon pretty go!",
                 "“Ain't this a rum go? This is a queer sort of dodge for lighting the streets.”",
@@ -1271,24 +1786,39 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(dated) The fashion or mode.",
+              "attributes": [
+                {
+                  "name": "dated",
+                  "value": null,
+                },
+              ],
+              "description": "The fashion or mode.",
               "examples": [
                 "We are blowing each other out of the market with cheapness; but it is all the go, so we must not be behind the age.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(dated) Noisy merriment.",
+              "attributes": [
+                {
+                  "name": "dated",
+                  "value": null,
+                },
+              ],
+              "description": "Noisy merriment.",
               "examples": [
                 "Gemmen (says he), you all well know The joy there is whene'er we meet; It's what I call the primest go, And rightly named, 'tis—'quite a treat,' […]",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(slang, archaic) A glass of spirits; a quantity of spirits.",
+              "attributes": [
+                {
+                  "name": "slang, archaic",
+                  "value": null,
+                },
+              ],
+              "description": "A glass of spirits; a quantity of spirits.",
               "examples": [
                 "When the cloth was removed, Mr. Thomas Potter ordered the waiter to bring in two goes of his best Scotch whiskey, with warm water and sugar, and a couple of his \\"very mildest\\" Havannas,",
                 "“Then, if you value it so highly,” I said, “you can hardly object to stand half a go of brandy for its recovery.”",
@@ -1296,14 +1826,24 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(uncountable) Power of going or doing; energy; vitality; perseverance.",
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "Power of going or doing; energy; vitality; perseverance.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(cribbage) The situation where a player cannot play a card which will not carry the aggregate count above thirty-one.",
+              "attributes": [
+                {
+                  "name": "cribbage",
+                  "value": null,
+                },
+              ],
+              "description": "The situation where a player cannot play a card which will not carry the aggregate count above thirty-one.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1316,8 +1856,13 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete, British slang) A dandy; a fashionable person.",
+              "attributes": [
+                {
+                  "name": "obsolete, British slang",
+                  "value": null,
+                },
+              ],
+              "description": "A dandy; a fashionable person.",
               "examples": [
                 "That TOM, who was the GO among the GOES, in the very centre of fashion in London, should have to encounter the vulgar stare of this village; or, that the dairy-maid should leave off skimming her cream to take a peep at our hero, as he mounted his courser, is not at all surprising: and TOM only smiled at this provincial sort of rudeness.",
                 "He's a go among the goes, is Mr. Kestrel. He's only got to sport a new kind of topper, or tie his crumpler a new way, and every gentry-cove in town does just the same.",
@@ -1336,8 +1881,13 @@ exports[`parses a page of go 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(postpositive, chiefly military and space flight) Working correctly and ready to commence operation; approved and able to be put into action.",
+              "attributes": [
+                {
+                  "name": "postpositive, chiefly military and space flight",
+                  "value": null,
+                },
+              ],
+              "description": "Working correctly and ready to commence operation; approved and able to be put into action.",
               "examples": [
                 "John Glenn reports all systems are go.",
                 "\\"Life support system is go,\\" said the earphone.",
@@ -1364,8 +1914,13 @@ exports[`parses a page of go 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(board games) A strategic board game, originally from China, in which two players (black and white) attempt to control the largest area of the board with their counters.",
+              "attributes": [
+                {
+                  "name": "board games",
+                  "value": null,
+                },
+              ],
+              "description": "A strategic board game, originally from China, in which two players (black and white) attempt to control the largest area of the board with their counters.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1458,8 +2013,13 @@ exports[`parses a page of possess 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive)",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "",
               "examples": [],
               "subDefinitions": [
                 {
@@ -1497,8 +2057,13 @@ exports[`parses a page of possess 1`] = `
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(also reflexive, chiefly literary and poetic) Of a person: to control or dominate (oneself or someone, or one's own or someone's heart, mind, etc.).",
+                  "attributes": [
+                    {
+                      "name": "also reflexive, chiefly literary and poetic",
+                      "value": null,
+                    },
+                  ],
+                  "description": "Of a person: to control or dominate (oneself or someone, or one's own or someone's heart, mind, etc.).",
                   "examples": [
                     "Resolving to possess myself in some quiet if it might be, in a time of so great jealosy, I built by my Brother's permission a study, made a fishpond, an island, and some other solitudes and retirements, at Wotton, which gave the first occasion of improving them to those water-works and gardens which afterwards succeeded them.",
                     "Uneasy persons, who cannot possess their own minds, vent their spleen upon all who depend upon them; […]",
@@ -1518,8 +2083,13 @@ exports[`parses a page of possess 1`] = `
                   ],
                 },
                 {
-                  "attributes": [],
-                  "description": "(archaic)",
+                  "attributes": [
+                    {
+                      "name": "archaic",
+                      "value": null,
+                    },
+                  ],
+                  "description": "",
                   "examples": [],
                   "subDefinitions": [
                     {
@@ -1546,8 +2116,13 @@ exports[`parses a page of possess 1`] = `
                       "subDefinitions": [],
                     },
                     {
-                      "attributes": [],
-                      "description": "(also literary) To obtain or seize (something); to gain, to win.",
+                      "attributes": [
+                        {
+                          "name": "also literary",
+                          "value": null,
+                        },
+                      ],
+                      "description": "To obtain or seize (something); to gain, to win.",
                       "examples": [
                         "[T]hey in ſecret counſell cloſe conſpird, / How to effect ſo hard an enterprize, / And to poſſeſſe the purpoſe they deſird: […]",
                         "[T]here thou maiſt braine him, / Hauing firſt ſeiz'd his bookes: […] Remember / Firſt to poſſeſſe his Bookes; for without them / Hee's but a Sot, as I am; […]",
@@ -1555,8 +2130,13 @@ exports[`parses a page of possess 1`] = `
                       "subDefinitions": [],
                     },
                     {
-                      "attributes": [],
-                      "description": "(also reflexive) Chiefly followed by of or with: to vest ownership of something in (oneself or someone); to bestow upon, to endow.",
+                      "attributes": [
+                        {
+                          "name": "also reflexive",
+                          "value": null,
+                        },
+                      ],
+                      "description": "Chiefly followed by of or with: to vest ownership of something in (oneself or someone); to bestow upon, to endow.",
                       "examples": [
                         "Lvcius Tarquinius (for his exceſſive pride ſurnamed Superbus) after hee had cauſed his owne father in law Seruius Tullius to be cruelly murdred, and contrarie to the Romaine lawes and cuſtomes, not requiring or ſtaying for the peoples ſuffrages, had poſſeſſed himſelfe of the kingdome: […]",
                         "And for theſe great affaires do aske ſome charge, / Tovvards our aſsiſtance vve doe ſeaze to vs: / The Plate, coine, reuenevves, and moueables / VVhereof our Vnckle Gaunt did ſtand poſſeſt.",
@@ -1570,14 +2150,24 @@ exports[`parses a page of possess 1`] = `
                   ],
                 },
                 {
-                  "attributes": [],
-                  "description": "(law) To have control or possession of, but not to own (a chattel or an interest in land).",
+                  "attributes": [
+                    {
+                      "name": "law",
+                      "value": null,
+                    },
+                  ],
+                  "description": "To have control or possession of, but not to own (a chattel or an interest in land).",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(obsolete)",
+                  "attributes": [
+                    {
+                      "name": "obsolete",
+                      "value": null,
+                    },
+                  ],
+                  "description": "",
                   "examples": [],
                   "subDefinitions": [
                     {
@@ -1622,8 +2212,13 @@ exports[`parses a page of possess 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(intransitive)",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "",
               "examples": [],
               "subDefinitions": [
                 {
@@ -1679,8 +2274,13 @@ exports[`parses a page of read 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive or intransitive) To look at and interpret letters or other information that is written.",
+              "attributes": [
+                {
+                  "name": "transitive or intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To look at and interpret letters or other information that is written.",
               "examples": [
                 "During the whole time of his abode in the university he generally spent thirteen hours of the day in study; by which assiduity besides an exact dispatch of the whole course of philosophy, he read over in a manner all classic authors that are extant […]",
                 "She reads Playgirl magazine, goes to a male-strip joint and then complains about sexual harassment on the job.",
@@ -1689,8 +2289,13 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive or intransitive) To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object)",
+              "attributes": [
+                {
+                  "name": "transitive or intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object)",
               "examples": [
                 "In the old days, to my commonplace and unobserving mind, he gave no evidences of genius whatsoever. He never read me any of his manuscripts, […], and therefore my lack of detection of his promise may in some degree be pardoned.",
                 "He read the letter aloud. Sophia listened with the studied air of one for whom, even in these days, a title possessed some surreptitious allurement. […]",
@@ -1698,14 +2303,24 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To read work(s) written by (a named author).",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To read work(s) written by (a named author).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To interpret, or infer a meaning, significance, thought, intention, etc., from.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To interpret, or infer a meaning, significance, thought, intention, etc., from.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1716,64 +2331,109 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(ergative) Of text, etc., to be interpreted or read in a particular way.",
+              "attributes": [
+                {
+                  "name": "ergative",
+                  "value": null,
+                },
+              ],
+              "description": "Of text, etc., to be interpreted or read in a particular way.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
               "examples": [
                 "In Livy, it is nearly certain that for Pylleon we should read Pteleon, as this place is mentioned in connection with Antron.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(informal, usually ironic) Used after a euphemism to introduce the intended, more blunt meaning of a term.",
+              "attributes": [
+                {
+                  "name": "informal, usually ironic",
+                  "value": null,
+                },
+              ],
+              "description": "Used after a euphemism to introduce the intended, more blunt meaning of a term.",
               "examples": [
                 "Eliminate illogical (read: stupid) answer choices.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, telecommunications) To be able to hear what another person is saying over a radio connection.",
+              "attributes": [
+                {
+                  "name": "transitive, telecommunications",
+                  "value": null,
+                },
+              ],
+              "description": "To be able to hear what another person is saying over a radio connection.",
               "examples": [
                 "Hello, HAL. Do you read me, HAL?",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, rail transport) To observe and comprehend (a displayed signal).",
+              "attributes": [
+                {
+                  "name": "transitive, rail transport",
+                  "value": null,
+                },
+              ],
+              "description": "To observe and comprehend (a displayed signal).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, Commonwealth, except Scotland) To make a special study of, as by perusing textbooks.",
+              "attributes": [
+                {
+                  "name": "transitive, Commonwealth, except Scotland",
+                  "value": null,
+                },
+              ],
+              "description": "To make a special study of, as by perusing textbooks.",
               "examples": [
                 "Crabbe wanted him to go to England, to read for a degree there.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(computing, transitive) To fetch data from (a storage medium, etc.).",
+              "attributes": [
+                {
+                  "name": "computing, transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To fetch data from (a storage medium, etc.).",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, LGBT) To recognise (someone) as being transgender.",
+              "attributes": [
+                {
+                  "name": "transitive, LGBT",
+                  "value": null,
+                },
+              ],
+              "description": "To recognise (someone) as being transgender.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(at first especially in the black LGBT community) To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
+              "attributes": [
+                {
+                  "name": "at first especially in the black LGBT community",
+                  "value": null,
+                },
+              ],
+              "description": "To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
               "examples": [
                 "Snapping, we are told, comes from reading, or exposing hidden flaws in a person's life, and out of reading comes shade […]",
                 "CB [a black gay person being quoted]: \\"So, one time I read him and we were standing downstairs at the front desk in the dorm and I read him and there was this little bell […] .\\" In the first example, the interviewee [CB] used snapping to read his white friend in a playful way, […] .",
@@ -1782,30 +2442,50 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(go) To imagine sequences of potential moves and responses without actually placing stones.",
+              "attributes": [
+                {
+                  "name": "go",
+                  "value": null,
+                },
+              ],
+              "description": "To imagine sequences of potential moves and responses without actually placing stones.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete) To think, believe; to consider (that).",
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To think, believe; to consider (that).",
               "examples": [
                 "But now, faire Ladie, comfort to you make, / And read […] / That short reuenge the man may ouertake […]",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete) To advise; to counsel. See rede.",
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To advise; to counsel. See rede.",
               "examples": [
                 "This is the wandring wood, this Errours den,A monster vile, whom God and man does hate:Therefore I read beware.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete) To tell; to declare; to recite.",
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To tell; to declare; to recite.",
               "examples": [
                 "But read how art thou named, and of what kin.",
               ],
@@ -1833,8 +2513,13 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(in combination) Something to be read; a written work.",
+              "attributes": [
+                {
+                  "name": "in combination",
+                  "value": null,
+                },
+              ],
+              "description": "Something to be read; a written work.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -1845,8 +2530,13 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(at first especially in the black LGBT community) An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
+              "attributes": [
+                {
+                  "name": "at first especially in the black LGBT community",
+                  "value": null,
+                },
+              ],
+              "description": "An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
               "examples": [
                 "[As] Corey points out, \\"if you and I are both black queens then we can't call each other black queens because that's not a read. That's a [fact].\\"",
                 "Like most African-American women, Pearlie Mae uses snapping in many of the same ways that black gay men use it: to accentuate a read.",
@@ -1855,8 +2545,13 @@ exports[`parses a page of read 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(biochemistry) The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
+              "attributes": [
+                {
+                  "name": "biochemistry",
+                  "value": null,
+                },
+              ],
+              "description": "The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2011,22 +2706,37 @@ exports[`parses a page of sound 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(mathematics, logic) Having the property of soundness.",
+              "attributes": [
+                {
+                  "name": "mathematics, logic",
+                  "value": null,
+                },
+              ],
+              "description": "Having the property of soundness.",
               "examples": [
                 "With fresh material, taxonomic conclusions are leavened by recognition that the material examined reflects the site it occupied; a herbarium packet gives one only a small fraction of the data desirable for sound conclusions. Herbarium material does not, indeed, allow one to extrapolate safely: what you see is what you get […]",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(Britain, Ireland, slang) Good; acceptable; decent.",
+              "attributes": [
+                {
+                  "name": "Britain, Ireland, slang",
+                  "value": null,
+                },
+              ],
+              "description": "Good; acceptable; decent.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(of sleep) Quiet and deep.",
+              "attributes": [
+                {
+                  "name": "of sleep",
+                  "value": null,
+                },
+              ],
+              "description": "Quiet and deep.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2072,8 +2782,13 @@ exports[`parses a page of sound 1`] = `
           "attributes": [],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(Britain, Ireland, slang) Yes; used to show agreement or understanding, generally without much enthusiasm.",
+              "attributes": [
+                {
+                  "name": "Britain, Ireland, slang",
+                  "value": null,
+                },
+              ],
+              "description": "Yes; used to show agreement or understanding, generally without much enthusiasm.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2116,8 +2831,13 @@ exports[`parses a page of sound 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(music) A distinctive style and sonority of a particular musician, orchestra, &.",
+              "attributes": [
+                {
+                  "name": "music",
+                  "value": null,
+                },
+              ],
+              "description": "A distinctive style and sonority of a particular musician, orchestra, &.",
               "examples": [
                 "He looks like he's got it, maybe. Listen to those kids!There's no maybe about it. That's it, that's the sound.",
               ],
@@ -2138,8 +2858,13 @@ exports[`parses a page of sound 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(phonetics) A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
+              "attributes": [
+                {
+                  "name": "phonetics",
+                  "value": null,
+                },
+              ],
+              "description": "A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2163,50 +2888,85 @@ exports[`parses a page of sound 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(intransitive) To produce a sound.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To produce a sound.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(copulative) To convey an impression by one's sound.",
+              "attributes": [
+                {
+                  "name": "copulative",
+                  "value": null,
+                },
+              ],
+              "description": "To convey an impression by one's sound.",
               "examples": [
                 "How silver-sweet sound lovers' tongues!",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
               "examples": [
                 "For from you ſounded out the worde of the Lord, not in Macedonia & in Achaia onely: but your faith alſo which is towarde God, ſpred abroade in all quarters, that we nede not to ſpeake any thing.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, obsolete) To resound.",
+              "attributes": [
+                {
+                  "name": "intransitive, obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To resound.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive, law, often with in) To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
+              "attributes": [
+                {
+                  "name": "intransitive, law, often with in",
+                  "value": null,
+                },
+              ],
+              "description": "To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
               "examples": [
                 "[…] there can be no doubt that claims brought pursuant to § 1983 sound in tort.",
               ],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive) To cause to produce a sound.",
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To cause to produce a sound.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(transitive, phonetics, of a vowel or consonant) To pronounce.",
+              "attributes": [
+                {
+                  "name": "transitive, phonetics, of a vowel or consonant",
+                  "value": null,
+                },
+              ],
+              "description": "To pronounce.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2228,8 +2988,13 @@ exports[`parses a page of sound 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(geography) A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
+              "attributes": [
+                {
+                  "name": "geography",
+                  "value": null,
+                },
+              ],
+              "description": "A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2265,8 +3030,13 @@ exports[`parses a page of sound 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(intransitive) Dive downwards, used of a whale.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "Dive downwards, used of a whale.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2288,8 +3058,13 @@ exports[`parses a page of sound 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(medicine) To examine with the instrument called a sound or sonde, or by auscultation or percussion.",
+              "attributes": [
+                {
+                  "name": "medicine",
+                  "value": null,
+                },
+              ],
+              "description": "To examine with the instrument called a sound or sonde, or by auscultation or percussion.",
               "examples": [],
               "subDefinitions": [],
             },
@@ -2360,14 +3135,24 @@ exports[`parses a page of synapse 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(intransitive) To form a synapse.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To form a synapse.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(intransitive) To undergo synapsis.",
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To undergo synapsis.",
               "examples": [],
               "subDefinitions": [],
             },

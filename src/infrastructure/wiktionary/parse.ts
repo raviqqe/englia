@@ -194,7 +194,12 @@ export const attribute = (): Parser<ChildNode, IAttribute> =>
 
 const attributeName = (): Parser<ChildNode, string> =>
   map(
-    token((node: ChildNode) => hasTag(node, "i")),
+    token(
+      (node: ChildNode) =>
+        hasTag(node, "i") ||
+        (isElement(node) &&
+          domutils.getAttributeValue(node, "class") === "ib-content")
+    ),
     (name) => normalizeText(domutils.textContent(name))
   );
 
@@ -276,12 +281,13 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
     ),
     map(
       sequence(
+        many(blank()),
         option(attributes()),
         description(),
         option(examples()),
         lazy(() => option(definitions()))
       ),
-      ([attributes, description, examples, subDefinitions]) => ({
+      ([, attributes, description, examples, subDefinitions]) => ({
         attributes: attributes ?? [],
         description,
         examples: examples ?? [],
@@ -351,6 +357,8 @@ const leftParenthesis = () => text("(");
 const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
+
+const blank = () => text("");
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);

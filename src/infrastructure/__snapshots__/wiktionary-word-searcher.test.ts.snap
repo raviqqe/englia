@@ -54,14 +54,24 @@ exports[`searches a word 1`] = `
               ],
               "subDefinitions": [
                 {
-                  "attributes": [],
-                  "description": "(baseball, slang, obsolete) The ball in baseball.",
+                  "attributes": [
+                    {
+                      "name": "baseball, slang, obsolete",
+                      "value": null,
+                    },
+                  ],
+                  "description": "The ball in baseball.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
-                  "attributes": [],
-                  "description": "(informal) When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
+                  "attributes": [
+                    {
+                      "name": "informal",
+                      "value": null,
+                    },
+                  ],
+                  "description": "When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
                   "examples": [],
                   "subDefinitions": [],
                 },
@@ -80,8 +90,13 @@ exports[`searches a word 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
+              "attributes": [
+                {
+                  "name": "Christianity",
+                  "value": null,
+                },
+              ],
+              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
               "examples": [
                 "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
                 "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
@@ -107,14 +122,24 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
+              "attributes": [
+                {
+                  "name": "in the plural, Cockney rhyming slang",
+                  "value": null,
+                },
+              ],
+              "description": "Short for apples and pears, slang for stairs.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
+              "attributes": [
+                {
+                  "name": "derogatory, ethnic slur",
+                  "value": null,
+                },
+              ],
+              "description": "A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
               "examples": [
                 "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
                 "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
@@ -122,14 +147,24 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(ice hockey, slang) An assist.",
+              "attributes": [
+                {
+                  "name": "ice hockey, slang",
+                  "value": null,
+                },
+              ],
+              "description": "An assist.",
               "examples": [],
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(slang) A CB radio enthusiast.",
+              "attributes": [
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A CB radio enthusiast.",
               "examples": [
                 "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
               ],
@@ -155,8 +190,13 @@ exports[`searches a word 1`] = `
           ],
           "definitions": [
             {
-              "attributes": [],
-              "description": "(transitive, intransitive) To make or become apple-like.",
+              "attributes": [
+                {
+                  "name": "transitive, intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To make or become apple-like.",
               "examples": [
                 "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
                 "He glanced at me, his cheeks appled in the impish grin I was learning to recognise as the clever under-side of his broad and gentle smile.",
@@ -166,8 +206,13 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "(obsolete) To form buds, bulbs, or fruit.",
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "To form buds, bulbs, or fruit.",
               "examples": [
                 "Either they floure, or they apple or els be ready to bring forth fruit.",
                 "You may now sow upon moderate hot-beds, a few of the small Salad feeds, such as White Mustard, Rape, Cresses, and Cabbage Lettuces, and you may also sow upon other hot-beds, not to be drawn until they are pretty large and well appled, Radishes and Turnips, observing to sow them very thin, that the plants may have room to swell and grow;",
