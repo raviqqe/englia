@@ -32,9 +32,16 @@ export class FirestoreCache<T extends object> implements ICache<T> {
   }
 
   public async set(id: string, data: T): Promise<void> {
-    await this.firestore
-      .doc(join(this.collectionPath, this.convertId(id)))
-      .set({ ...data, [versionField]: this.version });
+    const document = this.firestore.doc(
+      join(this.collectionPath, this.convertId(id))
+    );
+    const version = (await document.get()).data()?.[versionField];
+
+    if (version > this.version) {
+      return;
+    }
+
+    await document.set({ ...data, [versionField]: this.version });
   }
 
   private convertId(id: string): string {
