@@ -17,6 +17,7 @@ $border-color: lightgray;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
+$dangerous-text-color: $dangerous-color;
 $interactive-text-color: $primary-color;
 $inverted-text-color: white;
 
@@ -32,8 +33,6 @@ $phone-width: 500px; // > iPhone 13
 $tablet-width: 810px; // iPad
 
 @mixin common-theme {
-  --dangerous-text-color: var(--dangerous-color);
-
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
 
@@ -78,6 +77,7 @@ $tablet-width: 810px; // iPad
 
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
+  --dangerous-text-color: #{$dangerous-text-color};
   --interactive-text-color: #{$interactive-text-color};
   --inverted-text-color: #{$inverted-text-color};
 
@@ -99,6 +99,7 @@ $tablet-width: 810px; // iPad
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
+  --dangerous-text-color: #{dark-mode-color($dangerous-text-color)};
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
 
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};

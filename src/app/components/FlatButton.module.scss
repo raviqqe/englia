@@ -9,10 +9,15 @@
   background: transparent;
   font-size: inherit;
   color: var(--primary-text-color);
+  white-space: nowrap;
 }
 
 .secondary {
   color: var(--secondary-text-color);
+}
+
+.dangerous {
+  color: var(--dangerous-text-color);
 }
 
 .icon {

@@ -6,7 +6,7 @@ const classes = classNames.bind(styles);
 
 interface IProps {
   icon?: ReactNode;
-  theme?: "primary" | "secondary";
+  theme?: "primary" | "secondary" | "dangerous";
   children: ReactNode;
   onClick: () => void;
 }

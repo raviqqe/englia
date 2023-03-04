@@ -1,0 +1,8 @@
+.container {
+  composes: container from "./WordPill.module.scss";
+  text-decoration: none;
+
+  &:visited {
+    color: var(--text-color);
+  }
+}

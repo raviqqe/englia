@@ -22,7 +22,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Word Lists{list ? breadcrumbSeparator + list.name : null}</Title>
-      {list ? <WordList list={list} onChange={retry} /> : <Loading />}
+      {list ? <WordList list={list} onRename={retry} /> : <Loading />}
     </main>
   );
 };
