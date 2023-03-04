@@ -21,14 +21,7 @@ exports[`renders an attribute with a value 1`] = `
 </span>
 `;
 
-exports[`renders no attribute 1`] = `
-<span
-  class="_container_7e263a"
->
-  (
-  )
-</span>
-`;
+exports[`renders no attribute 1`] = `null`;
 
 exports[`renders two attributes 1`] = `
 <span

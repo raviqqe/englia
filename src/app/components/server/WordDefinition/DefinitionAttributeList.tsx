@@ -8,16 +8,17 @@ interface IProps {
 
 export const DefinitionAttributeList = ({
   attributes,
-}: IProps): JSX.Element => (
-  <span className={styles.container}>
-    (
-    {attributes.map((attribute, index) => (
-      <Fragment key={attribute.name}>
-        {attribute.name}
-        {attribute.value && ": " + attribute.value}
-        {index < attributes.length - 1 && ", "}
-      </Fragment>
-    ))}
-    )
-  </span>
-);
+}: IProps): JSX.Element | null =>
+  attributes.length > 0 ? (
+    <span className={styles.container}>
+      (
+      {attributes.map((attribute, index) => (
+        <Fragment key={attribute.name}>
+          {attribute.name}
+          {attribute.value && ": " + attribute.value}
+          {index < attributes.length - 1 && ", "}
+        </Fragment>
+      ))}
+      )
+    </span>
+  ) : null;
