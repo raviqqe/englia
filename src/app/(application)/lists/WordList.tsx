@@ -26,7 +26,7 @@ interface IProps {
   onRename?: () => void;
 }
 
-export const WordList = ({ list, onRename: onChange }: IProps): JSX.Element => {
+export const WordList = ({ list, onRename }: IProps): JSX.Element => {
   const application = useApplication();
   const [iterable, retry] = useMemoRetry(
     () => application?.wordListRepository.listWords(list.id),
@@ -64,7 +64,7 @@ export const WordList = ({ list, onRename: onChange }: IProps): JSX.Element => {
                     name,
                   });
                   setMenuOpen(false);
-                  onChange?.();
+                  onRename?.();
                 }}
               >
                 Rename
