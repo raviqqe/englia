@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders an attribute 1`] = `
+<p
+  class="_container_15abca"
+>
+  <i>
+    foo
+  </i>
+</p>
+`;
+
+exports[`renders an attribute with a value 1`] = `
+<p
+  class="_container_15abca"
+>
+  <i>
+    foo
+  </i>
+   
+  <span
+    class="_attributeValue_15abca"
+  >
+    bar
+  </span>
+</p>
+`;
+
+exports[`renders no attribute 1`] = `null`;
+
+exports[`renders two attributes 1`] = `
+<p
+  class="_container_15abca"
+>
+  <i>
+    foo
+  </i>
+  , 
+  <i>
+    bar
+  </i>
+</p>
+`;
