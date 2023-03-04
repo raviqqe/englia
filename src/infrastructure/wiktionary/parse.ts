@@ -268,8 +268,8 @@ const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
     many(definition())
   );
 
-const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
-  return inner(
+const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
+  inner(
     skipTo(
       element((element) => hasTag(element, "li") && element.children.length > 0)
     ),
@@ -280,20 +280,17 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> => {
         option(examples()),
         option(definitions())
       ),
-      ([attributes, description, examples, subDefinitions]) => {
-        return {
-          attributes: attributes ?? [],
-          description,
-          examples: examples ?? [],
-          subDefinitions: subDefinitions ?? [],
-        };
-      }
+      ([attributes, description, examples, subDefinitions]) => ({
+        attributes: attributes ?? [],
+        description,
+        examples: examples ?? [],
+        subDefinitions: subDefinitions ?? [],
+      })
     )
   );
-};
 
 const description = (): Parser<ChildNode, string> =>
-  map(many(token((node) => hasAnyTag(node, ["dl", "ol", "ul"]))), (nodes) =>
+  map(many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))), (nodes) =>
     normalizeText(
       removeAnnotations(
         nodes.map((node) => domutils.textContent(node)).join("")
