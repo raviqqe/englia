@@ -57,6 +57,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                   const name = window.prompt("List name?");
 
                   if (!name) {
+                    setMenuOpen(false);
                     return;
                   }
 
@@ -85,6 +86,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                     !application ||
                     !window.confirm("Are you sure to delete this list?")
                   ) {
+                    setMenuOpen(false);
                     return;
                   }
 
