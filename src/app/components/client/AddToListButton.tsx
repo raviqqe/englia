@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleButton } from "../CircleButton";
-import { AddIcon } from "../icons";
+import { StarIcon } from "../icons";
 import { useLinkClick, useSettings } from "@/app/hooks";
 
 interface IProps {
@@ -14,7 +14,7 @@ export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
 
   return signedIn ? (
     <CircleButton label="Add to lists" onClick={onClick}>
-      <AddIcon />
+      <StarIcon />
     </CircleButton>
   ) : null;
 };
