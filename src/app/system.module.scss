@@ -163,27 +163,3 @@ $tablet-width: 810px; // iPad
     display: none;
   }
 }
-
-.innerScrollShadow {
-  position: relative;
-
-  &::after {
-    --shadow-size: 0.6rem;
-    --shadow-color: var(--card-background-color);
-
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    // TODO Can we modify this for shadows to start from full opacity?
-    box-shadow: inset 0 calc(2 * var(--shadow-size)) var(--shadow-size)
-        calc(0px - var(--shadow-size)) var(--shadow-color),
-      inset 0 calc(-2 * var(--shadow-size)) var(--shadow-size)
-        calc(0px - var(--shadow-size)) var(--shadow-color);
-    z-index: 1;
-    pointer-events: none;
-  }
-}

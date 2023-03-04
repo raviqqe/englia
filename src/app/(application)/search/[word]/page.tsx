@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { type Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
@@ -25,7 +26,9 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <SearchBar basePath="/search" />
+      <div className={classNames(styles.searchBar, styles.top)}>
+        <SearchBar basePath="/search" />
+      </div>
       {word ? (
         <Suspense
           fallback={
@@ -44,6 +47,9 @@ export default ({ params: { word } }: IProps): JSX.Element => {
           <SearchPromotion />
         </div>
       )}
+      <div className={classNames(styles.searchBar, styles.bottom)}>
+        <SearchBar basePath="/search" />
+      </div>
     </main>
   );
 };

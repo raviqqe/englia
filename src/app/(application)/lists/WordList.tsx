@@ -28,7 +28,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const application = useApplication();
   const iterable = useMemo(
     () => application?.wordListRepository.listWords(list.id),
-    [application]
+    [application, list.id]
   );
   const { value: words, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({

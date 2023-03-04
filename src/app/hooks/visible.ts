@@ -14,7 +14,7 @@ export const useVisible = (
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(visible || !!intersection?.isIntersecting);
+    setVisible((visible) => visible || !!intersection?.isIntersecting);
   }, [intersection?.isIntersecting]);
 
   return { ref, visible };
