@@ -1,4 +1,4 @@
-import styles from "./WordAttributeList.module.scss";
+import styles from "./DefinitionAttributeList.module.scss";
 import { type IAttribute } from "@/domain";
 
 interface IProps {
