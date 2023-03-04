@@ -1,6 +1,6 @@
-import { WordAttributeList } from "./WordAttributeList";
 import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
+import { WordAttributeList } from "./WordAttributeList";
 import { type IPartOfSpeech } from "@/domain";
 
 interface IProps {
