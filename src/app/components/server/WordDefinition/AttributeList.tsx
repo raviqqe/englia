@@ -1,17 +1,12 @@
-import classNames from "classnames";
 import styles from "./AttributeList.module.scss";
 import { type IAttribute } from "@/domain";
 
 interface IProps {
   attributes: IAttribute[];
-  className?: string;
 }
 
-export const AttributeList = ({
-  attributes,
-  className,
-}: IProps): JSX.Element | null => (
-  <span className={classNames(styles.container, className)}>
+export const AttributeList = ({ attributes }: IProps): JSX.Element | null => (
+  <span className={styles.container}>
     {attributes.map((attribute, index) => (
       <span key={attribute.name}>
         <i>{attribute.name}</i>
