@@ -9,6 +9,7 @@ export const DefinitionAttributeList = ({
   attributes,
 }: IProps): JSX.Element => (
   <span className={styles.container}>
+    (
     {attributes.map((attribute, index) => (
       <span key={attribute.name}>
         {attribute.name}
@@ -16,5 +17,6 @@ export const DefinitionAttributeList = ({
         {index < attributes.length - 1 && ", "}
       </span>
     ))}
+    )
   </span>
 );

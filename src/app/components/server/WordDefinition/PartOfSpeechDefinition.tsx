@@ -25,9 +25,7 @@ export const PartOfSpeechDefinition = ({
       <div>
         {attributes.length > 0 && (
           <>
-            <span className={styles.attributes}>
-              (<DefinitionAttributeList attributes={attributes} />)
-            </span>{" "}
+            <DefinitionAttributeList attributes={attributes} />{" "}
           </>
         )}
         {description}
