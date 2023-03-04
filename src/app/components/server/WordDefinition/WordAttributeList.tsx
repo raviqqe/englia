@@ -5,7 +5,7 @@ interface IProps {
   attributes: IAttribute[];
 }
 
-export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null => (
+export const WordAttributeList = ({ attributes }: IProps): JSX.Element => (
   <span className={styles.container}>
     {attributes.map((attribute, index) => (
       <span key={attribute.name}>
@@ -16,7 +16,7 @@ export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null =>
             <span className={styles.attributeValue}>{attribute.value}</span>
           </>
         )}
-        {index !== attributes.length - 1 ? ", " : null}
+        {index < attributes.length - 1 && ", "}
       </span>
     ))}
   </span>

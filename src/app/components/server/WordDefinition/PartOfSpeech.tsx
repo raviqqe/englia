@@ -13,9 +13,11 @@ export const PartOfSpeech = ({
   <div className={styles.container}>
     <div className={styles.titleContainer}>
       <h2 className={styles.title}>{partOfSpeech}</h2>
-      <p className={styles.attributes}>
-        <WordAttributeList attributes={attributes} />
-      </p>
+      {attributes.length > 0 && (
+        <p className={styles.attributes}>
+          <WordAttributeList attributes={attributes} />
+        </p>
+      )}
     </div>
     <PartOfSpeechDefinitionList definitions={definitions} />
   </div>

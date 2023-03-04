@@ -2,12 +2,12 @@
 
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
-import { WordAttributeList } from "./WordAttributeList";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 // eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { type IPartOfSpeechDefinition } from "@/domain";
+import { DefinitionAttributeList } from "./DefinitionAttributeList";
 
 const classes = classNames.bind(styles);
 
@@ -26,7 +26,7 @@ export const PartOfSpeechDefinition = ({
         {attributes.length > 0 && (
           <>
             <span className={styles.attributes}>
-              (<WordAttributeList attributes={attributes} />)
+              (<DefinitionAttributeList attributes={attributes} />)
             </span>{" "}
           </>
         )}
