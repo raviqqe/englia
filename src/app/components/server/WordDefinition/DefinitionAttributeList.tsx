@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import styles from "./DefinitionAttributeList.module.scss";
 import { type IAttribute } from "@/domain";
 
@@ -11,11 +12,11 @@ export const DefinitionAttributeList = ({
   <span className={styles.container}>
     (
     {attributes.map((attribute, index) => (
-      <span key={attribute.name}>
+      <Fragment key={attribute.name}>
         {attribute.name}
         {attribute.value && ": " + attribute.value}
         {index < attributes.length - 1 && ", "}
-      </span>
+      </Fragment>
     ))}
     )
   </span>
