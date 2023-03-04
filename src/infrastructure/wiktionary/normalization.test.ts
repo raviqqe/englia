@@ -2,7 +2,9 @@ import { expect, it } from "vitest";
 import { removeAnnotations } from "./normalization";
 
 for (const [input, output] of [
-  ["[123]", ""] as const,
+  ["[1]", ""] as const,
+  ["[12]", ""],
+  ["[123]", ""],
   ["[foo 123 baz]", ""],
   ["[from foo]", ""],
   ["[see foo]", ""],
@@ -24,6 +26,7 @@ for (const punctuation of [",", "."]) {
 }
 
 for (const sentence of [
+  "[]",
   "[bar]",
   "[bar baz]",
   "[bar 12]",
