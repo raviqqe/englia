@@ -4,3 +4,7 @@
   gap: 0.5rem;
   padding-left: 2rem;
 }
+
+.definition::marker {
+  color: var(--secondary-text-color);
+}
