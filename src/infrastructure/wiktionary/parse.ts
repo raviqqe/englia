@@ -278,7 +278,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
         option(attributes()),
         description(),
         option(examples()),
-        option(definitions())
+        lazy(() => option(definitions()))
       ),
       ([attributes, description, examples, subDefinitions]) => ({
         attributes: attributes ?? [],

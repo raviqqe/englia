@@ -14,6 +14,7 @@ exports[`searches a word 1`] = `
           ],
           "definitions": [
             {
+              "attributes": [],
               "description": "A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates.",
               "examples": [
                 "I prayed pieres to pulle adown an apple.",
@@ -23,6 +24,7 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "Any fruit or vegetable, or any other thing produced by a plant such as a gall or cone, especially if produced by a tree and similar to the fruit of Malus domestica; also (with qualifying words) used to form the names of specific fruits such as custard apple, rose apple, thorn apple etc.",
               "examples": [
                 "Venemous apples wherwith they poyson theyr arrows.",
@@ -40,6 +42,7 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "Something which resembles the fruit of Malus domestica, such as a globe, ball, or breast.",
               "examples": [
                 "[…] shrugging up her Shoulders, to shew the tempting Apples of her white Breasts, Then suddainly lets them sink again, to hide them, blushing, as if this had been done by chance.",
@@ -51,16 +54,19 @@ exports[`searches a word 1`] = `
               ],
               "subDefinitions": [
                 {
+                  "attributes": [],
                   "description": "(baseball, slang, obsolete) The ball in baseball.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
+                  "attributes": [],
                   "description": "(informal) When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
                   "examples": [],
                   "subDefinitions": [],
                 },
                 {
+                  "attributes": [],
                   "description": "The Adam's apple.",
                   "examples": [
                     "The sweat of fear and exertion was streaming down his face and chest, and his breath came in short, tearing, hard-drawn gasps and gulps, while the apple in his throat leaped up and down ceaselessly […]",
@@ -74,6 +80,7 @@ exports[`searches a word 1`] = `
               ],
             },
             {
+              "attributes": [],
               "description": "(Christianity) The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
               "examples": [
                 "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
@@ -83,6 +90,7 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "A tree of the genus Malus, especially one cultivated for its edible fruit; the apple tree.",
               "examples": [
                 "If the grafted portion of an Apple or other tree were examined after one hundred years, the old cut surfaces would still be present, for mature or ripened wood, being dead, never unites.",
@@ -93,16 +101,19 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "The wood of the apple tree.",
               "examples": [],
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "(in the plural, Cockney rhyming slang) Short for apples and pears, slang for stairs.",
               "examples": [],
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "(derogatory, ethnic slur) A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
               "examples": [
                 "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
@@ -111,11 +122,13 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "(ice hockey, slang) An assist.",
               "examples": [],
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "(slang) A CB radio enthusiast.",
               "examples": [
                 "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
@@ -142,6 +155,7 @@ exports[`searches a word 1`] = `
           ],
           "definitions": [
             {
+              "attributes": [],
               "description": "(transitive, intransitive) To make or become apple-like.",
               "examples": [
                 "One might say they have to be appled-up; varieties are selected for marketing which have the most apple-like qualities.",
@@ -152,6 +166,7 @@ exports[`searches a word 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
               "description": "(obsolete) To form buds, bulbs, or fruit.",
               "examples": [
                 "Either they floure, or they apple or els be ready to bring forth fruit.",
