@@ -92,6 +92,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                   setMenuOpen(false);
                   router.push("/lists");
                 }}
+                theme="dangerous"
               >
                 Delete list
               </FlatButton>
