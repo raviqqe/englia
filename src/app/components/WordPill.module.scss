@@ -4,10 +4,12 @@
   display: flex;
   align-items: center;
   gap: 0.4em;
+  flex-shrink: 0;
   padding: 0.5rem 1rem;
   box-shadow: var(--small-box-shadow);
   border: var(--border);
   border-radius: 1.5rem;
+  font-size: inherit;
   color: var(--text-color);
   background: var(--card-background-color);
 }
