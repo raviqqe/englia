@@ -7,6 +7,7 @@ import styles from "./PartOfSpeechDefinition.module.scss";
 // eslint-disable-next-line import/no-cycle
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { type IPartOfSpeechDefinition } from "@/domain";
+import { AttributeList } from "./AttributeList";
 
 const classes = classNames.bind(styles);
 
@@ -15,16 +16,26 @@ interface IProps {
 }
 
 export const PartOfSpeechDefinition = ({
-  definition: { description, examples, subDefinitions },
+  definition: { attributes, description, examples, subDefinitions },
 }: IProps): JSX.Element => {
   const [examplesVisible, toggle] = useToggle(false);
 
   return (
     <div className={styles.container}>
       <div>
-        {description}{" "}
+        {attributes.length > 0 && (
+          <>
+            <span className={styles.attributes}>
+              (<AttributeList attributes={attributes} />)
+            </span>{" "}
+          </>
+        )}
+        {description}
         {examples.length > 0 && (
-          <ExamplesButton on={examplesVisible} onClick={toggle} />
+          <>
+            {" "}
+            <ExamplesButton on={examplesVisible} onClick={toggle} />
+          </>
         )}
       </div>
       {examples.length > 0 && (
