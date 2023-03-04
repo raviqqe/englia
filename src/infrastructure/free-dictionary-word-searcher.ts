@@ -44,6 +44,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
         partsOfSpeech: definition.meanings.map((meaning) => ({
           attributes: [],
           definitions: meaning.definitions.map((definition) => ({
+            attributes: [],
             description: definition.definition,
             examples: [],
             subDefinitions: [],

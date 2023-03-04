@@ -11,9 +11,11 @@ export const PartOfSpeech = ({
   partOfSpeech: { attributes, partOfSpeech, definitions },
 }: IProps): JSX.Element => (
   <div className={styles.container}>
-    <div>
+    <div className={styles.titleContainer}>
       <h2 className={styles.title}>{partOfSpeech}</h2>
-      <AttributeList attributes={attributes} />
+      <p className={styles.attributes}>
+        <AttributeList attributes={attributes} />
+      </p>
     </div>
     <PartOfSpeechDefinitionList definitions={definitions} />
   </div>
