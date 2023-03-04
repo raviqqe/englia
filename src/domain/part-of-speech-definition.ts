@@ -1,4 +1,4 @@
-import { IAttribute } from "./attribute";
+import { type IAttribute } from "./attribute";
 
 export interface IPartOfSpeechDefinition {
   attributes: IAttribute[];
