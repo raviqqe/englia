@@ -23,10 +23,10 @@ import { type IWordList } from "@/domain";
 
 interface IProps {
   list: IWordList;
-  onChange?: () => void;
+  onRename?: () => void;
 }
 
-export const WordList = ({ list, onChange }: IProps): JSX.Element => {
+export const WordList = ({ list, onRename: onChange }: IProps): JSX.Element => {
   const application = useApplication();
   const [iterable, retry] = useMemoRetry(
     () => application?.wordListRepository.listWords(list.id),
