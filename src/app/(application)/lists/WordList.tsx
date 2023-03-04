@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./WordList.module.scss";
@@ -18,7 +18,7 @@ import {
   WordPillSet,
 } from "@/app/components";
 import { WordPill } from "@/app/components/WordPill";
-import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { useApplication, useAsyncIterable, useMemoRetry } from "@/app/hooks";
 import { type IWordList } from "@/domain";
 
 interface IProps {
@@ -28,7 +28,7 @@ interface IProps {
 
 export const WordList = ({ list, onChange }: IProps): JSX.Element => {
   const application = useApplication();
-  const iterable = useMemo(
+  const [iterable, retry] = useMemoRetry(
     () => application?.wordListRepository.listWords(list.id),
     [application, list.id]
   );
@@ -118,6 +118,7 @@ export const WordList = ({ list, onChange }: IProps): JSX.Element => {
                     list.id,
                     word
                   );
+                  retry();
                 }}
                 word={word}
               />
