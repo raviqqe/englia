@@ -184,9 +184,10 @@ export const attribute = (): Parser<ChildNode, IAttribute> =>
       name,
       value:
         normalizeText(
-          normalizeText(
-            values.map((value) => domutils.textContent(value)).join("")
-          ).replace(/[(),]*$/, "")
+          normalizeText(values.map(domutils.textContent).join("")).replace(
+            /[(),]*$/,
+            ""
+          )
         ) || null,
     })
   );
@@ -291,11 +292,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
 
 const description = (): Parser<ChildNode, string> =>
   map(many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))), (nodes) =>
-    normalizeText(
-      removeAnnotations(
-        nodes.map((node) => domutils.textContent(node)).join("")
-      )
-    )
+    normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")))
   );
 
 const examples = (): Parser<ChildNode, string[]> =>
