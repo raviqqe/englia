@@ -6,7 +6,7 @@ interface IProps {
 }
 
 export const AttributeList = ({ attributes }: IProps): JSX.Element | null => (
-  <p className={styles.container}>
+  <span className={styles.container}>
     {attributes.map((attribute, index) => (
       <span key={attribute.name}>
         <i>{attribute.name}</i>
@@ -19,5 +19,5 @@ export const AttributeList = ({ attributes }: IProps): JSX.Element | null => (
         {index !== attributes.length - 1 ? ", " : null}
       </span>
     ))}
-  </p>
+  </span>
 );

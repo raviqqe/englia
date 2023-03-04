@@ -4,7 +4,18 @@
   gap: 1rem;
 }
 
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .title {
   font-size: 1.5rem;
+  margin: 0;
+}
+
+.attributes {
+  font-size: var(--small-font-size);
   margin: 0;
 }
