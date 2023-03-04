@@ -56,7 +56,15 @@ exports[`parses a page of apple 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "baseball, slang, obsolete",
+                      "name": "baseball",
+                      "value": null,
+                    },
+                    {
+                      "name": "slang",
+                      "value": null,
+                    },
+                    {
+                      "name": "obsolete",
                       "value": null,
                     },
                   ],
@@ -124,7 +132,11 @@ exports[`parses a page of apple 1`] = `
             {
               "attributes": [
                 {
-                  "name": "in the plural, Cockney rhyming slang",
+                  "name": "in the plural",
+                  "value": null,
+                },
+                {
+                  "name": "Cockney rhyming slang",
                   "value": null,
                 },
               ],
@@ -135,7 +147,11 @@ exports[`parses a page of apple 1`] = `
             {
               "attributes": [
                 {
-                  "name": "derogatory, ethnic slur",
+                  "name": "derogatory",
+                  "value": null,
+                },
+                {
+                  "name": "ethnic slur",
                   "value": null,
                 },
               ],
@@ -149,7 +165,11 @@ exports[`parses a page of apple 1`] = `
             {
               "attributes": [
                 {
-                  "name": "ice hockey, slang",
+                  "name": "ice hockey",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
                   "value": null,
                 },
               ],
@@ -192,7 +212,11 @@ exports[`parses a page of apple 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, intransitive",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "intransitive",
                   "value": null,
                 },
               ],
@@ -285,7 +309,11 @@ exports[`parses a page of email 1`] = `
             {
               "attributes": [
                 {
-                  "name": "countable, informal",
+                  "name": "countable",
+                  "value": null,
+                },
+                {
+                  "name": "informal",
                   "value": null,
                 },
               ],
@@ -326,7 +354,11 @@ exports[`parses a page of email 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, ditransitive",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "ditransitive",
                   "value": null,
                 },
               ],
@@ -365,7 +397,11 @@ exports[`parses a page of email 1`] = `
             {
               "attributes": [
                 {
-                  "name": "obsolete, rare",
+                  "name": "obsolete",
+                  "value": null,
+                },
+                {
+                  "name": "rare",
                   "value": null,
                 },
               ],
@@ -445,7 +481,15 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "uncountable, alchemy, philosophy",
+                  "name": "uncountable",
+                  "value": null,
+                },
+                {
+                  "name": "alchemy",
+                  "value": null,
+                },
+                {
+                  "name": "philosophy",
                   "value": null,
                 },
               ],
@@ -456,7 +500,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "countable, Britain",
+                  "name": "countable",
+                  "value": null,
+                },
+                {
+                  "name": "Britain",
                   "value": null,
                 },
               ],
@@ -623,7 +671,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, by extension",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "by extension",
                   "value": null,
                 },
               ],
@@ -670,7 +722,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, mining",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "mining",
                   "value": null,
                 },
               ],
@@ -683,7 +739,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, sports",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "sports",
                   "value": null,
                 },
               ],
@@ -696,7 +756,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, physiology",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "physiology",
                   "value": null,
                 },
               ],
@@ -718,7 +782,15 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, intransitive, computer sciences, software engineering",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "computer sciences, software engineering",
                   "value": null,
                 },
               ],
@@ -740,7 +812,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, dated",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "dated",
                   "value": null,
                 },
               ],
@@ -780,7 +856,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, farriery",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "farriery",
                   "value": null,
                 },
               ],
@@ -791,7 +871,11 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, dated",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "dated",
                   "value": null,
                 },
               ],
@@ -948,7 +1032,11 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "obsolete, intransitive",
+                      "name": "obsolete",
+                      "value": null,
+                    },
+                    {
+                      "name": "intransitive",
                       "value": null,
                     },
                   ],
@@ -965,7 +1053,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, chiefly of a machine",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "chiefly of a machine",
                   "value": null,
                 },
               ],
@@ -1035,7 +1127,15 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "intransitive, colloquial, with another verb, sometimes linked by and",
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "colloquial",
+                      "value": null,
+                    },
+                    {
+                      "name": "with another verb, sometimes linked by and",
                       "value": null,
                     },
                   ],
@@ -1122,7 +1222,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, copulative",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "copulative",
                   "value": null,
                 },
               ],
@@ -1188,7 +1292,11 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "intransitive, of time",
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "of time",
                       "value": null,
                     },
                   ],
@@ -1242,7 +1350,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, cricket",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "cricket",
                   "value": null,
                 },
               ],
@@ -1252,7 +1364,15 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "intransitive, cricket, of a wicket",
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "cricket",
+                      "value": null,
+                    },
+                    {
+                      "name": "of a wicket",
                       "value": null,
                     },
                   ],
@@ -1263,7 +1383,15 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "intransitive, cricket, of a batsman",
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "cricket",
+                      "value": null,
+                    },
+                    {
+                      "name": "of a batsman",
                       "value": null,
                     },
                   ],
@@ -1344,7 +1472,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, intransitive",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "intransitive",
                   "value": null,
                 },
               ],
@@ -1359,7 +1491,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, sports",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "sports",
                   "value": null,
                 },
               ],
@@ -1419,7 +1555,11 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "transitive, slang",
+                      "name": "transitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "slang",
                       "value": null,
                     },
                   ],
@@ -1516,7 +1656,11 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "intransitive, often followed by a preposition",
+                      "name": "intransitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "often followed by a preposition",
                       "value": null,
                     },
                   ],
@@ -1600,7 +1744,19 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "transitive, obsolete, US, slang",
+                      "name": "transitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "obsolete",
+                      "value": null,
+                    },
+                    {
+                      "name": "US",
+                      "value": null,
+                    },
+                    {
+                      "name": "slang",
                       "value": null,
                     },
                   ],
@@ -1613,7 +1769,11 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "transitive, Australian slang",
+                      "name": "transitive",
+                      "value": null,
+                    },
+                    {
+                      "name": "Australian slang",
                       "value": null,
                     },
                   ],
@@ -1665,7 +1825,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, intransitive",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "intransitive",
                   "value": null,
                 },
               ],
@@ -1676,7 +1840,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, colloquial",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "colloquial",
                   "value": null,
                 },
               ],
@@ -1687,7 +1855,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, colloquial",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "colloquial",
                   "value": null,
                 },
               ],
@@ -1771,7 +1943,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "slang, dated",
+                  "name": "slang",
+                  "value": null,
+                },
+                {
+                  "name": "dated",
                   "value": null,
                 },
               ],
@@ -1814,7 +1990,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "slang, archaic",
+                  "name": "slang",
+                  "value": null,
+                },
+                {
+                  "name": "archaic",
                   "value": null,
                 },
               ],
@@ -1858,7 +2038,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "obsolete, British slang",
+                  "name": "obsolete",
+                  "value": null,
+                },
+                {
+                  "name": "British slang",
                   "value": null,
                 },
               ],
@@ -1883,7 +2067,11 @@ exports[`parses a page of go 1`] = `
             {
               "attributes": [
                 {
-                  "name": "postpositive, chiefly military and space flight",
+                  "name": "postpositive",
+                  "value": null,
+                },
+                {
+                  "name": "chiefly military and space flight",
                   "value": null,
                 },
               ],
@@ -2059,7 +2247,11 @@ exports[`parses a page of possess 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "also reflexive, chiefly literary and poetic",
+                      "name": "also reflexive",
+                      "value": null,
+                    },
+                    {
+                      "name": "chiefly literary and poetic",
                       "value": null,
                     },
                   ],
@@ -2357,7 +2549,11 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "informal, usually ironic",
+                  "name": "informal",
+                  "value": null,
+                },
+                {
+                  "name": "usually ironic",
                   "value": null,
                 },
               ],
@@ -2370,7 +2566,11 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, telecommunications",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "telecommunications",
                   "value": null,
                 },
               ],
@@ -2383,7 +2583,11 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, rail transport",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "rail transport",
                   "value": null,
                 },
               ],
@@ -2394,7 +2598,15 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, Commonwealth, except Scotland",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "Commonwealth",
+                  "value": null,
+                },
+                {
+                  "name": "except Scotland",
                   "value": null,
                 },
               ],
@@ -2407,7 +2619,11 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "computing, transitive",
+                  "name": "computing",
+                  "value": null,
+                },
+                {
+                  "name": "transitive",
                   "value": null,
                 },
               ],
@@ -2418,7 +2634,11 @@ exports[`parses a page of read 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, LGBT",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "LGBT",
                   "value": null,
                 },
               ],
@@ -2708,7 +2928,11 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "mathematics, logic",
+                  "name": "mathematics",
+                  "value": null,
+                },
+                {
+                  "name": "logic",
                   "value": null,
                 },
               ],
@@ -2721,7 +2945,15 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Britain, Ireland, slang",
+                  "name": "Britain",
+                  "value": null,
+                },
+                {
+                  "name": "Ireland",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
                   "value": null,
                 },
               ],
@@ -2784,7 +3016,15 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Britain, Ireland, slang",
+                  "name": "Britain",
+                  "value": null,
+                },
+                {
+                  "name": "Ireland",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
                   "value": null,
                 },
               ],
@@ -2927,7 +3167,11 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, obsolete",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "obsolete",
                   "value": null,
                 },
               ],
@@ -2938,7 +3182,15 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "intransitive, law, often with in",
+                  "name": "intransitive",
+                  "value": null,
+                },
+                {
+                  "name": "law",
+                  "value": null,
+                },
+                {
+                  "name": "often with in",
                   "value": null,
                 },
               ],
@@ -2962,7 +3214,15 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, phonetics, of a vowel or consonant",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "phonetics",
+                  "value": null,
+                },
+                {
+                  "name": "of a vowel or consonant",
                   "value": null,
                 },
               ],

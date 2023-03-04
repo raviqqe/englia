@@ -56,7 +56,15 @@ exports[`searches a word 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "baseball, slang, obsolete",
+                      "name": "baseball",
+                      "value": null,
+                    },
+                    {
+                      "name": "slang",
+                      "value": null,
+                    },
+                    {
+                      "name": "obsolete",
                       "value": null,
                     },
                   ],
@@ -124,7 +132,11 @@ exports[`searches a word 1`] = `
             {
               "attributes": [
                 {
-                  "name": "in the plural, Cockney rhyming slang",
+                  "name": "in the plural",
+                  "value": null,
+                },
+                {
+                  "name": "Cockney rhyming slang",
                   "value": null,
                 },
               ],
@@ -135,7 +147,11 @@ exports[`searches a word 1`] = `
             {
               "attributes": [
                 {
-                  "name": "derogatory, ethnic slur",
+                  "name": "derogatory",
+                  "value": null,
+                },
+                {
+                  "name": "ethnic slur",
                   "value": null,
                 },
               ],
@@ -149,7 +165,11 @@ exports[`searches a word 1`] = `
             {
               "attributes": [
                 {
-                  "name": "ice hockey, slang",
+                  "name": "ice hockey",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
                   "value": null,
                 },
               ],
@@ -192,7 +212,11 @@ exports[`searches a word 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive, intransitive",
+                  "name": "transitive",
+                  "value": null,
+                },
+                {
+                  "name": "intransitive",
                   "value": null,
                 },
               ],

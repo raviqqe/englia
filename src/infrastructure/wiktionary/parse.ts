@@ -137,7 +137,7 @@ const word = (): Parser<
   ChildNode,
   { word: string; attributes: IAttribute[] }
 > => {
-  const parseAttributes = option(attributes());
+  const parseAttributes = option(wordAttributes());
 
   return map(
     prefix(
@@ -145,6 +145,7 @@ const word = (): Parser<
       token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node))
     ),
     (node) => {
+      // TODO Make this declarative.
       const wordNode = getWordNode(node);
 
       if (!wordNode || !isElement(node)) {
@@ -162,17 +163,17 @@ const word = (): Parser<
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
 
-export const attributes = (): Parser<ChildNode, IAttribute[]> =>
+export const wordAttributes = (): Parser<ChildNode, IAttribute[]> =>
   surrounded(
     skipTo(leftParenthesis()),
-    separatedBy(attribute(), comma()),
+    separatedBy(wordAttribute(), comma()),
     rightParenthesis()
   );
 
-export const attribute = (): Parser<ChildNode, IAttribute> =>
+export const wordAttribute = (): Parser<ChildNode, IAttribute> =>
   map(
     sequence(
-      attributeName(),
+      wordAttributeName(),
       many(
         choice(
           parentheses(),
@@ -192,14 +193,9 @@ export const attribute = (): Parser<ChildNode, IAttribute> =>
     })
   );
 
-const attributeName = (): Parser<ChildNode, string> =>
+const wordAttributeName = (): Parser<ChildNode, string> =>
   map(
-    token(
-      (node: ChildNode) =>
-        hasTag(node, "i") ||
-        (isElement(node) &&
-          domutils.getAttributeValue(node, "class") === "ib-content")
-    ),
+    token((node: ChildNode) => hasTag(node, "i")),
     (name) => normalizeText(domutils.textContent(name))
   );
 
@@ -282,7 +278,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
     map(
       sequence(
         many(blank()),
-        option(attributes()),
+        option(definitionAttributes()),
         description(),
         option(examples()),
         lazy(() => option(definitions()))
@@ -296,9 +292,28 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
     )
   );
 
+const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
+  surrounded(
+    skipTo(leftParenthesis()),
+    inner(
+      element(
+        (node) => domutils.getAttributeValue(node, "class") === "ib-content"
+      ),
+      separatedBy(definitionAttribute(), comma())
+    ),
+    rightParenthesis()
+  );
+
+const definitionAttribute = (): Parser<ChildNode, IAttribute> =>
+  map(many(not<ChildNode>(comma())), (nodes) => ({
+    name: convertNodesToText(nodes),
+    value: null,
+  }));
+
 const description = (): Parser<ChildNode, string> =>
-  map(many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))), (nodes) =>
-    normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")))
+  map(
+    many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))),
+    convertNodesToText
   );
 
 const examples = (): Parser<ChildNode, string[]> =>
@@ -387,6 +402,9 @@ const hasTag = (node: ChildNode, tag: string): boolean =>
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
+
+const convertNodesToText = (nodes: ChildNode[]): string =>
+  normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")));
 
 export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
   iterableInput<ChildNode>({
