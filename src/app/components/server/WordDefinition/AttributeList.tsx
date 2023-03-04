@@ -1,6 +1,6 @@
+import classNames from "classnames";
 import styles from "./AttributeList.module.scss";
 import { type IAttribute } from "@/domain";
-import classNames from "classnames";
 
 interface IProps {
   attributes: IAttribute[];
