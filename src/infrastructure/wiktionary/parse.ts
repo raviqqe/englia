@@ -301,20 +301,39 @@ const examples = (): Parser<ChildNode, string[]> =>
   );
 
 const example = (): Parser<ChildNode, string | null> =>
-  map(skipTo(token((node: ChildNode) => hasTag(node, "li"))), (node) => {
-    const element = cssSelect.selectOne("dl", node);
+  map(
+    inner(
+      skipTo(element((element) => hasTag(element, "li"))),
+      option(
+        choice(
+          unwrappedExample(),
+          inner(
+            skipTo(
+              element(
+                (element) =>
+                  hasTag(element, "div") && hasClass(element, "citation-whole")
+              )
+            ),
+            unwrappedExample()
+          )
+        )
+      )
+    ),
+    (element) =>
+      element
+        ? normalizeText(
+            element.children
+              .filter((node) => hasTag(node, "dd"))
+              .map((node) =>
+                normalizeText(removeAnnotations(domutils.textContent(node)))
+              )
+              .join(multiLineSeparator)
+          ) || null
+        : null
+  );
 
-    return isElement(element)
-      ? normalizeText(
-          element.children
-            .filter((node) => hasTag(node, "dd"))
-            .map((node) =>
-              normalizeText(removeAnnotations(domutils.textContent(node)))
-            )
-            .join(multiLineSeparator)
-        ) || null
-      : null;
-  });
+const unwrappedExample = () =>
+  skipTo(element((element) => hasTag(element, "dl")));
 
 const inner = <V>(
   parent: Parser<ChildNode, Element>,

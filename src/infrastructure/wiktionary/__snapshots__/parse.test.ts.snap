@@ -559,7 +559,9 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [],
               "description": "Strength of passion, whether love or hate.",
-              "examples": [],
+              "examples": [
+                "He had fire in his temper.",
+              ],
               "subDefinitions": [],
             },
             {
@@ -639,7 +641,9 @@ exports[`parses a page of fire 1`] = `
                 },
               ],
               "description": "To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
-              "examples": [],
+              "examples": [
+                "So this was my future home, I thought! Certainly it made a brave picture. I had seen similar ones fired-in on many a Heidelberg stein. Backed by towering hills, […] a sky of palest Gobelin flecked with fat, fleecy little clouds, it in truth looked a dear little city; the city of one's dreams.",
+              ],
               "subDefinitions": [],
             },
             {
@@ -823,6 +827,7 @@ exports[`parses a page of fire 1`] = `
               "description": "To be irritated or inflamed with passion.",
               "examples": [
                 "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — \\"That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
+                "Love had fired my mind.",
               ],
               "subDefinitions": [],
             },
@@ -2694,6 +2699,7 @@ exports[`parses a page of read 1`] = `
               ],
               "description": "To advise; to counsel. See rede.",
               "examples": [
+                "Therfore, I read thee, get to Gods word, and thereby trye all doctrine […]",
                 "This is the wandring wood, this Errours den,A monster vile, whom God and man does hate:Therefore I read beware.",
               ],
               "subDefinitions": [],
@@ -3255,7 +3261,9 @@ exports[`parses a page of sound 1`] = `
                 },
               ],
               "description": "A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
-              "examples": [],
+              "examples": [
+                "The Sound of Denmarke, where ships pay toll.",
+              ],
               "subDefinitions": [],
             },
             {
@@ -3306,6 +3314,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [
                 "Tell me moreouer, haſt thou ſounded him,If he appeale the Duke on ancient malice,Or worthily as a good ſubiect ſhouldOn ſome knowne ground of treacherie in him.",
                 "I was in Jeſt: And by that offer meant to ſound your breaſt.",
+                "I've sounded my Numidians man by man.",
               ],
               "subDefinitions": [],
             },
