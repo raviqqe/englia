@@ -6,11 +6,26 @@ import styles from "./page.module.scss";
 import { Loading, Title } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
-import { createTitle, decodeWordSlug } from "@/app/utilities";
+import {
+  createTitle,
+  decodeWordSlug,
+  generateWordDefinitionDescription,
+} from "@/app/utilities";
+import { initializeServerApplication } from "@/server";
 
-export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
-  title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
-});
+export const generateMetadata = async ({
+  params: { word },
+}: IProps): Promise<Metadata> => {
+  const { wordSearcher } = await initializeServerApplication();
+
+  return {
+    description: generateWordDefinitionDescription(
+      word,
+      await wordSearcher.search(word)
+    ),
+    title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
+  };
+};
 
 // TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];

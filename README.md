@@ -25,6 +25,7 @@ English dictionary for English learners.
   - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fsearch%2Fapple)
   - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
+  - [Vocabulary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fapple)
   - [Cambridge Dictionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.cambridge.org%2Fdictionary%2Fenglish%2Fapple)
 
 ## Channels
