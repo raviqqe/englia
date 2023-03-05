@@ -1,10 +1,15 @@
 .container {
-  overflow: scroll;
+  --padding: 1.5rem;
   display: flex;
   flex-direction: column;
 
   > :not(:first-child) {
+    padding-top: var(--padding);
     border-top: var(--border);
+  }
+
+  > :not(:last-child) {
+    padding-bottom: var(--padding);
   }
 }
 
