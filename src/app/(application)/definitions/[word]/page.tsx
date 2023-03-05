@@ -27,7 +27,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>
-        <BreadcrumbList segments={["Definitions", word]} />
+        <BreadcrumbList segments={["Definitions", ...(word ? [word] : [])]} />
       </Title>
       <div className={classNames(styles.searchBar, styles.top)}>
         <SearchBar basePath="/definitions" />
