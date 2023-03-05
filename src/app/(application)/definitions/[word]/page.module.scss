@@ -4,7 +4,7 @@
   box-sizing: border-box;
   padding: 1rem;
   margin: 0;
-  gap: 1rem;
+  gap: 0.7rem;
   flex: 1;
   overflow: scroll;
 }
@@ -42,10 +42,6 @@
       display: initial;
     }
   }
-}
-
-.definition {
-  flex: 1;
 }
 
 .promotion {
