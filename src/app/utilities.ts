@@ -28,4 +28,9 @@ export const isSsmlAvailable = (): boolean =>
 export const generateWordDefinitionDescription = (
   word: string,
   definition: IWordDefinition | null
-): string => (definition ? `` : `"${word}" is not found in our dictionary.`);
+): string =>
+  definition
+    ? word +
+      ": " +
+      definition.etymologies.map((etymology) => etymology).join(" ")
+    : `"${word}" is not found in our dictionary.`;
