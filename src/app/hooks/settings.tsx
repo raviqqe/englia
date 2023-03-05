@@ -85,8 +85,7 @@ export const SettingsProvider = ({ children }: IProps): JSX.Element => {
     ]) {
       state.retry();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
 
   const focused = useWindowFocus();
   useEffect(() => {
