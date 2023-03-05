@@ -1,21 +1,24 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback } from "react";
-import { useEffectOnce, useInterval } from "react-use";
+import { useAsync } from "react-use";
 import configuration from "@/configuration.json";
+import { range } from "lodash";
+import { sleep } from "@/domain";
 
 // TODO Remove this component when we have enough users.
 export const FunctionWarmer = (): null => {
   const router = useRouter();
-  const prefetch = useCallback(() => {
-    for (const path of configuration.warmUp.paths) {
-      router.prefetch(path + "/" + window.crypto.randomUUID());
+
+  useAsync(async () => {
+    for (const _ of range(60 / 5)) {
+      for (const path of configuration.warmUp.paths) {
+        router.prefetch(path + "/" + window.crypto.randomUUID());
+      }
+
+      await sleep(configuration.warmUp.interval);
     }
   }, [router]);
-
-  useEffectOnce(prefetch);
-  useInterval(prefetch, configuration.warmUp.interval);
 
   return null;
 };
