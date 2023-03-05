@@ -9,7 +9,7 @@ import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
-  title: createTitle([decodeWordSlug(word, ""), "Search"]),
+  title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
 });
 
 // TODO Is this necessary to enable SSG?
