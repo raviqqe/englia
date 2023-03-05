@@ -1,6 +1,6 @@
+import { type ComponentType } from "react";
 import styles from "./PartOfSpeechDefinitionList.module.scss";
 import { type IPartOfSpeechDefinition } from "@/domain";
-import { ComponentType } from "react";
 
 interface IProps {
   definitions: IPartOfSpeechDefinition[];

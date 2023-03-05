@@ -1,8 +1,8 @@
 import styles from "./PartOfSpeech.module.scss";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { WordAttributeList } from "./WordAttributeList";
 import { type IPartOfSpeech } from "@/domain";
-import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 
 interface IProps {
   partOfSpeech: IPartOfSpeech;
@@ -17,8 +17,8 @@ export const PartOfSpeech = ({
       <WordAttributeList attributes={attributes} />
     </div>
     <PartOfSpeechDefinitionList
-      definitions={definitions}
       component={PartOfSpeechDefinition}
+      definitions={definitions}
     />
   </div>
 );

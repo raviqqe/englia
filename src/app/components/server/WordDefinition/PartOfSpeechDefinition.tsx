@@ -43,8 +43,8 @@ export const PartOfSpeechDefinition = ({
         </ul>
       )}
       <PartOfSpeechDefinitionList
-        definitions={subDefinitions}
         component={PartOfSpeechDefinition}
+        definitions={subDefinitions}
       />
     </div>
   );
