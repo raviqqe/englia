@@ -31,3 +31,9 @@ describe(decodeWordSlug.name, () => {
     expect(decodeWordSlug(encodeURIComponent("[word]"), "bar")).toBe("bar");
   });
 });
+
+describe(decodeWordSlug.name, () => {
+  it("decodes a word slug", () => {
+    expect(decodeWordSlug("foo%3D", "bar")).toBe("foo=");
+  });
+});
