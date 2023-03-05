@@ -4,6 +4,7 @@ import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
 import { type IEtymology } from "@/domain";
+import { ShareButton } from "../../ShareButton";
 
 interface IProps {
   etymology: IEtymology;
@@ -26,6 +27,7 @@ export const Etymology = ({
         {actionsEnabled && (
           <div className={styles.actions}>
             <AddToListButton word={etymology.word} />
+            <ShareButton />
           </div>
         )}
       </div>
