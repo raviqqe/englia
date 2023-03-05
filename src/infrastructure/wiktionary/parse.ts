@@ -77,27 +77,21 @@ const language = (): Parser<ChildNode, ILanguage> =>
         )
       )
     ),
-    ([node, etymologies]) => {
-      const span = cssSelect.selectOne("span[id]", node);
-
-      if (!span || !isElement(span)) {
-        throw new Error("Failed to parse language");
-      }
-
-      const id = domutils.getAttributeValue(span, "id");
-
-      if (!id) {
-        throw new Error("Failed to parse language ID");
-      }
-
-      return { etymologies, id };
-    }
+    ([id, etymologies]) => ({ etymologies, id })
   );
 
 const languageHead = () =>
-  token(
-    (node: ChildNode) =>
-      hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
+  inner(
+    element((node: ChildNode) => hasTag(node, "h2")),
+    skipTo(languageId())
+  );
+
+const languageId = () =>
+  map(
+    element(
+      (element) => hasTag(element, "span") && domutils.hasAttrib(element, "id")
+    ),
+    (element) => domutils.getAttributeValue(element, "id") ?? ""
   );
 
 export const etymology = (): Parser<ChildNode, IEtymology> =>
