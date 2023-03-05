@@ -1,4 +1,5 @@
 import { isNumber } from "lodash";
+import { ShareButton } from "../../ShareButton";
 import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
@@ -26,6 +27,7 @@ export const Etymology = ({
         {actionsEnabled && (
           <div className={styles.actions}>
             <AddToListButton word={etymology.word} />
+            <ShareButton />
           </div>
         )}
       </div>

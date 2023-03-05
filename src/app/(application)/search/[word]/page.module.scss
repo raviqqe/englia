@@ -16,6 +16,7 @@
 
 .searchBar {
   position: sticky;
+  z-index: var(--high-z-index);
 
   &.top {
     top: 0;
