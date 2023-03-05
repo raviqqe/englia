@@ -35,10 +35,10 @@ export const generateWordDefinitionDescription = (
       definition.etymologies
         .map(({ partsOfSpeech }) =>
           partsOfSpeech.map(
-            (partOfSpeech) =>
+            ({ partOfSpeech, definitions }) =>
               partOfSpeech +
               " - " +
-              partOfSpeech.definitions
+              definitions
                 .map(({ description }, index) => `${index}. ${description}`)
                 .join(", ")
           )
