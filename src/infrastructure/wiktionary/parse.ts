@@ -142,10 +142,14 @@ export const word = (): Parser<
       many(blankNode()),
       inner(
         element((node: ChildNode) => hasTag(node, "p")),
-        sequence(query('strong[class~="headword"]'), option(wordAttributes()))
+        sequence(
+          many(blank()),
+          element((node: ChildNode) => hasTag(node, "strong")),
+          option(wordAttributes())
+        )
       )
     ),
-    ([element, attributes]) => {
+    ([, element, attributes]) => {
       return {
         attributes: attributes ?? [],
         word: domutils.textContent(element),
@@ -166,6 +170,7 @@ const query =
     const element = cssSelect.selectOne(query, node);
 
     if (!element || !isElement(element)) {
+      console.log({ element });
       throw new Error("Element not found");
     }
 
