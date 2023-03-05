@@ -7,6 +7,7 @@ import {
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
+import { IWordDefinition } from "@/domain";
 
 export const createTitle = (sections: string[]): string =>
   [...sections, configuration.name].join(" | ");
@@ -23,3 +24,8 @@ export const decodeWordSlug = (word: string, defaultWord: string): string => {
 
 export const isSsmlAvailable = (): boolean =>
   (isChrome && (isAndroid || isIOS || isMacOs || isWindows)) || isEdge;
+
+export const generateWordDefinitionDescription = (
+  word: string,
+  definition: IWordDefinition | null
+): string => (definition ? `` : `"${word}" is not found in our dictionary.`);
