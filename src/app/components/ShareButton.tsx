@@ -13,8 +13,8 @@ export const ShareButton = (): JSX.Element | null => {
     <CircleButton
       label="Share"
       onClick={async () => {
-        if (location.origin) {
-          await share(location.origin);
+        if (location.href) {
+          await share(location.href);
         }
       }}
     >
