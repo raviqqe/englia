@@ -7,7 +7,7 @@ import {
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
-import { IWordDefinition } from "@/domain";
+import { type IWordDefinition } from "@/domain";
 
 export const createTitle = (sections: string[]): string =>
   [...sections, configuration.name].join(" | ");

@@ -1,3 +1,5 @@
+import { readFile } from "fs/promises";
+import { resolve } from "path";
 import { describe, expect, it } from "vitest";
 import {
   createTitle,
@@ -7,8 +9,6 @@ import {
 } from "./utilities";
 import configuration from "@/configuration.json";
 import { parse } from "@/infrastructure/wiktionary";
-import { readFile } from "fs/promises";
-import { resolve } from "path";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
