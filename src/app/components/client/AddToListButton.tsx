@@ -10,7 +10,7 @@ interface IProps {
 
 export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
   const { signedIn } = useSettings();
-  const onClick = useLinkClick(`/search/${word}/add`);
+  const onClick = useLinkClick(`/definitions/${word}/add`);
 
   return signedIn ? (
     <CircleButton label="Add to lists" onClick={onClick}>
