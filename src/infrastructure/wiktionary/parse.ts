@@ -278,13 +278,16 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
   );
 
 const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
-  surrounded(
-    skipTo(leftParenthesis()),
-    inner(
-      element((element) => hasClass(element, "ib-content")),
-      separatedBy(definitionAttribute(), comma())
-    ),
-    rightParenthesis()
+  prefix(
+    many(blank()),
+    surrounded(
+      leftParenthesis(),
+      inner(
+        element((element) => hasClass(element, "ib-content")),
+        separatedBy(definitionAttribute(), comma())
+      ),
+      rightParenthesis()
+    )
   );
 
 const definitionAttribute = (): Parser<ChildNode, IAttribute> =>
