@@ -1,4 +1,5 @@
 import styles from "./PartOfSpeech.module.scss";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { WordAttributeList } from "./WordAttributeList";
 import { type IPartOfSpeech } from "@/domain";
@@ -15,6 +16,9 @@ export const PartOfSpeech = ({
       <h2 className={styles.title}>{partOfSpeech}</h2>
       <WordAttributeList attributes={attributes} />
     </div>
-    <PartOfSpeechDefinitionList definitions={definitions} />
+    <PartOfSpeechDefinitionList
+      component={PartOfSpeechDefinition}
+      definitions={definitions}
+    />
   </div>
 );
