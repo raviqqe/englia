@@ -31,17 +31,21 @@ export const generateWordDefinitionDescription = (
 ): string =>
   definition
     ? word +
-      ": " +
+      " - " +
       definition.etymologies
         .map(({ partsOfSpeech }) =>
-          partsOfSpeech.map(
-            ({ partOfSpeech, definitions }) =>
-              partOfSpeech +
-              " - " +
-              definitions
-                .map(({ description }, index) => `${index + 1}. ${description}`)
-                .join(", ")
-          )
+          partsOfSpeech
+            .map(
+              ({ partOfSpeech, definitions }) =>
+                partOfSpeech +
+                " " +
+                definitions
+                  .map(
+                    ({ description }, index) => `${index + 1}. ${description}`
+                  )
+                  .join(" ")
+            )
+            .join(" ")
         )
         .join(" ")
     : `"${word}" is not found in our dictionary.`;
