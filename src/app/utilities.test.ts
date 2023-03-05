@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { createTitle, decodeWordSlug, sanitizeInput } from "./utilities";
+import {
+  createTitle,
+  decodeWordSlug,
+  generateWordDefinitionDescription,
+  sanitizeInput,
+} from "./utilities";
 import configuration from "@/configuration.json";
+import { parse } from "@/infrastructure/wiktionary";
+import { readFile } from "fs/promises";
+import { resolve } from "path";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
@@ -32,8 +40,23 @@ describe(decodeWordSlug.name, () => {
   });
 });
 
-describe(decodeWordSlug.name, () => {
-  it("decodes a word slug", () => {
-    expect(decodeWordSlug("foo%3D", "bar")).toBe("foo=");
+describe(generateWordDefinitionDescription.name, () => {
+  it("decodes a word slug", async () => {
+    const word = "apple";
+    expect(
+      generateWordDefinitionDescription(
+        word,
+        parse(
+          await readFile(
+            resolve(__dirname, `../../../test/${word}.html`),
+            "utf-8"
+          )
+        )
+      )
+    ).toMatchSnapshot();
+  });
+
+  it("generates a not-found message", () => {
+    expect(generateWordDefinitionDescription("foo", null)).toMatchSnapshot();
   });
 });
