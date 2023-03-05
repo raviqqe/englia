@@ -19,7 +19,9 @@ export const WebAppSettingItem = (): JSX.Element => {
         onClick={async () => {
           if (!location.origin) {
             return;
-          } else if (share) {
+          }
+
+          if (share) {
             await share(location.origin);
           } else {
             window.open(location.origin, "_blank");

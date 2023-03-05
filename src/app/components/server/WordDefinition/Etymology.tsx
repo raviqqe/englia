@@ -1,10 +1,10 @@
 import { isNumber } from "lodash";
+import { ShareButton } from "../../ShareButton";
 import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
 import { type IEtymology } from "@/domain";
-import { ShareButton } from "../../ShareButton";
 
 interface IProps {
   etymology: IEtymology;
