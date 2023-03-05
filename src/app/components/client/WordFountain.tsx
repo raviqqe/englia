@@ -7,7 +7,7 @@ import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";
 import styles from "./WordFountain.module.scss";
-import allWords from "@/../data/fuse/words.json";
+import allWords from "@/../data/words.json";
 import { useLetterId } from "@/app/hooks";
 
 const interval = 2000;
