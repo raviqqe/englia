@@ -140,11 +140,10 @@ export const word = (): Parser<
           many(blank()),
           sequence(
             element(
-              (node: ChildNode) =>
-                hasTag(node, "strong") &&
-                isElement(node) &&
+              (element) =>
+                hasTag(element, "strong") &&
                 !!domutils
-                  .getAttributeValue(node, "class")
+                  .getAttributeValue(element, "class")
                   ?.split(" ")
                   .includes("headword")
             ),
@@ -242,23 +241,21 @@ export const partOfSpeech = (): Parser<
 
 const partOfSpeechHead = (): Parser<ChildNode, string> =>
   map(
-    token(
-      (node: ChildNode) =>
-        hasAnyTag(node, ["h3", "h4"]) && !!getPartOfSpeechNode(node)
+    inner(
+      element((element) => hasAnyTag(element, ["h3", "h4"])),
+      skipTo(
+        element(
+          (element) =>
+            hasTag(element, "span") &&
+            !!domutils
+              .getAttributeValue(element, "class")
+              ?.split(" ")
+              .includes("mw-headline")
+        )
+      )
     ),
-    (node) => {
-      const element = getPartOfSpeechNode(node);
-
-      if (!element) {
-        throw new Error("Empty element");
-      }
-
-      return domutils.textContent(element).toLowerCase();
-    }
+    (element) => domutils.textContent(element).toLowerCase()
   );
-
-const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne('span[class="mw-headline"]', node);
 
 const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
   inner(
