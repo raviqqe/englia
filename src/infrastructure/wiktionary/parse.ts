@@ -163,6 +163,24 @@ const word = (): Parser<
 const getWordNode = (node: ChildNode): ChildNode | null =>
   cssSelect.selectOne('strong[class~="headword"]', node);
 
+const query =
+  (query: string): Parser<ChildNode, Element> =>
+  (input) => {
+    const node = input.next();
+
+    if (!node) {
+      throw new Error("Unexpected end of stream");
+    }
+
+    const element = cssSelect.selectOne(query, node);
+
+    if (!element || !isElement(element)) {
+      throw new Error("Element not found");
+    }
+
+    return element;
+  };
+
 export const wordAttributes = (): Parser<ChildNode, IAttribute[]> =>
   surrounded(
     skipTo(leftParenthesis()),
