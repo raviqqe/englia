@@ -30,7 +30,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         <BreadcrumbList segments={["Definitions", word]} />
       </Title>
       <div className={classNames(styles.searchBar, styles.top)}>
-        <SearchBar basePath="/search" />
+        <SearchBar basePath="/definitions" />
       </div>
       {word ? (
         <Suspense
@@ -51,7 +51,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         </div>
       )}
       <div className={classNames(styles.searchBar, styles.bottom)}>
-        <SearchBar basePath="/search" />
+        <SearchBar basePath="/definitions" />
       </div>
     </main>
   );
