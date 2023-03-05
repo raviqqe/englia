@@ -133,7 +133,7 @@ const etymologyHead = (): Parser<ChildNode, unknown> =>
       hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
   );
 
-const word = (): Parser<
+export const word = (): Parser<
   ChildNode,
   { word: string; attributes: IAttribute[] }
 > => {
