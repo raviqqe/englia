@@ -136,27 +136,34 @@ const etymologyHead = (): Parser<ChildNode, unknown> =>
 export const word = (): Parser<
   ChildNode,
   { word: string; attributes: IAttribute[] }
-> => {
-  return map(
+> =>
+  map(
     prefix(
       many(blankNode()),
       inner(
         element((node: ChildNode) => hasTag(node, "p")),
-        sequence(
+        prefix(
           many(blank()),
-          element((node: ChildNode) => hasTag(node, "strong")),
-          option(wordAttributes())
+          sequence(
+            element(
+              (node: ChildNode) =>
+                hasTag(node, "strong") &&
+                isElement(node) &&
+                !!domutils
+                  .getAttributeValue(node, "class")
+                  ?.split(" ")
+                  .includes("headword")
+            ),
+            option(wordAttributes())
+          )
         )
       )
     ),
-    ([, element, attributes]) => {
-      return {
-        attributes: attributes ?? [],
-        word: domutils.textContent(element),
-      };
-    }
+    ([element, attributes]) => ({
+      attributes: attributes ?? [],
+      word: domutils.textContent(element),
+    })
   );
-};
 
 const query =
   (query: string): Parser<ChildNode, Element> =>
@@ -170,7 +177,6 @@ const query =
     const element = cssSelect.selectOne(query, node);
 
     if (!element || !isElement(element)) {
-      console.log({ element });
       throw new Error("Element not found");
     }
 
