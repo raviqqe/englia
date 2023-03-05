@@ -11,7 +11,9 @@ export const FunctionWarmer = (): null => {
   const router = useRouter();
 
   useAsync(async () => {
-    for (const _ of range(60 / 5)) {
+    for (const _ of range(
+      configuration.warmUp.duration / configuration.warmUp.interval
+    )) {
       for (const path of configuration.warmUp.paths) {
         router.prefetch(path + "/" + window.crypto.randomUUID());
       }
