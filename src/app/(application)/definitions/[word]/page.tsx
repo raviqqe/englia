@@ -19,11 +19,11 @@ export const generateMetadata = async ({
   const { wordSearcher } = await initializeServerApplication();
 
   return {
-    title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
     description: generateWordDefinitionDescription(
       word,
       await wordSearcher.search(word)
     ),
+    title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
   };
 };
 
