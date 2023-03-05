@@ -14,7 +14,7 @@ export const useShare = (): ShareFunction | null => {
       return;
     }
 
-    setShare(async (url: string) => {
+    setShare(() => async (url: string) => {
       try {
         await window.navigator.share({ url });
       } catch (error) {
