@@ -39,7 +39,7 @@ export const generateWordDefinitionDescription = (
               partOfSpeech +
               " - " +
               definitions
-                .map(({ description }, index) => `${index}. ${description}`)
+                .map(({ description }, index) => `${index + 1}. ${description}`)
                 .join(", ")
           )
         )
