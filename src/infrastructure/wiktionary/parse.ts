@@ -105,20 +105,12 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    sequence(option(pronunciation()), many(partOfSpeech())),
-    ([pronunciation, partsOfSpeech]): IEtymology => {
-      const word = partsOfSpeech[0]?.word;
-
-      if (!word) {
-        throw new Error("Word not defined");
-      }
-
-      return {
-        partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
-        pronunciation,
-        word,
-      };
-    }
+    sequence(option(pronunciation()), many1(partOfSpeech())),
+    ([pronunciation, partsOfSpeech]): IEtymology => ({
+      partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
+      pronunciation,
+      word: partsOfSpeech[0]?.word ?? "",
+    })
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
