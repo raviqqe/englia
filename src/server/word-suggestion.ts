@@ -1,5 +1,5 @@
-import index from "../../data/fuse/index.json";
-import words from "../../data/fuse/words.json";
+import index from "../../data/index.json";
+import words from "../../data/words.json";
 import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
