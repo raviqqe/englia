@@ -3,10 +3,8 @@
 import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
-import { Loading, Title } from "@/app/components";
+import { BreadcrumbList, Loading, Title } from "@/app/components";
 import { useApplication } from "@/app/hooks";
-
-const breadcrumbSeparator = " ▸ ";
 
 interface IProps {
   params: { id: string };
@@ -21,7 +19,9 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title>Word Lists{list ? breadcrumbSeparator + list.name : null}</Title>
+      <Title>
+        <BreadcrumbList segments={["Word Lists", list?.name ?? ""]} />
+      </Title>
       {list ? <WordList list={list} onRename={retry} /> : <Loading />}
     </main>
   );
