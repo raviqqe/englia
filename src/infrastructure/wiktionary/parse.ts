@@ -141,11 +141,7 @@ export const word = (): Parser<
           sequence(
             element(
               (element) =>
-                hasTag(element, "strong") &&
-                !!domutils
-                  .getAttributeValue(element, "class")
-                  ?.split(" ")
-                  .includes("headword")
+                hasTag(element, "strong") && hasClass(element, "headword")
             ),
             option(wordAttributes())
           )
@@ -246,11 +242,7 @@ const partOfSpeechHead = (): Parser<ChildNode, string> =>
       skipTo(
         element(
           (element) =>
-            hasTag(element, "span") &&
-            !!domutils
-              .getAttributeValue(element, "class")
-              ?.split(" ")
-              .includes("mw-headline")
+            hasTag(element, "span") && hasClass(element, "mw-headline")
         )
       )
     ),
@@ -289,9 +281,7 @@ const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
   surrounded(
     skipTo(leftParenthesis()),
     inner(
-      element(
-        (node) => domutils.getAttributeValue(node, "class") === "ib-content"
-      ),
+      element((element) => hasClass(element, "ib-content")),
       separatedBy(definitionAttribute(), comma())
     ),
     rightParenthesis()
@@ -392,6 +382,9 @@ const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
 
 const hasTag = (node: ChildNode, tag: string): boolean =>
   hasAnyTag(node, [tag]);
+
+const hasClass = (element: Element, klass: string): boolean =>
+  !!domutils.getAttributeValue(element, "class")?.split(" ").includes(klass);
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
