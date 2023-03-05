@@ -12,7 +12,7 @@ export const Menu = (): JSX.Element => (
     <div className={styles.menuItems}>
       <MenuItem href="/definition" icon={<FaSearch />} name="Definitions" />
       <MenuItem href="/history" icon={<FaHistory />} name="History" />
-      <MenuItem href="/lists" icon={<FaList />} name="Lists" />
+      <MenuItem href="/list" icon={<FaList />} name="Lists" />
       <MenuItem href="/settings" icon={<FaCog />} name="Settings" />
     </div>
   </nav>

@@ -27,7 +27,7 @@ export const WordListLink = ({ list }: IProps): JSX.Element => {
   }, [words]);
 
   return (
-    <Link className={styles.container} href={"/lists/" + list.id}>
+    <Link className={styles.container} href={"/list/" + list.id}>
       <h2 className={styles.title}>{list.name}</h2>
       <div className={styles.words}>
         {!words ? (
