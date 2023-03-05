@@ -47,10 +47,7 @@ describe(generateWordDefinitionDescription.name, () => {
       generateWordDefinitionDescription(
         word,
         parse(
-          await readFile(
-            resolve(__dirname, `../../../test/${word}.html`),
-            "utf-8"
-          )
+          await readFile(resolve(__dirname, `../../test/${word}.html`), "utf-8")
         )
       )
     ).toMatchSnapshot();
