@@ -16,6 +16,7 @@ import { initializeServerApplication } from "@/server";
 export const generateMetadata = async ({
   params: { word },
 }: IProps): Promise<Metadata> => {
+  word = decodeWordSlug(word, "");
   const { wordSearcher } = await initializeServerApplication();
 
   return {
@@ -23,7 +24,7 @@ export const generateMetadata = async ({
       word,
       await wordSearcher.search(word)
     ),
-    title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
+    title: createTitle([word, "Definitions"]),
   };
 };
 
