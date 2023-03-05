@@ -77,27 +77,21 @@ const language = (): Parser<ChildNode, ILanguage> =>
         )
       )
     ),
-    ([node, etymologies]) => {
-      const span = cssSelect.selectOne("span[id]", node);
-
-      if (!span || !isElement(span)) {
-        throw new Error("Failed to parse language");
-      }
-
-      const id = domutils.getAttributeValue(span, "id");
-
-      if (!id) {
-        throw new Error("Failed to parse language ID");
-      }
-
-      return { etymologies, id };
-    }
+    ([id, etymologies]) => ({ etymologies, id })
   );
 
 const languageHead = () =>
-  token(
-    (node: ChildNode) =>
-      hasTag(node, "h2") && !!cssSelect.selectOne("span[id]", node)
+  inner(
+    element((node: ChildNode) => hasTag(node, "h2")),
+    skipTo(languageId())
+  );
+
+const languageId = () =>
+  map(
+    element(
+      (element) => hasTag(element, "span") && domutils.hasAttrib(element, "id")
+    ),
+    (element) => domutils.getAttributeValue(element, "id") ?? ""
   );
 
 export const etymology = (): Parser<ChildNode, IEtymology> =>
@@ -111,20 +105,12 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
 
 const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
   map(
-    sequence(option(pronunciation()), many(partOfSpeech())),
-    ([pronunciation, partsOfSpeech]): IEtymology => {
-      const word = partsOfSpeech[0]?.word;
-
-      if (!word) {
-        throw new Error("Word not defined");
-      }
-
-      return {
-        partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
-        pronunciation,
-        word,
-      };
-    }
+    sequence(option(pronunciation()), many1(partOfSpeech())),
+    ([pronunciation, partsOfSpeech]): IEtymology => ({
+      partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
+      pronunciation,
+      word: partsOfSpeech[0]?.word ?? "",
+    })
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
@@ -133,35 +119,32 @@ const etymologyHead = (): Parser<ChildNode, unknown> =>
       hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
   );
 
-const word = (): Parser<
+export const word = (): Parser<
   ChildNode,
   { word: string; attributes: IAttribute[] }
-> => {
-  const parseAttributes = option(wordAttributes());
-
-  return map(
+> =>
+  map(
     prefix(
       many(blankNode()),
-      token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node))
+      inner(
+        element((node: ChildNode) => hasTag(node, "p")),
+        prefix(
+          many(blank()),
+          sequence(
+            element(
+              (element) =>
+                hasTag(element, "strong") && hasClass(element, "headword")
+            ),
+            option(wordAttributes())
+          )
+        )
+      )
     ),
-    (node) => {
-      // TODO Make this declarative.
-      const wordNode = getWordNode(node);
-
-      if (!wordNode || !isElement(node)) {
-        throw new Error("Word element not found");
-      }
-
-      return {
-        attributes: parseAttributes(nodeInput(node.firstChild)) ?? [],
-        word: domutils.textContent(wordNode),
-      };
-    }
+    ([element, attributes]) => ({
+      attributes: attributes ?? [],
+      word: domutils.textContent(element),
+    })
   );
-};
-
-const getWordNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne('strong[class~="headword"]', node);
 
 export const wordAttributes = (): Parser<ChildNode, IAttribute[]> =>
   surrounded(
@@ -246,23 +229,17 @@ export const partOfSpeech = (): Parser<
 
 const partOfSpeechHead = (): Parser<ChildNode, string> =>
   map(
-    token(
-      (node: ChildNode) =>
-        hasAnyTag(node, ["h3", "h4"]) && !!getPartOfSpeechNode(node)
+    inner(
+      element((element) => hasAnyTag(element, ["h3", "h4"])),
+      skipTo(
+        element(
+          (element) =>
+            hasTag(element, "span") && hasClass(element, "mw-headline")
+        )
+      )
     ),
-    (node) => {
-      const element = getPartOfSpeechNode(node);
-
-      if (!element) {
-        throw new Error("Empty element");
-      }
-
-      return domutils.textContent(element).toLowerCase();
-    }
+    (element) => domutils.textContent(element).toLowerCase()
   );
-
-const getPartOfSpeechNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne('span[class="mw-headline"]', node);
 
 const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
   inner(
@@ -293,15 +270,16 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
   );
 
 const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
-  surrounded(
-    skipTo(leftParenthesis()),
-    inner(
-      element(
-        (node) => domutils.getAttributeValue(node, "class") === "ib-content"
+  prefix(
+    many(blank()),
+    surrounded(
+      leftParenthesis(),
+      inner(
+        element((element) => hasClass(element, "ib-content")),
+        separatedBy(definitionAttribute(), comma())
       ),
-      separatedBy(definitionAttribute(), comma())
-    ),
-    rightParenthesis()
+      rightParenthesis()
+    )
   );
 
 const definitionAttribute = (): Parser<ChildNode, IAttribute> =>
@@ -323,20 +301,39 @@ const examples = (): Parser<ChildNode, string[]> =>
   );
 
 const example = (): Parser<ChildNode, string | null> =>
-  map(skipTo(token((node: ChildNode) => hasTag(node, "li"))), (node) => {
-    const element = cssSelect.selectOne("dl", node);
+  map(
+    inner(
+      skipTo(element((element) => hasTag(element, "li"))),
+      option(
+        choice(
+          unwrappedExample(),
+          inner(
+            skipTo(
+              element(
+                (element) =>
+                  hasTag(element, "div") && hasClass(element, "citation-whole")
+              )
+            ),
+            unwrappedExample()
+          )
+        )
+      )
+    ),
+    (element) =>
+      element
+        ? normalizeText(
+            element.children
+              .filter((node) => hasTag(node, "dd"))
+              .map((node) =>
+                normalizeText(removeAnnotations(domutils.textContent(node)))
+              )
+              .join(multiLineSeparator)
+          ) || null
+        : null
+  );
 
-    return isElement(element)
-      ? normalizeText(
-          element.children
-            .filter((node) => hasTag(node, "dd"))
-            .map((node) =>
-              normalizeText(removeAnnotations(domutils.textContent(node)))
-            )
-            .join(multiLineSeparator)
-        ) || null
-      : null;
-  });
+const unwrappedExample = () =>
+  skipTo(element((element) => hasTag(element, "dl")));
 
 const inner = <V>(
   parent: Parser<ChildNode, Element>,
@@ -399,6 +396,12 @@ const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
 
 const hasTag = (node: ChildNode, tag: string): boolean =>
   hasAnyTag(node, [tag]);
+
+const hasClass = (element: Element, className: string): boolean =>
+  !!domutils
+    .getAttributeValue(element, "class")
+    ?.split(" ")
+    .includes(className);
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;

@@ -12,6 +12,7 @@ import {
   parentheses,
   parse,
   partOfSpeech,
+  word,
 } from "./parse";
 
 const createInput = (html: string): Input<ChildNode> =>
@@ -248,6 +249,19 @@ it("parses parts of speech with garbage sections", () => {
       word: "apple",
     },
   ]);
+});
+
+it("parses a word", () => {
+  const input = `
+    <p>
+      <strong class="headword">apple</strong>
+    </p>
+  `;
+
+  expect(word()(createInput(input))).toEqual({
+    attributes: [],
+    word: "apple",
+  });
 });
 
 describe(wordAttributes.name, () => {
