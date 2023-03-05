@@ -10,7 +10,11 @@ interface IProps {
 }
 
 export const ExamplesButton = ({ on, onClick }: IProps): JSX.Element => (
-  <button className={styles.container} onClick={onClick}>
+  <button
+    aria-label="Toggle examples"
+    className={styles.container}
+    onClick={onClick}
+  >
     <VscTriangleUp className={classes("icon", { on })} />
   </button>
 );

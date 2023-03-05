@@ -9,6 +9,14 @@
   overflow: scroll;
 }
 
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  padding: 1.5rem 1rem;
+}
+
 .loading {
   padding: 1.5rem 1rem;
   flex: 1;
@@ -34,10 +42,6 @@
       display: initial;
     }
   }
-}
-
-.definition {
-  flex: 1;
 }
 
 .promotion {

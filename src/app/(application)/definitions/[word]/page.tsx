@@ -3,13 +3,13 @@ import { type Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
-import { Loading } from "@/app/components";
+import { Loading, Title } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
 
 export const generateMetadata = ({ params: { word } }: IProps): Metadata => ({
-  title: createTitle([decodeWordSlug(word, ""), "Search"]),
+  title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
 });
 
 // TODO Is this necessary to enable SSG?
@@ -29,24 +29,27 @@ export default ({ params: { word } }: IProps): JSX.Element => {
       <div className={classNames(styles.searchBar, styles.top)}>
         <SearchBar basePath="/definitions" />
       </div>
-      {word ? (
-        <Suspense
-          fallback={
-            <div className={styles.loading}>
-              <Loading />
-            </div>
-          }
-        >
-          <div className={styles.definition}>
+      <div className={styles.content}>
+        {word ? (
+          <Suspense
+            fallback={
+              <div className={styles.loading}>
+                <Loading />
+              </div>
+            }
+          >
             {/* @ts-expect-error server component */}
             <WordDefinition actionable={true} word={word} />
-          </div>
-        </Suspense>
-      ) : (
-        <div className={styles.promotion}>
-          <SearchPromotion />
-        </div>
-      )}
+          </Suspense>
+        ) : (
+          <>
+            <Title>Definitions</Title>
+            <div className={styles.promotion}>
+              <SearchPromotion />
+            </div>
+          </>
+        )}
+      </div>
       <div className={classNames(styles.searchBar, styles.bottom)}>
         <SearchBar basePath="/definitions" />
       </div>

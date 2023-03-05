@@ -73,7 +73,7 @@ export const Page = (): JSX.Element => {
       ) : (
         <Message>
           There is no search history yet. Start searching words in{" "}
-          <Link href="/definitions">a search page</Link>!
+          <Link href="/definitions">a definitions page</Link>!
         </Message>
       )}
     </main>
