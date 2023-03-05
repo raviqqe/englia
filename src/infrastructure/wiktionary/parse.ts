@@ -137,31 +137,22 @@ const word = (): Parser<
   ChildNode,
   { word: string; attributes: IAttribute[] }
 > => {
-  const parseAttributes = option(wordAttributes());
-
   return map(
     prefix(
       many(blankNode()),
-      token((node: ChildNode) => hasTag(node, "p") && !!getWordNode(node))
+      inner(
+        element((node: ChildNode) => hasTag(node, "p")),
+        sequence(query('strong[class~="headword"]'), option(wordAttributes()))
+      )
     ),
-    (node) => {
-      // TODO Make this declarative.
-      const wordNode = getWordNode(node);
-
-      if (!wordNode || !isElement(node)) {
-        throw new Error("Word element not found");
-      }
-
+    ([element, attributes]) => {
       return {
-        attributes: parseAttributes(nodeInput(node.firstChild)) ?? [],
-        word: domutils.textContent(wordNode),
+        attributes: attributes ?? [],
+        word: domutils.textContent(element),
       };
     }
   );
 };
-
-const getWordNode = (node: ChildNode): ChildNode | null =>
-  cssSelect.selectOne('strong[class~="headword"]', node);
 
 const query =
   (query: string): Parser<ChildNode, Element> =>
