@@ -397,8 +397,11 @@ const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
 const hasTag = (node: ChildNode, tag: string): boolean =>
   hasAnyTag(node, [tag]);
 
-const hasClass = (element: Element, klass: string): boolean =>
-  !!domutils.getAttributeValue(element, "class")?.split(" ").includes(klass);
+const hasClass = (element: Element, className: string): boolean =>
+  !!domutils
+    .getAttributeValue(element, "class")
+    ?.split(" ")
+    .includes(className);
 
 const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
