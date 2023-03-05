@@ -1,9 +1,9 @@
 "use client";
 
+import { range } from "lodash";
 import { useRouter } from "next/navigation";
 import { useAsync } from "react-use";
 import configuration from "@/configuration.json";
-import { range } from "lodash";
 import { sleep } from "@/domain";
 
 // TODO Remove this component when we have enough users.
