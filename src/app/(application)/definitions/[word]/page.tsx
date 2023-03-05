@@ -17,11 +17,13 @@ export const generateMetadata = async ({
   params: { word },
 }: IProps): Promise<Metadata> => {
   const { wordSearcher } = await initializeServerApplication();
-  const definition = await wordSearcher.search(word);
 
   return {
     title: createTitle([decodeWordSlug(word, ""), "Definitions"]),
-    description: generateWordDefinitionDescription(definition),
+    description: generateWordDefinitionDescription(
+      word,
+      await wordSearcher.search(word)
+    ),
   };
 };
 
