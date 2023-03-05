@@ -43,7 +43,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   return (
     <main className={styles.container}>
       <div className={classNames(styles.searchBar, styles.top)}>
-        <SearchBar basePath="/definitions" />
+        <SearchBar basePath="/definition" />
       </div>
       <div className={styles.content}>
         {word ? (
@@ -67,7 +67,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         )}
       </div>
       <div className={classNames(styles.searchBar, styles.bottom)}>
-        <SearchBar basePath="/definitions" />
+        <SearchBar basePath="/definition" />
       </div>
     </main>
   );

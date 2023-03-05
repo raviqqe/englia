@@ -1,3 +1,3 @@
-import Page from "./definitions/page";
+import Page from "./definition/page";
 
 export default (): JSX.Element => <Page />;

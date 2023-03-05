@@ -92,7 +92,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
 
                   await application.wordListRepository.delete(list.id);
                   setMenuOpen(false);
-                  router.push("/lists");
+                  router.push("/list");
                 }}
                 theme="dangerous"
               >

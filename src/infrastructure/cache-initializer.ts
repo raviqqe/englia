@@ -28,6 +28,6 @@ export class CacheInitializer {
   }
 
   private createUrl(word: string): string {
-    return `https://${this.domain}/definitions/${word}`;
+    return `https://${this.domain}/definition/${word}`;
   }
 }

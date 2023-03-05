@@ -32,7 +32,7 @@ export const Splash = ({ word }: IProps): JSX.Element => (
         </Suspense>
       </div>
       <div className={styles.linkContainer}>
-        <Link href={"/definitions/" + word}>View in App</Link>
+        <Link href={"/definition/" + word}>View in App</Link>
       </div>
     </div>
   </section>

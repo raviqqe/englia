@@ -8,7 +8,7 @@ interface IProps {
 
 export const LinkWordPill = ({ word }: IProps): JSX.Element => (
   <li>
-    <Link className={styles.container} href={`/definitions/${word}`}>
+    <Link className={styles.container} href={`/definition/${word}`}>
       {word}
       <LinkIcon />
     </Link>
