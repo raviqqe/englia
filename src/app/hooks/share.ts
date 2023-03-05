@@ -9,8 +9,7 @@ export const useShare = (): ShareFunction | null => {
   const [share, setShare] = useState<ShareFunction | null>(null);
 
   useEffectOnce(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (!window.navigator.canShare({ url: location.origin })) {
+    if (!window.navigator?.canShare({ url: location.origin })) {
       return;
     }
 
