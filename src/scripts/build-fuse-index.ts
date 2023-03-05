@@ -1,16 +1,20 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { GotTextHttpClient } from "@/infrastructure";
+import { z } from "zod";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
-import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 
-const dataDirectory = "data/fuse";
-
-const words = await new PopularWordFetcher(new GotTextHttpClient()).fetch();
+const dataDirectory = "data";
 
 await mkdir(dataDirectory, { recursive: true });
-await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
 await writeFile(
   join(dataDirectory, "index.json"),
-  JSON.stringify(FuseWordSuggester.createIndex(words))
+  JSON.stringify(
+    FuseWordSuggester.createIndex(
+      z
+        .array(z.string())
+        .parse(
+          JSON.parse(await readFile(join(dataDirectory, "words.json"), "utf-8"))
+        )
+    )
+  )
 );

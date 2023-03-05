@@ -32,8 +32,7 @@ English dictionary for English learners.
 
 - [Google Search](https://search.google.com/search-console?resource_id=https://dictionary.code2d.org/)
 - [AlternativesTo](https://alternativeto.net/software/infinidict/about/)
-- [Product Hunt](https://www.producthunt.com/)
-  - Not added yet.
+- [Product Hunt](https://www.producthunt.com/posts/infinidict)
 
 ## Release workflow
 
