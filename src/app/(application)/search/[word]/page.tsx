@@ -3,7 +3,7 @@ import { type Metadata } from "next";
 import { Suspense } from "react";
 import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
-import { Loading } from "@/app/components";
+import { BreadcrumbList, Loading, Title } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 import { WordDefinition } from "@/app/components/server";
 import { createTitle, decodeWordSlug } from "@/app/utilities";
@@ -26,6 +26,9 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
+      <Title>
+        <BreadcrumbList segments={["Definitions", word]} />
+      </Title>
       <div className={classNames(styles.searchBar, styles.top)}>
         <SearchBar basePath="/search" />
       </div>
