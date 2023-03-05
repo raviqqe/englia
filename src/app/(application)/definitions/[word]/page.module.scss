@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 1rem;
+  padding: var(--page-padding);
   margin: 0;
   gap: 1rem;
   flex: 1;
