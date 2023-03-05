@@ -32,5 +32,16 @@ export const generateWordDefinitionDescription = (
   definition
     ? word +
       ": " +
-      definition.etymologies.map((etymology) => etymology).join(" ")
+      definition.etymologies
+        .map(({ partsOfSpeech }) =>
+          partsOfSpeech.map(
+            (partOfSpeech) =>
+              partOfSpeech +
+              " - " +
+              partOfSpeech.definitions
+                .map(({ description }, index) => `${index}. ${description}`)
+                .join(", ")
+          )
+        )
+        .join(" ")
     : `"${word}" is not found in our dictionary.`;
