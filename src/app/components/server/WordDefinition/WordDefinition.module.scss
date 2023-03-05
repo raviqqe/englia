@@ -1,13 +1,8 @@
 .container {
   --vertical-padding: 1.5rem;
-  --horizontal-padding: 1rem;
 
   display: flex;
   flex-direction: column;
-
-  > * {
-    padding: 0 var(--horizontal-padding) 0 var(--horizontal-padding);
-  }
 
   > :not(:first-child) {
     padding-top: var(--vertical-padding);

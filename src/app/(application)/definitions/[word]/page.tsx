@@ -26,30 +26,32 @@ export default ({ params: { word } }: IProps): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title>
-        <BreadcrumbList segments={["Definitions", ...(word ? [word] : [])]} />
-      </Title>
       <div className={classNames(styles.searchBar, styles.top)}>
         <SearchBar basePath="/definitions" />
       </div>
-      {word ? (
-        <Suspense
-          fallback={
-            <div className={styles.loading}>
-              <Loading />
+      <div className={styles.content}>
+        <Title>
+          <BreadcrumbList segments={["Definitions", ...(word ? [word] : [])]} />
+        </Title>
+        {word ? (
+          <Suspense
+            fallback={
+              <div className={styles.loading}>
+                <Loading />
+              </div>
+            }
+          >
+            <div className={styles.definition}>
+              {/* @ts-expect-error server component */}
+              <WordDefinition actionable={true} word={word} />
             </div>
-          }
-        >
-          <div className={styles.definition}>
-            {/* @ts-expect-error server component */}
-            <WordDefinition actionable={true} word={word} />
+          </Suspense>
+        ) : (
+          <div className={styles.promotion}>
+            <SearchPromotion />
           </div>
-        </Suspense>
-      ) : (
-        <div className={styles.promotion}>
-          <SearchPromotion />
-        </div>
-      )}
+        )}
+      </div>
       <div className={classNames(styles.searchBar, styles.bottom)}>
         <SearchBar basePath="/definitions" />
       </div>
