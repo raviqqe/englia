@@ -1,3 +1,3 @@
 import { redirect } from "next/navigation";
 
-export default (): never => redirect("infinity");
+export default (): never => redirect("/about/infinity");
