@@ -42,5 +42,7 @@ it("creates lists more than a limit with subscription", async () => {
 });
 
 it("creates a list without sign in", async () => {
-  await expect(buildCreator(1).create({ name: "foo" })).rejects.toThrowError();
+  await expect(buildCreator(1).create({ name: "foo" })).rejects.toThrowError(
+    "User is not signed in"
+  );
 });
