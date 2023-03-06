@@ -18,7 +18,7 @@ export const ApplicationContainer = ({ children }: IProps): JSX.Element => {
   return (
     <div className={classes("container", theme)}>
       <div className={styles.content}>{children}</div>
-      <Toaster />
+      <Toaster position="bottom-right" reverseOrder={true} />
     </div>
   );
 };
