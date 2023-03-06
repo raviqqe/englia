@@ -20,7 +20,6 @@ it("lists nothing", async () => {
 
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
