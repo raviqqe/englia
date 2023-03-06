@@ -1,0 +1,40 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 1rem;
+  margin: 0;
+  gap: 1rem;
+  flex: 1;
+  overflow: scroll;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  padding: 1.5rem 1rem;
+}
+
+.searchBar {
+  position: sticky;
+  z-index: var(--high-z-index);
+
+  &.top {
+    top: 0;
+
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  &.bottom {
+    display: none;
+    bottom: 0;
+
+    @media (pointer: coarse) {
+      display: initial;
+    }
+  }
+}
