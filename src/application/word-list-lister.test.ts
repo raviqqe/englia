@@ -24,7 +24,7 @@ it("lists nothing", async () => {
 });
 
 it("lists a list", async () => {
-  const list = { id: "", name: "foo" };
+  const list = { id: "1", name: "foo" };
 
   authenticationController.isSignedIn.mockResolvedValue(true);
   wordListRepository.list.mockImplementation(async function* () {
@@ -34,6 +34,23 @@ it("lists a list", async () => {
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([list]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
+it("lists two lists", async () => {
+  const lists = [
+    { id: "1", name: "foo" },
+    { id: "2", name: "bar" },
+  ];
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  wordListRepository.list.mockImplementation(async function* () {
+    yield lists;
+  });
+
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(lists);
   expect((await iterator.next()).done).toEqual(true);
 });
 
