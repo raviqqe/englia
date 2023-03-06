@@ -16,13 +16,11 @@ export class SearchHistoryLister {
     private readonly authenticationController: IAuthenticationController,
     private readonly localSearchHistoryRepository: ISearchHistoryRepository,
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly searchHistoryLimit: number
+    private readonly limit: number
   ) {}
 
   public async *list(): AsyncIterable<ISavedWord[]> {
-    let limit = (await this.isUserSubscribed())
-      ? Infinity
-      : this.searchHistoryLimit;
+    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
