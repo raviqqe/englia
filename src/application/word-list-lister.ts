@@ -24,11 +24,11 @@ export class WordListLister {
 
     let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
-    for await (let words of repository.list()) {
-      words = words.slice(0, limit);
-      limit -= words.length;
+    for await (let lists of this.wordListRepository.list()) {
+      lists = lists.slice(0, limit);
+      limit -= lists.length;
 
-      yield words;
+      yield lists;
     }
   }
 }
