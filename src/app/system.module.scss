@@ -105,6 +105,8 @@ $tablet-width: 810px; // iPad
 
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 
+  color-scheme: dark;
+
   @include common-theme;
 }
 
