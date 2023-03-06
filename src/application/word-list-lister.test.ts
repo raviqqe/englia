@@ -54,6 +54,23 @@ it("lists two lists", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists a list hitting a limit", async () => {
+  const lists = [
+    { id: "1", name: "foo" },
+    { id: "2", name: "bar" },
+  ];
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  wordListRepository.list.mockImplementation(async function* () {
+    yield lists;
+  });
+
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([lists[0]]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("throws an error if a user is not signed in", async () => {
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
