@@ -61,6 +61,7 @@ $tablet-width: 810px; // iPad
   color: var(--primary-text-color);
   background: var(--background-color);
   font-size: var(--font-size);
+  accent-color: var(--primary-color);
 }
 
 @mixin light-theme {
@@ -104,6 +105,8 @@ $tablet-width: 810px; // iPad
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
 
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
+
+  color-scheme: dark;
 
   @include common-theme;
 }
