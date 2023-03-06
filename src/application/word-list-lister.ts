@@ -2,7 +2,7 @@ import { type SubscriptionChecker } from "./subscription-checker";
 import { defer, IWordList } from "@/domain";
 import {
   type IAuthenticationController,
-  type ISearchHistoryRepository,
+  type IWordListRepository,
 } from "@/infrastructure";
 
 export class WordListLister {
@@ -11,10 +11,9 @@ export class WordListLister {
   );
 
   constructor(
-    private readonly subscriptionChecker: SubscriptionChecker,
     private readonly authenticationController: IAuthenticationController,
-    private readonly localSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
+    private readonly subscriptionChecker: SubscriptionChecker,
+    private readonly wordListRepository: IWordListRepository,
     private readonly limit: number
   ) {}
 
@@ -22,11 +21,8 @@ export class WordListLister {
     if (await this.authenticationController.isSignedIn()) {
       throw new Error("User not signed in");
     }
-    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
-    const repository = (await this.authenticationController.isSignedIn())
-      ? this.remoteSearchHistoryRepository
-      : this.localSearchHistoryRepository;
+    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
     for await (let words of repository.list()) {
       words = words.slice(0, limit);
