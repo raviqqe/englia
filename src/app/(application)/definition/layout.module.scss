@@ -17,11 +17,6 @@
   padding: 1.5rem 1rem;
 }
 
-.loading {
-  padding: 1.5rem 1rem;
-  flex: 1;
-}
-
 .searchBar {
   position: sticky;
   z-index: var(--high-z-index);
@@ -41,16 +36,5 @@
     @media (pointer: coarse) {
       display: initial;
     }
-  }
-}
-
-.promotion {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  overflow: hidden;
-
-  > * {
-    padding: 1rem;
   }
 }

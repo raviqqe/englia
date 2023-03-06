@@ -1,7 +1,16 @@
 import { type Metadata } from "next";
-import Page from "./[word]/page";
+import { SearchPromotion } from "./SearchPromotion";
+import styles from "./page.module.scss";
+import { Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
 
-export const metadata: Metadata = { title: createTitle(["Search"]) };
+export const metadata: Metadata = { title: createTitle(["Definitions"]) };
 
-export default (): JSX.Element => <Page params={{ word: "" }} />;
+export default (): JSX.Element => (
+  <>
+    <Title>Definitions</Title>
+    <div className={styles.promotion}>
+      <SearchPromotion />
+    </div>
+  </>
+);
