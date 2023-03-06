@@ -34,10 +34,7 @@ it("lists a list", async () => {
 });
 
 it("throws an error if a user is not signed in", async () => {
-  authenticationController.isSignedIn.mockResolvedValue(true);
-
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([]);
-  expect((await iterator.next()).done).toEqual(true);
+  expect(iterator.next()).rejects.toThrowError();
 });
