@@ -1,5 +1,5 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, type IWordListInput } from "@/domain";
+import { defer, sanitizeName, type IWordListInput } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,
@@ -27,10 +27,11 @@ export class WordListCreator {
       throw new Error(
         `A number of word lists is limited to ${this.limit} for a free plan`
       );
-    } else if (!input.name.trim().length) {
-      throw new Error("List name is empty");
     }
 
-    await this.wordListRepository.create(input);
+    await this.wordListRepository.create({
+      ...input,
+      name: sanitizeName(input.name),
+    });
   }
 }
