@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - run: npm install
-      - run: npm run build:word-suggestion
+      - run: npm run build:words
+      - run: npm run build:suggestion-index
       - run: npm run build:tsc
       - run: npm run build
         if: github.actor != 'dependabot[bot]'
