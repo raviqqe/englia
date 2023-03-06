@@ -1,0 +1,24 @@
+import { ReactNode, Suspense } from "react";
+import styles from "./layout.module.scss";
+import { Loading } from "@/app/components";
+import { WordDefinition } from "@/app/components/server";
+import { decodeWordSlug } from "@/app/utilities";
+import { IProps as IPageProps } from "./page";
+
+interface IProps extends IPageProps {
+  children: ReactNode;
+}
+
+export default ({ params: { word }, children }: IProps): JSX.Element => (
+  <Suspense
+    fallback={
+      <div className={styles.loading}>
+        <Loading />
+      </div>
+    }
+  >
+    {/* @ts-expect-error server component */}
+    <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
+    {children}
+  </Suspense>
+);

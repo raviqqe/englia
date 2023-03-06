@@ -1,14 +1,16 @@
-import { type Metadata } from "next";
-import { Suspense } from "react";
-import styles from "./page.module.scss";
-import { Loading } from "@/app/components";
-import { WordDefinition } from "@/app/components/server";
 import {
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
 import { initializeServerApplication } from "@/server";
+import { Metadata } from "next";
+
+export interface IProps {
+  params: {
+    word: string;
+  };
+}
 
 export const generateMetadata = async ({
   params: { word },
@@ -28,21 +30,4 @@ export const generateMetadata = async ({
 // TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];
 
-interface IProps {
-  params: {
-    word: string;
-  };
-}
-
-export default ({ params: { word } }: IProps): JSX.Element => (
-  <Suspense
-    fallback={
-      <div className={styles.loading}>
-        <Loading />
-      </div>
-    }
-  >
-    {/* @ts-expect-error server component */}
-    <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
-  </Suspense>
-);
+export default (): null => null;
