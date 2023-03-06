@@ -1,6 +1,6 @@
 "use client";
 
-import { ToastContainer } from "react-toastify";
+import { Toaster as HotToaster } from "react-hot-toast";
 import { useEffectOnce } from "react-use";
 import { toast } from "../utilities/client";
 
@@ -19,5 +19,5 @@ export const Toaster = (): JSX.Element => {
     };
   });
 
-  return <ToastContainer position="bottom-right" />;
+  return <HotToaster position="bottom-right" reverseOrder={true} />;
 };

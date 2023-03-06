@@ -1,15 +1,15 @@
 "use client";
 
-import { toast as toastify } from "react-toastify";
+import { toast as hotToast } from "react-hot-toast";
 
 export const toast = (message: string): void => {
-  toastify(message, {
+  hotToast(message, {
+    id: message,
     style: {
       background: "var(--card-background-color)",
       border: "var(--border)",
       boxShadow: "var(--box-shadow)",
       color: "var(--primary-text-color)",
     },
-    toastId: message,
   });
 };
