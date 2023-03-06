@@ -1,4 +1,4 @@
-import { sanitizeName, IWordListUpdate } from "@/domain";
+import { sanitizeName, type IWordListUpdate } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,

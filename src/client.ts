@@ -33,8 +33,8 @@ export interface IClientApplication {
   subscriptionChecker: SubscriptionChecker;
   wordListCreator: WordListCreator;
   wordListLister: WordListLister;
-  wordListUpdater: WordListUpdater;
   wordListRepository: IWordListRepository;
+  wordListUpdater: WordListUpdater;
 }
 
 export const initializeClientApplication =
