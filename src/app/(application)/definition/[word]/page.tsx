@@ -34,17 +34,15 @@ interface IProps {
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => {
-  return (
-    <Suspense
-      fallback={
-        <div className={styles.loading}>
-          <Loading />
-        </div>
-      }
-    >
-      {/* @ts-expect-error server component */}
-      <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
-    </Suspense>
-  );
-};
+export default ({ params: { word } }: IProps): JSX.Element => (
+  <Suspense
+    fallback={
+      <div className={styles.loading}>
+        <Loading />
+      </div>
+    }
+  >
+    {/* @ts-expect-error server component */}
+    <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
+  </Suspense>
+);
