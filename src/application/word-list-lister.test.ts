@@ -62,12 +62,14 @@ it("lists two lists from two batches", async () => {
 
   authenticationController.isSignedIn.mockResolvedValue(true);
   wordListRepository.list.mockImplementation(async function* () {
-    yield lists;
+    yield [lists[0]!];
+    yield [lists[1]!];
   });
 
   const iterator = buildLister(2).list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual(lists);
+  expect((await iterator.next()).value).toEqual([lists[0]]);
+  expect((await iterator.next()).value).toEqual([lists[1]]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
