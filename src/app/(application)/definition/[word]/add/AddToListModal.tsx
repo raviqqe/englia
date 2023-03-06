@@ -21,7 +21,7 @@ interface IProps {
 export const AddToListModal = ({ word }: IProps): JSX.Element => {
   const application = useApplication();
   const iterable = useMemo(
-    () => application?.wordListRepository.list(),
+    () => application?.wordListLister.list(),
     [application]
   );
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);

@@ -1,6 +1,5 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer } from "@/domain";
-import { type ISavedWord } from "@/domain/saved-word";
+import { type ISavedWord, defer } from "@/domain";
 import {
   type IAuthenticationController,
   type ISearchHistoryRepository,
@@ -16,13 +15,11 @@ export class SearchHistoryLister {
     private readonly authenticationController: IAuthenticationController,
     private readonly localSearchHistoryRepository: ISearchHistoryRepository,
     private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly searchHistoryLimit: number
+    private readonly limit: number
   ) {}
 
   public async *list(): AsyncIterable<ISavedWord[]> {
-    let limit = (await this.isUserSubscribed())
-      ? Infinity
-      : this.searchHistoryLimit;
+    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
