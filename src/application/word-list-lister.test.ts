@@ -15,7 +15,7 @@ const buildLister = (limit: number) =>
     limit
   );
 
-it("lists a nothing", async () => {
+it("lists nothing", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
@@ -26,10 +26,6 @@ it("lists a nothing", async () => {
 
 it("lists a list", async () => {
   const word = { time: new Date(), word: "foo" };
-
-  localSearchHistoryRepository.list.mockImplementation(async function* () {
-    yield [word];
-  });
 
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
