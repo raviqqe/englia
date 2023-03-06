@@ -41,7 +41,9 @@ export interface IClientApplication {
 export const initializeClientApplication =
   async (): Promise<IClientApplication> => {
     addEventListener("error", (event) => toast(event.message));
-    addEventListener("unhandledrejection", (event) => toast(event.reason));
+    addEventListener("unhandledrejection", (event) =>
+      toast((event.reason as Error).message)
+    );
 
     const errorReporter = new SentryErrorReporter();
     const firebaseApp = await new FirebaseInitializer(
