@@ -3,7 +3,7 @@
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
-import { Toaster } from "./Toaster";
+import { Toaster } from "@/app/components/client";
 import { useSettings } from "@/app/hooks";
 
 const classes = classNames.bind(styles);

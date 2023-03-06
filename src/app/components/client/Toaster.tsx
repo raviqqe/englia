@@ -2,7 +2,8 @@
 
 import { Toaster as HotToaster } from "react-hot-toast";
 import { useEffectOnce } from "react-use";
-import { toast } from "../utilities/client";
+import { Toast } from "./Toast";
+import { toast } from "@/app/utilities/client";
 
 const handleError = (event: ErrorEvent) => toast(event.message);
 const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
@@ -19,5 +20,9 @@ export const Toaster = (): JSX.Element => {
     };
   });
 
-  return <HotToaster position="bottom-right" reverseOrder={true} />;
+  return (
+    <HotToaster position="bottom-right" reverseOrder={true}>
+      {(toast) => <Toast toast={toast} />}
+    </HotToaster>
+  );
 };
