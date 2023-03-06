@@ -119,10 +119,10 @@ export const initializeClientApplication =
         wordListRepository,
         configuration.wordList.limit
       ),
+      wordListRepository,
       wordListUpdater: new WordListUpdater(
         authenticationController,
         wordListRepository
       ),
-      wordListRepository,
     };
   };
