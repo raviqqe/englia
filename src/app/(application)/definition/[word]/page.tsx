@@ -1,10 +1,10 @@
+import { type Metadata } from "next";
 import {
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
 import { initializeServerApplication } from "@/server";
-import { Metadata } from "next";
 
 export interface IProps {
   params: {

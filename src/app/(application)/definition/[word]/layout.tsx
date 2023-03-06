@@ -1,9 +1,9 @@
-import { ReactNode, Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 import styles from "./layout.module.scss";
+import { type IProps as IPageProps } from "./page";
 import { Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
-import { IProps as IPageProps } from "./page";
 
 interface IProps extends IPageProps {
   children: ReactNode;
