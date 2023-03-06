@@ -9,13 +9,13 @@ import {
   remoteSearchHistoryRepository,
 } from "@/infrastructure/test";
 
-const buildLister = (searchHistoryLimit: number) =>
+const buildLister = (limit: number) =>
   new SearchHistoryLister(
     new SubscriptionChecker(authenticationController, currentUserRepository),
     authenticationController,
     localSearchHistoryRepository,
     remoteSearchHistoryRepository,
-    searchHistoryLimit
+    limit
   );
 
 it("lists a word from a local repository", async () => {
