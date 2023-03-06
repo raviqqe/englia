@@ -1,5 +1,5 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, IWordList } from "@/domain";
+import { defer, type IWordList } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,

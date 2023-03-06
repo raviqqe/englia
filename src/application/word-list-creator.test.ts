@@ -1,11 +1,11 @@
 import { expect, it } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
+import { WordListCreator } from "./word-list-creator";
 import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
-import { WordListCreator } from "./word-list-creator";
 
 const buildCreator = (limit: number) =>
   new WordListCreator(
@@ -27,7 +27,7 @@ it("creates a list", async () => {
 it("creates lists more than a limit", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  expect(buildCreator(0).create({ name: "foo" })).rejects.toThrowError();
+  await expect(buildCreator(0).create({ name: "foo" })).rejects.toThrowError();
 });
 
 it("creates lists more than a limit with subscription", async () => {

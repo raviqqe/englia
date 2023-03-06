@@ -1,11 +1,11 @@
 import { it, expect } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
+import { WordListLister } from "./word-list-lister";
 import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
-import { WordListLister } from "./word-list-lister";
 
 const buildLister = (limit: number) =>
   new WordListLister(

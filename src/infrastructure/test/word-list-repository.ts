@@ -1,15 +1,15 @@
-import { IWordListInput, IWordListUpdate } from "@/domain";
 import { type Mocked, vi } from "vitest";
-import { IWordListRepository } from "../word-list-repository";
+import { type IWordListRepository } from "../word-list-repository";
+import { type IWordListInput, type IWordListUpdate } from "@/domain";
 
 export const wordListRepository: Mocked<IWordListRepository> = {
-  find: vi.fn(async (_: string) => null),
-  create: vi.fn(async (_: IWordListInput) => ""),
-  update: vi.fn(async (_: string, __: Partial<IWordListUpdate>) => {}),
-  list: vi.fn(async function* () {}),
-  delete: vi.fn(async (_: string) => {}),
   count: vi.fn(async () => 0),
-  listWords: vi.fn(async function* (_: string) {}),
+  create: vi.fn(async (_: IWordListInput) => ""),
   createWord: vi.fn(async (_: string, __: string) => {}),
+  delete: vi.fn(async (_: string) => {}),
   deleteWord: vi.fn(async (_: string, __: string) => {}),
+  find: vi.fn(async (_: string) => null),
+  list: vi.fn(async function* () {}),
+  listWords: vi.fn(async function* (_: string) {}),
+  update: vi.fn(async (_: string, __: Partial<IWordListUpdate>) => {}),
 };
