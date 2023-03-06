@@ -10,5 +10,6 @@ export const toast = (message: string): void => {
       boxShadow: "var(--box-shadow)",
       color: "var(--primary-text-color)",
     },
+    toastId: message,
   });
 };
