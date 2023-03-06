@@ -90,6 +90,24 @@ it("lists a list hitting a limit", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists lists for a subscribed user", async () => {
+  const lists = [
+    { id: "1", name: "foo" },
+    { id: "2", name: "bar" },
+  ];
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  currentUserRepository.find.mockResolvedValue({ subscribed: true });
+  wordListRepository.list.mockImplementation(async function* () {
+    yield lists;
+  });
+
+  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(lists);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("throws an error if a user is not signed in", async () => {
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
