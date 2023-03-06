@@ -1,3 +1,3 @@
-import Page from "./definition/page";
+import { redirect } from "next/navigation";
 
-export default (): JSX.Element => <Page />;
+export default (): JSX.Element => redirect("/definition");
