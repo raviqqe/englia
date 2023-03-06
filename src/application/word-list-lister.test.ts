@@ -48,7 +48,7 @@ it("lists two lists", async () => {
     yield lists;
   });
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(lists);
   expect((await iterator.next()).done).toEqual(true);
