@@ -1,6 +1,5 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer } from "@/domain";
-import { type ISavedWord } from "@/domain/saved-word";
+import { type ISavedWord, defer } from "@/domain";
 import {
   type IAuthenticationController,
   type ISearchHistoryRepository,
