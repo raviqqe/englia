@@ -1,4 +1,4 @@
-import { toast } from "react-hot-toast";
+import { toast } from "@/app/utilities/client";
 import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
