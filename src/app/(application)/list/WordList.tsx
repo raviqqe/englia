@@ -61,7 +61,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                     return;
                   }
 
-                  await application?.wordListRepository.update(list.id, {
+                  await application?.wordListUpdater.update(list.id, {
                     name,
                   });
                   setMenuOpen(false);

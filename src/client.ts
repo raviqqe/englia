@@ -5,6 +5,7 @@ import { SubscriptionAvailabilityChecker } from "./application/subscription-avai
 import { SubscriptionChecker } from "./application/subscription-checker";
 import { WordListCreator } from "./application/word-list-creator";
 import { WordListLister } from "./application/word-list-lister";
+import { WordListUpdater } from "./application/word-list-updater";
 import configuration from "./configuration.json";
 import { type IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
@@ -32,6 +33,7 @@ export interface IClientApplication {
   subscriptionChecker: SubscriptionChecker;
   wordListCreator: WordListCreator;
   wordListLister: WordListLister;
+  wordListUpdater: WordListUpdater;
   wordListRepository: IWordListRepository;
 }
 
@@ -116,6 +118,10 @@ export const initializeClientApplication =
         subscriptionChecker,
         wordListRepository,
         configuration.wordList.limit
+      ),
+      wordListUpdater: new WordListUpdater(
+        authenticationController,
+        wordListRepository
       ),
       wordListRepository,
     };
