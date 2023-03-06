@@ -1,10 +1,7 @@
-import classNames from "classnames";
 import { type Metadata } from "next";
 import { Suspense } from "react";
-import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
-import { Loading, Title } from "@/app/components";
-import { SearchBar } from "@/app/components/client";
+import { Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import {
   createTitle,
@@ -38,37 +35,16 @@ interface IProps {
 }
 
 export default ({ params: { word } }: IProps): JSX.Element => {
-  word = decodeWordSlug(word, "");
-
   return (
-    <main className={styles.container}>
-      <div className={classNames(styles.searchBar, styles.top)}>
-        <SearchBar basePath="/definition" />
-      </div>
-      <div className={styles.content}>
-        {word ? (
-          <Suspense
-            fallback={
-              <div className={styles.loading}>
-                <Loading />
-              </div>
-            }
-          >
-            {/* @ts-expect-error server component */}
-            <WordDefinition actionable={true} word={word} />
-          </Suspense>
-        ) : (
-          <>
-            <Title>Definitions</Title>
-            <div className={styles.promotion}>
-              <SearchPromotion />
-            </div>
-          </>
-        )}
-      </div>
-      <div className={classNames(styles.searchBar, styles.bottom)}>
-        <SearchBar basePath="/definition" />
-      </div>
-    </main>
+    <Suspense
+      fallback={
+        <div className={styles.loading}>
+          <Loading />
+        </div>
+      }
+    >
+      {/* @ts-expect-error server component */}
+      <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
+    </Suspense>
   );
 };
