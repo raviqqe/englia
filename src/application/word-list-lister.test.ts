@@ -1,5 +1,4 @@
 import { it, expect } from "vitest";
-import { SearchHistoryLister } from "./search-history-lister";
 import { SubscriptionChecker } from "./subscription-checker";
 import { user } from "@/domain/test";
 import {
@@ -7,12 +6,14 @@ import {
   currentUserRepository,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
+  wordListRepository,
 } from "@/infrastructure/test";
+import { WordListLister } from "./word-list-lister";
 
 const buildLister = (limit: number) =>
-  new SearchHistoryLister(
-    new SubscriptionChecker(authenticationController, currentUserRepository),
+  new WordListLister(
     authenticationController,
+    new SubscriptionChecker(authenticationController, currentUserRepository),
     wordListRepository,
     limit
   );
