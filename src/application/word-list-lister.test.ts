@@ -111,5 +111,5 @@ it("lists lists for a subscribed user", async () => {
 it("throws an error if a user is not signed in", async () => {
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
-  expect(iterator.next()).rejects.toThrowError();
+  await expect(iterator.next()).rejects.toThrowError();
 });

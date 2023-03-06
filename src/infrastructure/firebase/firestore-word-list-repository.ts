@@ -15,6 +15,7 @@ import {
   setDoc,
   startAfter,
   updateDoc,
+  getCountFromServer,
 } from "firebase/firestore";
 import { last } from "lodash";
 import { type IWordListRepository } from "../word-list-repository";
@@ -63,6 +64,10 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
+  }
+
+  public async count(): Promise<number> {
+    return (await getCountFromServer(query(this.collection()))).data().count;
   }
 
   public async create(input: IWordListInput): Promise<string> {
