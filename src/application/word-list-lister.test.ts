@@ -25,11 +25,9 @@ it("lists nothing", async () => {
 });
 
 it("lists a list", async () => {
-  const word = { time: new Date(), word: "foo" };
-
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([word]);
+  expect((await iterator.next()).value).toEqual([{ id: "", name: "foo" }]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
