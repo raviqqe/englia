@@ -1,3 +1,3 @@
-import Page from "./[word]/page";
+import { redirect } from "next/navigation";
 
-export default (): JSX.Element => <Page params={{ word: "infinity" }} />;
+export default (): never => redirect("infinity");
