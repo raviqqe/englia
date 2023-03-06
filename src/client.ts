@@ -3,6 +3,8 @@ import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "./application/subscription-availability-checker";
 import { SubscriptionChecker } from "./application/subscription-checker";
+import { WordListCreator } from "./application/word-list-creator";
+import { WordListLister } from "./application/word-list-lister";
 import configuration from "./configuration.json";
 import { type IAuthenticationController } from "./infrastructure/authentication-controller";
 import { BrowserPurchaseController } from "./infrastructure/browser-purchase-controller";
@@ -28,6 +30,8 @@ export interface IClientApplication {
   searchHistorySaver: SearchHistorySaver;
   subscriptionAvailabilityChecker: SubscriptionAvailabilityChecker;
   subscriptionChecker: SubscriptionChecker;
+  wordListCreator: WordListCreator;
+  wordListLister: WordListLister;
   wordListRepository: IWordListRepository;
 }
 
@@ -68,6 +72,11 @@ export const initializeClientApplication =
       authenticationController,
       currentUserRepository
     );
+    const wordListRepository = new FirestoreWordListRepository(
+      firebaseApp,
+      configuration.wordList.listBatchSize,
+      configuration.wordList.wordBatchSize
+    );
 
     return {
       accountDeleter: new AccountDeleter(
@@ -96,10 +105,18 @@ export const initializeClientApplication =
         purchaseController
       ),
       subscriptionChecker,
-      wordListRepository: new FirestoreWordListRepository(
-        firebaseApp,
-        configuration.wordList.listBatchSize,
-        configuration.wordList.wordBatchSize
+      wordListCreator: new WordListCreator(
+        authenticationController,
+        subscriptionChecker,
+        wordListRepository,
+        configuration.wordList.limit
       ),
+      wordListLister: new WordListLister(
+        authenticationController,
+        subscriptionChecker,
+        wordListRepository,
+        configuration.wordList.limit
+      ),
+      wordListRepository,
     };
   };

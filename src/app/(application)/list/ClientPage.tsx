@@ -1,7 +1,6 @@
 "use client";
 
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useAsyncRetry } from "react-use";
 import { CreateListButton } from "./CreateListButton";
 import { WordListLink } from "./WordListLink";
 import styles from "./page.module.scss";
@@ -12,14 +11,18 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
+import {
+  useApplication,
+  useAsyncIterable,
+  useMemoRetry,
+  useSettings,
+} from "@/app/hooks";
 
 export const Page = (): JSX.Element => {
   const application = useApplication();
   const settings = useSettings();
-  const { value: iterable, retry } = useAsyncRetry(
-    // eslint-disable-next-line @typescript-eslint/require-await
-    async () => application?.wordListRepository.list(),
+  const [iterable, retry] = useMemoRetry(
+    () => application?.wordListLister.list(),
     [application]
   );
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);

@@ -22,7 +22,7 @@ export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
           return;
         }
 
-        await application?.wordListRepository.create({ name });
+        await application?.wordListCreator.create({ name });
         onCreate?.();
       }}
     >
