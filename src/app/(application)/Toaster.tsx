@@ -1,0 +1,23 @@
+"use client";
+
+import { Toaster as HotToaster } from "react-hot-toast";
+import { useEffectOnce } from "react-use";
+import { toast } from "../utilities/client";
+
+const handleError = (event: ErrorEvent) => toast(event.message);
+const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
+  toast((event.reason as Error).message);
+
+export const Toaster = (): JSX.Element => {
+  useEffectOnce(() => {
+    addEventListener("error", handleError);
+    addEventListener("unhandledrejection", handleUnhandledRejection);
+
+    return () => {
+      removeEventListener("error", handleError);
+      removeEventListener("unhandledrejection", handleUnhandledRejection);
+    };
+  });
+
+  return <HotToaster position="bottom-right" reverseOrder={true} />;
+};
