@@ -1,3 +1,4 @@
+import { toast } from "react-hot-toast";
 import { AccountDeleter } from "./application/account-deleter";
 import { SearchHistoryLister } from "./application/search-history-lister";
 import { SearchHistorySaver } from "./application/search-history-saver";
@@ -33,6 +34,8 @@ export interface IClientApplication {
 
 export const initializeClientApplication =
   async (): Promise<IClientApplication> => {
+    addEventListener("error", (event) => toast(event.message));
+
     const errorReporter = new SentryErrorReporter();
     const firebaseApp = await new FirebaseInitializer(
       configuration.firebase
