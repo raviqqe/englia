@@ -24,9 +24,16 @@ it("lists nothing", async () => {
 });
 
 it("lists a list", async () => {
+  const list = { id: "", name: "foo" };
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [list];
+  });
+
   const iterator = buildLister(1).list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([{ id: "", name: "foo" }]);
+  expect((await iterator.next()).value).toEqual([list]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
