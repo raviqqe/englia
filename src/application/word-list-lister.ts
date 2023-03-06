@@ -19,6 +19,9 @@ export class WordListLister {
   ) {}
 
   public async *list(): AsyncIterable<IWordList[]> {
+    if (await this.authenticationController.isSignedIn()) {
+      throw new Error("User not signed in");
+    }
     let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
 
     const repository = (await this.authenticationController.isSignedIn())
