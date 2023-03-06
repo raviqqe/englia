@@ -20,6 +20,7 @@ export const WordListCheckBox = ({
   return (
     <div className={styles.container}>
       <input
+        className={styles.input}
         checked={checked}
         id={id}
         onChange={(event) => onChange(event.currentTarget.checked)}
