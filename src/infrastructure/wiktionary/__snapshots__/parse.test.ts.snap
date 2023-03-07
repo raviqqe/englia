@@ -256,7 +256,119 @@ exports[`parses a page of apple 1`] = `
 }
 `;
 
-exports[`parses a page of conjunction 1`] = `null`;
+exports[`parses a page of conjunction 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "conjunctions",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "The act of joining, or condition of being joined.",
+              "examples": [
+                "[…] Dr. Minchin in return was quite sure that man was not a mere machine or a fortuitous conjunction of atoms; […]",
+                "About them all there is that sort of stiff quaint unreality, that conjunction of the grotesque, and even of a certain bourgeois snugness, with passionate contortion and horror, that is so characteristic of Gothic art.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "grammar",
+                  "value": null,
+                },
+              ],
+              "description": "A word used to join other words or phrases together into sentences. The specific conjunction used shows how the two joined parts are related.",
+              "examples": [
+                "A comma is placed between short members of compound sentences, connected by and, but, for, nor, or, because, whereas, that expressing purpose (so that, in order that), and other conjunctions.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Cooccurrence; coincidence.",
+              "examples": [
+                "[…] the coexistence of one such phenomenon with another; or the succession of one such phenomenon to another: their conjunction, in short, so that where the one is found, we may calculate on finding both.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "astronomy",
+                  "value": null,
+                },
+              ],
+              "description": "The alignment of two bodies in the solar system such that they have the same longitude when seen from Earth.",
+              "examples": [
+                "The spectacular conjunction of Venus and Mars gave rise to a myriad of mythical interpretations.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "astrology",
+                  "value": null,
+                },
+              ],
+              "description": "An aspect in which planets are in close proximity to one another.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "logic",
+                  "value": null,
+                },
+              ],
+              "description": "The proposition resulting from the combination of two or more propositions using the ∧ ( ∧ {\\\\displaystyle \\\\land } ) operator.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A place where multiple things meet",
+              "examples": [
+                "Today there is a mountain called Ararat near the conjunction of the Turkish, Armenian, and Iranian borders.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "Sexual intercourse.",
+              "examples": [
+                "Certaine Nations (and amongst others, the Mahometane) abhorre Conjunction with women great with childe.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/kənˈd͡ʒʌŋk.ʃən/",
+      "word": "conjunction",
+    },
+  ],
+}
+`;
 
 exports[`parses a page of email 1`] = `
 {
