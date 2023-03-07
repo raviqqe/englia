@@ -20,6 +20,7 @@ const createInput = (html: string): Input<ChildNode> =>
 
 for (const page of [
   "apple",
+  "conjunction",
   "email",
   "fire",
   "go",
