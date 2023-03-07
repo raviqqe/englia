@@ -256,6 +256,8 @@ exports[`parses a page of apple 1`] = `
 }
 `;
 
+exports[`parses a page of conjunction 1`] = `null`;
+
 exports[`parses a page of email 1`] = `
 {
   "etymologies": [
