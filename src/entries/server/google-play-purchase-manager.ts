@@ -1,7 +1,7 @@
-import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
-import configuration from "@/configuration.json";
-import { googlePlayDeveloperApiKeyPath } from "./google-service-accounts";
 import { errorReporter } from "./error-reporter";
+import { googlePlayDeveloperApiKeyPath } from "./google-service-accounts";
+import configuration from "@/configuration.json";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 
 export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
   errorReporter,
