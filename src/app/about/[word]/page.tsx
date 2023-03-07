@@ -20,8 +20,8 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   word = decodeWordSlug(word, defaultWord);
 
   return (
-    <div>
-      <div className={styles.wordDefinition}>
+    <div className={styles.container}>
+      <div className={styles.definitionContainer}>
         <Suspense
           fallback={
             <div className={styles.loading}>
