@@ -3,7 +3,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
-import styles from "./page.module.scss";
+import styles from "./layout.module.scss";
 import { WordFountain } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 
