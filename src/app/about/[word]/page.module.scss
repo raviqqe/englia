@@ -1,33 +1,22 @@
-@import "@/app/system.module";
-
 .container {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  overflow-y: scroll;
-  overflow-x: hidden;
-
-  @media (max-width: $phone-width) {
-    gap: 0;
-  }
-
-  > * {
-    flex-shrink: 0;
-    scroll-margin-top: 5rem;
-  }
+  flex: 1;
+  overflow: hidden;
 }
 
-.background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
+.definitionContainer {
+  flex: 1;
+  overflow: hidden;
+}
 
-  > * {
-    width: 100%;
-    height: 100%;
-  }
+.linkContainer {
+  display: grid;
+  place-items: center;
+  padding-top: 1rem;
+  box-shadow: 0 -1rem 1rem var(--card-background-color);
+}
+
+.loading {
+  padding: 1.5rem 1rem;
 }
