@@ -4,7 +4,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { initializeServerApplication } from "@/entries/server";
+import { wordSearcher } from "@/entries/server/word-searcher";
 
 export interface IProps {
   params: {
@@ -16,7 +16,6 @@ export const generateMetadata = async ({
   params: { word },
 }: IProps): Promise<Metadata> => {
   word = decodeWordSlug(word, "");
-  const { wordSearcher } = await initializeServerApplication();
 
   return {
     description: generateWordDefinitionDescription(

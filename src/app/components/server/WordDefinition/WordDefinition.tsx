@@ -1,7 +1,7 @@
+import { wordSearcher } from "@/entries/server/word-searcher";
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
-import { initializeServerApplication } from "@/entries/server";
 
 interface IProps {
   word: string;
@@ -12,7 +12,6 @@ export const WordDefinition = async ({
   word,
   actionable,
 }: IProps): Promise<JSX.Element> => {
-  const { wordSearcher } = await initializeServerApplication();
   const definition = await wordSearcher.search(word);
 
   return (
