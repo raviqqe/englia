@@ -1,10 +1,7 @@
-import { FeatureSet } from "./FeatureSet";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
-import { Pricing } from "./Pricing";
-import { Splash } from "./Splash";
+import { Suspense } from "react";
 import styles from "./page.module.scss";
-import { WordFountain } from "@/app/components/client";
+import { Link, Loading } from "@/app/components";
+import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 
 // This is never rendered on clients.
@@ -23,15 +20,22 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   word = decodeWordSlug(word, defaultWord);
 
   return (
-    <main className={styles.container}>
-      <Header />
-      <Splash word={word} />
-      <FeatureSet />
-      <Pricing />
-      <Footer />
-      <div className={styles.background}>
-        <WordFountain />
+    <div className={styles.container}>
+      <div className={styles.definitionContainer}>
+        <Suspense
+          fallback={
+            <div className={styles.loading}>
+              <Loading />
+            </div>
+          }
+        >
+          {/* @ts-expect-error server component */}
+          <WordDefinition word={word} />
+        </Suspense>
       </div>
-    </main>
+      <div className={styles.linkContainer}>
+        <Link href={"/definition/" + word}>View in App</Link>
+      </div>
+    </div>
   );
 };

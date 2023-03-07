@@ -72,19 +72,3 @@
     }
   }
 }
-
-.wordDefinition {
-  flex: 1;
-  overflow: hidden;
-}
-
-.linkContainer {
-  display: grid;
-  place-items: center;
-  padding-top: 1rem;
-  box-shadow: 0 -1rem 1rem var(--card-background-color);
-}
-
-.loading {
-  padding: 1.5rem 1rem;
-}
