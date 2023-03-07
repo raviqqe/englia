@@ -1,29 +1,29 @@
-import { type WordSuggester } from "./application/word-suggester";
-import configuration from "./configuration.json";
-import { type IWordDefinition } from "./domain";
+import { type WordSuggester } from "@/application/word-suggester";
+import configuration from "@/configuration.json";
+import { type IWordDefinition } from "@/domain";
 import {
   type IErrorReporter,
   CachedJsonHttpClient,
   GotJsonHttpClient,
-} from "./infrastructure";
-import { CachedWordSearcher } from "./infrastructure/cached-word-searcher";
-import { FallbackWordSearcher } from "./infrastructure/fallback-word-searcher";
-import { FirebaseAdminInitializer } from "./infrastructure/firebase/firebase-admin-initializer";
-import { FirebaseStorageCache } from "./infrastructure/firebase/firebase-storage-cache";
-import { FirestoreCache } from "./infrastructure/firebase/firestore-cache";
-import { FirestoreSubscriptionRepository } from "./infrastructure/firebase/firestore-subscription-repository";
-import { FirestoreUserRepository } from "./infrastructure/firebase/firestore-user-repository";
-import { FreeDictionaryWordSearcher } from "./infrastructure/free-dictionary-word-searcher";
-import { GooglePlayPurchaseManager } from "./infrastructure/google-play-purchase-manager";
-import { GoogleServiceAccountInitializer } from "./infrastructure/google-service-account-initializer";
-import { HttpRequestAuthorizer } from "./infrastructure/http-request-authorizer";
-import { SentryErrorReporter } from "./infrastructure/sentry-error-reporter";
-import { type ISubscriptionRepository } from "./infrastructure/subscription-repository";
-import { type IUserRepository } from "./infrastructure/user-repository";
-import { WiktionaryPageFetcher } from "./infrastructure/wiktionary-page-fetcher";
-import { WiktionaryWordSearcher } from "./infrastructure/wiktionary-word-searcher";
-import { type IWordSearcher } from "./infrastructure/word-searcher";
-import { initializeWordSuggester } from "./server";
+} from "@/infrastructure";
+import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
+import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
+import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
+import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
+import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
+import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { type IUserRepository } from "@/infrastructure/user-repository";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
+import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
+import { type IWordSearcher } from "@/infrastructure/word-searcher";
+import { initializeWordSuggester } from "./server/word-suggestion";
 
 export * from "./server/word-suggestion";
 
