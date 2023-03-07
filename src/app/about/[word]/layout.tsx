@@ -16,17 +16,15 @@ interface IProps {
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => {
-  return (
-    <main className={styles.container}>
-      <Header />
-      <Splash word={decodeWordSlug(word, defaultWord)} />
-      <FeatureSet />
-      <Pricing />
-      <Footer />
-      <div className={styles.background}>
-        <WordFountain />
-      </div>
-    </main>
-  );
-};
+export default ({ params: { word } }: IProps): JSX.Element => (
+  <main className={styles.container}>
+    <Header />
+    <Splash word={decodeWordSlug(word, defaultWord)} />
+    <FeatureSet />
+    <Pricing />
+    <Footer />
+    <div className={styles.background}>
+      <WordFountain />
+    </div>
+  </main>
+);
