@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { FeatureSet } from "./FeatureSet";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -5,7 +6,6 @@ import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import { WordFountain } from "@/app/components/client";
-import { ReactNode } from "react";
 
 interface IProps {
   children: ReactNode;

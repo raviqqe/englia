@@ -1,8 +1,8 @@
+import { Suspense } from "react";
+import styles from "./page.module.scss";
 import { Link, Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
-import { Suspense } from "react";
-import styles from "./page.module.scss";
 
 // This is never rendered on clients.
 const defaultWord = "a";

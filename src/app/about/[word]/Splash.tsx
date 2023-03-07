@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./Splash.module.scss";
 import { SearchBar } from "@/app/components/client";
 
