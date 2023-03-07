@@ -4,7 +4,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { initializeServerApplication } from "@/server";
+import { initializeServerApplication } from "@/entries/server";
 
 export interface IProps {
   params: {
