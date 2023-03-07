@@ -3479,6 +3479,196 @@ exports[`parses a page of sound 1`] = `
 }
 `;
 
+exports[`parses a page of sovereign 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "value": "more sovereign",
+            },
+            {
+              "name": "superlative",
+              "value": "most sovereign",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Exercising power of rule.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Exceptional in quality.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "now rare",
+                  "value": null,
+                },
+                {
+                  "name": "pharmacology",
+                  "value": null,
+                },
+              ],
+              "description": "Extremely potent or effective (of a medicine, remedy etc.).",
+              "examples": [
+                "The ſoueraigne weede betwixt two marbles plaine She pownded ſmall, and did in peeces bruze, And then atweene her lilly handes twaine, Into his wound the iuyce thereof did ſcruze […]",
+                "Homer of Moly and Nepenthe singes: Moly, the gods most soveraigne hearbe divine. Nepenth Hellen's drink, which gladnes brings,— Hart's greife repells, and doth ye witts refine.",
+                "a sovereign remedy",
+                "Such a sovereign influence has this passion upon the regulation of the lives and actions of men.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Having supreme, ultimate power.",
+              "examples": [
+                "You're the keeper of the castle So be a father to your children The provider of all their daily needs Like a sovereign Lord protector Be their destiny's director And they'll do well to follow where you lead.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Princely; royal.",
+              "examples": [
+                "You pity not the state, nor the remembrance of his most sovereign name.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Predominant; greatest; utmost; paramount.",
+              "examples": [
+                "We acknowledge him [God] our sovereign good.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "sovereigns",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A monarch; the ruler of a country.",
+              "examples": [
+                "The petty ſtreames that paie a dailie det To their ſalt ſoveraigne with their freſh fals haſt, Adde to his flowe, but alter not his taſt.",
+                "Is this the Region, this the Soil, the Clime, Said then the lost Archangel, this the seat That we must change for Heaven?, this mournful gloom For that celestial light? Be it so, since hee Who now is Sovran can dispose and bid What shall be right : fardest from him is best Whom reason hath equald, force hath made supream Above his equals. […]",
+                "No question is to be made but that the bed of the Missisippi[sic] belongs to the sovereign, that is, to the nation.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "One who is not a subject to a ruler or nation.",
+              "examples": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Short for sovereign citizen.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [],
+              "description": "A gold coin of the United Kingdom, with a nominal value of one pound sterling but in practice used as a bullion coin.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A former Australian gold coin, minted from 1855–1931, of one pound value.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A very large champagne bottle with the capacity of about 25 liters, equivalent to 33+1⁄3 standard bottles.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Any butterfly of the tribe Nymphalini, or genus Basilarchia, as the ursula and the viceroy.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "UK",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A large, garish ring; a sovereign ring.",
+              "examples": [
+                "No, someone who wears loads of sovereigns as well loads of gold and has uh a curly perm and peroxide blonde hair, orange, orange sunbed skin and a fringe like this blow-dried to death, that’s a ‘scally’.",
+                "No visible tattoos, sovereigns, mismatched jewellery, scrunchies, large clips or hoop earrings.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "sovereigns",
+            },
+            {
+              "name": "present participle",
+              "value": "sovereigning",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "sovereigned",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To rule over as a sovereign.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈsɒv.ɹɪn/",
+      "word": "sovereign",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of synapse 1`] = `
 {
   "etymologies": [
