@@ -20,7 +20,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
   word = decodeWordSlug(word, defaultWord);
 
   return (
-    <>
+    <div>
       <div className={styles.wordDefinition}>
         <Suspense
           fallback={
@@ -36,6 +36,6 @@ export default ({ params: { word } }: IProps): JSX.Element => {
       <div className={styles.linkContainer}>
         <Link href={"/definition/" + word}>View in App</Link>
       </div>
-    </>
+    </div>
   );
 };
