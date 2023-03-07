@@ -57,13 +57,13 @@
     "sort-json": "^2.0.1",
     "tiny-async-pool": "^2.1.0",
     "use-window-focus": "^1.4.2",
-    "zod": "^3.21.2"
+    "zod": "^3.21.4"
   },
   "devDependencies": {
     "@axe-core/react": "^4.6.0",
     "@raviqqe/eslint-config": "^1.0.22",
     "@raviqqe/react-tsconfig": "^1.0.12",
-    "@sentry/cli": "^2.13.0",
+    "@sentry/cli": "^2.14.4",
     "@testing-library/react": "^14.0.0",
     "@types/lodash": "^4.14.191",
     "@types/luxon": "^3.2.0",
