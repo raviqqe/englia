@@ -129,7 +129,7 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !hasAnyTag(node, [...range(1, 7).map((level) => "h" + level), "p"])
+            !hasAnyTag(node, [...range(1, 7).map((level) => `h${level}`), "p"])
         )
       ),
       inner(
