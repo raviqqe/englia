@@ -45,15 +45,19 @@ const headers = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    appDir: true,
-    topLevelAwait: true,
-  },
+  experimental: { appDir: true },
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: async () => {
     return [{ source: "/:path*", headers }];
   },
+  webpack: (configuration) => ({
+    ...configuration,
+    experiments: {
+      ...configuration.experiments,
+      topLevelAwait: true,
+    },
+  }),
 };
 
 export default withSentryConfig(
