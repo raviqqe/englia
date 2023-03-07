@@ -3,22 +3,28 @@ import { type IWordSearcher, type IErrorReporter } from "@/infrastructure";
 
 export class FallbackWordSearcher implements IWordSearcher {
   constructor(
-    private readonly searchers: IWordSearcher[],
+    private readonly primarySearcher: IWordSearcher,
+    private readonly fallbackSearcher: IWordSearcher,
     private readonly errorReporter: IErrorReporter
   ) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {
-    let lastError: unknown = null;
+    try {
+      const definition = await this.primarySearcher.search(word);
 
-    for (const searcher of this.searchers) {
-      try {
-        return await searcher.search(word);
-      } catch (error) {
-        this.errorReporter.report(error, { word });
-        lastError = error;
+      if (definition) {
+        return definition;
       }
+    } catch (error) {
+      this.errorReporter.report(error, { word });
     }
 
-    throw lastError;
+    const definition = await this.fallbackSearcher.search(word);
+
+    if (definition) {
+      this.errorReporter.report(new Error("Word definition missing"), { word });
+    }
+
+    return definition;
   }
 }

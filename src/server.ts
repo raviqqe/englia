@@ -70,24 +70,22 @@ export const initializeServerApplication =
       subscriptionRepository: new FirestoreSubscriptionRepository(firebaseApp),
       userRepository: new FirestoreUserRepository(firebaseApp),
       wordSearcher: new FallbackWordSearcher(
-        [
-          new CachedWordSearcher(
-            new WiktionaryWordSearcher(
-              new WiktionaryPageFetcher(
-                new CachedJsonHttpClient(
-                  jsonHttpClient,
-                  new FirebaseStorageCache(firebaseApp, "wiktionary")
-                )
+        new CachedWordSearcher(
+          new WiktionaryWordSearcher(
+            new WiktionaryPageFetcher(
+              new CachedJsonHttpClient(
+                jsonHttpClient,
+                new FirebaseStorageCache(firebaseApp, "wiktionary")
               )
-            ),
-            new FirestoreCache<IWordDefinition>(
-              firebaseApp,
-              "words",
-              wordDefinitionVersion
             )
           ),
-          new FreeDictionaryWordSearcher(jsonHttpClient),
-        ],
+          new FirestoreCache<IWordDefinition>(
+            firebaseApp,
+            "words",
+            wordDefinitionVersion
+          )
+        ),
+        new FreeDictionaryWordSearcher(jsonHttpClient),
         errorReporter
       ),
       wordSuggester: initializeWordSuggester(),
