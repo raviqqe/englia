@@ -1,4 +1,41 @@
+import { Link, Loading } from "@/app/components";
+import { WordDefinition } from "@/app/components/server";
+import { decodeWordSlug } from "@/app/utilities";
+import { Suspense } from "react";
+import styles from "./page.module.scss";
+
+// This is never rendered on clients.
+const defaultWord = "a";
+
 // TODO Is this necessary to enable SSG?
 export const generateStaticParams = (): never[] => [];
 
-export default (): null => null;
+interface IProps {
+  params: {
+    word: string;
+  };
+}
+
+export default ({ params: { word } }: IProps): JSX.Element => {
+  word = decodeWordSlug(word, defaultWord);
+
+  return (
+    <>
+      <div className={styles.wordDefinition}>
+        <Suspense
+          fallback={
+            <div className={styles.loading}>
+              <Loading />
+            </div>
+          }
+        >
+          {/* @ts-expect-error server component */}
+          <WordDefinition word={word} />
+        </Suspense>
+      </div>
+      <div className={styles.linkContainer}>
+        <Link href={"/definition/" + word}>View in App</Link>
+      </div>
+    </>
+  );
+};

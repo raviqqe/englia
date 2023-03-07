@@ -5,21 +5,16 @@ import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import { WordFountain } from "@/app/components/client";
-import { decodeWordSlug } from "@/app/utilities";
-
-// This is never rendered on clients.
-const defaultWord = "a";
+import { ReactNode } from "react";
 
 interface IProps {
-  params: {
-    word: string;
-  };
+  children: ReactNode;
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => (
+export default ({ children }: IProps): JSX.Element => (
   <main className={styles.container}>
     <Header />
-    <Splash word={decodeWordSlug(word, defaultWord)} />
+    <Splash>{children}</Splash>
     <FeatureSet />
     <Pricing />
     <Footer />
