@@ -20,6 +20,7 @@ const createInput = (html: string): Input<ChildNode> =>
 
 for (const page of [
   "apple",
+  "conjunction",
   "email",
   "fire",
   "go",
@@ -29,6 +30,7 @@ for (const page of [
   "rectangular",
   "savannah",
   "sound",
+  "sovereign",
   "synapse",
 ]) {
   it(`parses a page of ${page}`, async () => {

@@ -20,7 +20,7 @@ import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact, flattenDeep } from "lodash";
+import { compact, flattenDeep, range } from "lodash";
 import { removeAnnotations } from "./normalization";
 import {
   type IAttribute,
@@ -125,7 +125,13 @@ export const word = (): Parser<
 > =>
   map(
     prefix(
-      many(blankNode()),
+      many(
+        token(
+          (node: ChildNode) =>
+            node.type === ElementType.Text ||
+            !hasAnyTag(node, [...range(1, 7).map((level) => `h${level}`), "p"])
+        )
+      ),
       inner(
         element((node: ChildNode) => hasTag(node, "p")),
         prefix(
@@ -343,11 +349,6 @@ const inner = <V>(
 
 const skipTo = <V>(parser: Parser<ChildNode, V>) =>
   prefix(many(not(parser)), parser);
-
-const blankNode = () =>
-  token(
-    (node: ChildNode) => node.type === ElementType.Text || hasTag(node, "div")
-  );
 
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
