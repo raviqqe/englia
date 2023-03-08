@@ -2,21 +2,17 @@
 
 import { MdLogout } from "react-icons/md";
 import { Button } from "@/app/components";
-import { useApplication, useSettings } from "@/app/hooks";
+import { useSettings } from "@/app/hooks";
+import { authenticationController } from "@/entries/client/authentication-controller";
 
 export const SignOutButton = (): JSX.Element => {
-  const application = useApplication();
   const { reload } = useSettings();
 
   return (
     <Button
       icon={<MdLogout />}
       onClick={async () => {
-        if (!application) {
-          return;
-        }
-
-        await application.authenticationController.signOut();
+        await authenticationController.signOut();
         reload();
       }}
       theme="secondary"

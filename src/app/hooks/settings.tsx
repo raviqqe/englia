@@ -1,9 +1,12 @@
 "use client";
 
+import { authenticationController } from "@/entries/client/authentication-controller";
+import { internalApiClient } from "@/entries/client/internal-api-client";
+import { subscriptionAvailabilityChecker } from "@/entries/client/subscription-availability-checker";
+import { subscriptionChecker } from "@/entries/client/subscription-checker";
 import { createContext, type ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
-import { useApplication } from "./application";
 import { type Theme, useTheme } from "./theme";
 
 interface ISettings {
@@ -47,29 +50,23 @@ interface IProps {
 }
 
 export const SettingsProvider = ({ children }: IProps): JSX.Element => {
-  const application = useApplication();
-
   const signInState = useAsyncRetry(
-    async () => application?.authenticationController.isSignedIn(),
-    [application]
+    async () => authenticationController.isSignedIn(),
+    []
   );
   const subscriptionAvailabilityState = useAsyncRetry(
-    async () => application?.subscriptionAvailabilityChecker.check(),
-    [application]
+    async () => subscriptionAvailabilityChecker.check(),
+    []
   );
   const subscriptionState = useAsyncRetry(async () => {
-    if (!application) {
-      return undefined;
-    }
-
-    const signedIn = await application.authenticationController.isSignedIn();
+    const signedIn = await authenticationController.isSignedIn();
 
     if (signedIn) {
-      await application.internalApiClient.updateSubscriptionStatus();
+      await internalApiClient.updateSubscriptionStatus();
     }
 
-    return application.subscriptionChecker.check();
-  }, [application]);
+    return subscriptionChecker.check();
+  }, []);
 
   const reload = () => {
     for (const state of [

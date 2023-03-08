@@ -2,15 +2,13 @@
 
 import styles from "./CreateListButton.module.scss";
 import { AddIcon } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { wordListCreator } from "@/entries/client/word-list-creator";
 
 interface IProps {
   onCreate?: () => void;
 }
 
 export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
-  const application = useApplication();
-
   return (
     <button
       aria-label="Create a new list"
@@ -22,7 +20,7 @@ export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
           return;
         }
 
-        await application?.wordListCreator.create({ name });
+        await wordListCreator.create({ name });
         onCreate?.();
       }}
     >

@@ -18,8 +18,10 @@ import {
   WordPillSet,
 } from "@/app/components";
 import { WordPill } from "@/app/components/WordPill";
-import { useApplication, useAsyncIterable, useMemoRetry } from "@/app/hooks";
+import { useAsyncIterable, useMemoRetry } from "@/app/hooks";
 import { type IWordList } from "@/domain";
+import { wordListRepository } from "@/entries/client/word-list-repository";
+import { wordListUpdater } from "@/entries/client/word-list-updater";
 
 interface IProps {
   list: IWordList;
@@ -27,10 +29,9 @@ interface IProps {
 }
 
 export const WordList = ({ list, onRename }: IProps): JSX.Element => {
-  const application = useApplication();
   const [iterable, retry] = useMemoRetry(
-    () => application?.wordListRepository.listWords(list.id),
-    [application, list.id]
+    () => wordListRepository.listWords(list.id),
+    [list.id]
   );
   const { value: words, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
@@ -61,7 +62,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                     return;
                   }
 
-                  await application?.wordListUpdater.update(list.id, {
+                  await wordListUpdater.update(list.id, {
                     name,
                   });
                   setMenuOpen(false);
@@ -82,15 +83,12 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
               <FlatButton
                 icon={<DeleteIcon />}
                 onClick={async () => {
-                  if (
-                    !application ||
-                    !window.confirm("Are you sure to delete this list?")
-                  ) {
+                  if (!window.confirm("Are you sure to delete this list?")) {
                     setMenuOpen(false);
                     return;
                   }
 
-                  await application.wordListRepository.delete(list.id);
+                  await wordListRepository.delete(list.id);
                   setMenuOpen(false);
                   router.push("/list");
                 }}
@@ -117,10 +115,7 @@ export const WordList = ({ list, onRename }: IProps): JSX.Element => {
                 icon={<DeleteIcon />}
                 key={word}
                 onClick={async () => {
-                  await application?.wordListRepository.deleteWord(
-                    list.id,
-                    word
-                  );
+                  await wordListRepository.deleteWord(list.id, word);
                   retry();
                 }}
                 word={word}

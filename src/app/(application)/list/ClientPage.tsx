@@ -11,20 +11,12 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components";
-import {
-  useApplication,
-  useAsyncIterable,
-  useMemoRetry,
-  useSettings,
-} from "@/app/hooks";
+import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
+import { wordListLister } from "@/entries/client/word-list-lister";
 
 export const Page = (): JSX.Element => {
-  const application = useApplication();
   const settings = useSettings();
-  const [iterable, retry] = useMemoRetry(
-    () => application?.wordListLister.list(),
-    [application]
-  );
+  const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,

@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
-import { useApplication } from "@/app/hooks";
 import { sanitizeInput } from "@/app/utilities";
 import { normalizeText } from "@/domain";
+import { internalApiClient } from "@/entries/client/internal-api-client";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
@@ -18,7 +18,6 @@ interface IProps {
 export const SearchBar = ({ basePath }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
-  const application = useApplication();
   const [word, setWord] = useState("");
 
   const createLink = useCallback(
@@ -39,10 +38,9 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
 
   // TODO Inject a word suggestion handler.
   useDebounce(
-    async () =>
-      setWords((await application?.internalApiClient.suggestWords(word)) ?? []),
+    async () => setWords((await internalApiClient.suggestWords(word)) ?? []),
     searchDelay,
-    [application, word]
+    [word]
   );
 
   return (

@@ -6,10 +6,11 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import { useApplication, useAsyncIterable, useSettings } from "@/app/hooks";
+import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
+import { searchHistoryLister } from "@/entries/client/search-history-lister";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -21,11 +22,10 @@ const getTimes = (): { name: string; time: Date }[] => [
 const restTimeName = "Even before...";
 
 export const Page = (): JSX.Element => {
-  const application = useApplication();
   const { subscribed } = useSettings();
   const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
-    () => application?.searchHistoryLister.list(),
-    [application]
+    () => searchHistoryLister.list(),
+    []
   );
   const { value: words, done, next, loading } = useAsyncIterable(iterable);
 

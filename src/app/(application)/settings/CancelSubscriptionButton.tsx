@@ -1,14 +1,10 @@
 "use client";
 
 import { CancelButton } from "@/app/components";
-import { useApplication } from "@/app/hooks";
+import { purchaseController } from "@/infrastructure/test";
 
 export const CancelSubscriptionButton = (): JSX.Element => {
-  const application = useApplication();
-
   return (
-    <CancelButton
-      onClick={() => application?.purchaseController.cancelSubscription()}
-    />
+    <CancelButton onClick={() => purchaseController.cancelSubscription()} />
   );
 };
