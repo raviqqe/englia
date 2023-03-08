@@ -1,10 +1,10 @@
-import { type FirebaseApp, FirebaseError } from "firebase/app";
+import { FirebaseError } from "firebase/app";
 import {
   type Auth,
   deleteUser,
-  getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  browserPopupRedirectResolver,
 } from "firebase/auth";
 import {
   type AuthenticationProvider,
@@ -17,11 +17,9 @@ const statusCheckDelay = 10;
 export class FirebaseAuthenticationController
   implements IAuthenticationController
 {
-  private readonly auth: Auth;
   private signedIn: boolean | null = null;
 
-  constructor(app: FirebaseApp) {
-    this.auth = getAuth(app);
+  constructor(private readonly auth: Auth) {
     this.auth.onAuthStateChanged((user) => {
       this.signedIn = !!user;
     });
@@ -29,7 +27,11 @@ export class FirebaseAuthenticationController
 
   public async signIn(_provider: AuthenticationProvider): Promise<void> {
     try {
-      await signInWithPopup(this.auth, new GoogleAuthProvider());
+      await signInWithPopup(
+        this.auth,
+        new GoogleAuthProvider(),
+        browserPopupRedirectResolver
+      );
     } catch (error) {
       if (
         error instanceof FirebaseError &&

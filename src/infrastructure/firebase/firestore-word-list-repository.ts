@@ -1,5 +1,5 @@
 import { type FirebaseApp } from "firebase/app";
-import { type Auth, getAuth } from "firebase/auth";
+import { type Auth } from "firebase/auth";
 import {
   collection,
   type CollectionReference,
@@ -30,15 +30,14 @@ interface IWordListWord {
 }
 
 export class FirestoreWordListRepository implements IWordListRepository {
-  private readonly auth: Auth;
   private readonly firestore: Firestore;
 
   constructor(
     app: FirebaseApp,
+    private readonly auth: Auth,
     private readonly listBatchSize: number,
     private readonly wordBatchSize: number
   ) {
-    this.auth = getAuth(app);
     this.firestore = getFirestore(app);
   }
 
