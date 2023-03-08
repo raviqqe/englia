@@ -1,8 +1,6 @@
 import { type IErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
-const initializationDelay = 5000;
-
 export class SentryErrorReporter implements IErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
@@ -12,8 +10,7 @@ export class SentryErrorReporter implements IErrorReporter {
         () =>
           void (async () => {
             this.sentry ??= await import("@sentry/nextjs");
-          })(),
-        { timeout: initializationDelay }
+          })()
       );
     }
   }
