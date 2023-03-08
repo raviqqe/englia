@@ -12,18 +12,15 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components";
-import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { useAsyncIterable } from "@/app/hooks";
+import { wordListLister } from "@/entries/client/word-list-lister";
 
 interface IProps {
   word: string;
 }
 
 export const AddToListModal = ({ word }: IProps): JSX.Element => {
-  const application = useApplication();
-  const iterable = useMemo(
-    () => application?.wordListLister.list(),
-    [application]
-  );
+  const iterable = useMemo(() => wordListLister.list(), []);
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,

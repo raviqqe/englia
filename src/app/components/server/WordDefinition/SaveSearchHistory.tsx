@@ -1,19 +1,14 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { useApplication } from "@/app/hooks";
+import { searchHistorySaver } from "@/entries/client/search-history-saver";
 
 interface IProps {
   word: string;
 }
 
 export const SaveSearchHistory = ({ word }: IProps): null => {
-  const application = useApplication();
-
-  useAsync(
-    async () => application?.searchHistorySaver.save(word),
-    [application]
-  );
+  useAsync(async () => searchHistorySaver.save(word), []);
 
   return null;
 };

@@ -1,24 +1,21 @@
 "use client";
 
 import { Button, DeleteIcon } from "@/app/components";
-import { useApplication, useSettings } from "@/app/hooks";
+import { useSettings } from "@/app/hooks";
+import { accountDeleter } from "@/entries/client/account-deleter";
 
 export const DeleteAccountButton = (): JSX.Element => {
-  const application = useApplication();
   const { reload } = useSettings();
 
   return (
     <Button
       icon={<DeleteIcon />}
       onClick={async () => {
-        if (
-          !application ||
-          !window.confirm("Are you sure to delete this account?")
-        ) {
+        if (!window.confirm("Are you sure to delete this account?")) {
           return;
         }
 
-        await application.accountDeleter.delete();
+        await accountDeleter.delete();
         reload();
       }}
       theme="dangerous"

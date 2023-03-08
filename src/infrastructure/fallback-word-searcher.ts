@@ -16,13 +16,15 @@ export class FallbackWordSearcher implements IWordSearcher {
         return definition;
       }
     } catch (error) {
-      this.errorReporter.report(error, { word });
+      await this.errorReporter.report(error, { word });
     }
 
     const definition = await this.fallbackSearcher.search(word);
 
     if (definition) {
-      this.errorReporter.report(new Error("Word definition missing"), { word });
+      await this.errorReporter.report(new Error("Word definition missing"), {
+        word,
+      });
     }
 
     return definition;

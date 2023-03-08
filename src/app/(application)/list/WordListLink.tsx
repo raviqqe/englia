@@ -5,18 +5,18 @@ import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
-import { useApplication, useAsyncIterable } from "@/app/hooks";
+import { useAsyncIterable } from "@/app/hooks";
 import { type IWordList } from "@/domain";
+import { wordListRepository } from "@/entries/client/word-list-repository";
 
 interface IProps {
   list: IWordList;
 }
 
 export const WordListLink = ({ list }: IProps): JSX.Element => {
-  const application = useApplication();
   const iterable = useMemo(
-    () => application?.wordListRepository.listWords(list.id),
-    [application, list.id]
+    () => wordListRepository.listWords(list.id),
+    [list.id]
   );
   const { value: words, next } = useAsyncIterable(iterable);
 

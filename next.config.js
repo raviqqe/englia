@@ -51,6 +51,13 @@ const nextConfig = {
   headers: async () => {
     return [{ source: "/:path*", headers }];
   },
+  webpack: (configuration) => ({
+    ...configuration,
+    experiments: {
+      ...configuration.experiments,
+      topLevelAwait: true,
+    },
+  }),
 };
 
 export default withSentryConfig(

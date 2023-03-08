@@ -48,7 +48,7 @@ export class GooglePlayPurchaseManager {
     const purchase = await this.getPurchase(token);
 
     if (!this.isSubscriptionStateValid(purchase)) {
-      this.errorReporter.report(
+      await this.errorReporter.report(
         new Error(
           `Unexpected subscription state: ${String(purchase.subscriptionState)}`
         )
@@ -56,7 +56,7 @@ export class GooglePlayPurchaseManager {
 
       return false;
     } else if (purchase.acknowledgementState !== AcknowledgeState.Pending) {
-      this.errorReporter.report(
+      await this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(
             purchase.acknowledgementState

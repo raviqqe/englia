@@ -59,7 +59,7 @@ export class BrowserPurchaseController implements IPurchaseController {
         undefined as unknown as PaymentDetailsInit
       ).show();
     } catch (error) {
-      this.errorReporter.report(error);
+      await this.errorReporter.report(error);
       return;
     }
 
@@ -71,7 +71,7 @@ export class BrowserPurchaseController implements IPurchaseController {
 
       await response.complete(verified ? "success" : "fail");
     } catch (error) {
-      this.errorReporter.report(error, {
+      await this.errorReporter.report(error, {
         item,
         purchaseResponse: response.details,
       });
@@ -111,7 +111,7 @@ export class BrowserPurchaseController implements IPurchaseController {
 
       return true;
     } catch (error) {
-      this.errorReporter.report(error);
+      await this.errorReporter.report(error);
 
       return false;
     }

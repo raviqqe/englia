@@ -1,28 +1,28 @@
 import { z } from "zod";
 import { authorizationMiddleware, loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
+import { googlePlayPurchaseManager } from "@/entries/server/google-play-purchase-manager";
+import { subscriptionRepository } from "@/entries/server/subscription-repository";
+import { userRepository } from "@/entries/server/user-repository";
 
 export const updateSubscriptionStatus = t.procedure
   .use(loggingMiddleware)
   .use(authorizationMiddleware)
   .input(z.void())
   .output(z.void())
-  .mutation(async ({ ctx: { application, userId } }) => {
-    const subscription = await application.subscriptionRepository.findByUserId(
-      userId
-    );
+  .mutation(async ({ ctx: { userId } }) => {
+    const subscription = await subscriptionRepository.findByUserId(userId);
 
     if (!subscription) {
       return;
     }
 
-    const subscribed =
-      await application.googlePlayPurchaseManager.getSubscriptionStatus(
-        subscription.token
-      );
+    const subscribed = await googlePlayPurchaseManager.getSubscriptionStatus(
+      subscription.token
+    );
 
-    await application.subscriptionRepository.update(subscription.token, {
+    await subscriptionRepository.update(subscription.token, {
       cancelled: !subscribed,
     });
-    await application.userRepository.update(userId, { subscribed });
+    await userRepository.update(userId, { subscribed });
   });

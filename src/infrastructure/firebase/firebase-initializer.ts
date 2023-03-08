@@ -3,6 +3,7 @@ import {
   type FirebaseOptions,
   getApps,
   initializeApp,
+  FirebaseError,
 } from "firebase/app";
 import {
   enableMultiTabIndexedDbPersistence,
@@ -26,7 +27,15 @@ export class FirebaseInitializer {
 
     app = initializeApp(this.configuration);
 
-    await enableMultiTabIndexedDbPersistence(getFirestore(app));
+    if (typeof window === "object") {
+      try {
+        await enableMultiTabIndexedDbPersistence(getFirestore(app));
+      } catch (error) {
+        if (error instanceof FirebaseError && error.code !== "unimplemented") {
+          throw error;
+        }
+      }
+    }
 
     return app;
   }

@@ -1,16 +1,16 @@
 "use client";
 
 import { SubscribeButton as Button } from "@/app/components";
-import { useApplication, useSettings } from "@/app/hooks";
+import { useSettings } from "@/app/hooks";
+import { purchaseController } from "@/entries/client/purchase-controller";
 
 export const SubscribeButton = (): JSX.Element => {
-  const application = useApplication();
   const { reload } = useSettings();
 
   return (
     <Button
       onClick={async () => {
-        await application?.purchaseController.purchaseSubscription();
+        await purchaseController.purchaseSubscription();
         reload();
       }}
     />

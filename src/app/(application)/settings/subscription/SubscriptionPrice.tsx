@@ -3,8 +3,9 @@
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
-import { useApplication, useLocale } from "@/app/hooks";
+import { useLocale } from "@/app/hooks";
 import configuration from "@/configuration.json";
+import { purchaseController } from "@/entries/client/purchase-controller";
 import { type IPrice } from "@/infrastructure/purchase-controller";
 
 const defaultPrice: IPrice = {
@@ -13,10 +14,9 @@ const defaultPrice: IPrice = {
 };
 
 export const SubscriptionPrice = (): JSX.Element => {
-  const application = useApplication();
   const locale = useLocale();
   const { value: price = defaultPrice, loading } = useAsync(
-    async () => application?.purchaseController.getPrice(),
+    async () => purchaseController.getPrice(),
     []
   );
 

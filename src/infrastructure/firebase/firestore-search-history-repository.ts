@@ -1,5 +1,5 @@
 import { type FirebaseApp } from "firebase/app";
-import { type Auth, getAuth } from "firebase/auth";
+import { type Auth } from "firebase/auth";
 import {
   collection,
   type CollectionReference,
@@ -26,11 +26,13 @@ interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
 export class FirestoreSearchHistoryRepository
   implements ISearchHistoryRepository
 {
-  private readonly auth: Auth;
   private readonly firestore: Firestore;
 
-  constructor(app: FirebaseApp, private readonly batchSize: number) {
-    this.auth = getAuth(app);
+  constructor(
+    app: FirebaseApp,
+    private readonly auth: Auth,
+    private readonly batchSize: number
+  ) {
     this.firestore = getFirestore(app);
   }
 
