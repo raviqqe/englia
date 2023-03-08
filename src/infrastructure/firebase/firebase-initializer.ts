@@ -27,11 +27,13 @@ export class FirebaseInitializer {
 
     app = initializeApp(this.configuration);
 
-    try {
-      await enableMultiTabIndexedDbPersistence(getFirestore(app));
-    } catch (error) {
-      if (error instanceof FirebaseError && error.code !== "unimplemented") {
-        throw error;
+    if (typeof window === "object") {
+      try {
+        await enableMultiTabIndexedDbPersistence(getFirestore(app));
+      } catch (error) {
+        if (error instanceof FirebaseError && error.code !== "unimplemented") {
+          throw error;
+        }
       }
     }
 
