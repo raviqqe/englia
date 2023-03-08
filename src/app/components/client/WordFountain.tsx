@@ -58,7 +58,7 @@ export const WordFountain = (): JSX.Element => {
   const [time, setTime] = useState(0);
   const [words, setWords] = useState<{ word: string; random: number }[]>([]);
 
-  useRafLoop(async (elapsedTime) => {
+  useRafLoop((elapsedTime) => {
     if (elapsedTime - time < interval) {
       return;
     }
@@ -69,13 +69,15 @@ export const WordFountain = (): JSX.Element => {
       return;
     }
 
-    setWords([
-      ...words,
-      {
-        random: Math.random(),
-        word: await internalApiClient.sampleWord(),
-      },
-    ]);
+    void (async () => {
+      setWords([
+        ...words,
+        {
+          random: Math.random(),
+          word: await internalApiClient.sampleWord(),
+        },
+      ]);
+    })();
   });
 
   return (

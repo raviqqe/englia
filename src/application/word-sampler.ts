@@ -1,5 +1,5 @@
-import words from "@/../data/words.json";
 import { sample } from "lodash-unified";
+import words from "@/../data/words.json";
 
 const defaultWord = "infinity";
 
