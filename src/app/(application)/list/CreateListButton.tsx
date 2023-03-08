@@ -8,23 +8,21 @@ interface IProps {
   onCreate?: () => void;
 }
 
-export const CreateListButton = ({ onCreate }: IProps): JSX.Element => {
-  return (
-    <button
-      aria-label="Create a new list"
-      className={styles.container}
-      onClick={async () => {
-        const name = window.prompt("List name?");
+export const CreateListButton = ({ onCreate }: IProps): JSX.Element => (
+  <button
+    aria-label="Create a new list"
+    className={styles.container}
+    onClick={async () => {
+      const name = window.prompt("List name?");
 
-        if (!name) {
-          return;
-        }
+      if (!name) {
+        return;
+      }
 
-        await wordListCreator.create({ name });
-        onCreate?.();
-      }}
-    >
-      <AddIcon className={styles.icon} />
-    </button>
-  );
-};
+      await wordListCreator.create({ name });
+      onCreate?.();
+    }}
+  >
+    <AddIcon className={styles.icon} />
+  </button>
+);

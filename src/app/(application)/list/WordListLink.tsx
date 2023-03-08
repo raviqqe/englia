@@ -7,7 +7,7 @@ import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
 import { type IWordList } from "@/domain";
-import { wordListRepository } from "@/infrastructure/test";
+import { wordListRepository } from "@/entries/client/word-list-repository";
 
 interface IProps {
   list: IWordList;

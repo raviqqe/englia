@@ -1,9 +1,9 @@
-import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
-import { IPurchaseController } from "@/infrastructure/purchase-controller";
-import configuration from "@/configuration.json";
-import { internalApiClient } from "./internal-api-client";
-import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
 import { errorReporter } from "./error-reporter";
+import { internalApiClient } from "./internal-api-client";
+import configuration from "@/configuration.json";
+import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
+import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
+import { type IPurchaseController } from "@/infrastructure/purchase-controller";
 
 export const purchaseController: IPurchaseController =
   new BrowserPurchaseController(
