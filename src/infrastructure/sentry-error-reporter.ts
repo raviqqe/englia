@@ -8,12 +8,14 @@ export class SentryErrorReporter implements IErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
   constructor() {
-    window.requestIdleCallback(
-      async () => {
-        this.sentry ??= await import("@sentry/nextjs");
-      },
-      { timeout: initializationDelay }
-    );
+    if (typeof window === "object") {
+      window.requestIdleCallback(
+        async () => {
+          this.sentry ??= await import("@sentry/nextjs");
+        },
+        { timeout: initializationDelay }
+      );
+    }
   }
 
   public async report(
