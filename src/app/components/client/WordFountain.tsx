@@ -1,14 +1,13 @@
 "use client";
 
 import classNames from "classnames";
-import { sampleSize } from "lodash-unified";
 import { Caveat } from "next/font/google";
 import css from "noop-tag";
 import { useState } from "react";
 import { useRafLoop } from "react-use";
 import styles from "./WordFountain.module.scss";
-import allWords from "@/../data/words.json";
 import { useLetterId } from "@/app/hooks";
+import { internalApiClient } from "@/entries/client/internal-api-client";
 
 const interval = 2000;
 const probability = 0.8;
@@ -59,7 +58,7 @@ export const WordFountain = (): JSX.Element => {
   const [time, setTime] = useState(0);
   const [words, setWords] = useState<{ word: string; random: number }[]>([]);
 
-  useRafLoop((elapsedTime) => {
+  useRafLoop(async (elapsedTime) => {
     if (elapsedTime - time < interval) {
       return;
     }
@@ -72,10 +71,10 @@ export const WordFountain = (): JSX.Element => {
 
     setWords([
       ...words,
-      ...sampleSize(allWords).map((word) => ({
+      {
         random: Math.random(),
-        word,
-      })),
+        word: await internalApiClient.sampleWord(),
+      },
     ]);
   });
 
