@@ -1,22 +1,8 @@
 import { type IErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
-const initializationDelay = 5000;
-
 export class SentryErrorReporter implements IErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
-
-  constructor() {
-    if (typeof window === "object") {
-      window.requestIdleCallback(
-        () =>
-          void (async () => {
-            this.sentry ??= await import("@sentry/nextjs");
-          })(),
-        { timeout: initializationDelay }
-      );
-    }
-  }
 
   public async report(
     error: unknown,
