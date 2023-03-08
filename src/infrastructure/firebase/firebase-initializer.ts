@@ -3,12 +3,12 @@ import {
   type FirebaseOptions,
   getApps,
   initializeApp,
+  FirebaseError,
 } from "firebase/app";
 import {
   enableMultiTabIndexedDbPersistence,
   getFirestore,
 } from "firebase/firestore";
-import { type FirebaseError } from "firebase-admin";
 
 interface IFirebaseConfiguration
   extends Required<
@@ -30,7 +30,7 @@ export class FirebaseInitializer {
     try {
       await enableMultiTabIndexedDbPersistence(getFirestore(app));
     } catch (error) {
-      if ((error as FirebaseError).code !== "unimplemented") {
+      if (error instanceof FirebaseError && error.code !== "unimplemented") {
         throw error;
       }
     }
