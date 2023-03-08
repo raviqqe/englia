@@ -3,16 +3,13 @@ import {
   createTRPCProxyClient,
   httpBatchLink,
 } from "@trpc/client";
-import { type FirebaseApp } from "firebase/app";
-import { type Auth, getAuth } from "firebase/auth";
+import { type Auth } from "firebase/auth";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
-  private readonly auth: Auth;
   private readonly trpcClient: CreateTRPCProxyClient<Router>;
 
-  constructor(app: FirebaseApp) {
-    this.auth = getAuth(app);
+  constructor(private readonly auth: Auth) {
     this.trpcClient = createTRPCProxyClient<Router>({
       links: [
         httpBatchLink({

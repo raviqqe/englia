@@ -1,7 +1,6 @@
 import {
   type FirebaseApp,
   type FirebaseOptions,
-  getApps,
   initializeApp,
   FirebaseError,
 } from "firebase/app";
@@ -19,13 +18,7 @@ export class FirebaseInitializer {
   constructor(private readonly configuration: IFirebaseConfiguration) {}
 
   public async initialize(): Promise<FirebaseApp> {
-    let [app] = getApps();
-
-    if (app) {
-      return app;
-    }
-
-    app = initializeApp(this.configuration);
+    const app = initializeApp(this.configuration);
 
     if (typeof window === "object") {
       try {
