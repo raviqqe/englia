@@ -13,6 +13,7 @@
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:png": "src/scripts/build_png.sh",
     "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
+    "analyze": "ANALYZE=true npm run build",
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
