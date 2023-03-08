@@ -1,7 +1,7 @@
 import { type IErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
-const initializationDelay = 5000;
+const initializationDelay = 10000;
 
 export class SentryErrorReporter implements IErrorReporter {
   private sentry?:
