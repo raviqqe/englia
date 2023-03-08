@@ -4,14 +4,16 @@ import configuration from "@/configuration.json";
 const initializationDelay = 5000;
 
 export class SentryErrorReporter implements IErrorReporter {
-  private sentry?: typeof import("@sentry/nextjs");
+  private sentry?:
+    | typeof import("@sentry/nextjs")
+    | typeof import("@sentry/browser");
 
   constructor() {
     if (typeof window === "object") {
       window.requestIdleCallback(
         () =>
           void (async () => {
-            this.sentry ??= await import("@sentry/nextjs");
+            this.sentry ??= await import("@sentry/browser");
           })(),
         { timeout: initializationDelay }
       );
@@ -23,7 +25,10 @@ export class SentryErrorReporter implements IErrorReporter {
     extra?: Record<string, unknown>
   ): Promise<void> {
     const initialized = this.sentry;
-    this.sentry ??= await import("@sentry/nextjs");
+    this.sentry ??=
+      typeof window === "object"
+        ? await import("@sentry/browser")
+        : await import("@sentry/nextjs");
 
     if (!initialized) {
       this.sentry.init(configuration.sentry);
