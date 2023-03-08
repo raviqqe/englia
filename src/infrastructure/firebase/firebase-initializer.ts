@@ -1,3 +1,4 @@
+import { FirebaseError } from "firebase-admin";
 import {
   type FirebaseApp,
   type FirebaseOptions,
@@ -26,7 +27,13 @@ export class FirebaseInitializer {
 
     app = initializeApp(this.configuration);
 
-    await enableMultiTabIndexedDbPersistence(getFirestore(app));
+    try {
+      await enableMultiTabIndexedDbPersistence(getFirestore(app));
+    } catch (error) {
+      if ((error as FirebaseError).code !== "unimplemented") {
+        throw error;
+      }
+    }
 
     return app;
   }
