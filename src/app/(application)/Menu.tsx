@@ -6,7 +6,7 @@ import { ApplicationName } from "@/app/components";
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <Link className={styles.title} href="/about" prefetch={false}>
+    <Link className={styles.title} href="/about">
       <ApplicationName />
     </Link>
     <div className={styles.menuItems}>
