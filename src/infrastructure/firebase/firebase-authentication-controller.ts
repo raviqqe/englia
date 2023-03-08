@@ -1,11 +1,5 @@
 import { type FirebaseApp, FirebaseError } from "firebase/app";
-import {
-  type Auth,
-  deleteUser,
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from "firebase/auth";
+import { type Auth } from "firebase/auth";
 import {
   type AuthenticationProvider,
   type IAuthenticationController,
@@ -17,19 +11,32 @@ const statusCheckDelay = 10;
 export class FirebaseAuthenticationController
   implements IAuthenticationController
 {
-  private readonly auth: Auth;
   private signedIn: boolean | null = null;
 
-  constructor(app: FirebaseApp) {
-    this.auth = getAuth(app);
+  private constructor(
+    private readonly auth: Auth,
+    // eslint-disable-next-line @typescript-eslint/consistent-type-imports
+    private readonly library: typeof import("firebase/auth")
+  ) {
     this.auth.onAuthStateChanged((user) => {
       this.signedIn = !!user;
     });
   }
 
+  public static async build(
+    app: FirebaseApp
+  ): Promise<IAuthenticationController> {
+    const library = await import("firebase/auth");
+
+    return new FirebaseAuthenticationController(library.getAuth(app), library);
+  }
+
   public async signIn(_provider: AuthenticationProvider): Promise<void> {
     try {
-      await signInWithPopup(this.auth, new GoogleAuthProvider());
+      await this.library.signInWithPopup(
+        this.auth,
+        new this.library.GoogleAuthProvider()
+      );
     } catch (error) {
       if (
         error instanceof FirebaseError &&
@@ -54,7 +61,7 @@ export class FirebaseAuthenticationController
     const user = this.auth.currentUser;
 
     if (user) {
-      await deleteUser(user);
+      await this.library.deleteUser(user);
     }
   }
 
