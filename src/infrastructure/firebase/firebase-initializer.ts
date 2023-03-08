@@ -1,4 +1,3 @@
-import { FirebaseError } from "firebase-admin";
 import {
   type FirebaseApp,
   type FirebaseOptions,
@@ -9,6 +8,7 @@ import {
   enableMultiTabIndexedDbPersistence,
   getFirestore,
 } from "firebase/firestore";
+import { type FirebaseError } from "firebase-admin";
 
 interface IFirebaseConfiguration
   extends Required<
