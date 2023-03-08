@@ -1,4 +1,4 @@
-import { type App, cert, getApps, initializeApp } from "firebase-admin/app";
+import { type App, cert, initializeApp } from "firebase-admin/app";
 
 export class FirebaseAdminInitializer {
   constructor(
@@ -7,18 +7,13 @@ export class FirebaseAdminInitializer {
   ) {}
 
   public initialize(): App {
-    const [app] = getApps();
-
-    return (
-      app ??
-      initializeApp(
-        this.keyFile
-          ? {
-              credential: cert(this.keyFile),
-              storageBucket: this.storageBucket,
-            }
-          : undefined
-      )
+    return initializeApp(
+      this.keyFile
+        ? {
+            credential: cert(this.keyFile),
+            storageBucket: this.storageBucket,
+          }
+        : undefined
     );
   }
 }
