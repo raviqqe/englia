@@ -1,4 +1,3 @@
-import { init } from "@sentry/nextjs";
 import { type IErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
@@ -10,9 +9,10 @@ export class SentryErrorReporter implements IErrorReporter {
   constructor() {
     if (typeof window === "object") {
       window.requestIdleCallback(
-        async () => {
-          this.sentry ??= await import("@sentry/nextjs");
-        },
+        () =>
+          void (async () => {
+            this.sentry ??= await import("@sentry/nextjs");
+          })(),
         { timeout: initializationDelay }
       );
     }
@@ -26,7 +26,7 @@ export class SentryErrorReporter implements IErrorReporter {
     this.sentry ??= await import("@sentry/nextjs");
 
     if (!initialized) {
-      init(configuration.sentry);
+      this.sentry.init(configuration.sentry);
     }
 
     this.sentry.captureException(error, { extra });
