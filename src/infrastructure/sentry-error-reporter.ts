@@ -6,7 +6,7 @@ export class SentryErrorReporter implements IErrorReporter {
 
   public async report(
     error: unknown,
-    metadata?: Record<string, unknown>
+    extra?: Record<string, unknown>
   ): Promise<void> {
     const initialized = this.sentry;
     this.sentry ??= await import("@sentry/nextjs");
@@ -17,8 +17,6 @@ export class SentryErrorReporter implements IErrorReporter {
       });
     }
 
-    this.sentry.captureException(error, {
-      extra: metadata,
-    });
+    this.sentry.captureException(error, { extra });
   }
 }
