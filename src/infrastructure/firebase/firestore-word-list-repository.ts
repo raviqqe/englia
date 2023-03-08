@@ -17,7 +17,7 @@ import {
   updateDoc,
   getCountFromServer,
 } from "firebase/firestore";
-import { last } from "lodash";
+import { last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
 import {
   type IWordList,

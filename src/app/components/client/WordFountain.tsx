@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import { sampleSize } from "lodash";
+import { sampleSize } from "lodash-unified";
 import { Caveat } from "next/font/google";
 import css from "noop-tag";
 import { useState } from "react";

@@ -1,6 +1,6 @@
 "use client";
 
-import { zip } from "lodash";
+import { zip } from "lodash-unified";
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "./WordGroup";

@@ -20,7 +20,7 @@ import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact, flattenDeep, range } from "lodash";
+import { compact, flattenDeep, range } from "lodash-unified";
 import { removeAnnotations } from "./normalization";
 import {
   type IAttribute,
