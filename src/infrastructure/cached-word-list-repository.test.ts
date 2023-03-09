@@ -149,6 +149,24 @@ it("lists words", async () => {
   expect((await iterator.next()).value).toEqual(["foo", "bar"]);
 });
 
+it("lists words from cache", async () => {
+  wordListRepository.listWords.mockImplementation(async function* () {
+    yield ["foo"];
+    yield ["bar"];
+  });
+
+  let iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["foo"]);
+  expect((await iterator.next()).value).toEqual(["bar"]);
+  expect((await iterator.next()).done).toBe(true);
+
+  iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["bar", "foo"]);
+  expect((await iterator.next()).done).toBe(true);
+});
+
 it("lists words after creation", async () => {
   await repository.createWord("1", "foo");
   wordListRepository.listWords.mockImplementation(async function* () {
