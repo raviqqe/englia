@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { authorizationMiddleware, loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { subscriptionRepository } from "@/entries/server/subscription-repository";
+import { subscriptionRepository } from "@/main/server";
 
 export const isPurchaseTokenUsed = t.procedure
   .use(loggingMiddleware)

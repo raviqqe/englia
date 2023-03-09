@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { AddIcon, Button } from "@/app/components";
-import { wordListWordCreator } from "@/entries/client/word-list-word-creator";
+import { wordListWordCreator } from "@/main/client";
 
 interface IProps {
   listIds: string[];

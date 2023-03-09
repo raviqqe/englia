@@ -5,8 +5,8 @@ import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
 import { useLocale } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { purchaseController } from "@/entries/client/purchase-controller";
 import { type IPrice } from "@/infrastructure/purchase-controller";
+import { purchaseController } from "@/main/client";
 
 const defaultPrice: IPrice = {
   currency: "usd",

@@ -2,7 +2,7 @@
 
 import styles from "./CreateListButton.module.scss";
 import { AddIcon } from "@/app/components";
-import { wordListCreator } from "@/entries/client/word-list-creator";
+import { wordListCreator } from "@/main/client";
 
 interface IProps {
   onCreate?: () => void;
