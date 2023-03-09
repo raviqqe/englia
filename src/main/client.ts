@@ -10,6 +10,7 @@ import { SearchHistorySaver } from "@/application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
 import { SubscriptionChecker } from "@/application/subscription-checker";
 import { WordListCreator } from "@/application/word-list-creator";
+import { WordListFinder } from "@/application/word-list-finder";
 import { WordListLister } from "@/application/word-list-lister";
 import { WordListUpdater } from "@/application/word-list-updater";
 import { WordListWordCreator } from "@/application/word-list-word-creator";
@@ -32,7 +33,6 @@ import { InternalApiClient } from "@/infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
 import { type IPurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { WordListFinder } from "@/application/word-list-finder";
 
 const firebaseApp = await new FirebaseInitializer(
   configuration.firebase

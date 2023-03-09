@@ -16,5 +16,5 @@ it("finds a list", async () => {
 });
 
 it("throws an error if a user is not signed in", async () => {
-  expect(finder.find("")).rejects.toThrowError("User is not signed in");
+  await expect(finder.find("")).rejects.toThrowError("User is not signed in");
 });
