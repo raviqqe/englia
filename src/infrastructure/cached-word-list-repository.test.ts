@@ -56,11 +56,20 @@ it("lists a list", async () => {
 });
 
 it("lists lists from cache", async () => {
+  const oldList = { id: "2", name: "bar", time: new Date(0) };
+
   wordListRepository.list.mockImplementation(async function* () {
+    yield [oldList];
     yield [list];
   });
 
-  const iterator = repository.list()[Symbol.asyncIterator]();
+  let iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([oldList]);
+  expect((await iterator.next()).value).toEqual([list]);
+  expect((await iterator.next()).done).toEqual(true);
+
+  iterator = repository.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([list, oldList]);
   expect((await iterator.next()).done).toEqual(true);
