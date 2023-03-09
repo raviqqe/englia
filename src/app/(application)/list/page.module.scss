@@ -7,6 +7,12 @@
   flex: 1;
 }
 
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .lists {
   display: flex;
   flex-direction: column;
