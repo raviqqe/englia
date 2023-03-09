@@ -12,6 +12,14 @@ export class CachedWordListRepository implements IWordListRepository {
     }
   }
 
+  public async find(id: string): Promise<string> {
+    return this.repository.find(id);
+  }
+
+  public async list(): AsyncIterable<IWordList[]> {
+    return this.repository.list();
+  }
+
   public async create(input: IWordListInput): Promise<string> {
     return this.repository.create(input);
   }
