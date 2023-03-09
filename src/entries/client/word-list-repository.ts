@@ -1,8 +1,8 @@
 import { authenticationController } from "./authentication-controller";
 import { firebaseApp, firebaseAuth } from "./firebase-app";
 import configuration from "@/configuration.json";
-import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
 import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
+import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
 
 const firestoreWordListRepository = new FirestoreWordListRepository(
   firebaseApp,
