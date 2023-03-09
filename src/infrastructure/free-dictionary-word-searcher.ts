@@ -29,7 +29,7 @@ export class FreeDictionaryWordSearcher implements IWordSearcher {
 
     try {
       json = await this.client.get(
-        `https://api.dictionaryapi.dev/api/v2/main/en/${word}`
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
       );
     } catch (error) {
       if (error instanceof HttpError && error.statusCode === 404) {
