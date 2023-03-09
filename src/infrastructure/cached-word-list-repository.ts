@@ -1,0 +1,37 @@
+import { IWordListRepository } from "./word-list-repository";
+import { IWordList, IWordListUpdate, IWordListInput } from "@/domain";
+
+export class CachedWordListRepository implements IWordListRepository {
+  private lists: Record<string, IWordList>;
+
+  constructor(private readonly repository: IWordListRepository) {}
+
+  public async *list(): AsyncIterable<IWordList[]> {
+    for await (const lists of this.repository.list()) {
+      yield lists;
+    }
+  }
+
+  public async create(input: IWordListInput): Promise<string> {
+    return this.repository.create(input);
+  }
+
+  public async update(
+    id: string,
+    update: Partial<IWordListUpdate>
+  ): Promise<void> {
+    await this.repository.update(id, update);
+  }
+
+  public async delete(id: string): Promise<void> {
+    await this.repository.delete(id);
+  }
+
+  public async createWord(id: string, word: string): Promise<void> {
+    await this.repository.createWord(id, word);
+  }
+
+  public async deleteWord(id: string, word: string): Promise<void> {
+    await this.repository.deleteWord(id, word);
+  }
+}
