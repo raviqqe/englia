@@ -7,6 +7,8 @@ import {
   wordListRepository,
 } from "@/infrastructure/test";
 
+const defaultList = { id: "1", name: "foo", time: new Date() };
+
 const buildLister = (limit: number) =>
   new WordListLister(
     authenticationController,
@@ -24,7 +26,7 @@ it("lists nothing", async () => {
 });
 
 it("lists a list", async () => {
-  const list = { id: "1", name: "foo" };
+  const list = defaultList;
 
   authenticationController.isSignedIn.mockResolvedValue(true);
   wordListRepository.list.mockImplementation(async function* () {
@@ -39,8 +41,8 @@ it("lists a list", async () => {
 
 it("lists two lists", async () => {
   const lists = [
-    { id: "1", name: "foo" },
-    { id: "2", name: "bar" },
+    { ...defaultList, id: "1", name: "foo" },
+    { ...defaultList, id: "2", name: "bar" },
   ];
 
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -56,8 +58,8 @@ it("lists two lists", async () => {
 
 it("lists two lists from two batches", async () => {
   const lists = [
-    { id: "1", name: "foo" },
-    { id: "2", name: "bar" },
+    { ...defaultList, id: "1", name: "foo" },
+    { ...defaultList, id: "2", name: "bar" },
   ];
 
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -75,8 +77,8 @@ it("lists two lists from two batches", async () => {
 
 it("lists a list hitting a limit", async () => {
   const lists = [
-    { id: "1", name: "foo" },
-    { id: "2", name: "bar" },
+    { ...defaultList, id: "1", name: "foo" },
+    { ...defaultList, id: "2", name: "bar" },
   ];
 
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -92,8 +94,8 @@ it("lists a list hitting a limit", async () => {
 
 it("lists lists for a subscribed user", async () => {
   const lists = [
-    { id: "1", name: "foo" },
-    { id: "2", name: "bar" },
+    { ...defaultList, id: "1", name: "foo" },
+    { ...defaultList, id: "2", name: "bar" },
   ];
 
   authenticationController.isSignedIn.mockResolvedValue(true);

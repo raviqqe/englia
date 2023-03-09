@@ -16,6 +16,7 @@ import {
   startAfter,
   updateDoc,
   getCountFromServer,
+  Timestamp,
 } from "firebase/firestore";
 import { last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
@@ -24,6 +25,11 @@ import {
   type IWordListInput,
   type IWordListUpdate,
 } from "@/domain";
+
+interface IWordListDocument {
+  name: string;
+  time: Timestamp;
+}
 
 interface IWordListWord {
   word: string;
@@ -43,8 +49,15 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async find(id: string): Promise<IWordList | null> {
     const document = await getDoc(doc(this.collection(), id));
+    const data = document.data();
 
-    return document.exists() ? { ...document.data(), id: document.id } : null;
+    return document.exists() && data
+      ? {
+          ...data,
+          time: data.time.toDate(),
+          id: document.id,
+        }
+      : null;
   }
 
   public async *list(): AsyncIterable<IWordList[]> {
@@ -56,10 +69,15 @@ export class FirestoreWordListRepository implements IWordListRepository {
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => ({
-        ...snapshot.data(),
-        id: snapshot.id,
-      }));
+      yield result.docs.map((snapshot) => {
+        const data = snapshot.data();
+
+        return {
+          ...data,
+          time: data.time.toDate(),
+          id: snapshot.id,
+        };
+      });
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
@@ -118,7 +136,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     ) as CollectionReference<IWordListWord>;
   }
 
-  private collection(): CollectionReference<IWordListInput> {
+  private collection(): CollectionReference<IWordListDocument> {
     const user = this.auth.currentUser;
 
     if (!user) {
@@ -128,6 +146,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
     return collection(
       this.firestore,
       `users/${user.uid}/lists`
-    ) as CollectionReference<IWordListInput>;
+    ) as CollectionReference<IWordListDocument>;
   }
 }
