@@ -71,6 +71,23 @@ it("lists lists after creation", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists sorted lists from cache", async () => {
+  const oldInput = { name: "bar", time: new Date(0) };
+  const oldList = { ...oldInput, id: "2" };
+
+  wordListRepository.create.mockResolvedValue(oldList.id);
+  wordListRepository.find.mockResolvedValue(oldList);
+  await repository.create(oldInput);
+  wordListRepository.create.mockResolvedValue(list.id);
+  wordListRepository.find.mockResolvedValue(list);
+  await repository.create(input);
+
+  const iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([list, oldList]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("does not list duplicate lists", async () => {
   wordListRepository.create.mockResolvedValue(list.id);
   wordListRepository.find.mockResolvedValue(list);
@@ -132,6 +149,15 @@ it("lists words after creation", async () => {
 
   expect((await iterator.next()).value).toEqual(["foo"]);
   expect((await iterator.next()).value).toEqual(["bar"]);
+});
+
+it("lists sorted words from cache", async () => {
+  await repository.createWord("1", "foo");
+  await repository.createWord("1", "bar");
+
+  const iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["bar", "foo"]);
 });
 
 it("does not list duplicate words", async () => {
