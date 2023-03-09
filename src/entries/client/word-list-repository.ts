@@ -10,11 +10,13 @@ export const wordListRepository = new FirestoreWordListRepository(
   configuration.wordList.wordBatchSize
 );
 
-window.requestIdleCallback(
-  () =>
-    void (async () => {
-      if (await authenticationController.isSignedIn()) {
-        await wordListRepository.migrate();
-      }
-    })()
-);
+if (typeof window === "object") {
+  window.requestIdleCallback(
+    () =>
+      void (async () => {
+        if (await authenticationController.isSignedIn()) {
+          await wordListRepository.migrate();
+        }
+      })()
+  );
+}
