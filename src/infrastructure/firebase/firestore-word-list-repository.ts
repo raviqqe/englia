@@ -1,6 +1,7 @@
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
 import {
+  type DocumentSnapshot,
   collection,
   type CollectionReference,
   deleteDoc,
@@ -18,7 +19,7 @@ import {
   getCountFromServer,
   Timestamp,
 } from "firebase/firestore";
-import { last } from "lodash-unified";
+import { compact, last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
 import {
   type IWordList,
@@ -48,16 +49,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
   }
 
   public async find(id: string): Promise<IWordList | null> {
-    const document = await getDoc(doc(this.collection(), id));
-    const data = document.data();
-
-    return document.exists() && data
-      ? {
-          ...data,
-          id: document.id,
-          time: data.time?.toDate() ?? new Date(),
-        }
-      : null;
+    return this.convertSnapshot(await getDoc(doc(this.collection(), id)));
   }
 
   public async *list(): AsyncIterable<IWordList[]> {
@@ -69,15 +61,9 @@ export class FirestoreWordListRepository implements IWordListRepository {
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => {
-        const data = snapshot.data();
-
-        return {
-          ...data,
-          id: snapshot.id,
-          time: data.time?.toDate() ?? new Date(),
-        };
-      });
+      yield compact(
+        result.docs.map((snapshot) => this.convertSnapshot(snapshot))
+      );
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
@@ -130,6 +116,32 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await deleteDoc(doc(this.wordCollection(id), word));
+  }
+
+  public async migrate(): Promise<void> {
+    for (const snapshot of (await getDocs(query(this.collection()))).docs) {
+      const data = snapshot.data();
+
+      if (!data.time) {
+        await updateDoc(doc(this.collection(), snapshot.id), {
+          time: new Date(),
+        });
+      }
+    }
+  }
+
+  private convertSnapshot(
+    snapshot: DocumentSnapshot<IWordListDocument>
+  ): IWordList | null {
+    const data = snapshot.data();
+
+    return snapshot.exists() && data
+      ? {
+          ...data,
+          id: snapshot.id,
+          time: data.time?.toDate() ?? new Date(),
+        }
+      : null;
   }
 
   private wordCollection(id: string): CollectionReference<IWordListWord> {
