@@ -139,6 +139,16 @@ it("lists a word", async () => {
   expect((await iterator.next()).value).toEqual(["foo"]);
 });
 
+it("lists words", async () => {
+  wordListRepository.listWords.mockImplementation(async function* () {
+    yield ["foo", "bar"];
+  });
+
+  const iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["foo", "bar"]);
+});
+
 it("lists words after creation", async () => {
   await repository.createWord("1", "foo");
   wordListRepository.listWords.mockImplementation(async function* () {
