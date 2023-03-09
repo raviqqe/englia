@@ -1,6 +1,6 @@
 import {
-  IAuthenticationController,
-  IWordListRepository,
+  type IAuthenticationController,
+  type IWordListRepository,
 } from "@/infrastructure";
 
 export class WordListWordCreator {

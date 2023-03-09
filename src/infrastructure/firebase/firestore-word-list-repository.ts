@@ -54,8 +54,8 @@ export class FirestoreWordListRepository implements IWordListRepository {
     return document.exists() && data
       ? {
           ...data,
-          time: data.time.toDate(),
           id: document.id,
+          time: data.time.toDate(),
         }
       : null;
   }
@@ -74,8 +74,8 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
         return {
           ...data,
-          time: data.time.toDate(),
           id: snapshot.id,
+          time: data.time.toDate(),
         };
       });
 

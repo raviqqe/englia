@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { AddIcon, Button } from "@/app/components";
-import { wordListRepository } from "@/entries/client/word-list-repository";
+import { wordListWordCreator } from "@/entries/client/word-list-word-creator";
 
 interface IProps {
   listIds: string[];
@@ -19,7 +19,7 @@ export const AddButton = ({ listIds, word, disabled }: IProps): JSX.Element => {
       icon={<AddIcon />}
       onClick={async () => {
         for (const listId of listIds) {
-          await wordListRepository.createWord(listId, word);
+          await wordListWordCreator.create(listId, word);
         }
 
         router.back();
