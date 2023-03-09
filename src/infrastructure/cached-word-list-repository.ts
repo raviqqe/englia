@@ -1,10 +1,14 @@
-import { IWordListRepository } from "./word-list-repository";
-import { IWordList, IWordListUpdate, IWordListInput } from "@/domain";
 import { sortBy } from "lodash-unified";
+import { type IWordListRepository } from "./word-list-repository";
+import {
+  type IWordList,
+  type IWordListUpdate,
+  type IWordListInput,
+} from "@/domain";
 
 export class CachedWordListRepository implements IWordListRepository {
   private lists: Record<string, IWordList> = {};
-  private words: Record<string, Set<string>> = {};
+  private readonly words: Record<string, Set<string>> = {};
 
   constructor(private readonly repository: IWordListRepository) {}
 
