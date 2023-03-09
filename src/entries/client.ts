@@ -1,3 +1,9 @@
+import {
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  initializeAuth,
+} from "firebase/auth";
 import { AccountDeleter } from "@/application/account-deleter";
 import { SearchHistoryLister } from "@/application/search-history-lister";
 import { SearchHistorySaver } from "@/application/search-history-saver";
@@ -8,11 +14,14 @@ import { WordListLister } from "@/application/word-list-lister";
 import { WordListUpdater } from "@/application/word-list-updater";
 import { WordListWordCreator } from "@/application/word-list-word-creator";
 import configuration from "@/configuration.json";
-import { IErrorReporter, ISearchHistoryRepository } from "@/infrastructure";
+import {
+  type IErrorReporter,
+  type ISearchHistoryRepository,
+} from "@/infrastructure";
 import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
 import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository";
 import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
-import { ICurrentUserRepository } from "@/infrastructure/current-user-repository";
+import { type ICurrentUserRepository } from "@/infrastructure/current-user-repository";
 import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller";
 import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firestore-current-user-repository";
@@ -21,14 +30,8 @@ import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore
 import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "@/infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
-import { IPurchaseController } from "@/infrastructure/purchase-controller";
+import { type IPurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import {
-  indexedDBLocalPersistence,
-  browserLocalPersistence,
-  browserSessionPersistence,
-  initializeAuth,
-} from "firebase/auth";
 
 const firebaseApp = await new FirebaseInitializer(
   configuration.firebase

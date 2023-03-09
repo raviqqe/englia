@@ -4,10 +4,12 @@ import { createContext, type ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme";
-import { authenticationController } from "@/entries/client";
-import { internalApiClient } from "@/entries/client";
-import { subscriptionAvailabilityChecker } from "@/entries/client";
-import { subscriptionChecker } from "@/entries/client";
+import {
+  authenticationController,
+  internalApiClient,
+  subscriptionAvailabilityChecker,
+  subscriptionChecker,
+} from "@/entries/client";
 
 interface ISettings {
   theme: Theme | null;
