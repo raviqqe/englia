@@ -50,6 +50,8 @@ const firebaseApp = new FirebaseAdminInitializer(
   firebaseKeyPath
 ).initialize();
 
+// Infrastructure
+
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
@@ -67,6 +69,8 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
   configuration.googlePlay.subscriptionId,
   googlePlayDeveloperApiKeyPath
 );
+
+// Application
 
 export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
   new CachedWordSearcher(
