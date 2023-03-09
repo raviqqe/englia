@@ -12,7 +12,7 @@ export class CachedWordListRepository implements IWordListRepository {
     const lists = sortBy(Object.values(this.lists), "time").reverse();
 
     if (lists.length) {
-      yield sortBy(Object.values(this.lists), "time").reverse();
+      yield lists;
     }
 
     for await (let lists of this.repository.list()) {
@@ -72,7 +72,11 @@ export class CachedWordListRepository implements IWordListRepository {
   }
 
   public async *listWords(id: string): AsyncIterable<string[]> {
-    yield [...(this.words[id] ?? [])].sort();
+    const words = [...(this.words[id] ?? [])].sort();
+
+    if (words.length) {
+      yield words;
+    }
 
     for await (let words of this.repository.listWords(id)) {
       words = words.filter((word) => !this.words[id]?.has(word));
@@ -92,20 +96,14 @@ export class CachedWordListRepository implements IWordListRepository {
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
 
-    if (!this.words[id]) {
-      this.words[id] = new Set();
-    }
-
+    this.words[id] ??= new Set();
     this.words[id]?.add(word);
   }
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await this.repository.deleteWord(id, word);
 
-    if (!this.words[id]) {
-      this.words[id] = new Set();
-    }
-
+    this.words[id] ??= new Set();
     this.words[id]?.delete(word);
   }
 }
