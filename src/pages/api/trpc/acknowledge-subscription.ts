@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { authorizationMiddleware, loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { googlePlayPurchaseManager } from "@/main/server/google-play-purchase-manager";
+import { googlePlayPurchaseManager } from "@/main/server";
 
 export const acknowledgeSubscription = t.procedure
   .use(loggingMiddleware)

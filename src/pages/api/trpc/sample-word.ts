@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { wordSampler } from "@/main/server/word-sampler";
+import { wordSampler } from "@/main/server";
 
 export const sampleWord = t.procedure
   .use(loggingMiddleware)
