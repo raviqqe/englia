@@ -72,13 +72,19 @@ it("lists lists after creation", async () => {
 });
 
 it("lists sorted lists from cache", async () => {
-  wordListRepository.list.mockImplementation(async function* () {
-    yield [list];
-  });
+  const oldInput = { name: "bar", time: new Date(0) };
+  const oldList = { ...oldInput, id: "2" };
+
+  wordListRepository.create.mockResolvedValue(oldList.id);
+  wordListRepository.find.mockResolvedValue(oldList);
+  await repository.create(oldInput);
+  wordListRepository.create.mockResolvedValue(list.id);
+  wordListRepository.find.mockResolvedValue(list);
+  await repository.create(input);
 
   const iterator = repository.list()[Symbol.asyncIterator]();
 
-  expect((await iterator.next()).value).toEqual([list]);
+  expect((await iterator.next()).value).toEqual([list, oldList]);
   expect((await iterator.next()).done).toEqual(true);
 });
 
