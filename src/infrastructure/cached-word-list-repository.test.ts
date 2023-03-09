@@ -55,6 +55,26 @@ it("lists a list", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists lists from cache", async () => {
+  const oldList = { id: "2", name: "bar", time: new Date(0) };
+
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [oldList];
+    yield [list];
+  });
+
+  let iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([oldList]);
+  expect((await iterator.next()).value).toEqual([list]);
+  expect((await iterator.next()).done).toEqual(true);
+
+  iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([list, oldList]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("lists lists after creation", async () => {
   const existingList = { ...list, id: "2", name: "bar" };
   wordListRepository.create.mockResolvedValue(list.id);
@@ -71,7 +91,7 @@ it("lists lists after creation", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists sorted lists from cache", async () => {
+it("lists sorted lists from cache after creation", async () => {
   const oldInput = { name: "bar", time: new Date(0) };
   const oldList = { ...oldInput, id: "2" };
 
@@ -137,6 +157,34 @@ it("lists a word", async () => {
   const iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(["foo"]);
+});
+
+it("lists words", async () => {
+  wordListRepository.listWords.mockImplementation(async function* () {
+    yield ["foo", "bar"];
+  });
+
+  const iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["foo", "bar"]);
+});
+
+it("lists words from cache", async () => {
+  wordListRepository.listWords.mockImplementation(async function* () {
+    yield ["foo"];
+    yield ["bar"];
+  });
+
+  let iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["foo"]);
+  expect((await iterator.next()).value).toEqual(["bar"]);
+  expect((await iterator.next()).done).toBe(true);
+
+  iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["bar", "foo"]);
+  expect((await iterator.next()).done).toBe(true);
 });
 
 it("lists words after creation", async () => {
