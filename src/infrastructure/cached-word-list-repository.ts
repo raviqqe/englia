@@ -2,7 +2,7 @@ import { IWordListRepository } from "./word-list-repository";
 import { IWordList, IWordListUpdate, IWordListInput } from "@/domain";
 
 export class CachedWordListRepository implements IWordListRepository {
-  private lists: Record<string, IWordList>;
+  private lists: Record<string, IWordList> = {};
 
   constructor(private readonly repository: IWordListRepository) {}
 
@@ -21,7 +21,14 @@ export class CachedWordListRepository implements IWordListRepository {
   }
 
   public async create(input: IWordListInput): Promise<string> {
-    return this.repository.create(input);
+    const id = await this.repository.create(input);
+    const list = await this.repository.find(id);
+
+    if (list) {
+      this.lists[id] = list;
+    }
+
+    return id;
   }
 
   public async update(
