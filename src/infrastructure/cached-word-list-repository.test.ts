@@ -71,6 +71,17 @@ it("lists lists after creation", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists sorted lists from cache", async () => {
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [list];
+  });
+
+  const iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([list]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("does not list duplicate lists", async () => {
   wordListRepository.create.mockResolvedValue(list.id);
   wordListRepository.find.mockResolvedValue(list);
