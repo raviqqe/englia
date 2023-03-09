@@ -14,7 +14,7 @@ import {
 } from "@/app/components";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { wordListLister } from "@/entries/client";
+import { wordListLister } from "@/main/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

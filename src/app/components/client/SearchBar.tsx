@@ -6,7 +6,7 @@ import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { sanitizeInput } from "@/app/utilities";
 import { normalizeText } from "@/domain";
-import { internalApiClient } from "@/entries/client";
+import { internalApiClient } from "@/main/client";
 
 const prefetchDelay = 200;
 const searchDelay = 500;

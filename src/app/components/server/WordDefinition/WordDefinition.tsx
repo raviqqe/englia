@@ -1,7 +1,7 @@
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
-import { wordSearcher } from "@/entries/server/word-searcher";
+import { wordSearcher } from "@/main/server/word-searcher";
 
 interface IProps {
   word: string;

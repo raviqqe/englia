@@ -1,5 +1,5 @@
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
-import { httpRequestAuthorizer } from "@/entries/server/http-request-authorizer";
+import { httpRequestAuthorizer } from "@/main/server/http-request-authorizer";
 
 export interface IContext {
   userId: string | null;

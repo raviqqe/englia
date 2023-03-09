@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { wordSuggester } from "@/entries/server/word-suggester";
+import { wordSuggester } from "@/main/server/word-suggester";
 
 export const suggestWords = t.procedure
   .use(loggingMiddleware)

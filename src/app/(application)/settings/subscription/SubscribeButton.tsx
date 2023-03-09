@@ -2,7 +2,7 @@
 
 import { SubscribeButton as Button } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { purchaseController } from "@/entries/client";
+import { purchaseController } from "@/main/client";
 
 export const SubscribeButton = (): JSX.Element => {
   const { reload } = useSettings();

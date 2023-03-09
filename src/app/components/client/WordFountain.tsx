@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useRafLoop } from "react-use";
 import styles from "./WordFountain.module.scss";
 import { useLetterId } from "@/app/hooks";
-import { internalApiClient } from "@/entries/client";
+import { internalApiClient } from "@/main/client";
 
 const interval = 2000;
 const probability = 0.8;

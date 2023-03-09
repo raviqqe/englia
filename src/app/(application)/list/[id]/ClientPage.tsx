@@ -4,7 +4,7 @@ import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
 import { BreadcrumbList, Loading, Title } from "@/app/components";
-import { wordListRepository } from "@/entries/client";
+import { wordListRepository } from "@/main/client";
 
 interface IProps {
   params: { id: string };

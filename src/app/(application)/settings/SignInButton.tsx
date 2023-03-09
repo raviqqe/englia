@@ -3,8 +3,8 @@
 import { type ReactNode } from "react";
 import { Button } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { authenticationController } from "@/entries/client";
 import { type AuthenticationProvider } from "@/infrastructure";
+import { authenticationController } from "@/main/client";
 
 interface IProps {
   icon: ReactNode;

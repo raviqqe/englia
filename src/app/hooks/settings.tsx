@@ -9,7 +9,7 @@ import {
   internalApiClient,
   subscriptionAvailabilityChecker,
   subscriptionChecker,
-} from "@/entries/client";
+} from "@/main/client";
 
 interface ISettings {
   theme: Theme | null;

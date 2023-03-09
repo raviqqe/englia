@@ -20,7 +20,7 @@ import {
 import { WordPill } from "@/app/components/WordPill";
 import { useAsyncIterable, useMemoRetry } from "@/app/hooks";
 import { type IWordList } from "@/domain";
-import { wordListRepository, wordListUpdater } from "@/entries/client";
+import { wordListRepository, wordListUpdater } from "@/main/client";
 
 interface IProps {
   list: IWordList;
