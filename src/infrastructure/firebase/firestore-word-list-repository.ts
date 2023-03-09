@@ -47,6 +47,24 @@ export class FirestoreWordListRepository implements IWordListRepository {
     private readonly wordBatchSize: number
   ) {
     this.firestore = getFirestore(app);
+
+    if (typeof window === "object") {
+      window.requestIdleCallback(
+        () =>
+          void (async () => {
+            for (const snapshot of (await getDocs(query(this.collection())))
+              .docs) {
+              const data = snapshot.data();
+
+              if (!data.time) {
+                await updateDoc(doc(this.collection(), snapshot.id), {
+                  time: new Date(),
+                });
+              }
+            }
+          })()
+      );
+    }
   }
 
   public async find(id: string): Promise<IWordList | null> {
@@ -68,12 +86,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
-
-    yield compact(
-      (
-        await getDocs(query(this.collection(), where("time", "==", null)))
-      ).docs.map((snapshot) => this.convertSnapshot(snapshot))
-    );
   }
 
   public async count(): Promise<number> {
