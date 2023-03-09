@@ -1,10 +1,20 @@
 import { firebaseApp, firebaseAuth } from "./firebase-app";
 import configuration from "@/configuration.json";
 import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
+import { authenticationController } from "./authentication-controller";
 
 export const wordListRepository = new FirestoreWordListRepository(
   firebaseApp,
   firebaseAuth,
   configuration.wordList.listBatchSize,
   configuration.wordList.wordBatchSize
+);
+
+window.requestIdleCallback(
+  () =>
+    void (async () => {
+      if (await authenticationController.isSignedIn()) {
+        await wordListRepository.migrate();
+      }
+    })()
 );

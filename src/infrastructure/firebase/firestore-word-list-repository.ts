@@ -18,7 +18,6 @@ import {
   updateDoc,
   getCountFromServer,
   Timestamp,
-  where,
 } from "firebase/firestore";
 import { compact, last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
@@ -47,24 +46,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
     private readonly wordBatchSize: number
   ) {
     this.firestore = getFirestore(app);
-
-    if (typeof window === "object") {
-      window.requestIdleCallback(
-        () =>
-          void (async () => {
-            for (const snapshot of (await getDocs(query(this.collection())))
-              .docs) {
-              const data = snapshot.data();
-
-              if (!data.time) {
-                await updateDoc(doc(this.collection(), snapshot.id), {
-                  time: new Date(),
-                });
-              }
-            }
-          })()
-      );
-    }
   }
 
   public async find(id: string): Promise<IWordList | null> {
@@ -135,6 +116,18 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await deleteDoc(doc(this.wordCollection(id), word));
+  }
+
+  public async migrate(): Promise<void> {
+    for (const snapshot of (await getDocs(query(this.collection()))).docs) {
+      const data = snapshot.data();
+
+      if (!data.time) {
+        await updateDoc(doc(this.collection(), snapshot.id), {
+          time: new Date(),
+        });
+      }
+    }
   }
 
   private convertSnapshot(
