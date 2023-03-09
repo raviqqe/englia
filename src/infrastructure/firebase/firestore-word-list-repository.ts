@@ -28,7 +28,7 @@ import {
 
 interface IWordListDocument {
   name: string;
-  time: Timestamp;
+  time?: Timestamp;
 }
 
 interface IWordListWord {
@@ -55,7 +55,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
       ? {
           ...data,
           id: document.id,
-          time: data.time.toDate(),
+          time: data.time?.toDate() ?? new Date(),
         }
       : null;
   }
@@ -75,7 +75,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
         return {
           ...data,
           id: snapshot.id,
-          time: data.time.toDate(),
+          time: data.time?.toDate() ?? new Date(),
         };
       });
 
