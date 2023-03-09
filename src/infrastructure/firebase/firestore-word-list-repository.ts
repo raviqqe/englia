@@ -63,7 +63,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
   public async *list(): AsyncIterable<IWordList[]> {
     const listQuery = query(
       this.collection(),
-      orderBy("name"),
+      orderBy("time", "desc"),
       limit(this.listBatchSize)
     );
     let result = await getDocs(listQuery);
@@ -90,7 +90,10 @@ export class FirestoreWordListRepository implements IWordListRepository {
   public async create(input: IWordListInput): Promise<string> {
     const id = window.crypto.randomUUID();
 
-    await setDoc(doc(this.collection(), id), input);
+    await setDoc(doc(this.collection(), id), {
+      ...input,
+      time: Timestamp.fromDate(input.time),
+    });
 
     return id;
   }
