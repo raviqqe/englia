@@ -100,14 +100,12 @@ export class CachedWordListRepository implements IWordListRepository {
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
 
-    this.words[id] ??= new Set();
-    this.words[id]?.add(word);
+    (this.words[id] ??= new Set()).add(word);
   }
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await this.repository.deleteWord(id, word);
 
-    this.words[id] ??= new Set();
-    this.words[id]?.delete(word);
+    (this.words[id] ??= new Set()).delete(word);
   }
 }
