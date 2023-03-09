@@ -16,10 +16,6 @@ export class CachedWordListRepository implements IWordListRepository {
     return this.repository.find(id);
   }
 
-  public async list(): AsyncIterable<IWordList[]> {
-    return this.repository.list();
-  }
-
   public async create(input: IWordListInput): Promise<string> {
     return this.repository.create(input);
   }
@@ -33,6 +29,12 @@ export class CachedWordListRepository implements IWordListRepository {
 
   public async delete(id: string): Promise<void> {
     await this.repository.delete(id);
+  }
+
+  public async *listWords(id: string): AsyncIterable<string[]> {
+    for await (const lists of this.repository.listWords(id)) {
+      yield lists;
+    }
   }
 
   public async createWord(id: string, word: string): Promise<void> {
