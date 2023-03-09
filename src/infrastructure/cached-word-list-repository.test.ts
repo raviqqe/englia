@@ -151,6 +151,15 @@ it("lists words after creation", async () => {
   expect((await iterator.next()).value).toEqual(["bar"]);
 });
 
+it("lists sorted words from cache", async () => {
+  await repository.createWord("1", "foo");
+  await repository.createWord("1", "bar");
+
+  const iterator = repository.listWords(list.id)[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual(["bar", "foo"]);
+});
+
 it("does not list duplicate words", async () => {
   await repository.createWord("1", "foo");
   wordListRepository.listWords.mockImplementation(async function* () {
