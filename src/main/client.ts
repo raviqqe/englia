@@ -32,6 +32,7 @@ import { InternalApiClient } from "@/infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
 import { type IPurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
+import { WordListFinder } from "@/application/word-list-finder";
 
 const firebaseApp = await new FirebaseInitializer(
   configuration.firebase
@@ -133,6 +134,11 @@ export const wordListCreator = new WordListCreator(
   subscriptionChecker,
   wordListRepository,
   configuration.wordList.limit
+);
+
+export const wordListFinder = new WordListFinder(
+  authenticationController,
+  wordListRepository
 );
 
 export const wordListLister = new WordListLister(
