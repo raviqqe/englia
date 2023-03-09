@@ -48,7 +48,7 @@ const firebaseAuth = initializeAuth(firebaseApp, {
 
 // Infrastructure
 
-export const errorReporter: IErrorReporter = new SentryErrorReporter();
+const errorReporter: IErrorReporter = new SentryErrorReporter();
 
 export const internalApiClient = new InternalApiClient(firebaseAuth);
 
@@ -68,13 +68,13 @@ export const purchaseController: IPurchaseController =
     errorReporter
   );
 
-export const currentUserRepository: ICurrentUserRepository =
+const currentUserRepository: ICurrentUserRepository =
   new FirestoreCurrentUserRepository(firebaseApp, firebaseAuth);
 
-export const localSearchHistoryRepository: ISearchHistoryRepository =
+const localSearchHistoryRepository: ISearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
 
-export const remoteSearchHistoryRepository: ISearchHistoryRepository =
+const remoteSearchHistoryRepository: ISearchHistoryRepository =
   new CachedSearchHistoryRepository(
     new FirestoreSearchHistoryRepository(
       firebaseApp,
