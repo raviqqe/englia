@@ -1,13 +1,18 @@
 import { authenticationController } from "./authentication-controller";
 import { firebaseApp, firebaseAuth } from "./firebase-app";
 import configuration from "@/configuration.json";
+import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
 import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
 
-export const wordListRepository = new FirestoreWordListRepository(
+const firestoreWordListRepository = new FirestoreWordListRepository(
   firebaseApp,
   firebaseAuth,
   configuration.wordList.listBatchSize,
   configuration.wordList.wordBatchSize
+);
+
+export const wordListRepository = new CachedWordListRepository(
+  firestoreWordListRepository
 );
 
 if (typeof window === "object") {
@@ -15,7 +20,7 @@ if (typeof window === "object") {
     () =>
       void (async () => {
         if (await authenticationController.isSignedIn()) {
-          await wordListRepository.migrate();
+          await firestoreWordListRepository.migrate();
         }
       })()
   );
