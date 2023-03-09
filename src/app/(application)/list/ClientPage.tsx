@@ -54,7 +54,7 @@ export const Page = (): JSX.Element => {
           </Message>
         )}
       </div>
-      {!settings.subscribed && (
+      {!settings.loading.subscribed && !settings.subscribed && (
         <Footer>
           A number of word lists is limited to {configuration.wordList.limit} in
           a free plan. Upgrade to a premium plan for infinite word lists in{" "}
