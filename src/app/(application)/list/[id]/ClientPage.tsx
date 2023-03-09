@@ -4,7 +4,7 @@ import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
 import { BreadcrumbList, Loading, Title } from "@/app/components";
-import { wordListRepository } from "@/main/client";
+import { wordListFinder } from "@/main/client";
 
 interface IProps {
   params: { id: string };
@@ -12,7 +12,7 @@ interface IProps {
 
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
   const { value: list, retry } = useAsyncRetry(
-    async () => wordListRepository.find(id),
+    async () => wordListFinder.find(id),
     []
   );
 

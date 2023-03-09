@@ -10,6 +10,7 @@ import { SearchHistorySaver } from "@/application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
 import { SubscriptionChecker } from "@/application/subscription-checker";
 import { WordListCreator } from "@/application/word-list-creator";
+import { WordListFinder } from "@/application/word-list-finder";
 import { WordListLister } from "@/application/word-list-lister";
 import { WordListUpdater } from "@/application/word-list-updater";
 import { WordListWordCreator } from "@/application/word-list-word-creator";
@@ -133,6 +134,11 @@ export const wordListCreator = new WordListCreator(
   subscriptionChecker,
   wordListRepository,
   configuration.wordList.limit
+);
+
+export const wordListFinder = new WordListFinder(
+  authenticationController,
+  wordListRepository
 );
 
 export const wordListLister = new WordListLister(
