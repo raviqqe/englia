@@ -18,7 +18,6 @@ import {
   updateDoc,
   getCountFromServer,
   Timestamp,
-  where,
 } from "firebase/firestore";
 import { compact, last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
@@ -68,12 +67,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
-
-    yield compact(
-      (
-        await getDocs(query(this.collection(), where("time", "==", null)))
-      ).docs.map((snapshot) => this.convertSnapshot(snapshot))
-    );
   }
 
   public async count(): Promise<number> {
@@ -123,6 +116,18 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await deleteDoc(doc(this.wordCollection(id), word));
+  }
+
+  public async migrate(): Promise<void> {
+    for (const snapshot of (await getDocs(query(this.collection()))).docs) {
+      const data = snapshot.data();
+
+      if (!data.time) {
+        await updateDoc(doc(this.collection(), snapshot.id), {
+          time: new Date(),
+        });
+      }
+    }
   }
 
   private convertSnapshot(
