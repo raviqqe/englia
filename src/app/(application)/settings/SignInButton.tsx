@@ -3,7 +3,7 @@
 import { type ReactNode } from "react";
 import { Button } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { authenticationController } from "@/entries/client/authentication-controller";
+import { authenticationController } from "@/entries/client";
 import { type AuthenticationProvider } from "@/infrastructure";
 
 interface IProps {

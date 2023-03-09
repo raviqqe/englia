@@ -10,7 +10,7 @@ import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type ISavedWord } from "@/domain";
 import * as time from "@/domain/time";
-import { searchHistoryLister } from "@/entries/client/search-history-lister";
+import { searchHistoryLister } from "@/entries/client";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

@@ -13,7 +13,7 @@ import {
   Title,
 } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
-import { wordListLister } from "@/entries/client/word-list-lister";
+import { wordListLister } from "@/entries/client";
 
 interface IProps {
   word: string;

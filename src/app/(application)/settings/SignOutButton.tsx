@@ -3,7 +3,7 @@
 import { MdLogout } from "react-icons/md";
 import { Button } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { authenticationController } from "@/entries/client/authentication-controller";
+import { authenticationController } from "@/entries/client";
 
 export const SignOutButton = (): JSX.Element => {
   const { reload } = useSettings();
