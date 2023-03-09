@@ -4,7 +4,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { wordSearcher } from "@/entries/server/word-searcher";
+import { wordSearcher } from "@/main/server";
 
 export interface IProps {
   params: {

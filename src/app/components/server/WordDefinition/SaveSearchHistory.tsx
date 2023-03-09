@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { searchHistorySaver } from "@/entries/client/search-history-saver";
+import { searchHistorySaver } from "@/main/client";
 
 interface IProps {
   word: string;

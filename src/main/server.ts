@@ -1,0 +1,99 @@
+import index from "@/../data/index.json";
+import words from "@/../data/words.json";
+import { WordSampler } from "@/application/word-sampler";
+import { WordSuggester } from "@/application/word-suggester";
+import configuration from "@/configuration.json";
+import { type IWordDefinition } from "@/domain";
+import {
+  CachedJsonHttpClient,
+  GotJsonHttpClient,
+  type IJsonHttpClient,
+  type IWordSearcher,
+  type IErrorReporter,
+} from "@/infrastructure";
+import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
+import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
+import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
+import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
+import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
+import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { type IUserRepository } from "@/infrastructure/user-repository";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
+import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
+
+const wordDefinitionVersion = 6;
+const googlePlayDeveloperApiKeyName =
+  "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
+const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
+
+const serviceAccountInitializer = new GoogleServiceAccountInitializer();
+
+const googlePlayDeveloperApiKeyPath =
+  await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
+const firebaseKeyPath = await serviceAccountInitializer.initialize(
+  firebaseKeyName
+);
+
+const errorReporter: IErrorReporter = new SentryErrorReporter();
+
+const firebaseApp = new FirebaseAdminInitializer(
+  configuration.firebase.storageBucket,
+  firebaseKeyPath
+).initialize();
+
+// Infrastructure
+
+export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
+
+const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
+
+export const subscriptionRepository: ISubscriptionRepository =
+  new FirestoreSubscriptionRepository(firebaseApp);
+
+export const userRepository: IUserRepository = new FirestoreUserRepository(
+  firebaseApp
+);
+
+export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
+  errorReporter,
+  configuration.googlePlay.packageName,
+  configuration.googlePlay.subscriptionId,
+  googlePlayDeveloperApiKeyPath
+);
+
+// Application
+
+export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
+  new CachedWordSearcher(
+    new WiktionaryWordSearcher(
+      new WiktionaryPageFetcher(
+        new CachedJsonHttpClient(
+          jsonHttpClient,
+          new FirebaseStorageCache(firebaseApp, "wiktionary")
+        )
+      )
+    ),
+    new FirestoreCache<IWordDefinition>(
+      firebaseApp,
+      "words",
+      wordDefinitionVersion
+    )
+  ),
+  new FreeDictionaryWordSearcher(jsonHttpClient),
+  errorReporter
+);
+
+export const wordSuggester = new WordSuggester(
+  new FuseWordSuggester(words, index),
+  configuration.wordSuggestion.limit
+);
+
+export const wordSampler = new WordSampler();
