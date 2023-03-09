@@ -16,6 +16,7 @@ import {
   startAfter,
   updateDoc,
   getCountFromServer,
+  Timestamp,
 } from "firebase/firestore";
 import { last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
@@ -24,6 +25,11 @@ import {
   type IWordListInput,
   type IWordListUpdate,
 } from "@/domain";
+
+interface IWordListDocument {
+  name: string;
+  time?: Timestamp;
+}
 
 interface IWordListWord {
   word: string;
@@ -43,23 +49,35 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async find(id: string): Promise<IWordList | null> {
     const document = await getDoc(doc(this.collection(), id));
+    const data = document.data();
 
-    return document.exists() ? { ...document.data(), id: document.id } : null;
+    return document.exists() && data
+      ? {
+          ...data,
+          id: document.id,
+          time: data.time?.toDate() ?? new Date(),
+        }
+      : null;
   }
 
   public async *list(): AsyncIterable<IWordList[]> {
     const listQuery = query(
       this.collection(),
-      orderBy("name"),
+      orderBy("time", "desc"),
       limit(this.listBatchSize)
     );
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield result.docs.map((snapshot) => ({
-        ...snapshot.data(),
-        id: snapshot.id,
-      }));
+      yield result.docs.map((snapshot) => {
+        const data = snapshot.data();
+
+        return {
+          ...data,
+          id: snapshot.id,
+          time: data.time?.toDate() ?? new Date(),
+        };
+      });
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
@@ -72,7 +90,10 @@ export class FirestoreWordListRepository implements IWordListRepository {
   public async create(input: IWordListInput): Promise<string> {
     const id = window.crypto.randomUUID();
 
-    await setDoc(doc(this.collection(), id), input);
+    await setDoc(doc(this.collection(), id), {
+      ...input,
+      time: Timestamp.fromDate(input.time),
+    });
 
     return id;
   }
@@ -118,7 +139,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     ) as CollectionReference<IWordListWord>;
   }
 
-  private collection(): CollectionReference<IWordListInput> {
+  private collection(): CollectionReference<IWordListDocument> {
     const user = this.auth.currentUser;
 
     if (!user) {
@@ -128,6 +149,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
     return collection(
       this.firestore,
       `users/${user.uid}/lists`
-    ) as CollectionReference<IWordListInput>;
+    ) as CollectionReference<IWordListDocument>;
   }
 }

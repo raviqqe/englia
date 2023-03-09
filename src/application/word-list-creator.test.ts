@@ -18,31 +18,35 @@ const buildCreator = (limit: number) =>
 it("creates a list", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  const input = { name: "foo" };
-  await buildCreator(1).create(input);
+  const name = "foo";
+  await buildCreator(1).create(name);
 
-  expect(wordListRepository.create).toHaveBeenCalledWith(input);
+  expect(wordListRepository.create).toHaveBeenCalledWith(
+    expect.objectContaining({ name })
+  );
 });
 
 it("creates lists more than a limit", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  await expect(buildCreator(0).create({ name: "foo" })).rejects.toThrowError();
+  await expect(buildCreator(0).create("foo")).rejects.toThrowError();
 });
 
 it("creates lists more than a limit with subscription", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
   currentUserRepository.find.mockResolvedValue({ subscribed: true });
 
-  const input = { name: "foo" };
+  const name = "foo";
 
-  await buildCreator(0).create(input);
+  await buildCreator(0).create(name);
 
-  expect(wordListRepository.create).toHaveBeenCalledWith(input);
+  expect(wordListRepository.create).toHaveBeenCalledWith(
+    expect.objectContaining({ name })
+  );
 });
 
 it("creates a list without sign in", async () => {
-  await expect(buildCreator(1).create({ name: "foo" })).rejects.toThrowError(
+  await expect(buildCreator(1).create("foo")).rejects.toThrowError(
     "User is not signed in"
   );
 });

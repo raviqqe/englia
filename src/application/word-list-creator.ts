@@ -1,5 +1,5 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, sanitizeName, type IWordListInput } from "@/domain";
+import { defer, sanitizeName } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,
@@ -17,7 +17,7 @@ export class WordListCreator {
     private readonly limit: number
   ) {}
 
-  public async create(input: IWordListInput): Promise<void> {
+  public async create(name: string): Promise<void> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     } else if (
@@ -30,8 +30,8 @@ export class WordListCreator {
     }
 
     await this.wordListRepository.create({
-      ...input,
-      name: sanitizeName(input.name),
+      name: sanitizeName(name),
+      time: new Date(),
     });
   }
 }
