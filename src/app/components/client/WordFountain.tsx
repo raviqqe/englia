@@ -70,13 +70,9 @@ export const WordFountain = (): JSX.Element => {
     }
 
     void (async () => {
-      setWords([
-        ...words,
-        {
-          random: Math.random(),
-          word: await internalApiClient.sampleWord(),
-        },
-      ]);
+      const word = await internalApiClient.sampleWord();
+
+      setWords((words) => [...words, { random: Math.random(), word }]);
     })();
   });
 
