@@ -34,12 +34,11 @@ const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
 
-const serviceAccountnitializer = new GoogleServiceAccountInitializer();
+const serviceAccountInitializer = new GoogleServiceAccountInitializer();
 
-const googlePlayDeveloperApiKeyPath = await serviceAccountnitializer.initialize(
-  googlePlayDeveloperApiKeyName
-);
-const firebaseKeyPath = await serviceAccountnitializer.initialize(
+const googlePlayDeveloperApiKeyPath =
+  await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
+const firebaseKeyPath = await serviceAccountInitializer.initialize(
   firebaseKeyName
 );
 
