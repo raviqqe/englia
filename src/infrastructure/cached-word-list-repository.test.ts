@@ -55,6 +55,17 @@ it("lists a list", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
+it("lists lists from cache", async () => {
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [list];
+  });
+
+  const iterator = repository.list()[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toEqual([list, oldList]);
+  expect((await iterator.next()).done).toEqual(true);
+});
+
 it("lists lists after creation", async () => {
   const existingList = { ...list, id: "2", name: "bar" };
   wordListRepository.create.mockResolvedValue(list.id);
@@ -71,7 +82,7 @@ it("lists lists after creation", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists sorted lists from cache", async () => {
+it("lists sorted lists from cache after creation", async () => {
   const oldInput = { name: "bar", time: new Date(0) };
   const oldList = { ...oldInput, id: "2" };
 
