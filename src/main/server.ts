@@ -1,33 +1,33 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
+import { type IWordDefinition } from "@/domain";
 import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
-  IJsonHttpClient,
-  IWordSearcher,
+  type IJsonHttpClient,
+  type IWordSearcher,
   type IErrorReporter,
 } from "@/infrastructure";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
-import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
-import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
-import { ISubscriptionRepository } from "@/infrastructure/subscription-repository";
-import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
-import { IUserRepository } from "@/infrastructure/user-repository";
-import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
-import { WordSampler } from "@/application/word-sampler";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import { IWordDefinition } from "@/domain";
-import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
-import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
-import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
+import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
+import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
+import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
+import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { type IUserRepository } from "@/infrastructure/user-repository";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
+import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 
 const wordDefinitionVersion = 6;
 const googlePlayDeveloperApiKeyName =
@@ -43,7 +43,7 @@ const firebaseKeyPath = await serviceAccountnitializer.initialize(
   firebaseKeyName
 );
 
-export const errorReporter: IErrorReporter = new SentryErrorReporter();
+const errorReporter: IErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.storageBucket,
@@ -52,7 +52,7 @@ const firebaseApp = new FirebaseAdminInitializer(
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
-export const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
+const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
 
 export const subscriptionRepository: ISubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
