@@ -90,7 +90,7 @@ export class CachedWordListRepository implements IWordListRepository {
       }
 
       for (const word of words) {
-        this.words[id]?.add(word);
+        (this.words[id] ??= new Set()).add(word);
       }
 
       yield words;
