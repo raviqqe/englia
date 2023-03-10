@@ -22,6 +22,7 @@ export class FirebaseInitializer {
 
     if (typeof window === "object") {
       // We can't await this because Next.js doesn't support top-level await completely.
+      // https://github.com/vercel/next.js/issues/43382
       enableMultiTabIndexedDbPersistence(getFirestore(app)).catch((error) => {
         if (error instanceof FirebaseError && error.code !== "unimplemented") {
           throw error;
