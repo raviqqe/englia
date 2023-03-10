@@ -1,11 +1,11 @@
 import Link from "next/link";
-import styles from "./TextLink.module.scss";
+import styles from "./WordLink.module.scss";
 
 interface IProps {
   children: string;
 }
 
-export const TextLink = ({ children }: IProps): JSX.Element => (
+export const WordLink = ({ children }: IProps): JSX.Element => (
   <Link className={styles.link} href={`/definition/${children}`}>
     {children}
   </Link>

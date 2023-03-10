@@ -1,4 +1,4 @@
-import { TextLink } from "./TextLink";
+import { WordLink } from "./WordLink";
 import { tokenize } from "@/domain";
 
 interface IProps {
@@ -8,7 +8,7 @@ interface IProps {
 export const LinkedText = ({ children }: IProps): JSX.Element => (
   <>
     {tokenize(children).map(({ value, isWord }, index) =>
-      isWord ? <TextLink key={index}>{value}</TextLink> : value
+      isWord ? <WordLink key={index}>{value}</WordLink> : value
     )}
   </>
 );
