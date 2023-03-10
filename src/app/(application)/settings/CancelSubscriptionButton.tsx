@@ -1,5 +1,3 @@
-"use client";
-
 import { CancelButton } from "@/app/components";
 import { purchaseController } from "@/main/client";
 
