@@ -22,7 +22,7 @@ const getTimes = (): { name: string; time: Date }[] => [
 const restTimeName = "Even before...";
 
 export const Page = (): JSX.Element => {
-  const { subscribed } = useSettings();
+  const settings = useSettings();
   const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
     []
@@ -61,7 +61,7 @@ export const Page = (): JSX.Element => {
             )}
             {!done && <Loading ref={ref} />}
           </div>
-          {!subscribed && (
+          {!settings.loading.subscribed && !settings.subscribed && (
             <Footer>
               The size of search history is limited to{" "}
               {configuration.searchHistory.limit} words in a free plan. Upgrade
