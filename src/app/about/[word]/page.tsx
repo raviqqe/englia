@@ -4,6 +4,8 @@ import { Link, Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 
+export const dynamic = "force-static";
+
 // This is never rendered on clients.
 const defaultWord = "a";
 
