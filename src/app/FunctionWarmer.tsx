@@ -1,6 +1,6 @@
 "use client";
 
-import { range } from "lodash-unified";
+import { range } from "lodash";
 import { useRouter } from "next/navigation";
 import { useAsync } from "react-use";
 import configuration from "@/configuration.json";

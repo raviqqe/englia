@@ -1,5 +1,5 @@
 import localforage from "localforage";
-import { take } from "lodash-unified";
+import { take } from "lodash";
 import { type ISearchHistoryRepository } from "./search-history-repository";
 import { type ISavedWord } from "@/domain/saved-word";
 

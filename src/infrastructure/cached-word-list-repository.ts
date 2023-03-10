@@ -1,4 +1,4 @@
-import { sortBy } from "lodash-unified";
+import { sortBy } from "lodash";
 import { type IWordListRepository } from "./word-list-repository";
 import {
   type IWordList,

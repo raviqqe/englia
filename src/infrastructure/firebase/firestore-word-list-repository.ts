@@ -19,7 +19,7 @@ import {
   getCountFromServer,
   Timestamp,
 } from "firebase/firestore";
-import { compact, last } from "lodash-unified";
+import { compact, last } from "lodash";
 import { type IWordListRepository } from "../word-list-repository";
 import {
   type IWordList,
