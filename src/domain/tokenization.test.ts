@@ -6,7 +6,7 @@ it("tokenizes a word", () => {
 });
 
 it("tokenizes words", () => {
-  expect(tokenize("hello wold")).toEqual(["hello", " ", "world"]);
+  expect(tokenize("hello world")).toEqual(["hello", " ", "world"]);
 });
 
 it("tokenizes a punctuation", () => {
