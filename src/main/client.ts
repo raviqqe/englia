@@ -34,7 +34,7 @@ import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-hist
 import { type IPurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 
-const firebaseApp = await new FirebaseInitializer(
+const firebaseApp = new FirebaseInitializer(
   configuration.firebase
 ).initialize();
 

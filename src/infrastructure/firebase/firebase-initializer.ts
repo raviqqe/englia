@@ -17,17 +17,16 @@ interface IFirebaseConfiguration
 export class FirebaseInitializer {
   constructor(private readonly configuration: IFirebaseConfiguration) {}
 
-  public async initialize(): Promise<FirebaseApp> {
+  public initialize(): FirebaseApp {
     const app = initializeApp(this.configuration);
 
     if (typeof window === "object") {
-      try {
-        await enableMultiTabIndexedDbPersistence(getFirestore(app));
-      } catch (error) {
+      // We can't await this because Next.js doesn't support top-level await completely.
+      enableMultiTabIndexedDbPersistence(getFirestore(app)).catch((error) => {
         if (error instanceof FirebaseError && error.code !== "unimplemented") {
           throw error;
         }
-      }
+      });
     }
 
     return app;
