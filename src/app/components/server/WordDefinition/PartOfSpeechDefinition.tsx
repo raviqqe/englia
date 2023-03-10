@@ -2,12 +2,12 @@
 
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
+import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { type IPartOfSpeechDefinition } from "@/domain";
-import { LinkedText } from "../../LinkedText";
 
 const classes = classNames.bind(styles);
 
