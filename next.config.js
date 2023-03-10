@@ -31,10 +31,6 @@ const headers = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
   {
-    key: "x-content-type-options",
-    value: "nosniff",
-  },
-  {
     key: "x-dns-prefetch-control",
     value: "on",
   },
