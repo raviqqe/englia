@@ -1,0 +1,13 @@
+.link {
+  color: var(--primary-text-color);
+  text-decoration: none;
+
+  &:visited {
+    color: var(--primary-text-color);
+  }
+
+  &:hover {
+    color: var(--interactive-text-color);
+    text-decoration: underline;
+  }
+}

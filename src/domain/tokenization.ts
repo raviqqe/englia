@@ -4,7 +4,7 @@ import {
   many1,
   map,
   not,
-  Parser,
+  type Parser,
   parseString,
   token,
 } from "@raviqqe/parsdown";

@@ -7,6 +7,7 @@ import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { type IPartOfSpeechDefinition } from "@/domain";
+import { LinkedText } from "../../LinkedText";
 
 const classes = classNames.bind(styles);
 
@@ -27,7 +28,7 @@ export const PartOfSpeechDefinition = ({
             <DefinitionAttributeList attributes={attributes} />{" "}
           </>
         )}
-        {description}
+        <LinkedText>{description}</LinkedText>
         {examples.length > 0 && (
           <>
             {" "}
