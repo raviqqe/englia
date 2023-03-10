@@ -2,6 +2,7 @@
 
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
+import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
@@ -27,7 +28,7 @@ export const PartOfSpeechDefinition = ({
             <DefinitionAttributeList attributes={attributes} />{" "}
           </>
         )}
-        {description}
+        <LinkedText>{description}</LinkedText>
         {examples.length > 0 && (
           <>
             {" "}
