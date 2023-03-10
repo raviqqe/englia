@@ -30,12 +30,10 @@ const headers = [
     key: "strict-transport-security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
-  // TODO Enable nosniff.
-  // Currently, Next.js's runtime returns wrong MIME types, such as text/html for JS chunks sometimes.
-  // {
-  //   key: "x-content-type-options",
-  //   value: "nosniff",
-  // },
+  {
+    key: "x-content-type-options",
+    value: "nosniff",
+  },
   {
     key: "x-dns-prefetch-control",
     value: "on",
