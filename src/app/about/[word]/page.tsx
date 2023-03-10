@@ -7,9 +7,6 @@ import { decodeWordSlug } from "@/app/utilities";
 // This is never rendered on clients.
 const defaultWord = "a";
 
-// TODO Is this necessary to enable SSG?
-export const generateStaticParams = (): never[] => [];
-
 interface IProps {
   params: {
     word: string;
