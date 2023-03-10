@@ -1,6 +1,7 @@
 import {
   choice,
   many,
+  many1,
   map,
   not,
   Parser,
@@ -15,10 +16,10 @@ export const tokenize = (text: string): string[] =>
 const textToken = (): Parser<string, string> => choice(word(), punctuation());
 
 const word = (): Parser<string, string> =>
-  map(many(letter()), (characters) => characters.join(""));
+  map(many1(letter()), (characters) => characters.join(""));
 
 const punctuation = (): Parser<string, string> =>
-  map(many(not(letter())), (characters) => characters.join(""));
+  map(many1(not(letter())), (characters) => characters.join(""));
 
 const letter = (): Parser<string, string> =>
   token((character: string) => isAlphabetic(character.charCodeAt(0)));
