@@ -26,7 +26,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
-    "@next/bundle-analyzer": "^13.2.3",
+    "@next/bundle-analyzer": "^13.2.4",
     "@raviqqe/parsdown": "^1.3.2",
     "@sentry/nextjs": "^7.42.0",
     "@trpc/client": "^10.14.1",
