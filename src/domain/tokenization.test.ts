@@ -8,3 +8,7 @@ it("tokenizes a word", () => {
 it("tokenizes words", () => {
   expect(tokenize("hello wold")).toEqual(["hello", " ", "world"]);
 });
+
+it("tokenizes a punctuation", () => {
+  expect(tokenize(",")).toEqual([","]);
+});
