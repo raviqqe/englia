@@ -8,13 +8,13 @@ const font = Caveat({ subsets: ["latin"] });
 
 export const SearchPromotion = (): JSX.Element => (
   <div className={styles.container}>
-    <HiArrowCircleUp className={styles.icon} />
     <div className={styles.content}>
+      <HiArrowCircleUp className={styles.icon} />
       <p className={classNames(styles.description, font.className)}>
         Start searching words in a search bar!
       </p>
-      {/* @ts-expect-error server component */}
-      <WordsOfTheDay className={styles.words} />
     </div>
+    {/* @ts-expect-error server component */}
+    <WordsOfTheDay className={styles.words} />
   </div>
 );
