@@ -32,4 +32,8 @@
 
 .words {
   justify-content: center;
+
+  @media (max-width: $tablet-width) {
+    width: 42rem;
+  }
 }
