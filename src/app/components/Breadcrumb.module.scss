@@ -1,9 +1,10 @@
 .link {
   --color: var(--secondary-text-color);
+
   color: var(--color);
   text-decoration: none;
 
-  &:visted {
+  &:visited {
     color: var(--color);
   }
 
