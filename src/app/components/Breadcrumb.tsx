@@ -7,5 +7,7 @@ interface IProps {
 }
 
 export const Breadcrumb = ({ href, children }: IProps): JSX.Element => (
-  <Link href={href}>{children}</Link>
+  <Link className={styles.link} href={href}>
+    {children}
+  </Link>
 );
