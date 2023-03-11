@@ -56,6 +56,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
     >
       <input
         className={styles.input}
+        maxLength={64}
         list={listId}
         onChange={(event) => setWord(event.target.value)}
         placeholder="Type in a word"
