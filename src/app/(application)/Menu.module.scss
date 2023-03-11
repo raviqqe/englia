@@ -36,11 +36,12 @@
   }
 }
 
-.items {
+.section {
   display: flex;
   flex-direction: column;
 
   &.main {
+    // TODO Can we automate this configuration?
     flex: 3;
   }
 

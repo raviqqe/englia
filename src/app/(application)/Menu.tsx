@@ -13,12 +13,12 @@ export const Menu = (): JSX.Element => (
       <ApplicationName />
     </Link>
     <div className={styles.sections}>
-      <div className={classes("items", "main")}>
+      <div className={classes("section", "main")}>
         <MenuItem href="/definition" icon={<FaSearch />} name="Definitions" />
         <MenuItem href="/history" icon={<FaHistory />} name="History" />
         <MenuItem href="/list" icon={<FaList />} name="Lists" />
       </div>
-      <div className={classes("items", "sub")}>
+      <div className={classes("section", "sub")}>
         <MenuItem href="/settings" icon={<FaCog />} name="Settings" />
       </div>
     </div>
