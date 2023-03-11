@@ -13,6 +13,7 @@ interface IProps {
 
 export const WordLink = ({ children }: IProps): JSX.Element =>
   ignoredWords.has(children.toLowerCase()) ? (
+    // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>
   ) : (
     <Link className={styles.link} href={`/definition/${children}`}>
