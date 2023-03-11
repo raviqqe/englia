@@ -4,10 +4,12 @@
   display: flex;
   background: var(--primary-interactive-color);
   flex-direction: column;
+  padding-bottom: 1rem;
   box-shadow: var(--box-shadow);
 
   @media (max-width: $tablet-width) {
     flex-direction: row;
+    padding-bottom: 0;
   }
 }
 
@@ -24,10 +26,29 @@
   }
 }
 
-.menuItems {
+.sections {
   display: flex;
   flex-direction: column;
   flex: 1;
+
+  @media (max-width: $tablet-width) {
+    flex-direction: row;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+
+  &.main {
+    // TODO Can we automate this configuration?
+    flex: 3;
+  }
+
+  &.sub {
+    flex: 1;
+    justify-content: flex-end;
+  }
 
   > * {
     flex-grow: 0;
