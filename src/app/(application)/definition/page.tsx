@@ -3,14 +3,17 @@ import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
 import { Title } from "@/app/components";
 import { createTitle } from "@/app/utilities";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 
 export const metadata: Metadata = { title: createTitle(["Definitions"]) };
 
 export default (): JSX.Element => (
   <>
     <Title>Definitions</Title>
-    <div className={styles.promotion}>
-      <SearchPromotion />
+    <div className={styles.content}>
+      <SearchPromotion className={styles.promotion} />
+      {/* @ts-expect-error server component */}
+      <WordsOfTheDay className={styles.words} />
     </div>
   </>
 );

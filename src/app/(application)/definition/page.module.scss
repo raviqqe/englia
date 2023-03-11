@@ -1,7 +1,22 @@
-.promotion {
+@import "@/app/system.module.scss";
+
+.content {
   display: grid;
   place-items: center;
   flex: 1;
   overflow: hidden;
-  padding: 1rem;
+  padding: 1rem 0;
+}
+
+.promotion {
+  padding: 0 1rem;
+}
+
+.words {
+  justify-content: center;
+  width: 42rem;
+
+  @media (max-width: $tablet-width) {
+    width: auto;
+  }
 }
