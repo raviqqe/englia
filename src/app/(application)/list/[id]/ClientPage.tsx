@@ -3,7 +3,7 @@
 import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
-import { BreadcrumbList, Loading, Title } from "@/app/components";
+import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
 import { wordListFinder } from "@/main/client";
 
 interface IProps {
@@ -19,7 +19,16 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>
-        <BreadcrumbList segments={["Word Lists", list?.name ?? ""]} />
+        <BreadcrumbList>
+          {[
+            <Breadcrumb href="/list" key={0}>
+              Word Lists
+            </Breadcrumb>,
+            <Breadcrumb href={`/list/${list?.id ?? ""}`} key={1}>
+              {list?.name ?? "-"}
+            </Breadcrumb>,
+          ]}
+        </BreadcrumbList>
       </Title>
       {list ? <WordList list={list} onRename={retry} /> : <Loading />}
     </main>
