@@ -1,10 +1,13 @@
-@import "@/app/system.module.scss";
+@import "@/app/system.module";
 
 .content {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   overflow: hidden;
+  gap: 1.5rem;
   padding: 1rem 0;
 }
 

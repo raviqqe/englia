@@ -10,7 +10,7 @@ interface IProps {
 }
 
 export const SearchPromotion = ({ className }: IProps): JSX.Element => (
-  <div className={classNames("container", className)}>
+  <div className={classNames(styles.container, className)}>
     <HiArrowCircleUp className={styles.icon} />
     <p className={classNames(styles.description, font.className)}>
       Start searching words in a search bar!
