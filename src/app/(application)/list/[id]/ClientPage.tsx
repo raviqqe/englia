@@ -20,10 +20,12 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
     <main className={styles.container}>
       <Title>
         <BreadcrumbList>
-          <Breadcrumb href="/list">Word Lists</Breadcrumb>
-          <Breadcrumb href={`/list/${list?.id}`}>
-            {list?.name ?? "-"}
-          </Breadcrumb>
+          {[
+            <Breadcrumb href="/list">Word Lists</Breadcrumb>,
+            <Breadcrumb href={`/list/${list?.id}`}>
+              {list?.name ?? "-"}
+            </Breadcrumb>,
+          ]}
         </BreadcrumbList>
       </Title>
       {list ? <WordList list={list} onRename={retry} /> : <Loading />}
