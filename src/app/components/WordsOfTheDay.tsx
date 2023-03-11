@@ -14,7 +14,9 @@ interface IProps {
 export const WordsOfTheDay = async ({
   className,
 }: IProps): Promise<JSX.Element> => {
-  const words = parseWordsOfTheDay((await got.get(url)).body).slice(0, limit);
+  const words = parseWordsOfTheDay((await got.get(url)).body)
+    .slice(0, limit)
+    .reverse();
 
   return (
     <WordPillSet className={className}>
