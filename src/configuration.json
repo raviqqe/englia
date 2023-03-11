@@ -43,5 +43,8 @@
     "interval": 5000,
     "paths": ["/about", "/definition"]
   },
-  "maxWordLength": 64
+  "maxWordLength": 64,
+  "seo": {
+    "ignoredLinkWords": ["more", "this"]
+  }
 }
