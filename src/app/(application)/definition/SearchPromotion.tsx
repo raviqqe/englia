@@ -1,8 +1,8 @@
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 import classNames from "classnames";
 import { Caveat } from "next/font/google";
 import { HiArrowCircleUp } from "react-icons/hi";
 import styles from "./SearchPromotion.module.scss";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 
 const font = Caveat({ subsets: ["latin"] });
 

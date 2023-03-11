@@ -1,4 +1,4 @@
-import got from "got";
+import { got } from "got";
 import { LinkWordPill } from "./LinkWordPill";
 import { WordPillSet } from "./WordPillSet";
 import { parseWordsOfTheDay } from "@/infrastructure/wiktionary/parse/word-of-the-day";

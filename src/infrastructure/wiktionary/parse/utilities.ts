@@ -36,7 +36,7 @@ export const inner = <V>(
 ): Parser<ChildNode, V> =>
   map(parent, (element) => child(nodeInput(element.firstChild)));
 
-export const skipTo = <V>(parser: Parser<ChildNode, V>) =>
+export const skipTo = <V>(parser: Parser<ChildNode, V>): Parser<ChildNode, V> =>
   prefix(many(not(parser)), parser);
 
 export const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
