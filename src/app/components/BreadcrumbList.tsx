@@ -1,3 +1,5 @@
+import styles from "./BreadcrumbList.module.scss";
+
 const separator = " ▸ ";
 
 interface IProps {
@@ -5,5 +7,5 @@ interface IProps {
 }
 
 export const BreadcrumbList = ({ segments }: IProps): JSX.Element => (
-  <span>{segments.join(separator)}</span>
+  <span className={styles.container}>{segments.join(separator)}</span>
 );
