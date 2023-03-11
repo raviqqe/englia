@@ -7,6 +7,7 @@ import styles from "./SearchBar.module.scss";
 import { sanitizeInput } from "@/app/utilities";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import configuration from "@/configuration.json";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
@@ -56,7 +57,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
     >
       <input
         className={styles.input}
-        maxLength={64}
+        maxLength={configuration.maxWordLength}
         list={listId}
         onChange={(event) => setWord(event.target.value)}
         placeholder="Type in a word"

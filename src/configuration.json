@@ -42,5 +42,6 @@
     "duration": 60000,
     "interval": 5000,
     "paths": ["/about", "/definition"]
-  }
+  },
+  "maxWordLength": 64
 }
