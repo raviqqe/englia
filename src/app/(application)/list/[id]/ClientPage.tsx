@@ -21,8 +21,10 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       <Title>
         <BreadcrumbList>
           {[
-            <Breadcrumb href="/list">Word Lists</Breadcrumb>,
-            <Breadcrumb href={`/list/${list?.id}`}>
+            <Breadcrumb href="/list" key={0}>
+              Word Lists
+            </Breadcrumb>,
+            <Breadcrumb href={`/list/${list?.id ?? ""}`} key={1}>
               {list?.name ?? "-"}
             </Breadcrumb>,
           ]}
