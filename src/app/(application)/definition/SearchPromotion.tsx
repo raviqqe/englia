@@ -7,11 +7,11 @@ import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 const font = Caveat({ subsets: ["latin"] });
 
 export const SearchPromotion = (): JSX.Element => (
-  <div className={classNames(styles.container, font.className)}>
+  <div className={styles.container}>
     <HiArrowCircleUp className={styles.icon} />
-    <div>
-      <p className={styles.description}>
-        Start searching words in a search bar! For example
+    <div className={styles.content}>
+      <p className={classNames(styles.description, font.className)}>
+        Start searching words in a search bar! For example,
       </p>
       {/* @ts-expect-error server component */}
       <WordsOfTheDay />
