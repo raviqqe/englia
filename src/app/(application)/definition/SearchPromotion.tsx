@@ -14,7 +14,7 @@ export const SearchPromotion = (): JSX.Element => (
         Start searching words in a search bar!
       </p>
       {/* @ts-expect-error server component */}
-      <WordsOfTheDay />
+      <WordsOfTheDay className={styles.words} />
     </div>
   </div>
 );

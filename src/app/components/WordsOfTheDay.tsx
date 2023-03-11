@@ -5,12 +5,19 @@ import { parseWordsOfTheDay } from "@/infrastructure/wiktionary/parse/word-of-th
 
 const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";
+const limit = 10;
 
-export const WordsOfTheDay = async (): Promise<JSX.Element> => {
-  const words = parseWordsOfTheDay((await got.get(url)).body);
+interface IProps {
+  className?: string;
+}
+
+export const WordsOfTheDay = async ({
+  className,
+}: IProps): Promise<JSX.Element> => {
+  const words = parseWordsOfTheDay((await got.get(url)).body).slice(0, limit);
 
   return (
-    <WordPillSet>
+    <WordPillSet className={className}>
       {words.map((word) => (
         <LinkWordPill key={word} word={word} />
       ))}
