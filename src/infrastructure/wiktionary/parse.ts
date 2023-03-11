@@ -8,20 +8,29 @@ import {
   not,
   prefix,
   section,
-  iterableInput,
   option,
   surrounded,
   separatedBy,
   choice,
   lazy,
-  type Input,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import { type ChildNode, type Element } from "domhandler";
+import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
 import { removeAnnotations } from "./normalization";
+import {
+  convertNodesToText,
+  element,
+  hasAnyTag,
+  hasClass,
+  hasTag,
+  inner,
+  isElement,
+  nodeInput,
+  skipTo,
+} from "./parse/utilities";
 import {
   type IAttribute,
   type IEtymology,
@@ -341,15 +350,6 @@ const example = (): Parser<ChildNode, string | null> =>
 const unwrappedExample = () =>
   skipTo(element((element) => hasTag(element, "dl")));
 
-const inner = <V>(
-  parent: Parser<ChildNode, Element>,
-  child: Parser<ChildNode, V>
-): Parser<ChildNode, V> =>
-  map(parent, (element) => child(nodeInput(element.firstChild)));
-
-const skipTo = <V>(parser: Parser<ChildNode, V>) =>
-  prefix(many(not(parser)), parser);
-
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
     sequence(
@@ -375,54 +375,3 @@ const blank = () => text("");
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
-
-const element = (
-  test: (element: Element) => boolean
-): Parser<ChildNode, Element> =>
-  map(
-    token((node: ChildNode) => isElement(node)),
-    (node) => {
-      if (!isElement(node)) {
-        throw new Error("Not element");
-      } else if (!test(node)) {
-        throw new Error("Invalid element");
-      }
-
-      return node;
-    }
-  );
-
-const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
-  node.type === ElementType.Tag && tags.includes(node.tagName);
-
-const hasTag = (node: ChildNode, tag: string): boolean =>
-  hasAnyTag(node, [tag]);
-
-const hasClass = (element: Element, className: string): boolean =>
-  !!domutils
-    .getAttributeValue(element, "class")
-    ?.split(" ")
-    .includes(className);
-
-const isElement = (node: ChildNode | null): node is Element =>
-  node?.type === ElementType.Tag;
-
-const convertNodesToText = (nodes: ChildNode[]): string =>
-  normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")));
-
-export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
-  iterableInput<ChildNode>({
-    [Symbol.iterator]: () => ({
-      next: () => {
-        if (!node) {
-          return { done: true, value: undefined };
-        }
-
-        const value = node;
-
-        node = node.next;
-
-        return { done: false, value };
-      },
-    }),
-  });

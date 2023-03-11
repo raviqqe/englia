@@ -1,6 +1,4 @@
 .container {
-  color: var(--secondary-text-color);
-  font-size: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,6 +9,7 @@
 }
 
 .icon {
+  color: var(--secondary-text-color);
   font-size: 3rem;
 
   @media (pointer: coarse) {
@@ -19,5 +18,18 @@
 }
 
 .description {
+  color: var(--secondary-text-color);
+  font-size: 2rem;
   margin: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.words {
+  justify-content: center;
 }

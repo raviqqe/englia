@@ -8,12 +8,12 @@ import {
   wordAttribute,
   wordAttributes,
   etymology,
-  nodeInput,
   parentheses,
   parse,
   partOfSpeech,
   word,
 } from "./parse";
+import { nodeInput } from "./parse/utilities";
 
 const createInput = (html: string): Input<ChildNode> =>
   nodeInput(parseDocument(html).firstChild);

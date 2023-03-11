@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`parses words of the day 1`] = `
+[
+  "recuse",
+  "biomass",
+  "steam shovel",
+  "anhelation",
+  "Coronatide",
+  "elbow bump",
+  "foundress",
+  "parosmia",
+  "long COVID",
+  "new normal",
+]
+`;
