@@ -1,7 +1,7 @@
 import { Fragment } from "react";
+import { LinkedText } from "../../LinkedText";
 import styles from "./WordAttributeList.module.scss";
 import { type IAttribute } from "@/domain";
-import { LinkedText } from "../../LinkedText";
 
 interface IProps {
   attributes: IAttribute[];
