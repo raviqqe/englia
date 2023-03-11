@@ -39,7 +39,9 @@ export const PartOfSpeechDefinition = ({
       {examples.length > 0 && (
         <ul className={classes("examples", { visible: examplesVisible })}>
           {examples.map((example) => (
-            <li key={example}>{example}</li>
+            <li key={example}>
+              <LinkedText>{example}</LinkedText>
+            </li>
           ))}
         </ul>
       )}
