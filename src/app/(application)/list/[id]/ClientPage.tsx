@@ -19,7 +19,9 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>
-        <BreadcrumbList segments={["Word Lists", list?.name ?? ""]} />
+        <BreadcrumbList segments={["Word Lists", list?.name ?? ""]}>
+          <Breadcrumb></Breadcrumb>
+        </BreadcrumbList>
       </Title>
       {list ? <WordList list={list} onRename={retry} /> : <Loading />}
     </main>
