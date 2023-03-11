@@ -1,9 +1,16 @@
-const separator = " ▸ ";
+import { Fragment, type ReactNode } from "react";
 
 interface IProps {
-  segments: string[];
+  children: ReactNode[];
 }
 
-export const BreadcrumbList = ({ segments }: IProps): JSX.Element => (
-  <span>{segments.join(separator)}</span>
+export const BreadcrumbList = ({ children }: IProps): JSX.Element => (
+  <span>
+    {children.map((child, index) => (
+      <Fragment key={index}>
+        {index !== 0 && " ▸ "}
+        {child}
+      </Fragment>
+    ))}
+  </span>
 );
