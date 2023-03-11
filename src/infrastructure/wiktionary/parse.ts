@@ -15,7 +15,7 @@ import {
   lazy,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import { type ChildNode, type Element } from "domhandler";
+import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
@@ -30,11 +30,14 @@ import {
 } from "@/domain";
 import {
   convertNodesToText,
+  element,
   hasAnyTag,
   hasClass,
   hasTag,
+  inner,
   isElement,
   nodeInput,
+  skipTo,
 } from "./parse/utilities";
 
 interface ILanguage {
@@ -347,15 +350,6 @@ const example = (): Parser<ChildNode, string | null> =>
 const unwrappedExample = () =>
   skipTo(element((element) => hasTag(element, "dl")));
 
-const inner = <V>(
-  parent: Parser<ChildNode, Element>,
-  child: Parser<ChildNode, V>
-): Parser<ChildNode, V> =>
-  map(parent, (element) => child(nodeInput(element.firstChild)));
-
-const skipTo = <V>(parser: Parser<ChildNode, V>) =>
-  prefix(many(not(parser)), parser);
-
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
     sequence(
@@ -381,19 +375,3 @@ const blank = () => text("");
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
-
-const element = (
-  test: (element: Element) => boolean
-): Parser<ChildNode, Element> =>
-  map(
-    token((node: ChildNode) => isElement(node)),
-    (node) => {
-      if (!isElement(node)) {
-        throw new Error("Not element");
-      } else if (!test(node)) {
-        throw new Error("Invalid element");
-      }
-
-      return node;
-    }
-  );
