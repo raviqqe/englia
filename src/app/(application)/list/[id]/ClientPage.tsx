@@ -21,7 +21,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       <Title>
         <BreadcrumbList>
           <Breadcrumb href="/list">Word Lists</Breadcrumb>
-          <Breadcrumb href="/list">{list?.name ?? "Unknown"}</Breadcrumb>
+          <Breadcrumb href="/list">{list?.name ?? "-"}</Breadcrumb>
         </BreadcrumbList>
       </Title>
       {list ? <WordList list={list} onRename={retry} /> : <Loading />}
