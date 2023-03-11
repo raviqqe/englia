@@ -8,7 +8,15 @@ it("renders a link", () => {
   ).toMatchSnapshot();
 });
 
-it("does not render this as a link", () => {
+it("does not render a common word as a link", () => {
+  expect(render(<WordLink>a</WordLink>).container.firstChild).toMatchSnapshot();
+});
+
+it("does not render a capitalized common word as a link", () => {
+  expect(render(<WordLink>A</WordLink>).container.firstChild).toMatchSnapshot();
+});
+
+it("does not render a word not friednly with SEO as a link", () => {
   expect(
     render(<WordLink>this</WordLink>).container.firstChild
   ).toMatchSnapshot();
