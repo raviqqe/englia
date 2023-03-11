@@ -1,7 +1,15 @@
 import { many, map, type Parser, token } from "@raviqqe/parsdown";
 import { type ChildNode } from "domhandler";
 import { ElementType, parseDocument } from "htmlparser2";
-import { element, hasTag, inner, nodeInput, skipTo } from "./utilities";
+import * as domutils from "domutils";
+import {
+  element,
+  hasTag,
+  inner,
+  isElement,
+  nodeInput,
+  skipTo,
+} from "./utilities";
 import * as cssSelect from "css-select";
 
 export const parseWordsOfTheDay = (xml: string): string[] => {
@@ -23,15 +31,29 @@ const word = (): Parser<ChildNode, string> =>
     inner(
       skipTo(element((element) => hasTag(element, "summary"))),
       map(skipTo(token((node) => node.type === ElementType.Text)), (node) => {
-        const node = parseDocument(
-          node.type === ElementType.Text ? node.data : ""
-        ).firstChild;
+        if (node.type !== ElementType.Text) {
+          throw new Error("Text node expected");
+        }
 
-        if (!node) {
+        let element = parseDocument(node.data).firstChild;
+
+        if (!isElement(element)) {
           throw new Error("Invalid HTML summary");
         }
 
-        return cssSelect.query("a[href,title]");
+        element = cssSelect.selectOne("a[title]", element);
+
+        if (!element) {
+          throw new Error("Word node not found");
+        }
+
+        const word = domutils.getAttributeValue(element, "title");
+
+        if (!word) {
+          throw new Error("Word not found");
+        }
+
+        return word;
       })
     )
   );
