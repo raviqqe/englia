@@ -1,7 +1,8 @@
 import { many, map, type Parser, token } from "@raviqqe/parsdown";
+import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
-import { ElementType, parseDocument } from "htmlparser2";
 import * as domutils from "domutils";
+import { ElementType, parseDocument } from "htmlparser2";
 import {
   element,
   hasTag,
@@ -10,7 +11,6 @@ import {
   nodeInput,
   skipTo,
 } from "./utilities";
-import * as cssSelect from "css-select";
 
 export const parseWordsOfTheDay = (xml: string): string[] => {
   const node = parseDocument(xml).firstChild;
