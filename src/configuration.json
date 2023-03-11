@@ -45,6 +45,6 @@
   },
   "maxWordLength": 64,
   "seo": {
-    "ignoredLinkWords": ["here", "it", "more", "this"]
+    "ignoredLinkWords": ["here", "it", "more", "start", "this"]
   }
 }
