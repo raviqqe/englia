@@ -1,3 +1,5 @@
+@import "@/app/system.module.scss";
+
 .container {
   display: flex;
   flex-direction: column;
@@ -32,8 +34,9 @@
 
 .words {
   justify-content: center;
+  width: 42rem;
 
-  @media (max-width: $tablet-width) {
-    width: 42rem;
+  @media (min-width: $tablet-width) {
+    width: auto;
   }
 }
