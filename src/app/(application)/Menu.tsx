@@ -1,9 +1,9 @@
+import classNames from "classnames/bind";
 import Link from "next/link";
 import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import { ApplicationName } from "@/app/components";
-import classNames from "classnames/bind";
 
 const classes = classNames.bind(styles);
 
