@@ -1,4 +1,5 @@
 export * from "./ApplicationName";
+export * from "./Breadcrumb";
 export * from "./BreadcrumbList";
 export * from "./Button";
 export * from "./ButtonGroup";
