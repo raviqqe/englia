@@ -8,13 +8,11 @@ import {
   not,
   prefix,
   section,
-  iterableInput,
   option,
   surrounded,
   separatedBy,
   choice,
   lazy,
-  type Input,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
@@ -30,6 +28,14 @@ import {
   type IWordDefinition,
   normalizeText,
 } from "@/domain";
+import {
+  convertNodesToText,
+  hasAnyTag,
+  hasClass,
+  hasTag,
+  isElement,
+  nodeInput,
+} from "./parse/utilities";
 
 interface ILanguage {
   id: string;
@@ -391,38 +397,3 @@ const element = (
       return node;
     }
   );
-
-const hasAnyTag = (node: ChildNode, tags: string[]): boolean =>
-  node.type === ElementType.Tag && tags.includes(node.tagName);
-
-const hasTag = (node: ChildNode, tag: string): boolean =>
-  hasAnyTag(node, [tag]);
-
-const hasClass = (element: Element, className: string): boolean =>
-  !!domutils
-    .getAttributeValue(element, "class")
-    ?.split(" ")
-    .includes(className);
-
-const isElement = (node: ChildNode | null): node is Element =>
-  node?.type === ElementType.Tag;
-
-const convertNodesToText = (nodes: ChildNode[]): string =>
-  normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")));
-
-export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
-  iterableInput<ChildNode>({
-    [Symbol.iterator]: () => ({
-      next: () => {
-        if (!node) {
-          return { done: true, value: undefined };
-        }
-
-        const value = node;
-
-        node = node.next;
-
-        return { done: false, value };
-      },
-    }),
-  });
