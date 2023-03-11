@@ -1,0 +1,13 @@
+.link {
+  --color: var(--secondary-text-color);
+  color: var(--color);
+  text-decoration: none;
+
+  &:visted {
+    color: var(--color);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
