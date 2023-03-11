@@ -21,14 +21,6 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
 import { removeAnnotations } from "./normalization";
 import {
-  type IAttribute,
-  type IEtymology,
-  type IPartOfSpeech,
-  type IPartOfSpeechDefinition,
-  type IWordDefinition,
-  normalizeText,
-} from "@/domain";
-import {
   convertNodesToText,
   element,
   hasAnyTag,
@@ -39,6 +31,14 @@ import {
   nodeInput,
   skipTo,
 } from "./parse/utilities";
+import {
+  type IAttribute,
+  type IEtymology,
+  type IPartOfSpeech,
+  type IPartOfSpeechDefinition,
+  type IWordDefinition,
+  normalizeText,
+} from "@/domain";
 
 interface ILanguage {
   id: string;

@@ -1,7 +1,7 @@
-import { parseWordsOfTheDay } from "@/infrastructure/wiktionary/word-of-the-day";
 import got from "got";
 import { LinkWordPill } from "./LinkWordPill";
 import { WordPillSet } from "./WordPillSet";
+import { parseWordsOfTheDay } from "@/infrastructure/wiktionary/parse/word-of-the-day";
 
 const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";

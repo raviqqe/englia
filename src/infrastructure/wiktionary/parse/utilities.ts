@@ -1,18 +1,18 @@
-import { ChildNode, Element } from "domhandler";
-import { ElementType } from "htmlparser2";
-import * as domutils from "domutils";
-import { normalizeText } from "@/domain";
-import { removeAnnotations } from "../normalization";
 import {
-  Input,
+  type Input,
   iterableInput,
   many,
   map,
   not,
-  Parser,
+  type Parser,
   prefix,
   token,
 } from "@raviqqe/parsdown";
+import { type ChildNode, type Element } from "domhandler";
+import * as domutils from "domutils";
+import { ElementType } from "htmlparser2";
+import { removeAnnotations } from "../normalization";
+import { normalizeText } from "@/domain";
 
 export const element = (
   test: (element: Element) => boolean
