@@ -5,6 +5,7 @@ import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { sanitizeInput } from "@/app/utilities";
+import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
@@ -57,6 +58,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
       <input
         className={styles.input}
         list={listId}
+        maxLength={configuration.maxWordLength}
         onChange={(event) => setWord(event.target.value)}
         placeholder="Type in a word"
         size={8}
