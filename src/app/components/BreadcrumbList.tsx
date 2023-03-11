@@ -1,11 +1,10 @@
+import { ReactNode } from "react";
 import styles from "./BreadcrumbList.module.scss";
 
-const separator = " ▸ ";
-
 interface IProps {
-  segments: string[];
+  children: ReactNode;
 }
 
-export const BreadcrumbList = ({ segments }: IProps): JSX.Element => (
-  <span className={styles.container}>{segments.join(separator)}</span>
+export const BreadcrumbList = ({ children }: IProps): JSX.Element => (
+  <span className={styles.container}>{children}</span>
 );
