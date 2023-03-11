@@ -11,7 +11,7 @@ export const SearchPromotion = (): JSX.Element => (
     <HiArrowCircleUp className={styles.icon} />
     <div className={styles.content}>
       <p className={classNames(styles.description, font.className)}>
-        Start searching words in a search bar! For example,
+        Start searching words in a search bar!
       </p>
       {/* @ts-expect-error server component */}
       <WordsOfTheDay />
