@@ -7,7 +7,9 @@ export class WiktionaryWordSearcher implements IWordSearcher {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {
-    const page = await this.wiktionaryPageFetcher.fetch(word);
+    const page =
+      (await this.wiktionaryPageFetcher.fetch(word)) ??
+      (await this.wiktionaryPageFetcher.fetch(word.toLowerCase()));
 
     return page ? wiktionary.parse(page) : null;
   }
