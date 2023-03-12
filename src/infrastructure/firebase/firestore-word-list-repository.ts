@@ -18,7 +18,7 @@ import {
   updateDoc,
   getCountFromServer,
   Timestamp,
-} from "firebase/firestore";
+} from "firebase/firestore/lite";
 import { compact, last } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
 import {

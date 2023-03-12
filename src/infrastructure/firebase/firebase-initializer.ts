@@ -7,7 +7,7 @@ import {
 import {
   enableMultiTabIndexedDbPersistence,
   getFirestore,
-} from "firebase/firestore";
+} from "firebase/firestore/lite";
 
 interface IFirebaseConfiguration
   extends Required<
