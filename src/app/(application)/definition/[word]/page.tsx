@@ -24,9 +24,7 @@ export const generateMetadata = async ({
       word,
       await wordSearcher.search(word)
     ),
-    title: createTitle([
-      `${word} - Definition, Grammar, Pronunciation, and Examples`,
-    ]),
+    title: createTitle([`${word} - Definition, Pronunciation, and Examples`]),
   };
 };
 
