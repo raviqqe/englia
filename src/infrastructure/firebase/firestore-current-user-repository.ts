@@ -6,7 +6,7 @@ import {
   type Firestore,
   getDoc,
   getFirestore,
-} from "firebase/firestore";
+} from "firebase/firestore/lite";
 import { type ICurrentUserRepository } from "../current-user-repository";
 import { type IUser } from "@/domain";
 

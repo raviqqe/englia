@@ -14,7 +14,7 @@ import {
   setDoc,
   startAfter,
   Timestamp,
-} from "firebase/firestore";
+} from "firebase/firestore/lite";
 import { last } from "lodash-unified";
 import { type ISearchHistoryRepository } from "../search-history-repository";
 import { type ISavedWord } from "@/domain/saved-word";
