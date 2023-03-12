@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does not render a capitalized common word as a link 1`] = `A`;
+
+exports[`does not render a common word as a link 1`] = `a`;
+
+exports[`does not render a word not friendly with SEO as a link 1`] = `this`;
+
+exports[`renders a link 1`] = `
+<a
+  class="_link_e34c75"
+  href="/definition/infinity"
+>
+  infinity
+</a>
+`;
