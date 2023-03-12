@@ -1,6 +1,3 @@
-"use client";
-
-import { useToggle } from "react-use";
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExamplesButton } from "./ExamplesButton";
@@ -15,8 +12,6 @@ interface IProps {
 export const PartOfSpeechDefinition = ({
   definition: { attributes, description, examples, subDefinitions },
 }: IProps): JSX.Element => {
-  const [examplesVisible, toggle] = useToggle(false);
-
   return (
     <div className={styles.container}>
       <div>
@@ -29,17 +24,8 @@ export const PartOfSpeechDefinition = ({
         {examples.length > 0 && (
           <>
             {" "}
-            <ExamplesButton on={examplesVisible} onClick={toggle} />
+            <ExamplesButton examples={examples} />
           </>
-        )}
-        {examplesVisible && (
-          <ul className={styles.examples}>
-            {examples.map((example) => (
-              <li key={example}>
-                <LinkedText>{example}</LinkedText>
-              </li>
-            ))}
-          </ul>
         )}
       </div>
       <PartOfSpeechDefinitionList
