@@ -13,3 +13,8 @@ export const defer = <T, F extends (...args: never[]) => Promise<T>>(
     return lastCache ?? cache;
   };
 };
+
+export const isAlphabetic = (text: string): boolean =>
+  [...text].every(
+    (character) => character.toLowerCase() !== character.toUpperCase()
+  );

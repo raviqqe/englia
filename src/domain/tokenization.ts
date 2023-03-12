@@ -8,7 +8,7 @@ import {
   parseString,
   token,
 } from "@raviqqe/parsdown";
-import { isAlphabetic } from "unicode-properties";
+import { isAlphabetic } from "./utilities";
 
 interface IToken {
   value: string;
@@ -33,4 +33,4 @@ const punctuation = (): Parser<string, IToken> =>
   }));
 
 const letter = (): Parser<string, string> =>
-  token((character: string) => isAlphabetic(character.charCodeAt(0)));
+  token((character: string) => isAlphabetic(character));

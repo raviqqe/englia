@@ -1,6 +1,7 @@
 {
   "extends": ["next/core-web-vitals", "@raviqqe"],
   "rules": {
+    "canonical/no-unused-exports": "off",
     "import/extensions": "off"
   },
   "overrides": [
