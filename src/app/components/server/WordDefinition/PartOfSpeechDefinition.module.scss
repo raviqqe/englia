@@ -5,13 +5,9 @@
 }
 
 .examples {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-left: 1.5rem;
   list-style-type: disc;
-
-  &.visible {
-    display: flex;
-  }
 }
