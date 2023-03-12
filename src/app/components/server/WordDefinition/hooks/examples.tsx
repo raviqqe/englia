@@ -1,17 +1,21 @@
 "use client";
 
-import { createContext, ReactNode } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import { useToggle } from "react-use";
 
-export const ExamplesContext = createContext<{
+interface IExamplesState {
   on: boolean;
   toggle: () => void;
-}>({
+}
+
+const ExamplesContext = createContext<IExamplesState>({
   on: false,
   toggle: () => {
     // Do nothing.
   },
 });
+
+export const useExamples = (): IExamplesState => useContext(ExamplesContext);
 
 interface IProps {
   children: ReactNode;
