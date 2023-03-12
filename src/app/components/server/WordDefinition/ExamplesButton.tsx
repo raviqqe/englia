@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { VscTriangleUp } from "react-icons/vsc";
 import { useToggle } from "react-use";
