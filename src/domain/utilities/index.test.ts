@@ -23,4 +23,6 @@ it("detects if a string is alphabetic", () => {
   expect(isAlphabetic(" ")).toBe(false);
   expect(isAlphabetic("あ")).toBe(false);
   expect(isAlphabetic(",")).toBe(false);
+  expect(isAlphabetic("aa")).toBe(true);
+  expect(isAlphabetic("a ")).toBe(false);
 });
