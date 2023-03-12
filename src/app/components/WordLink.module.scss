@@ -1,9 +1,9 @@
 .link {
-  color: var(--primary-text-color);
+  color: inherit;
   text-decoration: none;
 
   &:visited {
-    color: var(--primary-text-color);
+    color: inherit;
   }
 
   &:hover {
