@@ -6,6 +6,7 @@ import { useToggle } from "react-use";
 import { LinkedText } from "../../LinkedText";
 import styles from "./ExamplesButton.module.scss";
 
+const label = "Toggle examples";
 const classes = classNames.bind(styles);
 
 interface IProps {
