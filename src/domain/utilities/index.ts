@@ -14,7 +14,7 @@ export const defer = <T, F extends (...args: never[]) => Promise<T>>(
   };
 };
 
-export const isAlphabetic = (text: string) =>
-  [...text].map(
+export const isAlphabetic = (text: string): boolean =>
+  [...text].every(
     (character) => character.toLowerCase() !== character.toUpperCase()
   );

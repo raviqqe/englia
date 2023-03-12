@@ -33,4 +33,4 @@ const punctuation = (): Parser<string, IToken> =>
   }));
 
 const letter = (): Parser<string, string> =>
-  token((character: string) => isAlphabetic(character.charCodeAt(0)));
+  token((character: string) => isAlphabetic(character));
