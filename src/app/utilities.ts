@@ -9,8 +9,8 @@ import {
 import configuration from "@/configuration.json";
 import { type IWordDefinition } from "@/domain";
 
-export const createTitle = (sections: string[]): string =>
-  [...sections, configuration.name].join(" | ");
+export const createTitle = (title: string): string =>
+  title + " | " + configuration.name;
 
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");

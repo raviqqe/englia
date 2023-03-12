@@ -12,13 +12,7 @@ import { parse } from "@/infrastructure/wiktionary";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
-    expect(createTitle(["Foo"])).toBe(`Foo | ${configuration.name}`);
-  });
-
-  it("creates a title with multiple sections", () => {
-    expect(createTitle(["Foo", "Bar"])).toBe(
-      `Foo | Bar | ${configuration.name}`
-    );
+    expect(createTitle("Foo")).toBe(`Foo | ${configuration.name}`);
   });
 });
 
