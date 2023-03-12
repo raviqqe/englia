@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { LinkedText } from "../../LinkedText";
 import styles from "./WordAttributeList.module.scss";
 import { type IAttribute } from "@/domain";
 
@@ -12,15 +11,11 @@ export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null =>
     <p className={styles.container}>
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>
-          <i>
-            <LinkedText>{attribute.name}</LinkedText>
-          </i>
+          <i>{attribute.name}</i>
           {attribute.value && (
             <>
               {" "}
-              <span className={styles.attributeValue}>
-                <LinkedText>{attribute.value}</LinkedText>
-              </span>
+              <span className={styles.attributeValue}>{attribute.value}</span>
             </>
           )}
           {index < attributes.length - 1 && ", "}
