@@ -32,16 +32,16 @@ export const PartOfSpeechDefinition = ({
             <ExamplesButton on={examplesVisible} onClick={toggle} />
           </>
         )}
+        {examplesVisible && (
+          <ul className={styles.examples}>
+            {examples.map((example) => (
+              <li key={example}>
+                <LinkedText>{example}</LinkedText>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {examplesVisible && (
-        <ul className={styles.examples}>
-          {examples.map((example) => (
-            <li key={example}>
-              <LinkedText>{example}</LinkedText>
-            </li>
-          ))}
-        </ul>
-      )}
       <PartOfSpeechDefinitionList
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}
