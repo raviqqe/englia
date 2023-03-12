@@ -8,7 +8,7 @@ import {
   parseString,
   token,
 } from "@raviqqe/parsdown";
-import { isAlphabetic } from "unicode-properties";
+import { isAlphabetic } from "./utilities";
 
 interface IToken {
   value: string;
