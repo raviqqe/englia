@@ -17,6 +17,14 @@ it(
 );
 
 it(
+  "searches a capitalized word",
+  async () => {
+    expect(await searcher.search("Something")).toMatchSnapshot();
+  },
+  timeout
+);
+
+it(
   "searches a nonexistent word",
   async () => {
     // spell-checker: disable-next-line
