@@ -10,7 +10,7 @@ import configuration from "@/configuration.json";
 import { type IWordDefinition } from "@/domain";
 
 export const createTitle = (title: string): string =>
-  `${title} | ${configuration.name}`;
+  title + " | " + configuration.name;
 
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");
