@@ -11,27 +11,25 @@ interface IProps {
 
 export const PartOfSpeechDefinition = ({
   definition: { attributes, description, examples, subDefinitions },
-}: IProps): JSX.Element => {
-  return (
-    <div className={styles.container}>
-      <div>
-        {attributes.length > 0 && (
-          <>
-            <DefinitionAttributeList attributes={attributes} />{" "}
-          </>
-        )}
-        <LinkedText>{description}</LinkedText>
-        {examples.length > 0 && (
-          <>
-            {" "}
-            <ExamplesButton examples={examples} />
-          </>
-        )}
-      </div>
-      <PartOfSpeechDefinitionList
-        component={PartOfSpeechDefinition}
-        definitions={subDefinitions}
-      />
+}: IProps): JSX.Element => (
+  <div className={styles.container}>
+    <div>
+      {attributes.length > 0 && (
+        <>
+          <DefinitionAttributeList attributes={attributes} />{" "}
+        </>
+      )}
+      <LinkedText>{description}</LinkedText>
+      {examples.length > 0 && (
+        <>
+          {" "}
+          <ExamplesButton examples={examples} />
+        </>
+      )}
     </div>
-  );
-};
+    <PartOfSpeechDefinitionList
+      component={PartOfSpeechDefinition}
+      definitions={subDefinitions}
+    />
+  </div>
+);
