@@ -19,9 +19,10 @@ export const ExamplesButton = ({ examples }: IProps): JSX.Element | null => {
   return examples.length ? (
     <>
       <button
-        aria-label="Toggle examples"
+        aria-label={label}
         className={styles.button}
         onClick={toggle}
+        title={label}
       >
         <VscTriangleUp className={classes("icon", { on })} />
       </button>
