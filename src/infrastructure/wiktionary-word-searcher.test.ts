@@ -20,7 +20,7 @@ it(
   "searches a capitalized word",
   async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
-      word === "Apple" ? readFile("../../test/apple.html", "utf-8") : null
+      word === "Apple" ? readFile("test/apple.html", "utf-8") : null
     );
 
     expect(await searcher.search("apple")).toBeTruthy();
