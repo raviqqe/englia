@@ -11,6 +11,6 @@ export class WiktionaryWordSearcher implements IWordSearcher {
       (await this.wiktionaryPageFetcher.fetch(word)) ??
       (await this.wiktionaryPageFetcher.fetch(word.toLowerCase()));
 
-    return page ? wiktionary.parse(page) : null;
+    return page ? wiktionary.parseDefinition(page) : null;
   }
 }

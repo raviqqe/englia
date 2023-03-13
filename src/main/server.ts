@@ -29,7 +29,6 @@ import { type IUserRepository } from "@/infrastructure/user-repository";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 
-const wordDefinitionVersion = 6;
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
@@ -84,7 +83,7 @@ export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
     new FirestoreCache<IWordDefinition>(
       firebaseApp,
       "words",
-      wordDefinitionVersion
+      configuration.definitionParserVersion
     )
   ),
   new FreeDictionaryWordSearcher(jsonHttpClient),
