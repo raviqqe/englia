@@ -1,1 +1,1 @@
-export { parseDefinition } from "./parse/page";
+export { parseDefinition } from "./parse/definition";
