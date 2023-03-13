@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
+import { buildDefinitionUrl } from "../utilities";
 
 const ignoredWords = new Set([
   ...configuration.commonWords,
@@ -16,7 +17,7 @@ export const WordLink = ({ children }: IProps): JSX.Element =>
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>
   ) : (
-    <Link className={styles.link} href={`/definition/${children}`}>
+    <Link className={styles.link} href={buildDefinitionUrl(children)}>
       {children}
     </Link>
   );

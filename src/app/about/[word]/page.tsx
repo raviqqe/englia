@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import styles from "./page.module.scss";
 import { Link, Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
-import { decodeWordSlug } from "@/app/utilities";
+import { buildDefinitionUrl, decodeWordSlug } from "@/app/utilities";
 
 export const dynamic = "force-static";
 
@@ -33,7 +33,7 @@ export default ({ params: { word } }: IProps): JSX.Element => {
         </Suspense>
       </div>
       <div className={styles.linkContainer}>
-        <Link href={"/definition/" + word}>View in App</Link>
+        <Link href={buildDefinitionUrl(word)}>View in App</Link>
       </div>
     </div>
   );
