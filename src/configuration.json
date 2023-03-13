@@ -7,6 +7,7 @@
     "limit": 20,
     "batchSize": 50
   },
+  "definitionParserVersion": 7,
   "wordList": {
     "limit": 5,
     "listBatchSize": 10,
