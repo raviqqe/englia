@@ -1,7 +1,7 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
-import { ExamplesButton } from "./ExamplesButton";
 import { ExampleList } from "./ExampleList";
+import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
