@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { defer, isAlphabetic, sleep } from ".";
+import { capitalizeText, defer, isAlphabetic, sleep } from ".";
 
 it("sleeps", async () => {
   await sleep(0);
@@ -25,4 +25,11 @@ it("detects if a string is alphabetic", () => {
   expect(isAlphabetic(",")).toBe(false);
   expect(isAlphabetic("aa")).toBe(true);
   expect(isAlphabetic("a ")).toBe(false);
+});
+
+it("capitalizes a text into a sentence case", () => {
+  expect(capitalizeText("")).toBe("");
+  expect(capitalizeText("a")).toBe("A");
+  expect(capitalizeText("aa")).toBe("Aa");
+  expect(capitalizeText("a b")).toBe("A b");
 });

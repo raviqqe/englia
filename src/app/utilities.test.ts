@@ -2,6 +2,7 @@ import { readFile } from "fs/promises";
 import { resolve } from "path";
 import { describe, expect, it } from "vitest";
 import {
+  buildDefinitionUrl,
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
@@ -54,4 +55,9 @@ describe(generateWordDefinitionDescription.name, () => {
   it("generates a not-found message", () => {
     expect(generateWordDefinitionDescription("foo", null)).toMatchSnapshot();
   });
+});
+
+it("builds a definition URL", () => {
+  expect(buildDefinitionUrl("foo")).toBe("/definition/foo");
+  expect(buildDefinitionUrl("foo bar")).toBe("/definition/foo%20bar");
 });

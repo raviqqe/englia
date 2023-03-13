@@ -49,3 +49,6 @@ export const generateWordDefinitionDescription = (
         )
         .join(" ")
     : `"${word}" is not found in our dictionary.`;
+
+export const buildDefinitionUrl = (word: string): string =>
+  `/definition/${encodeURIComponent(word)}`;

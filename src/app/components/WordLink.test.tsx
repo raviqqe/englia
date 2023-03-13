@@ -8,6 +8,12 @@ it("renders a link", () => {
   ).toMatchSnapshot();
 });
 
+it("renders a link with a word containing a space", () => {
+  expect(
+    render(<WordLink>infinity dictionary</WordLink>).container.firstChild
+  ).toMatchSnapshot();
+});
+
 it("does not render a common word as a link", () => {
   expect(render(<WordLink>a</WordLink>).container.firstChild).toMatchSnapshot();
 });

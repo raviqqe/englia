@@ -1,34 +1,41 @@
-import { expect, it } from "vitest";
+import { readFile } from "node:fs/promises";
+import { expect, it, vi } from "vitest";
 import { GotJsonHttpClient } from "./http";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "./wiktionary-word-searcher";
 
-const timeout = 10000;
-const searcher = new WiktionaryWordSearcher(
-  new WiktionaryPageFetcher(new GotJsonHttpClient())
-);
+const appleHtml = await readFile("test/apple.html", "utf-8");
+const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());
+const searcher = new WiktionaryWordSearcher(fetcher);
+const cases = ["apple", "Apple"];
 
-it(
-  "searches a word",
-  async () => {
-    expect(await searcher.search("apple")).toMatchSnapshot();
-  },
-  timeout
-);
+for (const [searchWord, pageWord] of [
+  ...cases.flatMap((one) =>
+    cases.map((other): [string, string] => [one, other])
+  ),
+  ["APPLE", "APPLE"] as const,
+]) {
+  it(`searches "${pageWord}" as "${searchWord}"`, async () => {
+    vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
+      word === pageWord ? appleHtml : null
+    );
 
-it(
-  "searches a capitalized word",
-  async () => {
-    expect(await searcher.search("Something")).toBeTruthy();
-  },
-  timeout
-);
+    expect(await searcher.search(searchWord)).toBeTruthy();
+  });
+}
 
-it(
-  "searches a nonexistent word",
-  async () => {
-    // spell-checker: disable-next-line
-    expect(await searcher.search("applepen")).toBeNull();
-  },
-  timeout
-);
+it("searches a word in different cases", async () => {
+  const fetchMock = vi.fn(async () => null);
+  vi.spyOn(fetcher, "fetch").mockImplementation(fetchMock);
+
+  await searcher.search("APPle");
+
+  expect(fetchMock.mock.calls).toEqual([["APPle"], ["apple"], ["Apple"]]);
+});
+
+it("searches a nonexistent word", async () => {
+  vi.spyOn(fetcher, "fetch").mockResolvedValue(null);
+
+  // spell-checker: disable-next-line
+  expect(await searcher.search("applepen")).toBeNull();
+});
