@@ -8,8 +8,9 @@ export class WiktionaryWordSearcher implements IWordSearcher {
 
   public async search(word: string): Promise<IWordDefinition | null> {
     const page =
+      (await this.wiktionaryPageFetcher.fetch(word.toLowerCase())) ??
       (await this.wiktionaryPageFetcher.fetch(word)) ??
-      (await this.wiktionaryPageFetcher.fetch(word.toLowerCase()));
+      (await this.wiktionaryPageFetcher.fetch(capitalizeText(word)));
 
     return page ? wiktionary.parseDefinition(page) : null;
   }
