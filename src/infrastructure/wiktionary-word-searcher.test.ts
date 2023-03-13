@@ -9,9 +9,12 @@ const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());
 const searcher = new WiktionaryWordSearcher(fetcher);
 const cases = ["apple", "Apple"];
 
-for (const [searchWord, pageWord] of cases.flatMap((one) =>
-  cases.map((other): [string, string] => [one, other])
-)) {
+for (const [searchWord, pageWord] of [
+  ...cases.flatMap((one) =>
+    cases.map((other): [string, string] => [one, other])
+  ),
+  ["APPLE", "APPLE"] as const,
+]) {
   it(`searches "${pageWord}" as "${searchWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
       word === pageWord ? appleHtml : null
