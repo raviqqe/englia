@@ -10,7 +10,7 @@ import "./global.scss";
 
 export const metadata: Metadata = {
   description: configuration.description,
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon-mask.svg" },
   keywords: ["Dictionary", "English", "Education"],
   manifest: "/manifest.json",
   title: configuration.name,
