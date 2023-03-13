@@ -12,7 +12,7 @@ const cases = ["apple", "Apple"];
 for (const [searchWord, pageWord] of cases.map((one) =>
   cases.map((other): [string, string] => [one, other])
 )) {
-  it(`searches "${pageWord}" as "${pageWord}"`, async () => {
+  it(`searches "${pageWord}" as "${searchWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
       word === "apple" ? readFile("test/apple.html", "utf-8") : null
     );
