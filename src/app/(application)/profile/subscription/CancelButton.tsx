@@ -5,7 +5,7 @@ import { useLinkClick, useSettings } from "@/app/hooks";
 
 export const CancelButton = (): JSX.Element => {
   const { loading } = useSettings();
-  const onClick = useLinkClick("/settings");
+  const onClick = useLinkClick("/profile");
 
   return <Button disabled={loading.subscribed} onClick={onClick} />;
 };
