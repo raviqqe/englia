@@ -13,7 +13,7 @@ export const metadata = { title: createTitle("Settings") };
 
 export default (): JSX.Element => (
   <main className={styles.container}>
-    <Title>Settings</Title>
+    <Title>Profile</Title>
     <div className={styles.items}>
       <AccountSettingItem />
       <SubscriptionSettingItem />
