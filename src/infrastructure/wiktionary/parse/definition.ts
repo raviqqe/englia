@@ -19,7 +19,7 @@ import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
-import { removeAnnotations } from "./normalization";
+import { removeAnnotations } from "../normalization";
 import {
   convertNodesToText,
   element,
@@ -30,7 +30,7 @@ import {
   isElement,
   nodeInput,
   skipTo,
-} from "./parse/utilities";
+} from "./utilities";
 import {
   type IAttribute,
   type IEtymology,
@@ -48,7 +48,7 @@ interface ILanguage {
 const multiLineSeparator = " / ";
 const englishId = "English";
 
-export const parse = (html: string): IWordDefinition | null => {
+export const parseDefinition = (html: string): IWordDefinition | null => {
   const node = parseDocument(html).firstChild;
 
   if (!isElement(node)) {

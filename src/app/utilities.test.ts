@@ -8,7 +8,7 @@ import {
   sanitizeInput,
 } from "./utilities";
 import configuration from "@/configuration.json";
-import { parse } from "@/infrastructure/wiktionary";
+import { parseDefinition } from "@/infrastructure/wiktionary";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
@@ -44,7 +44,7 @@ describe(generateWordDefinitionDescription.name, () => {
     expect(
       generateWordDefinitionDescription(
         word,
-        parse(
+        parseDefinition(
           await readFile(resolve(__dirname, `../../test/${word}.html`), "utf-8")
         )
       )
