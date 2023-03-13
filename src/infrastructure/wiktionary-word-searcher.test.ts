@@ -9,15 +9,15 @@ const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());
 const searcher = new WiktionaryWordSearcher(fetcher);
 const cases = ["apple", "Apple"];
 
-for (const [searchWord, pageWord] of cases.map((one) =>
+for (const [searchWord, pageWord] of cases.flatMap((one) =>
   cases.map((other): [string, string] => [one, other])
 )) {
   it(`searches "${pageWord}" as "${searchWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
-      word === "apple" ? appleHtml : null
+      word === pageWord ? appleHtml : null
     );
 
-    expect(await searcher.search("apple")).toBeTruthy();
+    expect(await searcher.search(searchWord)).toBeTruthy();
   });
 }
 
