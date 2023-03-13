@@ -14,7 +14,7 @@ for (const [searchWord, pageWord] of cases.map((one) =>
 )) {
   it(`searches "${pageWord}" as "${searchWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
-      word === "apple" ? readFile("test/apple.html", "utf-8") : null
+      word === "apple" ? appleHtml : null
     );
 
     expect(await searcher.search("apple")).toMatchSnapshot();
