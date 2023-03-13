@@ -9,11 +9,11 @@ import {
   wordAttributes,
   etymology,
   parentheses,
-  parse,
+  parseDefinition,
   partOfSpeech,
   word,
-} from "./parse";
-import { nodeInput } from "./parse/utilities";
+} from "./definition";
+import { nodeInput } from "./utilities";
 
 const createInput = (html: string): Input<ChildNode> =>
   nodeInput(parseDocument(html).firstChild);
@@ -35,9 +35,9 @@ for (const page of [
 ]) {
   it(`parses a page of ${page}`, async () => {
     expect(
-      parse(
+      parseDefinition(
         await readFile(
-          resolve(__dirname, `../../../test/${page}.html`),
+          resolve(__dirname, `../../../../test/${page}.html`),
           "utf-8"
         )
       )
