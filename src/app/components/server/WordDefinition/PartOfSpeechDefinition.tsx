@@ -1,7 +1,7 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExamplesButton } from "./ExamplesButton";
-import { ExamplesList } from "./ExamplesList";
+import { ExampleList } from "./ExampleList";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
@@ -30,7 +30,7 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
       </div>
-      <ExamplesList examples={examples} />
+      <ExampleList examples={examples} />
       <PartOfSpeechDefinitionList
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}
