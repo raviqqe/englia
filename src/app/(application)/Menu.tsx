@@ -19,7 +19,7 @@ export const Menu = (): JSX.Element => (
         <MenuItem href="/list" icon={<FaList />} name="Lists" />
       </div>
       <div className={classes("section", "sub")}>
-        <MenuItem href="/settings" icon={<FaUser />} name="Profile" />
+        <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
       </div>
     </div>
   </nav>

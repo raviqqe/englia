@@ -5,6 +5,6 @@ export * from "./letter-id";
 export * from "./link-click";
 export * from "./locale";
 export * from "./memo-retry";
-export * from "./settings";
+export * from "./profile";
 export * from "./share";
 export * from "./visible";

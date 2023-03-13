@@ -50,7 +50,7 @@ export const Page = (): JSX.Element => {
         ) : (
           <Message>
             Word lists require an account. Go to{" "}
-            <Link href="/settings">a profile page</Link> and sign in.
+            <Link href="/profile">a profile page</Link> and sign in.
           </Message>
         )}
       </div>
@@ -58,7 +58,7 @@ export const Page = (): JSX.Element => {
         <Footer>
           A number of word lists is limited to {configuration.wordList.limit} in
           a free plan. Upgrade to a premium plan for infinite word lists in{" "}
-          <Link href="/settings">a profile page</Link>!
+          <Link href="/profile">a profile page</Link>!
         </Footer>
       )}
     </main>
