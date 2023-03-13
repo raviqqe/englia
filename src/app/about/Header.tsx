@@ -4,7 +4,7 @@ import { AppLink } from "./AppLink";
 import styles from "./Header.module.scss";
 import { ApplicationName } from "@/app/components";
 
-const logoSize = 48;
+const logoSize = 36;
 
 export const Header = (): JSX.Element => (
   <header className={styles.container}>
