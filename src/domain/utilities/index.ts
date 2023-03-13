@@ -19,5 +19,5 @@ export const isAlphabetic = (text: string): boolean =>
     (character) => character.toLowerCase() !== character.toUpperCase()
   );
 
-export const capitliazeText = (text: string): string =>
+export const capitalizeText = (text: string): string =>
   text ? text[0]?.toUpperCase() + text.slice(1) : "";
