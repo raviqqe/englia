@@ -9,7 +9,6 @@ node_modules
 out
 public/**/*.js
 public/**/*.map
-public/**/*.png
 public/**/*.svg
 public/**/*.txt
 public/**/*.xml
