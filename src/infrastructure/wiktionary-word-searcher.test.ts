@@ -29,6 +29,18 @@ it(
 );
 
 it(
+  "searches a word in lower case",
+  async () => {
+    vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
+      word === "Apple" ? readFile("test/apple.html", "utf-8") : null
+    );
+
+    expect(await searcher.search("Apple")).toBeTruthy();
+  },
+  timeout
+);
+
+it(
   "searches a nonexistent word",
   async () => {
     vi.spyOn(fetcher, "fetch").mockResolvedValue(null);
