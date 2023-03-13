@@ -12,7 +12,7 @@ import {
   parseDefinition,
   partOfSpeech,
   word,
-} from "./page";
+} from "./definition";
 import { nodeInput } from "./utilities";
 
 const createInput = (html: string): Input<ChildNode> =>
