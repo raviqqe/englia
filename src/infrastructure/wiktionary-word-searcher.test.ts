@@ -24,7 +24,7 @@ for (const [searchWord, pageWord] of [
   });
 }
 
-it(`searches a word in different cases`, async () => {
+it("searches a word in different cases", async () => {
   const fetchMock = vi.fn(async () => null);
   vi.spyOn(fetcher, "fetch").mockImplementation(fetchMock);
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { buildDefinitionUrl } from "../utilities";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
-import { buildDefinitionUrl } from "../utilities";
 
 const ignoredWords = new Set([
   ...configuration.commonWords,
