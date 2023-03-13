@@ -16,7 +16,7 @@ export const PartOfSpeechDefinition = ({
 }: IProps): JSX.Element => (
   <ExamplesProvider>
     <div className={styles.container}>
-      <div>
+      <div className={styles.definition}>
         {attributes.length > 0 && (
           <>
             <DefinitionAttributeList attributes={attributes} />{" "}
