@@ -10,7 +10,9 @@ export class WiktionaryWordSearcher implements IWordSearcher {
     const page =
       (await this.wiktionaryPageFetcher.fetch(word)) ??
       (await this.wiktionaryPageFetcher.fetch(word.toLowerCase())) ??
-      (await this.wiktionaryPageFetcher.fetch(capitalizeText(word)));
+      (await this.wiktionaryPageFetcher.fetch(
+        capitalizeText(word.toLowerCase())
+      ));
 
     return page ? wiktionary.parseDefinition(page) : null;
   }

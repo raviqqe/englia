@@ -24,6 +24,15 @@ for (const [searchWord, pageWord] of [
   });
 }
 
+it(`searches a word in different cases`, async () => {
+  const fetchMock = vi.fn(async () => null);
+  vi.spyOn(fetcher, "fetch").mockImplementation(fetchMock);
+
+  await searcher.search("APPle");
+
+  expect(fetchMock.mock.calls).toEqual([["APPle"], ["apple"], ["Apple"]]);
+});
+
 it("searches a nonexistent word", async () => {
   vi.spyOn(fetcher, "fetch").mockResolvedValue(null);
 
