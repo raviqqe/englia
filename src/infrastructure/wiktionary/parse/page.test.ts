@@ -37,7 +37,7 @@ for (const page of [
     expect(
       parseDefinition(
         await readFile(
-          resolve(__dirname, `../../../test/${page}.html`),
+          resolve(__dirname, `../../../../test/${page}.html`),
           "utf-8"
         )
       )
