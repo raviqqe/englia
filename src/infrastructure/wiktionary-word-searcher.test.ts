@@ -7,9 +7,12 @@ import { WiktionaryWordSearcher } from "./wiktionary-word-searcher";
 const appleHtml = await readFile("test/apple.html", "utf-8");
 const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());
 const searcher = new WiktionaryWordSearcher(fetcher);
+const cases = ["apple", "Apple"];
 
-for (const [searchWord, pageWord] of [["apple", "Apple"]]) {
-  it("searches a word", async () => {
+for (const [searchWord, pageWord] of cases.map((one) =>
+  cases.map((other): [string, string] => [one, other])
+)) {
+  it(`searches "${pageWord}" as "${pageWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
       word === "apple" ? readFile("test/apple.html", "utf-8") : null
     );
