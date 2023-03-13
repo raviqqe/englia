@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { parse } from "@/infrastructure/wiktionary/parse";
+import { parseDefinition } from "@/infrastructure/wiktionary";
 
 const [, , path] = z
   .tuple([z.string(), z.string(), z.string().min(1)])
@@ -9,4 +9,4 @@ const [, , path] = z
 const html = await readFile(path, "utf-8");
 
 // eslint-disable-next-line no-console
-console.log(JSON.stringify(parse(html), null, 2));
+console.log(JSON.stringify(parseDefinition(html), null, 2));
