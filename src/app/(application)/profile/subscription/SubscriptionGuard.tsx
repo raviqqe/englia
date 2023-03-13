@@ -10,7 +10,7 @@ export const SubscriptionGuard = (): null => {
 
   useEffect(() => {
     if (!loading.signedIn && !loading.subscribed && (!signedIn || subscribed)) {
-      router.push("/settings");
+      router.push("/profile");
     }
   }, [signedIn, subscribed, loading.signedIn, loading.subscribed, router]);
 
