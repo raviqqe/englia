@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 <svg
-  width="158.75mm"
-  height="158.74001mm"
-  viewBox="0 0 158.75 158.74001"
+  width="87.311996mm"
+  height="108.47865mm"
+  viewBox="0 0 87.311999 108.47864"
   version="1.1"
   id="svg5"
-  sodipodi:docname="icon-2.svg"
+  sodipodi:docname="icon-mask.svg"
   inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -25,29 +25,29 @@
     inkscape:document-units="mm"
     showgrid="true"
     showguides="true"
-    inkscape:zoom="1.275231"
-    inkscape:cx="283.47806"
-    inkscape:cy="280.73346"
+    inkscape:zoom="0.7116006"
+    inkscape:cx="138.42034"
+    inkscape:cy="289.48823"
     inkscape:window-width="1470"
-    inkscape:window-height="920"
+    inkscape:window-height="806"
     inkscape:window-x="0"
-    inkscape:window-y="36"
+    inkscape:window-y="37"
     inkscape:window-maximized="0"
     inkscape:current-layer="layer8"
   >
     <inkscape:grid
       type="xygrid"
       id="grid9"
-      originx="10.583336"
-      originy="-23.817498"
+      originx="-25.1349"
+      originy="-51.593564"
     />
   </sodipodi:namedview>
   <defs id="defs2">
     <filter
-      style="color-interpolation-filters:sRGB;"
+      style="color-interpolation-filters:sRGB"
       inkscape:label="Drop Shadow"
       id="filter39637"
-      x="-0.29798268"
+      x="-0.29798269"
       y="-0.13243675"
       width="1.6432095"
       height="1.2858717"
@@ -85,7 +85,7 @@
     inkscape:label="Layer 1"
     inkscape:groupmode="layer"
     id="layer1"
-    transform="translate(10.583336,-23.817497)"
+    transform="translate(-25.134898,-51.593579)"
     style="display:none"
   >
     <path
@@ -96,7 +96,7 @@
     <path
       id="path2640"
       style="color:#000000;fill:#0013f5;-inkscape-stroke:none"
-      d="M 37.625091,48.208773 V 58.209196 79.859554 L 25.134897,72.365438 v 7.009391 54.634911 l 12.490194,-7.49412 v 36.94348 h 9.999906 c 0,0 12.670299,0.13629 25.638745,-6.34793 10.209269,-5.10463 20.886898,-15.48953 24.969019,-31.63011 l 14.214639,8.52868 V 72.365438 L 99.958754,79.858521 V 48.208773 Z m 19.999813,20.00033 H 79.958941 V 91.858305 L 68.791147,98.558671 57.624904,91.858822 Z m -24.552507,18.173567 4.552694,2.731617 v 28.146083 l -4.552694,2.73162 z m 71.437503,0.0021 v 33.605703 l -4.834333,-2.9006 c 0.184699,-1.92242 0.283187,-3.90946 0.283187,-5.96501 V 89.11532 Z M 79.958941,101.11459 v 4.14548 l -3.455086,-2.07274 z m -22.334037,5.1e-4 3.453019,2.07223 -3.453019,2.07222 z m 11.166243,6.7014 11.073743,6.64404 c -0.879398,15.28953 -7.88044,20.93014 -15.544788,24.76232 -2.289605,1.14479 -4.550658,1.92882 -6.695198,2.53886 v -27.24537 z"
+      d="M 37.625091,48.208773 V 58.209196 79.859554 L 25.134897,72.365438 v 7.009391 54.634911 l 12.490194,-7.49412 v 36.94348 h 9.999906 c 0,0 12.670299,0.13629 25.638745,-6.34793 10.209269,-5.10463 20.886898,-15.48953 24.969019,-31.63011 l 14.214639,8.52868 V 72.365438 L 99.958754,79.858521 V 48.208773 Z m 19.999813,20.00033 H 79.958941 V 91.858305 L 68.791147,98.558671 57.624904,91.858822 Z m -24.552507,18.173567 4.552694,2.731617 v 28.146083 l -4.552694,2.73162 z m 71.437503,0.0021 v 33.6057 l -4.834333,-2.9006 c 0.184699,-1.92242 0.283187,-3.90946 0.283187,-5.96501 V 89.11532 Z m -24.550959,14.72982 v 4.14548 l -3.455086,-2.07274 z m -22.334037,5.1e-4 3.453019,2.07223 -3.453019,2.07222 z m 11.166243,6.7014 11.073743,6.64404 c -0.879398,15.28953 -7.88044,20.93014 -15.544788,24.76232 -2.289605,1.14479 -4.550658,1.92882 -6.695198,2.53886 v -27.24537 z"
     />
   </g>
   <g
@@ -104,6 +104,7 @@
     id="layer6"
     inkscape:label="Layer 3"
     style="display:none"
+    transform="translate(-35.718234,-27.776082)"
   >
     <path
       id="path2866"
@@ -117,12 +118,14 @@
     id="layer5"
     inkscape:label="Layer 2"
     style="display:none"
+    transform="translate(-35.718234,-27.776082)"
   />
   <g
     inkscape:groupmode="layer"
     id="layer7"
     inkscape:label="Layer 4"
     style="display:none"
+    transform="translate(-35.718234,-27.776082)"
   >
     <path
       id="path2873"
@@ -131,7 +134,12 @@
       transform="translate(10.583336,-23.817497)"
     />
   </g>
-  <g inkscape:groupmode="layer" id="layer8" inkscape:label="result">
+  <g
+    inkscape:groupmode="layer"
+    id="layer8"
+    inkscape:label="result"
+    transform="translate(-35.718234,-27.776082)"
+  >
     <path
       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
       d="m 25.134898,72.365437 v 61.644303 l 12.490193,-7.49412 v -9.25525 l -4.552693,2.73162 V 86.38267 l 28.005523,16.80466 -3.453019,2.07222 v 9.2568 L 68.791147,107.8165 112.4474,134.00974 V 72.365437 l -12.488646,7.493082 v 9.2568 l 4.551146,-2.730582 v 33.605703 l -28.006046,-16.80311 3.455086,-2.07274 v -9.256286 l -11.167793,6.700367 z"
