@@ -66,7 +66,7 @@ export const Page = (): JSX.Element => {
               The size of search history is limited to{" "}
               {configuration.searchHistory.limit} words in a free plan. Upgrade
               to a premium plan for infinite search history in{" "}
-              <Link href="/settings">a settings page</Link>!
+              <Link href="/settings">a profile page</Link>!
             </Footer>
           )}
         </div>
