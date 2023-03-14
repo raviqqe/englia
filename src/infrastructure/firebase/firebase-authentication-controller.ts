@@ -6,9 +6,10 @@ import {
   signInWithPopup,
   browserPopupRedirectResolver,
   OAuthProvider,
+  AuthProvider,
 } from "firebase/auth";
 import {
-  type AuthenticationProvider,
+  AuthenticationProvider,
   type IAuthenticationController,
 } from "../authentication-controller";
 import { sleep } from "@/domain";
@@ -27,11 +28,18 @@ export class FirebaseAuthenticationController
   }
 
   public async signIn(providerType: AuthenticationProvider): Promise<void> {
-    let provider = new OAuthProvider("apple.com");
+    let provider: AuthProvider;
 
     switch (providerType) {
+      case AuthenticationProvider.Apple:
+        provider = new OAuthProvider("apple.com");
+        break;
       case AuthenticationProvider.Google:
         provider = new GoogleAuthProvider();
+        break;
+      case AuthenticationProvider.Microsoft:
+        provider = new GoogleAuthProvider();
+        break;
     }
 
     try {
