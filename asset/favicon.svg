@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="142.875mm"
-   height="142.875mm"
-   viewBox="0 0 142.875 142.87498"
+   width="167.56328mm"
+   height="167.56328mm"
+   viewBox="0 0 167.56328 167.56326"
    version="1.1"
    id="svg5"
    sodipodi:docname="favicon.svg"
@@ -26,45 +26,27 @@
      showgrid="true"
      showguides="true"
      inkscape:zoom="0.78054524"
-     inkscape:cx="29.466582"
-     inkscape:cy="201.14145"
+     inkscape:cx="229.96745"
+     inkscape:cy="257.5123"
      inkscape:window-width="1470"
      inkscape:window-height="806"
      inkscape:window-x="0"
      inkscape:window-y="37"
      inkscape:window-maximized="0"
-     inkscape:current-layer="layer8">
+     inkscape:current-layer="svg5">
     <inkscape:grid
        type="xygrid"
        id="grid9"
-       originx="2.645833"
-       originy="-31.749992" />
+       originx="14.989968"
+       originy="-16.760025" />
   </sodipodi:namedview>
   <defs
-     id="defs2">
-    <inkscape:path-effect
-       effect="fillet_chamfer"
-       id="path-effect2354"
-       is_visible="true"
-       lpeversion="1"
-       nodesatellites_param="F,0,0,1,0,13.229167,0,1 @ F,0,0,1,0,13.229167,0,1 @ F,0,0,1,0,13.229167,0,1 @ F,0,0,1,0,13.229167,0,1"
-       unit="px"
-       method="auto"
-       mode="F"
-       radius="50"
-       chamfer_steps="1"
-       flexible="false"
-       use_knot_distance="true"
-       apply_no_radius="true"
-       apply_with_radius="true"
-       only_selected="false"
-       hide_knots="false" />
-  </defs>
+     id="defs2" />
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(2.645835,-31.750015)"
+     transform="translate(14.989969,-16.760052)"
      style="display:none">
     <path
        id="path2642"
@@ -80,7 +62,7 @@
      id="layer6"
      inkscape:label="Layer 3"
      style="display:none"
-     transform="translate(-7.937501,-7.932518)">
+     transform="translate(4.4066334,7.0574448)">
     <path
        id="path2866"
        style="color:#000000;fill:#f500eb;fill-opacity:1;stroke:none;stroke-opacity:1;-inkscape-stroke:none"
@@ -92,31 +74,33 @@
      id="layer5"
      inkscape:label="Layer 2"
      style="display:none"
-     transform="translate(-7.937501,-7.932518)" />
+     transform="translate(4.4066334,7.0574448)" />
   <g
      inkscape:groupmode="layer"
      id="layer7"
      inkscape:label="Layer 4"
      style="display:none"
-     transform="translate(-7.937501,-7.932518)">
+     transform="translate(4.4066334,7.0574448)">
     <path
        id="path2873"
        style="color:#000000;fill:#03ffd4;fill-opacity:1;stroke:none;stroke-opacity:1;-inkscape-stroke:none"
        d="m 41.009897,81.890438 v 9.255249 l 13.2302,7.938534 v -9.255766 z m 55.5625,0 -13.22865,7.936983 v 9.256283 l 13.22865,-7.936983 z m -42.3323,25.400002 -13.2302,7.93853 v 9.25577 l 13.2302,-7.93802 z m 29.10365,5.1e-4 v 3.83388 c 0,1.86745 -0.08504,3.62171 -0.242362,5.27771 l 12.124841,7.27449 c 0.60265,-2.66694 1.01897,-5.50702 1.21543,-8.52712 z"
        transform="translate(10.583336,-23.817497)" />
   </g>
+  <circle
+     style="fill:#4c7e80;stroke-width:18.6268"
+     id="path473"
+     cx="83.781639"
+     cy="83.781639"
+     r="83.781639" />
   <g
      inkscape:groupmode="layer"
      id="layer8"
      inkscape:label="result"
-     transform="translate(-7.937501,-7.932518)">
-    <path
-       id="rect251"
-       d="M 21.166668,7.932518 H 137.58333 A 13.229167,13.229167 45 0 1 150.8125,21.161685 V 137.57835 a 13.229167,13.229167 135 0 1 -13.22917,13.22917 H 21.166668 A 13.229167,13.229167 45 0 1 7.937501,137.57835 V 21.161685 A 13.229167,13.229167 135 0 1 21.166668,7.932518 Z"
-       style="fill:#4c7e80;fill-opacity:1;stroke-width:22.5" />
+     transform="translate(4.4066334,7.0574448)">
     <g
        id="g2581"
-       transform="translate(5.1595367e-4,-2.645388)">
+       transform="translate(5.16e-4,-1.5870532)">
       <path
          style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
          d="m 25.134898,72.365437 v 61.644303 l 12.490193,-7.49412 v -9.25525 l -4.552693,2.73162 V 86.38267 l 28.005523,16.80466 -3.453019,2.07222 v 9.2568 L 68.791147,107.8165 112.4474,134.00974 V 72.365437 l -12.488646,7.493082 v 9.2568 l 4.551146,-2.730582 v 33.605703 l -28.006046,-16.80311 3.455086,-2.07274 v -9.256286 l -11.167793,6.700367 z"
