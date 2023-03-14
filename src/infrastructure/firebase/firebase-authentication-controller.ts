@@ -5,6 +5,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   browserPopupRedirectResolver,
+  OAuthProvider,
 } from "firebase/auth";
 import {
   type AuthenticationProvider,
@@ -25,7 +26,14 @@ export class FirebaseAuthenticationController
     });
   }
 
-  public async signIn(_provider: AuthenticationProvider): Promise<void> {
+  public async signIn(providerType: AuthenticationProvider): Promise<void> {
+    let provider = new OAuthProvider("apple.com");
+
+    switch (providerType) {
+      case AuthenticationProvider.Google:
+        provider = new GoogleAuthProvider();
+    }
+
     try {
       await signInWithPopup(
         this.auth,
