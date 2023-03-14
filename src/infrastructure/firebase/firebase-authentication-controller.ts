@@ -38,7 +38,7 @@ export class FirebaseAuthenticationController
         provider = new GoogleAuthProvider();
         break;
       case AuthenticationProvider.Microsoft:
-        provider = new GoogleAuthProvider();
+        provider = new OAuthProvider("microsoft.com");
         break;
     }
 
