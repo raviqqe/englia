@@ -6,7 +6,7 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { LoadingPlaceholder } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { AuthenticationProvider } from "@/infrastructure";
+import { AuthenticationProvider } from "@/infrastructure/authentication-controller";
 import styles from "./AccountSettingItem.module.scss";
 
 export const AccountSettingItem = (): JSX.Element => {
