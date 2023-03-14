@@ -6,7 +6,7 @@ import {
   signInWithPopup,
   browserPopupRedirectResolver,
   OAuthProvider,
-  AuthProvider,
+  type AuthProvider,
 } from "firebase/auth";
 import {
   AuthenticationProvider,
