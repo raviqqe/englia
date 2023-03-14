@@ -1,11 +1,13 @@
 "use client";
 
-import { FaGoogle } from "react-icons/fa";
+import { FaGoogle, FaMicrosoft } from "react-icons/fa";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { LoadingPlaceholder } from "@/app/components";
 import { useSettings } from "@/app/hooks";
+import { AuthenticationProvider } from "@/infrastructure";
+import styles from "./AccountSettingItem.module.scss";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -24,7 +26,18 @@ export const AccountSettingItem = (): JSX.Element => {
         {signedIn ? (
           <SignOutButton />
         ) : (
-          <SignInButton icon={<FaGoogle />} name="Google" provider="google" />
+          <div className={styles.buttons}>
+            <SignInButton
+              icon={<FaGoogle />}
+              name="Google"
+              provider={AuthenticationProvider.Google}
+            />
+            <SignInButton
+              icon={<FaMicrosoft />}
+              name="Microsoft"
+              provider={AuthenticationProvider.Microsoft}
+            />
+          </div>
         )}
       </LoadingPlaceholder>
     </SettingItem>
