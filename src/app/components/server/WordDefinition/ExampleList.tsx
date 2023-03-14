@@ -1,14 +1,14 @@
 "use client";
 
 import { LinkedText } from "../../LinkedText";
-import styles from "./ExamplesList.module.scss";
+import styles from "./ExampleList.module.scss";
 import { useExamples } from "./hooks/examples";
 
 interface IProps {
   examples: string[];
 }
 
-export const ExamplesList = ({ examples }: IProps): JSX.Element | null => {
+export const ExampleList = ({ examples }: IProps): JSX.Element | null => {
   const { on } = useExamples();
 
   return examples.length && on ? (

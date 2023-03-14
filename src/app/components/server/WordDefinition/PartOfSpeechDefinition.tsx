@@ -1,7 +1,7 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
+import { ExampleList } from "./ExampleList";
 import { ExamplesButton } from "./ExamplesButton";
-import { ExamplesList } from "./ExamplesList";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
@@ -16,7 +16,7 @@ export const PartOfSpeechDefinition = ({
 }: IProps): JSX.Element => (
   <ExamplesProvider>
     <div className={styles.container}>
-      <div>
+      <div className={styles.definition}>
         {attributes.length > 0 && (
           <>
             <DefinitionAttributeList attributes={attributes} />{" "}
@@ -30,7 +30,7 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
       </div>
-      <ExamplesList examples={examples} />
+      <ExampleList examples={examples} />
       <PartOfSpeechDefinitionList
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}

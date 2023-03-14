@@ -17,7 +17,7 @@ exports[`renders an attribute with a value 1`] = `
   <i>
     foo
   </i>
-   
+    
   <span
     class="_attributeValue_15abca"
   >
