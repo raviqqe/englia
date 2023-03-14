@@ -43,11 +43,7 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      await signInWithPopup(
-        this.auth,
-        new GoogleAuthProvider(),
-        browserPopupRedirectResolver
-      );
+      await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       if (
         error instanceof FirebaseError &&
