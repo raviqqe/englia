@@ -52,6 +52,13 @@ const nextConfig = {
   headers: async () => {
     return [{ source: "/:path*", headers }];
   },
+  redirects: async () => [
+    {
+      source: "/.well-known/apple-app-site-association",
+      destination: "/.well-known/apple-app-site-association.json",
+      permanent: true,
+    },
+  ],
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
