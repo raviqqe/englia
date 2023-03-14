@@ -54,8 +54,8 @@ const nextConfig = {
   },
   redirects: async () => [
     {
-      source: "/.well-known/apple-app-site-association",
-      destination: "/.well-known/apple-app-site-association.json",
+      source: "/.well-known/microsoft-identity-association",
+      destination: "/.well-known/microsoft-identity-association.json",
       permanent: true,
     },
   ],
