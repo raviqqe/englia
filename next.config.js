@@ -52,6 +52,13 @@ const nextConfig = {
   headers: async () => {
     return [{ source: "/:path*", headers }];
   },
+  redirects: () => [
+    {
+      source: "/.well-known/microsoft-identity-association",
+      destination: "/.well-known/microsoft-identity-association.json",
+      permanent: true,
+    },
+  ],
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
