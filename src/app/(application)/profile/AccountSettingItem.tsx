@@ -37,6 +37,7 @@ export const AccountSettingItem = (): JSX.Element => {
               name="Microsoft"
               provider={AuthenticationProvider.Microsoft}
             />
+            {/* TODO Add a Apple login button. */}
           </div>
         )}
       </LoadingPlaceholder>
