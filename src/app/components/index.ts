@@ -25,4 +25,5 @@ export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
+export * from "./WiktionaryNotice";
 export * from "./WordPillSet";

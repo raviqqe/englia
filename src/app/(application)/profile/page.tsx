@@ -3,9 +3,13 @@ import { AccountSettingItem } from "./AccountSettingItem";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
 import { ThemeSettingItem } from "./ThemeSettingItem";
 import { WebAppSettingItem } from "./WebAppSettingItem";
-import { WiktionaryNotice } from "./WiktionaryNotice";
 import styles from "./page.module.scss";
-import { ExternalLink, Footer, Title } from "@/app/components";
+import {
+  ExternalLink,
+  Footer,
+  Title,
+  WiktionaryNotice,
+} from "@/app/components";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
