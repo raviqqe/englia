@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders 1`] = `
+<div
+  class="_container_8df536"
+>
+  <h2
+    class="_title_8df536"
+  >
+    References
+  </h2>
+  <ul
+    class="_links_8df536"
+  >
+    <li>
+      <a
+        class="_link_da907d"
+        href="https://en.wikipedia.org/w/index.php?search=apple"
+        target="_blank"
+      >
+        apple
+         - Wikipedia
+      </a>
+    </li>
+    <li>
+      <a
+        class="_link_da907d"
+        href="https://en.wiktionary.org/wiki/apple"
+        target="_blank"
+      >
+        apple
+         - Wiktionary
+      </a>
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`renders with a word containing a space 1`] = `
+<div
+  class="_container_8df536"
+>
+  <h2
+    class="_title_8df536"
+  >
+    References
+  </h2>
+  <ul
+    class="_links_8df536"
+  >
+    <li>
+      <a
+        class="_link_da907d"
+        href="https://en.wikipedia.org/w/index.php?search=apple"
+        target="_blank"
+      >
+        apple
+         - Wikipedia
+      </a>
+    </li>
+    <li>
+      <a
+        class="_link_da907d"
+        href="https://en.wiktionary.org/wiki/apple"
+        target="_blank"
+      >
+        apple
+         - Wiktionary
+      </a>
+    </li>
+  </ul>
+</div>
+`;
