@@ -30,7 +30,7 @@ export default ({ children }: IProps): JSX.Element => (
         async
         src={`https://www.googletagmanager.com/gtag/js?id=${configuration.googleAnalytics.measurementId}`}
       ></script>
-      <script src="/gtag.js"></script>
+      <script async src="/gtag.js"></script>
     </head>
     <body className={font.className}>{children}</body>
     <ServiceWorker />
