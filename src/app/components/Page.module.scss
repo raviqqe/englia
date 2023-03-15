@@ -17,8 +17,7 @@
       "bar side" min-content / 2fr 1fr;
   }
 
-  // TODO Revert this.
-  @media (max-width: $phone-width) {
+  @media (max-width: $laptop-width) {
     grid-template:
       "bar" min-content
       "main" 1fr
