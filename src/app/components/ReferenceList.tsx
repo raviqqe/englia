@@ -5,7 +5,7 @@ interface IProps {
   word: string;
 }
 
-export const ReferenceList = async ({ word }: IProps): Promise<JSX.Element> => {
+export const ReferenceList = ({ word }: IProps): JSX.Element => {
   return (
     <div className={styles.container}>
       <h2>References</h2>
@@ -14,12 +14,12 @@ export const ReferenceList = async ({ word }: IProps): Promise<JSX.Element> => {
           <ExternalLink
             href={`https://en.wikipedia.org/w/index.php?search=${word}`}
           >
-            Wikipedia
+            Search {word} in Wikipedia
           </ExternalLink>
         </li>
         <li>
           <ExternalLink href={`https://en.wiktionary.org/wiki/${word}`}>
-            Wiktionary
+            {word} - Wiktionary
           </ExternalLink>
         </li>
       </ul>
