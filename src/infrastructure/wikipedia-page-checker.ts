@@ -15,6 +15,6 @@ export class WikipediaPageChecker {
   public async check(word: string): Promise<boolean> {
     const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
 
-    return !!result.error;
+    return "parse" in result;
   }
 }
