@@ -9,6 +9,9 @@
     "bottom side";
   grid-template-rows: min-content 1fr min-content;
   grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: scroll;
 
   @media (max-width: $laptop-width) {
     grid-template-areas:
