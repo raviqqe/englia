@@ -3,44 +3,38 @@
 .container {
   display: grid;
   flex: 1;
-  grid-template-areas:
-    "bar side"
-    "main side";
-  grid-template-rows: min-content 1fr;
-  grid-template-columns: 2fr 1fr;
+  grid-template:
+    "bar side" min-content
+    "main side" 1fr / 2fr 1fr;
   align-items: start;
   gap: 1rem;
   padding: 1rem;
   overflow: scroll;
 
   @media (pointer: coarse) {
-    grid-template-areas:
-      "main side"
-      "bar side";
-    grid-template-rows: 1fr min-content;
+    grid-template:
+      "main side" 1fr
+      "bar side" min-content / 2fr 1fr;
   }
 
   // TODO Revert this.
   @media (max-width: $phone-width) {
-    grid-template-areas:
-      "bar"
-      "main"
-      "side";
-    grid-template-rows: min-content 1fr min-content;
-    grid-template-columns: 1fr;
+    grid-template:
+      "bar" min-content
+      "main" 1fr
+      "side" min-content / 1fr;
 
     @media (pointer: coarse) {
-      grid-template-areas:
-        "main"
-        "side"
-        "bar";
-      grid-template-rows: 1fr min-content min-content;
+      grid-template:
+        "main" 1fr
+        "side" min-content
+        "bar" min-content;
     }
   }
 
   // TODO Remove this hack.
   // https://uxdesign.cc/creating-horizontal-scrolling-containers-the-right-way-css-grid-c256f64fc585
-  &:after {
+  &::after {
     content: "";
     height: 1px;
   }
