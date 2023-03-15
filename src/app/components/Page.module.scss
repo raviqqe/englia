@@ -39,6 +39,7 @@
   }
 
   // TODO Remove this hack.
+  // https://uxdesign.cc/creating-horizontal-scrolling-containers-the-right-way-css-grid-c256f64fc585
   &:after {
     content: "";
     height: 1px;
