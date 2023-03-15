@@ -1,6 +1,6 @@
-import { IJsonHttpClient } from "./http";
 import { z } from "zod";
-import { ICache } from "./cache";
+import { type ICache } from "./cache";
+import { type IJsonHttpClient } from "./http";
 
 const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(

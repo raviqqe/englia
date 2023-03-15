@@ -1,7 +1,7 @@
-import { wikipediaPageChecker } from "@/main/server";
 import classNames from "classnames";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
+import { wikipediaPageChecker } from "@/main/server";
 
 interface IProps {
   className?: string;

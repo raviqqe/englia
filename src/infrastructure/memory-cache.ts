@@ -1,4 +1,4 @@
-import { ICache } from "./cache";
+import { type ICache } from "./cache";
 
 export class MemoryCache<T> implements ICache<T> {
   private values: Record<string, T> = {};
