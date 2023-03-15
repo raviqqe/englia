@@ -1,51 +1,14 @@
-.container {
-  display: flex;
-  flex: 1;
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: 1rem;
-  margin: 0;
-  gap: 1rem;
-  flex: 1;
-  overflow: scroll;
-}
-
-.sideBar {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  flex: 1;
-  padding: 1.5rem 1rem;
-}
-
 .searchBar {
+  grid-area: top;
   position: sticky;
   z-index: var(--high-z-index);
+  padding: 1rem;
+  top: 0;
 
-  &.top {
-    top: 0;
-
-    @media (pointer: coarse) {
-      display: none;
-    }
-  }
-
-  &.bottom {
-    display: none;
+  @media (pointer: coarse) {
+    grid-area: bottom;
+    position: sticky;
+    top: auto;
     bottom: 0;
-
-    @media (pointer: coarse) {
-      display: initial;
-    }
   }
 }

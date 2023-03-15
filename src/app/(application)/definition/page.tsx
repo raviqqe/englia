@@ -8,12 +8,12 @@ import { createTitle } from "@/app/utilities";
 export const metadata: Metadata = { title: createTitle("Definitions") };
 
 export default (): JSX.Element => (
-  <>
+  <div className={styles.container}>
     <Title>Definitions</Title>
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
       {/* @ts-expect-error server component */}
       <WordsOfTheDay className={styles.words} />
     </div>
-  </>
+  </div>
 );
