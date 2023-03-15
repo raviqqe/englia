@@ -9,5 +9,5 @@ it("checks an existent page", async () => {
 });
 
 it("checks a nonexistent page", async () => {
-  expect(await checker.check("apple")).toBe(true);
+  expect(await checker.check("apple pen")).toBe(true);
 });
