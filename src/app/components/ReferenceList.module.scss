@@ -1,4 +1,6 @@
 .container {
   padding: var(--page-padding);
+  border: var(--border);
   border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
 }
