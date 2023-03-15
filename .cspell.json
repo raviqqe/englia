@@ -5,6 +5,7 @@
     "domhandler",
     "domutils",
     "firestore",
+    "gtag",
     "infini",
     "localforage",
     "luxon",
