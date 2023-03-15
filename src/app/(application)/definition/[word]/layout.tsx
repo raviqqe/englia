@@ -14,20 +14,24 @@ interface IProps extends IPageProps {
   children: ReactNode;
 }
 
-export default ({ params: { word }, children }: IProps): JSX.Element => (
-  <>
-    <div className={styles.definition}>
-      <Suspense fallback={<Loading />}>
-        {/* @ts-expect-error server component */}
-        <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
-        {children}
-      </Suspense>
-    </div>
-    <aside className={styles.sideBar}>
-      <ReferenceList word={word} />
-      <Footer className={styles.footer}>
-        <WiktionaryNotice />
-      </Footer>
-    </aside>
-  </>
-);
+export default ({ params: { word }, children }: IProps): JSX.Element => {
+  word = decodeWordSlug(word, "");
+
+  return (
+    <>
+      <div className={styles.definition}>
+        <Suspense fallback={<Loading />}>
+          {/* @ts-expect-error server component */}
+          <WordDefinition actionable={true} word={word} />
+          {children}
+        </Suspense>
+      </div>
+      <aside className={styles.sideBar}>
+        <ReferenceList word={word} />
+        <Footer className={styles.footer}>
+          <WiktionaryNotice />
+        </Footer>
+      </aside>
+    </>
+  );
+};
