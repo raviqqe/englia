@@ -1,8 +1,12 @@
 import { it, expect } from "vitest";
 import { GotJsonHttpClient } from "./http";
+import { MemoryCache } from "./memory-cache";
 import { WikipediaPageChecker } from "./wikipedia-page-checker";
 
-const checker = new WikipediaPageChecker(new GotJsonHttpClient());
+const checker = new WikipediaPageChecker(
+  new GotJsonHttpClient(),
+  new MemoryCache<boolean>()
+);
 
 it("checks an existent page", async () => {
   expect(await checker.check("apple")).toBe(true);
