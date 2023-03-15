@@ -5,7 +5,7 @@
   flex: 1;
   grid-template-areas:
     "bar side"
-    "center side";
+    "main side";
   grid-template-rows: min-content 1fr;
   grid-template-columns: 2fr 1fr;
   align-items: start;
@@ -15,7 +15,7 @@
 
   @media (pointer: coarse) {
     grid-template-areas:
-      "center side"
+      "main side"
       "bar side";
     grid-template-rows: 1fr min-content;
   }
@@ -24,14 +24,14 @@
   @media (max-width: $phone-width) {
     grid-template-areas:
       "bar"
-      "center"
+      "main"
       "side";
     grid-template-rows: min-content 1fr min-content;
     grid-template-columns: 1fr;
 
     @media (pointer: coarse) {
       grid-template-areas:
-        "center"
+        "main"
         "side"
         "bar";
       grid-template-rows: 1fr min-content min-content;
