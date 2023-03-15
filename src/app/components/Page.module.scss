@@ -1,0 +1,21 @@
+.container {
+  display: flex;
+  flex: 1;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 1rem;
+  margin: 0;
+  gap: 1rem;
+  flex: 1;
+  overflow: scroll;
+}
+
+.sideBar {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}

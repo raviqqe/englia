@@ -18,6 +18,7 @@ export * from "./MenuBox";
 export * from "./Message";
 export * from "./Modal";
 export * from "./NoWordListMessage";
+export * from "./Page";
 export * from "./ShareButton";
 export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
