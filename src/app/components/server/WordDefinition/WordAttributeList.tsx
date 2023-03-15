@@ -14,7 +14,7 @@ export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null =>
           <i className={styles.attributeName}>{attribute.name}</i>
           {attribute.value && (
             <>
-              &nbsp;&nbsp;
+              &#x2800;
               <span className={styles.attributeValue}>{attribute.value}</span>
             </>
           )}
