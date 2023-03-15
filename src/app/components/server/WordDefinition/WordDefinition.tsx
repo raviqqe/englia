@@ -1,8 +1,8 @@
+import classNames from "classnames";
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
 import { wordSearcher } from "@/main/server";
-import classNames from "classnames";
 
 interface IProps {
   className?: string;
