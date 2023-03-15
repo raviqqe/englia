@@ -1159,7 +1159,7 @@ exports[`parses a page of go 1`] = `
                       "value": null,
                     },
                   ],
-                  "description": "To walk; to travel on one's feet. [11th–19th c.]",
+                  "description": "To walk; to travel on one's feet.",
                   "examples": [
                     "‘As for that,’ seyde Sir Trystram, ‘I may chose othir to ryde othir to go.’",
                     "Master Piercie our new President, was so sicke hee could neither goe nor stand.",
