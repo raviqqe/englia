@@ -6,7 +6,9 @@ const buildUrl = (word: string): string =>
     word
   )}`;
 const successType = z.object({ parse: z.object({}) });
-const errorType = z.object({ error: z.object({ code: z.string() }) });
+const errorType = z.object({
+  error: z.object({ code: z.string(), info: z.string() }),
+});
 const resultType = z.union([successType, errorType]);
 
 export class WikipediaPageChecker {
@@ -15,6 +17,12 @@ export class WikipediaPageChecker {
   public async check(word: string): Promise<boolean> {
     const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
 
-    return "parse" in result;
+    if ("error" in result && result.error.code === "missingtitle") {
+      return false;
+    } else if ("error" in result) {
+      throw new Error(result.error.info);
+    }
+
+    return true;
   }
 }
