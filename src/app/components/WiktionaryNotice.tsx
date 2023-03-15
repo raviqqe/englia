@@ -1,4 +1,4 @@
-import { ExternalLink } from "@/app/components";
+import { ExternalLink } from "./ExternalLink";
 import configuration from "@/configuration.json";
 
 export const WiktionaryNotice = (): JSX.Element => (

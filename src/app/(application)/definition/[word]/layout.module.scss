@@ -5,7 +5,14 @@
 
 .sideBar {
   grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   padding: 0.5rem;
   position: sticky;
   top: 0;
+}
+
+.footer {
+  padding: 0.5rem;
 }

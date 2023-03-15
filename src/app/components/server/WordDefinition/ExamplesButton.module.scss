@@ -8,7 +8,7 @@
 .icon {
   --base-translate: translateY(0.25em);
 
-  color: var(--primary-text-color);
+  color: var(--interactive-text-color);
   font-size: 1.3em;
   transition: all 0.2s;
   transform: var(--base-translate) rotate(180deg);
