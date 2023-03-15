@@ -7,13 +7,14 @@ const buildUrl = (word: string): string =>
   )}`;
 const successType = z.object({ parse: z.object({}) });
 const errorType = z.object({ error: z.object({ code: z.string() }) });
+const resultType = z.union([successType, errorType]);
 
 export class WikipediaPageChecker {
   constructor(private readonly httpClient: IJsonHttpClient) {}
 
   public async check(word: string): Promise<boolean> {
-    const response = this.httpClient.get(buildUrl(word));
+    const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
 
-    return this.httpClient.get(buildUrl(word));
+    return !!result.error;
   }
 }
