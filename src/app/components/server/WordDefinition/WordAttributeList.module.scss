@@ -1,5 +1,10 @@
 .container {
   margin: 0;
+  font-size: var(--small-font-size);
+}
+
+.attributeName {
+  color: var(--secondary-text-color);
 }
 
 .attributeValue {
