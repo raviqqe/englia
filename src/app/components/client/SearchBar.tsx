@@ -8,15 +8,17 @@ import { sanitizeInput } from "@/app/utilities";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import classNames from "classnames";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
 
 interface IProps {
+  className?: string;
   basePath: string;
 }
 
-export const SearchBar = ({ basePath }: IProps): JSX.Element => {
+export const SearchBar = ({ className, basePath }: IProps): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");
@@ -46,7 +48,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
 
   return (
     <form
-      className={styles.container}
+      className={classNames(styles.container, className)}
       onSubmit={(event) => {
         event.preventDefault();
 

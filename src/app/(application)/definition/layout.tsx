@@ -9,9 +9,7 @@ interface IProps {
 
 export default ({ children }: IProps): JSX.Element => (
   <Page>
-    <div className={styles.searchBar}>
-      <SearchBar basePath="/definition" />
-    </div>
+    <SearchBar className={styles.searchBar} basePath="/definition" />
     {children}
   </Page>
 );
