@@ -1,7 +1,12 @@
 import { type ReactNode, Suspense } from "react";
 import styles from "./layout.module.scss";
 import { type IProps as IPageProps } from "./page";
-import { Loading, ReferenceList } from "@/app/components";
+import {
+  Footer,
+  Loading,
+  ReferenceList,
+  WiktionaryNotice,
+} from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 
@@ -22,6 +27,9 @@ export default ({ params: { word }, children }: IProps): JSX.Element => (
     </Suspense>
     <aside className={styles.sideBar}>
       <ReferenceList word={word} />
+      <Footer className={styles.footer}>
+        <WiktionaryNotice />
+      </Footer>
     </aside>
   </>
 );
