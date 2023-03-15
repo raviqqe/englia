@@ -21,6 +21,6 @@ export default ({ params: { word }, children }: IProps): JSX.Element => (
       />
       {children}
     </Suspense>
-    <ReferenceList word={word} />
+    <ReferenceList className={styles.references} word={word} />
   </>
 );

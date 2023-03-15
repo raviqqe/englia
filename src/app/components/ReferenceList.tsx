@@ -1,13 +1,15 @@
+import classNames from "classnames";
 import { ExternalLink } from "./ExternalLink";
 import styles from "./ReferenceList.module.scss";
 
 interface IProps {
+  className?: string;
   word: string;
 }
 
-export const ReferenceList = ({ word }: IProps): JSX.Element => {
+export const ReferenceList = ({ className, word }: IProps): JSX.Element => {
   return (
-    <div className={styles.container}>
+    <div className={classNames(styles.container, className)}>
       <h2 className={styles.title}>References</h2>
       <ul className={styles.links}>
         <li>
