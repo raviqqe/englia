@@ -11,7 +11,7 @@ export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null =>
     <p className={styles.container}>
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>
-          <i>{attribute.name}</i>
+          <i className={styles.attributeName}>{attribute.name}</i>
           {attribute.value && (
             <>
               &nbsp;&nbsp;
