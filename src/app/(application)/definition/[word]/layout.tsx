@@ -16,15 +16,13 @@ interface IProps extends IPageProps {
 
 export default ({ params: { word }, children }: IProps): JSX.Element => (
   <>
-    <Suspense fallback={<Loading />}>
-      {/* @ts-expect-error server component */}
-      <WordDefinition
-        actionable={true}
-        className={styles.definition}
-        word={decodeWordSlug(word, "")}
-      />
-      {children}
-    </Suspense>
+    <div className={styles.definition}>
+      <Suspense fallback={<Loading />}>
+        {/* @ts-expect-error server component */}
+        <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
+        {children}
+      </Suspense>
+    </div>
     <aside className={styles.sideBar}>
       <ReferenceList word={word} />
       <Footer className={styles.footer}>
