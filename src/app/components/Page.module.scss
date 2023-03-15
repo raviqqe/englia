@@ -23,4 +23,10 @@
     grid-template-rows: min-content 1fr min-content;
     grid-template-columns: 1fr;
   }
+
+  // TODO Remove this hack.
+  &:after {
+    content: "";
+    height: 1px;
+  }
 }
