@@ -5,7 +5,8 @@ const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(
     word
   )}`;
-const successType = z.object({ parse: z.object() });
+const successType = z.object({ parse: z.object({}) });
+const errorType = z.object({ error: z.object({ code: z.string() }) });
 
 export class WikipediaPageChecker {
   constructor(private readonly httpClient: IJsonHttpClient) {}
