@@ -20,6 +20,8 @@ export default ({ params: { word }, children }: IProps): JSX.Element => (
       />
       {children}
     </Suspense>
-    <ReferenceList className={styles.references} word={word} />
+    <aside className={styles.sideBar}>
+      <ReferenceList word={word} />
+    </aside>
   </>
 );
