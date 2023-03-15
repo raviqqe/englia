@@ -1,0 +1,11 @@
+.definition {
+  grid-area: main;
+  padding: 1.5rem 1rem;
+}
+
+.sideBar {
+  grid-area: side;
+  padding: 0.5rem;
+  position: sticky;
+  top: 0;
+}
