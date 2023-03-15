@@ -1,5 +1,13 @@
 @import "@/app/system.module";
 
+.container {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  align-self: stretch;
+}
+
 .content {
   display: flex;
   flex-direction: column;
@@ -18,6 +26,7 @@
 .words {
   justify-content: center;
   width: 42rem;
+  max-width: 100%;
 
   @media (max-width: $tablet-width) {
     width: auto;

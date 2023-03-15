@@ -31,6 +31,7 @@ $inverted-shadow-color: white;
 
 $phone-width: 500px; // > iPhone 13
 $tablet-width: 810px; // iPad
+$laptop-width: 1366px;
 
 @mixin common-theme {
   --primary-interactive-color: var(--primary-color);
@@ -46,8 +47,9 @@ $tablet-width: 810px; // iPad
 
   --border-radius: 0.2rem;
 
-  --page-width: 72rem;
+  --page-width: 96rem;
   --page-padding: 2.5rem 2rem;
+  --max-component-width: 56rem;
   --modal-width: calc(100dvw - 2rem);
 
   --font-size: 16px;
