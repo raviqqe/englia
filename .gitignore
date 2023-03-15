@@ -8,6 +8,7 @@ data/*
 node_modules
 out
 public/**/*.js
+!public/**/gtag.js
 public/**/*.map
 public/**/*.svg
 public/**/*.txt
