@@ -5,7 +5,7 @@ import { WikipediaPageChecker } from "./wikipedia-page-checker";
 
 const checker = new WikipediaPageChecker(
   new GotJsonHttpClient(),
-  new MemoryCache<boolean>()
+  new MemoryCache<{ ok: boolean }>()
 );
 
 it("checks an existent page", async () => {
