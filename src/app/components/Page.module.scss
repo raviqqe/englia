@@ -13,7 +13,8 @@
   padding: 1rem;
   overflow: scroll;
 
-  @media (max-width: $laptop-width) {
+  // TODO Revert this.
+  @media (max-width: $phone-width) {
     grid-template-areas:
       "top"
       "center"
