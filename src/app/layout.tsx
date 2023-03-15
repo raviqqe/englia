@@ -26,6 +26,15 @@ export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head>
       <PlausibleProvider domain={configuration.domain} />
+      <script
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${configuration.googleAnalytics.measurementId}`}
+      ></script>
+      <script>
+        window.dataLayer = window.dataLayer || []; function gtag(){"{"}
+        dataLayer.push(arguments);{"}"}
+        gtag('js', new Date()); gtag('config', 'G-R09FGQNEEK');
+      </script>
     </head>
     <body className={font.className}>{children}</body>
     <ServiceWorker />

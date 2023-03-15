@@ -48,6 +48,9 @@
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
   },
+  "googleAnalytics": {
+    "measurementId": "G-R09FGQNEEK"
+  },
   "commonWords": [
     "a",
     "able",
