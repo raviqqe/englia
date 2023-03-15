@@ -1,11 +1,10 @@
 .searchBar {
-  grid-area: top;
+  grid-area: bar;
   position: sticky;
   z-index: var(--high-z-index);
   top: 0;
 
   @media (pointer: coarse) {
-    grid-area: bottom;
     position: sticky;
     top: auto;
     bottom: 0;
