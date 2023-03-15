@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   title: configuration.name,
 };
 
+const gtagScript = `
+  window.dataLayer = window.dataLayer || []; 
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date()); 
+  gtag('config', '${configuration.googleAnalytics.measurementId}');
+`;
+
 const font = Inter({ subsets: ["latin"] });
 
 interface IProps {
@@ -26,6 +33,11 @@ export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head>
       <PlausibleProvider domain={configuration.domain} />
+      <script
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${configuration.googleAnalytics.measurementId}`}
+      ></script>
+      <script>{gtagScript}</script>
     </head>
     <body className={font.className}>{children}</body>
     <ServiceWorker />
