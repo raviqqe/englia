@@ -16,13 +16,13 @@ export const ReferenceList = ({ className, word }: IProps): JSX.Element => {
       <ul className={styles.links}>
         <li>
           <ExternalLink
-            href={`https://en.wikipedia.org/w/index.php?search=${word}`}
+            href={`https://en.wikipedia.org/w/index.php?search=${encodedWord}`}
           >
             {word} - Wikipedia
           </ExternalLink>
         </li>
         <li>
-          <ExternalLink href={`https://en.wiktionary.org/wiki/${word}`}>
+          <ExternalLink href={`https://en.wiktionary.org/wiki/${encodedWord}`}>
             {word} - Wiktionary
           </ExternalLink>
         </li>
