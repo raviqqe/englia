@@ -51,20 +51,20 @@ exports[`renders with a word containing a space 1`] = `
     <li>
       <a
         class="_link_da907d"
-        href="https://en.wikipedia.org/w/index.php?search=apple"
+        href="https://en.wikipedia.org/w/index.php?search=apple%20pen"
         target="_blank"
       >
-        apple
+        apple pen
          - Wikipedia
       </a>
     </li>
     <li>
       <a
         class="_link_da907d"
-        href="https://en.wiktionary.org/wiki/apple"
+        href="https://en.wiktionary.org/wiki/apple%20pen"
         target="_blank"
       >
-        apple
+        apple pen
          - Wiktionary
       </a>
     </li>

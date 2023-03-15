@@ -10,6 +10,6 @@ it("renders", () => {
 
 it("renders with a word containing a space", () => {
   expect(
-    render(<ReferenceList word="apple" />).container.firstChild
+    render(<ReferenceList word="apple pen" />).container.firstChild
   ).toMatchSnapshot();
 });
