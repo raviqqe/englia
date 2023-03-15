@@ -2,20 +2,23 @@ import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
 import { wordSearcher } from "@/main/server";
+import classNames from "classnames";
 
 interface IProps {
+  className?: string;
   word: string;
   actionable?: boolean;
 }
 
 export const WordDefinition = async ({
+  className,
   word,
   actionable,
 }: IProps): Promise<JSX.Element> => {
   const definition = await wordSearcher.search(word);
 
   return (
-    <div className={styles.container}>
+    <div className={classNames(styles.container, className)}>
       {definition && definition.etymologies[0] ? (
         <>
           {definition.etymologies.map((etymology, index) => (

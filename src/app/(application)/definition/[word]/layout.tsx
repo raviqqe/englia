@@ -3,6 +3,7 @@ import { type IProps as IPageProps } from "./page";
 import { Loading } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
+import styles from "./layout.module.scss";
 
 interface IProps extends IPageProps {
   children: ReactNode;
@@ -11,7 +12,11 @@ interface IProps extends IPageProps {
 export default ({ params: { word }, children }: IProps): JSX.Element => (
   <Suspense fallback={<Loading />}>
     {/* @ts-expect-error server component */}
-    <WordDefinition actionable={true} word={decodeWordSlug(word, "")} />
+    <WordDefinition
+      actionable={true}
+      className={styles.definition}
+      word={decodeWordSlug(word, "")}
+    />
     {children}
   </Suspense>
 );
