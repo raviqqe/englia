@@ -8,18 +8,18 @@ interface IProps {
 export const ReferenceList = ({ word }: IProps): JSX.Element => {
   return (
     <div className={styles.container}>
-      <h2>References</h2>
-      <ul>
+      <h2 className={styles.title}>References</h2>
+      <ul className={styles.links}>
         <li>
           <ExternalLink
             href={`https://en.wikipedia.org/w/index.php?search=${word}`}
           >
-            Search {word} in Wikipedia
+            Wikipedia - {word}
           </ExternalLink>
         </li>
         <li>
           <ExternalLink href={`https://en.wiktionary.org/wiki/${word}`}>
-            {word} - Wiktionary
+            Wiktionary - {word}
           </ExternalLink>
         </li>
       </ul>
