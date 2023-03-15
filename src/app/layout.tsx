@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   keywords: ["Dictionary", "English", "Education"],
   manifest: "/manifest.json",
-  title: configuration.name,
+  title: configuration.title,
 };
 
 const font = Inter({ subsets: ["latin"] });
