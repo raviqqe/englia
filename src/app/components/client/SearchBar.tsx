@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
@@ -8,7 +9,6 @@ import { sanitizeInput } from "@/app/utilities";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import classNames from "classnames";
 
 const prefetchDelay = 200;
 const searchDelay = 500;
