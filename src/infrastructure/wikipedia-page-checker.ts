@@ -2,6 +2,8 @@ import { z } from "zod";
 import { type ICache } from "./cache";
 import { type IJsonHttpClient } from "./http";
 
+// spell-checker: disable-next-line
+const missingTitleCode = "missingtitle";
 const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(
     word
@@ -35,7 +37,7 @@ export class WikipediaPageChecker {
   private async checkWithoutCache(word: string): Promise<boolean> {
     const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
 
-    if ("error" in result && result.error.code === "missingtitle") {
+    if ("error" in result && result.error.code === missingTitleCode) {
       return false;
     } else if ("error" in result) {
       throw new Error(result.error.info);
