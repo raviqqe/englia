@@ -8,13 +8,13 @@ import {
   Footer,
   Link,
   Loading,
-  Message,
   NoWordListMessage,
   Title,
 } from "@/app/components";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
+import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
@@ -48,10 +48,7 @@ export const Page = (): JSX.Element => {
             {!done && <Loading ref={ref} />}
           </>
         ) : (
-          <Message>
-            Word lists require an account. Go to{" "}
-            <Link href="/profile">a profile page</Link> and sign in.
-          </Message>
+          <WordListNotSignedInMessage />
         )}
       </div>
       {!settings.loading.subscribed && !settings.subscribed && (
