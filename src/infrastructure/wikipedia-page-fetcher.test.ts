@@ -15,6 +15,10 @@ it("checks an existent page", async () => {
   expect(await fetcher.fetch("apple")).toEqual({ title: "Apple" });
 });
 
+it("returns a correct title", async () => {
+  expect(await fetcher.fetch("reports")).toEqual({ title: "Report" });
+});
+
 it("checks a nonexistent page", async () => {
   expect(await fetcher.fetch("apple pen")).toBe(null);
 });

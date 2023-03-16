@@ -8,7 +8,18 @@ const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(
     word
   )}`;
-const successType = z.object({ parse: z.object({ title: z.string() }) });
+const successType = z.object({
+  parse: z.object({
+    links: z.array(
+      z.object({
+        exists: z.boolean(),
+        ns: z.number(),
+        title: z.string(),
+      })
+    ),
+    title: z.string(),
+  }),
+});
 const errorType = z.object({
   error: z.object({ code: z.string(), info: z.string() }),
 });
@@ -39,6 +50,13 @@ export class WikipediaPageFetcher {
       throw new Error(result.error.info);
     }
 
-    return { title: result.parse.title };
+    const links = result.parse.links.filter(
+      (link) => link.exists && link.ns === 0
+    );
+
+    return {
+      title:
+        links.length === 1 && links[0] ? links[0].title : result.parse.title,
+    };
   }
 }
