@@ -1,13 +1,8 @@
 import { type ReactNode, Suspense } from "react";
 import styles from "./layout.module.scss";
 import { type IProps as IPageProps } from "./page";
-import {
-  Footer,
-  Loading,
-  ReferenceList,
-  WiktionaryNotice,
-} from "@/app/components";
-import { WordDefinition } from "@/app/components/server";
+import { Footer, Loading, WiktionaryNotice } from "@/app/components";
+import { ReferenceList, WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 
 interface IProps extends IPageProps {
@@ -27,6 +22,7 @@ export default ({ params: { word }, children }: IProps): JSX.Element => {
         </Suspense>
       </div>
       <aside className={styles.sideBar}>
+        {/* @ts-expect-error server component */}
         <ReferenceList word={word} />
         <Footer className={styles.footer}>
           <WiktionaryNotice />
