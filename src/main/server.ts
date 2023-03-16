@@ -16,6 +16,7 @@ import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
+import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
@@ -26,10 +27,7 @@ import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer"
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type IUserRepository } from "@/infrastructure/user-repository";
-import {
-  type IWikipediaPage,
-  WikipediaPageFetcher,
-} from "@/infrastructure/wikipedia-page-fetcher";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 
@@ -74,7 +72,7 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   jsonHttpClient,
-  new FirestoreCache<IWikipediaPage>(firebaseApp, "wikipedia", 2)
+  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
 
 // Application
