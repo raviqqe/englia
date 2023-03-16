@@ -74,7 +74,7 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   jsonHttpClient,
-  new FirestoreCache<IWikipediaPage>(firebaseApp, "wikipedia", 1)
+  new FirestoreCache<IWikipediaPage>(firebaseApp, "wikipedia", 2)
 );
 
 // Application
