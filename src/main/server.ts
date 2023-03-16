@@ -27,7 +27,7 @@ import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type IUserRepository } from "@/infrastructure/user-repository";
 import {
-  IWikipediaPage,
+  type IWikipediaPage,
   WikipediaPageFetcher,
 } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
