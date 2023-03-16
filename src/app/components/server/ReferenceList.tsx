@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
-import { wikipediaPageChecker } from "@/main/server";
+import { wikipediaPageFetcher } from "@/main/server";
 
 interface IProps {
   className?: string;
@@ -13,7 +13,7 @@ export const ReferenceList = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
-  const ok = await wikipediaPageChecker.check(word);
+  const ok = await wikipediaPageFetcher.check(word);
 
   return (
     <div className={classNames(styles.container, className)}>

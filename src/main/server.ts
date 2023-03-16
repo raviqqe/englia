@@ -27,7 +27,7 @@ import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer"
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type IUserRepository } from "@/infrastructure/user-repository";
-import { WikipediaPageChecker } from "@/infrastructure/wikipedia-page-checker";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 
@@ -70,7 +70,7 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
   googlePlayDeveloperApiKeyPath
 );
 
-export const wikipediaPageChecker = new WikipediaPageChecker(
+export const wikipediaPageFetcher = new WikipediaPageFetcher(
   jsonHttpClient,
   new FirestorePrimitiveCache(new FirestoreCache(firebaseApp, "wikipedia", 1))
 );

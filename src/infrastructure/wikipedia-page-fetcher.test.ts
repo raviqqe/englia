@@ -1,9 +1,9 @@
 import { it, expect } from "vitest";
 import { GotJsonHttpClient } from "./http";
 import { MemoryCache } from "./memory-cache";
-import { WikipediaPageChecker } from "./wikipedia-page-checker";
+import { WikipediaPageFetcher } from "./wikipedia-page-fetcher";
 
-const checker = new WikipediaPageChecker(
+const checker = new WikipediaPageFetcher(
   new GotJsonHttpClient(),
   new MemoryCache<boolean>()
 );

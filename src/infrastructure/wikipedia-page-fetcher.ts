@@ -14,7 +14,7 @@ const errorType = z.object({
 });
 const resultType = z.union([successType, errorType]);
 
-export class WikipediaPageChecker {
+export class WikipediaPageFetcher {
   constructor(
     private readonly httpClient: IJsonHttpClient,
     private readonly cache: ICache<boolean>
