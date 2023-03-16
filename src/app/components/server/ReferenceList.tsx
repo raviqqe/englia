@@ -17,7 +17,7 @@ export const ReferenceList = async ({
 
   return (
     <div className={classNames(styles.container, className)}>
-      <h2 className={styles.title}>References</h2>
+      <h2 className={styles.title}>See more...</h2>
       <ul className={styles.links}>
         {ok && (
           <li>
