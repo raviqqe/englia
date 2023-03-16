@@ -21,17 +21,7 @@ export class WikipediaPageChecker {
   ) {}
 
   public async check(word: string): Promise<boolean> {
-    const cached = await this.cache.get(word);
-
-    if (cached !== null) {
-      return cached;
-    }
-
-    const ok = await this.checkWithoutCache(word);
-
-    await this.cache.set(word, ok);
-
-    return ok;
+    return this.cache.getOrSet(word, () => this.checkWithoutCache(word));
   }
 
   private async checkWithoutCache(word: string): Promise<boolean> {

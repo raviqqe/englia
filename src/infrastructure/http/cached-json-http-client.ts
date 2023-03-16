@@ -8,16 +8,6 @@ export class CachedJsonHttpClient implements IJsonHttpClient {
   ) {}
 
   public async get(url: string): Promise<unknown> {
-    const cached = await this.cache.get(url);
-
-    if (cached) {
-      return cached;
-    }
-
-    const response = await this.client.get(url);
-
-    await this.cache.set(url, response);
-
-    return response;
+    return this.cache.getOrSet(url, () => this.client.get(url));
   }
 }
