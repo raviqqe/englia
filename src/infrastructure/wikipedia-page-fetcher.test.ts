@@ -1,7 +1,7 @@
 import { it, expect } from "vitest";
 import { GotJsonHttpClient } from "./http";
 import { MemoryCache } from "./memory-cache";
-import { WikipediaPageFetcher } from "./wikipedia-page-fetcher";
+import { IWikipediaPage, WikipediaPageFetcher } from "./wikipedia-page-fetcher";
 
 const fetcher = new WikipediaPageFetcher(
   new GotJsonHttpClient(),
@@ -9,9 +9,9 @@ const fetcher = new WikipediaPageFetcher(
 );
 
 it("checks an existent page", async () => {
-  expect(await fetcher.fetch("apple")).toBe(true);
+  expect(await fetcher.fetch("apple")).toEqual({ title: "Apple" });
 });
 
 it("checks a nonexistent page", async () => {
-  expect(await fetcher.fetch("apple pen")).toBe(false);
+  expect(await fetcher.fetch("apple pen")).toBe(null);
 });
