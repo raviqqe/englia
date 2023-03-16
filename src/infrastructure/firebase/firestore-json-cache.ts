@@ -1,8 +1,8 @@
 import { Cache } from "../cache";
 import { type FirestoreCache } from "./firestore-cache";
 
-export class FirestorePrimitiveCache<
-  T extends boolean | number | null | string
+export class FirestoreJsonCache<
+  T extends boolean | number | null | object | string
 > extends Cache<T> {
   constructor(private readonly cache: FirestoreCache<{ value: T }>) {
     super();
