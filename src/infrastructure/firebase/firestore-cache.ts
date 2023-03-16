@@ -5,12 +5,12 @@ import {
   type DocumentReference,
   getFirestore,
 } from "firebase-admin/firestore";
-import { type ICache } from "../cache";
+import { Cache } from "../cache";
 import { formatJson } from "@/domain/utilities/server";
 
 const versionField = "__cacheVersion";
 
-export class FirestoreCache<T extends object> implements ICache<T> {
+export class FirestoreCache<T extends object> extends Cache<T> {
   private readonly firestore: Firestore;
 
   constructor(
@@ -18,6 +18,8 @@ export class FirestoreCache<T extends object> implements ICache<T> {
     private readonly collectionPath: string,
     private readonly version: number
   ) {
+    super();
+
     this.firestore = getFirestore(app);
   }
 

@@ -17,7 +17,7 @@ export default ({ params: { word }, children }: IProps): JSX.Element => {
       <div className={styles.definition}>
         <Suspense fallback={<Loading />}>
           {/* @ts-expect-error server component */}
-          <WordDefinition actionable={true} word={word} />
+          <WordDefinition actionable word={word} />
           {children}
         </Suspense>
       </div>

@@ -1,10 +1,12 @@
 import { type IWordDefinition } from "@/domain";
-import { type IWordSearcher, type ICache } from "@/infrastructure";
+import { type IWordSearcher, type Cache } from "@/infrastructure";
 
 export class CachedWordSearcher implements IWordSearcher {
   constructor(
     private readonly wordSearcher: IWordSearcher,
-    private readonly cache: ICache<IWordDefinition>
+    // Method covariance is broken in TypeScript.
+    // Do not make this Cache<IWordDefinition | null>.
+    private readonly cache: Cache<IWordDefinition>
   ) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {
