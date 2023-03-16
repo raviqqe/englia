@@ -1,5 +1,5 @@
 import { type ICache } from "../cache";
-import { FirestoreCache } from "./firestore-cache";
+import { type FirestoreCache } from "./firestore-cache";
 
 export class FirestorePrimitiveCache<T extends boolean | number | null | string>
   implements ICache<T>
