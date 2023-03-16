@@ -14,6 +14,7 @@ import {
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
+import { FirestorePrimitiveCache } from "@/infrastructure/firebase/firebase-primitive-cache";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
@@ -71,7 +72,7 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
 
 export const wikipediaPageChecker = new WikipediaPageChecker(
   jsonHttpClient,
-  new FirestoreCache<{ ok: boolean }>(firebaseApp, "wikipedia", 1)
+  new FirestorePrimitiveCache(new FirestoreCache(firebaseApp, "wikipedia", 1))
 );
 
 // Application
