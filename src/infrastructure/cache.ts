@@ -5,7 +5,7 @@ export abstract class Cache<T> {
   public async getOrSet(key: string, getValue: () => Promise<T>): Promise<T> {
     const cached = await this.get(key);
 
-    if (cached) {
+    if (cached !== null) {
       return cached;
     }
 

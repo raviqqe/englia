@@ -1,0 +1,32 @@
+import { beforeEach, it, expect, vi } from "vitest";
+import { Cache } from "./cache";
+import { MemoryCache } from "./memory-cache";
+
+let cache: Cache<unknown>;
+
+beforeEach(() => {
+  cache = new MemoryCache();
+});
+
+it("gets null", async () => {
+  expect(await cache.get("")).toBe(null);
+});
+
+it("gets a value", async () => {
+  await cache.set("foo", 42);
+
+  expect(await cache.get("foo")).toBe(42);
+});
+
+it("gets or sets a value", async () => {
+  expect(await cache.getOrSet("foo", async () => 42)).toBe(42);
+  expect(await cache.get("foo")).toBe(42);
+});
+
+it("gets or sets a falsy value", async () => {
+  const getValue = vi.fn(async () => false);
+
+  expect(await cache.getOrSet("foo", getValue)).toBe(false);
+  expect(await cache.getOrSet("foo", getValue)).toBe(false);
+  expect(getValue).toHaveBeenCalledOnce();
+});
