@@ -3,15 +3,15 @@ import { GotJsonHttpClient } from "./http";
 import { MemoryCache } from "./memory-cache";
 import { WikipediaPageFetcher } from "./wikipedia-page-fetcher";
 
-const checker = new WikipediaPageFetcher(
+const fetcher = new WikipediaPageFetcher(
   new GotJsonHttpClient(),
-  new MemoryCache<boolean>()
+  new MemoryCache<IWikipediaPage>()
 );
 
 it("checks an existent page", async () => {
-  expect(await checker.check("apple")).toBe(true);
+  expect(await fetcher.fetch("apple")).toBe(true);
 });
 
 it("checks a nonexistent page", async () => {
-  expect(await checker.check("apple pen")).toBe(false);
+  expect(await fetcher.fetch("apple pen")).toBe(false);
 });

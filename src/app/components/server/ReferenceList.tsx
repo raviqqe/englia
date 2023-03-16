@@ -13,7 +13,7 @@ export const ReferenceList = async ({
   word,
 }: IProps): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
-  const ok = await wikipediaPageFetcher.check(word);
+  const ok = await wikipediaPageFetcher.fetch(word);
 
   return (
     <div className={classNames(styles.container, className)}>
