@@ -17,19 +17,19 @@ const resultType = z.union([successType, errorType]);
 export class WikipediaPageChecker {
   constructor(
     private readonly httpClient: IJsonHttpClient,
-    private readonly cache: ICache<{ ok: boolean }>
+    private readonly cache: ICache<boolean>
   ) {}
 
   public async check(word: string): Promise<boolean> {
-    const value = await this.cache.get(word);
+    const cached = await this.cache.get(word);
 
-    if (value !== null) {
-      return value.ok;
+    if (cached !== null) {
+      return cached;
     }
 
     const ok = await this.checkWithoutCache(word);
 
-    await this.cache.set(word, { ok });
+    await this.cache.set(word, ok);
 
     return ok;
   }
