@@ -11,7 +11,7 @@ export abstract class Cache<T> {
 
     const value = await getValue();
 
-    this.set(key, value);
+    await this.set(key, value);
 
     return value;
   }

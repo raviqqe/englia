@@ -1,5 +1,5 @@
 import { beforeEach, it, expect, vi } from "vitest";
-import { Cache } from "./cache";
+import { type Cache } from "./cache";
 import { MemoryCache } from "./memory-cache";
 
 let cache: Cache<unknown>;
