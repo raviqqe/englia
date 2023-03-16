@@ -1,13 +1,13 @@
 "use client";
 
+import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
+import { WordListLink } from "../list/WordListLink";
 import styles from "./page.module.scss";
 import { Loading, NoWordListMessage, Title } from "@/app/components";
+import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
-import { useMemo } from "react";
-import { WordListLink } from "../list/WordListLink";
-import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
