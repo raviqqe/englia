@@ -1,10 +1,12 @@
-import { type ICache } from "../cache";
+import { Cache } from "../cache";
 import { type FirestoreCache } from "./firestore-cache";
 
-export class FirestorePrimitiveCache<T extends boolean | number | null | string>
-  implements ICache<T>
-{
-  constructor(private readonly cache: FirestoreCache<{ value: T }>) {}
+export class FirestorePrimitiveCache<
+  T extends boolean | number | null | string
+> extends Cache<T> {
+  constructor(private readonly cache: FirestoreCache<{ value: T }>) {
+    super();
+  }
 
   public async get(key: string): Promise<T | null> {
     const object = await this.cache.get(key);

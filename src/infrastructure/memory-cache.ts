@@ -1,6 +1,6 @@
-import { type ICache } from "./cache";
+import { Cache } from "./cache";
 
-export class MemoryCache<T> implements ICache<T> {
+export class MemoryCache<T> extends Cache<T> {
   private values: Record<string, T> = {};
 
   // eslint-disable-next-line @typescript-eslint/require-await

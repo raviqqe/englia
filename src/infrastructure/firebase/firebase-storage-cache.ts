@@ -1,12 +1,14 @@
 import { join } from "path";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { type ICache } from "../cache";
+import { Cache } from "../cache";
 
-export class FirebaseStorageCache<T> implements ICache<T> {
+export class FirebaseStorageCache<T> extends Cache<T> {
   private readonly storage: Storage;
 
   constructor(app: App, private readonly directoryName: string) {
+    super();
+
     this.storage = getStorage(app);
   }
 

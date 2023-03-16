@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type ICache } from "./cache";
+import { type Cache } from "./cache";
 import { type IJsonHttpClient } from "./http";
 
 // spell-checker: disable-next-line
@@ -17,21 +17,11 @@ const resultType = z.union([successType, errorType]);
 export class WikipediaPageChecker {
   constructor(
     private readonly httpClient: IJsonHttpClient,
-    private readonly cache: ICache<boolean>
+    private readonly cache: Cache<boolean>
   ) {}
 
   public async check(word: string): Promise<boolean> {
-    const cached = await this.cache.get(word);
-
-    if (cached !== null) {
-      return cached;
-    }
-
-    const ok = await this.checkWithoutCache(word);
-
-    await this.cache.set(word, ok);
-
-    return ok;
+    return this.cache.getOrSet(word, () => this.checkWithoutCache(word));
   }
 
   private async checkWithoutCache(word: string): Promise<boolean> {
