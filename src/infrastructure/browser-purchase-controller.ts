@@ -10,7 +10,6 @@ const responseDetailsType = z.object({
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
     getDigitalGoodsService?: (url: string) => Promise<IDigitalGoodsService>;
   }
