@@ -10,8 +10,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   flex: 1;
+  max-width: var(--max-component-width);
 
   > * {
     max-height: 100%;
