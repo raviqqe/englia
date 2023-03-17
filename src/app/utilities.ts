@@ -9,6 +9,8 @@ import {
 import configuration from "@/configuration.json";
 import { type IWordDefinition } from "@/domain";
 
+export const emptyName = "-";
+
 export const createTitle = (title: string): string =>
   title + " | " + configuration.name;
 
