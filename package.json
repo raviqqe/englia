@@ -36,7 +36,7 @@
     "css-select": "^5.1.0",
     "domhandler": "^5.0.3",
     "domutils": "^3.0.1",
-    "firebase": "^9.16.0",
+    "firebase": "^9.18.0",
     "firebase-admin": "^11.5.0",
     "fuse.js": "^6.6.2",
     "googleapis": "^113.0.0",
