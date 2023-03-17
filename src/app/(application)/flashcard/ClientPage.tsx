@@ -30,7 +30,10 @@ export const Page = (): JSX.Element => {
             <ul className={styles.lists}>
               {(lists ?? []).map((list) => (
                 <li key={list.id}>
-                  <WordListLink list={list} />
+                  <WordListLink
+                    href={`/flashcard/list/${list.id}`}
+                    list={list}
+                  />
                 </li>
               ))}
             </ul>
