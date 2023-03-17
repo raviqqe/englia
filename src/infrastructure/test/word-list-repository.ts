@@ -5,11 +5,11 @@ import { type IWordListInput, type IWordListUpdate } from "@/domain";
 export const wordListRepository: Mocked<IWordListRepository> = {
   count: vi.fn(async () => 0),
   create: vi.fn(async (_: IWordListInput) => ""),
-  createWord: vi.fn(async (_: string, __: string) => {}),
+  createWord: vi.fn(async (_id: string, _word: string) => {}),
   delete: vi.fn(async (_: string) => {}),
-  deleteWord: vi.fn(async (_: string, __: string) => {}),
+  deleteWord: vi.fn(async (_id: string, _word: string) => {}),
   find: vi.fn(async (_: string) => null),
   list: vi.fn(async function* () {}),
   listWords: vi.fn(async function* (_: string) {}),
-  update: vi.fn(async (_: string, __: Partial<IWordListUpdate>) => {}),
+  update: vi.fn(async (_id: string, _update: Partial<IWordListUpdate>) => {}),
 };

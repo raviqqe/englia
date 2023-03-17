@@ -4,7 +4,6 @@ import { useAsync } from "react-use";
 import type { Workbox } from "workbox-window";
 
 declare global {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
     workbox?: Workbox;
   }
