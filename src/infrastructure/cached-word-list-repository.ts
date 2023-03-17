@@ -97,6 +97,14 @@ export class CachedWordListRepository implements IWordListRepository {
     }
   }
 
+  public async sampleWord(id: string): Promise<string> {
+    return this.repository.sampleWord(id);
+  }
+
+  public async countWords(id: string): Promise<number> {
+    return this.repository.countWords(id);
+  }
+
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
 

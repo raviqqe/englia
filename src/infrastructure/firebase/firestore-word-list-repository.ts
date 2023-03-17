@@ -18,8 +18,9 @@ import {
   updateDoc,
   Timestamp,
   getCount,
+  startAt,
 } from "firebase/firestore/lite";
-import { compact, last } from "lodash-unified";
+import { compact, last, random } from "lodash-unified";
 import { type IWordListRepository } from "../word-list-repository";
 import {
   type IWordList,
@@ -108,6 +109,32 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
+  }
+
+  public async sampleWord(id: string): Promise<string> {
+    const count = await this.countWords(id);
+    const [document] = (
+      await getDocs(
+        query(
+          this.wordCollection(id),
+          orderBy("word"),
+          startAt(random(count)),
+          limit(1)
+        )
+      )
+    ).docs;
+
+    if (!document) {
+      throw new Error("No words in list");
+    }
+
+    return document.data().word;
+  }
+
+  public async countWords(id: string): Promise<number> {
+    return (
+      await getCount(query(this.wordCollection(id), orderBy("word")))
+    ).data().count;
   }
 
   public async createWord(id: string, word: string): Promise<void> {
