@@ -35,7 +35,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
 
     const word = await wordListRepository.sampleWord(id);
 
-    return { ...(await internalApiClient.defineWord(word)), word };
+    return { word, ...(await internalApiClient.defineWord(word)) };
   }, [list, id]);
 
   return (
@@ -57,7 +57,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
           {definition && !loading ? (
             <>
               <Flashcard {...definition} />
-              <Button theme="secondary" onClick={retry}>
+              <Button onClick={retry} theme="secondary">
                 Next
               </Button>
             </>
