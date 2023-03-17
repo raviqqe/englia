@@ -8,6 +8,7 @@ export const defineWord = t.procedure
   .input(z.string())
   .output(z.object({ definition: z.string(), partOfSpeech: z.string() }))
   .query(async ({ input: word }) => {
+    // TODO Move this logic into a use case class.
     const definition = await wordSearcher.search(word);
 
     if (!definition) {

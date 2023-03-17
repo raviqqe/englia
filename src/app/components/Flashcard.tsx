@@ -12,14 +12,19 @@ interface IProps {
   definition: string;
 }
 
-export const Flashcard = ({ word, definition }: IProps): JSX.Element => {
+export const Flashcard = ({
+  word,
+  partOfSpeech,
+  definition,
+}: IProps): JSX.Element => {
   const [answer, toggle] = useToggle(false);
 
   return (
     <button className={styles.container} onClick={toggle}>
-      <div className={classes("word", { hidden: answer })}>{word}</div>
+      <h2 className={classes("word", { hidden: answer })}>{word}</h2>
       <div className={classes("definition", { hidden: !answer })}>
-        {definition}
+        <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
+        <p className={styles.description}>{definition}</p>
       </div>
     </button>
   );

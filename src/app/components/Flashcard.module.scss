@@ -8,17 +8,34 @@
   width: 24rem;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 2.5rem;
 }
 
 .word {
+  margin: 0;
+  font-size: 2.5rem;
+
   &.hidden {
     display: none;
   }
 }
 
 .definition {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
   &.hidden {
     display: none;
   }
+}
+
+.partOfSpeech {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.5rem;
 }
