@@ -17,15 +17,21 @@ export const Flashcard = ({
   partOfSpeech,
   definition,
 }: IProps): JSX.Element => {
-  const [answer, toggle] = useToggle(false);
+  const [flipped, toggle] = useToggle(false);
 
   return (
-    <button className={styles.container} onClick={toggle}>
-      <h2 className={classes("word", { hidden: answer })}>{word}</h2>
-      <div className={classes("definition", { hidden: !answer })}>
-        <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
-        <p className={styles.description}>{definition}</p>
-      </div>
-    </button>
+    <div className={styles.container}>
+      <button className={classes("card", { flipped })} onClick={toggle}>
+        <div className={classes("content", "front")}>
+          <h2 className={styles.word}>{word}</h2>
+        </div>
+        <div className={classes("content", "back")}>
+          <div className={styles.definition}>
+            <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
+            <p className={styles.description}>{definition}</p>
+          </div>
+        </div>
+      </button>
+    </div>
   );
 };
