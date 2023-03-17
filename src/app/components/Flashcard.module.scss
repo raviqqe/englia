@@ -40,6 +40,7 @@
 
   &.front {
     background: var(--primary-color);
+    color: var(--inverted-text-color);
   }
 
   &.back {
@@ -51,7 +52,6 @@
 .word {
   margin: 0;
   font-size: 2.5rem;
-  color: var(--inverted-text-color);
 }
 
 .definition {
