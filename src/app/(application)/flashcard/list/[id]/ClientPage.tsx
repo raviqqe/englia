@@ -10,10 +10,7 @@ import {
 import { useAsync } from "react-use";
 import { wordListFinder } from "@/main/client";
 import { emptyName } from "@/app/utilities";
-
-interface IProps {
-  params: { id: string };
-}
+import { IProps } from "./page";
 
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
   const { value: list } = useAsync(async () => wordListFinder.find(id), []);

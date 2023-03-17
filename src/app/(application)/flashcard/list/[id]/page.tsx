@@ -4,4 +4,8 @@ import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle("Flashcards") };
 
-export default (): JSX.Element => <Page />;
+export interface IProps {
+  params: { id: string };
+}
+
+export default (props: IProps): JSX.Element => <Page {...props} />;
