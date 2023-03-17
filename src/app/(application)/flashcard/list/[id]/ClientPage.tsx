@@ -1,8 +1,14 @@
 "use client";
 
-import { useAsync } from "react-use";
+import { useAsync, useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
-import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  Button,
+  Loading,
+  Title,
+} from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
 import { emptyName } from "@/app/utilities";
 import {
@@ -18,7 +24,11 @@ interface IProps {
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
   const { value: list } = useAsync(async () => wordListFinder.find(id), []);
   // TODO Add a use case class of word sampling.
-  const { value: word } = useAsync(
+  const {
+    value: word,
+    retry,
+    loading,
+  } = useAsyncRetry(
     async () => (list ? wordListRepository.sampleWord(id) : null),
     [list, id]
   );
@@ -42,15 +52,22 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
         </BreadcrumbList>
       </Title>
       <div className={styles.content}>
-        {word && definition ? (
-          <Flashcard
-            definition={definition.definition}
-            partOfSpeech={definition.partOfSpeech}
-            word={word}
-          />
-        ) : (
-          <Loading />
-        )}
+        <div className={styles.flashcard}>
+          {word && definition && !loading ? (
+            <>
+              <Flashcard
+                definition={definition.definition}
+                partOfSpeech={definition.partOfSpeech}
+                word={word}
+              />
+              <Button theme="secondary" onClick={retry}>
+                Next
+              </Button>
+            </>
+          ) : (
+            <Loading />
+          )}
+        </div>
       </div>
     </main>
   );
