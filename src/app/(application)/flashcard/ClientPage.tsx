@@ -4,12 +4,7 @@ import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordListLink } from "../list/WordListLink";
 import styles from "./page.module.scss";
-import {
-  Loading,
-  NoWordListMessage,
-  SectionTitle,
-  Title,
-} from "@/app/components";
+import { Loading, NoWordListMessage, Section, Title } from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
@@ -27,8 +22,7 @@ export const Page = (): JSX.Element => {
   return (
     <main className={styles.container}>
       <Title>Flashcards</Title>
-      <div className={styles.content}>
-        <SectionTitle>From word lists</SectionTitle>
+      <Section title="From word lists">
         {settings.loading.signedIn ? (
           <Loading />
         ) : settings.signedIn ? (
@@ -49,7 +43,7 @@ export const Page = (): JSX.Element => {
         ) : (
           <WordListNotSignedInMessage />
         )}
-      </div>
+      </Section>
     </main>
   );
 };

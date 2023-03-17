@@ -1,6 +1,5 @@
 import styles from "./WordGroup.module.scss";
-import { LinkWordPill, WordPillSet } from "@/app/components";
-import { SectionTitle } from "@/app/components/SectionTitle";
+import { LinkWordPill, Section, WordPillSet } from "@/app/components";
 
 interface IProps {
   title: string;
@@ -8,8 +7,7 @@ interface IProps {
 }
 
 export const WordGroup = ({ title, words }: IProps): JSX.Element => (
-  <section className={styles.container}>
-    <SectionTitle>{title}</SectionTitle>
+  <Section title={title}>
     <div className={styles.words}>
       <WordPillSet>
         {words.map((word) => (
@@ -17,5 +15,5 @@ export const WordGroup = ({ title, words }: IProps): JSX.Element => (
         ))}
       </WordPillSet>
     </div>
-  </section>
+  </Section>
 );

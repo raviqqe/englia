@@ -20,6 +20,7 @@ export * from "./MenuBox";
 export * from "./Message";
 export * from "./Modal";
 export * from "./NoWordListMessage";
+export * from "./Section";
 export * from "./SectionTitle";
 export * from "./ShareButton";
 export * from "./SubscribeButton";
