@@ -4,7 +4,7 @@ import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle("Flashcards") };
 
-export interface IProps {
+interface IProps {
   params: { id: string };
 }
 

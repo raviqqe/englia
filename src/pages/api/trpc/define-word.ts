@@ -33,7 +33,7 @@ export const defineWord = t.procedure
     }
 
     return {
-      partOfSpeech: partOfSpeech.partOfSpeech,
       definition: partOfSpeechDefinition.description,
+      partOfSpeech: partOfSpeech.partOfSpeech,
     };
   });
