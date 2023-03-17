@@ -1,6 +1,6 @@
-import { ReactNode } from "react";
-import { SectionTitle } from "./SectionTitle";
+import { type ReactNode } from "react";
 import styles from "./Section.module.scss";
+import { SectionTitle } from "./SectionTitle";
 
 interface IProps {
   title: ReactNode;
