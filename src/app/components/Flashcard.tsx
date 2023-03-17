@@ -3,6 +3,8 @@
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
 import styles from "./Flashcard.module.scss";
+import { buildDefinitionUrl } from "../utilities";
+import { Link } from "./Link";
 
 const classes = classNames.bind(styles);
 
@@ -28,7 +30,12 @@ export const Flashcard = ({
         <div className={classes("content", "back")}>
           <div className={styles.definition}>
             <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
-            <p className={styles.description}>{definition}</p>
+            <div className={styles.descriptionContainer}>
+              <p className={styles.description}>{definition}</p>
+              <Link className={styles.link} href={buildDefinitionUrl(word)}>
+                See more...
+              </Link>
+            </div>
           </div>
         </div>
       </button>

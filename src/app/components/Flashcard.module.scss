@@ -59,7 +59,7 @@
 .definition {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .partOfSpeech {
@@ -68,8 +68,18 @@
   font-weight: bold;
 }
 
+.descriptionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: scroll;
+}
+
 .description {
   margin: 0;
   font-size: 1.5rem;
-  overflow: scroll;
+}
+
+.link {
+  font-size: 1.2rem;
 }
