@@ -25,17 +25,18 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
   const { value: list } = useAsync(async () => wordListFinder.find(id), []);
   // TODO Add a use case class of word sampling.
   const {
-    value: word,
+    value: definition,
     retry,
     loading,
-  } = useAsyncRetry(
-    async () => (list ? wordListRepository.sampleWord(id) : null),
-    [list, id]
-  );
-  const { value: definition } = useAsync(
-    async () => (word ? internalApiClient.defineWord(word) : null),
-    [word]
-  );
+  } = useAsyncRetry(async () => {
+    if (!list) {
+      return null;
+    }
+
+    const word = await wordListRepository.sampleWord(id);
+
+    return { ...(await internalApiClient.defineWord(word)), word };
+  }, [list, id]);
 
   return (
     <main className={styles.container}>
@@ -53,13 +54,9 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       </Title>
       <div className={styles.content}>
         <div className={styles.flashcard}>
-          {word && definition && !loading ? (
+          {definition && !loading ? (
             <>
-              <Flashcard
-                definition={definition.definition}
-                partOfSpeech={definition.partOfSpeech}
-                word={word}
-              />
+              <Flashcard {...definition} />
               <Button theme="secondary" onClick={retry}>
                 Next
               </Button>
