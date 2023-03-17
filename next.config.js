@@ -1,5 +1,4 @@
 import { withSentryConfig } from "@sentry/nextjs";
-import withPwa from "next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 const contentSecurityPolicy = `
@@ -69,9 +68,7 @@ const nextConfig = {
 };
 
 export default withSentryConfig(
-  withPwa({ dest: "public" })(
-    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)
-  ),
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig),
   { silent: true },
   { hideSourceMaps: true }
 );
