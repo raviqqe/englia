@@ -8,6 +8,7 @@ const classes = classNames.bind(styles);
 
 interface IProps {
   word: string;
+  partOfSpeech: string;
   definition: string;
 }
 
