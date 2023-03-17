@@ -1,0 +1,25 @@
+.container {
+  padding: var(--page-padding);
+  box-shadow: var(--box-shadow);
+  border: none;
+  border-radius: 1.5rem;
+  font-size: inherit;
+  background: var(--primary-color);
+  height: 16rem;
+  width: 24rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 2.5rem;
+}
+
+.word {
+  &.hidden {
+    display: none;
+  }
+}
+
+.definition {
+  &.hidden {
+    display: none;
+  }
+}

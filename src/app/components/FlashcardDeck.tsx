@@ -1,5 +1,10 @@
 import { Flashcard } from "./Flashcard";
 
-export const FlashcardDeck = (): JSX.Element => {
-  return <Flashcard word={"foo"} description={"bar"} />;
+interface IProps {
+  word: string;
+  onNext: () => void;
+}
+
+export const FlashcardDeck = ({ word }: IProps): JSX.Element => {
+  return <Flashcard word={word} definition={"bar"} />;
 };
