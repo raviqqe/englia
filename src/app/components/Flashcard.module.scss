@@ -2,6 +2,7 @@
   position: relative;
   height: 16rem;
   width: 24rem;
+  max-width: 100%;
   perspective: 2000px;
 }
 
@@ -9,6 +10,7 @@
   position: absolute;
   height: 100%;
   width: 100%;
+  padding: 0;
   transition: transform 0.2s;
   transform-style: preserve-3d;
   border: none;
@@ -29,7 +31,6 @@
   left: 0;
   padding: var(--page-padding);
   box-shadow: var(--box-shadow);
-  border: none;
   border-radius: 1rem;
   overflow: hidden;
   display: flex;
@@ -45,6 +46,7 @@
 
   &.back {
     background: var(--card-background-color);
+    border: var(--border);
     transform: rotateY(180deg);
   }
 }
