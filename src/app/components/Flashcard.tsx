@@ -2,8 +2,8 @@
 
 import classNames from "classnames/bind";
 import { useToggle } from "react-use";
-import styles from "./Flashcard.module.scss";
 import { buildDefinitionUrl } from "../utilities";
+import styles from "./Flashcard.module.scss";
 import { Link } from "./Link";
 
 const classes = classNames.bind(styles);
