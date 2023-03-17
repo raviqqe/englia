@@ -112,10 +112,13 @@ export class FirestoreWordListRepository implements IWordListRepository {
   }
 
   public async sampleWord(id: string): Promise<string> {
-    const count = await this.countWords(id);
     const [document] = (
       await getDocs(
-        query(this.wordCollection(id), startAt(random(count)), limit(1))
+        query(
+          this.wordCollection(id),
+          startAt(random(await this.countWords(id))),
+          limit(1)
+        )
       )
     ).docs;
 
