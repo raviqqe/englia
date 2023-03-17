@@ -47,4 +47,10 @@ export class InternalApiClient {
   public async sampleWord(): Promise<string> {
     return this.trpcClient.sampleWord.query();
   }
+
+  public async defineWord(
+    input: string
+  ): Promise<{ partOfSpeech: string; definition: string }> {
+    return this.trpcClient.defineWord.query(input);
+  }
 }

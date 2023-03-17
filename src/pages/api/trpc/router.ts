@@ -1,4 +1,5 @@
 import { acknowledgeSubscription } from "./acknowledge-subscription";
+import { defineWord } from "./define-word";
 import { isPurchaseTokenUsed } from "./is-purchase-token-used";
 import { sampleWord } from "./sample-word";
 import { suggestWords } from "./suggest-words";
@@ -8,6 +9,7 @@ import { verifySubscription } from "./verify-subscription";
 
 export const router = t.router({
   acknowledgeSubscription,
+  defineWord,
   isPurchaseTokenUsed,
   sampleWord,
   suggestWords,
