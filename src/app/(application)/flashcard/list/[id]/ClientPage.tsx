@@ -1,5 +1,8 @@
 "use client";
 
+import { asyncChunkArray } from "@raviqqe/hidash";
+import { shuffle } from "lodash-unified";
+import { useEffect, useState } from "react";
 import { useAsync, useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
 import {
@@ -11,15 +14,12 @@ import {
 } from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
 import { emptyName } from "@/app/utilities";
+import { type SimpleWordDefinition } from "@/domain";
 import {
   internalApiClient,
   wordListFinder,
   wordListRepository,
 } from "@/main/client";
-import { asyncChunkArray } from "@raviqqe/hidash";
-import { shuffle } from "lodash-unified";
-import { useEffect, useState } from "react";
-import { type SimpleWordDefinition } from "@/domain";
 
 interface IProps {
   params: { id: string };

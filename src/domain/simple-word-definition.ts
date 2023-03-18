@@ -1,4 +1,4 @@
-export interface SimpleWordDefinition { 
-  definition: string; 
-  partOfSpeech: string 
+export interface SimpleWordDefinition {
+  definition: string;
+  partOfSpeech: string;
 }
