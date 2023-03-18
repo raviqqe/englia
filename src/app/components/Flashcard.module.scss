@@ -4,6 +4,10 @@
   width: 24rem;
   max-width: 100%;
   perspective: 2000px;
+
+  &:hover > * {
+    transform: rotateY(180deg);
+  }
 }
 
 .card {
@@ -16,10 +20,6 @@
   border: none;
   background: transparent;
   text-align: left;
-
-  &.flipped {
-    transform: rotateY(180deg);
-  }
 }
 
 .content {

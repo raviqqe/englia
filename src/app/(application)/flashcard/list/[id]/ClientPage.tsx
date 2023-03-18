@@ -87,7 +87,6 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
             </>
           ) : (
             <>
-              <p className={styles.message}>You went through all words in this list! 🎉</p>
               <Button
                 onClick={() => {
                   if (list) {
@@ -98,6 +97,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
               >
                 Retry
               </Button>
+              <p className={styles.message}>You went through all words in this list! 🎉</p>
             </>
           )}
         </div>
