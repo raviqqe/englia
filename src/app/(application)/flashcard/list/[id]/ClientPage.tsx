@@ -10,6 +10,7 @@ import {
   BreadcrumbList,
   Button,
   Loading,
+  Message,
   Title,
 } from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
@@ -86,16 +87,19 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
               </Button>
             </>
           ) : (
-            <Button
-              onClick={() => {
-                if (list) {
-                  setWords(shuffle(list.words));
-                }
-              }}
-              theme="secondary"
-            >
-              Retry
-            </Button>
+            <>
+              <Message>You went through all words in this list!</Message>
+              <Button
+                onClick={() => {
+                  if (list) {
+                    setWords(shuffle(list.words));
+                  }
+                }}
+                theme="secondary"
+              >
+                Retry
+              </Button>
+            </>
           )}
         </div>
       </div>
