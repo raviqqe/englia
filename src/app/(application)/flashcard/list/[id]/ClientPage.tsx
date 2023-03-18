@@ -80,10 +80,10 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
             <Loading />
           ) : word && definition ? (
             <>
-              <Flashcard word={word} {...definition} />
               <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
               </Button>
+              <Flashcard word={word} {...definition} />
             </>
           ) : (
             <>
