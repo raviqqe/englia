@@ -1,9 +1,10 @@
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, type IWordList } from "@/domain";
+import {  type IWordList } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,
 } from "@/infrastructure";
+import { defer } from "@raviqqe/hidash";
 
 export class WordListLister {
   private readonly isUserSubscribed = defer(() =>
