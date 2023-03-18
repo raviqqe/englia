@@ -24,12 +24,12 @@ export class SearchHistoryLister {
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (const lists of asyncChunkSlice(
+    for await (const words of asyncChunkSlice(
       repository.list(),
       0,
       (await this.isUserSubscribed()) ? Infinity : this.limit
     )) {
-      yield lists;
+      yield words;
     }
   }
 }
