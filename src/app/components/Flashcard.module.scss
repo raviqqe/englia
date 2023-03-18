@@ -3,49 +3,94 @@
   max-width: 100%;
   perspective: 2000px;
 
-  &:hover > * {
-    transform: rotateY(180deg);
+  &:hover {
+    --animation-style: 0.2s linear forwards;
+
+    > .front {
+      animation: front var(--animation-style);
+    }
+
+    > .back {
+      animation: back var(--animation-style);
+    }
   }
 }
 
+@mixin visible { 
+        height:auto;
+        min-height: 16rem;
+        padding: var(--page-padding);
+}
+
+@mixin hidden { 
+        height:0;
+        min-height: 0;
+        padding: 0;
+}
+
 .card {
+  @include visible;
+
   box-sizing: border-box;
-  padding: var(--page-padding);
-  box-shadow: var(--box-shadow);
   border-radius: 1rem;
-  overflow: hidden;
+  box-shadow: var(--box-shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   backface-visibility: hidden;
   transform-style: preserve-3d;
-  --duration: 0.2s;
 
   &.front {
     background: var(--primary-color);
     color: var(--inverted-text-color);
-    transition: transform 0.2s;
+    
+    @keyframes front {
+      0% {
+        @include visible;
+      }
+
+      49.9% {
+        @include visible;
+      }
+
+      50% {
+        @include hidden;
+      }
+
+      100% {
+        @include hidden;
+
+        transform: rotateY(180deg);
+      }
+    }
   }
 
   &.back {
     background: var(--card-background-color);
     border: var(--border);
-    display:none;
+    height:0;
+    padding: 0;
     transform: rotateY(180deg);
-    animation-duration: var(--duration);
-    animation-name: back;
     
     @keyframes back {
       0% {
-        display:none;
-        transform: rotateY(180deg);
+        @include hidden;
       }
+
+      49.9% {
+        @include hidden;
+      }
+
       50% {
-        display:flex;
+        @include visible;
       }
+
       100% {
-        display:flex;
+        @include visible;
+
+        transform: rotateY(0deg);
       }
     }
   }
