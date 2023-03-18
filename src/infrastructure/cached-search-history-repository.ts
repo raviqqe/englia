@@ -1,3 +1,4 @@
+import { asyncFilter } from "@raviqqe/hidash";
 import { type ISearchHistoryRepository } from "./search-history-repository";
 import { type ISavedWord } from "@/domain/saved-word";
 
@@ -6,12 +7,8 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
 
   constructor(private readonly repository: ISearchHistoryRepository) {}
 
-  public async *list(): AsyncIterable<ISavedWord[]> {
-    for await (const words of this.listRaw()) {
-      if (words.length) {
-        yield words;
-      }
-    }
+  public list(): AsyncIterable<ISavedWord[]> {
+    return asyncFilter(this.listRaw(), (words) => !!words.length);
   }
 
   public async create(word: string): Promise<void> {
