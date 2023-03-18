@@ -1,5 +1,6 @@
+import { asyncChunkSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, type IWordList } from "@/domain";
+import { type IWordList } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,
@@ -22,12 +23,11 @@ export class WordListLister {
       throw new Error("User is not signed in.");
     }
 
-    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
-
-    for await (let lists of this.wordListRepository.list()) {
-      lists = lists.slice(0, limit);
-      limit -= lists.length;
-
+    for await (const lists of asyncChunkSlice(
+      this.wordListRepository.list(),
+      0,
+      (await this.isUserSubscribed()) ? Infinity : this.limit
+    )) {
       yield lists;
     }
   }

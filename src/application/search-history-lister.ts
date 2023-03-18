@@ -1,5 +1,6 @@
+import { asyncChunkSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { type ISavedWord, defer } from "@/domain";
+import { type ISavedWord } from "@/domain";
 import {
   type IAuthenticationController,
   type ISearchHistoryRepository,
@@ -19,17 +20,16 @@ export class SearchHistoryLister {
   ) {}
 
   public async *list(): AsyncIterable<ISavedWord[]> {
-    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
-
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (let words of repository.list()) {
-      words = words.slice(0, limit);
-      limit -= words.length;
-
-      yield words;
+    for await (const lists of asyncChunkSlice(
+      repository.list(),
+      0,
+      (await this.isUserSubscribed()) ? Infinity : this.limit
+    )) {
+      yield lists;
     }
   }
 }

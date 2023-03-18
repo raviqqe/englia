@@ -6,6 +6,7 @@
     "domutils",
     "firestore",
     "gtag",
+    "hidash",
     "infini",
     "localforage",
     "luxon",

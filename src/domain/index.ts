@@ -7,6 +7,5 @@ export * from "./sanitization";
 export * from "./saved-word";
 export * from "./tokenization";
 export * from "./user";
-export * from "./utilities";
 export * from "./word-definition";
 export * from "./word-list";
