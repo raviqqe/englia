@@ -1,6 +1,4 @@
 .container {
-  position: relative;
-  height: 16rem;
   width: 24rem;
   max-width: 100%;
   perspective: 2000px;
@@ -19,12 +17,7 @@
 }
 
 .content {
-  position: absolute;
-  height: 100%;
-  width: 100%;
   box-sizing: border-box;
-  top: 0;
-  left: 0;
   padding: var(--page-padding);
   box-shadow: var(--box-shadow);
   border-radius: 1rem;
