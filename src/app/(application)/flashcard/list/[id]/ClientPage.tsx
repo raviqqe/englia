@@ -26,7 +26,7 @@ interface IProps {
 }
 
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
-  const { value: list, loading: loadingAllWords } = useAsync(
+  const { value: list, loading: loadingList } = useAsync(
     async () => ({
       ...(await wordListFinder.find(id)),
       // TODO Use a use case class?
@@ -34,14 +34,12 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
     }),
     []
   );
-  const [words, setWords] = useState<string[]>([]);
+  const [[word, ...restWords], setWords] = useState<string[]>([]);
   const [definitions, setDefinitions] = useState<
     Record<string, SimpleWordDefinition>
   >({});
   const { value: definition, loading: loadingDefinition } =
     useAsyncRetry(async () => {
-      const word = words[0];
-
       if (!word) {
         return null;
       } else if (definitions[word]) {
@@ -53,8 +51,8 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       setDefinitions((definitions) => ({ ...definitions, [word]: definition }));
 
       return definition;
-    }, [words[0]]);
-  const loading = loadingAllWords || loadingDefinition;
+    }, [word]);
+  const loading = loadingList || loadingDefinition;
 
   useEffect(() => {
     if (list) {
@@ -80,13 +78,10 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
         <div className={styles.flashcard}>
           {loading ? (
             <Loading />
-          ) : words[0] && definition ? (
+          ) : word && definition ? (
             <>
-              <Flashcard word={words[0]} {...definition} />
-              <Button
-                onClick={() => setWords(words.slice(1))}
-                theme="secondary"
-              >
+              <Flashcard word={word} {...definition} />
+              <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
               </Button>
             </>
