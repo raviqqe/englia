@@ -97,7 +97,9 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
               >
                 Retry
               </Button>
-              <p className={styles.message}>You went through all words in this list! 🎉</p>
+              <p className={styles.message}>
+                You went through all words in this list! 🎉
+              </p>
             </>
           )}
         </div>
