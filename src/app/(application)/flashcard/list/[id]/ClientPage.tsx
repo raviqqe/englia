@@ -16,27 +16,51 @@ import {
   wordListFinder,
   wordListRepository,
 } from "@/main/client";
+import { asyncChunkArray } from "@raviqqe/hidash";
+import { shuffle } from "lodash-unified";
+import { useEffect, useState } from "react";
+import { type SimpleWordDefinition } from "@/domain";
 
 interface IProps {
   params: { id: string };
 }
 
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
-  const { value: list } = useAsync(async () => wordListFinder.find(id), []);
-  // TODO Add a use case class of word sampling.
-  const {
-    value: definition,
-    retry,
-    loading,
-  } = useAsyncRetry(async () => {
-    if (!list) {
-      return null;
+  const { value: list, loading: loadingAllWords } = useAsync(
+    async () => ({
+      ...(await wordListFinder.find(id)),
+      // TODO Use a use case class?
+      words: await asyncChunkArray(wordListRepository.listWords(id)),
+    }),
+    []
+  );
+  const [words, setWords] = useState<string[]>([]);
+  const [definitions, setDefinitions] = useState<
+    Record<string, SimpleWordDefinition>
+  >({});
+  const { value: definition, loading: loadingDefinition } =
+    useAsyncRetry(async () => {
+      const word = words[0];
+
+      if (!word) {
+        return null;
+      } else if (definitions[word]) {
+        return definitions[word];
+      }
+
+      const definition = await internalApiClient.defineWord(word);
+
+      setDefinitions((definitions) => ({ ...definitions, [word]: definition }));
+
+      return definition;
+    }, [words[0]]);
+  const loading = loadingAllWords || loadingDefinition;
+
+  useEffect(() => {
+    if (list) {
+      setWords(shuffle(list.words));
     }
-
-    const word = await wordListRepository.sampleWord(id);
-
-    return { word, ...(await internalApiClient.defineWord(word)) };
-  }, [list, id]);
+  }, [list]);
 
   return (
     <main className={styles.container}>
@@ -54,15 +78,29 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       </Title>
       <div className={styles.content}>
         <div className={styles.flashcard}>
-          {definition && !loading ? (
+          {loading ? (
+            <Loading />
+          ) : words[0] && definition ? (
             <>
-              <Flashcard {...definition} />
-              <Button onClick={retry} theme="secondary">
+              <Flashcard word={words[0]} {...definition} />
+              <Button
+                onClick={() => setWords(words.slice(1))}
+                theme="secondary"
+              >
                 Next
               </Button>
             </>
           ) : (
-            <Loading />
+            <Button
+              onClick={() => {
+                if (list) {
+                  setWords(shuffle(list.words));
+                }
+              }}
+              theme="secondary"
+            >
+              Retry
+            </Button>
           )}
         </div>
       </div>
