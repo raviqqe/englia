@@ -4,22 +4,18 @@
   width: 24rem;
   max-width: 100%;
   perspective: 2000px;
+
+  &:hover > * {
+    transform: rotateY(180deg);
+  }
 }
 
 .card {
   position: absolute;
   height: 100%;
   width: 100%;
-  padding: 0;
   transition: transform 0.2s;
   transform-style: preserve-3d;
-  border: none;
-  background: transparent;
-  text-align: left;
-
-  &.flipped {
-    transform: rotateY(180deg);
-  }
 }
 
 .content {

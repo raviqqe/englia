@@ -9,3 +9,4 @@ export * from "./tokenization";
 export * from "./user";
 export * from "./word-definition";
 export * from "./word-list";
+export * from "./simple-word-definition";
