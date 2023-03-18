@@ -10,7 +10,6 @@ import {
   BreadcrumbList,
   Button,
   Loading,
-  Message,
   Title,
 } from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
@@ -88,7 +87,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
             </>
           ) : (
             <>
-              <Message>You went through all words in this list!</Message>
+              <p className={styles.message}>You went through all words in this list! 🎉</p>
               <Button
                 onClick={() => {
                   if (list) {
