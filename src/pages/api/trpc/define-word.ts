@@ -2,12 +2,13 @@ import { z } from "zod";
 import { loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
 import { wordSearcher } from "@/main/server";
+import { SimpleWordDefinition } from "@/domain";
 
 export const defineWord = t.procedure
   .use(loggingMiddleware)
   .input(z.string())
   .output(z.object({ definition: z.string(), partOfSpeech: z.string() }))
-  .query(async ({ input: word }) => {
+  .query(async ({ input: word }): Promise<SimpleWordDefinition> => {
     // TODO Move this logic into a use case class.
     const definition = await wordSearcher.search(word);
 

@@ -5,6 +5,7 @@ import {
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
 import type { Router } from "@/pages/api/trpc/router";
+import { SimpleWordDefinition } from "@/domain";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;
@@ -50,7 +51,7 @@ export class InternalApiClient {
 
   public async defineWord(
     input: string
-  ): Promise<{ partOfSpeech: string; definition: string }> {
+  ): Promise<SimpleWordDefinition> {
     return this.trpcClient.defineWord.query(input);
   }
 }
