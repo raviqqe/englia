@@ -9,14 +9,6 @@
 }
 
 .card {
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  transition: transform 0.2s;
-  transform-style: preserve-3d;
-}
-
-.content {
   box-sizing: border-box;
   padding: var(--page-padding);
   box-shadow: var(--box-shadow);
@@ -27,16 +19,35 @@
   align-items: center;
   justify-content: center;
   backface-visibility: hidden;
+  transform-style: preserve-3d;
+  --duration: 0.2s;
 
   &.front {
     background: var(--primary-color);
     color: var(--inverted-text-color);
+    transition: transform 0.2s;
   }
 
   &.back {
     background: var(--card-background-color);
     border: var(--border);
+    display:none;
     transform: rotateY(180deg);
+    animation-duration: var(--duration);
+    animation-name: back;
+    
+    @keyframes back {
+      0% {
+        display:none;
+        transform: rotateY(180deg);
+      }
+      50% {
+        display:flex;
+      }
+      100% {
+        display:flex;
+      }
+    }
   }
 }
 
@@ -49,7 +60,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  max-height: 100%;
 }
 
 .partOfSpeech {
