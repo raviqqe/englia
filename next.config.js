@@ -1,6 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs";
+import withPwa from "@ducanh2912/next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
-import withWorkbox from "next-with-workbox";
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
@@ -46,7 +46,14 @@ const headers = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: { appDir: true },
+  experimental: {
+    appDir: true,
+    // https://github.com/vercel/next.js/issues/42641
+    outputFileTracingIgnores: [
+      "node_modules/@swc/core-linux-x64-gnu",
+      "node_modules/@swc/core-linux-x64-musl",
+    ],
+  },
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: async () => {
@@ -68,10 +75,10 @@ const nextConfig = {
   }),
 };
 
-export default withWorkbox(
-  withSentryConfig(
-    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig),
-    { silent: true },
-    { hideSourceMaps: true }
-  )
+export default withSentryConfig(
+  withPwa({ dest: "public" })(
+    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)
+  ),
+  { silent: true },
+  { hideSourceMaps: true }
 );
