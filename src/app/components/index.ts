@@ -28,4 +28,5 @@ export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
 export * from "./WiktionaryNotice";
+export * from "./WordNotFoundMessage";
 export * from "./WordPillSet";
