@@ -66,9 +66,6 @@ const nextConfig = {
       topLevelAwait: true,
     },
   }),
-  workbox: {
-    swSrc: "worker.js",
-  },
 };
 
 export default withWorkbox(
