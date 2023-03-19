@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  overflow: scroll;
+  overflow: auto;
   padding: var(--page-padding);
   background: var(--card-background-color);
   border-radius: 1rem;
