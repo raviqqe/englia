@@ -10,7 +10,7 @@ interface IProps {
   actionable?: boolean;
 }
 
-export const WordDefinition = async ({
+export const WordDefinition = ({
   className,
   definition,
   actionable,
@@ -24,6 +24,6 @@ export const WordDefinition = async ({
         key={index}
       />
     ))}
-    <SaveSearchHistory word={definition.etymologies[0].word} />
+    {definition.etymologies[0] && <SaveSearchHistory word={definition.etymologies[0].word} />}
   </div>
-){ };
+);
