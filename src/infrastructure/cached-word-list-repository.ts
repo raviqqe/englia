@@ -61,10 +61,6 @@ export class CachedWordListRepository implements IWordListRepository {
     return asyncFilter(this.listRawWords(id), (words) => !!words.length);
   }
 
-  public async sampleWord(id: string): Promise<string> {
-    return this.repository.sampleWord(id);
-  }
-
   public async countWords(id: string): Promise<number> {
     return this.repository.countWords(id);
   }
