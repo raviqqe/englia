@@ -1,36 +1,18 @@
 .container {
+  position: relative;
   width: 24rem;
   max-width: 100%;
   perspective: 2000px;
 
-  &:hover {
-    --animation-style: 0.2s linear forwards;
-
-    > .front {
-      animation: front var(--animation-style);
-    }
-
-    > .back {
-      animation: back var(--animation-style);
-    }
+  &:hover > * {
+    transform: rotateY(180deg);
   }
 }
 
-@mixin visible { 
-  height:auto;
+.card {
+  width: 100%;
   min-height: 16rem;
   padding: var(--page-padding);
-}
-
-@mixin hidden { 
-  height:0;
-  min-height: 0;
-  padding: 0;
-}
-
-.card {
-  @include visible;
-
   box-sizing: border-box;
   border-radius: 1rem;
   box-shadow: var(--box-shadow);
@@ -40,59 +22,22 @@
   justify-content: center;
   overflow: hidden;
   backface-visibility: hidden;
+  transition: all 0.2s;
   transform-style: preserve-3d;
 
   &.front {
+    position: absolute;
+    top: 0;
+    left: 0;
     background: var(--primary-color);
     color: var(--inverted-text-color);
-    
-    @keyframes front {
-      0% {
-        @include visible;
-      }
-
-      49.9% {
-        @include visible;
-      }
-
-      50% {
-        @include hidden;
-      }
-
-      100% {
-        @include hidden;
-
-        transform: rotateY(180deg);
-      }
-    }
   }
 
+  // We assume that back sides are always larger than front ones.
   &.back {
     background: var(--card-background-color);
     border: var(--border);
-    height:0;
-    padding: 0;
     transform: rotateY(180deg);
-    
-    @keyframes back {
-      0% {
-        @include hidden;
-      }
-
-      49.9% {
-        @include hidden;
-      }
-
-      50% {
-        @include visible;
-      }
-
-      100% {
-        @include visible;
-
-        transform: rotateY(0deg);
-      }
-    }
   }
 }
 
