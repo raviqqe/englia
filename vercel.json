@@ -1,7 +1,0 @@
-{
-  "functions": {
-    "**/*": {
-      "excludeFiles": "node_modules/@swc"
-    }
-  }
-}
