@@ -1,3 +1,4 @@
+import { asyncFilter } from "@raviqqe/hidash";
 import { sortBy } from "lodash-unified";
 import { type IWordListRepository } from "./word-list-repository";
 import {
@@ -12,27 +13,8 @@ export class CachedWordListRepository implements IWordListRepository {
 
   constructor(private readonly repository: IWordListRepository) {}
 
-  public async *list(): AsyncIterable<IWordList[]> {
-    const lists = sortBy(Object.values(this.lists), "time").reverse();
-
-    if (lists.length) {
-      yield lists;
-    }
-
-    for await (let lists of this.repository.list()) {
-      lists = lists.filter(({ id }) => !this.lists[id]);
-
-      if (!lists.length) {
-        continue;
-      }
-
-      this.lists = {
-        ...this.lists,
-        ...Object.fromEntries(lists.map((list) => [list.id, list])),
-      };
-
-      yield lists;
-    }
+  public list(): AsyncIterable<IWordList[]> {
+    return asyncFilter(this.listRaw(), (lists) => !!lists.length);
   }
 
   public async count(): Promise<number> {
@@ -75,26 +57,8 @@ export class CachedWordListRepository implements IWordListRepository {
     delete this.lists[id];
   }
 
-  public async *listWords(id: string): AsyncIterable<string[]> {
-    const words = [...(this.words[id] ?? [])].sort();
-
-    if (words.length) {
-      yield words;
-    }
-
-    for await (let words of this.repository.listWords(id)) {
-      words = words.filter((word) => !this.words[id]?.has(word));
-
-      if (!words.length) {
-        continue;
-      }
-
-      for (const word of words) {
-        (this.words[id] ??= new Set()).add(word);
-      }
-
-      yield words;
-    }
+  public listWords(id: string): AsyncIterable<string[]> {
+    return asyncFilter(this.listRawWords(id), (words) => !!words.length);
   }
 
   public async sampleWord(id: string): Promise<string> {
@@ -115,5 +79,38 @@ export class CachedWordListRepository implements IWordListRepository {
     await this.repository.deleteWord(id, word);
 
     (this.words[id] ??= new Set()).delete(word);
+  }
+
+  private async *listRaw(): AsyncIterable<IWordList[]> {
+    const lists = sortBy(Object.values(this.lists), "time").reverse();
+
+    yield lists;
+
+    for await (let lists of this.repository.list()) {
+      lists = lists.filter(({ id }) => !this.lists[id]);
+
+      this.lists = {
+        ...this.lists,
+        ...Object.fromEntries(lists.map((list) => [list.id, list])),
+      };
+
+      yield lists;
+    }
+  }
+
+  private async *listRawWords(id: string): AsyncIterable<string[]> {
+    const words = [...(this.words[id] ?? [])].sort();
+
+    yield words;
+
+    for await (let words of this.repository.listWords(id)) {
+      words = words.filter((word) => !this.words[id]?.has(word));
+
+      for (const word of words) {
+        (this.words[id] ??= new Set()).add(word);
+      }
+
+      yield words;
+    }
   }
 }

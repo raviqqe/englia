@@ -1,3 +1,4 @@
+import { sleep } from "@raviqqe/hidash";
 import { FirebaseError } from "firebase/app";
 import {
   type Auth,
@@ -12,7 +13,6 @@ import {
   AuthenticationProvider,
   type IAuthenticationController,
 } from "../authentication-controller";
-import { sleep } from "@/domain";
 
 const statusCheckDelay = 10;
 
