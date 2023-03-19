@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "sideEffects": [
-    "src/main/*"
-  ],
   "scripts": {
     "dev": "next dev",
     "build": "npm run build:next && npm run lint && NODE_ENV=testing npm run test",
