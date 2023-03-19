@@ -1,5 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import withBundleAnalyzer from "@next/bundle-analyzer";
+import withWorkbox from "next-with-workbox";
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
@@ -67,8 +68,10 @@ const nextConfig = {
   }),
 };
 
-export default withSentryConfig(
-  withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig),
-  { silent: true },
-  { hideSourceMaps: true }
+export default withWorkbox(
+  withSentryConfig(
+    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig),
+    { silent: true },
+    { hideSourceMaps: true }
+  )
 );
