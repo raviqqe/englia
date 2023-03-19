@@ -4,7 +4,6 @@ import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
-import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -33,7 +32,6 @@ export default ({ children }: IProps): JSX.Element => (
       <script async src="/gtag.js"></script>
     </head>
     <body className={font.className}>{children}</body>
-    <ServiceWorker />
     <FunctionWarmer />
     <Axe />
   </html>
