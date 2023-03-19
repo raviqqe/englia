@@ -24,6 +24,8 @@ export const WordDefinition = ({
         key={index}
       />
     ))}
-    {definition.etymologies[0] && <SaveSearchHistory word={definition.etymologies[0].word} />}
+    {definition.etymologies[0] && (
+      <SaveSearchHistory word={definition.etymologies[0].word} />
+    )}
   </div>
 );

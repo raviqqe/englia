@@ -1,7 +1,11 @@
-import { type ReactNode, Suspense } from "react";
+import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type IProps as IPageProps } from "./page";
-import { Footer, Loading, WiktionaryNotice } from "@/app/components";
+import {
+  Footer,
+  WiktionaryNotice,
+  WordNotFoundMessage,
+} from "@/app/components";
 import { ReferenceList, WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
@@ -17,11 +21,11 @@ export default async ({ params: { word }, children }: IProps): JSX.Element => {
   return (
     <>
       <div className={styles.definition}>
-        <Suspense fallback={<Loading />}>
-          {/* @ts-expect-error server component */}
+        {definition ? (
           <WordDefinition actionable definition={definition} />
-          {children}
-        </Suspense>
+        ) : (
+          <WordNotFoundMessage />
+        )}
       </div>
       <aside className={styles.sideBar}>
         {/* @ts-expect-error server component */}
@@ -30,6 +34,7 @@ export default async ({ params: { word }, children }: IProps): JSX.Element => {
           <WiktionaryNotice />
         </Footer>
       </aside>
+      {children}
     </>
   );
 };
