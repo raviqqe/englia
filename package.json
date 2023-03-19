@@ -50,6 +50,7 @@
     "next": "^13.2.3",
     "next-plausible": "^3.7.2",
     "next-sitemap": "^4.0.5",
+    "next-with-workbox": "^3.0.5",
     "noop-tag": "^2.0.0",
     "react": "^18.2.0",
     "react-device-detect": "^2.2.3",
