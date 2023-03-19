@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/app/**/*": {
+      "excludeFiles": "node_modules/@swc"
+    }
+  }
+}
