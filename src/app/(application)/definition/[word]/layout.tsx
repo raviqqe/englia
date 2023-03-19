@@ -14,7 +14,7 @@ interface IProps extends IPageProps {
   children: ReactNode;
 }
 
-export default async ({ params: { word }, children }: IProps): JSX.Element => {
+export default async ({ params: { word }, children }: IProps): Promise<JSX.Element> => {
   word = decodeWordSlug(word, "");
   const definition = await wordSearcher.search(word);
 
