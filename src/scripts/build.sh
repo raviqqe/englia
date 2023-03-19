@@ -8,7 +8,3 @@ npm run build:suggestion-index
 
 npx next build "$@"
 npx next-sitemap
-
-if [ -n "$CI" ]; then
-  rm -rf node_modules/@swc
-fi
