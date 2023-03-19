@@ -1,10 +1,10 @@
 import { type Metadata } from "next";
 import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
-import { GoogleAnalytics } from "nextjs-google-analytics";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -29,11 +29,6 @@ export default ({ children }: IProps): JSX.Element => (
     <FunctionWarmer />
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
-    <GoogleAnalytics
-      defaultConsent="denied"
-      gaMeasurementId={configuration.googleAnalytics.measurementId}
-      strategy="worker"
-      trackPageViews
-    />
+    <GoogleAnalytics />
   </html>
 );
