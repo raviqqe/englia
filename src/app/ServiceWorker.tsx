@@ -5,7 +5,10 @@ import { Workbox } from "workbox-window";
 
 export const ServiceWorker = (): null => {
   useAsync(async () => {
-    if (window.location.hostname === "localhost") {
+    if (
+      !("serviceWorker" in window.navigator) ||
+      window.location.hostname === "localhost"
+    ) {
       return;
     }
 
