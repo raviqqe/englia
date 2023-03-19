@@ -17,13 +17,16 @@ interface IProps {
 
 export default async ({ params: { word } }: IProps): Promise<JSX.Element> => {
   word = decodeWordSlug(word, defaultWord);
-  const definition = await wordSearcher.search(word)
+  const definition = await wordSearcher.search(word);
 
   return (
     <div className={styles.container}>
       <div className={styles.definition}>
-        {definition ? 
-          <WordDefinition definition={definition} />: <WordNotFoundMessage word={word}  />}
+        {definition ? (
+          <WordDefinition definition={definition} />
+        ) : (
+          <WordNotFoundMessage word={word} />
+        )}
       </div>
       <div className={styles.linkContainer}>
         <Link href={buildDefinitionUrl(word)}>View in App</Link>
