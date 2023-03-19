@@ -4,6 +4,7 @@ import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -23,16 +24,11 @@ interface IProps {
 
 export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
-    <head>
-      <PlausibleProvider domain={configuration.domain} />
-      <script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${configuration.googleAnalytics.measurementId}`}
-      ></script>
-      <script async src="/gtag.js"></script>
-    </head>
+    <head />
     <body className={font.className}>{children}</body>
     <FunctionWarmer />
     <Axe />
+    <PlausibleProvider domain={configuration.domain} />
+    <GoogleAnalytics />
   </html>
 );
