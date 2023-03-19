@@ -9,7 +9,7 @@
   align-items: start;
   gap: 1rem;
   padding: 1rem;
-  overflow: scroll;
+  overflow: auto;
 
   @media (pointer: coarse) {
     grid-template:
