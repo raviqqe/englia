@@ -17,15 +17,15 @@
 }
 
 @mixin visible { 
-        height:auto;
-        min-height: 16rem;
-        padding: var(--page-padding);
+  height:auto;
+  min-height: 16rem;
+  padding: var(--page-padding);
 }
 
 @mixin hidden { 
-        height:0;
-        min-height: 0;
-        padding: 0;
+  height:0;
+  min-height: 0;
+  padding: 0;
 }
 
 .card {
