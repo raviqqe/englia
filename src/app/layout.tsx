@@ -1,6 +1,7 @@
 import { type Metadata } from "next";
 import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
+import { GoogleAnalytics } from "nextjs-google-analytics";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
@@ -23,11 +24,16 @@ interface IProps {
 
 export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
-    <head>
-      <PlausibleProvider domain={configuration.domain} />
-    </head>
+    <head />
     <body className={font.className}>{children}</body>
     <FunctionWarmer />
     <Axe />
+    <PlausibleProvider domain={configuration.domain} />
+    <GoogleAnalytics
+      defaultConsent="denied"
+      gaMeasurementId={configuration.googleAnalytics.measurementId}
+      strategy="worker"
+      trackPageViews
+    />
   </html>
 );
