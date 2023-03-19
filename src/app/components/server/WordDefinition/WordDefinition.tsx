@@ -14,7 +14,7 @@ export const WordDefinition = ({
   className,
   definition,
   actionable,
-}: IProps): Promise<JSX.Element> => (
+}: IProps): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     {definition.etymologies.map((etymology, index) => (
       <Etymology

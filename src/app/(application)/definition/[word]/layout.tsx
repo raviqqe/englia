@@ -14,7 +14,10 @@ interface IProps extends IPageProps {
   children: ReactNode;
 }
 
-export default async ({ params: { word }, children }: IProps): Promise<JSX.Element> => {
+export default async ({
+  params: { word },
+  children,
+}: IProps): Promise<JSX.Element> => {
   word = decodeWordSlug(word, "");
   const definition = await wordSearcher.search(word);
 
@@ -24,7 +27,7 @@ export default async ({ params: { word }, children }: IProps): Promise<JSX.Eleme
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
-          <WordNotFoundMessage />
+          <WordNotFoundMessage word={word} />
         )}
       </div>
       <aside className={styles.sideBar}>
