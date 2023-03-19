@@ -1,5 +1,6 @@
+import { defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, sanitizeName } from "@/domain";
+import { sanitizeName } from "@/domain";
 import {
   type IAuthenticationController,
   type IWordListRepository,

@@ -1,3 +1,4 @@
+import { isAlphabetic } from "@raviqqe/hidash";
 import {
   choice,
   many,
@@ -8,7 +9,6 @@ import {
   parseString,
   token,
 } from "@raviqqe/parsdown";
-import { isAlphabetic } from "./utilities";
 
 interface IToken {
   value: string;

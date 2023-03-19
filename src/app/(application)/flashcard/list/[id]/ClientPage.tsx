@@ -1,5 +1,8 @@
 "use client";
 
+import { asyncChunkArray } from "@raviqqe/hidash";
+import { shuffle } from "lodash-unified";
+import { useEffect, useState } from "react";
 import { useAsync, useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
 import {
@@ -11,6 +14,7 @@ import {
 } from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
 import { emptyName } from "@/app/utilities";
+import { type SimpleWordDefinition } from "@/domain";
 import {
   internalApiClient,
   wordListFinder,
@@ -22,21 +26,39 @@ interface IProps {
 }
 
 export const Page = ({ params: { id } }: IProps): JSX.Element => {
-  const { value: list } = useAsync(async () => wordListFinder.find(id), []);
-  // TODO Add a use case class of word sampling.
-  const {
-    value: definition,
-    retry,
-    loading,
-  } = useAsyncRetry(async () => {
-    if (!list) {
-      return null;
+  const { value: list, loading: loadingList } = useAsync(
+    async () => ({
+      ...(await wordListFinder.find(id)),
+      // TODO Use a use case class?
+      words: await asyncChunkArray(wordListRepository.listWords(id)),
+    }),
+    []
+  );
+  const [[word, ...restWords], setWords] = useState<string[]>([]);
+  const [definitions, setDefinitions] = useState<
+    Record<string, SimpleWordDefinition>
+  >({});
+  const { value: definition, loading: loadingDefinition } =
+    useAsyncRetry(async () => {
+      if (!word) {
+        return null;
+      } else if (definitions[word]) {
+        return definitions[word];
+      }
+
+      const definition = await internalApiClient.defineWord(word);
+
+      setDefinitions((definitions) => ({ ...definitions, [word]: definition }));
+
+      return definition;
+    }, [word]);
+  const loading = loadingList || loadingDefinition;
+
+  useEffect(() => {
+    if (list) {
+      setWords(shuffle(list.words));
     }
-
-    const word = await wordListRepository.sampleWord(id);
-
-    return { word, ...(await internalApiClient.defineWord(word)) };
-  }, [list, id]);
+  }, [list]);
 
   return (
     <main className={styles.container}>
@@ -54,15 +76,31 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
       </Title>
       <div className={styles.content}>
         <div className={styles.flashcard}>
-          {definition && !loading ? (
+          {loading ? (
+            <Loading />
+          ) : word && definition ? (
             <>
-              <Flashcard {...definition} />
-              <Button onClick={retry} theme="secondary">
+              <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
               </Button>
+              <Flashcard word={word} {...definition} />
             </>
           ) : (
-            <Loading />
+            <>
+              <Button
+                onClick={() => {
+                  if (list) {
+                    setWords(shuffle(list.words));
+                  }
+                }}
+                theme="secondary"
+              >
+                Retry
+              </Button>
+              <p className={styles.message}>
+                You went through all words in this list! 🎉
+              </p>
+            </>
           )}
         </div>
       </div>
