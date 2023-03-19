@@ -12,6 +12,5 @@ export const wordListRepository: Mocked<IWordListRepository> = {
   find: vi.fn(async (_: string) => null),
   list: vi.fn(async function* () {}),
   listWords: vi.fn(async function* (_: string) {}),
-  sampleWord: vi.fn(async (_: string) => "apple"),
   update: vi.fn(async (_id: string, _update: Partial<IWordListUpdate>) => {}),
 };
