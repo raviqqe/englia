@@ -4,8 +4,14 @@
   max-width: 100%;
   perspective: 2000px;
 
-  &:hover > * {
-    transform: rotateY(180deg);
+  &:hover {
+    > .front {
+      transform: rotateY(180deg);
+    }
+
+    > .back {
+      transform: rotateY(360deg);
+    }
   }
 }
 
