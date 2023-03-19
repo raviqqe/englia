@@ -1,5 +1,5 @@
 import { withSentryConfig } from "@sentry/nextjs";
-import withPwa from "next-pwa";
+import withPwa from "@ducanh2912/next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 const contentSecurityPolicy = `
