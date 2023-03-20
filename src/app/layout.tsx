@@ -5,8 +5,8 @@ import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
 import { GoogleAnalytics } from "./GoogleAnalytics";
-import configuration from "@/configuration.json";
 import { ServiceWorker } from "./ServiceWorker";
+import configuration from "@/configuration.json";
 import "./global.scss";
 
 export const metadata: Metadata = {
