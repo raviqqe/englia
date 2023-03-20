@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
+import { type ReactNode } from "react";
 import { Layout } from "./ClientLayout";
 import { createTitle } from "@/app/utilities";
-import { ReactNode } from "react";
 
 export const dynamic = "force-static";
 

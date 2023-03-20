@@ -2,7 +2,8 @@
 
 import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
-import { ReactNode, Suspense, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./layout.module.scss";
 import {
@@ -14,7 +15,6 @@ import {
 } from "@/app/components";
 import { emptyName } from "@/app/utilities";
 import { wordListFinder, wordListRepository } from "@/main/client";
-import { useRouter } from "next/navigation";
 
 interface IProps {
   params: { id: string };
@@ -43,7 +43,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
     if (word) {
       router.push(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
     }
-  }, [word, router]);
+  }, [router, id, word]);
 
   return (
     <main className={styles.container}>

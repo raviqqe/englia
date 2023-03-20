@@ -32,9 +32,9 @@ export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
 
   return (
     <Flashcard
-      word={word}
       definition={partOfSpeechDefinition.description}
       partOfSpeech={partOfSpeech.partOfSpeech}
+      word={word}
     />
   );
 };
