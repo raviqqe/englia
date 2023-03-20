@@ -1,20 +1,10 @@
 "use client";
 
-import { asyncChunkArray } from "@raviqqe/hidash";
-import { shuffle } from "lodash-unified";
-import { useRouter } from "next/navigation";
-import { type ReactNode, Suspense, useEffect } from "react";
-import { useAsync, useSessionStorage } from "react-use";
+import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  Button,
-  Loading,
-  Title,
-} from "@/app/components";
+import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 import { emptyName } from "@/app/utilities";
-import { wordListFinder, wordListRepository } from "@/main/client";
+import { useWordList } from "./hooks/word-list";
 
 interface Props {
   params: { id: string };
@@ -22,27 +12,7 @@ interface Props {
 }
 
 export const Layout = ({ params: { id }, children }: Props): JSX.Element => {
-  const router = useRouter();
-  const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
-  const { value: allWords, loading } = useAsync(
-    () => asyncChunkArray(wordListRepository.listWords(id)),
-    [id]
-  );
-
-  const [words, setWords] = useSessionStorage<string[]>(id, []);
-  const [word, ...restWords] = words;
-
-  useEffect(() => {
-    if (!words.length) {
-      setWords(shuffle(allWords));
-    }
-  }, [allWords]);
-
-  useEffect(() => {
-    if (word) {
-      router.push(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
-    }
-  }, [router, id, word]);
+  const { list } = useWordList();
 
   return (
     <main className={styles.container}>
@@ -59,34 +29,7 @@ export const Layout = ({ params: { id }, children }: Props): JSX.Element => {
         </BreadcrumbList>
       </Title>
       <div className={styles.content}>
-        <div className={styles.flashcard}>
-          {loading ? (
-            <Loading />
-          ) : word ? (
-            <>
-              <Button onClick={() => setWords(restWords)} theme="secondary">
-                Next
-              </Button>
-              <Suspense fallback={<Loading />}>{children}</Suspense>
-            </>
-          ) : (
-            <>
-              <Button
-                onClick={() => {
-                  if (list) {
-                    setWords(shuffle(allWords));
-                  }
-                }}
-                theme="secondary"
-              >
-                Retry
-              </Button>
-              <p className={styles.message}>
-                You went through all words in this list! 🎉
-              </p>
-            </>
-          )}
-        </div>
+        <div className={styles.flashcard}>{children}</div>
       </div>
     </main>
   );

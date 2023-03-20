@@ -1,5 +1,6 @@
 import { Flashcard } from "@/app/components";
 import { wordSearcher } from "@/main/server";
+import { NextButton } from "./NextButton";
 
 interface Props {
   params: { word: string };
@@ -31,10 +32,13 @@ export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   }
 
   return (
-    <Flashcard
-      definition={partOfSpeechDefinition.description}
-      partOfSpeech={partOfSpeech.partOfSpeech}
-      word={word}
-    />
+    <>
+      <NextButton />
+      <Flashcard
+        definition={partOfSpeechDefinition.description}
+        partOfSpeech={partOfSpeech.partOfSpeech}
+        word={word}
+      />
+    </>
   );
 };

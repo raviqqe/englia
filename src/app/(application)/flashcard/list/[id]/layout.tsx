@@ -2,6 +2,7 @@ import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { Layout } from "./ClientLayout";
 import { createTitle } from "@/app/utilities";
+import { WordListProvider } from "./hooks/word-list";
 
 export const dynamic = "force-static";
 
@@ -12,4 +13,8 @@ interface Props {
   children: ReactNode;
 }
 
-export default (props: Props): JSX.Element => <Layout {...props} />;
+export default (props: Props): JSX.Element => (
+  <WordListProvider id={props.params.id}>
+    <Layout {...props} />
+  </WordListProvider>
+);
