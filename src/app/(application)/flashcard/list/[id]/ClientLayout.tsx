@@ -3,8 +3,8 @@
 import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation";
-import { type ReactNode, Suspense, useEffect, useState } from "react";
-import { useAsync } from "react-use";
+import { type ReactNode, Suspense, useEffect } from "react";
+import { useAsync, useSessionStorage } from "react-use";
 import styles from "./layout.module.scss";
 import {
   Breadcrumb,
@@ -23,21 +23,20 @@ interface Props {
 
 export const Layout = ({ params: { id }, children }: Props): JSX.Element => {
   const router = useRouter();
-  const { value: list, loading } = useAsync(
-    async () => ({
-      ...(await wordListFinder.find(id)),
-      // TODO Use a use case class?
-      words: await asyncChunkArray(wordListRepository.listWords(id)),
-    }),
-    []
+  const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
+  const { value: allWords, loading } = useAsync(
+    () => asyncChunkArray(wordListRepository.listWords(id)),
+    [id]
   );
-  const [[word, ...restWords], setWords] = useState<string[]>([]);
+
+  const [words, setWords] = useSessionStorage<string[]>(id, []);
+  const [word, ...restWords] = words;
 
   useEffect(() => {
-    if (list) {
-      setWords(shuffle(list.words));
+    if (!words.length) {
+      setWords(shuffle(allWords));
     }
-  }, [list]);
+  }, [allWords]);
 
   useEffect(() => {
     if (word) {
@@ -75,7 +74,7 @@ export const Layout = ({ params: { id }, children }: Props): JSX.Element => {
               <Button
                 onClick={() => {
                   if (list) {
-                    setWords(shuffle(list.words));
+                    setWords(shuffle(allWords));
                   }
                 }}
                 theme="secondary"
