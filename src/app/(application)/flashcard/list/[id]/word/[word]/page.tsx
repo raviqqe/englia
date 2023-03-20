@@ -5,7 +5,7 @@ interface Props {
   params: { word: string };
 }
 
-export default async ({ params: { word } }: Props): JSX.Element => {
+export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   const definition = await wordSearcher.search(word);
 
   if (!definition) {
@@ -30,5 +30,11 @@ export default async ({ params: { word } }: Props): JSX.Element => {
     throw new Error("Part of speech definition not found");
   }
 
-  return <Flashcard word={word} {...definition} />;
+  return (
+    <Flashcard
+      word={word}
+      definition={partOfSpeechDefinition.description}
+      partOfSpeech={partOfSpeech.partOfSpeech}
+    />
+  );
 };
