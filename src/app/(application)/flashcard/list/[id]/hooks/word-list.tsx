@@ -2,7 +2,7 @@
 
 import { IWordList } from "@/domain";
 import { wordListFinder, wordListRepository } from "@/main/client";
-import { asyncChunkArray } from "@raviqqe/hidash";
+import { toFlatArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation";
 import { createContext, type ReactNode, useContext, useCallback } from "react";
@@ -35,7 +35,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
   const { value: allWords, loading } = useAsync(
-    () => asyncChunkArray(wordListRepository.listWords(id)),
+    () => toFlatArray(wordListRepository.listWords(id)),
     [id]
   );
 
