@@ -1,3 +1,1 @@
-self.addEventListener("fetch", () => {
-  return;
-});
+self.addEventListener("fetch", () => {});
