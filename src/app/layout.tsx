@@ -6,6 +6,7 @@ import { Axe } from "./Axe";
 import { FunctionWarmer } from "./FunctionWarmer";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 import configuration from "@/configuration.json";
+import { ServiceWorker } from "./ServiceWorker";
 import "./global.scss";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default ({ children }: IProps): JSX.Element => (
   <html lang="en">
     <head />
     <body className={font.className}>{children}</body>
+    <ServiceWorker />
     <FunctionWarmer />
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
