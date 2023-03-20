@@ -2,7 +2,7 @@
 
 import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, Suspense, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./layout.module.scss";
 import {
@@ -12,7 +12,6 @@ import {
   Loading,
   Title,
 } from "@/app/components";
-import { Flashcard } from "@/app/components/Flashcard";
 import { emptyName } from "@/app/utilities";
 import { wordListFinder, wordListRepository } from "@/main/client";
 
@@ -62,7 +61,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
               <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
               </Button>
-              {children}
+              <Suspense fallback={<Loading />}>{children}</Suspense>
             </>
           ) : (
             <>
