@@ -1,10 +1,10 @@
 "use client";
 
 import { type ReactNode } from "react";
+import { useWordList } from "./hooks/word-list";
 import styles from "./layout.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 import { emptyName } from "@/app/utilities";
-import { useWordList } from "./hooks/word-list";
 
 interface Props {
   params: { id: string };

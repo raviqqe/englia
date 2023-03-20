@@ -1,12 +1,12 @@
 "use client";
 
-import { IWordList } from "@/domain";
-import { wordListFinder, wordListRepository } from "@/main/client";
 import { toFlatArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation";
 import { createContext, type ReactNode, useContext, useCallback } from "react";
 import { useAsync, useSessionStorage } from "react-use";
+import { type IWordList } from "@/domain";
+import { wordListFinder, wordListRepository } from "@/main/client";
 
 interface State {
   list: IWordList | null;
@@ -49,11 +49,10 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
       setWords(restWords);
 
       router.push(
-        `/list/${id}/` +
-          (words[0] ? `word/${encodeURIComponent(word)}` : `success`)
+        `/list/${id}/` + (word ? `word/${encodeURIComponent(word)}` : "success")
       );
     }
-  }, [router, allWords, words]);
+  }, [router, id, allWords, words, setWords]);
 
   return (
     <Context.Provider

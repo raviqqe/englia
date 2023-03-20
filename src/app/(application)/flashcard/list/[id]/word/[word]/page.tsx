@@ -1,6 +1,6 @@
+import { NextButton } from "./NextButton";
 import { Flashcard } from "@/app/components";
 import { wordSearcher } from "@/main/server";
-import { NextButton } from "./NextButton";
 
 interface Props {
   params: { word: string };

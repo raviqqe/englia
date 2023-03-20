@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { Layout } from "./ClientLayout";
-import { createTitle } from "@/app/utilities";
 import { WordListProvider } from "./hooks/word-list";
+import { createTitle } from "@/app/utilities";
 
 export const dynamic = "force-static";
 

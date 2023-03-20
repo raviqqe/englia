@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/app/components";
-import styles from "./page.module.scss";
 import { useWordList } from "../hooks/word-list";
+import styles from "./page.module.scss";
+import { Button } from "@/app/components";
 
 export default (): JSX.Element => {
   const { next } = useWordList();
