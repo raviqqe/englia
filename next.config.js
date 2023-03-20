@@ -76,9 +76,10 @@ const nextConfig = {
 };
 
 export default withSentryConfig(
-  withPwa({ dest: "public" })(
-    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)
-  ),
+  withPwa({
+    dest: "public",
+    swSrc: "./src/service-worker.ts",
+  })(withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)),
   { silent: true },
   { hideSourceMaps: true }
 );
