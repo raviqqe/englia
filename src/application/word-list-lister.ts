@@ -1,4 +1,4 @@
-import { asyncChunkSlice, defer } from "@raviqqe/hidash";
+import { flatSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
 import { type IWordList } from "@/domain";
 import {
@@ -23,7 +23,7 @@ export class WordListLister {
       throw new Error("User is not signed in.");
     }
 
-    for await (const lists of asyncChunkSlice(
+    for await (const lists of flatSlice(
       this.wordListRepository.list(),
       0,
       (await this.isUserSubscribed()) ? Infinity : this.limit

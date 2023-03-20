@@ -1,3 +1,4 @@
+import { flow } from "lodash-unified";
 import { withSentryConfig } from "@sentry/nextjs";
 import withPwa from "@ducanh2912/next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
@@ -45,7 +46,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const configuration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -75,10 +76,8 @@ const nextConfig = {
   }),
 };
 
-export default withSentryConfig(
-  withPwa({ dest: "public" })(
-    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)
-  ),
-  { silent: true },
-  { hideSourceMaps: true }
-);
+export default flow(
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
+  (configuration) =>
+    withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
+)(configuration);
