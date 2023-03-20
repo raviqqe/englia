@@ -25,7 +25,7 @@ interface IProps {
   params: { id: string };
 }
 
-export const Page = ({ params: { id } }: IProps): JSX.Element => {
+export const Layout = ({ params: { id } }: IProps): JSX.Element => {
   const { value: list, loading: loadingList } = useAsync(
     async () => ({
       ...(await wordListFinder.find(id)),
