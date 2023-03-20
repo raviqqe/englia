@@ -2,7 +2,7 @@
 
 import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useAsync, useAsyncRetry } from "react-use";
 import styles from "./layout.module.scss";
 import {
@@ -23,9 +23,10 @@ import {
 
 interface IProps {
   params: { id: string };
+  children?: ReactNode;
 }
 
-export const Layout = ({ params: { id } }: IProps): JSX.Element => {
+export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
   const { value: list, loading: loadingList } = useAsync(
     async () => ({
       ...(await wordListFinder.find(id)),
