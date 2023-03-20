@@ -1,4 +1,4 @@
-import { asyncChunkSlice, asyncFilter } from "@raviqqe/hidash";
+import { flatSlice, filter } from "@raviqqe/hidash";
 import { type ISearchHistoryRepository } from "./search-history-repository";
 import { type ISavedWord } from "@/domain/saved-word";
 
@@ -8,7 +8,7 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   constructor(private readonly repository: ISearchHistoryRepository) {}
 
   public list(): AsyncIterable<ISavedWord[]> {
-    return asyncFilter(this.listRaw(), (words) => !!words.length);
+    return filter(this.listRaw(), (words) => !!words.length);
   }
 
   public async create(word: string): Promise<void> {
@@ -29,7 +29,7 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
   private async *listRaw(): AsyncIterable<ISavedWord[]> {
     yield this.words;
 
-    for await (const words of asyncChunkSlice(
+    for await (const words of flatSlice(
       this.repository.list(),
       this.words.length,
       Infinity

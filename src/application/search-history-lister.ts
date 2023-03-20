@@ -1,4 +1,4 @@
-import { asyncChunkSlice, defer } from "@raviqqe/hidash";
+import { flatSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
 import { type ISavedWord } from "@/domain";
 import {
@@ -24,7 +24,7 @@ export class SearchHistoryLister {
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (const words of asyncChunkSlice(
+    for await (const words of flatSlice(
       repository.list(),
       0,
       (await this.isUserSubscribed()) ? Infinity : this.limit

@@ -1,6 +1,6 @@
 "use client";
 
-import { asyncChunkArray } from "@raviqqe/hidash";
+import { toFlatArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useEffect, useState } from "react";
 import { useAsync, useAsyncRetry } from "react-use";
@@ -30,7 +30,7 @@ export const Page = ({ params: { id } }: IProps): JSX.Element => {
     async () => ({
       ...(await wordListFinder.find(id)),
       // TODO Use a use case class?
-      words: await asyncChunkArray(wordListRepository.listWords(id)),
+      words: await toFlatArray(wordListRepository.listWords(id)),
     }),
     []
   );
