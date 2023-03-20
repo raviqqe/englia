@@ -4,7 +4,7 @@ import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useEffect, useState } from "react";
 import { useAsync, useAsyncRetry } from "react-use";
-import styles from "./page.module.scss";
+import styles from "./layout.module.scss";
 import {
   Breadcrumb,
   BreadcrumbList,
