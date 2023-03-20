@@ -3,7 +3,7 @@
 import { asyncChunkArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { ReactNode, useEffect, useState } from "react";
-import { useAsync, useAsyncRetry } from "react-use";
+import { useAsync } from "react-use";
 import styles from "./layout.module.scss";
 import {
   Breadcrumb,
@@ -14,12 +14,7 @@ import {
 } from "@/app/components";
 import { Flashcard } from "@/app/components/Flashcard";
 import { emptyName } from "@/app/utilities";
-import { type SimpleWordDefinition } from "@/domain";
-import {
-  internalApiClient,
-  wordListFinder,
-  wordListRepository,
-} from "@/main/client";
+import { wordListFinder, wordListRepository } from "@/main/client";
 
 interface IProps {
   params: { id: string };
@@ -36,24 +31,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
     []
   );
   const [[word, ...restWords], setWords] = useState<string[]>([]);
-  const [definitions, setDefinitions] = useState<
-    Record<string, SimpleWordDefinition>
-  >({});
-  const { value: definition, loading: loadingDefinition } =
-    useAsyncRetry(async () => {
-      if (!word) {
-        return null;
-      } else if (definitions[word]) {
-        return definitions[word];
-      }
-
-      const definition = await internalApiClient.defineWord(word);
-
-      setDefinitions((definitions) => ({ ...definitions, [word]: definition }));
-
-      return definition;
-    }, [word]);
-  const loading = loadingList || loadingDefinition;
+  const loading = loadingList;
 
   useEffect(() => {
     if (list) {
@@ -79,12 +57,12 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
         <div className={styles.flashcard}>
           {loading ? (
             <Loading />
-          ) : word && definition ? (
+          ) : word ? (
             <>
               <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
               </Button>
-              <Flashcard word={word} {...definition} />
+              {children}
             </>
           ) : (
             <>
