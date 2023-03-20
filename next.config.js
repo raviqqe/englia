@@ -79,7 +79,9 @@ const configuration = {
 export default flow(
   withPwa({
     dest: "public",
-    swSrc: "./src/service-worker.ts",
+    workboxOptions: {
+      swSrc: "./src/service-worker.ts",
+    },
   }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
