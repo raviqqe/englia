@@ -16,12 +16,12 @@ import {
 import { emptyName } from "@/app/utilities";
 import { wordListFinder, wordListRepository } from "@/main/client";
 
-interface IProps {
+interface Props {
   params: { id: string };
   children?: ReactNode;
 }
 
-export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
+export const Layout = ({ params: { id }, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list, loading } = useAsync(
     async () => ({
