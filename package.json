@@ -68,7 +68,7 @@
     "@next/bundle-analyzer": "^13.2.4",
     "@raviqqe/eslint-config": "^1.2.7",
     "@raviqqe/react-tsconfig": "^1.0.12",
-    "@sentry/cli": "^2.15.1",
+    "@sentry/cli": "^2.15.2",
     "@testing-library/react": "^14.0.0",
     "@types/luxon": "^3.2.0",
     "@types/node": "^18.15.3",
