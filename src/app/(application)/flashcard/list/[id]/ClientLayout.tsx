@@ -23,7 +23,7 @@ interface IProps {
 
 export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
   const router = useRouter();
-  const { value: list } = useAsync(
+  const { value: list, loading } = useAsync(
     async () => ({
       ...(await wordListFinder.find(id)),
       // TODO Use a use case class?
@@ -41,7 +41,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
 
   useEffect(() => {
     if (word) {
-      router.push(`/flashcard/list/${id}/word/${word}`);
+      router.push(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
     }
   }, [word, router]);
 
@@ -61,7 +61,9 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
       </Title>
       <div className={styles.content}>
         <div className={styles.flashcard}>
-          {word ? (
+          {loading ? (
+            <Loading />
+          ) : word ? (
             <>
               <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
