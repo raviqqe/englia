@@ -1,3 +1,4 @@
+import { flow } from "lodash-unified";
 import { withSentryConfig } from "@sentry/nextjs";
 import withPwa from "@ducanh2912/next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
@@ -75,11 +76,12 @@ const nextConfig = {
   }),
 };
 
-export default withSentryConfig(
+export default flow(
   withPwa({
     dest: "public",
     swSrc: "./src/service-worker.ts",
-  })(withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)),
-  { silent: true },
-  { hideSourceMaps: true }
-);
+  }),
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
+  (configuration) =>
+    withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
+)(nextConfig);
