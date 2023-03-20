@@ -1,1 +1,3 @@
-self.addEventListener("fetch", () => {});
+self.addEventListener("fetch", () => {
+  // Do nothing.
+});
