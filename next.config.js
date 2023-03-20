@@ -46,7 +46,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const configuration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -84,4 +84,4 @@ export default flow(
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
     withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
-)(nextConfig);
+)(configuration);
