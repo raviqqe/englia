@@ -1,4 +1,4 @@
-import { asyncFilter } from "@raviqqe/hidash";
+import { filter } from "@raviqqe/hidash";
 import { sortBy } from "lodash-unified";
 import { type IWordListRepository } from "./word-list-repository";
 import {
@@ -14,7 +14,7 @@ export class CachedWordListRepository implements IWordListRepository {
   constructor(private readonly repository: IWordListRepository) {}
 
   public list(): AsyncIterable<IWordList[]> {
-    return asyncFilter(this.listRaw(), (lists) => !!lists.length);
+    return filter(this.listRaw(), (lists) => !!lists.length);
   }
 
   public async count(): Promise<number> {
@@ -58,7 +58,7 @@ export class CachedWordListRepository implements IWordListRepository {
   }
 
   public listWords(id: string): AsyncIterable<string[]> {
-    return asyncFilter(this.listRawWords(id), (words) => !!words.length);
+    return filter(this.listRawWords(id), (words) => !!words.length);
   }
 
   public async countWords(id: string): Promise<number> {
