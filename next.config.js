@@ -77,12 +77,6 @@ const configuration = {
 };
 
 export default flow(
-  withPwa({
-    dest: "public",
-    workboxOptions: {
-      swSrc: "./src/service-worker.ts",
-    },
-  }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
     withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
