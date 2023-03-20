@@ -41,7 +41,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
 
   useEffect(() => {
     if (word) {
-      router.push(word);
+      router.push(`/flashcard/list/${id}/word/${word}`);
     }
   }, [word, router]);
 
