@@ -14,6 +14,7 @@ import {
 } from "@/app/components";
 import { emptyName } from "@/app/utilities";
 import { wordListFinder, wordListRepository } from "@/main/client";
+import { useRouter } from "next/navigation";
 
 interface IProps {
   params: { id: string };
@@ -21,7 +22,8 @@ interface IProps {
 }
 
 export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
-  const { value: list, loading: loadingList } = useAsync(
+  const router = useRouter();
+  const { value: list } = useAsync(
     async () => ({
       ...(await wordListFinder.find(id)),
       // TODO Use a use case class?
@@ -30,13 +32,18 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
     []
   );
   const [[word, ...restWords], setWords] = useState<string[]>([]);
-  const loading = loadingList;
 
   useEffect(() => {
     if (list) {
       setWords(shuffle(list.words));
     }
   }, [list]);
+
+  useEffect(() => {
+    if (word) {
+      router.push(word);
+    }
+  }, [word, router]);
 
   return (
     <main className={styles.container}>
@@ -54,9 +61,7 @@ export const Layout = ({ params: { id }, children }: IProps): JSX.Element => {
       </Title>
       <div className={styles.content}>
         <div className={styles.flashcard}>
-          {loading ? (
-            <Loading />
-          ) : word ? (
+          {word ? (
             <>
               <Button onClick={() => setWords(restWords)} theme="secondary">
                 Next
