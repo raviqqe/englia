@@ -93,6 +93,6 @@
     "tsx": "^3.12.6",
     "typescript": "^5.0.2",
     "vite-tsconfig-paths": "^4.0.7",
-    "vitest": "^0.29.3"
+    "vitest": "^0.29.7"
   }
 }
