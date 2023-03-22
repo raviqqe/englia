@@ -1,5 +1,5 @@
-import { SimpleWordDefinition } from "@/domain";
-import { WordSearcher } from "@/infrastructure";
+import { type SimpleWordDefinition } from "@/domain";
+import { type WordSearcher } from "@/infrastructure";
 
 export class SimpleWordDefinitionSearcher {
   constructor(private readonly wordSearcher: WordSearcher) {}
@@ -30,8 +30,8 @@ export class SimpleWordDefinitionSearcher {
     }
 
     return {
-      partOfSpeech: partOfSpeech.partOfSpeech,
       definition: partOfSpeechDefinition.description,
+      partOfSpeech: partOfSpeech.partOfSpeech,
     };
   }
 }
