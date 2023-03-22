@@ -44,7 +44,7 @@ it("lists a list", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("does not list any empty list", async () => {
+it("lists a empty list", async () => {
   const list = defaultList;
 
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -53,7 +53,7 @@ it("does not list any empty list", async () => {
   });
   wordListRepository.countWords.mockResolvedValue(0);
 
-  expect(await toArray(buildLister(1).list())).toEqual([]);
+  expect(await toArray(buildLister(1).list())).toEqual([[list]]);
 });
 
 it("lists two lists", async () => {
