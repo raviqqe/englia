@@ -8,6 +8,10 @@ import {
 } from "@/domain";
 
 export class CachedWordListRepository implements WordListRepository {
+  public readonly countWords = defer<number, (id: string) => Promise<number>>(
+    (id: string) => this.repository.countWords(id)
+  );
+
   private lists: Record<string, WordList> = {};
   private readonly words: Record<string, Set<string>> = {};
 
@@ -60,10 +64,6 @@ export class CachedWordListRepository implements WordListRepository {
   public listWords(id: string): AsyncIterable<string[]> {
     return filter(this.listRawWords(id), (words) => !!words.length);
   }
-
-  public countWords = defer<number, (id: string) => Promise<number>>(
-    (id: string) => this.repository.countWords(id)
-  );
 
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);

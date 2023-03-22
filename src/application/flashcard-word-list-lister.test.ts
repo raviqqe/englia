@@ -1,13 +1,13 @@
+import { toArray } from "@raviqqe/hidash";
 import { it, expect, beforeEach } from "vitest";
+import { FlashcardWordListLister } from "./flashcard-word-list-lister";
 import { SubscriptionChecker } from "./subscription-checker";
+import { WordListLister } from "./word-list-lister";
 import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
-import { toArray } from "@raviqqe/hidash";
-import { FlashcardWordListLister } from "./flashcard-word-list-lister";
-import { WordListLister } from "./word-list-lister";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 

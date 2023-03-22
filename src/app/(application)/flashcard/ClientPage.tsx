@@ -7,11 +7,11 @@ import styles from "./page.module.scss";
 import { Loading, NoWordListMessage, Section, Title } from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
-import { wordListLister } from "@/main/client";
+import { flashcardWordListLister } from "@/main/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
-  const iterable = useMemo(() => wordListLister.list(), []);
+  const iterable = useMemo(() => flashcardWordListLister.list(), []);
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,

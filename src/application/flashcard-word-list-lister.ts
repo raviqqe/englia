@@ -1,8 +1,8 @@
-import { WordList } from "@/domain";
 import { filter } from "@raviqqe/hidash";
 import { compact } from "lodash-unified";
-import { WordListLister } from "./word-list-lister";
-import { WordListRepository } from "@/infrastructure";
+import { type WordListLister } from "./word-list-lister";
+import { type WordList } from "@/domain";
+import { type WordListRepository } from "@/infrastructure";
 
 export class FlashcardWordListLister {
   constructor(
@@ -11,7 +11,7 @@ export class FlashcardWordListLister {
   ) {}
 
   public list(): AsyncIterable<WordList[]> {
-    return filter(this.listRaw(), (lists) => !!lists.length);
+    return filter(this.listRaw(), (lists) => lists.length);
   }
 
   private async *listRaw(): AsyncIterable<WordList[]> {

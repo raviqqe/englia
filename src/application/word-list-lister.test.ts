@@ -1,3 +1,4 @@
+import { toArray } from "@raviqqe/hidash";
 import { it, expect, beforeEach } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
 import { WordListLister } from "./word-list-lister";
@@ -6,7 +7,6 @@ import {
   currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
-import { toArray } from "@raviqqe/hidash";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 
