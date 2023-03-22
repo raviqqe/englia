@@ -19,11 +19,11 @@ import {
 } from "@/app/components";
 import { WordPill } from "@/app/components/WordPill";
 import { useAsyncIterable, useMemoRetry } from "@/app/hooks";
-import { type WordList } from "@/domain";
+import type * as domain from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
 
 interface Props {
-  list: WordList;
+  list: domain.WordList;
   onRename?: () => void;
 }
 

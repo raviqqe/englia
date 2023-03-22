@@ -5,10 +5,10 @@ import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
-import { type PartOfSpeechDefinition } from "@/domain";
+import type * as domain from "@/domain";
 
 interface Props {
-  definition: PartOfSpeechDefinition;
+  definition: domain.PartOfSpeechDefinition;
 }
 
 export const PartOfSpeechDefinition = ({

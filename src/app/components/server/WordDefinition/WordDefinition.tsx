@@ -2,11 +2,11 @@ import classNames from "classnames";
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
-import { type WordDefinition } from "@/domain";
+import type * as domain from "@/domain";
 
 interface Props {
   className?: string;
-  definition: WordDefinition;
+  definition: domain.WordDefinition;
   actionable?: boolean;
 }
 

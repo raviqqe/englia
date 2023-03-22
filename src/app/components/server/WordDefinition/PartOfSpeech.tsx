@@ -2,10 +2,10 @@ import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { WordAttributeList } from "./WordAttributeList";
-import { type PartOfSpeech } from "@/domain";
+import type * as domain from "@/domain";
 
 interface Props {
-  partOfSpeech: PartOfSpeech;
+  partOfSpeech: domain.PartOfSpeech;
 }
 
 export const PartOfSpeech = ({

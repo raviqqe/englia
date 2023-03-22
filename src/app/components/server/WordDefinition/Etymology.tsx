@@ -4,10 +4,10 @@ import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
-import { type Etymology } from "@/domain";
+import type * as domain from "@/domain";
 
 interface Props {
-  etymology: Etymology;
+  etymology: domain.Etymology;
   actionable?: boolean;
   index?: number;
 }
