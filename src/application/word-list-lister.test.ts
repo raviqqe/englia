@@ -6,6 +6,7 @@ import {
   currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
+import { toArray } from "@raviqqe/hidash";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 
@@ -37,6 +38,18 @@ it("lists a list", async () => {
 
   expect((await iterator.next()).value).toEqual([list]);
   expect((await iterator.next()).done).toEqual(true);
+});
+
+it("does not list any empty list", async () => {
+  const list = defaultList;
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [list];
+  });
+  wordListRepository.count.mockResolvedValue(0);
+
+  expect(await toArray(buildLister(1).list())).toEqual([]);
 });
 
 it("lists two lists", async () => {
