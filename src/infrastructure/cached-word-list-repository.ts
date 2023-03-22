@@ -1,4 +1,4 @@
-import { filter } from "@raviqqe/hidash";
+import { defer, filter } from "@raviqqe/hidash";
 import { sortBy } from "lodash-unified";
 import { type WordListRepository } from "./word-list-repository";
 import {
@@ -61,9 +61,9 @@ export class CachedWordListRepository implements WordListRepository {
     return filter(this.listRawWords(id), (words) => !!words.length);
   }
 
-  public async countWords(id: string): Promise<number> {
-    return this.repository.countWords(id);
-  }
+  public countWords = defer<number, (id: string) => Promise<number>>(
+    (id: string) => this.repository.countWords(id)
+  );
 
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
