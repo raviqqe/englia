@@ -71,7 +71,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
         list: list ?? null,
         loading,
         next,
-        words: [],
+        words,
       }}
     >
       {children}
