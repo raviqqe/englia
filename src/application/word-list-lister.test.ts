@@ -1,4 +1,5 @@
-import { it, expect } from "vitest";
+import { toArray } from "@raviqqe/hidash";
+import { it, expect, beforeEach } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
 import { WordListLister } from "./word-list-lister";
 import {
@@ -16,6 +17,10 @@ const buildLister = (limit: number) =>
     wordListRepository,
     limit
   );
+
+beforeEach(() => {
+  wordListRepository.countWords.mockResolvedValue(1);
+});
 
 it("lists nothing", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -37,6 +42,18 @@ it("lists a list", async () => {
 
   expect((await iterator.next()).value).toEqual([list]);
   expect((await iterator.next()).done).toEqual(true);
+});
+
+it("lists an empty list", async () => {
+  const list = defaultList;
+
+  authenticationController.isSignedIn.mockResolvedValue(true);
+  wordListRepository.list.mockImplementation(async function* () {
+    yield [list];
+  });
+  wordListRepository.countWords.mockResolvedValue(0);
+
+  expect(await toArray(buildLister(1).list())).toEqual([[list]]);
 });
 
 it("lists two lists", async () => {
