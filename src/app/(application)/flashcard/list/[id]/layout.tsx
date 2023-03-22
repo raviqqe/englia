@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
-import { WordListProvider } from "./hooks/word-list";
-import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 import { ListBreadcrumb } from "./ListBreadcrumb";
+import { WordListProvider } from "./hooks/word-list";
+import styles from "./layout.module.scss";
+import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 
 export const dynamic = "force-static";
 
@@ -20,7 +20,7 @@ export default ({ params: { id }, children }: Props): JSX.Element => (
             <Breadcrumb href="/flashcard" key={0}>
               Flashcards
             </Breadcrumb>,
-            <ListBreadcrumb key={1} id={id} />,
+            <ListBreadcrumb id={id} key={1} />,
           ]}
         </BreadcrumbList>
       </Title>

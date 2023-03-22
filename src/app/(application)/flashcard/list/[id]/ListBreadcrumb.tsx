@@ -1,7 +1,7 @@
 "use client";
 
-import { Breadcrumb } from "@/app/components";
 import { useWordList } from "./hooks/word-list";
+import { Breadcrumb } from "@/app/components";
 import { emptyName } from "@/app/utilities";
 
 interface Props {
