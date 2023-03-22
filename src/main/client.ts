@@ -14,6 +14,7 @@ import { WordListFinder } from "@/application/word-list-finder";
 import { WordListLister } from "@/application/word-list-lister";
 import { WordListUpdater } from "@/application/word-list-updater";
 import { WordListWordCreator } from "@/application/word-list-word-creator";
+import { WordListWordLister } from "@/application/word-list-word-lister";
 import configuration from "@/configuration.json";
 import {
   type IErrorReporter,
@@ -154,6 +155,11 @@ export const wordListUpdater = new WordListUpdater(
 );
 
 export const wordListWordCreator = new WordListWordCreator(
+  authenticationController,
+  wordListRepository
+);
+
+export const wordListWordLister = new WordListWordLister(
   authenticationController,
   wordListRepository
 );

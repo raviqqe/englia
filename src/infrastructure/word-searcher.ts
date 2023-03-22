@@ -1,5 +1,5 @@
 import { type IWordDefinition } from "@/domain";
 
-export interface IWordSearcher {
+export interface WordSearcher {
   search: (word: string) => Promise<IWordDefinition | null>;
 }

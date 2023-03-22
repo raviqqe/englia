@@ -1,5 +1,6 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
@@ -8,7 +9,7 @@ import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
   type IJsonHttpClient,
-  type IWordSearcher,
+  type WordSearcher,
   type IErrorReporter,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
@@ -77,7 +78,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 
 // Application
 
-export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
+export const wordSearcher: WordSearcher = new FallbackWordSearcher(
   new CachedWordSearcher(
     new WiktionaryWordSearcher(
       new WiktionaryPageFetcher(
@@ -103,3 +104,7 @@ export const wordSuggester = new WordSuggester(
 );
 
 export const wordSampler = new WordSampler();
+
+export const simpleWordDefinitionSearcher = new SimpleWordDefinitionSearcher(
+  wordSearcher
+);
