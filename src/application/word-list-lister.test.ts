@@ -44,7 +44,7 @@ it("lists a list", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists a empty list", async () => {
+it("lists an empty list", async () => {
   const list = defaultList;
 
   authenticationController.isSignedIn.mockResolvedValue(true);
