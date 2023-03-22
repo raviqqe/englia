@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { useWordList } from "./hooks/word-list";
 import { Loading } from "@/app/components";
+import { useWordList } from "./hooks/word-list";
+import { useEffect } from "react";
 
 export default (): JSX.Element => {
   const { next, loading } = useWordList();
@@ -11,7 +11,7 @@ export default (): JSX.Element => {
     if (!loading) {
       next();
     }
-  }, [loading, next]);
+  }, [next, loading]);
 
   return <Loading />;
 };

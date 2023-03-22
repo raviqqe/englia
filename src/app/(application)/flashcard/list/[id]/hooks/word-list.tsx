@@ -3,7 +3,13 @@
 import { toFlatArray } from "@raviqqe/hidash";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation";
-import { createContext, type ReactNode, useContext, useCallback } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useCallback,
+  useEffect,
+} from "react";
 import { useAsync, useSessionStorage } from "react-use";
 import { type IWordList } from "@/domain";
 import { wordListFinder, wordListRepository } from "@/main/client";
@@ -35,24 +41,29 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
   const { value: allWords, loading } = useAsync(
-    () => toFlatArray(wordListRepository.listWords(id)),
-    [id]
+    async () => (list ? toFlatArray(wordListRepository.listWords(id)) : null),
+    [id, list]
   );
 
   const [words, setWords] = useSessionStorage<string[]>(id, []);
+
   const next = useCallback(() => {
     const [word, ...restWords] = words;
 
     if (!word) {
       setWords(shuffle(allWords));
+      router.push(`/list/${id}/success`);
     } else {
       setWords(restWords);
-
-      router.push(
-        `/list/${id}/` + (word ? `word/${encodeURIComponent(word)}` : "success")
-      );
+      router.push(`/list/${id}/word/${encodeURIComponent(word)}`);
     }
   }, [router, id, allWords, words, setWords]);
+
+  useEffect(() => {
+    if (allWords) {
+      setWords(shuffle(allWords));
+    }
+  }, [allWords]);
 
   return (
     <Context.Provider
