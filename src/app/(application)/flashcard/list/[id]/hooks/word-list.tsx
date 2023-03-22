@@ -12,7 +12,7 @@ import {
 } from "react";
 import { useAsync } from "react-use";
 import { type IWordList } from "@/domain";
-import { wordListFinder, wordListRepository } from "@/main/client";
+import { wordListFinder, wordListWordLister } from "@/main/client";
 
 interface State {
   list: IWordList | null;
@@ -41,8 +41,8 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
   const { value: allWords, loading } = useAsync(
-    async () => (list ? toFlatArray(wordListRepository.listWords(id)) : null),
-    [id, list]
+    () => toFlatArray(wordListWordLister.list(id)),
+    [id]
   );
 
   const [words, setWords] = useState<string[]>([]);
