@@ -1,8 +1,8 @@
 "use client";
 
-import { Loading } from "@/app/components";
-import { useWordList } from "./hooks/word-list";
 import { useEffect } from "react";
+import { useWordList } from "./hooks/word-list";
+import { Loading } from "@/app/components";
 
 export default (): JSX.Element => {
   const { start } = useWordList();
