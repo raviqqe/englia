@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
+import { ListName } from "./ListName";
 import { WordListProvider } from "./hooks/word-list";
 import styles from "./layout.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
-import { ListName } from "./ListName";
 
 export const dynamic = "force-static";
 
