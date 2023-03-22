@@ -1,5 +1,6 @@
 import { NextButton } from "./NextButton";
 import { Flashcard } from "@/app/components";
+import { decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
+  word = decodeWordSlug(word, "");
   const definition = await wordSearcher.search(word);
 
   if (!definition) {

@@ -11,7 +11,7 @@ export default (): JSX.Element => {
     if (!loading) {
       next();
     }
-  }, [loading]);
+  }, [loading, next]);
 
   return <Loading />;
 };

@@ -1,20 +1,11 @@
-"use client";
-
-import { useWordList } from "../hooks/word-list";
+import { RetryButton } from "./RetryButton";
 import styles from "./page.module.scss";
-import { Button } from "@/app/components";
 
-export default (): JSX.Element => {
-  const { next } = useWordList();
-
-  return (
-    <>
-      <Button onClick={next} theme="secondary">
-        Retry
-      </Button>
-      <p className={styles.message}>
-        You went through all words in this list! 🎉
-      </p>
-    </>
-  );
-};
+export default (): JSX.Element => (
+  <>
+    <RetryButton />
+    <p className={styles.message}>
+      You went through all words in this list! 🎉
+    </p>
+  </>
+);
