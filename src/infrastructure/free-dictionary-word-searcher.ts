@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type IJsonHttpClient, HttpError } from "./http";
-import { type IWordSearcher } from "./word-searcher";
+import { type WordSearcher } from "./word-searcher";
 import { type IWordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
@@ -21,7 +21,7 @@ const responseType = z.array(
   })
 );
 
-export class FreeDictionaryWordSearcher implements IWordSearcher {
+export class FreeDictionaryWordSearcher implements WordSearcher {
   constructor(private readonly client: IJsonHttpClient) {}
 
   public async search(word: string): Promise<IWordDefinition | null> {

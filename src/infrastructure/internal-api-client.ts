@@ -4,7 +4,6 @@ import {
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
-import { type SimpleWordDefinition } from "@/domain";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
@@ -47,9 +46,5 @@ export class InternalApiClient {
 
   public async sampleWord(): Promise<string> {
     return this.trpcClient.sampleWord.query();
-  }
-
-  public async defineWord(input: string): Promise<SimpleWordDefinition> {
-    return this.trpcClient.defineWord.query(input);
   }
 }

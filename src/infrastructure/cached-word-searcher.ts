@@ -1,9 +1,9 @@
 import { type IWordDefinition } from "@/domain";
-import { type IWordSearcher, type Cache } from "@/infrastructure";
+import { type WordSearcher, type Cache } from "@/infrastructure";
 
-export class CachedWordSearcher implements IWordSearcher {
+export class CachedWordSearcher implements WordSearcher {
   constructor(
-    private readonly wordSearcher: IWordSearcher,
+    private readonly wordSearcher: WordSearcher,
     // Method covariance is broken in TypeScript.
     // Do not make this Cache<IWordDefinition | null>.
     private readonly cache: Cache<IWordDefinition>
