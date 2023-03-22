@@ -8,7 +8,7 @@ import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { groupSavedWords, type ISavedWord } from "@/domain";
+import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
 
@@ -23,7 +23,7 @@ const restTimeName = "Even before...";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
-  const iterable = useMemo<AsyncIterable<ISavedWord[]> | undefined>(
+  const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
     []
   );

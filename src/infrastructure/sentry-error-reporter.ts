@@ -1,7 +1,7 @@
-import { type IErrorReporter } from "./error-reporter";
+import { type ErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
-export class SentryErrorReporter implements IErrorReporter {
+export class SentryErrorReporter implements ErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
   constructor() {

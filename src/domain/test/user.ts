@@ -1,5 +1,5 @@
-import { type IUser } from "../user";
+import { type User } from "../user";
 
-export const user: IUser = {
+export const user: User = {
   subscribed: false,
 };

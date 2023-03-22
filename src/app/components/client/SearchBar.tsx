@@ -13,12 +13,12 @@ import { internalApiClient } from "@/main/client";
 const prefetchDelay = 200;
 const searchDelay = 500;
 
-interface IProps {
+interface Props {
   className?: string;
   basePath: string;
 }
 
-export const SearchBar = ({ className, basePath }: IProps): JSX.Element => {
+export const SearchBar = ({ className, basePath }: Props): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");

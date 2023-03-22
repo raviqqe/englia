@@ -1,9 +1,9 @@
-import { type IJsonHttpClient } from "./json-http-client";
+import { type JsonHttpClient } from "./json-http-client";
 import { type Cache } from "@/infrastructure/cache";
 
-export class CachedJsonHttpClient implements IJsonHttpClient {
+export class CachedJsonHttpClient implements JsonHttpClient {
   constructor(
-    private readonly client: IJsonHttpClient,
+    private readonly client: JsonHttpClient,
     private readonly cache: Cache<unknown>
   ) {}
 

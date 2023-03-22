@@ -4,10 +4,10 @@ import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
 import { Pronunciation } from "./Pronunciation";
-import { type IEtymology } from "@/domain";
+import { type Etymology } from "@/domain";
 
-interface IProps {
-  etymology: IEtymology;
+interface Props {
+  etymology: Etymology;
   actionable?: boolean;
   index?: number;
 }
@@ -16,7 +16,7 @@ export const Etymology = ({
   etymology,
   actionable: actionsEnabled,
   index,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.wordContainer}>
       <div className={styles.literal}>

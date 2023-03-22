@@ -1,13 +1,13 @@
-export interface ISavedWord {
+export interface SavedWord {
   word: string;
   time: Date;
 }
 
 // Words and times need to be sorted by dates in an descending order.
 export const groupSavedWords = (
-  words: ISavedWord[],
+  words: SavedWord[],
   times: Date[]
-): ISavedWord[][] => {
+): SavedWord[][] => {
   const groups = [];
 
   for (const time of times) {

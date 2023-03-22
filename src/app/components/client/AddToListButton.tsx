@@ -5,11 +5,11 @@ import { StarIcon } from "../icons";
 import { useLinkClick, useSettings } from "@/app/hooks";
 import { buildDefinitionUrl } from "@/app/utilities";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
+export const AddToListButton = ({ word }: Props): JSX.Element | null => {
   const { signedIn } = useSettings();
   const onClick = useLinkClick(buildDefinitionUrl(word) + "/add");
 

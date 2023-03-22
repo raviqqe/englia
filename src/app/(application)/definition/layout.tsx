@@ -3,11 +3,11 @@ import styles from "./layout.module.scss";
 import { DefinitionPage } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <DefinitionPage>
     <SearchBar basePath="/definition" className={styles.searchBar} />
     {children}

@@ -11,7 +11,7 @@ import {
   subscriptionChecker,
 } from "@/main/client";
 
-interface ISettings {
+interface Settings {
   theme: Theme | null;
   loading: {
     signedIn: boolean;
@@ -25,7 +25,7 @@ interface ISettings {
   reload: () => void;
 }
 
-const initialSettings: ISettings = {
+const initialSettings: Settings = {
   loading: {
     signedIn: false,
     subscribed: false,
@@ -45,13 +45,13 @@ const initialSettings: ISettings = {
 
 const Context = createContext(initialSettings);
 
-export const useSettings = (): ISettings => useContext(Context);
+export const useSettings = (): Settings => useContext(Context);
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export const SettingsProvider = ({ children }: IProps): JSX.Element => {
+export const SettingsProvider = ({ children }: Props): JSX.Element => {
   const signInState = useAsyncRetry(
     async () => authenticationController.isSignedIn(),
     []

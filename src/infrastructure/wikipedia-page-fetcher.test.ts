@@ -2,13 +2,13 @@ import { it, expect } from "vitest";
 import { GotJsonHttpClient } from "./http";
 import { MemoryCache } from "./memory-cache";
 import {
-  type IWikipediaPage,
+  type WikipediaPage,
   WikipediaPageFetcher,
 } from "./wikipedia-page-fetcher";
 
 const fetcher = new WikipediaPageFetcher(
   new GotJsonHttpClient(),
-  new MemoryCache<IWikipediaPage>()
+  new MemoryCache<WikipediaPage>()
 );
 
 it("checks an existent page", async () => {

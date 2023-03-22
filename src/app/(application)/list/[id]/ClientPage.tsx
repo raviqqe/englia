@@ -7,11 +7,11 @@ import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
 import { emptyName } from "@/app/utilities";
 import { wordListFinder } from "@/main/client";
 
-interface IProps {
+interface Props {
   params: { id: string };
 }
 
-export const Page = ({ params: { id } }: IProps): JSX.Element => {
+export const Page = ({ params: { id } }: Props): JSX.Element => {
   const { value: list, retry } = useAsyncRetry(
     async () => wordListFinder.find(id),
     []

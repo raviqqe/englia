@@ -1,12 +1,12 @@
 import {
-  type IAuthenticationController,
-  type IWordListRepository,
+  type AuthenticationController,
+  type WordListRepository,
 } from "@/infrastructure";
 
 export class WordListWordLister {
   constructor(
-    private readonly authenticationController: IAuthenticationController,
-    private readonly wordListRepository: IWordListRepository
+    private readonly authenticationController: AuthenticationController,
+    private readonly wordListRepository: WordListRepository
   ) {}
 
   public async *list(id: string): AsyncIterable<string[]> {

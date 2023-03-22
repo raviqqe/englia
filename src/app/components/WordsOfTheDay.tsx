@@ -7,13 +7,13 @@ const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";
 const limit = 10;
 
-interface IProps {
+interface Props {
   className?: string;
 }
 
 export const WordsOfTheDay = async ({
   className,
-}: IProps): Promise<JSX.Element> => {
+}: Props): Promise<JSX.Element> => {
   const words = parseWordsOfTheDay((await got.get(url)).body)
     .slice(0, limit)
     .reverse();

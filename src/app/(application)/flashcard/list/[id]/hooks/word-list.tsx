@@ -11,11 +11,11 @@ import {
   useState,
 } from "react";
 import { useAsync } from "react-use";
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 import { wordListFinder, wordListWordLister } from "@/main/client";
 
 interface State {
-  list: IWordList | null;
+  list: WordList | null;
   loading: boolean;
   start: (() => void) | null;
   next: (() => void) | null;

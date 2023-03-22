@@ -4,7 +4,7 @@ export enum AuthenticationProvider {
   Microsoft = "microsoft",
 }
 
-export interface IAuthenticationController {
+export interface AuthenticationController {
   signIn(provider: AuthenticationProvider): Promise<void>;
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;

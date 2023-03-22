@@ -1,8 +1,8 @@
 import { got, HTTPError } from "got";
 import { HttpError } from "./http-error";
-import { type IJsonHttpClient } from "./json-http-client";
+import { type JsonHttpClient } from "./json-http-client";
 
-export class GotJsonHttpClient implements IJsonHttpClient {
+export class GotJsonHttpClient implements JsonHttpClient {
   public async get(url: string): Promise<unknown> {
     try {
       return (await got.get(url, { responseType: "json" })).body;

@@ -1,14 +1,14 @@
 import {
-  type IWordList,
-  type IWordListInput,
-  type IWordListUpdate,
+  type WordList,
+  type WordListInput,
+  type WordListUpdate,
 } from "@/domain";
 
-export interface IWordListRepository {
-  find(id: string): Promise<IWordList | null>;
-  list(): AsyncIterable<IWordList[]>;
-  create(input: IWordListInput): Promise<string>;
-  update(id: string, update: Partial<IWordListUpdate>): Promise<void>;
+export interface WordListRepository {
+  find(id: string): Promise<WordList | null>;
+  list(): AsyncIterable<WordList[]>;
+  create(input: WordListInput): Promise<string>;
+  update(id: string, update: Partial<WordListUpdate>): Promise<void>;
   delete(id: string): Promise<void>;
   count(): Promise<number>;
   listWords(id: string): AsyncIterable<string[]>;

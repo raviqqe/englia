@@ -6,15 +6,15 @@ import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 import { wordListRepository } from "@/main/client";
 
-interface IProps {
-  list: IWordList;
+interface Props {
+  list: WordList;
   href: string;
 }
 
-export const WordListLink = ({ list, href }: IProps): JSX.Element => {
+export const WordListLink = ({ list, href }: Props): JSX.Element => {
   const iterable = useMemo(
     () => wordListRepository.listWords(list.id),
     [list.id]

@@ -1,18 +1,18 @@
-import { sanitizeName, type IWordListUpdate } from "@/domain";
+import { sanitizeName, type WordListUpdate } from "@/domain";
 import {
-  type IAuthenticationController,
-  type IWordListRepository,
+  type AuthenticationController,
+  type WordListRepository,
 } from "@/infrastructure";
 
 export class WordListUpdater {
   constructor(
-    private readonly authenticationController: IAuthenticationController,
-    private readonly wordListRepository: IWordListRepository
+    private readonly authenticationController: AuthenticationController,
+    private readonly wordListRepository: WordListRepository
   ) {}
 
   public async update(
     id: string,
-    update: Partial<IWordListUpdate>
+    update: Partial<WordListUpdate>
   ): Promise<void> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");

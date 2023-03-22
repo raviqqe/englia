@@ -1,10 +1,10 @@
-export interface IWordListInput {
+export interface WordListInput {
   name: string;
   time: Date;
 }
 
-export interface IWordListUpdate extends IWordListInput {}
+export interface WordListUpdate extends WordListInput {}
 
-export interface IWordList extends IWordListUpdate {
+export interface WordList extends WordListUpdate {
   id: string;
 }

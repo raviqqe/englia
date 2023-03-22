@@ -1,13 +1,13 @@
 import { flatSlice, filter } from "@raviqqe/hidash";
-import { type ISearchHistoryRepository } from "./search-history-repository";
-import { type ISavedWord } from "@/domain/saved-word";
+import { type SearchHistoryRepository } from "./search-history-repository";
+import { type SavedWord } from "@/domain/saved-word";
 
-export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
-  private words: ISavedWord[] = [];
+export class CachedSearchHistoryRepository implements SearchHistoryRepository {
+  private words: SavedWord[] = [];
 
-  constructor(private readonly repository: ISearchHistoryRepository) {}
+  constructor(private readonly repository: SearchHistoryRepository) {}
 
-  public list(): AsyncIterable<ISavedWord[]> {
+  public list(): AsyncIterable<SavedWord[]> {
     return filter(this.listRaw(), (words) => !!words.length);
   }
 
@@ -26,7 +26,7 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
     await this.repository.delete();
   }
 
-  private async *listRaw(): AsyncIterable<ISavedWord[]> {
+  private async *listRaw(): AsyncIterable<SavedWord[]> {
     yield this.words;
 
     for await (const words of flatSlice(

@@ -19,15 +19,15 @@ import {
 } from "@/app/components";
 import { WordPill } from "@/app/components/WordPill";
 import { useAsyncIterable, useMemoRetry } from "@/app/hooks";
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
 
-interface IProps {
-  list: IWordList;
+interface Props {
+  list: WordList;
   onRename?: () => void;
 }
 
-export const WordList = ({ list, onRename }: IProps): JSX.Element => {
+export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const [iterable, retry] = useMemoRetry(
     () => wordListRepository.listWords(list.id),
     [list.id]

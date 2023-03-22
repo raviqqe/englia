@@ -1,4 +1,4 @@
 import { initTRPC } from "@trpc/server";
-import type { IContext } from "./context";
+import type { Context } from "./context";
 
-export const t = initTRPC.context<IContext>().create();
+export const t = initTRPC.context<Context>().create();

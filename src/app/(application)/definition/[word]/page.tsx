@@ -8,7 +8,7 @@ import { wordSearcher } from "@/main/server";
 
 export const dynamic = "force-static";
 
-export interface IProps {
+export interface Props {
   params: {
     word: string;
   };
@@ -16,7 +16,7 @@ export interface IProps {
 
 export const generateMetadata = async ({
   params: { word },
-}: IProps): Promise<Metadata> => {
+}: Props): Promise<Metadata> => {
   word = decodeWordSlug(word, "");
 
   return {

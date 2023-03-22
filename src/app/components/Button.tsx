@@ -4,7 +4,7 @@ import styles from "./Button.module.scss";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   icon?: ReactNode;
   theme?: "primary" | "secondary" | "dangerous";
   disabled?: boolean;
@@ -18,7 +18,7 @@ export const Button = ({
   disabled,
   children,
   onClick,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <button
     aria-disabled={disabled}
     className={classes({ button: true, disabled }, theme)}

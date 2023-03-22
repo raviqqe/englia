@@ -1,12 +1,12 @@
 import styles from "./WordGroup.module.scss";
 import { LinkWordPill, Section, WordPillSet } from "@/app/components";
 
-interface IProps {
+interface Props {
   title: string;
   words: string[];
 }
 
-export const WordGroup = ({ title, words }: IProps): JSX.Element => (
+export const WordGroup = ({ title, words }: Props): JSX.Element => (
   <Section title={title}>
     <div className={styles.words}>
       <WordPillSet>

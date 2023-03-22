@@ -1,9 +1,9 @@
 import { flatSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 import {
-  type IAuthenticationController,
-  type IWordListRepository,
+  type AuthenticationController,
+  type WordListRepository,
 } from "@/infrastructure";
 
 export class WordListLister {
@@ -12,13 +12,13 @@ export class WordListLister {
   );
 
   constructor(
-    private readonly authenticationController: IAuthenticationController,
+    private readonly authenticationController: AuthenticationController,
     private readonly subscriptionChecker: SubscriptionChecker,
-    private readonly wordListRepository: IWordListRepository,
+    private readonly wordListRepository: WordListRepository,
     private readonly limit: number
   ) {}
 
-  public async *list(): AsyncIterable<IWordList[]> {
+  public async *list(): AsyncIterable<WordList[]> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in.");
     }
