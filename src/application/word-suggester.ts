@@ -1,5 +1,5 @@
 import { normalizeText } from "@/domain";
-import * as infrastructure from "@/infrastructure";
+import type * as infrastructure from "@/infrastructure";
 
 export class WordSuggester {
   constructor(

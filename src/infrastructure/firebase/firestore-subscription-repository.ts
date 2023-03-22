@@ -18,9 +18,7 @@ interface SubscriptionDocument extends Omit<Subscription, "time"> {
   time: Timestamp;
 }
 
-export class FirestoreSubscriptionRepository
-  implements SubscriptionRepository
-{
+export class FirestoreSubscriptionRepository implements SubscriptionRepository {
   private readonly firestore: Firestore;
 
   constructor(app: App) {
