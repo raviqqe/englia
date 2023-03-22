@@ -52,7 +52,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
 
     if (!word) {
       setWords(shuffle(allWords));
-      router.push(`flashcard/list/${id}/success`);
+      router.push(`flashcard/list/${id}/finish`);
     } else {
       setWords(restWords);
       router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
