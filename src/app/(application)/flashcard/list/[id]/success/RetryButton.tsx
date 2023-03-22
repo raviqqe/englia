@@ -7,7 +7,7 @@ export const RetryButton = (): JSX.Element => {
   const { next } = useWordList();
 
   return (
-    <Button onClick={next} theme="secondary">
+    <Button onClick={() => next?.()} theme="secondary">
       Retry
     </Button>
   );

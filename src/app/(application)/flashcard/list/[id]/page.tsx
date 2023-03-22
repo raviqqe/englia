@@ -5,13 +5,11 @@ import { useWordList } from "./hooks/word-list";
 import { useEffect } from "react";
 
 export default (): JSX.Element => {
-  const { next, loading, words } = useWordList();
+  const { start } = useWordList();
 
   useEffect(() => {
-    if (!loading && !words.length) {
-      next();
-    }
-  }, [next, loading, words]);
+    start?.();
+  }, [start]);
 
   return <Loading />;
 };

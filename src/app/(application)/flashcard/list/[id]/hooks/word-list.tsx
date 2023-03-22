@@ -8,25 +8,25 @@ import {
   type ReactNode,
   useContext,
   useCallback,
-  useEffect,
+  useState,
 } from "react";
-import { useAsync, useSessionStorage } from "react-use";
+import { useAsync } from "react-use";
 import { type IWordList } from "@/domain";
 import { wordListFinder, wordListRepository } from "@/main/client";
 
 interface State {
   list: IWordList | null;
   loading: boolean;
-  next: () => void;
+  start: (() => void) | null;
+  next: (() => void) | null;
   words: string[];
 }
 
 const Context = createContext<State>({
   list: null,
   loading: false,
-  next: () => {
-    // Do nothing.
-  },
+  next: null,
+  start: null,
   words: [],
 });
 
@@ -45,25 +45,30 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     [id, list]
   );
 
-  const [words, setWords] = useSessionStorage<string[]>(id, []);
+  const [words, setWords] = useState<string[]>([]);
 
   const next = useCallback(() => {
     const [word, ...restWords] = words;
 
     if (!word) {
       setWords(shuffle(allWords));
-      router.push(`/list/${id}/success`);
+      router.push(`flashcard/list/${id}/success`);
     } else {
       setWords(restWords);
-      router.push(`/list/${id}/word/${encodeURIComponent(word)}`);
+      router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
     }
   }, [router, id, allWords, words, setWords]);
 
-  useEffect(() => {
-    if (allWords) {
-      setWords(shuffle(allWords));
+  const start = useCallback(() => {
+    const [word, ...restWords] = shuffle(allWords);
+
+    if (!word) {
+      return;
     }
-  }, [allWords]);
+
+    setWords(restWords);
+    router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+  }, [router, id, allWords, setWords]);
 
   return (
     <Context.Provider
@@ -71,6 +76,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
         list: list ?? null,
         loading,
         next,
+        start: allWords?.length ? start : null,
         words,
       }}
     >
