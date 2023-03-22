@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { it, expect, beforeEach } from "vitest";
 import { SubscriptionChecker } from "./subscription-checker";
 import { WordListLister } from "./word-list-lister";
 import {
@@ -17,6 +17,10 @@ const buildLister = (limit: number) =>
     wordListRepository,
     limit
   );
+
+beforeEach(() => {
+  wordListRepository.countWords.mockResolvedValue(1);
+});
 
 it("lists nothing", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
@@ -47,7 +51,7 @@ it("does not list any empty list", async () => {
   wordListRepository.list.mockImplementation(async function* () {
     yield [list];
   });
-  wordListRepository.count.mockResolvedValue(0);
+  wordListRepository.countWords.mockResolvedValue(0);
 
   expect(await toArray(buildLister(1).list())).toEqual([]);
 });
