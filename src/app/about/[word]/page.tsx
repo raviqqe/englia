@@ -9,13 +9,13 @@ export const dynamic = "force-static";
 // This is never rendered on clients.
 const defaultWord = "a";
 
-interface IProps {
+interface Props {
   params: {
     word: string;
   };
 }
 
-export default async ({ params: { word } }: IProps): Promise<JSX.Element> => {
+export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word, defaultWord);
   const definition = await wordSearcher.search(word);
 

@@ -11,13 +11,13 @@ import {
 } from "firebase/auth";
 import {
   AuthenticationProvider,
-  type IAuthenticationController,
+  type AuthenticationController,
 } from "../authentication-controller";
 
 const statusCheckDelay = 10;
 
 export class FirebaseAuthenticationController
-  implements IAuthenticationController
+  implements AuthenticationController
 {
   private signedIn: boolean | null = null;
 

@@ -2,12 +2,12 @@ import { capitalizeText } from "@raviqqe/hidash";
 import * as wiktionary from "./wiktionary";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { type WordSearcher } from "./word-searcher";
-import { type IWordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain";
 
 export class WiktionaryWordSearcher implements WordSearcher {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
 
-  public async search(word: string): Promise<IWordDefinition | null> {
+  public async search(word: string): Promise<WordDefinition | null> {
     const page =
       (await this.wiktionaryPageFetcher.fetch(word)) ??
       (await this.wiktionaryPageFetcher.fetch(word.toLowerCase())) ??

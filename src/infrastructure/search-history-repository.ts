@@ -1,7 +1,7 @@
-import { type ISavedWord } from "@/domain/saved-word";
+import { type SavedWord } from "@/domain/saved-word";
 
-export interface ISearchHistoryRepository {
-  list(): AsyncIterable<ISavedWord[]>;
+export interface SearchHistoryRepository {
+  list(): AsyncIterable<SavedWord[]>;
   create(word: string): Promise<void>;
   delete(): Promise<void>;
 }

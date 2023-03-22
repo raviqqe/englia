@@ -32,23 +32,23 @@ import {
   skipTo,
 } from "./utilities";
 import {
-  type IAttribute,
-  type IEtymology,
-  type IPartOfSpeech,
-  type IPartOfSpeechDefinition,
-  type IWordDefinition,
+  type Attribute,
+  type Etymology,
+  type PartOfSpeech,
+  type PartOfSpeechDefinition,
+  type WordDefinition,
   normalizeText,
 } from "@/domain";
 
-interface ILanguage {
+interface Language {
   id: string;
-  etymologies: IEtymology[];
+  etymologies: Etymology[];
 }
 
 const multiLineSeparator = " / ";
 const englishId = "English";
 
-export const parseDefinition = (html: string): IWordDefinition | null => {
+export const parseDefinition = (html: string): WordDefinition | null => {
   const node = parseDocument(html).firstChild;
 
   if (!isElement(node)) {
@@ -62,9 +62,9 @@ export const parseDefinition = (html: string): IWordDefinition | null => {
   return language ? { etymologies: language.etymologies } : null;
 };
 
-const page = (): Parser<ChildNode, ILanguage[]> => many(language());
+const page = (): Parser<ChildNode, Language[]> => many(language());
 
-const language = (): Parser<ChildNode, ILanguage> =>
+const language = (): Parser<ChildNode, Language> =>
   map(
     prefix(
       many(not(languageHead())),
@@ -72,7 +72,7 @@ const language = (): Parser<ChildNode, ILanguage> =>
         languageHead(),
         choice(
           map(
-            sequence<ChildNode, [string | null, IEtymology[]]>(
+            sequence<ChildNode, [string | null, Etymology[]]>(
               option(pronunciation()),
               many1(etymology())
             ),
@@ -103,7 +103,7 @@ const languageId = () =>
     (element) => domutils.getAttributeValue(element, "id") ?? ""
   );
 
-export const etymology = (): Parser<ChildNode, IEtymology> =>
+export const etymology = (): Parser<ChildNode, Etymology> =>
   map(
     prefix(
       many(not(etymologyHead())),
@@ -112,10 +112,10 @@ export const etymology = (): Parser<ChildNode, IEtymology> =>
     ([, etymology]) => etymology
   );
 
-const unwrappedEtymology = (): Parser<ChildNode, IEtymology> =>
+const unwrappedEtymology = (): Parser<ChildNode, Etymology> =>
   map(
     sequence(option(pronunciation()), many1(partOfSpeech())),
-    ([pronunciation, partsOfSpeech]): IEtymology => ({
+    ([pronunciation, partsOfSpeech]): Etymology => ({
       partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
       pronunciation,
       word: partsOfSpeech[0]?.word ?? "",
@@ -130,7 +130,7 @@ const etymologyHead = (): Parser<ChildNode, unknown> =>
 
 export const word = (): Parser<
   ChildNode,
-  { word: string; attributes: IAttribute[] }
+  { word: string; attributes: Attribute[] }
 > =>
   map(
     prefix(
@@ -161,14 +161,14 @@ export const word = (): Parser<
     })
   );
 
-export const wordAttributes = (): Parser<ChildNode, IAttribute[]> =>
+export const wordAttributes = (): Parser<ChildNode, Attribute[]> =>
   surrounded(
     skipTo(leftParenthesis()),
     separatedBy(wordAttribute(), comma()),
     rightParenthesis()
   );
 
-export const wordAttribute = (): Parser<ChildNode, IAttribute> =>
+export const wordAttribute = (): Parser<ChildNode, Attribute> =>
   map(
     sequence(
       wordAttributeName(),
@@ -225,7 +225,7 @@ const pronunciationHead = () =>
 
 export const partOfSpeech = (): Parser<
   ChildNode,
-  { word: string; partOfSpeech: IPartOfSpeech }
+  { word: string; partOfSpeech: PartOfSpeech }
 > =>
   map(
     prefix(
@@ -256,13 +256,13 @@ const partOfSpeechHead = (): Parser<ChildNode, string> =>
     (element) => domutils.textContent(element).toLowerCase()
   );
 
-const definitions = (): Parser<ChildNode, IPartOfSpeechDefinition[]> =>
+const definitions = (): Parser<ChildNode, PartOfSpeechDefinition[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ol"))),
     many(definition())
   );
 
-const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
+const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
   inner(
     skipTo(
       element((element) => hasTag(element, "li") && element.children.length > 0)
@@ -284,7 +284,7 @@ const definition = (): Parser<ChildNode, IPartOfSpeechDefinition> =>
     )
   );
 
-const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
+const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
   prefix(
     many(blank()),
     surrounded(
@@ -297,7 +297,7 @@ const definitionAttributes = (): Parser<ChildNode, IAttribute[]> =>
     )
   );
 
-const definitionAttribute = (): Parser<ChildNode, IAttribute> =>
+const definitionAttribute = (): Parser<ChildNode, Attribute> =>
   map(many(not<ChildNode>(comma())), (nodes) => ({
     name: convertNodesToText(nodes),
     value: null,

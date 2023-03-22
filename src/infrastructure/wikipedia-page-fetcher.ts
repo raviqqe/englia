@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type Cache } from "./cache";
-import { type IJsonHttpClient } from "./http";
+import { type JsonHttpClient } from "./http";
 
 // spell-checker: disable-next-line
 const missingTitleCode = "missingtitle";
@@ -25,23 +25,21 @@ const errorType = z.object({
 });
 const resultType = z.union([successType, errorType]);
 
-export interface IWikipediaPage {
+export interface WikipediaPage {
   title: string;
 }
 
 export class WikipediaPageFetcher {
   constructor(
-    private readonly httpClient: IJsonHttpClient,
-    private readonly cache: Cache<IWikipediaPage | null>
+    private readonly httpClient: JsonHttpClient,
+    private readonly cache: Cache<WikipediaPage | null>
   ) {}
 
-  public async fetch(word: string): Promise<IWikipediaPage | null> {
+  public async fetch(word: string): Promise<WikipediaPage | null> {
     return this.cache.getOrSet(word, () => this.fetchWithoutCache(word));
   }
 
-  private async fetchWithoutCache(
-    word: string
-  ): Promise<IWikipediaPage | null> {
+  private async fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
     const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
 
     if ("error" in result && result.error.code === missingTitleCode) {

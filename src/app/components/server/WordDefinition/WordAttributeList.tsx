@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 import styles from "./WordAttributeList.module.scss";
-import { type IAttribute } from "@/domain";
+import { type Attribute } from "@/domain";
 
-interface IProps {
-  attributes: IAttribute[];
+interface Props {
+  attributes: Attribute[];
 }
 
-export const WordAttributeList = ({ attributes }: IProps): JSX.Element | null =>
+export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
   attributes.length > 0 ? (
     <p className={styles.container}>
       {attributes.map((attribute, index) => (

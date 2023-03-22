@@ -7,17 +7,17 @@ import {
   getDoc,
   getFirestore,
 } from "firebase/firestore/lite";
-import { type ICurrentUserRepository } from "../current-user-repository";
-import { type IUser } from "@/domain";
+import { type CurrentUserRepository } from "../current-user-repository";
+import { type User } from "@/domain";
 
-export class FirestoreCurrentUserRepository implements ICurrentUserRepository {
+export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;
 
   constructor(app: FirebaseApp, private readonly auth: Auth) {
     this.firestore = getFirestore(app);
   }
 
-  public async find(): Promise<IUser> {
+  public async find(): Promise<User> {
     const user = this.auth.currentUser;
 
     if (!user) {

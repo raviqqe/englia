@@ -4,7 +4,7 @@ import styles from "./FlatButton.module.scss";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   icon?: ReactNode;
   theme?: "primary" | "secondary" | "dangerous";
   children: ReactNode;
@@ -16,7 +16,7 @@ export const FlatButton = ({
   theme,
   children,
   onClick,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <button className={classes("button", theme)} onClick={onClick}>
     {icon && <span className={styles.icon}>{icon}</span>}
     {children}

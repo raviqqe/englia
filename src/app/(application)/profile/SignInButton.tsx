@@ -6,13 +6,13 @@ import { useSettings } from "@/app/hooks";
 import { type AuthenticationProvider } from "@/infrastructure";
 import { authenticationController } from "@/main/client";
 
-interface IProps {
+interface Props {
   icon: ReactNode;
   name: string;
   provider: AuthenticationProvider;
 }
 
-export const SignInButton = ({ icon, name, provider }: IProps): JSX.Element => {
+export const SignInButton = ({ icon, name, provider }: Props): JSX.Element => {
   const { reload } = useSettings();
 
   return (

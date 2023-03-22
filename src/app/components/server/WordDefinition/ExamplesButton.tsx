@@ -8,11 +8,11 @@ import { useExamples } from "./hooks/examples";
 const label = "Toggle examples";
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   examples: string[];
 }
 
-export const ExamplesButton = ({ examples }: IProps): JSX.Element | null => {
+export const ExamplesButton = ({ examples }: Props): JSX.Element | null => {
   const { on, toggle } = useExamples();
 
   return examples.length ? (

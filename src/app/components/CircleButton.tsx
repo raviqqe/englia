@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import styles from "./CircleButton.module.scss";
 
-interface IProps {
+interface Props {
   children: ReactNode;
   label: string;
   onClick: () => void;
@@ -11,7 +11,7 @@ export const CircleButton = ({
   children,
   label,
   onClick,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <button aria-label={label} className={styles.button} onClick={onClick}>
     {children}
   </button>

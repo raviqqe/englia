@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
 import styles from "./ButtonGroup.module.scss";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export const ButtonGroup = ({ children }: IProps): JSX.Element => (
+export const ButtonGroup = ({ children }: Props): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );

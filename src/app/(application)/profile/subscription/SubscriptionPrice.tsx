@@ -5,10 +5,10 @@ import styles from "./SubscriptionPrice.module.scss";
 import { LoadingPlaceholder } from "@/app/components";
 import { useLocale } from "@/app/hooks";
 import configuration from "@/configuration.json";
-import { type IPrice } from "@/infrastructure/purchase-controller";
+import { type Price } from "@/infrastructure/purchase-controller";
 import { purchaseController } from "@/main/client";
 
-const defaultPrice: IPrice = {
+const defaultPrice: Price = {
   currency: "usd",
   value: configuration.subscription.price,
 };

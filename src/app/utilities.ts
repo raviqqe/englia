@@ -7,7 +7,7 @@ import {
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
-import { type IWordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain";
 
 export const emptyName = "-";
 
@@ -29,7 +29,7 @@ export const isSsmlAvailable = (): boolean =>
 
 export const generateWordDefinitionDescription = (
   word: string,
-  definition: IWordDefinition | null
+  definition: WordDefinition | null
 ): string =>
   definition
     ? definition.etymologies

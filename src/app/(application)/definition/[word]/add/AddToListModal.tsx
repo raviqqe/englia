@@ -15,11 +15,11 @@ import {
 import { useAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const AddToListModal = ({ word }: IProps): JSX.Element => {
+export const AddToListModal = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => wordListLister.list(), []);
   const { value: lists, done, next, loading } = useAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({

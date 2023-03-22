@@ -1,21 +1,21 @@
 import Fuse from "fuse.js";
-import { type IWordSuggester } from "./word-suggester";
+import { type WordSuggester } from "./word-suggester";
 
 const options = { keys: [] };
 
-interface IFuseIndex {
+interface FuseIndex {
   keys: readonly string[];
   records: unknown;
 }
 
-export class FuseWordSuggester implements IWordSuggester {
+export class FuseWordSuggester implements WordSuggester {
   private readonly fuse: Fuse<string>;
 
-  constructor(words: string[], index: IFuseIndex) {
+  constructor(words: string[], index: FuseIndex) {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));
   }
 
-  public static createIndex(words: string[]): IFuseIndex {
+  public static createIndex(words: string[]): FuseIndex {
     return Fuse.createIndex(options.keys, words).toJSON();
   }
 

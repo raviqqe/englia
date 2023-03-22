@@ -2,10 +2,10 @@
 
 import { useId } from "react";
 import styles from "./WordListCheckBox.module.scss";
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 
-interface IProps {
-  list: IWordList;
+interface Props {
+  list: WordList;
   checked: boolean;
   onChange: (checked: boolean) => void;
 }
@@ -14,7 +14,7 @@ export const WordListCheckBox = ({
   list,
   checked,
   onChange,
-}: IProps): JSX.Element => {
+}: Props): JSX.Element => {
   const id = useId();
 
   return (

@@ -5,7 +5,7 @@ import { Link } from "./Link";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   word: string;
   partOfSpeech: string;
   definition: string;
@@ -15,7 +15,7 @@ export const Flashcard = ({
   word,
   partOfSpeech,
   definition,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={classes("card", "front")}>
       <h2 className={styles.word}>{word}</h2>

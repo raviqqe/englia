@@ -1,12 +1,12 @@
 import { Button } from "./Button";
 import { CloseIcon } from "./icons";
 
-interface IProps {
+interface Props {
   disabled?: boolean;
   onClick: () => void;
 }
 
-export const CancelButton = (props: IProps): JSX.Element => (
+export const CancelButton = (props: Props): JSX.Element => (
   <Button icon={<CloseIcon />} theme="secondary" {...props}>
     Cancel
   </Button>

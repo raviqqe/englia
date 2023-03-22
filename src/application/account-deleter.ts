@@ -1,13 +1,13 @@
 import {
-  type IAuthenticationController,
-  type ISearchHistoryRepository,
+  type AuthenticationController,
+  type SearchHistoryRepository,
 } from "@/infrastructure";
 
 export class AccountDeleter {
   constructor(
-    private readonly authenticationController: IAuthenticationController,
-    private readonly localSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository
+    private readonly authenticationController: AuthenticationController,
+    private readonly localSearchHistoryRepository: SearchHistoryRepository,
+    private readonly remoteSearchHistoryRepository: SearchHistoryRepository
   ) {}
 
   public async delete(): Promise<void> {

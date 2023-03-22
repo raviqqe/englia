@@ -5,15 +5,15 @@ import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
-import { type IPartOfSpeechDefinition } from "@/domain";
+import type * as domain from "@/domain";
 
-interface IProps {
-  definition: IPartOfSpeechDefinition;
+interface Props {
+  definition: domain.PartOfSpeechDefinition;
 }
 
 export const PartOfSpeechDefinition = ({
   definition: { attributes, description, examples, subDefinitions },
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <ExamplesProvider>
     <div className={styles.container}>
       <div className={styles.definition}>

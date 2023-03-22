@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type IJsonHttpClient } from "./http";
+import { type JsonHttpClient } from "./http";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
@@ -20,7 +20,7 @@ const responseType = z.union([
 ]);
 
 export class WiktionaryPageFetcher {
-  constructor(private readonly client: IJsonHttpClient) {}
+  constructor(private readonly client: JsonHttpClient) {}
 
   public async fetch(word: string): Promise<string | null> {
     word = word.trim();

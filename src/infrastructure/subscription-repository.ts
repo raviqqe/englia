@@ -1,19 +1,19 @@
-export interface ISubscriptionInput {
+export interface SubscriptionInput {
   token: string;
   userId: string;
 }
 
-export interface ISubscriptionUpdate {
+export interface SubscriptionUpdate {
   cancelled: boolean;
 }
 
-export interface ISubscription extends ISubscriptionInput, ISubscriptionUpdate {
+export interface Subscription extends SubscriptionInput, SubscriptionUpdate {
   time: Date;
 }
 
-export interface ISubscriptionRepository {
-  create(input: ISubscriptionInput): Promise<void>;
-  update(token: string, data: Partial<ISubscriptionUpdate>): Promise<void>;
-  findByToken(token: string): Promise<ISubscription | null>;
-  findByUserId(userId: string): Promise<ISubscription | null>;
+export interface SubscriptionRepository {
+  create(input: SubscriptionInput): Promise<void>;
+  update(token: string, data: Partial<SubscriptionUpdate>): Promise<void>;
+  findByToken(token: string): Promise<Subscription | null>;
+  findByUserId(userId: string): Promise<Subscription | null>;
 }

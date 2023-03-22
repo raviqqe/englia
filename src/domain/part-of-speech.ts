@@ -1,8 +1,8 @@
-import { type IAttribute } from "./attribute";
-import { type IPartOfSpeechDefinition } from "./part-of-speech-definition";
+import { type Attribute } from "./attribute";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition";
 
-export interface IPartOfSpeech {
-  attributes: IAttribute[];
+export interface PartOfSpeech {
+  attributes: Attribute[];
   partOfSpeech: string;
-  definitions: IPartOfSpeechDefinition[];
+  definitions: PartOfSpeechDefinition[];
 }

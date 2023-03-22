@@ -1,14 +1,14 @@
 import { Fragment } from "react";
 import styles from "./DefinitionAttributeList.module.scss";
-import { type IAttribute } from "@/domain";
+import { type Attribute } from "@/domain";
 
-interface IProps {
-  attributes: IAttribute[];
+interface Props {
+  attributes: Attribute[];
 }
 
 export const DefinitionAttributeList = ({
   attributes,
-}: IProps): JSX.Element | null =>
+}: Props): JSX.Element | null =>
   attributes.length > 0 ? (
     <span className={styles.container}>
       (

@@ -7,13 +7,13 @@ import { useVisible } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   title: ReactNode;
   image: ReactNode;
   children: ReactNode;
 }
 
-export const Feature = ({ title, image, children }: IProps): JSX.Element => {
+export const Feature = ({ title, image, children }: Props): JSX.Element => {
   const { ref, visible } = useVisible(0.3);
 
   return (

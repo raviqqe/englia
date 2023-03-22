@@ -2,11 +2,11 @@ import classNames from "classnames";
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
-import { type IWordDefinition } from "@/domain";
+import type * as domain from "@/domain";
 
-interface IProps {
+interface Props {
   className?: string;
-  definition: IWordDefinition;
+  definition: domain.WordDefinition;
   actionable?: boolean;
 }
 
@@ -14,7 +14,7 @@ export const WordDefinition = ({
   className,
   definition,
   actionable,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     {definition.etymologies.map((etymology, index) => (
       <Etymology

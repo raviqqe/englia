@@ -1,4 +1,4 @@
-export interface IAttribute {
+export interface Attribute {
   name: string;
   value: string | null;
 }

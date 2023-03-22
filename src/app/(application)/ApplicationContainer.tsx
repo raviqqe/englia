@@ -8,11 +8,11 @@ import { useSettings } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export const ApplicationContainer = ({ children }: IProps): JSX.Element => {
+export const ApplicationContainer = ({ children }: Props): JSX.Element => {
   const { theme } = useSettings();
 
   return (

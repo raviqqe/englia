@@ -3,7 +3,7 @@ import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
 import { wikipediaPageFetcher } from "@/main/server";
 
-interface IProps {
+interface Props {
   className?: string;
   word: string;
 }
@@ -11,7 +11,7 @@ interface IProps {
 export const ReferenceList = async ({
   className,
   word,
-}: IProps): Promise<JSX.Element> => {
+}: Props): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
   const page = await wikipediaPageFetcher.fetch(word);
 

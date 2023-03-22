@@ -1,9 +1,9 @@
 import { Message } from "./Message";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const WordNotFoundMessage = ({ word }: IProps): JSX.Element => (
+export const WordNotFoundMessage = ({ word }: Props): JSX.Element => (
   <Message>&quot;{word}&quot; is not found in our dictionary.</Message>
 );

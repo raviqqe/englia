@@ -1,5 +1,5 @@
 import { type androidpublisher_v3, GoogleApis, Auth } from "googleapis";
-import { type IErrorReporter } from "./error-reporter";
+import { type ErrorReporter } from "./error-reporter";
 
 enum SubscriptionState {
   Active = "SUBSCRIPTION_STATE_ACTIVE",
@@ -19,13 +19,13 @@ export class GooglePlayPurchaseManager {
     private readonly packageName: string,
     private readonly subscriptionId: string,
     google: GoogleApis,
-    private readonly errorReporter: IErrorReporter
+    private readonly errorReporter: ErrorReporter
   ) {
     this.client = google.androidpublisher("v3");
   }
 
   public static async build(
-    errorReporter: IErrorReporter,
+    errorReporter: ErrorReporter,
     packageName: string,
     subscriptionId: string,
     keyFile?: string

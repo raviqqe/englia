@@ -1,13 +1,13 @@
 import asyncPool from "tiny-async-pool";
-import { type ITextHttpClient } from "./http";
-import { type ILogger } from "./logger";
+import { type TextHttpClient } from "./http";
+import { type Logger } from "./logger";
 import { type PopularWordFetcher } from "./popular-word-fetcher";
 
 export class CacheInitializer {
   constructor(
     private readonly popularWordFetcher: PopularWordFetcher,
-    private readonly client: ITextHttpClient,
-    private readonly logger: ILogger,
+    private readonly client: TextHttpClient,
+    private readonly logger: Logger,
     private readonly domain: string,
     private readonly concurrency: number
   ) {}

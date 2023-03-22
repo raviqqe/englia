@@ -5,12 +5,12 @@ import styles from "./Loading.module.scss";
 import { LoadingText } from "./LoadingText";
 import { Message } from "./Message";
 
-interface IProps {
+interface Props {
   className?: string;
 }
 
 export const Loading = forwardRef(
-  ({ className }: IProps, ref: Ref<HTMLDivElement>): JSX.Element => (
+  ({ className }: Props, ref: Ref<HTMLDivElement>): JSX.Element => (
     <Message className={classNames(styles.container, className)} ref={ref}>
       <span className={styles.icon}>
         <BiLoaderAlt />

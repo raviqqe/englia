@@ -3,11 +3,11 @@
 import { useAsync } from "react-use";
 import { searchHistorySaver } from "@/main/client";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const SaveSearchHistory = ({ word }: IProps): null => {
+export const SaveSearchHistory = ({ word }: Props): null => {
   useAsync(async () => searchHistorySaver.save(word), []);
 
   return null;

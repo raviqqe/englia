@@ -1,3 +1,3 @@
-export interface IJsonHttpClient {
+export interface JsonHttpClient {
   get: (url: string) => Promise<unknown>;
 }

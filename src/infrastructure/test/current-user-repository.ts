@@ -1,7 +1,7 @@
 import { type Mocked, vi } from "vitest";
-import { type ICurrentUserRepository } from "../current-user-repository";
+import { type CurrentUserRepository } from "../current-user-repository";
 import { user } from "@/domain/test";
 
-export const currentUserRepository: Mocked<ICurrentUserRepository> = {
+export const currentUserRepository: Mocked<CurrentUserRepository> = {
   find: vi.fn(async () => user),
 };

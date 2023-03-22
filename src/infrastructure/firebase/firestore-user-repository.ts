@@ -5,26 +5,26 @@ import {
   getFirestore,
   type DocumentReference,
 } from "firebase-admin/firestore";
-import { type IUserRepository } from "../user-repository";
-import { type IUser } from "@/domain";
+import { type UserRepository } from "../user-repository";
+import { type User } from "@/domain";
 
 const collectionPath = "users";
 
-export class FirestoreUserRepository implements IUserRepository {
+export class FirestoreUserRepository implements UserRepository {
   private readonly firestore: Firestore;
 
   constructor(app: App) {
     this.firestore = getFirestore(app);
   }
 
-  public async find(id: string): Promise<IUser> {
+  public async find(id: string): Promise<User> {
     return {
       subscribed: false,
       ...(await this.getDocument(id).get()).data(),
     };
   }
 
-  public async update(id: string, data: Partial<IUser>): Promise<void> {
+  public async update(id: string, data: Partial<User>): Promise<void> {
     await this.getDocument(id).update(data);
   }
 

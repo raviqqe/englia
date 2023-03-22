@@ -4,13 +4,13 @@ import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definiti
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
-import { type IWordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain";
 import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
-  type IJsonHttpClient,
+  type JsonHttpClient,
   type WordSearcher,
-  type IErrorReporter,
+  type ErrorReporter,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
@@ -26,8 +26,8 @@ import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
-import { type IUserRepository } from "@/infrastructure/user-repository";
+import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
@@ -44,7 +44,7 @@ const firebaseKeyPath = await serviceAccountInitializer.initialize(
   firebaseKeyName
 );
 
-const errorReporter: IErrorReporter = new SentryErrorReporter();
+const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.storageBucket,
@@ -55,12 +55,12 @@ const firebaseApp = new FirebaseAdminInitializer(
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
-const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
+const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
 
-export const subscriptionRepository: ISubscriptionRepository =
+export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
 
-export const userRepository: IUserRepository = new FirestoreUserRepository(
+export const userRepository: UserRepository = new FirestoreUserRepository(
   firebaseApp
 );
 
@@ -88,7 +88,7 @@ export const wordSearcher: WordSearcher = new FallbackWordSearcher(
         )
       )
     ),
-    new FirestoreCache<IWordDefinition>(
+    new FirestoreCache<WordDefinition>(
       firebaseApp,
       "words",
       configuration.definitionParserVersion

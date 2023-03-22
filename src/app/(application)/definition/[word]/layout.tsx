@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
-import { type IProps as IPageProps } from "./page";
+import { type Props as PageProps } from "./page";
 import {
   Footer,
   WiktionaryNotice,
@@ -10,14 +10,14 @@ import { ReferenceList, WordDefinition } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
-interface IProps extends IPageProps {
+interface Props extends PageProps {
   children: ReactNode;
 }
 
 export default async ({
   params: { word },
   children,
-}: IProps): Promise<JSX.Element> => {
+}: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word, "");
   const definition = await wordSearcher.search(word);
 

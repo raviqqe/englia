@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 
 const font = Inter({ subsets: ["latin"] });
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head />
     <body className={font.className}>{children}</body>
