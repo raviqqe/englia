@@ -1,7 +1,7 @@
 import { flow } from "lodash-unified";
 import { withSentryConfig } from "@sentry/nextjs";
 import withBundleAnalyzer from "@next/bundle-analyzer";
-import withWorkbox from "next-with-workbox";
+import withPwa from "@ducanh2912/next-pwa";
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com apis.google.com *.sentry.io 
@@ -77,7 +77,7 @@ const configuration = {
 };
 
 export default flow(
-  withWorkbox,
+  withPwa(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
     withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
