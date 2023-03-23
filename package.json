@@ -42,7 +42,7 @@
     "fuse.js": "^6.6.2",
     "googleapis": "^113.0.0",
     "got": "^12.6.0",
-    "htmlparser2": "^8.0.1",
+    "htmlparser2": "^8.0.2",
     "localforage": "^1.10.0",
     "lodash-unified": "^1.0.3",
     "luxon": "^3.3.0",
