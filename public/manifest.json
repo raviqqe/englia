@@ -1,7 +1,7 @@
 {
   "name": "InfiniDict",
   "short_name": "InfiniDict",
-  "description": "Search, learn, and memorize English words.",
+  "description": "The fast and distraction-free English dictionary app with search history, word lists, flashcards, etc. It runs on any devices",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "en",
