@@ -55,6 +55,7 @@ const configuration = {
       "node_modules/@swc/core-linux-x64-musl",
     ],
   },
+  poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: async () => {
