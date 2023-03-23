@@ -26,6 +26,10 @@
   text-decoration: none;
 }
 
+.icon {
+  filter: drop-shadow(var(--small-box-shadow));
+}
+
 .title {
   color: var(--inverted-text-color);
   margin: 0;

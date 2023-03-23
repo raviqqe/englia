@@ -2,12 +2,12 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="167.56328mm"
-   height="167.56328mm"
-   viewBox="0 0 167.56328 167.56326"
+   width="87.3125mm"
+   height="108.5732mm"
+   viewBox="0 0 87.312503 108.57319"
    version="1.1"
    id="svg5"
-   sodipodi:docname="favicon.svg"
+   sodipodi:docname="flat-icon.svg"
    inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -25,28 +25,65 @@
      inkscape:document-units="mm"
      showgrid="true"
      showguides="true"
-     inkscape:zoom="0.78054524"
-     inkscape:cx="229.96745"
-     inkscape:cy="257.5123"
+     inkscape:zoom="0.55155974"
+     inkscape:cx="-518.52951"
+     inkscape:cy="373.48629"
      inkscape:window-width="1470"
      inkscape:window-height="806"
      inkscape:window-x="0"
      inkscape:window-y="37"
      inkscape:window-maximized="0"
-     inkscape:current-layer="svg5">
+     inkscape:current-layer="layer8">
     <inkscape:grid
        type="xygrid"
        id="grid9"
-       originx="14.989968"
-       originy="-16.760025" />
+       originx="-25.134901"
+       originy="-51.593562" />
   </sodipodi:namedview>
   <defs
-     id="defs2" />
+     id="defs2">
+    <filter
+       style="color-interpolation-filters:sRGB"
+       inkscape:label="Drop Shadow"
+       id="filter39637"
+       x="-0.29798269"
+       y="-0.13243675"
+       width="1.6432095"
+       height="1.2858717">
+      <feFlood
+         flood-opacity="0.498039"
+         flood-color="rgb(78,78,78)"
+         result="flood"
+         id="feFlood39627" />
+      <feComposite
+         in="flood"
+         in2="SourceGraphic"
+         operator="in"
+         result="composite1"
+         id="feComposite39629" />
+      <feGaussianBlur
+         in="composite1"
+         stdDeviation="2.5"
+         result="blur"
+         id="feGaussianBlur39631" />
+      <feOffset
+         dx="2"
+         dy="2"
+         result="offset"
+         id="feOffset39633" />
+      <feComposite
+         in="SourceGraphic"
+         in2="offset"
+         operator="over"
+         result="composite2"
+         id="feComposite39635" />
+    </filter>
+  </defs>
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(14.989969,-16.760052)"
+     transform="translate(-25.134898,-51.593579)"
      style="display:none">
     <path
        id="path2642"
@@ -62,7 +99,7 @@
      id="layer6"
      inkscape:label="Layer 3"
      style="display:none"
-     transform="translate(4.4066334,7.0574448)">
+     transform="translate(-35.718234,-27.776082)">
     <path
        id="path2866"
        style="color:#000000;fill:#f500eb;fill-opacity:1;stroke:none;stroke-opacity:1;-inkscape-stroke:none"
@@ -74,47 +111,37 @@
      id="layer5"
      inkscape:label="Layer 2"
      style="display:none"
-     transform="translate(4.4066334,7.0574448)" />
+     transform="translate(-35.718234,-27.776082)" />
   <g
      inkscape:groupmode="layer"
      id="layer7"
      inkscape:label="Layer 4"
      style="display:none"
-     transform="translate(4.4066334,7.0574448)">
+     transform="translate(-35.718234,-27.776082)">
     <path
        id="path2873"
        style="color:#000000;fill:#03ffd4;fill-opacity:1;stroke:none;stroke-opacity:1;-inkscape-stroke:none"
        d="m 41.009897,81.890438 v 9.255249 l 13.2302,7.938534 v -9.255766 z m 55.5625,0 -13.22865,7.936983 v 9.256283 l 13.22865,-7.936983 z m -42.3323,25.400002 -13.2302,7.93853 v 9.25577 l 13.2302,-7.93802 z m 29.10365,5.1e-4 v 3.83388 c 0,1.86745 -0.08504,3.62171 -0.242362,5.27771 l 12.124841,7.27449 c 0.60265,-2.66694 1.01897,-5.50702 1.21543,-8.52712 z"
        transform="translate(10.583336,-23.817497)" />
   </g>
-  <circle
-     style="fill:#4c7e80;stroke-width:18.6268"
-     id="path473"
-     cx="83.781639"
-     cy="83.781639"
-     r="83.781639" />
   <g
      inkscape:groupmode="layer"
      id="layer8"
      inkscape:label="result"
-     transform="translate(4.4066334,7.0574448)">
-    <g
-       id="g2581"
-       transform="translate(5.16e-4,-1.5870532)">
-      <path
-         style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
-         d="m 25.134898,72.365437 v 61.644303 l 12.490193,-7.49412 v -9.25525 l -4.552693,2.73162 V 86.38267 l 28.005523,16.80466 -3.453019,2.07222 v 9.2568 L 68.791147,107.8165 112.4474,134.00974 V 72.365437 l -12.488646,7.493082 v 9.2568 l 4.551146,-2.730582 v 33.605703 l -28.006046,-16.80311 3.455086,-2.07274 v -9.256286 l -11.167793,6.700367 z"
-         id="path3721"
-         transform="translate(10.583336,-23.817497)" />
-      <path
-         style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
-         d="m 51.593233,27.776082 v 26.762707 l 13.230199,7.938016 V 41.00473 h 29.10365 v 38.933543 l 13.223998,7.934399 0.005,-60.09659 z"
-         id="path3996" />
-      <path
-         style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
-         d="m 51.593233,70.864406 13.230199,7.938016 v 43.407168 c 0,0 -22.939555,3.7833 0,0 28.293972,-4.66637 28.430307,-26.349287 28.430307,-26.349287 l 11.763621,7.058477 c 0,0 -3.10891,14.27106 -17.537632,24.16744 -11.868872,8.14062 -35.886495,9.16851 -35.886495,9.16851 z"
-         id="path3998"
-         sodipodi:nodetypes="cccsccscc" />
-    </g>
+     transform="translate(-35.718234,-27.776082)">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
+       d="m 25.134898,72.365437 v 61.644303 l 12.490193,-7.49412 v -9.25525 l -4.552693,2.73162 V 86.38267 l 28.005523,16.80466 -3.453019,2.07222 v 9.2568 L 68.791147,107.8165 112.4474,134.00974 V 72.365437 l -12.488646,7.493082 v 9.2568 l 4.551146,-2.730582 v 33.605703 l -28.006046,-16.80311 3.455086,-2.07274 v -9.256286 l -11.167793,6.700367 z"
+       id="path3721"
+       transform="translate(10.583336,-23.817497)" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
+       d="m 51.593233,27.776082 v 26.762707 l 13.230199,7.938016 V 41.00473 h 29.10365 v 38.933543 l 13.223998,7.934399 0.005,-60.09659 z"
+       id="path3996" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:20;stroke-dasharray:none;stroke-opacity:1"
+       d="m 51.593233,70.864406 13.230199,7.938016 v 43.407168 c 0,0 -22.939555,3.7833 0,0 28.293972,-4.66637 28.430307,-26.349287 28.430307,-26.349287 l 11.763621,7.058477 c 0,0 -2.69917,14.89673 -17.537632,24.16744 -17.37142,10.85323 -35.886495,9.16851 -35.886495,9.16851 z"
+       id="path3998"
+       sodipodi:nodetypes="cccsccscc" />
   </g>
 </svg>

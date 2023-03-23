@@ -11,13 +11,24 @@
   "theme_color": "#4c7e80",
   "icons": [
     {
+      "src": "/maskable-icon.svg",
+      "sizes": "any",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/maskable-icon.svg",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
       "src": "/icon.svg",
       "sizes": "any",
       "purpose": "any"
     },
     {
       "src": "/icon.png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
     }
   ],
   "shortcuts": [],
