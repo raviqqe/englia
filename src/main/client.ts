@@ -5,6 +5,7 @@ import {
   initializeAuth,
 } from "firebase/auth";
 import { AccountDeleter } from "@/application/account-deleter";
+import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
 import { SearchHistorySaver } from "@/application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
@@ -161,6 +162,11 @@ export const wordListWordCreator = new WordListWordCreator(
 
 export const wordListWordLister = new WordListWordLister(
   authenticationController,
+  wordListRepository
+);
+
+export const flashcardWordListLister = new FlashcardWordListLister(
+  wordListLister,
   wordListRepository
 );
 
