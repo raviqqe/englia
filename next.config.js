@@ -77,7 +77,7 @@ const configuration = {
 };
 
 export default flow(
-  withPwa(),
+  withPwa({ dest: "public" }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
     withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
