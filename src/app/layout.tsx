@@ -3,9 +3,7 @@ import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
-import { FunctionWarmer } from "./FunctionWarmer";
 import { GoogleAnalytics } from "./GoogleAnalytics";
-import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -27,8 +25,6 @@ export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head />
     <body className={font.className}>{children}</body>
-    <ServiceWorker />
-    <FunctionWarmer />
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
     <GoogleAnalytics />
