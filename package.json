@@ -20,7 +20,7 @@
     "lint:js": "eslint --cache 'src/**/*.ts{,x}'",
     "lint:css": "stylelint 'src/**/*.{,s}css'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
-    "format": "prettier --write '{asset,src}/**/*.{scss,svg,ts,tsx}'",
+    "format": "prettier --write '{asset,src,test}/**/*.{html,scss,svg,ts,tsx}'",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
     "deploy": "firebase deploy",
