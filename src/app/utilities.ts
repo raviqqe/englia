@@ -41,8 +41,7 @@ export const generateWordDefinitionDescription = (
             .join(" ")
         )
         .join(" ")
-        .slice(0, 80) +
-      `… See more about definitions, pronunciation, and examples of "${word}."`
+        .slice(0, 155) + "…"
     : `"${word}" is not found in our dictionary.`;
 
 export const buildDefinitionUrl = (word: string): string =>
