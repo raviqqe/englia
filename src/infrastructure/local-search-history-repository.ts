@@ -6,7 +6,7 @@ import { type SavedWord } from "@/domain/saved-word";
 const key = "search-history-v2";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  constructor(private readonly searchHistoryLimit: number) {}
+  constructor(private readonly limit: number) {}
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async *list(): AsyncIterable<SavedWord[]> {
@@ -21,7 +21,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
           { time: new Date(), word },
           ...(await this.getWords()).filter((saved) => saved.word !== word),
         ],
-        this.searchHistoryLimit
+        this.limit
       )
     );
   }
