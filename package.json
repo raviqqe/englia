@@ -85,7 +85,7 @@
     "firebase-tools": "^11.25.1",
     "jsdom": "^21.1.1",
     "next-sitemap": "^4.0.6",
-    "sass": "^1.59.3",
+    "sass": "^1.60.0",
     "stylelint": "^15.3.0",
     "stylelint-config-css-modules": "^4.2.0",
     "stylelint-config-standard-scss": "^7.0.1",
