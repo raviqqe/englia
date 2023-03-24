@@ -2,6 +2,8 @@
 
 English dictionary for English learners.
 
+- [Store listing](store-listing.md)
+
 ## Infrastructure
 
 - [Wiktionary](https://en.wiktionary.org)
