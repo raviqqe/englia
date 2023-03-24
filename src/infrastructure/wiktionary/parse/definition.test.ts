@@ -29,6 +29,7 @@ for (const page of [
   "possess",
   "rectangular",
   "savannah",
+  "Solanum",
   "sound",
   "sovereign",
   "synapse",

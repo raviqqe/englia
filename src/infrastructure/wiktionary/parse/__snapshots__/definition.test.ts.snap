@@ -1,5 +1,30 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`parses a page of Solanum 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A taxonomic genus within the family Solanaceae – nightshades (sensu stricto); mostly poisonous, but including food plants such as tomato, potato and aubergine.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "proper noun",
+        },
+      ],
+      "pronunciation": null,
+      "word": "Solanum",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of apple 1`] = `
 {
   "etymologies": [

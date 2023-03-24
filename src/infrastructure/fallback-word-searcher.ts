@@ -5,8 +5,7 @@ export class FallbackWordSearcher implements WordSearcher {
   constructor(
     private readonly primarySearcher: WordSearcher,
     private readonly fallbackSearcher: WordSearcher,
-    private readonly errorReporter: ErrorReporter,
-    private readonly missingWords: string[]
+    private readonly errorReporter: ErrorReporter
   ) {}
 
   public async search(word: string): Promise<WordDefinition | null> {
@@ -22,7 +21,7 @@ export class FallbackWordSearcher implements WordSearcher {
 
     const definition = await this.fallbackSearcher.search(word);
 
-    if (definition && !this.missingWords.includes(word)) {
+    if (definition) {
       await this.errorReporter.report(new Error("Word definition missing"), {
         word,
       });

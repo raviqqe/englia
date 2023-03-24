@@ -46,7 +46,7 @@ interface Language {
 }
 
 const multiLineSeparator = " / ";
-const englishId = "English";
+const languageIds = ["English", "Translingual"];
 
 export const parseDefinition = (html: string): WordDefinition | null => {
   const node = parseDocument(html).firstChild;
@@ -55,8 +55,9 @@ export const parseDefinition = (html: string): WordDefinition | null => {
     return null;
   }
 
-  const language = page()(nodeInput(node.firstChild)).find(
-    ({ id }) => id === englishId
+  const languages = page()(nodeInput(node.firstChild));
+  const [language] = compact(
+    languageIds.map((id) => languages.find((language) => language.id === id))
   );
 
   return language ? { etymologies: language.etymologies } : null;
@@ -142,13 +143,15 @@ export const word = (): Parser<
         )
       ),
       inner(
-        element((node: ChildNode) => hasTag(node, "p")),
+        element((element) => hasTag(element, "p")),
         prefix(
           many(blank()),
           sequence(
             element(
               (element) =>
-                hasTag(element, "strong") && hasClass(element, "headword")
+                (hasTag(element, "strong") && hasClass(element, "headword")) ||
+                // spell-checker: disable-next-line
+                (hasTag(element, "span") && hasClass(element, "infl-inline"))
             ),
             option(wordAttributes())
           )
