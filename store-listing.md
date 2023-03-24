@@ -1,5 +1,9 @@
 # Store listing
 
+## Short description
+
+The fast zero-distraction English dictionary
+
 ## Description
 
 Welcome to InfiniDict, the fast distraction-free English dictionary app! With our app, you'll have the power of a comprehensive dictionary right at your fingertips, whenever you need it. Here are some of the key features that make our app stand out:
