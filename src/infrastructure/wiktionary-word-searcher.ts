@@ -8,12 +8,15 @@ export class WiktionaryWordSearcher implements WordSearcher {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
 
   public async search(word: string): Promise<WordDefinition | null> {
-    const page =
-      (await this.wiktionaryPageFetcher.fetch(word)) ??
-      (await this.wiktionaryPageFetcher.fetch(word.toLowerCase())) ??
-      (await this.wiktionaryPageFetcher.fetch(
-        capitalizeText(word.toLowerCase())
-      ));
+    return (
+      (await this.searchWord(word)) ??
+      (await this.searchWord(word.toLowerCase())) ??
+      (await this.searchWord(capitalizeText(word.toLowerCase())))
+    );
+  }
+
+  private async searchWord(word: string): Promise<WordDefinition | null> {
+    const page = await this.wiktionaryPageFetcher.fetch(word);
 
     return page ? wiktionary.parseDefinition(page) : null;
   }

@@ -28,8 +28,15 @@ it("searches a word in different cases", async () => {
   const fetchMock = vi.fn(async () => null);
   vi.spyOn(fetcher, "fetch").mockImplementation(fetchMock);
 
-  await searcher.search("APPle");
+  expect(await searcher.search("APPle")).toBe(null);
+  expect(fetchMock.mock.calls).toEqual([["APPle"], ["apple"], ["Apple"]]);
+});
 
+it("falls back to a different case if parsing fails", async () => {
+  const fetchMock = vi.fn(async () => "<html></html>");
+  vi.spyOn(fetcher, "fetch").mockImplementation(fetchMock);
+
+  expect(await searcher.search("APPle")).toBe(null);
   expect(fetchMock.mock.calls).toEqual([["APPle"], ["apple"], ["Apple"]]);
 });
 
