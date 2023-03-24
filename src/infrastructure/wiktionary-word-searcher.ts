@@ -11,7 +11,7 @@ export class WiktionaryWordSearcher implements WordSearcher {
     return (
       (await this.searchWord(word)) ??
       (await this.searchWord(word.toLowerCase())) ??
-      (await this.searchWord(capitalizeText(word.toLowerCase())))
+      this.searchWord(capitalizeText(word.toLowerCase()))
     );
   }
 
