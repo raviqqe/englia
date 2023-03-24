@@ -2,9 +2,7 @@
 
 ## Description
 
-Sure, here's a possible store listing description for your dictionary app:
-
-Welcome to the ultimate dictionary app! With our app, you'll have the power of a comprehensive dictionary right at your fingertips, whenever you need it. Here are some of the key features that make our app stand out:
+Welcome to InfiniDict, the fast distraction-free English dictionary app! With our app, you'll have the power of a comprehensive dictionary right at your fingertips, whenever you need it. Here are some of the key features that make our app stand out:
 
 - Data sync among devices: Whether you're using our app on your phone, tablet, or computer, you can be sure that your saved words, lists, and preferences will be automatically synced across all your devices. Never lose track of your favorite words again!
 - Fast word definition search: Our app uses advanced search algorithms to provide lightning-fast results for any word you're looking up. Plus, with rich definitions that include example sentences, synonyms, and audio pronunciations, you'll have all the information you need to truly understand any word.
