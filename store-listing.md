@@ -10,6 +10,10 @@ Welcome to InfiniDict, the fast distraction-free English dictionary app! With ou
 - Flashcards: Take your vocabulary learning to the next level with our flashcards feature. Create your own sets of words, and use our customizable flashcards to drill yourself on definitions, spelling, and more.
 - Automatic search history: Never forget words you've looked up with our automatic search history feature. You can easily access your previous searches and revisit any word's definition or example sentences.
 
+Plus, with our premium plan, you'll get even more great features:
+
+- Infinite storage: With our premium plan, you'll never have to worry about running out of storage for your word lists, flashcards, or search history. Keep everything you need at your fingertips, no matter how many words you're learning.
+
 Whether you're a student, a language learner, or just someone who loves words, our dictionary app has everything you need to take your vocabulary to the next level. Try it out today!
 
 ## Features
