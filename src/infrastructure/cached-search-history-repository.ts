@@ -8,7 +8,7 @@ export class CachedSearchHistoryRepository implements SearchHistoryRepository {
   constructor(private readonly repository: SearchHistoryRepository) {}
 
   public list(): AsyncIterable<SavedWord[]> {
-    return filter(this.listRaw(), (words) => !!words.length);
+    return filter(this.listRaw(), (words) => words.length);
   }
 
   public async create(word: string): Promise<void> {
