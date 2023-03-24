@@ -55,8 +55,9 @@ export const parseDefinition = (html: string): WordDefinition | null => {
     return null;
   }
 
-  const language = page()(nodeInput(node.firstChild)).find(({ id }) =>
-    languageIds.includes(id)
+  const languages = page()(nodeInput(node.firstChild));
+  const [language] = compact(
+    languageIds.map((id) => languages.find((language) => language.id === id))
   );
 
   return language ? { etymologies: language.etymologies } : null;
