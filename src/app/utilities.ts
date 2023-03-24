@@ -9,6 +9,8 @@ import {
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
 
+const maxDescriptionLength = 150;
+
 export const emptyName = "-";
 
 export const createTitle = (title: string): string =>
@@ -41,7 +43,7 @@ export const generateWordDefinitionDescription = (
             .join(" ")
         )
         .join(" ")
-        .slice(0, 155) + "…"
+        .slice(0, maxDescriptionLength) + "…"
     : `"${word}" is not found in our dictionary.`;
 
 export const buildDefinitionUrl = (word: string): string =>
