@@ -1,5 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`generateWordDefinitionDescription > decodes a word slug 1`] = `"A common, round fruit produced by the tree Malus domestica, cultivated in temper… See more about definitions, pronunciation, and examples of \\"apple.\\""`;
+exports[`generateWordDefinitionDescription > decodes a word slug 1`] = `"A common, round fruit produced by the tree Malus domestica, cultivated in temperate climates. Any fruit or vegetable, or any other thing produced by a…"`;
 
 exports[`generateWordDefinitionDescription > generates a not-found message 1`] = `"\\"foo\\" is not found in our dictionary."`;
