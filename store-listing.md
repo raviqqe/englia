@@ -11,3 +11,11 @@ Welcome to InfiniDict, the fast distraction-free English dictionary app! With ou
 - Automatic search history: Never forget a word you've looked up with our automatic search history feature. You can easily access your previous searches and revisit any word's definition or example sentences.
 
 Whether you're a student, a language learner, or just someone who loves words, our dictionary app has everything you need to take your vocabulary to the next level. Try it out today!
+
+## Features
+
+- Fast word definition search
+- Search history
+- Word lists
+- Flashcards
+- Data sync among devices
