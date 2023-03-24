@@ -27,6 +27,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
+    "@prettier/plugin-xml": "^2.2.0",
     "@raviqqe/hidash": "^1.2.2",
     "@raviqqe/parsdown": "^1.3.2",
     "@sentry/nextjs": "^7.44.2",
