@@ -1,7 +1,10 @@
+"use client";
+
 import { ThreeDotMenu } from "@/app/components";
+import { useState } from "react";
 
 export const Menu = (): JSX.Element => {
-  const [menuOpen, setMenuOpen] = useState(false);]
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
