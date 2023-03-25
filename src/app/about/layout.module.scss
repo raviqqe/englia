@@ -1,9 +1,12 @@
 @import "@/app/system.module";
 
 .container {
-  background-image: url("/background.png");
+  --color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(var(--color), var(--color)),
+    url("/background.png");
   background-repeat: no-repeat;
   background-size: cover;
+  background-blend-mode: lighten;
   width: 100%;
   display: flex;
   flex-direction: column;
