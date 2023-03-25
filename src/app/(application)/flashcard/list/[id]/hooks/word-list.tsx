@@ -9,6 +9,8 @@ import {
   useContext,
   useCallback,
   useState,
+  useMemo,
+  useEffect,
 } from "react";
 import { useAsync } from "react-use";
 import { type WordList } from "@/domain";
@@ -46,17 +48,24 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   );
 
   const [words, setWords] = useState<string[]>([]);
+  const [word, ...restWords] = words;
+  const link = useMemo(
+    () =>
+      `flashcard/list/${id}/` +
+      (word ? `word/${encodeURIComponent(word)}` : `finish`),
+    [word]
+  );
+
+  useEffect(() => router.prefetch(link), [link, router]);
 
   const next = useCallback(() => {
-    const [word, ...restWords] = words;
-
-    if (!word) {
-      setWords(shuffle(allWords));
-      router.push(`flashcard/list/${id}/finish`);
-    } else {
+    if (word) {
       setWords(restWords);
-      router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+    } else {
+      setWords(shuffle(allWords));
     }
+
+    router.push(link);
   }, [router, id, allWords, words, setWords]);
 
   const start = useCallback(() => {
