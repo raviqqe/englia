@@ -1,6 +1,6 @@
 "use client";
 
-import { ThreeDotMenu } from "@/app/components";
+import { CloseIcon, FlatButton, MenuBox, ThreeDotMenu } from "@/app/components";
 import { useState } from "react";
 
 export const Menu = (): JSX.Element => {
@@ -27,31 +27,6 @@ export const Menu = (): JSX.Element => {
           }}
         >
           Rename
-        </FlatButton>
-        <FlatButton
-          icon={<DeleteIcon />}
-          onClick={() => {
-            setMenuOpen(false);
-            setDeletingWords(true);
-          }}
-        >
-          Delete words
-        </FlatButton>
-        <FlatButton
-          icon={<DeleteIcon />}
-          onClick={async () => {
-            if (!window.confirm("Are you sure to delete this list?")) {
-              setMenuOpen(false);
-              return;
-            }
-
-            await wordListRepository.delete(list.id);
-            setMenuOpen(false);
-            router.push("/list");
-          }}
-          theme="dangerous"
-        >
-          Delete list
         </FlatButton>
         <FlatButton
           icon={<CloseIcon />}
