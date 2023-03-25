@@ -1,0 +1,81 @@
+.container {
+  position: relative;
+  width: 24rem;
+  max-width: 100%;
+  perspective: 2000px;
+
+  &:hover {
+    > .front {
+      transform: rotateY(180deg);
+    }
+
+    > .back {
+      transform: rotateY(360deg);
+    }
+  }
+}
+
+.card {
+  width: 100%;
+  min-height: 16rem;
+  padding: var(--page-padding);
+  box-sizing: border-box;
+  border-radius: 1rem;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transition: all 0.2s;
+  transform-style: preserve-3d;
+
+  &.front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--primary-color);
+    color: var(--inverted-text-color);
+  }
+
+  // We assume that back sides are always larger than front ones.
+  &.back {
+    background: var(--card-background-color);
+    border: var(--border);
+    transform: rotateY(180deg);
+  }
+}
+
+.word {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.definition {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.partOfSpeech {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: bold;
+}
+
+.descriptionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.link {
+  font-size: 1.2rem;
+}

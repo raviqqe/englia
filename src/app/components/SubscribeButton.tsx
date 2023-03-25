@@ -4,11 +4,11 @@ import { RiHeartAddFill } from "react-icons/ri";
 import { Button } from "./Button";
 import { useSettings } from "@/app/hooks";
 
-interface IProps {
+interface Props {
   onClick: () => void;
 }
 
-export const SubscribeButton = ({ onClick }: IProps): JSX.Element => {
+export const SubscribeButton = ({ onClick }: Props): JSX.Element => {
   const { subscribed, subscriptionAvailable, loading } = useSettings();
 
   return (

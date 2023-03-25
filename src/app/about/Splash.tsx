@@ -2,11 +2,11 @@ import { type ReactNode } from "react";
 import styles from "./Splash.module.scss";
 import { SearchBar } from "@/app/components/client";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export const Splash = ({ children }: IProps): JSX.Element => (
+export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
       <p className={styles.headline}>

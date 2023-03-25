@@ -1,8 +1,9 @@
+import { flatSlice, defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { type ISavedWord, defer } from "@/domain";
+import { type SavedWord } from "@/domain";
 import {
-  type IAuthenticationController,
-  type ISearchHistoryRepository,
+  type AuthenticationController,
+  type SearchHistoryRepository,
 } from "@/infrastructure";
 
 export class SearchHistoryLister {
@@ -12,23 +13,22 @@ export class SearchHistoryLister {
 
   constructor(
     private readonly subscriptionChecker: SubscriptionChecker,
-    private readonly authenticationController: IAuthenticationController,
-    private readonly localSearchHistoryRepository: ISearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: ISearchHistoryRepository,
+    private readonly authenticationController: AuthenticationController,
+    private readonly localSearchHistoryRepository: SearchHistoryRepository,
+    private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
     private readonly limit: number
   ) {}
 
-  public async *list(): AsyncIterable<ISavedWord[]> {
-    let limit = (await this.isUserSubscribed()) ? Infinity : this.limit;
-
+  public async *list(): AsyncIterable<SavedWord[]> {
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (let words of repository.list()) {
-      words = words.slice(0, limit);
-      limit -= words.length;
-
+    for await (const words of flatSlice(
+      repository.list(),
+      0,
+      (await this.isUserSubscribed()) ? Infinity : this.limit
+    )) {
       yield words;
     }
   }

@@ -8,13 +8,13 @@ import styles from "./MenuItem.module.scss";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   icon: ReactNode;
   name: string;
   href: string;
 }
 
-export const MenuItem = ({ icon, name, href }: IProps): JSX.Element => {
+export const MenuItem = ({ icon, name, href }: Props): JSX.Element => {
   const path = usePathname();
 
   return (

@@ -8,10 +8,10 @@ import {
   Footer,
   Link,
   Loading,
-  Message,
   NoWordListMessage,
   Title,
 } from "@/app/components";
+import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
@@ -40,7 +40,7 @@ export const Page = (): JSX.Element => {
               </li>
               {(lists ?? []).map((list) => (
                 <li key={list.id}>
-                  <WordListLink list={list} />
+                  <WordListLink href={`/list/${list.id}`} list={list} />
                 </li>
               ))}
             </ul>
@@ -48,17 +48,14 @@ export const Page = (): JSX.Element => {
             {!done && <Loading ref={ref} />}
           </>
         ) : (
-          <Message>
-            Word lists require an account. Go to{" "}
-            <Link href="/settings">a settings page</Link> and sign in.
-          </Message>
+          <WordListNotSignedInMessage />
         )}
       </div>
       {!settings.loading.subscribed && !settings.subscribed && (
         <Footer>
           A number of word lists is limited to {configuration.wordList.limit} in
           a free plan. Upgrade to a premium plan for infinite word lists in{" "}
-          <Link href="/settings">a settings page</Link>!
+          <Link href="/profile">a profile page</Link>!
         </Footer>
       )}
     </main>

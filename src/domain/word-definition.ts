@@ -1,5 +1,5 @@
-import { type IEtymology } from "./etymology";
+import { type Etymology } from "./etymology";
 
-export interface IWordDefinition {
-  etymologies: IEtymology[];
+export interface WordDefinition {
+  etymologies: Etymology[];
 }

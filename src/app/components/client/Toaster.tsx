@@ -21,7 +21,7 @@ export const Toaster = (): JSX.Element => {
   });
 
   return (
-    <HotToaster position="bottom-right" reverseOrder={true}>
+    <HotToaster position="bottom-right" reverseOrder>
       {(toast) => <Toast toast={toast} />}
     </HotToaster>
   );

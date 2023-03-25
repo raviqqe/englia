@@ -1,7 +1,7 @@
-import { type IPartOfSpeech } from "./part-of-speech";
+import { type PartOfSpeech } from "./part-of-speech";
 
-export interface IEtymology {
+export interface Etymology {
   word: string;
   pronunciation: string | null;
-  partsOfSpeech: IPartOfSpeech[];
+  partsOfSpeech: PartOfSpeech[];
 }

@@ -1,17 +1,19 @@
 import { type ComponentType } from "react";
 import styles from "./PartOfSpeechDefinitionList.module.scss";
-import { type IPartOfSpeechDefinition } from "@/domain";
+import { type PartOfSpeechDefinition } from "@/domain";
 
-interface IProps {
-  definitions: IPartOfSpeechDefinition[];
-  component: ComponentType<{ definition: IPartOfSpeechDefinition }>;
+interface Props {
+  definitions: PartOfSpeechDefinition[];
+  component: ComponentType<{ definition: PartOfSpeechDefinition }>;
 }
 
 export const PartOfSpeechDefinitionList = ({
   definitions,
-  component: Component,
-}: IProps): JSX.Element | null =>
-  definitions.length ? (
+  component,
+}: Props): JSX.Element | null => {
+  const Component = component;
+
+  return definitions.length ? (
     <ol className={styles.container}>
       {definitions.map((definition) => (
         <li className={styles.definition} key={definition.description}>
@@ -20,3 +22,4 @@ export const PartOfSpeechDefinitionList = ({
       ))}
     </ol>
   ) : null;
+};

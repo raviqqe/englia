@@ -17,12 +17,12 @@ const buildSsml = (word: string, pronunciation: string): string =>
     </speak>
   `.trim();
 
-interface IProps {
+interface Props {
   pronunciation: string;
   word: string;
 }
 
-export const Pronunciation = ({ word, pronunciation }: IProps): JSX.Element => (
+export const Pronunciation = ({ word, pronunciation }: Props): JSX.Element => (
   <div className={styles.container}>
     {pronunciation}
     <CircleButton

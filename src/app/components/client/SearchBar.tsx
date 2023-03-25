@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
@@ -12,11 +13,12 @@ import { internalApiClient } from "@/main/client";
 const prefetchDelay = 200;
 const searchDelay = 500;
 
-interface IProps {
+interface Props {
+  className?: string;
   basePath: string;
 }
 
-export const SearchBar = ({ basePath }: IProps): JSX.Element => {
+export const SearchBar = ({ className, basePath }: Props): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");
@@ -46,7 +48,7 @@ export const SearchBar = ({ basePath }: IProps): JSX.Element => {
 
   return (
     <form
-      className={styles.container}
+      className={classNames(styles.container, className)}
       onSubmit={(event) => {
         event.preventDefault();
 

@@ -4,13 +4,13 @@ import { useRouter } from "next/navigation";
 import { AddIcon, Button } from "@/app/components";
 import { wordListWordCreator } from "@/main/client";
 
-interface IProps {
+interface Props {
   listIds: string[];
   word: string;
   disabled?: boolean;
 }
 
-export const AddButton = ({ listIds, word, disabled }: IProps): JSX.Element => {
+export const AddButton = ({ listIds, word, disabled }: Props): JSX.Element => {
   const router = useRouter();
 
   return (

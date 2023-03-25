@@ -1,14 +1,13 @@
 import styles from "./WordGroup.module.scss";
-import { LinkWordPill, WordPillSet } from "@/app/components";
+import { LinkWordPill, Section, WordPillSet } from "@/app/components";
 
-interface IProps {
+interface Props {
   title: string;
   words: string[];
 }
 
-export const WordGroup = ({ title, words }: IProps): JSX.Element => (
-  <section className={styles.container}>
-    <h2 className={styles.title}>{title}</h2>
+export const WordGroup = ({ title, words }: Props): JSX.Element => (
+  <Section title={title}>
     <div className={styles.words}>
       <WordPillSet>
         {words.map((word) => (
@@ -16,5 +15,5 @@ export const WordGroup = ({ title, words }: IProps): JSX.Element => (
         ))}
       </WordPillSet>
     </div>
-  </section>
+  </Section>
 );

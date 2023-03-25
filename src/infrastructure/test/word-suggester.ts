@@ -1,6 +1,6 @@
 import { type Mocked, vi } from "vitest";
-import { type IWordSuggester } from "../word-suggester";
+import { type WordSuggester } from "../word-suggester";
 
-export const wordSuggester: Mocked<IWordSuggester> = {
+export const wordSuggester: Mocked<WordSuggester> = {
   suggest: vi.fn(async (_: string) => []),
 };

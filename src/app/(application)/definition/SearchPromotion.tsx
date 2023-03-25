@@ -5,11 +5,11 @@ import styles from "./SearchPromotion.module.scss";
 
 const font = Caveat({ subsets: ["latin"] });
 
-interface IProps {
+interface Props {
   className?: string;
 }
 
-export const SearchPromotion = ({ className }: IProps): JSX.Element => (
+export const SearchPromotion = ({ className }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     <HiArrowCircleUp className={styles.icon} />
     <p className={classNames(styles.description, font.className)}>

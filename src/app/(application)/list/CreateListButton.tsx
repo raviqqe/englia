@@ -4,11 +4,11 @@ import { wordListCreator } from "@/main/client";
 
 const label = "Create a list";
 
-interface IProps {
+interface Props {
   onCreate?: () => void;
 }
 
-export const CreateListButton = ({ onCreate }: IProps): JSX.Element => (
+export const CreateListButton = ({ onCreate }: Props): JSX.Element => (
   <button
     aria-label={label}
     className={styles.container}

@@ -1,6 +1,7 @@
 import classNames from "classnames/bind";
 import Link from "next/link";
-import { FaCog, FaHistory, FaList, FaSearch } from "react-icons/fa";
+import { FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
+import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import { ApplicationName } from "@/app/components";
@@ -17,9 +18,10 @@ export const Menu = (): JSX.Element => (
         <MenuItem href="/definition" icon={<FaSearch />} name="Definitions" />
         <MenuItem href="/history" icon={<FaHistory />} name="History" />
         <MenuItem href="/list" icon={<FaList />} name="Lists" />
+        <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
       </div>
       <div className={classes("section", "sub")}>
-        <MenuItem href="/settings" icon={<FaCog />} name="Settings" />
+        <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
       </div>
     </div>
   </nav>

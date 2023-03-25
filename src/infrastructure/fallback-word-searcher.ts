@@ -1,14 +1,14 @@
-import { type IWordDefinition } from "@/domain";
-import { type IWordSearcher, type IErrorReporter } from "@/infrastructure";
+import { type WordDefinition } from "@/domain";
+import { type WordSearcher, type ErrorReporter } from "@/infrastructure";
 
-export class FallbackWordSearcher implements IWordSearcher {
+export class FallbackWordSearcher implements WordSearcher {
   constructor(
-    private readonly primarySearcher: IWordSearcher,
-    private readonly fallbackSearcher: IWordSearcher,
-    private readonly errorReporter: IErrorReporter
+    private readonly primarySearcher: WordSearcher,
+    private readonly fallbackSearcher: WordSearcher,
+    private readonly errorReporter: ErrorReporter
   ) {}
 
-  public async search(word: string): Promise<IWordDefinition | null> {
+  public async search(word: string): Promise<WordDefinition | null> {
     try {
       const definition = await this.primarySearcher.search(word);
 

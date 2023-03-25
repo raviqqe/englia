@@ -1,8 +1,9 @@
+import { defer } from "@raviqqe/hidash";
 import { type SubscriptionChecker } from "./subscription-checker";
-import { defer, sanitizeName } from "@/domain";
+import { sanitizeName } from "@/domain";
 import {
-  type IAuthenticationController,
-  type IWordListRepository,
+  type AuthenticationController,
+  type WordListRepository,
 } from "@/infrastructure";
 
 export class WordListCreator {
@@ -11,9 +12,9 @@ export class WordListCreator {
   );
 
   constructor(
-    private readonly authenticationController: IAuthenticationController,
+    private readonly authenticationController: AuthenticationController,
     private readonly subscriptionChecker: SubscriptionChecker,
-    private readonly wordListRepository: IWordListRepository,
+    private readonly wordListRepository: WordListRepository,
     private readonly limit: number
   ) {}
 

@@ -1,21 +1,23 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
 import configuration from "@/configuration.json";
-import { type IWordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain";
 import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
-  type IJsonHttpClient,
-  type IWordSearcher,
-  type IErrorReporter,
+  type JsonHttpClient,
+  type WordSearcher,
+  type ErrorReporter,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
+import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
@@ -24,8 +26,9 @@ import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { type ISubscriptionRepository } from "@/infrastructure/subscription-repository";
-import { type IUserRepository } from "@/infrastructure/user-repository";
+import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { type UserRepository } from "@/infrastructure/user-repository";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 
@@ -41,7 +44,7 @@ const firebaseKeyPath = await serviceAccountInitializer.initialize(
   firebaseKeyName
 );
 
-const errorReporter: IErrorReporter = new SentryErrorReporter();
+const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.storageBucket,
@@ -52,12 +55,12 @@ const firebaseApp = new FirebaseAdminInitializer(
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
-const jsonHttpClient: IJsonHttpClient = new GotJsonHttpClient();
+const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
 
-export const subscriptionRepository: ISubscriptionRepository =
+export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
 
-export const userRepository: IUserRepository = new FirestoreUserRepository(
+export const userRepository: UserRepository = new FirestoreUserRepository(
   firebaseApp
 );
 
@@ -68,9 +71,14 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
   googlePlayDeveloperApiKeyPath
 );
 
+export const wikipediaPageFetcher = new WikipediaPageFetcher(
+  jsonHttpClient,
+  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
+);
+
 // Application
 
-export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
+export const wordSearcher: WordSearcher = new FallbackWordSearcher(
   new CachedWordSearcher(
     new WiktionaryWordSearcher(
       new WiktionaryPageFetcher(
@@ -80,7 +88,7 @@ export const wordSearcher: IWordSearcher = new FallbackWordSearcher(
         )
       )
     ),
-    new FirestoreCache<IWordDefinition>(
+    new FirestoreCache<WordDefinition>(
       firebaseApp,
       "words",
       configuration.definitionParserVersion
@@ -96,3 +104,7 @@ export const wordSuggester = new WordSuggester(
 );
 
 export const wordSampler = new WordSampler();
+
+export const simpleWordDefinitionSearcher = new SimpleWordDefinitionSearcher(
+  wordSearcher
+);

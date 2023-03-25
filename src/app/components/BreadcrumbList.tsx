@@ -1,10 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 
-interface IProps {
+interface Props {
   children: ReactNode[];
 }
 
-export const BreadcrumbList = ({ children }: IProps): JSX.Element => (
+export const BreadcrumbList = ({ children }: Props): JSX.Element => (
   <span>
     {children.map((child, index) => (
       <Fragment key={index}>

@@ -1,16 +1,16 @@
-import { type IWordList } from "@/domain";
+import { type WordList } from "@/domain";
 import {
-  type IAuthenticationController,
-  type IWordListRepository,
+  type AuthenticationController,
+  type WordListRepository,
 } from "@/infrastructure";
 
 export class WordListFinder {
   constructor(
-    private readonly authenticationController: IAuthenticationController,
-    private readonly wordListRepository: IWordListRepository
+    private readonly authenticationController: AuthenticationController,
+    private readonly wordListRepository: WordListRepository
   ) {}
 
-  public async find(id: string): Promise<IWordList | null> {
+  public async find(id: string): Promise<WordList | null> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     }

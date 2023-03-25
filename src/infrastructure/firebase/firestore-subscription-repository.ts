@@ -6,34 +6,32 @@ import {
   type CollectionReference,
 } from "firebase-admin/firestore";
 import {
-  type ISubscription,
-  type ISubscriptionRepository,
-  type ISubscriptionInput,
-  type ISubscriptionUpdate,
+  type Subscription,
+  type SubscriptionRepository,
+  type SubscriptionInput,
+  type SubscriptionUpdate,
 } from "../subscription-repository";
 
 const collectionPath = "subscriptions";
 
-interface ISubscriptionDocument extends Omit<ISubscription, "time"> {
+interface SubscriptionDocument extends Omit<Subscription, "time"> {
   time: Timestamp;
 }
 
-export class FirestoreSubscriptionRepository
-  implements ISubscriptionRepository
-{
+export class FirestoreSubscriptionRepository implements SubscriptionRepository {
   private readonly firestore: Firestore;
 
   constructor(app: App) {
     this.firestore = getFirestore(app);
   }
 
-  private get collection(): CollectionReference<ISubscriptionDocument> {
+  private get collection(): CollectionReference<SubscriptionDocument> {
     return this.firestore.collection(
       collectionPath
-    ) as CollectionReference<ISubscriptionDocument>;
+    ) as CollectionReference<SubscriptionDocument>;
   }
 
-  public async create(input: ISubscriptionInput): Promise<void> {
+  public async create(input: SubscriptionInput): Promise<void> {
     await this.collection.doc(input.token).set({
       cancelled: false,
       time: Timestamp.now(),
@@ -43,18 +41,18 @@ export class FirestoreSubscriptionRepository
 
   public async update(
     token: string,
-    data: Partial<ISubscriptionUpdate>
+    data: Partial<SubscriptionUpdate>
   ): Promise<void> {
     await this.collection.doc(token).update(data);
   }
 
-  public async findByToken(token: string): Promise<ISubscription | null> {
+  public async findByToken(token: string): Promise<Subscription | null> {
     const document = (await this.collection.doc(token).get()).data();
 
     return document ? this.convertDocument(document) : null;
   }
 
-  public async findByUserId(userId: string): Promise<ISubscription | null> {
+  public async findByUserId(userId: string): Promise<Subscription | null> {
     const document = (
       await this.collection
         .where("userId", "==", userId)
@@ -66,7 +64,7 @@ export class FirestoreSubscriptionRepository
     return document ? this.convertDocument(document) : null;
   }
 
-  private convertDocument(subscription: ISubscriptionDocument): ISubscription {
+  private convertDocument(subscription: SubscriptionDocument): Subscription {
     return { ...subscription, time: subscription.time.toDate() };
   }
 }

@@ -1,5 +1,5 @@
 .container {
-  --vertical-padding: 1.5rem;
+  --vertical-padding: 2rem;
 
   display: flex;
   flex-direction: column;
@@ -12,9 +12,4 @@
   > :not(:last-child) {
     padding-bottom: var(--vertical-padding);
   }
-}
-
-.emptyResult {
-  margin: 0;
-  color: var(--secondary-text-color);
 }

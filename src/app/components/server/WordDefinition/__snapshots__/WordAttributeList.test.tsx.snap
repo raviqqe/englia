@@ -4,7 +4,9 @@ exports[`renders an attribute 1`] = `
 <p
   class="_container_15abca"
 >
-  <i>
+  <i
+    class="_attributeName_15abca"
+  >
     foo
   </i>
 </p>
@@ -14,7 +16,9 @@ exports[`renders an attribute with a value 1`] = `
 <p
   class="_container_15abca"
 >
-  <i>
+  <i
+    class="_attributeName_15abca"
+  >
     foo
   </i>
    
@@ -32,11 +36,15 @@ exports[`renders two attributes 1`] = `
 <p
   class="_container_15abca"
 >
-  <i>
+  <i
+    class="_attributeName_15abca"
+  >
     foo
   </i>
   , 
-  <i>
+  <i
+    class="_attributeName_15abca"
+  >
     bar
   </i>
 </p>

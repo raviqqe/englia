@@ -1,11 +1,11 @@
 import { type ReactNode } from "react";
 import styles from "./Modal.module.scss";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
 // TODO Use a dialog element.
-export const Modal = ({ children }: IProps): JSX.Element => (
+export const Modal = ({ children }: Props): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );

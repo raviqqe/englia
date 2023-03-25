@@ -3,11 +3,11 @@ import { ApplicationContainer } from "./ApplicationContainer";
 import { Menu } from "./Menu";
 import { SettingsProvider } from "@/app/hooks";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <SettingsProvider>
     <ApplicationContainer>
       <Menu />

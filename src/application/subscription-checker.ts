@@ -1,10 +1,10 @@
-import { type IAuthenticationController } from "@/infrastructure";
-import { type ICurrentUserRepository } from "@/infrastructure/current-user-repository";
+import { type AuthenticationController } from "@/infrastructure";
+import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
 
 export class SubscriptionChecker {
   constructor(
-    private readonly authenticationController: IAuthenticationController,
-    private readonly currentUserRepository: ICurrentUserRepository
+    private readonly authenticationController: AuthenticationController,
+    private readonly currentUserRepository: CurrentUserRepository
   ) {}
 
   public async check(): Promise<boolean> {

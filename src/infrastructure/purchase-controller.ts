@@ -1,13 +1,13 @@
-export interface IPrice {
+export interface Price {
   currency: string;
   value: number;
 }
 
 // A purchase controller's implementation can be agnostic about users.
-export interface IPurchaseController {
+export interface PurchaseController {
   purchaseSubscription(): Promise<void>;
   cancelSubscription(): Promise<void>;
-  getPrice(): Promise<IPrice>;
+  getPrice(): Promise<Price>;
   isSubscriptionPurchased(): Promise<boolean>;
   isAvailable(): Promise<boolean>;
 }

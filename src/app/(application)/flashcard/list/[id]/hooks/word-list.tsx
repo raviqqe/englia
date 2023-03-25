@@ -1,0 +1,83 @@
+"use client";
+
+import { toFlatArray } from "@raviqqe/hidash";
+import { shuffle } from "lodash-unified";
+import { useRouter } from "next/navigation";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useCallback,
+  useState,
+  useMemo,
+  useEffect,
+} from "react";
+import { useAsync } from "react-use";
+import { type WordList } from "@/domain";
+import { wordListFinder, wordListWordLister } from "@/main/client";
+
+interface State {
+  list: WordList | null;
+  start: (() => void) | null;
+  next: (() => void) | null;
+}
+
+const Context = createContext<State>({
+  list: null,
+  next: null,
+  start: null,
+});
+
+export const useWordList = (): State => useContext(Context);
+
+interface Props {
+  id: string;
+  children: ReactNode;
+}
+
+export const WordListProvider = ({ id, children }: Props): JSX.Element => {
+  const router = useRouter();
+  const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
+  const { value: allWords } = useAsync(
+    () => toFlatArray(wordListWordLister.list(id)),
+    [id]
+  );
+
+  const [[word, ...restWords], setWords] = useState<string[]>([]);
+  const href = useMemo(
+    () =>
+      `flashcard/list/${id}/` +
+      (word ? `word/${encodeURIComponent(word)}` : "finish"),
+    [id, word]
+  );
+
+  useEffect(() => router.prefetch(href), [href, router]);
+
+  const next = useCallback(() => {
+    setWords(word ? restWords : shuffle(allWords));
+    router.push(href);
+  }, [router, allWords, word, restWords, setWords, href]);
+
+  const start = useCallback(() => {
+    const [word, ...restWords] = shuffle(allWords);
+
+    if (!word) {
+      return;
+    }
+
+    setWords(restWords);
+    router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+  }, [router, id, allWords, setWords]);
+
+  return (
+    <Context.Provider
+      value={{
+        list: list ?? null,
+        next,
+        start: allWords?.length ? start : null,
+      }}
+    >
+      {children}
+    </Context.Provider>
+  );
+};

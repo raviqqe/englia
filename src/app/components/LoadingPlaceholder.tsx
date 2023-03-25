@@ -5,7 +5,7 @@ import styles from "./LoadingPlaceholder.module.scss";
 
 const classes = classNames.bind(styles);
 
-interface IProps {
+interface Props {
   children: ReactNode;
   loading?: boolean;
 }
@@ -13,7 +13,7 @@ interface IProps {
 export const LoadingPlaceholder = ({
   children,
   loading,
-}: IProps): JSX.Element => (
+}: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={classes("children", { hidden: loading })}>{children}</div>
     <Loading className={classes("loading", { hidden: !loading })} />

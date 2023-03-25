@@ -16,15 +16,15 @@ import {
   Timestamp,
 } from "firebase/firestore/lite";
 import { last } from "lodash-unified";
-import { type ISearchHistoryRepository } from "../search-history-repository";
-import { type ISavedWord } from "@/domain/saved-word";
+import { type SearchHistoryRepository } from "../search-history-repository";
+import { type SavedWord } from "@/domain/saved-word";
 
-interface ISavedWordDocument extends Omit<ISavedWord, "time"> {
+interface SavedWordDocument extends Omit<SavedWord, "time"> {
   time: Timestamp;
 }
 
 export class FirestoreSearchHistoryRepository
-  implements ISearchHistoryRepository
+  implements SearchHistoryRepository
 {
   private readonly firestore: Firestore;
 
@@ -36,7 +36,7 @@ export class FirestoreSearchHistoryRepository
     this.firestore = getFirestore(app);
   }
 
-  public async *list(): AsyncIterable<ISavedWord[]> {
+  public async *list(): AsyncIterable<SavedWord[]> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
@@ -70,7 +70,7 @@ export class FirestoreSearchHistoryRepository
     });
   }
 
-  private collection(): CollectionReference<ISavedWordDocument> {
+  private collection(): CollectionReference<SavedWordDocument> {
     const user = this.auth.currentUser;
 
     if (!user) {
@@ -80,6 +80,6 @@ export class FirestoreSearchHistoryRepository
     return collection(
       this.firestore,
       `/users/${user.uid}/words`
-    ) as CollectionReference<ISavedWordDocument>;
+    ) as CollectionReference<SavedWordDocument>;
   }
 }

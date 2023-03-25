@@ -3,8 +3,7 @@ import { Inter } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
-import { FunctionWarmer } from "./FunctionWarmer";
-import { ServiceWorker } from "./ServiceWorker";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
@@ -13,23 +12,21 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
   keywords: ["Dictionary", "English", "Education"],
   manifest: "/manifest.json",
-  title: configuration.name,
+  title: configuration.title,
 };
 
 const font = Inter({ subsets: ["latin"] });
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <html lang="en">
-    <head>
-      <PlausibleProvider domain={configuration.domain} />
-    </head>
+    <head />
     <body className={font.className}>{children}</body>
-    <ServiceWorker />
-    <FunctionWarmer />
     <Axe />
+    <PlausibleProvider domain={configuration.domain} />
+    <GoogleAnalytics />
   </html>
 );

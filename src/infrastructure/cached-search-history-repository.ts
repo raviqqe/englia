@@ -1,17 +1,14 @@
-import { type ISearchHistoryRepository } from "./search-history-repository";
-import { type ISavedWord } from "@/domain/saved-word";
+import { flatSlice, filter } from "@raviqqe/hidash";
+import { type SearchHistoryRepository } from "./search-history-repository";
+import { type SavedWord } from "@/domain/saved-word";
 
-export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
-  private words: ISavedWord[] = [];
+export class CachedSearchHistoryRepository implements SearchHistoryRepository {
+  private words: SavedWord[] = [];
 
-  constructor(private readonly repository: ISearchHistoryRepository) {}
+  constructor(private readonly repository: SearchHistoryRepository) {}
 
-  public async *list(): AsyncIterable<ISavedWord[]> {
-    for await (const words of this.listRaw()) {
-      if (words.length) {
-        yield words;
-      }
-    }
+  public list(): AsyncIterable<SavedWord[]> {
+    return filter(this.listRaw(), (words) => words.length);
   }
 
   public async create(word: string): Promise<void> {
@@ -29,16 +26,16 @@ export class CachedSearchHistoryRepository implements ISearchHistoryRepository {
     await this.repository.delete();
   }
 
-  private async *listRaw(): AsyncIterable<ISavedWord[]> {
+  private async *listRaw(): AsyncIterable<SavedWord[]> {
     yield this.words;
 
-    const length = this.words.length;
-    this.words = [];
-
-    for await (const words of this.repository.list()) {
-      // Cache words first.
+    for await (const words of flatSlice(
+      this.repository.list(),
+      this.words.length,
+      Infinity
+    )) {
       this.words.push(...words);
-      yield words.slice(Math.max(length - this.words.length + words.length, 0));
+      yield words;
     }
   }
 }

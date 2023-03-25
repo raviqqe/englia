@@ -1,9 +1,9 @@
 import { normalizeText } from "@/domain";
-import { type IWordSuggester } from "@/infrastructure";
+import type * as infrastructure from "@/infrastructure";
 
 export class WordSuggester {
   constructor(
-    private readonly wordSuggester: IWordSuggester,
+    private readonly wordSuggester: infrastructure.WordSuggester,
     private readonly wordLimit: number
   ) {}
 

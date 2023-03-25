@@ -1,7 +1,7 @@
 import { FaPlus } from "react-icons/fa";
 
-interface IProps {
+interface Props {
   className?: string;
 }
 
-export const AddIcon = (props: IProps): JSX.Element => <FaPlus {...props} />;
+export const AddIcon = (props: Props): JSX.Element => <FaPlus {...props} />;

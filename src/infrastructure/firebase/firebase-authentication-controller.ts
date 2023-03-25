@@ -1,3 +1,4 @@
+import { sleep } from "@raviqqe/hidash";
 import { FirebaseError } from "firebase/app";
 import {
   type Auth,
@@ -5,17 +6,18 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   browserPopupRedirectResolver,
+  OAuthProvider,
+  type AuthProvider,
 } from "firebase/auth";
 import {
-  type AuthenticationProvider,
-  type IAuthenticationController,
+  AuthenticationProvider,
+  type AuthenticationController,
 } from "../authentication-controller";
-import { sleep } from "@/domain";
 
 const statusCheckDelay = 10;
 
 export class FirebaseAuthenticationController
-  implements IAuthenticationController
+  implements AuthenticationController
 {
   private signedIn: boolean | null = null;
 
@@ -25,13 +27,23 @@ export class FirebaseAuthenticationController
     });
   }
 
-  public async signIn(_provider: AuthenticationProvider): Promise<void> {
+  public async signIn(providerType: AuthenticationProvider): Promise<void> {
+    let provider: AuthProvider;
+
+    switch (providerType) {
+      case AuthenticationProvider.Apple:
+        provider = new OAuthProvider("apple.com");
+        break;
+      case AuthenticationProvider.Google:
+        provider = new GoogleAuthProvider();
+        break;
+      case AuthenticationProvider.Microsoft:
+        provider = new OAuthProvider("microsoft.com");
+        break;
+    }
+
     try {
-      await signInWithPopup(
-        this.auth,
-        new GoogleAuthProvider(),
-        browserPopupRedirectResolver
-      );
+      await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       if (
         error instanceof FirebaseError &&

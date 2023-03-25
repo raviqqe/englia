@@ -1,20 +1,15 @@
-import classNames from "classnames";
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
+import { DefinitionPage } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
-  <main className={styles.container}>
-    <div className={classNames(styles.searchBar, styles.top)}>
-      <SearchBar basePath="/definition" />
-    </div>
-    <div className={styles.content}>{children}</div>
-    <div className={classNames(styles.searchBar, styles.bottom)}>
-      <SearchBar basePath="/definition" />
-    </div>
-  </main>
+export default ({ children }: Props): JSX.Element => (
+  <DefinitionPage>
+    <SearchBar basePath="/definition" className={styles.searchBar} />
+    {children}
+  </DefinitionPage>
 );

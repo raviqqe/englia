@@ -1,14 +1,15 @@
 import Link from "next/link";
 import styles from "./LinkWordPill.module.scss";
 import { LinkIcon } from "./icons/LinkIcon";
+import { buildDefinitionUrl } from "@//app/utilities";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const LinkWordPill = ({ word }: IProps): JSX.Element => (
+export const LinkWordPill = ({ word }: Props): JSX.Element => (
   <li>
-    <Link className={styles.container} href={`/definition/${word}`}>
+    <Link className={styles.container} href={buildDefinitionUrl(word)}>
       {word}
       <LinkIcon />
     </Link>

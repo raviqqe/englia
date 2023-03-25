@@ -1,39 +1,35 @@
-import { Suspense } from "react";
 import styles from "./page.module.scss";
-import { Link, Loading } from "@/app/components";
+import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
-import { decodeWordSlug } from "@/app/utilities";
+import { buildDefinitionUrl, decodeWordSlug } from "@/app/utilities";
+import { wordSearcher } from "@/main/server";
 
 export const dynamic = "force-static";
 
 // This is never rendered on clients.
 const defaultWord = "a";
 
-interface IProps {
+interface Props {
   params: {
     word: string;
   };
 }
 
-export default ({ params: { word } }: IProps): JSX.Element => {
+export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word, defaultWord);
+  const definition = await wordSearcher.search(word);
 
   return (
     <div className={styles.container}>
-      <div className={styles.definitionContainer}>
-        <Suspense
-          fallback={
-            <div className={styles.loading}>
-              <Loading />
-            </div>
-          }
-        >
-          {/* @ts-expect-error server component */}
-          <WordDefinition word={word} />
-        </Suspense>
+      <div className={styles.definition}>
+        {definition ? (
+          <WordDefinition definition={definition} />
+        ) : (
+          <WordNotFoundMessage word={word} />
+        )}
       </div>
       <div className={styles.linkContainer}>
-        <Link href={"/definition/" + word}>View in App</Link>
+        <Link href={buildDefinitionUrl(word)}>View in App</Link>
       </div>
     </div>
   );

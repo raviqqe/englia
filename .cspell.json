@@ -5,6 +5,8 @@
     "domhandler",
     "domutils",
     "firestore",
+    "gtag",
+    "hidash",
     "infini",
     "localforage",
     "luxon",
@@ -13,6 +15,7 @@
     "raviqqe",
     "ssml",
     "tokenizes",
+    "translingual",
     "trpc",
     "yota"
   ]

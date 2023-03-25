@@ -3,14 +3,15 @@
 import { CircleButton } from "../CircleButton";
 import { StarIcon } from "../icons";
 import { useLinkClick, useSettings } from "@/app/hooks";
+import { buildDefinitionUrl } from "@/app/utilities";
 
-interface IProps {
+interface Props {
   word: string;
 }
 
-export const AddToListButton = ({ word }: IProps): JSX.Element | null => {
+export const AddToListButton = ({ word }: Props): JSX.Element | null => {
   const { signedIn } = useSettings();
-  const onClick = useLinkClick(`/definition/${word}/add`);
+  const onClick = useLinkClick(buildDefinitionUrl(word) + "/add");
 
   return signedIn ? (
     <CircleButton label="Add to lists" onClick={onClick}>

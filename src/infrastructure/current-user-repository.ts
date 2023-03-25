@@ -1,5 +1,5 @@
-import { type IUser } from "@/domain";
+import { type User } from "@/domain";
 
-export interface ICurrentUserRepository {
-  find(): Promise<IUser>;
+export interface CurrentUserRepository {
+  find(): Promise<User>;
 }

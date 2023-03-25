@@ -1,11 +1,12 @@
+import { flow } from "lodash-unified";
 import { withSentryConfig } from "@sentry/nextjs";
-import withPwa from "next-pwa";
 import withBundleAnalyzer from "@next/bundle-analyzer";
+import withPwa from "@ducanh2912/next-pwa";
 
 const contentSecurityPolicy = `
-  default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com *.sentry.io 
+  default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com apis.google.com *.sentry.io 
     plausible.io vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com plausible.io vercel.live;  
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
 `;
 
@@ -45,13 +46,28 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  experimental: { appDir: true },
+const configuration = {
+  experimental: {
+    appDir: true,
+    // https://github.com/vercel/next.js/issues/42641
+    outputFileTracingIgnores: [
+      "node_modules/@swc/core-linux-x64-gnu",
+      "node_modules/@swc/core-linux-x64-musl",
+    ],
+  },
+  poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: async () => {
     return [{ source: "/:path*", headers }];
   },
+  redirects: () => [
+    {
+      source: "/.well-known/microsoft-identity-association",
+      destination: "/.well-known/microsoft-identity-association.json",
+      permanent: true,
+    },
+  ],
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
@@ -61,10 +77,9 @@ const nextConfig = {
   }),
 };
 
-export default withSentryConfig(
-  withPwa({ dest: "public" })(
-    withBundleAnalyzer({ enabled: !!process.env.ANALYZE })(nextConfig)
-  ),
-  { silent: true },
-  { hideSourceMaps: true }
-);
+export default flow(
+  withPwa({ dest: "public" }),
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
+  (configuration) =>
+    withSentryConfig(configuration, { silent: true }, { hideSourceMaps: true })
+)(configuration);

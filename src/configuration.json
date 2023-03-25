@@ -1,15 +1,16 @@
 {
   "name": "InfiniDict",
-  "description": "Fast, distraction-free, and ubiquitous English dictionary with infinite search history. Search, learn, and memorize English words!",
+  "title": "InfiniDict - the fast and distraction-free English dictionary app",
+  "description": "Search, learn, and memorize English words faster! The fast and distraction-free English dictionary app with search history, word lists, etc. which runs on any devices",
   "author": "Yota Toyama",
   "domain": "dictionary.code2d.org",
   "searchHistory": {
     "limit": 20,
     "batchSize": 50
   },
-  "definitionParserVersion": 7,
+  "definitionParserVersion": 9,
   "wordList": {
-    "limit": 5,
+    "limit": 10,
     "listBatchSize": 10,
     "wordBatchSize": 50
   },
@@ -36,7 +37,8 @@
   },
   "sentry": {
     "dsn": "https://579c529647e74e0caf89c54fb7b11859@o260574.ingest.sentry.io/4504559868116992",
-    "tracesSampleRate": 0.1
+    "tracesSampleRate": 0.1,
+    "ignoreErrors": ["NEXT_REDIRECT"]
   },
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
   "warmUp": {
@@ -48,6 +50,9 @@
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
   },
+  "googleAnalytics": {
+    "measurementId": "G-R09FGQNEEK"
+  },
   "commonWords": [
     "a",
     "able",
@@ -57,6 +62,7 @@
     "and",
     "another",
     "any",
+    "anyone",
     "anything",
     "are",
     "as",
@@ -97,6 +103,8 @@
     "it",
     "least",
     "less",
+    "made",
+    "make",
     "many",
     "may",
     "might",
@@ -107,6 +115,7 @@
     "next",
     "no",
     "not",
+    "nothing",
     "object",
     "of",
     "on",
@@ -118,6 +127,7 @@
     "should",
     "so",
     "some",
+    "someone",
     "something",
     "state",
     "such",
@@ -133,6 +143,7 @@
     "to",
     "too",
     "unable",
+    "upon",
     "use",
     "used",
     "was",

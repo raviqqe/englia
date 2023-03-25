@@ -1,11 +1,11 @@
 import { it, expect, beforeEach } from "vitest";
 import { CachedWordListRepository } from "./cached-word-list-repository";
 import { wordListRepository } from "./test/word-list-repository";
-import { type IWordListRepository } from "./word-list-repository";
+import { type WordListRepository } from "./word-list-repository";
 
 const input = { name: "foo", time: new Date() };
 const list = { id: "1", ...input };
-let repository: IWordListRepository;
+let repository: WordListRepository;
 
 beforeEach(() => {
   repository = new CachedWordListRepository(wordListRepository);

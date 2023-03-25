@@ -6,6 +6,8 @@ for (const [input, output] of [
   ["[12]", ""],
   ["[123]", ""],
   ["[12th c.]", ""],
+  ["[1th–12th c.]", ""],
+  ["[11th-12th c.]", ""],
   ["[12th century.]", ""],
   ["[since 12th c.]", ""],
   ["[since 12th century.]", ""],

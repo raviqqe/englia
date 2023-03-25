@@ -4,6 +4,8 @@
   border: var(--border);
   border-radius: var(--border-radius);
   color: var(--primary-text-color);
+  max-width: var(--max-component-width);
+  box-sizing: border-box;
   padding: 1.5rem;
 }
 

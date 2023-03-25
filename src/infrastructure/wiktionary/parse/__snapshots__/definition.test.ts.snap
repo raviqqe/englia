@@ -1,5 +1,30 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`parses a page of Solanum 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A taxonomic genus within the family Solanaceae – nightshades (sensu stricto); mostly poisonous, but including food plants such as tomato, potato and aubergine.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "proper noun",
+        },
+      ],
+      "pronunciation": null,
+      "word": "Solanum",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of apple 1`] = `
 {
   "etymologies": [
@@ -1159,7 +1184,7 @@ exports[`parses a page of go 1`] = `
                       "value": null,
                     },
                   ],
-                  "description": "To walk; to travel on one's feet. [11th–19th c.]",
+                  "description": "To walk; to travel on one's feet.",
                   "examples": [
                     "‘As for that,’ seyde Sir Trystram, ‘I may chose othir to ryde othir to go.’",
                     "Master Piercie our new President, was so sicke hee could neither goe nor stand.",

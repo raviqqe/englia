@@ -20,23 +20,23 @@ import {
   getCount,
 } from "firebase/firestore/lite";
 import { compact, last } from "lodash-unified";
-import { type IWordListRepository } from "../word-list-repository";
+import { type WordListRepository } from "../word-list-repository";
 import {
-  type IWordList,
-  type IWordListInput,
-  type IWordListUpdate,
+  type WordList,
+  type WordListInput,
+  type WordListUpdate,
 } from "@/domain";
 
-interface IWordListDocument {
+interface WordListDocument {
   name: string;
   time?: Timestamp;
 }
 
-interface IWordListWord {
+interface WordListWord {
   word: string;
 }
 
-export class FirestoreWordListRepository implements IWordListRepository {
+export class FirestoreWordListRepository implements WordListRepository {
   private readonly firestore: Firestore;
 
   constructor(
@@ -48,11 +48,11 @@ export class FirestoreWordListRepository implements IWordListRepository {
     this.firestore = getFirestore(app);
   }
 
-  public async find(id: string): Promise<IWordList | null> {
+  public async find(id: string): Promise<WordList | null> {
     return this.convertSnapshot(await getDoc(doc(this.collection(), id)));
   }
 
-  public async *list(): AsyncIterable<IWordList[]> {
+  public async *list(): AsyncIterable<WordList[]> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
@@ -73,7 +73,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
     return (await getCount(query(this.collection()))).data().count;
   }
 
-  public async create(input: IWordListInput): Promise<string> {
+  public async create(input: WordListInput): Promise<string> {
     const id = window.crypto.randomUUID();
 
     await setDoc(doc(this.collection(), id), {
@@ -86,7 +86,7 @@ export class FirestoreWordListRepository implements IWordListRepository {
 
   public async update(
     id: string,
-    update: Partial<IWordListUpdate>
+    update: Partial<WordListUpdate>
   ): Promise<void> {
     await updateDoc(doc(this.collection(), id), update);
   }
@@ -110,6 +110,10 @@ export class FirestoreWordListRepository implements IWordListRepository {
     }
   }
 
+  public async countWords(id: string): Promise<number> {
+    return (await getCount(query(this.wordCollection(id)))).data().count;
+  }
+
   public async createWord(id: string, word: string): Promise<void> {
     await setDoc(doc(this.wordCollection(id), word), { word });
   }
@@ -131,8 +135,8 @@ export class FirestoreWordListRepository implements IWordListRepository {
   }
 
   private convertSnapshot(
-    snapshot: DocumentSnapshot<IWordListDocument>
-  ): IWordList | null {
+    snapshot: DocumentSnapshot<WordListDocument>
+  ): WordList | null {
     const data = snapshot.data();
 
     return snapshot.exists() && data
@@ -144,14 +148,14 @@ export class FirestoreWordListRepository implements IWordListRepository {
       : null;
   }
 
-  private wordCollection(id: string): CollectionReference<IWordListWord> {
+  private wordCollection(id: string): CollectionReference<WordListWord> {
     return collection(
       this.collection(),
       `${id}/words`
-    ) as CollectionReference<IWordListWord>;
+    ) as CollectionReference<WordListWord>;
   }
 
-  private collection(): CollectionReference<IWordListDocument> {
+  private collection(): CollectionReference<WordListDocument> {
     const user = this.auth.currentUser;
 
     if (!user) {
@@ -161,6 +165,6 @@ export class FirestoreWordListRepository implements IWordListRepository {
     return collection(
       this.firestore,
       `users/${user.uid}/lists`
-    ) as CollectionReference<IWordListDocument>;
+    ) as CollectionReference<WordListDocument>;
   }
 }

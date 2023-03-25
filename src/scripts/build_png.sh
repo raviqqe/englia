@@ -5,6 +5,12 @@ set -e
 rm -f public/icon*.png
 
 npm run build:svg
-inkscape --export-filename public/icon.png --export-width 512 public/icon.svg
-pngquant public/icon.png
-mv public/icon-fs8.png public/icon.png
+
+for file in asset/*.svg; do
+  basename=$(basename $file)
+  png_file=public/${basename%.svg}.png
+
+  inkscape --batch-process --export-filename $png_file --export-width 512 $file
+  pngquant $png_file
+  mv ${png_file%.png}-fs8.png $png_file
+done

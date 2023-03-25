@@ -7,11 +7,11 @@ import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import { WordFountain } from "@/app/components/client";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <main className={styles.container}>
     <Header />
     <Splash>{children}</Splash>

@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { type IErrorReporter } from "./error-reporter";
+import { type ErrorReporter } from "./error-reporter";
 import { type InternalApiClient } from "./internal-api-client";
-import { type IPurchaseCancellationController } from "./purchase-cancellation-controller";
-import { type IPrice, type IPurchaseController } from "./purchase-controller";
+import { type PurchaseCancellationController } from "./purchase-cancellation-controller";
+import { type Price, type PurchaseController } from "./purchase-controller";
 
 const responseDetailsType = z.object({
   purchaseToken: z.string(),
@@ -10,17 +10,16 @@ const responseDetailsType = z.object({
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
-    getDigitalGoodsService?: (url: string) => Promise<IDigitalGoodsService>;
+    getDigitalGoodsService?: (url: string) => Promise<DigitalGoodsService>;
   }
 
-  interface IDigitalGoodsService {
-    getDetails(itemIds: string[]): Promise<IDigitalGoodsItem[]>;
-    listPurchases(): Promise<IDigitalGoodsPurchase[]>;
+  interface DigitalGoodsService {
+    getDetails(itemIds: string[]): Promise<DigitalGoodsItem[]>;
+    listPurchases(): Promise<DigitalGoodsPurchase[]>;
   }
 
-  interface IDigitalGoodsItem {
+  interface DigitalGoodsItem {
     itemId: string;
     itemType?: "product" | "subscription";
     title: string;
@@ -28,19 +27,19 @@ declare global {
     price: { currency: string; value: number };
   }
 
-  interface IDigitalGoodsPurchase {
+  interface DigitalGoodsPurchase {
     itemId: string;
     purchaseToken: string;
   }
 }
 
-export class BrowserPurchaseController implements IPurchaseController {
+export class BrowserPurchaseController implements PurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
     private readonly internalApiClient: InternalApiClient,
-    private readonly purchaseCancellationController: IPurchaseCancellationController,
-    private readonly errorReporter: IErrorReporter
+    private readonly purchaseCancellationController: PurchaseCancellationController,
+    private readonly errorReporter: ErrorReporter
   ) {}
 
   public async purchaseSubscription(): Promise<void> {
@@ -86,7 +85,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     await this.purchaseCancellationController.cancel();
   }
 
-  public async getPrice(): Promise<IPrice> {
+  public async getPrice(): Promise<Price> {
     const item = await this.getItem(await this.getService());
 
     return item.price;
@@ -117,7 +116,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     }
   }
 
-  private async getPurchase(): Promise<IDigitalGoodsPurchase | null> {
+  private async getPurchase(): Promise<DigitalGoodsPurchase | null> {
     const service = await this.getService();
     const item = await this.getItem(service);
     const purchases = await service.listPurchases();
@@ -128,8 +127,8 @@ export class BrowserPurchaseController implements IPurchaseController {
   }
 
   private async getItem(
-    service: IDigitalGoodsService
-  ): Promise<IDigitalGoodsItem> {
+    service: DigitalGoodsService
+  ): Promise<DigitalGoodsItem> {
     const [item] = await service.getDetails([this.itemId]);
 
     if (!item) {
@@ -139,7 +138,7 @@ export class BrowserPurchaseController implements IPurchaseController {
     return item;
   }
 
-  private getService(): Promise<IDigitalGoodsService> {
+  private getService(): Promise<DigitalGoodsService> {
     if (!window.getDigitalGoodsService) {
       throw new Error("Digital Goods API is not available");
     }

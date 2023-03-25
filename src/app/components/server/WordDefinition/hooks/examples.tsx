@@ -3,25 +3,25 @@
 import { createContext, type ReactNode, useContext } from "react";
 import { useToggle } from "react-use";
 
-interface IExamplesState {
+interface ExamplesState {
   on: boolean;
   toggle: () => void;
 }
 
-const ExamplesContext = createContext<IExamplesState>({
+const ExamplesContext = createContext<ExamplesState>({
   on: false,
   toggle: () => {
     // Do nothing.
   },
 });
 
-export const useExamples = (): IExamplesState => useContext(ExamplesContext);
+export const useExamples = (): ExamplesState => useContext(ExamplesContext);
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export const ExamplesProvider = ({ children }: IProps): JSX.Element => {
+export const ExamplesProvider = ({ children }: Props): JSX.Element => {
   const [on, toggle] = useToggle(false);
 
   return (

@@ -1,6 +1,6 @@
-import { type IUser } from "@/domain";
+import { type User } from "@/domain";
 
-export interface IUserRepository {
-  find(id: string): Promise<IUser>;
-  update(id: string, data: Partial<IUser>): Promise<void>;
+export interface UserRepository {
+  find(id: string): Promise<User>;
+  update(id: string, data: Partial<User>): Promise<void>;
 }

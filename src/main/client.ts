@@ -5,6 +5,7 @@ import {
   initializeAuth,
 } from "firebase/auth";
 import { AccountDeleter } from "@/application/account-deleter";
+import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
 import { SearchHistorySaver } from "@/application/search-history-saver";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
@@ -14,15 +15,16 @@ import { WordListFinder } from "@/application/word-list-finder";
 import { WordListLister } from "@/application/word-list-lister";
 import { WordListUpdater } from "@/application/word-list-updater";
 import { WordListWordCreator } from "@/application/word-list-word-creator";
+import { WordListWordLister } from "@/application/word-list-word-lister";
 import configuration from "@/configuration.json";
 import {
-  type IErrorReporter,
-  type ISearchHistoryRepository,
+  type ErrorReporter,
+  type SearchHistoryRepository,
 } from "@/infrastructure";
 import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
 import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository";
 import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
-import { type ICurrentUserRepository } from "@/infrastructure/current-user-repository";
+import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
 import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller";
 import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer";
 import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firestore-current-user-repository";
@@ -31,7 +33,7 @@ import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore
 import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
 import { InternalApiClient } from "@/infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
-import { type IPurchaseController } from "@/infrastructure/purchase-controller";
+import { type PurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 
 const firebaseApp = new FirebaseInitializer(
@@ -49,7 +51,7 @@ const firebaseAuth = initializeAuth(firebaseApp, {
 
 // Infrastructure
 
-const errorReporter: IErrorReporter = new SentryErrorReporter();
+const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 export const internalApiClient = new InternalApiClient(firebaseAuth);
 
@@ -57,7 +59,7 @@ export const authenticationController = new FirebaseAuthenticationController(
   firebaseAuth
 );
 
-export const purchaseController: IPurchaseController =
+export const purchaseController: PurchaseController =
   new BrowserPurchaseController(
     configuration.googlePlay.serviceUrl,
     configuration.googlePlay.subscriptionId,
@@ -69,13 +71,13 @@ export const purchaseController: IPurchaseController =
     errorReporter
   );
 
-const currentUserRepository: ICurrentUserRepository =
+const currentUserRepository: CurrentUserRepository =
   new FirestoreCurrentUserRepository(firebaseApp, firebaseAuth);
 
-const localSearchHistoryRepository: ISearchHistoryRepository =
+const localSearchHistoryRepository: SearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
 
-const remoteSearchHistoryRepository: ISearchHistoryRepository =
+const remoteSearchHistoryRepository: SearchHistoryRepository =
   new CachedSearchHistoryRepository(
     new FirestoreSearchHistoryRepository(
       firebaseApp,
@@ -155,6 +157,16 @@ export const wordListUpdater = new WordListUpdater(
 
 export const wordListWordCreator = new WordListWordCreator(
   authenticationController,
+  wordListRepository
+);
+
+export const wordListWordLister = new WordListWordLister(
+  authenticationController,
+  wordListRepository
+);
+
+export const flashcardWordListLister = new FlashcardWordListLister(
+  wordListLister,
   wordListRepository
 );
 

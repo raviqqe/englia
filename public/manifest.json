@@ -1,7 +1,7 @@
 {
   "name": "InfiniDict",
   "short_name": "InfiniDict",
-  "description": "Search, learn, and memorize English words.",
+  "description": "The fast and distraction-free English dictionary app with search history, word lists, flashcards, etc. It runs on any devices.",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "en",
@@ -11,13 +11,24 @@
   "theme_color": "#4c7e80",
   "icons": [
     {
+      "src": "/maskable-icon.svg",
+      "sizes": "any",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/maskable-icon.png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
       "src": "/icon.svg",
       "sizes": "any",
       "purpose": "any"
     },
     {
       "src": "/icon.png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
     }
   ],
   "shortcuts": [],

@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 
-interface IProps {
+interface Props {
   children: ReactNode;
 }
 
-export default ({ children }: IProps): JSX.Element => (
+export default ({ children }: Props): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );
