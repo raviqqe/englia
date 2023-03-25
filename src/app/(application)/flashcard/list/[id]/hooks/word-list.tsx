@@ -18,18 +18,14 @@ import { wordListFinder, wordListWordLister } from "@/main/client";
 
 interface State {
   list: WordList | null;
-  loading: boolean;
   start: (() => void) | null;
   next: (() => void) | null;
-  words: string[];
 }
 
 const Context = createContext<State>({
   list: null,
-  loading: false,
   next: null,
   start: null,
-  words: [],
 });
 
 export const useWordList = (): State => useContext(Context);
@@ -42,13 +38,12 @@ interface Props {
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
-  const { value: allWords, loading } = useAsync(
+  const { value: allWords } = useAsync(
     () => toFlatArray(wordListWordLister.list(id)),
     [id]
   );
 
-  const [words, setWords] = useState<string[]>([]);
-  const [word, ...restWords] = words;
+  const [[word, ...restWords], setWords] = useState<string[]>([]);
   const href = useMemo(
     () =>
       `flashcard/list/${id}/` +
@@ -61,7 +56,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const next = useCallback(() => {
     setWords(word ? restWords : shuffle(allWords));
     router.push(href);
-  }, [router, allWords, word, setWords]);
+  }, [router, allWords, word, restWords, setWords, href]);
 
   const start = useCallback(() => {
     const [word, ...restWords] = shuffle(allWords);
@@ -78,10 +73,8 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     <Context.Provider
       value={{
         list: list ?? null,
-        loading,
         next,
         start: allWords?.length ? start : null,
-        words,
       }}
     >
       {children}
