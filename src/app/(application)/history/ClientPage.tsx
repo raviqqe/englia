@@ -11,6 +11,7 @@ import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
+import { Menu } from "./Menu";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -38,7 +39,10 @@ export const Page = (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      <Title>Search History</Title>
+      <div className={styles.header}>
+        <Title>Search History</Title>
+        <Menu />
+      </div>
       {!words ? (
         <Loading className={styles.loading} ref={ref} />
       ) : words.length ? (
