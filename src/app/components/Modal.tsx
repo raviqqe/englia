@@ -7,5 +7,5 @@ interface Props {
 
 // TODO Use a dialog element.
 export const Modal = ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+  <dialog className={styles.container}>{children}</dialog>
 );
