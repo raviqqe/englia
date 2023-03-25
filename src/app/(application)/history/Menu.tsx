@@ -13,17 +13,7 @@ export const Menu = (): JSX.Element => {
         <FlatButton
           icon={<MdDriveFileRenameOutline />}
           onClick={async () => {
-            const name = window.prompt("List name?");
-
-            if (!name) {
-              setMenuOpen(false);
-              return;
-            }
-
-            await wordListUpdater.update(list.id, {
-              name,
-            });
-            setMenuOpen(false);
+            // TODO
           }}
         >
           Add to list
