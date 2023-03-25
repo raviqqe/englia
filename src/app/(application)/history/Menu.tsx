@@ -2,6 +2,7 @@
 
 import { CloseIcon, FlatButton, MenuBox, ThreeDotMenu } from "@/app/components";
 import { useState } from "react";
+import { MdDriveFileRenameOutline } from "react-icons/md";
 
 export const Menu = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +24,6 @@ export const Menu = (): JSX.Element => {
               name,
             });
             setMenuOpen(false);
-            onRename?.();
           }}
         >
           Add to list
