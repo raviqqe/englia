@@ -1,7 +1,8 @@
 @import "@/app/system.module";
 
 .container {
-  --color: rgba(255, 255, 255, 0.8);
+  --color: rgb(255 255 255 / 80%);
+
   background: linear-gradient(var(--color), var(--color)),
     url("/background.png");
   background-repeat: no-repeat;
