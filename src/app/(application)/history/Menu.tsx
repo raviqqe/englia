@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   AddIcon,
   CloseIcon,
@@ -7,7 +8,6 @@ import {
   MenuBox,
   ThreeDotMenu,
 } from "@/app/components";
-import { useState } from "react";
 
 export const Menu = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);

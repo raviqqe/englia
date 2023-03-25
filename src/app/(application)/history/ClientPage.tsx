@@ -3,6 +3,7 @@
 import { zip } from "lodash-unified";
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
+import { Menu } from "./Menu";
 import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
 import { Footer, Link, Loading, Message, Title } from "@/app/components";
@@ -11,7 +12,6 @@ import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
-import { Menu } from "./Menu";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
