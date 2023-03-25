@@ -5,7 +5,6 @@ import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
-import { WordFountain } from "@/app/components/client";
 
 interface Props {
   children: ReactNode;
@@ -18,8 +17,5 @@ export default ({ children }: Props): JSX.Element => (
     <FeatureSet />
     <Pricing />
     <Footer />
-    <div className={styles.background}>
-      <WordFountain />
-    </div>
   </main>
 );
