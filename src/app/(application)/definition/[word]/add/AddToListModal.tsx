@@ -31,7 +31,7 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
   const [listIds, setListIds] = useState<string[]>([]);
 
   return (
-    <main className={styles.container}>
+    <dialog className={styles.container}>
       <Title>Add to Word Lists</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
@@ -55,6 +55,6 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         <CancelButton />
         <AddButton disabled={!listIds.length} listIds={listIds} word={word} />
       </ButtonGroup>
-    </main>
+    </dialog>
   );
 };
