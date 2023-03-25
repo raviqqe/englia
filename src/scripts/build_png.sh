@@ -2,7 +2,7 @@
 
 set -e
 
-rm -f public/*.png
+rm -f public/*.jpg public/*.png
 
 npm run build:svg
 
@@ -16,10 +16,5 @@ for file in asset/*.svg; do
 done
 
 for file in asset/*.jpg; do
-  basename=$(basename $file)
-  png_file=public/${basename%.jpg}.png
-
-  convert $file $png_file
-  pngquant $png_file
-  mv ${png_file%.png}-fs8.png $png_file
+  convert $file -strip -define jpeg:extent=1MB public/$(basename $file)
 done
