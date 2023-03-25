@@ -3,7 +3,8 @@
 .container {
   --color: rgb(255 255 255 / 80%);
 
-  background: linear-gradient(var(--color), var(--color)), url("/background.jpg");
+  background: linear-gradient(var(--color), var(--color)),
+    url("/background.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-blend-mode: lighten;
