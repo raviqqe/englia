@@ -59,12 +59,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   useEffect(() => router.prefetch(href), [href, router]);
 
   const next = useCallback(() => {
-    if (word) {
-      setWords(restWords);
-    } else {
-      setWords(shuffle(allWords));
-    }
-
+    setWords(word ? restWords : shuffle(allWords));
     router.push(href);
   }, [router, id, allWords, words, setWords]);
 
