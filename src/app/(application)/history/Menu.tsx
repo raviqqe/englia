@@ -26,7 +26,7 @@ export const Menu = (): JSX.Element => {
             onRename?.();
           }}
         >
-          Rename
+          Add to list
         </FlatButton>
         <FlatButton
           icon={<CloseIcon />}
