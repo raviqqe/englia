@@ -15,7 +15,7 @@ export default (): JSX.Element => (
   <>
     <Page />
     <Modal>
-      <main className={styles.container}>
+      <dialog className={styles.container}>
         <Title>Premium plan</Title>
         <SubscriptionPrice />
         <SubscriptionDescription />
@@ -23,7 +23,7 @@ export default (): JSX.Element => (
           <CancelButton />
           <SubscribeButton />
         </ButtonGroup>
-      </main>
+      </dialog>
     </Modal>
     <SubscriptionGuard />
   </>
