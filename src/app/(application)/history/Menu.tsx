@@ -1,8 +1,13 @@
 "use client";
 
-import { CloseIcon, FlatButton, MenuBox, ThreeDotMenu } from "@/app/components";
+import {
+  AddIcon,
+  CloseIcon,
+  FlatButton,
+  MenuBox,
+  ThreeDotMenu,
+} from "@/app/components";
 import { useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md";
 
 export const Menu = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,7 +16,7 @@ export const Menu = (): JSX.Element => {
     <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
       <MenuBox onMouseLeave={() => setMenuOpen(false)}>
         <FlatButton
-          icon={<MdDriveFileRenameOutline />}
+          icon={<AddIcon />}
           onClick={async () => {
             // TODO
           }}
