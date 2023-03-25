@@ -9,6 +9,8 @@ import {
   useContext,
   useCallback,
   useState,
+  useMemo,
+  useEffect,
 } from "react";
 import { useAsync } from "react-use";
 import { type WordList } from "@/domain";
@@ -16,18 +18,14 @@ import { wordListFinder, wordListWordLister } from "@/main/client";
 
 interface State {
   list: WordList | null;
-  loading: boolean;
   start: (() => void) | null;
   next: (() => void) | null;
-  words: string[];
 }
 
 const Context = createContext<State>({
   list: null,
-  loading: false,
   next: null,
   start: null,
-  words: [],
 });
 
 export const useWordList = (): State => useContext(Context);
@@ -40,24 +38,25 @@ interface Props {
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
-  const { value: allWords, loading } = useAsync(
+  const { value: allWords } = useAsync(
     () => toFlatArray(wordListWordLister.list(id)),
     [id]
   );
 
-  const [words, setWords] = useState<string[]>([]);
+  const [[word, ...restWords], setWords] = useState<string[]>([]);
+  const href = useMemo(
+    () =>
+      `flashcard/list/${id}/` +
+      (word ? `word/${encodeURIComponent(word)}` : "finish"),
+    [id, word]
+  );
+
+  useEffect(() => router.prefetch(href), [href, router]);
 
   const next = useCallback(() => {
-    const [word, ...restWords] = words;
-
-    if (!word) {
-      setWords(shuffle(allWords));
-      router.push(`flashcard/list/${id}/finish`);
-    } else {
-      setWords(restWords);
-      router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
-    }
-  }, [router, id, allWords, words, setWords]);
+    setWords(word ? restWords : shuffle(allWords));
+    router.push(href);
+  }, [router, allWords, word, restWords, setWords, href]);
 
   const start = useCallback(() => {
     const [word, ...restWords] = shuffle(allWords);
@@ -74,10 +73,8 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     <Context.Provider
       value={{
         list: list ?? null,
-        loading,
         next,
         start: allWords?.length ? start : null,
-        words,
       }}
     >
       {children}
