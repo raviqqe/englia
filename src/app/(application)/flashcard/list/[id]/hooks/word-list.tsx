@@ -49,14 +49,14 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
 
   const [words, setWords] = useState<string[]>([]);
   const [word, ...restWords] = words;
-  const link = useMemo(
+  const href = useMemo(
     () =>
       `flashcard/list/${id}/` +
       (word ? `word/${encodeURIComponent(word)}` : `finish`),
-    [word]
+    [id, word]
   );
 
-  useEffect(() => router.prefetch(link), [link, router]);
+  useEffect(() => router.prefetch(href), [href, router]);
 
   const next = useCallback(() => {
     if (word) {
@@ -65,7 +65,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
       setWords(shuffle(allWords));
     }
 
-    router.push(link);
+    router.push(href);
   }, [router, id, allWords, words, setWords]);
 
   const start = useCallback(() => {
