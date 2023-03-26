@@ -1,0 +1,40 @@
+import { getToday, getYesterday } from "@/domain/time";
+import { type Cache, type ErrorReporter } from "@/infrastructure";
+import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
+
+// TODO Use a singleton cache.
+export class WordsOfTheDayFinder {
+  constructor(
+    private readonly service: WordsOfTheDayService,
+    private readonly cache: Cache<string[]>,
+    private readonly errorReporter: ErrorReporter
+  ) {}
+
+  public async find(): Promise<string[]> {
+    const today = this.getKey(getToday());
+    const value = await this.cache.get(today);
+
+    if (value) {
+      return value;
+    }
+
+    void this.updateCache();
+
+    return (
+      (await this.cache.get(this.getKey(getYesterday()))) ??
+      this.service.fetch()
+    );
+  }
+
+  private async updateCache(): Promise<void> {
+    try {
+      await this.cache.set(this.getKey(getToday()), await this.service.fetch());
+    } catch (error) {
+      await this.errorReporter.report(error);
+    }
+  }
+
+  private getKey(date: Date): string {
+    return date.toISOString();
+  }
+}
