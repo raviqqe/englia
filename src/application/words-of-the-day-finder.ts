@@ -10,15 +10,22 @@ export class WordsOfTheDayFinder {
 
   public async find(): Promise<string[]> {
     const today = this.getKey(getToday());
-    const value = await this.cache.get(today);
+    let value = await this.cache.get(today);
 
     if (value) {
       return value;
     }
 
     const yesterday = this.getKey(getYesterday());
+    value = await this.cache.get(yesterday);
+
+    if (value) {
+      return value;
+    }
 
     this.service.fetch();
+
+    return [];
   }
 
   private getKey(date: Date): string {
