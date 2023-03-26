@@ -43,8 +43,4 @@ export class InternalApiClient {
   public async updateSubscriptionStatus(): Promise<void> {
     return this.trpcClient.updateSubscriptionStatus.mutate();
   }
-
-  public async sampleWord(): Promise<string> {
-    return this.trpcClient.sampleWord.query();
-  }
 }
