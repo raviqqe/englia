@@ -19,14 +19,10 @@ export class WordsOfTheDayFinder {
 
     void this.updateCache();
 
-    const yesterday = this.getKey(getYesterday());
-    value = await this.cache.get(yesterday);
-
-    if (value) {
-      return value;
-    }
-
-    return this.service.fetch();
+    return (
+      (await this.cache.get(this.getKey(getYesterday()))) ??
+      this.service.fetch()
+    );
   }
 
   private async updateCache(): Promise<void> {
