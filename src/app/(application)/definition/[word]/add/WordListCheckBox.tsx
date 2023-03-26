@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
+import { useAsync } from "react-use";
 import styles from "./WordListCheckBox.module.scss";
 import { type WordList } from "@/domain";
-import { useAsync } from "react-use";
 import { wordListRepository } from "@/main/client";
 
 interface Props {
@@ -20,8 +20,8 @@ export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
   return (
     <div className={styles.container}>
       <input
-        disabled={loading}
         defaultChecked={checked}
+        disabled={loading}
         id={id}
         onChange={async (event) => {
           if (event.target.checked) {
