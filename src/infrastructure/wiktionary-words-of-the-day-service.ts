@@ -1,11 +1,11 @@
 import got from "got";
 import { parseWordsOfTheDay } from "./wiktionary/parse/word-of-the-day";
-import { WordsOfTheDayFetcher } from "./words-of-the-day-fetcher";
+import { WordsOfTheDayService } from "./words-of-the-day-service";
 
 const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";
 
-export class WiktionaryWordsOfTheDayFetcher implements WordsOfTheDayFetcher {
+export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
   public async fetch(): Promise<string[]> {
     return parseWordsOfTheDay((await got.get(url)).body);
   }

@@ -1,11 +1,12 @@
 import { getToday, getYesterday } from "@/domain/time";
-import { Cache } from "@/infrastructure";
-import { WordsOfTheDayFetcher } from "@/infrastructure/words-of-the-day-fetcher";
+import { Cache, ErrorReporter } from "@/infrastructure";
+import { WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
 
 export class WordsOfTheDayFinder {
   constructor(
-    private readonly service: WordsOfTheDayFetcher,
-    private readonly cache: Cache<string[]>
+    private readonly service: WordsOfTheDayService,
+    private readonly cache: Cache<string[]>,
+    private readonly errorReporter: ErrorReporter
   ) {}
 
   public async find(): Promise<string[]> {
@@ -16,20 +17,24 @@ export class WordsOfTheDayFinder {
       return value;
     }
 
+    void this.updateCache();
+
     const yesterday = this.getKey(getYesterday());
     value = await this.cache.get(yesterday);
 
     if (value) {
-      void (async () => this.cache.set(today, await this.service.fetch()))();
-
       return value;
     }
 
-    const words = await this.service.fetch();
+    return this.service.fetch();
+  }
 
-    void this.cache.set(today, words);
-
-    return words;
+  private async updateCache(): Promise<void> {
+    try {
+      await this.cache.set(this.getKey(getToday()), await this.service.fetch());
+    } catch (error) {
+      await this.errorReporter.report(error);
+    }
   }
 
   private getKey(date: Date): string {
