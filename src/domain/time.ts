@@ -1,17 +1,13 @@
-import { DateTime } from "luxon";
+import dayjs from "dayjs";
 
-export const getToday = (): Date => getLuxonToday().toJSDate();
+export const getToday = (): Date => getDate().toDate();
 
-export const getYesterday = (): Date =>
-  getLuxonToday().minus({ day: 1 }).toJSDate();
+export const getYesterday = (): Date => getDate().subtract(1, "day").toDate();
 
-export const getThisWeek = (): Date =>
-  getLuxonToday().minus({ week: 1 }).toJSDate();
+export const getThisWeek = (): Date => getDate().subtract(1, "week").toDate();
 
-export const getThisMonth = (): Date =>
-  getLuxonToday().minus({ month: 1 }).toJSDate();
+export const getThisMonth = (): Date => getDate().subtract(1, "month").toDate();
 
-export const getThisYear = (): Date =>
-  getLuxonToday().minus({ year: 1 }).toJSDate();
+export const getThisYear = (): Date => getDate().subtract(1, "year").toDate();
 
-const getLuxonToday = () => DateTime.local().startOf("day");
+const getDate = () => dayjs().startOf("day");
