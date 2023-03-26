@@ -49,7 +49,7 @@ English dictionary for English learners.
 
 ## Technical notes
 
-Currently, a `redirect` function in Next.js 13 is very slow. Always use it with server-side redirects in `next.config.js`.
+Currently, a `redirect` function in Next.js 13 is very slow. Use it with server-side redirects in `next.config.js` always, or duplicate pages.
 
 ## Manual testing
 
