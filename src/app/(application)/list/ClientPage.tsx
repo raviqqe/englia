@@ -34,7 +34,7 @@ export const Page = (): JSX.Element => {
           <Loading />
         ) : settings.signedIn ? (
           <>
-            {lists?.length && (
+            {!!lists?.length && (
               <ul className={styles.lists}>
                 <li>
                   <CreateListButton onCreate={retry} />
