@@ -2,6 +2,8 @@ import { sleep } from "@raviqqe/hidash";
 import { type ErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
+const waitInterval = 10;
+
 export class SentryErrorReporter implements ErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
@@ -18,7 +20,7 @@ export class SentryErrorReporter implements ErrorReporter {
     extra?: Record<string, unknown>
   ): Promise<void> {
     while (!this.sentry) {
-      await sleep(10);
+      await sleep(waitInterval);
     }
 
     this.sentry.captureException(error, { extra });
