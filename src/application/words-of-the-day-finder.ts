@@ -20,12 +20,16 @@ export class WordsOfTheDayFinder {
     value = await this.cache.get(yesterday);
 
     if (value) {
+      void (async () => this.cache.set(today, await this.service.fetch()))();
+
       return value;
     }
 
     const words = await this.service.fetch();
 
-    return [];
+    void this.cache.set(today, words);
+
+    return words;
   }
 
   private getKey(date: Date): string {
