@@ -3,10 +3,6 @@ import { WiktionaryWordsOfTheDayService } from "./wiktionary-words-of-the-day-se
 
 const service = new WiktionaryWordsOfTheDayService();
 
-it(
-  "fetches words of the day",
-  async () => {
-    expect((await service.fetch()).length).toBeGreaterThanOrEqual(10);
-  },
-  10 * 1000
-);
+it("fetches words of the day", async () => {
+  expect((await service.fetch()).length).toBeGreaterThanOrEqual(10);
+}, 5000);
