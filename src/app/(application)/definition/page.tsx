@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
 import { Title } from "@/app/components";

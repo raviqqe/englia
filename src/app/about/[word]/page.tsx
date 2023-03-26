@@ -1,9 +1,9 @@
+import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { buildDefinitionUrl, decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
-import { Metadata } from "next";
 
 export const dynamic = "force-static";
 
