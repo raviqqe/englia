@@ -1,3 +1,4 @@
+import { sleep } from "@raviqqe/hidash";
 import { type ErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
 
@@ -16,11 +17,8 @@ export class SentryErrorReporter implements ErrorReporter {
     error: unknown,
     extra?: Record<string, unknown>
   ): Promise<void> {
-    const initialized = this.sentry;
-    this.sentry ??= await import("@sentry/nextjs");
-
-    if (!initialized) {
-      this.sentry.init(configuration.sentry);
+    while (!this.sentry) {
+      sleep(1);
     }
 
     this.sentry.captureException(error, { extra });
@@ -29,6 +27,7 @@ export class SentryErrorReporter implements ErrorReporter {
   private initialize(): void {
     void (async () => {
       this.sentry ??= await import("@sentry/nextjs");
+      this.sentry.init(configuration.sentry);
     })();
   }
 }
