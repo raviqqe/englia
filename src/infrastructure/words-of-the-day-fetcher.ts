@@ -1,3 +1,3 @@
 export interface WordsOfTheDayFetcher {
-  fetch: () => Promise<string[]>;
+  fetch: (limit: number) => Promise<string[]>;
 }
