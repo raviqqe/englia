@@ -1,6 +1,6 @@
-import got from "got";
+import { got } from "got";
 import { parseWordsOfTheDay } from "./wiktionary/parse/word-of-the-day";
-import { WordsOfTheDayService } from "./words-of-the-day-service";
+import { type WordsOfTheDayService } from "./words-of-the-day-service";
 
 const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";

@@ -10,15 +10,13 @@ interface Props {
 
 export const WordsOfTheDay = async ({
   className,
-}: Props): Promise<JSX.Element> => {
-  return (
-    <WordPillSet className={className}>
-      {(await wordsOfTheDayFinder.find())
-        .reverse()
-        .slice(0, limit)
-        .map((word) => (
-          <LinkWordPill key={word} word={word} />
-        ))}
-    </WordPillSet>
-  );
-};
+}: Props): Promise<JSX.Element> => (
+  <WordPillSet className={className}>
+    {(await wordsOfTheDayFinder.find())
+      .reverse()
+      .slice(0, limit)
+      .map((word) => (
+        <LinkWordPill key={word} word={word} />
+      ))}
+  </WordPillSet>
+);

@@ -1,12 +1,12 @@
+import { sleep } from "@raviqqe/hidash";
+import { it, expect } from "vitest";
+import { WordsOfTheDayFinder } from "./words-of-the-day-finder";
+import { getToday, getYesterday } from "@/domain/time";
 import {
   buildCache,
   errorReporter,
   wordsOfTheDayService,
 } from "@/infrastructure/test";
-import { WordsOfTheDayFinder } from "./words-of-the-day-finder";
-import { it, expect } from "vitest";
-import { getToday, getYesterday } from "@/domain/time";
-import { sleep } from "@raviqqe/hidash";
 
 const cache = buildCache<string[]>();
 const finder = new WordsOfTheDayFinder(

@@ -1,6 +1,6 @@
 import { getToday, getYesterday } from "@/domain/time";
-import { Cache, ErrorReporter } from "@/infrastructure";
-import { WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
+import { type Cache, type ErrorReporter } from "@/infrastructure";
+import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
 
 // TODO Use a singleton cache.
 export class WordsOfTheDayFinder {
@@ -12,7 +12,7 @@ export class WordsOfTheDayFinder {
 
   public async find(): Promise<string[]> {
     const today = this.getKey(getToday());
-    let value = await this.cache.get(today);
+    const value = await this.cache.get(today);
 
     if (value) {
       return value;
