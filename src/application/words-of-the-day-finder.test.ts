@@ -1,0 +1,46 @@
+import {
+  buildCache,
+  errorReporter,
+  wordsOfTheDayService,
+} from "@/infrastructure/test";
+import { WordsOfTheDayFinder } from "./words-of-the-day-finder";
+import { it, expect } from "vitest";
+import { getToday, getYesterday } from "@/domain/time";
+import { sleep } from "@raviqqe/hidash";
+
+const cache = buildCache<string[]>();
+const finder = new WordsOfTheDayFinder(
+  wordsOfTheDayService,
+  cache,
+  errorReporter
+);
+
+it("finds words of the day from service", async () => {
+  wordsOfTheDayService.fetch.mockResolvedValue(["foo"]);
+
+  expect(await finder.find()).toEqual(["foo"]);
+});
+
+it("finds words of the day from cache on today", async () => {
+  cache.get.mockImplementation(async (key) =>
+    key === getToday().toISOString() ? ["foo"] : null
+  );
+
+  expect(await finder.find()).toEqual(["foo"]);
+});
+
+it("finds words of the day from cache on yesterday", async () => {
+  cache.get.mockImplementation(async (key) =>
+    key === getYesterday().toISOString() ? ["foo"] : null
+  );
+
+  expect(await finder.find()).toEqual(["foo"]);
+});
+
+it("updates a cache", async () => {
+  await finder.find();
+
+  await sleep(1);
+
+  expect(cache.set).toHaveBeenCalledWith(getToday().toISOString(), []);
+});
