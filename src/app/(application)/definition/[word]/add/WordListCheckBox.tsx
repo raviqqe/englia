@@ -13,15 +13,14 @@ interface Props {
 
 export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
   const id = useId();
-  const { value: defaultChecked, loading } = useAsync(async () =>
-    wordListRepository.containsWord(list.id, word)
+  const { value: defaultChecked, loading } = useAsync(
+    async () => wordListRepository.containsWord(list.id, word),
+    [list.id, word]
   );
   const [checked, setChecked] = useState(false);
 
   useEffect(() => {
-    if (typeof defaultChecked === "boolean") {
-      setChecked(defaultChecked);
-    }
+    setChecked(!!defaultChecked);
   }, [defaultChecked]);
 
   return (
