@@ -5,6 +5,7 @@ export * from "./Button";
 export * from "./ButtonGroup";
 export * from "./CancelButton";
 export * from "./CircleButton";
+export * from "./CloseButton";
 export * from "./DefinitionPage";
 export * from "./ExternalLink";
 export * from "./Flashcard";
