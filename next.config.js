@@ -1,6 +1,7 @@
 import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
+import TerserPlugin from "terser-webpack-plugin";
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com apis.google.com *.sentry.io 
@@ -57,10 +58,18 @@ const configuration = {
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
-  headers: async () => {
-    return [{ source: "/:path*", headers }];
-  },
+  headers: () => [{ source: "/:path*", headers }],
   redirects: () => [
+    {
+      source: "/",
+      destination: "/definition",
+      permanent: true,
+    },
+    {
+      source: "/about",
+      destination: "/about/infinity",
+      permanent: true,
+    },
     {
       source: "/.well-known/microsoft-identity-association",
       destination: "/.well-known/microsoft-identity-association.json",
@@ -72,6 +81,20 @@ const configuration = {
     experiments: {
       ...configuration.experiments,
       topLevelAwait: true,
+    },
+    optimization: {
+      ...configuration.optimization,
+      minimize: true,
+      minimizer: [
+        new TerserPlugin({
+          extractComments: true,
+          parallel: true,
+          terserOptions: {
+            module: true,
+            toplevel: true,
+          },
+        }),
+      ],
     },
   }),
 };
