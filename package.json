@@ -36,6 +36,7 @@
     "classnames": "^2.3.2",
     "cspell": "^6.30.2",
     "css-select": "^5.1.0",
+    "dayjs": "^1.11.7",
     "domhandler": "^5.0.3",
     "domutils": "^3.0.1",
     "firebase": "^9.18.0",
