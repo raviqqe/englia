@@ -60,6 +60,16 @@ const configuration = {
   headers: () => [{ source: "/:path*", headers }],
   redirects: () => [
     {
+      source: "/",
+      destination: "/definition",
+      permanent: true,
+    },
+    {
+      source: "/about",
+      destination: "/about/infinity",
+      permanent: true,
+    },
+    {
       source: "/.well-known/microsoft-identity-association",
       destination: "/.well-known/microsoft-identity-association.json",
       permanent: true,
