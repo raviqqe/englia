@@ -1,16 +1,17 @@
+import { init, captureException } from "@sentry/nextjs";
 import { type ErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
-import Sentry from "@sentry/nextjs";
 
 export class SentryErrorReporter implements ErrorReporter {
   constructor() {
-    Sentry.init(configuration.sentry);
+    init(configuration.sentry);
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async report(
     error: unknown,
     extra?: Record<string, unknown>
   ): Promise<void> {
-    Sentry.captureException(error, { extra });
+    captureException(error, { extra });
   }
 }
