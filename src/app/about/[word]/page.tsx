@@ -1,3 +1,4 @@
+import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
@@ -5,6 +6,12 @@ import { buildDefinitionUrl, decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
 export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 // This is never rendered on clients.
 const defaultWord = "a";
