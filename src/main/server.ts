@@ -3,6 +3,7 @@ import words from "@/../data/words.json";
 import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
+import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
 import {
@@ -31,6 +32,7 @@ import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
+import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -107,4 +109,12 @@ export const wordSampler = new WordSampler();
 
 export const simpleWordDefinitionSearcher = new SimpleWordDefinitionSearcher(
   wordSearcher
+);
+
+export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
+  new WiktionaryWordsOfTheDayService(),
+  new FirestoreJsonCache<string[]>(
+    new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
+  ),
+  errorReporter
 );
