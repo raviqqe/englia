@@ -18,7 +18,7 @@ export class SentryErrorReporter implements ErrorReporter {
     extra?: Record<string, unknown>
   ): Promise<void> {
     while (!this.sentry) {
-      sleep(1);
+      await sleep(1);
     }
 
     this.sentry.captureException(error, { extra });
