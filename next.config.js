@@ -90,7 +90,6 @@ const configuration = {
           extractComments: true,
           parallel: true,
           terserOptions: {
-            ecma: "2017",
             module: true,
             toplevel: true,
           },
