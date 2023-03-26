@@ -3,18 +3,18 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  overflow: auto;
   padding: var(--page-padding);
   margin: 0;
   background: var(--card-background-color);
   border: none;
-  border-radius: 1rem;
-  max-width: min(64rem, var(--modal-width));
+  border-radius: var(--large-border-radius);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .lists {
