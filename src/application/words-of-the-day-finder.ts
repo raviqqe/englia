@@ -1,4 +1,4 @@
-import { getToday } from "@/domain/time";
+import { getToday, getYesterday } from "@/domain/time";
 import { Cache } from "@/infrastructure";
 import { WordsOfTheDayFetcher } from "@/infrastructure/words-of-the-day-fetcher";
 
@@ -8,15 +8,15 @@ export class WordsOfTheDayFinder {
     private readonly cache: Cache<string[]>
   ) {}
 
-  public find(): Promise<string[]> {
+  public async find(): Promise<string[]> {
     const today = this.getKey(getToday());
-    const yesterday = this.getKey(getYesterday());
-
-    const value = this.cache.get(key);
+    const value = await this.cache.get(today);
 
     if (value) {
       return value;
     }
+
+    const yesterday = this.getKey(getYesterday());
 
     this.service.fetch();
   }
