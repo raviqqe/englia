@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
-import { CancelButton } from "./CancelButton";
+import { CloseButton } from "./CloseButton";
 import { WordListCheckBox } from "./WordListCheckBox";
 import {
   ButtonGroup,
@@ -52,8 +51,7 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         {!done && <Loading ref={ref} />}
       </div>
       <ButtonGroup>
-        <CancelButton />
-        <AddButton disabled={!listIds.length} listIds={listIds} word={word} />
+        <CloseButton />
       </ButtonGroup>
     </dialog>
   );
