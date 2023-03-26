@@ -12,7 +12,12 @@ export const CircleButton = ({
   label,
   onClick,
 }: Props): JSX.Element => (
-  <button aria-label={label} className={styles.button} onClick={onClick}>
+  <button
+    aria-label={label}
+    className={styles.button}
+    onClick={onClick}
+    title={label}
+  >
     {children}
   </button>
 );

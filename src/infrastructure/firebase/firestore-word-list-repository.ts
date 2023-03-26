@@ -18,6 +18,7 @@ import {
   updateDoc,
   Timestamp,
   getCount,
+  where,
 } from "firebase/firestore/lite";
 import { compact, last } from "lodash-unified";
 import { type WordListRepository } from "../word-list-repository";
@@ -120,6 +121,12 @@ export class FirestoreWordListRepository implements WordListRepository {
 
   public async deleteWord(id: string, word: string): Promise<void> {
     await deleteDoc(doc(this.wordCollection(id), word));
+  }
+
+  public async containsWord(id: string, word: string): Promise<boolean> {
+    return !(
+      await getDocs(query(this.wordCollection(id), where("word", "==", word)))
+    ).empty;
   }
 
   public async migrate(): Promise<void> {

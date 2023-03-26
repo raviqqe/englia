@@ -77,6 +77,10 @@ export class CachedWordListRepository implements WordListRepository {
     (this.words[id] ??= new Set()).delete(word);
   }
 
+  public async containsWord(id: string, word: string): Promise<boolean> {
+    return this.words[id]?.has(word) || this.repository.containsWord(id, word);
+  }
+
   private async *listRaw(): AsyncIterable<WordList[]> {
     const lists = sortBy(Object.values(this.lists), "time").reverse();
 
