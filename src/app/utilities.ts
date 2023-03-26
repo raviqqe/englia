@@ -11,8 +11,6 @@ import { type WordDefinition } from "@/domain";
 
 const maxDescriptionLength = 150;
 
-export const emptyName = "-";
-
 export const createTitle = (title: string): string =>
   title + " | " + configuration.name;
 
@@ -34,16 +32,26 @@ export const generateWordDefinitionDescription = (
   definition: WordDefinition | null
 ): string =>
   definition
-    ? definition.etymologies
+    ? word +
+      " - " +
+      definition.etymologies
         .map(({ partsOfSpeech }) =>
           partsOfSpeech
-            .map(({ definitions }) =>
-              definitions.map(({ description }) => description).join(" ")
+            .map(
+              ({ partOfSpeech, definitions }) =>
+                partOfSpeech +
+                " " +
+                definitions
+                  .map(
+                    ({ description }, index) => `${index + 1}. ${description}`
+                  )
+                  .join(" ")
             )
             .join(" ")
         )
         .join(" ")
-        .slice(0, maxDescriptionLength) + "…"
+        .slice(0, maxDescriptionLength) +
+      "…"
     : `"${word}" is not found in our dictionary.`;
 
 export const buildDefinitionUrl = (word: string): string =>
