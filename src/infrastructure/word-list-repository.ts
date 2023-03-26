@@ -15,4 +15,5 @@ export interface WordListRepository {
   countWords(id: string): Promise<number>;
   createWord(id: string, word: string): Promise<void>;
   deleteWord(id: string, word: string): Promise<void>;
+  containsWord(id: string, word: string): Promise<boolean>;
 }

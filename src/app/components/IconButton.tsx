@@ -1,0 +1,23 @@
+import { type ReactNode } from "react";
+import styles from "./IconButton.module.scss";
+
+interface Props {
+  children: ReactNode;
+  label: string;
+  onClick: () => void;
+}
+
+export const IconButton = ({
+  children,
+  label,
+  onClick,
+}: Props): JSX.Element => (
+  <button
+    aria-label={label}
+    className={styles.button}
+    onClick={onClick}
+    title={label}
+  >
+    {children}
+  </button>
+);
