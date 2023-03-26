@@ -149,6 +149,20 @@ it("deletes a word", async () => {
   expect((await iterator.next()).value).toEqual(["foo"]);
 });
 
+it("checks if a list contains a word", async () => {
+  expect(await repository.containsWord("1", "foo")).toBe(false);
+
+  await repository.createWord("1", "foo");
+
+  expect(await repository.containsWord("1", "foo")).toBe(true);
+});
+
+it("checks if a list contains a word without cache", async () => {
+  wordListRepository.containsWord.mockResolvedValue(true);
+
+  expect(await repository.containsWord("1", "foo")).toBe(true);
+});
+
 it("lists a word", async () => {
   wordListRepository.listWords.mockImplementation(async function* () {
     yield ["foo"];
