@@ -5,8 +5,6 @@ import { Title } from "@/app/components";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 import { createTitle } from "@/app/utilities";
 
-export const metadata: Metadata = { title: createTitle("Definitions") };
-
 export default (): JSX.Element => (
   <div className={styles.container}>
     <Title>Definitions</Title>
