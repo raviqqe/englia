@@ -23,7 +23,7 @@ export class WordsOfTheDayFinder {
       return value;
     }
 
-    this.service.fetch();
+    const words = await this.service.fetch();
 
     return [];
   }
