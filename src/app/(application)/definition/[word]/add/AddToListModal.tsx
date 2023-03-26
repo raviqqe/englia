@@ -1,17 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { AddButton } from "./AddButton";
 import styles from "./AddToListModal.module.scss";
-import { CancelButton } from "./CancelButton";
+import { CloseButton } from "./CloseButton";
 import { WordListCheckBox } from "./WordListCheckBox";
-import {
-  ButtonGroup,
-  Loading,
-  NoWordListMessage,
-  Title,
-} from "@/app/components";
+import { Loading, NoWordListMessage, Title } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
 
@@ -28,33 +22,19 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
     onLoadMore: next,
   });
 
-  const [listIds, setListIds] = useState<string[]>([]);
-
   return (
     <dialog className={styles.container}>
-      <Title>Add to Word Lists</Title>
+      <div className={styles.header}>
+        <Title>Add to Word Lists</Title>
+        <CloseButton />
+      </div>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <WordListCheckBox
-            checked={listIds.includes(list.id)}
-            key={list.id}
-            list={list}
-            onChange={(checked) => {
-              setListIds(() =>
-                checked
-                  ? [list.id, ...listIds]
-                  : listIds.filter((listId) => listId !== list.id)
-              );
-            }}
-          />
+          <WordListCheckBox key={list.id} list={list} word={word} />
         ))}
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
-      <ButtonGroup>
-        <CancelButton />
-        <AddButton disabled={!listIds.length} listIds={listIds} word={word} />
-      </ButtonGroup>
     </dialog>
   );
 };

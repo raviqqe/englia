@@ -5,7 +5,6 @@ interface Props {
   children: ReactNode;
 }
 
-// TODO Use a dialog element.
 export const Modal = ({ children }: Props): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );
