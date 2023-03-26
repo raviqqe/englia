@@ -4,15 +4,12 @@
   left: 0;
   width: 100dvw;
   height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: rgb(0 0 0 / 50%);
   z-index: var(--modal-z-index);
-
-  > * {
-    max-width: var(--modal-width);
-    max-height: calc(100dvh - 2rem);
-    overflow: auto;
-    box-sizing: border-box;
-  }
+  padding: 1rem;
+  overflow: auto;
+  box-sizing: border-box;
 }
