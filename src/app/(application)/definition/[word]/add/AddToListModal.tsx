@@ -5,12 +5,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton";
 import { WordListCheckBox } from "./WordListCheckBox";
-import {
-  ButtonGroup,
-  Loading,
-  NoWordListMessage,
-  Title,
-} from "@/app/components";
+import { Loading, NoWordListMessage, Title } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
 
@@ -29,7 +24,10 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
 
   return (
     <dialog className={styles.container}>
-      <Title>Add to Word Lists</Title>
+      <div className={styles.header}>
+        <Title>Add to Word Lists</Title>
+        <CloseButton />
+      </div>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
           <WordListCheckBox key={list.id} list={list} word={word} />
@@ -37,9 +35,6 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
-      <ButtonGroup>
-        <CloseButton />
-      </ButtonGroup>
     </dialog>
   );
 };

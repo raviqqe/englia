@@ -12,6 +12,11 @@
   max-width: min(64rem, var(--modal-width));
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
 .lists {
   display: flex;
   flex-direction: column;
