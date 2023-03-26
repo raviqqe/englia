@@ -57,9 +57,7 @@ const configuration = {
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
-  headers: async () => {
-    return [{ source: "/:path*", headers }];
-  },
+  headers: () => [{ source: "/:path*", headers }],
   redirects: () => [
     {
       source: "/.well-known/microsoft-identity-association",
