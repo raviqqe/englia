@@ -39,7 +39,7 @@ export const Page = (): JSX.Element => {
                 <li>
                   <CreateListButton onCreate={retry} />
                 </li>
-                {(lists ?? []).map((list) => (
+                {lists.map((list) => (
                   <li key={list.id}>
                     <WordListLink href={`/list/${list.id}`} list={list} />
                   </li>
