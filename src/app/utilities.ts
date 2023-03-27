@@ -11,6 +11,8 @@ import { type WordDefinition } from "@/domain";
 
 const maxDescriptionLength = 150;
 
+export const emptyName = "-";
+
 export const createTitle = (title: string): string =>
   title + " | " + configuration.name;
 
