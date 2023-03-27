@@ -1,9 +1,11 @@
 @import "@/app/system.module";
 
 .container {
-  --color: rgb(255 255 255 / 80%);
-
-  background: linear-gradient(var(--color), var(--color)),
+  background: linear-gradient(
+      to bottom right,
+      rgb(255 255 255 / 95%),
+      rgb(255 255 255 / 80%)
+    ),
     url("/background.jpg");
   background-repeat: no-repeat;
   background-size: cover;
