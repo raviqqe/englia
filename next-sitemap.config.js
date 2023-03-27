@@ -11,4 +11,12 @@ export default {
     })),
   siteUrl: "https://" + configuration.domain,
   generateRobotsTxt: true,
+  robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: "*",
+        allow: "/definition",
+      },
+    ],
+  },
 };
