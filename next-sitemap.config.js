@@ -15,6 +15,10 @@ export default {
     policies: [
       {
         userAgent: "*",
+        disallow: "/",
+      },
+      {
+        userAgent: "*",
         allow: "/definition",
       },
     ],
