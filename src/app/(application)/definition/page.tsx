@@ -3,10 +3,11 @@ import { SearchPromotion } from "./SearchPromotion";
 import styles from "./page.module.scss";
 import { Title } from "@/app/components";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
+import { buildCanonicalUrl } from "@/app/utilities";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "/",
+    canonical: buildCanonicalUrl("/"),
   },
 };
 
