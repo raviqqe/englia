@@ -4,9 +4,9 @@ import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
 
 const contentSecurityPolicy = `
-  default-src 'self' dictionary-d4b4f.firebaseapp.com 
-    *.googleapis.com apis.google.com play.google.com 
-    *.sentry.io plausible.io 
+  default-src 'self' dictionary-d4b4f.firebaseapp.com
+    *.googleapis.com apis.google.com play.google.com
+    *.sentry.io plausible.io
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
