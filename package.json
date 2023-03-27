@@ -34,7 +34,7 @@
     "@trpc/client": "^10.18.0",
     "@trpc/server": "^10.11.0",
     "classnames": "^2.3.2",
-    "cspell": "^6.30.2",
+    "cspell": "^6.31.1",
     "css-select": "^5.1.0",
     "dayjs": "^1.11.7",
     "domhandler": "^5.0.3",
