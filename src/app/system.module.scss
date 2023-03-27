@@ -8,7 +8,7 @@
 }
 
 $primary-color: color.adjust(cadetblue, $lightness: -10%);
-$accent-color: tomato;
+$accent-color: color.adjust(tomato, $lightness: -10%);
 $dangerous-color: crimson;
 
 $background-color: whitesmoke;
