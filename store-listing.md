@@ -1,8 +1,12 @@
 # Store listing
 
-## Short description
+## Subtitle
 
 The fast zero-distraction English dictionary
+
+## Promotion
+
+Unleash the power of words with our ad-free dictionary app! Fast search, word lists, and flashcards for language learners and enthusiasts alike.
 
 ## Description
 
