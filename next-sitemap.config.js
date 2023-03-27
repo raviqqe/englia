@@ -3,7 +3,12 @@ import configuration from "./src/configuration.json" assert { type: "json" };
 
 /** @type {import('next-sitemap').IConfig} */
 export default {
-  additionalPaths: () => words.map((word) => ({ loc: `/definition/${word}` })),
+  additionalPaths: () =>
+    words.map((word) => ({
+      loc: `/definition/${word}`,
+      lastmod: new Date().toISOString(),
+      changefreq: "weekly",
+    })),
   siteUrl: "https://" + configuration.domain,
   generateRobotsTxt: true,
 };
