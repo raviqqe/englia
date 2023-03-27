@@ -58,3 +58,6 @@ export const generateWordDefinitionDescription = (
 
 export const buildDefinitionUrl = (word: string): string =>
   `/definition/${encodeURIComponent(word)}`;
+
+export const buildCanonicalUrl = (path: string): string =>
+  `https://${configuration.domain}${path}`;

@@ -19,8 +19,13 @@ export default {
       },
       {
         userAgent: "*",
+        allow: "/about",
+      },
+      {
+        userAgent: "*",
         allow: "/definition",
       },
+      ,
     ],
   },
 };
