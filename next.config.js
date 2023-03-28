@@ -27,10 +27,6 @@ const headers = [
     value: "same-origin",
   },
   {
-    key: "referrer-policy",
-    value: "same-origin",
-  },
-  {
     key: "strict-transport-security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
