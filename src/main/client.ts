@@ -1,9 +1,3 @@
-import {
-  indexedDBLocalPersistence,
-  browserLocalPersistence,
-  browserSessionPersistence,
-  initializeAuth,
-} from "firebase/auth";
 import { AccountDeleter } from "@/application/account-deleter";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
@@ -40,14 +34,7 @@ const firebaseApp = new FirebaseInitializer(
   configuration.firebase
 ).initialize();
 
-// https://github.com/firebase/firebase-js-sdk/issues/4946
-const firebaseAuth = initializeAuth(firebaseApp, {
-  persistence: [
-    indexedDBLocalPersistence,
-    browserLocalPersistence,
-    browserSessionPersistence,
-  ],
-});
+const firebaseAuth = FirebaseAuthenticationController.buildAuth(firebaseApp);
 
 // Infrastructure
 
