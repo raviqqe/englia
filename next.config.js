@@ -2,6 +2,7 @@ import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
+import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com
@@ -48,7 +49,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const configuration = {
+const nextConfiguration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -70,6 +71,11 @@ const configuration = {
     {
       source: "/about",
       destination: "/about/infinity",
+      permanent: true,
+    },
+    {
+      source: "/__/auth",
+      destination: `https://${configuration.firebase.authDomain}/__/auth`,
       permanent: true,
     },
     {
@@ -104,4 +110,4 @@ const configuration = {
 export default flow(
   withPwa({ dest: "public" }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
-)(configuration);
+)(nextConfiguration);
