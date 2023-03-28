@@ -52,6 +52,7 @@ const headers = [
 const nextConfiguration = {
   experimental: {
     appDir: true,
+    optimizeCss: true,
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingIgnores: [
       "node_modules/@swc/core-linux-x64-gnu",
