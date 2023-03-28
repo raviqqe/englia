@@ -13,7 +13,7 @@ import {
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
-export const metadata = { title: createTitle("Settings") };
+export const metadata = { title: createTitle("Profile") };
 
 export default (): JSX.Element => (
   <main className={styles.container}>
