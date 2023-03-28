@@ -11,7 +11,7 @@ const contentSecurityPolicy = `
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; 
-  frame-ancestors 'self' localhost ${configuration.domain} *.vercel.app
+  frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
 `;
 
 const headers = [
