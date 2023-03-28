@@ -2,6 +2,7 @@ import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
+import configuration from "./src/configuration.json";
 
 const contentSecurityPolicy = `
   default-src 'self' dictionary-d4b4f.firebaseapp.com
@@ -78,13 +79,14 @@ const nextConfiguration = {
       permanent: true,
     },
   ],
-  rewrites: () => [
-    {
-      source: "/__/auth",
-      destination:
-        "https://${configuration.firebase.projectId}.firebaseapp.com",
-    },
-  ],
+  rewrites: () => ({
+    fallback: [
+      {
+        source: "/__/auth",
+        destination: `https://${configuration.firebase.authProxyDomain}/__/auth`,
+      },
+    ],
+  }),
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
