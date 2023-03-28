@@ -1,13 +1,12 @@
 import { sleep } from "@raviqqe/hidash";
-import { FirebaseError } from "firebase/app";
 import {
   type Auth,
   deleteUser,
   GoogleAuthProvider,
-  signInWithPopup,
   browserPopupRedirectResolver,
   OAuthProvider,
   type AuthProvider,
+  signInWithRedirect,
 } from "firebase/auth";
 import {
   AuthenticationProvider,
@@ -42,21 +41,7 @@ export class FirebaseAuthenticationController
         break;
     }
 
-    try {
-      // TODO Use signInWithRedirect.
-      // https://firebase.google.com/docs/auth/web/redirect-best-practices
-      // https://github.com/firebase/firebase-js-sdk/issues/4946
-      await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
-    } catch (error) {
-      if (
-        error instanceof FirebaseError &&
-        error.code === "auth/popup-closed-by-user"
-      ) {
-        return;
-      }
-
-      throw error;
-    }
+    await signInWithRedirect(this.auth, provider, browserPopupRedirectResolver);
   }
 
   public async signOut(): Promise<void> {
