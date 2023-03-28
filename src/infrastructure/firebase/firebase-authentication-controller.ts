@@ -43,6 +43,9 @@ export class FirebaseAuthenticationController
     }
 
     try {
+      // TODO Use signInWithRedirect.
+      // https://firebase.google.com/docs/auth/web/redirect-best-practices
+      // https://github.com/firebase/firebase-js-sdk/issues/4946
       await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       if (
