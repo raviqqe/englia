@@ -4,7 +4,7 @@ import {
   type Auth,
   deleteUser,
   GoogleAuthProvider,
-  signInWithRedirect,
+  signInWithPopup,
   browserPopupRedirectResolver,
   OAuthProvider,
   type AuthProvider,
@@ -43,11 +43,10 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      await signInWithRedirect(
-        this.auth,
-        provider,
-        browserPopupRedirectResolver
-      );
+      // TODO Use signInWithRedirect.
+      // https://firebase.google.com/docs/auth/web/redirect-best-practices
+      // https://github.com/firebase/firebase-js-sdk/issues/4946
+      await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       if (
         error instanceof FirebaseError &&
