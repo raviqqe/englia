@@ -48,7 +48,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const configuration = {
+const nextConfiguration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -78,6 +78,13 @@ const configuration = {
       permanent: true,
     },
   ],
+  rewrites: () => [
+    {
+      source: "/__/auth",
+      destination:
+        "https://${configuration.firebase.projectId}.firebaseapp.com",
+    },
+  ],
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
@@ -104,4 +111,4 @@ const configuration = {
 export default flow(
   withPwa({ dest: "public" }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
-)(configuration);
+)(nextConfiguration);
