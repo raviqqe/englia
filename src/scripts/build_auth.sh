@@ -1,9 +1,13 @@
-cd $(dirname $0)
+#!/bin/sh
 
-domain=$(jq .domain <../configuration.json)
-mkdir signin_helpers/ && cd signin_helpers
-wget https:// <project >.firebaseapp.com/__/auth/handler
-wget https:// <project >.firebaseapp.com/__/auth/handler.js
-wget https:// <project >.firebaseapp.com/__/auth/experiments.js
-wget https:// <project >.firebaseapp.com/__/auth/iframe
-wget https:// <project >.firebaseapp.com/__/auth/iframe.js
+set -ex
+
+cd $(dirname $0)/../..
+
+project=$(jq -r .firebase.projectId <src/configuration.json)
+
+for file in handler handler.js experiments.js iframe iframe.js; do
+  path=__/auth/$file
+  mkdir -p $(dirname $path)
+  curl -fsSL https://$project.firebaseapp.com/$path >public/$path
+done
