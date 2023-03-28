@@ -67,19 +67,13 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      if (FirebaseAuthenticationController.isPopupAvailable()) {
-        await signInWithPopup(
-          this.auth,
-          provider,
-          browserPopupRedirectResolver
-        );
-      } else {
-        await signInWithRedirect(
-          this.auth,
-          provider,
-          browserPopupRedirectResolver
-        );
-      }
+      await (FirebaseAuthenticationController.isPopupAvailable()
+        ? signInWithPopup
+        : signInWithRedirect)(
+        this.auth,
+        provider,
+        browserPopupRedirectResolver
+      );
     } catch (error) {
       if (
         error instanceof FirebaseError &&
