@@ -15,7 +15,7 @@ import {
   browserSessionPersistence,
   signInWithPopup,
 } from "firebase/auth";
-import { isEdge, isIOS } from "react-device-detect";
+import { isEdge, isFirefox, isIOS } from "react-device-detect";
 import {
   AuthenticationProvider,
   type AuthenticationController,
@@ -48,7 +48,7 @@ export class FirebaseAuthenticationController
   }
 
   private static isPopupAvailable(): boolean {
-    return !isEdge && !isIOS;
+    return !isFirefox && !isEdge && !isIOS;
   }
 
   public async signIn(providerType: AuthenticationProvider): Promise<void> {
