@@ -28,8 +28,10 @@ export class FirebaseAuthenticationController
 {
   private signedIn: boolean | null = null;
 
-  private static isPopupAvailable(): boolean {
-    return !isEdge && !isIOS;
+  constructor(private readonly auth: Auth) {
+    this.auth.onAuthStateChanged((user) => {
+      this.signedIn = !!user;
+    });
   }
 
   // https://github.com/firebase/firebase-js-sdk/issues/4946
@@ -45,10 +47,8 @@ export class FirebaseAuthenticationController
       : getAuth(app);
   }
 
-  constructor(private readonly auth: Auth) {
-    this.auth.onAuthStateChanged((user) => {
-      this.signedIn = !!user;
-    });
+  private static isPopupAvailable(): boolean {
+    return !isEdge && !isIOS;
   }
 
   public async signIn(providerType: AuthenticationProvider): Promise<void> {
