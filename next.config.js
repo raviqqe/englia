@@ -1,12 +1,17 @@
 import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
+import TerserPlugin from "terser-webpack-plugin";
+import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
-  default-src 'self' dictionary-d4b4f.firebaseapp.com *.googleapis.com apis.google.com *.sentry.io 
-    plausible.io vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
+  default-src 'self' ${configuration.domain} dictionary-d4b4f.firebaseapp.com
+    *.googleapis.com apis.google.com play.google.com
+    *.sentry.io plausible.io
+    vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
-  style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  style-src 'self' 'unsafe-inline'; 
+  frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
 `;
 
 const headers = [
@@ -17,10 +22,6 @@ const headers = [
     // - dictionary-d4b4f.firebaseapp.com, apis.google.com: OAuth popup by Firebase
     // - *.googleapis.com: Firestore API
     value: contentSecurityPolicy.replace(/\s+/g, " "),
-  },
-  {
-    key: "referrer-policy",
-    value: "same-origin",
   },
   {
     key: "referrer-policy",
@@ -45,7 +46,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const configuration = {
+const nextConfiguration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -57,21 +58,51 @@ const configuration = {
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
-  headers: async () => {
-    return [{ source: "/:path*", headers }];
-  },
+  headers: () => [{ source: "/:path*", headers }],
   redirects: () => [
+    {
+      source: "/",
+      destination: "/definition",
+      permanent: true,
+    },
+    {
+      source: "/about",
+      destination: "/about/infinity",
+      permanent: true,
+    },
     {
       source: "/.well-known/microsoft-identity-association",
       destination: "/.well-known/microsoft-identity-association.json",
       permanent: true,
     },
   ],
+  rewrites: () => ({
+    fallback: [
+      {
+        source: "/__/auth/:path*",
+        destination: `https://${configuration.firebase.authProxyDomain}/__/auth/:path*`,
+      },
+    ],
+  }),
   webpack: (configuration) => ({
     ...configuration,
     experiments: {
       ...configuration.experiments,
       topLevelAwait: true,
+    },
+    optimization: {
+      ...configuration.optimization,
+      minimize: true,
+      minimizer: [
+        new TerserPlugin({
+          extractComments: true,
+          parallel: true,
+          terserOptions: {
+            module: true,
+            toplevel: true,
+          },
+        }),
+      ],
     },
   }),
 };
@@ -79,4 +110,4 @@ const configuration = {
 export default flow(
   withPwa({ dest: "public" }),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
-)(configuration);
+)(nextConfiguration);

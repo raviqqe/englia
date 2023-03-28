@@ -59,16 +59,4 @@
   box-shadow: var(--box-shadow);
   flex: 1;
   padding: 2.5rem 2rem;
-  animation: animation 0.7s ease-out;
-
-  @keyframes animation {
-    from {
-      transform: translateX(100%);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0%);
-    }
-  }
 }

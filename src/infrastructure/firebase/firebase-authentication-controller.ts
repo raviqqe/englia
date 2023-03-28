@@ -1,14 +1,21 @@
 import { sleep } from "@raviqqe/hidash";
-import { FirebaseError } from "firebase/app";
+import { FirebaseError, type FirebaseApp } from "firebase/app";
 import {
   type Auth,
   deleteUser,
   GoogleAuthProvider,
-  signInWithPopup,
   browserPopupRedirectResolver,
   OAuthProvider,
   type AuthProvider,
+  signInWithRedirect,
+  getAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  signInWithPopup,
 } from "firebase/auth";
+import { isEdge, isFirefox, isIOS } from "react-device-detect";
 import {
   AuthenticationProvider,
   type AuthenticationController,
@@ -27,6 +34,23 @@ export class FirebaseAuthenticationController
     });
   }
 
+  // https://github.com/firebase/firebase-js-sdk/issues/4946
+  public static buildAuth(app: FirebaseApp): Auth {
+    return this.isPopupAvailable()
+      ? initializeAuth(app, {
+          persistence: [
+            indexedDBLocalPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence,
+          ],
+        })
+      : getAuth(app);
+  }
+
+  private static isPopupAvailable(): boolean {
+    return !isFirefox && !isEdge && !isIOS;
+  }
+
   public async signIn(providerType: AuthenticationProvider): Promise<void> {
     let provider: AuthProvider;
 
@@ -43,7 +67,13 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      await signInWithPopup(this.auth, provider, browserPopupRedirectResolver);
+      await (FirebaseAuthenticationController.isPopupAvailable()
+        ? signInWithPopup
+        : signInWithRedirect)(
+        this.auth,
+        provider,
+        browserPopupRedirectResolver
+      );
     } catch (error) {
       if (
         error instanceof FirebaseError &&

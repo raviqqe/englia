@@ -11,9 +11,11 @@
 }
 
 .title {
+  --partial-text-shadow: 1rem var(--primary-color);
+
   color: var(--inverted-text-color);
   font-size: 1.2rem;
-  text-shadow: 0 0 1rem var(--primary-color);
+  text-shadow: 0 0 var(--partial-text-shadow), 0 0 var(--partial-text-shadow);
   margin: 0;
 }
 
