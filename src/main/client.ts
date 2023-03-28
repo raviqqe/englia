@@ -36,10 +36,9 @@ import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-hist
 import { type PurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 
-const firebaseApp = new FirebaseInitializer({
-  ...configuration.firebase,
-  authDomain: configuration.domain,
-}).initialize();
+const firebaseApp = new FirebaseInitializer(
+  configuration.firebase
+).initialize();
 
 // https://github.com/firebase/firebase-js-sdk/issues/4946
 const firebaseAuth = initializeAuth(firebaseApp, {
