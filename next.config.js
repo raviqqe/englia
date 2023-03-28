@@ -4,10 +4,31 @@ import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
+const contentSecurityPolicy = `
+  default-src 'self' dictionary-d4b4f.firebaseapp.com
+    *.googleapis.com apis.google.com play.google.com
+    *.sentry.io plausible.io
+    vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
+  style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+`;
+
 const headers = [
+  {
+    key: "content-security-policy",
+    // Critical domains:
+    //
+    // - dictionary-d4b4f.firebaseapp.com, apis.google.com: OAuth popup by Firebase
+    // - *.googleapis.com: Firestore API
+    value: contentSecurityPolicy.replace(/\s+/g, " "),
+  },
   {
     key: "referrer-policy",
     value: "same-origin",
+  },
+  {
+    key: "strict-transport-security",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
   {
     key: "x-content-type-options",
@@ -16,6 +37,10 @@ const headers = [
   {
     key: "x-dns-prefetch-control",
     value: "on",
+  },
+  {
+    key: "x-frame-options",
+    value: "DENY",
   },
 ];
 
