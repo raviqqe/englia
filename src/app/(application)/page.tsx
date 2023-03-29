@@ -4,7 +4,7 @@ import { buildCanonicalUrl } from "@/app/utilities";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: buildCanonicalUrl("/"),
+    canonical: buildCanonicalUrl("/definition"),
   },
 };
 
