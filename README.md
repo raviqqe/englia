@@ -32,7 +32,7 @@ English dictionary for English learners.
 
 ### SEO
 
-- [Seobility](https://freetools.seobility.net/en/seocheck/check?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
+- [Seobility](https://www.seobility.net/en/venture/index?id=685082)
 
 ## Channels
 
