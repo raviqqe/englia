@@ -20,10 +20,10 @@ export const Etymology = ({
   <div className={styles.container}>
     <div className={styles.wordContainer}>
       <div className={styles.literal}>
-        <h1 className={styles.word}>
+        <h2 className={styles.word}>
           {etymology.word}
           {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
-        </h1>
+        </h2>
         {actionable && (
           <div className={styles.actions}>
             <AddToListButton word={etymology.word} />

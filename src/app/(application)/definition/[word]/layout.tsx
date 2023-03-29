@@ -3,6 +3,7 @@ import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page";
 import {
   Footer,
+  Title,
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components";
@@ -24,6 +25,7 @@ export default async ({
   return (
     <>
       <div className={styles.definition}>
+        <Title>Definition and Meaning of {word}</Title>
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
