@@ -19,13 +19,20 @@ export default {
       },
       {
         userAgent: "*",
+        allow: "/sitemap*.xml",
+      },
+      {
+        userAgent: "*",
+        allow: "/seobilityverify_*.html",
+      },
+      {
+        userAgent: "*",
         allow: "/about",
       },
       {
         userAgent: "*",
         allow: "/definition",
       },
-      ,
     ],
   },
 };
