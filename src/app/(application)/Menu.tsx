@@ -1,5 +1,5 @@
 import classNames from "classnames/bind";
-import { Cardo } from "next/font/google";
+import { Caveat } from "next/font/google";
 import Link from "next/link";
 import { FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
 import { IoMdFlash } from "react-icons/io";
@@ -9,7 +9,7 @@ import { ApplicationName } from "@/app/components";
 import configuration from "@/configuration.json";
 
 const classes = classNames.bind(styles);
-const subtitleFont = Cardo({ subsets: ["latin"], weight: "400" });
+const subtitleFont = Caveat({ subsets: ["latin"] });
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
