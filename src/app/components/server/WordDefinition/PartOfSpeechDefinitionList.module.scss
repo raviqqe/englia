@@ -5,10 +5,6 @@
   padding-left: 2rem;
 }
 
-.item::marker {
+.definition::marker {
   color: var(--secondary-text-color);
-}
-
-.definition {
-  margin: 0;
 }

@@ -15,7 +15,7 @@ export const PartOfSpeechDefinition = ({
   definition: { attributes, description, examples, subDefinitions },
 }: Props): JSX.Element => (
   <ExamplesProvider>
-    <div className={styles.container}>
+    <p className={styles.container}>
       <div className={styles.definition}>
         {attributes.length > 0 && (
           <>
@@ -35,6 +35,6 @@ export const PartOfSpeechDefinition = ({
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}
       />
-    </div>
+    </p>
   </ExamplesProvider>
 );
