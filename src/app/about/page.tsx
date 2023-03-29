@@ -1,3 +1,4 @@
-import { redirect } from "next/navigation";
+import Page from "./[word]/page";
 
-export default (): never => redirect("/about/infinity");
+// @ts-expect-error server-component
+export default (): JSX.Element => <Page params={{ word: "infinity" }} />;
