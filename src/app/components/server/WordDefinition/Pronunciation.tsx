@@ -20,22 +20,29 @@ const buildSsml = (word: string, pronunciation: string): string =>
 interface Props {
   pronunciation: string;
   word: string;
+  actionable?: boolean;
 }
 
-export const Pronunciation = ({ word, pronunciation }: Props): JSX.Element => (
+export const Pronunciation = ({
+  word,
+  pronunciation,
+  actionable,
+}: Props): JSX.Element => (
   <div className={styles.container}>
     {pronunciation}
-    <CircleButton
-      label="Pronunciation"
-      onClick={() =>
-        window.speechSynthesis.speak(
-          new SpeechSynthesisUtterance(
-            isSsmlAvailable() ? buildSsml(word, pronunciation) : word
+    {actionable && (
+      <CircleButton
+        label="Pronunciation"
+        onClick={() =>
+          window.speechSynthesis.speak(
+            new SpeechSynthesisUtterance(
+              isSsmlAvailable() ? buildSsml(word, pronunciation) : word
+            )
           )
-        )
-      }
-    >
-      <IoMdMegaphone />
-    </CircleButton>
+        }
+      >
+        <IoMdMegaphone />
+      </CircleButton>
+    )}
   </div>
 );

@@ -33,6 +33,7 @@ export const Etymology = ({
       </div>
       {etymology.pronunciation && (
         <Pronunciation
+          actionable={actionable}
           pronunciation={etymology.pronunciation}
           word={etymology.word}
         />
