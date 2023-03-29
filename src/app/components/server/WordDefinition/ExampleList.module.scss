@@ -10,3 +10,11 @@
     display: flex;
   }
 }
+
+.item::marker {
+  color: var(--secondary-text-color);
+}
+
+.example {
+  margin: 0;
+}
