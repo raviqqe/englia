@@ -14,9 +14,9 @@ export const Menu = (): JSX.Element => (
       <Link className={styles.title} href="/about" prefetch={false}>
         <ApplicationName />
       </Link>
-      <div className={styles.subtitle}>
+      <p className={styles.subtitle}>
         The fast distraction-free English dictionary
-      </div>
+      </p>
     </div>
     <div className={styles.sections}>
       <div className={classes("section", "main")}>
