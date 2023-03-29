@@ -17,12 +17,12 @@ English dictionary for English learners.
 
 - [unDraw](https://undraw.co/)
 
-## Performance
+## Profiling
 
-- [PageSpeed Insights](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
+### Performance
 
-### Benchmarks
-
+- [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fabout)
+- [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
 - Searching "apple"
   - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
   - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
