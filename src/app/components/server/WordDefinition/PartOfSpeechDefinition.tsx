@@ -34,6 +34,7 @@ export const PartOfSpeechDefinition = ({
       </p>
       <ExampleList examples={examples} />
       <PartOfSpeechDefinitionList
+        actionable={actionable}
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}
       />
