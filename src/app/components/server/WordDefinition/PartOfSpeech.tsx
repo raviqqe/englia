@@ -15,7 +15,7 @@ export const PartOfSpeech = ({
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.titleContainer}>
-      <h2 className={styles.title}>{partOfSpeech}</h2>
+      <h3 className={styles.title}>{partOfSpeech}</h3>
       <WordAttributeList attributes={attributes} />
     </div>
     <PartOfSpeechDefinitionList
