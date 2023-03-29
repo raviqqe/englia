@@ -34,26 +34,26 @@ export const generateWordDefinitionDescription = (
   definition: WordDefinition | null
 ): string =>
   definition
-    ? word +
-      " - " +
-      definition.etymologies
-        .map(({ partsOfSpeech }) =>
-          partsOfSpeech
-            .map(
-              ({ partOfSpeech, definitions }) =>
-                partOfSpeech +
-                " " +
-                definitions
-                  .map(
-                    ({ description }, index) => `${index + 1}. ${description}`
-                  )
-                  .join(" ")
-            )
-            .join(" ")
-        )
-        .join(" ")
-        .slice(0, maxDescriptionLength) +
-      "…"
+    ? (
+        word +
+        " - " +
+        definition.etymologies
+          .map(({ partsOfSpeech }) =>
+            partsOfSpeech
+              .map(
+                ({ partOfSpeech, definitions }) =>
+                  partOfSpeech +
+                  " " +
+                  definitions
+                    .map(
+                      ({ description }, index) => `${index + 1}. ${description}`
+                    )
+                    .join(" ")
+              )
+              .join(" ")
+          )
+          .join(" ")
+      ).slice(0, maxDescriptionLength) + "…"
     : `"${word}" is not found in our dictionary.`;
 
 export const buildDefinitionUrl = (word: string): string =>
