@@ -10,9 +10,14 @@ const classes = classNames.bind(styles);
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <Link className={styles.title} href="/about" prefetch={false}>
-      <ApplicationName />
-    </Link>
+    <div className={styles.titleContainer}>
+      <Link className={styles.title} href="/about" prefetch={false}>
+        <ApplicationName />
+      </Link>
+      <div className={styles.subtitle}>
+        The fast distraction-free English dictionary
+      </div>
+    </div>
     <div className={styles.sections}>
       <div className={classes("section", "main")}>
         <MenuItem href="/definition" icon={<FaSearch />} name="Definitions" />

@@ -6,6 +6,7 @@
   flex-direction: column;
   padding-bottom: 1rem;
   box-shadow: var(--box-shadow);
+  max-width: 16rem;
 
   @media (max-width: $tablet-width) {
     flex-direction: row;
@@ -13,17 +14,29 @@
   }
 }
 
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
 .title {
   color: var(--inverted-text-color);
   font-size: 2.5rem;
+  line-height: 1;
   text-decoration: none;
-  padding: 1rem;
   display: grid;
   place-items: center;
 
   @media (max-width: $tablet-width) {
     display: none;
   }
+}
+
+.subtitle {
+  color: var(--inverted-secondary-text-color);
+  text-align: center;
 }
 
 .sections {
