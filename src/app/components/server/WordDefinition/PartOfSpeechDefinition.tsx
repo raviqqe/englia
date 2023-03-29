@@ -8,10 +8,12 @@ import { ExamplesProvider } from "./hooks/examples";
 import type * as domain from "@/domain";
 
 interface Props {
+  actionable?: boolean;
   definition: domain.PartOfSpeechDefinition;
 }
 
 export const PartOfSpeechDefinition = ({
+  actionable,
   definition: { attributes, description, examples, subDefinitions },
 }: Props): JSX.Element => (
   <ExamplesProvider>
@@ -22,8 +24,8 @@ export const PartOfSpeechDefinition = ({
             <DefinitionAttributeList attributes={attributes} />{" "}
           </>
         )}
-        <LinkedText>{description}</LinkedText>
-        {examples.length > 0 && (
+        {actionable ? <LinkedText>{description}</LinkedText> : description}
+        {actionable && examples.length > 0 && (
           <>
             {" "}
             <ExamplesButton examples={examples} />
