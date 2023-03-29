@@ -69,9 +69,9 @@ describe(buildCanonicalWordUrl.name, () => {
       buildCanonicalWordUrl("foo", {
         etymologies: [
           {
-            word: "foo",
-            pronunciation: "",
             partsOfSpeech: [],
+            pronunciation: "",
+            word: "foo",
           },
         ],
       })
@@ -83,9 +83,9 @@ describe(buildCanonicalWordUrl.name, () => {
       buildCanonicalWordUrl("Foo", {
         etymologies: [
           {
-            word: "foo",
-            pronunciation: "",
             partsOfSpeech: [],
+            pronunciation: "",
+            word: "foo",
           },
         ],
       })
