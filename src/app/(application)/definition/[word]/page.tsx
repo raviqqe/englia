@@ -25,7 +25,7 @@ export const generateMetadata = async ({
   return {
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
     description: generateWordDefinitionDescription(word, definition),
-    title: createTitle(word + " - Definition, Pronunciation, and Examples"),
+    title: createTitle(word + " - Definition & Meaning"),
   };
 };
 
