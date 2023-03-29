@@ -16,22 +16,20 @@ export const PartOfSpeechDefinition = ({
 }: Props): JSX.Element => (
   <ExamplesProvider>
     <div className={styles.container}>
-      <div className={styles.definition}>
+      <p className={styles.definition}>
         {attributes.length > 0 && (
           <>
             <DefinitionAttributeList attributes={attributes} />{" "}
           </>
         )}
-        <p className={styles.description}>
-          <LinkedText>{description}</LinkedText>
-        </p>
+        <LinkedText>{description}</LinkedText>
         {examples.length > 0 && (
           <>
             {" "}
             <ExamplesButton examples={examples} />
           </>
         )}
-      </div>
+      </p>
       <ExampleList examples={examples} />
       <PartOfSpeechDefinitionList
         component={PartOfSpeechDefinition}
