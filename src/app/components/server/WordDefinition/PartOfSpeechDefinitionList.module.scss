@@ -5,6 +5,10 @@
   padding-left: 2rem;
 }
 
-.definition::marker {
+.listItem::marker {
   color: var(--secondary-text-color);
+}
+
+.definition {
+  margin: 0;
 }
