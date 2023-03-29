@@ -13,7 +13,7 @@ English dictionary for English learners.
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
 - [PWABuilder][pwa-builder]
 
-## Assets
+### Assets
 
 - [unDraw](https://undraw.co/)
 
