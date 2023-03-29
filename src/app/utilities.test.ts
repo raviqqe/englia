@@ -2,6 +2,7 @@ import { readFile } from "fs/promises";
 import { resolve } from "path";
 import { describe, expect, it } from "vitest";
 import {
+  buildCanonicalWordUrl,
   buildDefinitionUrl,
   createTitle,
   decodeWordSlug,
@@ -60,4 +61,34 @@ describe(generateWordDefinitionDescription.name, () => {
 it("builds a definition URL", () => {
   expect(buildDefinitionUrl("foo")).toBe("/definition/foo");
   expect(buildDefinitionUrl("foo bar")).toBe("/definition/foo%20bar");
+});
+
+describe(buildCanonicalWordUrl.name, () => {
+  it("does not build a canonical word URL for a normalized word", () => {
+    expect(
+      buildCanonicalWordUrl("foo", {
+        etymologies: [
+          {
+            word: "foo",
+            pronunciation: "",
+            partsOfSpeech: [],
+          },
+        ],
+      })
+    ).toBe(null);
+  });
+
+  it("builds a canonical word URL for a capitalized word", () => {
+    expect(
+      buildCanonicalWordUrl("Foo", {
+        etymologies: [
+          {
+            word: "foo",
+            pronunciation: "",
+            partsOfSpeech: [],
+          },
+        ],
+      })
+    ).toBe(`https://${configuration.domain}/definition/foo`);
+  });
 });
