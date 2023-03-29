@@ -5,12 +5,14 @@ import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
 import { ApplicationName } from "@/app/components";
+import { Caveat } from "next/font/google";
 
 const classes = classNames.bind(styles);
+const subtitleFont = Caveat({ subsets: ["latin"] });
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <div className={styles.titleContainer}>
+    <div className={classes("titleContainer", subtitleFont.className)}>
       <Link className={styles.title} href="/about" prefetch={false}>
         <ApplicationName />
       </Link>
