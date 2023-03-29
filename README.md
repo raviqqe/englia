@@ -13,22 +13,26 @@ English dictionary for English learners.
 - [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
 - [PWABuilder][pwa-builder]
 
-## Assets
+### Assets
 
 - [unDraw](https://undraw.co/)
 
-## Performance
+## Profiling
 
-- [PageSpeed Insights](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
+### Performance
 
-### Benchmarks
-
+- [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fabout)
+- [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
 - Searching "apple"
   - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
   - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
   - [Vocabulary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fapple)
   - [Cambridge Dictionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.cambridge.org%2Fdictionary%2Fenglish%2Fapple)
+
+### SEO
+
+- [Seobility](https://freetools.seobility.net/en/seocheck/check?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
 
 ## Channels
 
