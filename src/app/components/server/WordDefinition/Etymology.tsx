@@ -14,7 +14,7 @@ interface Props {
 
 export const Etymology = ({
   etymology,
-  actionable: actionsEnabled,
+  actionable,
   index,
 }: Props): JSX.Element => (
   <div className={styles.container}>
@@ -24,7 +24,7 @@ export const Etymology = ({
           {etymology.word}
           {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
         </h1>
-        {actionsEnabled && (
+        {actionable && (
           <div className={styles.actions}>
             <AddToListButton word={etymology.word} />
             <ShareButton />
@@ -33,6 +33,7 @@ export const Etymology = ({
       </div>
       {etymology.pronunciation && (
         <Pronunciation
+          actionable={actionable}
           pronunciation={etymology.pronunciation}
           word={etymology.word}
         />
@@ -41,7 +42,7 @@ export const Etymology = ({
     <ul className={styles.partsOfSpeech}>
       {etymology.partsOfSpeech.map((partOfSpeech) => (
         <li key={partOfSpeech.partOfSpeech}>
-          <PartOfSpeech partOfSpeech={partOfSpeech} />
+          <PartOfSpeech actionable={actionable} partOfSpeech={partOfSpeech} />
         </li>
       ))}
     </ul>

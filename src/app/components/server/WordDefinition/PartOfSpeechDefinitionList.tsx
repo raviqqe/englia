@@ -3,11 +3,16 @@ import styles from "./PartOfSpeechDefinitionList.module.scss";
 import { type PartOfSpeechDefinition } from "@/domain";
 
 interface Props {
+  actionable?: boolean;
   definitions: PartOfSpeechDefinition[];
-  component: ComponentType<{ definition: PartOfSpeechDefinition }>;
+  component: ComponentType<{
+    actionable?: boolean;
+    definition: PartOfSpeechDefinition;
+  }>;
 }
 
 export const PartOfSpeechDefinitionList = ({
+  actionable,
   definitions,
   component,
 }: Props): JSX.Element | null => {
@@ -17,7 +22,7 @@ export const PartOfSpeechDefinitionList = ({
     <ol className={styles.container}>
       {definitions.map((definition) => (
         <li className={styles.definition} key={definition.description}>
-          <Component definition={definition} />
+          <Component actionable={actionable} definition={definition} />
         </li>
       ))}
     </ol>

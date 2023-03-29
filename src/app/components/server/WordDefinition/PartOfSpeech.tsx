@@ -5,10 +5,12 @@ import { WordAttributeList } from "./WordAttributeList";
 import type * as domain from "@/domain";
 
 interface Props {
+  actionable?: boolean;
   partOfSpeech: domain.PartOfSpeech;
 }
 
 export const PartOfSpeech = ({
+  actionable,
   partOfSpeech: { attributes, partOfSpeech, definitions },
 }: Props): JSX.Element => (
   <div className={styles.container}>
@@ -17,6 +19,7 @@ export const PartOfSpeech = ({
       <WordAttributeList attributes={attributes} />
     </div>
     <PartOfSpeechDefinitionList
+      actionable={actionable}
       component={PartOfSpeechDefinition}
       definitions={definitions}
     />
