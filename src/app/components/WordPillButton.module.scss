@@ -1,4 +1,7 @@
 .container {
+  composes: clickButtonEffect from "../system.module.scss";
+  composes: hoverButtonEffect from "../system.module.scss";
+
   --text-color: var(--primary-text-color);
 
   display: flex;
