@@ -29,7 +29,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
   return (
     <main className={styles.container}>
       <div className={styles.header}>
-        <Title>Search History</Title>
+        <Title>Add to Word List</Title>
         <Button onClick={onClick} theme="secondary">
           Done
         </Button>
