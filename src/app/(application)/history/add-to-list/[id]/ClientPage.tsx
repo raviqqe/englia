@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback } from "react";
+import { WordPill } from "./WordPill";
 import styles from "./page.module.scss";
 import { Button, Title } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { useLinkClick } from "@/app/hooks";
-import { WordPill } from "./WordPill";
 
 interface Props {
   params: {

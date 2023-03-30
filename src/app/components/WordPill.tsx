@@ -1,6 +1,6 @@
+import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./WordPill.module.scss";
-import classNames from "classnames/bind";
 
 const classes = classNames.bind(styles);
 
@@ -19,8 +19,8 @@ export const WordPill = ({
 }: Props): JSX.Element => (
   <li>
     <button
-      disabled={disabled}
       className={classes("container", { disabled })}
+      disabled={disabled}
       onClick={onClick}
     >
       {word}

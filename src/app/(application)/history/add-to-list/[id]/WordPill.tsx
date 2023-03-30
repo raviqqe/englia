@@ -1,6 +1,6 @@
+import { useAsync } from "react-use";
 import { AddIcon, WordPill as WordPillButton } from "@/app/components";
 import { wordListRepository } from "@/main/client";
-import { useAsync } from "react-use";
 
 interface Props {
   word: string;
