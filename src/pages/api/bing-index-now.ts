@@ -1,4 +1,3 @@
-import { readFile } from "fs/promises";
 import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
@@ -13,8 +12,8 @@ export default async (
 
   response.json({
     host: configuration.domain,
-    key: (await readFile(configuration.bing.indexNowKeyFile, "utf-8")).trim(),
-    keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKeyFile}`,
+    key: configuration.bing.indexNow.key,
+    keyLocation: `https://${configuration.domain}/${configuration.bing.indexNow.keyFile}`,
     urlList: words
       .slice(
         (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %

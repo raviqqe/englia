@@ -56,7 +56,10 @@
     "measurementId": "G-R09FGQNEEK"
   },
   "bing": {
-    "indexNowKeyFile": "bing-index-now-key.txt"
+    "indexNow": {
+      "key": "5234f62a2b664c17b0d83952bf988399",
+      "keyFile": "bing-index-now-key.txt"
+    }
   },
   "commonWords": [
     "a",
