@@ -1,7 +1,7 @@
 "use client";
 
 import { zip } from "lodash-unified";
-import { ReactNode, useMemo } from "react";
+import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "../WordGroup";
 import styles from "./SearchHistory.module.scss";

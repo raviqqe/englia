@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Section } from "./Section";
 import styles from "./WordGroup.module.scss";
 import { WordPillSet } from "./WordPillSet";

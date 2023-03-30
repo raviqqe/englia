@@ -1,11 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import styles from "./page.module.scss";
-import { AddIcon, Button, Title } from "@/app/components";
-import { WordPill } from "@/app/components";
+import { AddIcon, Button, Title, WordPill } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { wordListRepository } from "@/main/client";
-import { useRouter } from "next/navigation";
 
 interface Props {
   params: {
@@ -20,7 +19,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
     <main className={styles.container}>
       <div className={styles.header}>
         <Title>Search History</Title>
-        <Button theme="secondary" onClick={() => router.back()}>
+        <Button onClick={() => router.back()} theme="secondary">
           Done
         </Button>
       </div>
