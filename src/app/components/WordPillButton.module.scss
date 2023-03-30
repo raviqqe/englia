@@ -13,3 +13,8 @@
   color: var(--text-color);
   background: var(--card-background-color);
 }
+
+.disabled {
+  composes: disabled from "../system.module.scss";
+  opacity: 0.5;
+}

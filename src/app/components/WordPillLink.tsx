@@ -1,5 +1,5 @@
 import Link from "next/link";
-import styles from "./LinkWordPill.module.scss";
+import styles from "./WordPillLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon";
 import { buildDefinitionUrl } from "@//app/utilities";
 
@@ -7,7 +7,7 @@ interface Props {
   word: string;
 }
 
-export const LinkWordPill = ({ word }: Props): JSX.Element => (
+export const WordPillLink = ({ word }: Props): JSX.Element => (
   <li>
     <Link className={styles.container} href={buildDefinitionUrl(word)}>
       {word}

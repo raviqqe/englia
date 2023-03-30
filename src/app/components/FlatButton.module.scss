@@ -12,6 +12,11 @@
   white-space: nowrap;
 }
 
+.disabled {
+  composes: disabled from "../system.module.scss";
+  opacity: 0.5;
+}
+
 .secondary {
   color: var(--secondary-text-color);
 }

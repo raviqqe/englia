@@ -10,14 +10,14 @@ import {
   CloseIcon,
   DeleteIcon,
   FlatButton,
-  LinkWordPill,
+  WordPillLink,
   Loading,
   MenuBox,
   Message,
   ThreeDotMenu,
   WordPillSet,
+  WordPillButton,
 } from "@/app/components";
-import { WordPill } from "@/app/components/WordPill";
 import { useAsyncIterable, useMemoRetry } from "@/app/hooks";
 import type * as domain from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
@@ -110,7 +110,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
         <WordPillSet>
           {words.map((word) =>
             deletingWords ? (
-              <WordPill
+              <WordPillButton
                 icon={<DeleteIcon />}
                 key={word}
                 onClick={async () => {
@@ -120,7 +120,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
                 word={word}
               />
             ) : (
-              <LinkWordPill key={word} word={word} />
+              <WordPillLink key={word} word={word} />
             )
           )}
         </WordPillSet>
