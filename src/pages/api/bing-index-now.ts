@@ -15,8 +15,8 @@ export default async (
   await got.post(bingIndexNowUrl, {
     json: {
       host: configuration.domain,
-      key: configuration.bing.indexNow.key,
-      keyLocation: `https://${configuration.domain}/${configuration.bing.indexNow.keyFile}`,
+      key: configuration.bing.indexNowKey,
+      keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
       urlList: words
         .slice(
           (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %
