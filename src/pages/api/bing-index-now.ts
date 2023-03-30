@@ -1,7 +1,7 @@
+import { got } from "got";
 import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
-import got from "got";
 
 const limit = 100;
 const bingIndexNowUrl = "https://www.bing.com/indexnow";
