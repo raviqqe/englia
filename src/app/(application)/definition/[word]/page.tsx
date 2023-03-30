@@ -1,5 +1,6 @@
 import { type Metadata } from "next";
 import {
+  buildCanonicalWordUrl,
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
@@ -18,13 +19,13 @@ export const generateMetadata = async ({
   params: { word },
 }: Props): Promise<Metadata> => {
   word = decodeWordSlug(word, "");
+  const definition = await wordSearcher.search(word);
+  const canonicalUrl = buildCanonicalWordUrl(word, definition);
 
   return {
-    description: generateWordDefinitionDescription(
-      word,
-      await wordSearcher.search(word)
-    ),
-    title: createTitle(word + " - Definition, Pronunciation, and Examples"),
+    alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
+    description: generateWordDefinitionDescription(word, definition),
+    title: createTitle(word + " - Definition & Meaning"),
   };
 };
 

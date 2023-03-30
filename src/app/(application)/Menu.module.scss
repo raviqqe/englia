@@ -6,24 +6,38 @@
   flex-direction: column;
   padding-bottom: 1rem;
   box-shadow: var(--box-shadow);
+  max-width: 14rem;
 
   @media (max-width: $tablet-width) {
     flex-direction: row;
     padding-bottom: 0;
+    max-width: initial;
   }
 }
 
-.title {
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 2rem;
   color: var(--inverted-text-color);
-  font-size: 2.5rem;
-  text-decoration: none;
-  padding: 1rem;
-  display: grid;
-  place-items: center;
+  text-align: center;
 
   @media (max-width: $tablet-width) {
     display: none;
   }
+}
+
+.title {
+  color: inherit;
+  font-size: 2.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.subtitle {
+  font-size: var(--small-font-size);
+  margin: 0;
 }
 
 .sections {

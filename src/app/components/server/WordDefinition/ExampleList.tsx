@@ -17,9 +17,11 @@ export const ExampleList = ({ examples }: Props): JSX.Element | null => {
   return examples.length ? (
     <ul className={classes("container", { on })}>
       {examples.map((example) => (
-        <li key={example}>
-          {/* Avoid instantiating too many elements on SSG. */}
-          {on ? <LinkedText>{example}</LinkedText> : example}
+        <li className={styles.item} key={example}>
+          <p className={styles.example}>
+            {/* Avoid instantiating too many elements on SSG. */}
+            {on ? <LinkedText>{example}</LinkedText> : example}
+          </p>
         </li>
       ))}
     </ul>
