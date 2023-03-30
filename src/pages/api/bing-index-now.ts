@@ -4,7 +4,7 @@ import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
 
 const limit = 100;
-const bingIndexNowUrl = "https://www.bing.com/indexnow";
+const url = "https://www.bing.com/indexnow";
 
 export default async (
   _: NextApiRequest,
@@ -12,7 +12,7 @@ export default async (
 ): Promise<void> => {
   const words = await popularWordFetcher.fetch();
 
-  await got.post(bingIndexNowUrl, {
+  await got.post(url, {
     json: {
       host: configuration.domain,
       key: configuration.bing.indexNowKey,
