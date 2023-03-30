@@ -1,6 +1,6 @@
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
-import styles from "./WordPill.module.scss";
+import styles from "./WordPillButton.module.scss";
 
 const classes = classNames.bind(styles);
 
@@ -11,7 +11,7 @@ interface Props {
   onClick: () => void;
 }
 
-export const WordPill = ({
+export const WordPillButton = ({
   disabled,
   word,
   icon,

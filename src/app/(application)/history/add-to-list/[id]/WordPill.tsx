@@ -1,5 +1,5 @@
 import { useAsyncRetry } from "react-use";
-import { AddIcon, WordPill as WordPillButton } from "@/app/components";
+import { AddIcon, WordPillButton } from "@/app/components";
 import { wordListRepository } from "@/main/client";
 
 interface Props {

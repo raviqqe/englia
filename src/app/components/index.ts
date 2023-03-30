@@ -33,5 +33,5 @@ export * from "./Title";
 export * from "./WiktionaryNotice";
 export * from "./WordGroup";
 export * from "./WordNotFoundMessage";
-export * from "./WordPill";
+export * from "./WordPillButton";
 export * from "./WordPillSet";
