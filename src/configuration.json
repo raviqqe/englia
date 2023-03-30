@@ -55,6 +55,9 @@
   "googleAnalytics": {
     "measurementId": "G-R09FGQNEEK"
   },
+  "bing": {
+    "indexNowKeyFile": "bing-index-now-key.txt"
+  },
   "commonWords": [
     "a",
     "able",
