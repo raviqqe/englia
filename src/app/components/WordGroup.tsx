@@ -1,19 +1,17 @@
+import { ReactNode } from "react";
+import { Section } from "./Section";
 import styles from "./WordGroup.module.scss";
-import { LinkWordPill, Section, WordPillSet } from "@/app/components";
+import { WordPillSet } from "./WordPillSet";
 
 interface Props {
   title: string;
-  words: string[];
+  children: ReactNode;
 }
 
-export const WordGroup = ({ title, words }: Props): JSX.Element => (
+export const WordGroup = ({ title, children }: Props): JSX.Element => (
   <Section title={title}>
     <div className={styles.words}>
-      <WordPillSet>
-        {words.map((word) => (
-          <LinkWordPill key={word} word={word} />
-        ))}
-      </WordPillSet>
+      <WordPillSet>{children}</WordPillSet>
     </div>
   </Section>
 );

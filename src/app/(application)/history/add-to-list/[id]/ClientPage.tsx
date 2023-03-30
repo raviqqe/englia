@@ -1,10 +1,11 @@
 "use client";
 
 import styles from "./page.module.scss";
-import { ButtonGroup, CancelButton, Title } from "@/app/components";
+import { AddIcon, Button, Title } from "@/app/components";
+import { WordPill } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { wordListRepository } from "@/main/client";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface Props {
   params: {
@@ -13,23 +14,25 @@ interface Props {
 }
 
 export const Page = ({ params: { id } }: Props): JSX.Element => {
-  const [words] = useState([]);
-
-  // TODO Add words.
+  const router = useRouter();
 
   return (
     <main className={styles.container}>
-      <Title>Search History</Title>
-      <ButtonGroup>
-        <CancelButton
-          onClick={async () =>
-            Promise.all(
-              words.map((word) => wordListRepository.createWord(id, word))
-            )
-          }
-        />
-      </ButtonGroup>
-      <SearchHistory />
+      <div className={styles.header}>
+        <Title>Search History</Title>
+        <Button theme="secondary" onClick={() => router.back()}>
+          Done
+        </Button>
+      </div>
+      <SearchHistory
+        renderWord={(word) => (
+          <WordPill
+            icon={<AddIcon />}
+            onClick={() => wordListRepository.createWord(id, word)}
+            word={word}
+          />
+        )}
+      />
     </main>
   );
 };

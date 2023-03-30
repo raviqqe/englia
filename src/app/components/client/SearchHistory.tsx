@@ -1,16 +1,16 @@
 "use client";
 
 import { zip } from "lodash-unified";
-import { useMemo } from "react";
+import { ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
+import { WordGroup } from "../WordGroup";
 import styles from "./SearchHistory.module.scss";
-import { Footer, Link, Loading, Message } from "@/app/components";
+import { Footer, Link, LinkWordPill, Loading, Message } from "@/app/components";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
-import { WordGroup } from "../WordGroup";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -21,9 +21,11 @@ const getTimes = (): { name: string; time: Date }[] => [
 ];
 const restTimeName = "Even before...";
 
-interface Props {}
+interface Props {
+  renderWord?: (word: string) => ReactNode;
+}
 
-export const SearchHistory = ({}: Props): JSX.Element => {
+export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
@@ -51,11 +53,15 @@ export const SearchHistory = ({}: Props): JSX.Element => {
           )
         ).map(([name, words]) =>
           name && words?.length ? (
-            <WordGroup
-              key={name}
-              title={name}
-              words={words.map(({ word }) => word)}
-            />
+            <WordGroup key={name} title={name}>
+              {words.map(({ word }) =>
+                renderWord ? (
+                  renderWord(word)
+                ) : (
+                  <LinkWordPill key={word} word={word} />
+                )
+              )}
+            </WordGroup>
           ) : null
         )}
         {!done && <Loading ref={ref} />}
