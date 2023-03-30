@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { AddToListModal } from "./AddToListModal";
 import {
   AddIcon,
-  CancelButton,
   CloseIcon,
   FlatButton,
   MenuBox,
   Modal,
   ThreeDotMenu,
 } from "@/app/components";
-import { AddToListModal } from "./AddToListModal";
 
 export const Menu = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);

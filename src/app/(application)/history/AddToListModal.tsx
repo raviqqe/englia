@@ -1,13 +1,16 @@
 "use client";
 
-import { CancelButton, NoWordListMessage, Title } from "@/app/components";
-import styles from "./AddToListModal.module.scss";
-import { wordListLister } from "@/main/client";
 import { useMemo } from "react";
-import { useAsyncIterable } from "@/app/hooks";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { WordListCheckBox } from "../definition/[word]/add/WordListCheckBox";
-import Loading from "../flashcard/list/[id]/word/loading";
+import styles from "./AddToListModal.module.scss";
+import {
+  CancelButton,
+  Loading,
+  NoWordListMessage,
+  Title,
+} from "@/app/components";
+import { useAsyncIterable } from "@/app/hooks";
+import { wordListLister } from "@/main/client";
 
 interface Props {
   onClose: () => void;
@@ -27,13 +30,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       <Title>Add to List</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <WordListRadioButton
-            key={list.id}
-            list={list}
-            onChange={(checked) => {
-              // TODO
-            }}
-          />
+          <>{list.name}</>
         ))}
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
