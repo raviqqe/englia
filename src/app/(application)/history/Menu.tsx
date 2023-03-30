@@ -34,11 +34,11 @@ export const Menu = (): JSX.Element => {
           </FlatButton>
         </MenuBox>
       </ThreeDotMenu>
-      <Modal>
-        {addToListModalOpen && (
+      {addToListModalOpen && (
+        <Modal>
           <AddToListModal onClose={() => setAddToListModalOpen(false)} />
-        )}
-      </Modal>
+        </Modal>
+      )}
     </>
   );
 };
