@@ -31,7 +31,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
           <BreadcrumbList>
             {[
               <Breadcrumb href="/history" key={0}>
-                Add To Word List
+                Add to Word List
               </Breadcrumb>,
               <Breadcrumb href={`/history/add-to-list/${id}`} key={1}>
                 {list?.name ?? emptyName}
