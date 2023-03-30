@@ -2,10 +2,10 @@
 
 import { useCallback } from "react";
 import styles from "./page.module.scss";
-import { AddIcon, Button, Title, WordPill } from "@/app/components";
+import { Button, Title } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { useLinkClick } from "@/app/hooks";
-import { wordListRepository } from "@/main/client";
+import { WordPill } from "./WordPill";
 
 interface Props {
   params: {
@@ -16,13 +16,7 @@ interface Props {
 export const Page = ({ params: { id } }: Props): JSX.Element => {
   const onClick = useLinkClick("/history");
   const renderWord = useCallback(
-    (word: string) => (
-      <WordPill
-        icon={<AddIcon />}
-        onClick={() => wordListRepository.createWord(id, word)}
-        word={word}
-      />
-    ),
+    (word: string) => <WordPill listId={id} word={word} />,
     [id]
   );
 
