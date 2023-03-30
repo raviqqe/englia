@@ -10,16 +10,18 @@ export default async (
   response: NextApiResponse
 ): Promise<void> => {
   const words = await popularWordFetcher.fetch();
-  const count = Math.floor(words.length / limit);
-  const offset =
-    (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) % count) * limit;
 
   response.json({
     host: configuration.domain,
     key: (await readFile(configuration.bing.indexNowKeyFile, "utf-8")).trim(),
     keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKeyFile}`,
     urlList: words
-      .slice(offset, offset + limit)
+      .slice(
+        (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %
+          Math.floor(words.length / limit)) *
+          limit
+      )
+      .slice(0, limit)
       .map((word) => `https://${configuration.domain}/definition/${word}`),
   });
 };
