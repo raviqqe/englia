@@ -1,4 +1,4 @@
-import { useAsync } from "react-use";
+import { useAsyncRetry } from "react-use";
 import { AddIcon, WordPill as WordPillButton } from "@/app/components";
 import { wordListRepository } from "@/main/client";
 
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const WordPill = ({ word, listId }: Props): JSX.Element => {
-  const { value: added } = useAsync(() =>
+  const { value: added, retry } = useAsyncRetry(() =>
     wordListRepository.containsWord(listId, word)
   );
 
@@ -16,7 +16,10 @@ export const WordPill = ({ word, listId }: Props): JSX.Element => {
     <WordPillButton
       disabled={added ?? true}
       icon={<AddIcon />}
-      onClick={() => wordListRepository.createWord(listId, word)}
+      onClick={async () => {
+        await wordListRepository.createWord(listId, word);
+        retry();
+      }}
       word={word}
     />
   );
