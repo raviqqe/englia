@@ -1,4 +1,4 @@
-import { LinkWordPill } from "./LinkWordPill";
+import { WordPillLink } from "./WordPillLink";
 import { WordPillSet } from "./WordPillSet";
 import { wordsOfTheDayFinder } from "@/main/server";
 
@@ -16,7 +16,7 @@ export const WordsOfTheDay = async ({
       .reverse()
       .slice(0, limit)
       .map((word) => (
-        <LinkWordPill key={word} word={word} />
+        <WordPillLink key={word} word={word} />
       ))}
   </WordPillSet>
 );

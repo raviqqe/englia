@@ -10,7 +10,7 @@ import {
   CloseIcon,
   DeleteIcon,
   FlatButton,
-  LinkWordPill,
+  WordPillLink,
   Loading,
   MenuBox,
   Message,
@@ -120,7 +120,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
                 word={word}
               />
             ) : (
-              <LinkWordPill key={word} word={word} />
+              <WordPillLink key={word} word={word} />
             )
           )}
         </WordPillSet>

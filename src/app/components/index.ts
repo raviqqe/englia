@@ -15,7 +15,7 @@ export * from "./Footer";
 export * from "./IconButton";
 export * from "./icons";
 export * from "./Link";
-export * from "./LinkWordPill";
+export * from "./WordPillLink";
 export * from "./Loading";
 export * from "./LoadingPlaceholder";
 export * from "./LoadingText";

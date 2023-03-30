@@ -5,7 +5,7 @@ import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordGroup } from "../WordGroup";
 import styles from "./SearchHistory.module.scss";
-import { Footer, Link, LinkWordPill, Loading, Message } from "@/app/components";
+import { Footer, Link, WordPillLink, Loading, Message } from "@/app/components";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
@@ -58,7 +58,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
                 renderWord ? (
                   renderWord(word)
                 ) : (
-                  <LinkWordPill key={word} word={word} />
+                  <WordPillLink key={word} word={word} />
                 )
               )}
             </WordGroup>
