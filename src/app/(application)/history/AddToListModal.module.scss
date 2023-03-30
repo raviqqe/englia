@@ -1,10 +1,9 @@
-// TODO Share this style with other dialog components.
+// TODO Share this style with other dialog components, especially an add-to-list modal in definition pages.
 .container {
   position: static;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  flex: 1;
   overflow: auto;
   padding: var(--page-padding);
   margin: 0;
@@ -12,6 +11,13 @@
   border: none;
   border-radius: 1rem;
   max-width: min(64rem, var(--modal-width));
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .lists {

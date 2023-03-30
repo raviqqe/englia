@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import {
-  CancelButton,
+  CloseButton,
   Link,
   Loading,
   NoWordListMessage,
@@ -28,7 +28,10 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
 
   return (
     <dialog className={styles.container} open>
-      <Title>Add to List</Title>
+      <div className={styles.header}>
+        <Title>Add to Word List</Title>
+        <CloseButton onClick={onClose} />
+      </div>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
           <Link href={`/history/add-to-list/${list.id}`} key={list.id}>
@@ -38,7 +41,6 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
-      <CancelButton onClick={onClose} />
     </dialog>
   );
 };
