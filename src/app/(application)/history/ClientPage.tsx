@@ -1,85 +1,16 @@
-"use client";
-
-import { zip } from "lodash-unified";
-import { useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 import { Menu } from "./Menu";
-import { WordGroup } from "./WordGroup";
 import styles from "./page.module.scss";
-import { Footer, Link, Loading, Message, Title } from "@/app/components";
-import { useAsyncIterable, useSettings } from "@/app/hooks";
-import configuration from "@/configuration.json";
-import { groupSavedWords, type SavedWord } from "@/domain";
-import * as time from "@/domain/time";
-import { searchHistoryLister } from "@/main/client";
-
-const getTimes = (): { name: string; time: Date }[] => [
-  { name: "Today", time: time.getToday() },
-  { name: "Yesterday", time: time.getYesterday() },
-  { name: "This week", time: time.getThisWeek() },
-  { name: "This month", time: time.getThisMonth() },
-  { name: "This year", time: time.getThisYear() },
-];
-const restTimeName = "Even before...";
+import { Title } from "@/app/components";
+import { SearchHistory } from "@/app/components/client";
 
 export const Page = (): JSX.Element => {
-  const settings = useSettings();
-  const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
-    () => searchHistoryLister.list(),
-    []
-  );
-  const { value: words, done, next, loading } = useAsyncIterable(iterable);
-
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
-  const times = getTimes();
-
   return (
     <main className={styles.container}>
       <div className={styles.header}>
         <Title>Search History</Title>
         <Menu />
       </div>
-      {!words ? (
-        <Loading className={styles.loading} ref={ref} />
-      ) : words.length ? (
-        <div className={styles.content}>
-          <div className={styles.wordGroups}>
-            {zip(
-              [...times.map((time) => time.name), restTimeName],
-              groupSavedWords(
-                words,
-                times.map((time) => time.time)
-              )
-            ).map(([name, words]) =>
-              name && words?.length ? (
-                <WordGroup
-                  key={name}
-                  title={name}
-                  words={words.map(({ word }) => word)}
-                />
-              ) : null
-            )}
-            {!done && <Loading ref={ref} />}
-          </div>
-          {!settings.loading.subscribed && !settings.subscribed && (
-            <Footer>
-              The size of search history is limited to{" "}
-              {configuration.searchHistory.limit} words in a free plan. Upgrade
-              to a premium plan for infinite search history in{" "}
-              <Link href="/profile">a profile page</Link>!
-            </Footer>
-          )}
-        </div>
-      ) : (
-        <Message>
-          There is no search history yet. Start searching words in{" "}
-          <Link href="/definition">a definitions page</Link>!
-        </Message>
-      )}
+      <SearchHistory />
     </main>
   );
 };

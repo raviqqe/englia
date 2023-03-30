@@ -5,6 +5,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import {
   CancelButton,
+  Link,
   Loading,
   NoWordListMessage,
   Title,
@@ -30,7 +31,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       <Title>Add to List</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <div>{list.name}</div>
+          <Link href={`/history/add-to-list/${list.id}`}>{list.name}</Link>
         ))}
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
