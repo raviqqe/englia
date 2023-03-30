@@ -12,6 +12,8 @@ import {
   type JsonHttpClient,
   type WordSearcher,
   type ErrorReporter,
+  GotTextHttpClient,
+  TextHttpClient,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
@@ -26,6 +28,7 @@ import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
+import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type UserRepository } from "@/infrastructure/user-repository";
@@ -58,6 +61,7 @@ const firebaseApp = new FirebaseAdminInitializer(
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
+const textHttpClient: TextHttpClient = new GotTextHttpClient();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
@@ -77,6 +81,8 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   jsonHttpClient,
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
+
+export const popularWordFetcher = new PopularWordFetcher(textHttpClient);
 
 // Application
 
