@@ -39,9 +39,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
             ]}
           </BreadcrumbList>
         </Title>
-        <Button onClick={onClick} theme="secondary">
-          Done
-        </Button>
+        <Button onClick={onClick}>Done</Button>
       </div>
       <SearchHistory renderWord={renderWord} />
     </main>
