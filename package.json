@@ -63,7 +63,7 @@
     "zod": "^3.21.4"
   },
   "devDependencies": {
-    "@axe-core/react": "^4.6.0",
+    "@axe-core/react": "^4.6.1",
     "@ducanh2912/next-pwa": "^8.2.0",
     "@next/bundle-analyzer": "^13.2.4",
     "@prettier/plugin-xml": "^2.2.0",
