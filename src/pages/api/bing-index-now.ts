@@ -1,11 +1,14 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { readFile } from "fs/promises";
+import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
-import { readFile } from "fs/promises";
 
 const limit = 100;
 
-export default async (_: NextApiRequest, response: NextApiResponse) => {
+export default async (
+  _: NextApiRequest,
+  response: NextApiResponse
+): Promise<void> => {
   const words = await popularWordFetcher.fetch();
   const count = Math.floor(words.length / limit);
   const offset =

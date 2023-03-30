@@ -13,7 +13,7 @@ import {
   type WordSearcher,
   type ErrorReporter,
   GotTextHttpClient,
-  TextHttpClient,
+  type TextHttpClient,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
