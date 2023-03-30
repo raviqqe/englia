@@ -14,7 +14,7 @@ import {
 export default (): JSX.Element => (
   <>
     <Page />
-    <Modal>
+    <Modal center>
       <dialog className={styles.container}>
         <Title>Premium plan</Title>
         <SubscriptionPrice />
