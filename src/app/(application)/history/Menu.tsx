@@ -10,8 +10,10 @@ import {
   Modal,
   ThreeDotMenu,
 } from "@/app/components";
+import { useSettings } from "@/app/hooks";
 
 export const Menu = (): JSX.Element => {
+  const { signedIn } = useSettings();
   const [menuOpen, setMenuOpen] = useState(false);
   const [addToListModalOpen, setAddToListModalOpen] = useState(false);
 
@@ -20,6 +22,7 @@ export const Menu = (): JSX.Element => {
       <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
         <MenuBox onMouseLeave={() => setMenuOpen(false)}>
           <FlatButton
+            disabled={!signedIn}
             icon={<AddIcon />}
             onClick={() => setAddToListModalOpen(true)}
           >

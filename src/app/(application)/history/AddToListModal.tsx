@@ -30,7 +30,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       <Title>Add to List</Title>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <>{list.name}</>
+          <div>{list.name}</div>
         ))}
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
