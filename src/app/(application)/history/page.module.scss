@@ -7,16 +7,8 @@
   overflow: auto;
 }
 
-.content {
+.header {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 2.5rem;
-}
-
-.wordGroups {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 2.2rem;
+  justify-content: space-between;
+  max-width: var(--max-component-width);
 }

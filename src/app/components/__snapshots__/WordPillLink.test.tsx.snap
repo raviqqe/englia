@@ -3,7 +3,7 @@
 exports[`renders 1`] = `
 <li>
   <a
-    class="_container_f26c15"
+    class="_container_6385f1"
     href="/definition/foo"
   >
     foo
@@ -30,7 +30,7 @@ exports[`renders 1`] = `
 exports[`renders with a word containing a space 1`] = `
 <li>
   <a
-    class="_container_f26c15"
+    class="_container_6385f1"
     href="/definition/foo%20bar"
   >
     foo bar
