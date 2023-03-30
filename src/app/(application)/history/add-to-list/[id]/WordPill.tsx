@@ -14,7 +14,7 @@ export const WordPill = ({ word, listId }: Props): JSX.Element => {
 
   return (
     <WordPillButton
-      disabled={added}
+      disabled={added ?? true}
       icon={<AddIcon />}
       onClick={() => wordListRepository.createWord(listId, word)}
       word={word}
