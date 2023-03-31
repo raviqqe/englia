@@ -9,9 +9,10 @@ const classes = classNames.bind(styles);
 
 interface Props {
   examples: string[];
+  word: string;
 }
 
-export const ExampleList = ({ examples }: Props): JSX.Element | null => {
+export const ExampleList = ({ examples, word }: Props): JSX.Element | null => {
   const { on } = useExamples();
 
   return examples.length ? (
@@ -20,7 +21,7 @@ export const ExampleList = ({ examples }: Props): JSX.Element | null => {
         <li className={styles.item} key={example}>
           <p className={styles.example}>
             {/* Avoid instantiating too many elements on SSG. */}
-            {on ? <LinkedText>{example}</LinkedText> : example}
+            {on ? <LinkedText word={word}>{example}</LinkedText> : example}
           </p>
         </li>
       ))}

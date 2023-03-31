@@ -27,3 +27,9 @@ it("does not render a word not friendly with SEO as a link", () => {
     render(<WordLink>this</WordLink>).container.firstChild
   ).toMatchSnapshot();
 });
+
+it("renders a highlighted word", () => {
+  expect(
+    render(<WordLink highlighted>foo</WordLink>).container.firstChild
+  ).toMatchSnapshot();
+});

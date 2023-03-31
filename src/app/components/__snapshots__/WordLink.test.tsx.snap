@@ -6,6 +6,12 @@ exports[`does not render a common word as a link 1`] = `a`;
 
 exports[`does not render a word not friendly with SEO as a link 1`] = `this`;
 
+exports[`renders a highlighted word 1`] = `
+<b>
+  foo
+</b>
+`;
+
 exports[`renders a link 1`] = `
 <a
   class="_link_e34c75"
