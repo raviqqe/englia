@@ -1,15 +1,28 @@
+import { range } from "lodash-unified";
 import { type TextHttpClient } from "./http";
-import { normalizeText } from "@/domain";
+import { parseFrequencyList } from "./wiktionary/parse/frequency-list";
 
-// TODO Use a bigger corpus.
-const wordsUrl = "https://github.com/dolph/dictionary/raw/master/popular.txt";
+const url =
+  "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";
+const step = 10000;
+const count = 157000;
 
 export class PopularWordFetcher {
   constructor(private readonly client: TextHttpClient) {}
 
   public async fetch(): Promise<string[]> {
-    const body = await this.client.get(wordsUrl);
+    const words = new Set(parseFrequencyList(await this.client.get(url)));
 
-    return body.split("\n").map(normalizeText).filter(Boolean);
+    for (const index of range(step, count, step)) {
+      for (const word of parseFrequencyList(
+        await this.client.get(
+          url + `/${index + 1}-${Math.min(index + step, count)}`
+        )
+      )) {
+        words.add(word);
+      }
+    }
+
+    return [...words].sort();
   }
 }
