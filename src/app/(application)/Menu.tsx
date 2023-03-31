@@ -21,13 +21,38 @@ export const Menu = (): JSX.Element => (
     </div>
     <div className={styles.sections}>
       <div className={classes("section", "main")}>
-        <MenuItem href="/definition" icon={<FaSearch />} name="Definitions" />
-        <MenuItem href="/history" icon={<FaHistory />} name="History" />
-        <MenuItem href="/list" icon={<FaList />} name="Lists" />
-        <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
+        <MenuItem
+          href="/definition"
+          icon={<FaSearch />}
+          longName="Word Definitions"
+          name="Definitions"
+        />
+        <MenuItem
+          href="/history"
+          icon={<FaHistory />}
+          longName="Search History"
+          name="History"
+        />
+        <MenuItem
+          href="/list"
+          icon={<FaList />}
+          longName="Word Lists"
+          name="Lists"
+        />
+        <MenuItem
+          href="/flashcard"
+          icon={<IoMdFlash />}
+          longName="Flashcards"
+          name="Flashcards"
+        />
       </div>
       <div className={classes("section", "sub")}>
-        <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
+        <MenuItem
+          href="/profile"
+          icon={<FaUser />}
+          longName="Profile"
+          name="Profile"
+        />
       </div>
     </div>
   </nav>

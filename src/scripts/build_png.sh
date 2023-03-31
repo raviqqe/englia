@@ -15,6 +15,8 @@ for file in asset/*.svg; do
   mv ${png_file%.png}-fs8.png $png_file
 done
 
+convert public/icon.png -strip -resize 180x180 public/apple-touch-icon.png
+
 for file in asset/*.jpg; do
-  convert $file -strip -colorspace gray -define jpeg:extent=200KB public/$(basename $file)
+  convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
 done

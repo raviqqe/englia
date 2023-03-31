@@ -1,8 +1,13 @@
 import Link from "next/link";
 import styles from "./AppLink.module.scss";
+import configuration from "@/configuration.json";
 
 export const AppLink = (): JSX.Element => (
-  <Link className={styles.link} href="/">
+  <Link
+    className={styles.link}
+    href="/"
+    title={`${configuration.name} web app`}
+  >
     Go to app
   </Link>
 );
