@@ -1,6 +1,6 @@
 import * as cssSelect from "css-select";
-import { ElementType, parseDocument } from "htmlparser2";
 import * as domutils from "domutils";
+import { ElementType, parseDocument } from "htmlparser2";
 import { compact } from "lodash-unified";
 
 export const parseFrequencyList = (xml: string): string[] => {
