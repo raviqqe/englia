@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`parses a 10000 frequency list 1`] = `[]`;
+
+exports[`parses a 20000 frequency list 1`] = `[]`;
