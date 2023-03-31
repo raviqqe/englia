@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildDefinitionUrl } from "../utilities";
+import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
 
@@ -23,7 +23,7 @@ export const WordLink = ({ highlighted, children }: Props): JSX.Element =>
     <Link
       className={styles.link}
       href={buildDefinitionUrl(children)}
-      title={`Definition and Meaning of ${children}`}
+      title={buildDefinitionLinkTitle(children)}
     >
       {children}
     </Link>
