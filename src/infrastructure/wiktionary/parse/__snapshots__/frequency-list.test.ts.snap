@@ -2,8 +2,6 @@
 
 exports[`parses a 10000 frequency list 1`] = `
 [
-  "Wiktionary:Frequency lists",
-  "Wiktionary:CFI",
   "the",
   "of",
   "and",
