@@ -20,7 +20,11 @@ export const WordLink = ({ highlighted, children }: Props): JSX.Element =>
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>
   ) : (
-    <Link className={styles.link} href={buildDefinitionUrl(children)}>
+    <Link
+      className={styles.link}
+      href={buildDefinitionUrl(children)}
+      title={`Definition and Meaning of ${children}`}
+    >
       {children}
     </Link>
   );
