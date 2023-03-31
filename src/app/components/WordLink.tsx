@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildDefinitionUrl } from "../utilities";
+import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
 
@@ -20,7 +20,11 @@ export const WordLink = ({ highlighted, children }: Props): JSX.Element =>
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>
   ) : (
-    <Link className={styles.link} href={buildDefinitionUrl(children)}>
+    <Link
+      className={styles.link}
+      href={buildDefinitionUrl(children)}
+      title={buildDefinitionLinkTitle(children)}
+    >
       {children}
     </Link>
   );

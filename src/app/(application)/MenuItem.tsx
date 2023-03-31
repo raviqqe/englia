@@ -11,10 +11,16 @@ const classes = classNames.bind(styles);
 interface Props {
   icon: ReactNode;
   name: string;
+  longName: string;
   href: string;
 }
 
-export const MenuItem = ({ icon, name, href }: Props): JSX.Element => {
+export const MenuItem = ({
+  icon,
+  name,
+  longName,
+  href,
+}: Props): JSX.Element => {
   const path = usePathname();
 
   return (
@@ -22,7 +28,7 @@ export const MenuItem = ({ icon, name, href }: Props): JSX.Element => {
       aria-label={name}
       className={classes("container", { current: path?.startsWith(href) })}
       href={href}
-      title={name}
+      title={longName}
     >
       <div className={styles.content}>
         {icon}

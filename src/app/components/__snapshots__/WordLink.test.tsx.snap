@@ -16,6 +16,7 @@ exports[`renders a link 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/infinity"
+  title="Definition of infinity"
 >
   infinity
 </a>
@@ -25,6 +26,7 @@ exports[`renders a link with a word containing a space 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/infinity%20dictionary"
+  title="Definition of infinity dictionary"
 >
   infinity dictionary
 </a>

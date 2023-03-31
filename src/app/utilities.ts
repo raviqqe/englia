@@ -72,3 +72,6 @@ export const buildCanonicalWordUrl = (
     ? buildCanonicalUrl(`/definition/${definitionWord}`)
     : null;
 };
+
+export const buildDefinitionLinkTitle = (word: string): string =>
+  "Definition of " + word;
