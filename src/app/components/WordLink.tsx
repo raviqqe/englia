@@ -9,11 +9,13 @@ const ignoredWords = new Set([
 ]);
 
 interface Props {
+  currentWord: string;
   children: string;
 }
 
-export const WordLink = ({ children }: Props): JSX.Element =>
-  ignoredWords.has(children.toLowerCase()) ? (
+export const WordLink = ({ currentWord, children }: Props): JSX.Element =>
+  ignoredWords.has(children.toLowerCase()) ||
+  children.toLowerCase() === currentWord ? (
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>
   ) : (
