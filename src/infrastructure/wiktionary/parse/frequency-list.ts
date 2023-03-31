@@ -23,7 +23,10 @@ export const parseFrequencyList = (xml: string): string[] => {
 };
 
 const wordsOfTheDay = () =>
-  inner(skipTo(element((node) => hasTag(node, "feed"))), many(word()));
+  inner(
+    skipTo(element((node) => hasTag(node, "html"))),
+    inner(skipTo(element((node) => hasTag(node, "body"))), many(word()))
+  );
 
 const word = (): Parser<ChildNode, string> =>
   inner(
