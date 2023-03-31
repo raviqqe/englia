@@ -5,6 +5,7 @@ exports[`renders 1`] = `
   <a
     class="_container_6385f1"
     href="/definition/foo"
+    title="Definition of foo"
   >
     foo
     <svg
@@ -32,6 +33,7 @@ exports[`renders with a word containing a space 1`] = `
   <a
     class="_container_6385f1"
     href="/definition/foo%20bar"
+    title="Definition of foo bar"
   >
     foo bar
     <svg
