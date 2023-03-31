@@ -16,5 +16,5 @@ for file in asset/*.svg; do
 done
 
 for file in asset/*.jpg; do
-  convert $file -strip -colorspace gray -define jpeg:extent=200KB public/$(basename $file)
+  convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
 done
