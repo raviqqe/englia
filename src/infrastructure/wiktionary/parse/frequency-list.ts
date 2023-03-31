@@ -25,7 +25,19 @@ export const parseFrequencyList = (xml: string): string[] => {
 const wordsOfTheDay = () =>
   inner(
     skipTo(element((node) => hasTag(node, "html"))),
-    inner(skipTo(element((node) => hasTag(node, "body"))), many(word()))
+    inner(
+      skipTo(element((node) => hasTag(node, "body"))),
+      inner(
+        skipTo(
+          element(
+            (node) =>
+              hasTag(node, "div") &&
+              domutils.getAttributeValue(node, "id") === "content"
+          )
+        ),
+        many(word())
+      )
+    )
   );
 
 const word = (): Parser<ChildNode, string> =>
