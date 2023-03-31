@@ -28,8 +28,8 @@ it("does not render a word not friendly with SEO as a link", () => {
   ).toMatchSnapshot();
 });
 
-it("does not render a word not friendly with SEO as a link", () => {
+it("renders a highlighted word", () => {
   expect(
-    render(<WordLink>this</WordLink>).container.firstChild
+    render(<WordLink highlighted>foo</WordLink>).container.firstChild
   ).toMatchSnapshot();
 });
