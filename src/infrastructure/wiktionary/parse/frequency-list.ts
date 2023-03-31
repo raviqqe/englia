@@ -12,7 +12,7 @@ import {
   skipTo,
 } from "./utilities";
 
-export const parse10000FrequencyList = (xml: string): string[] => {
+export const parseFrequencyList = (xml: string): string[] => {
   const node = parseDocument(xml).firstChild;
 
   if (!node) {
