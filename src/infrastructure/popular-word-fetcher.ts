@@ -14,8 +14,6 @@ export class PopularWordFetcher {
     const words = new Set(parseFrequencyList(await this.client.get(url)));
 
     for (const index of range(step, count, step)) {
-      const words = new Set(parseFrequencyList(await this.client.get(url)));
-
       for (const word of parseFrequencyList(
         await this.client.get(
           url + `/${index + 1}-${Math.min(index + step, count)}`
