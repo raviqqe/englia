@@ -9,8 +9,8 @@ import "./global.scss";
 export const metadata: Metadata = {
   description: configuration.description,
   icons: {
-    icon: "/icon.svg",
     apple: "/apple-touch-icon.png",
+    icon: "/icon.svg",
   },
   manifest: "/manifest.json",
   title: configuration.title,
