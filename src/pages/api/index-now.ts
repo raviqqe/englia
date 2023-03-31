@@ -4,15 +4,14 @@ import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
 
 const limit = 10000;
-const url = "https://www.bing.com/indexnow";
+const domains = ["www.bing.com", "yandex.com"];
 
 export default async (
   _: NextApiRequest,
   response: NextApiResponse
 ): Promise<void> => {
   const words = await popularWordFetcher.fetch();
-
-  await got.post(url, {
+  const options = {
     json: {
       host: configuration.domain,
       key: configuration.bing.indexNowKey,
@@ -26,7 +25,11 @@ export default async (
         .slice(0, limit)
         .map((word) => `https://${configuration.domain}/definition/${word}`),
     },
-  });
+  };
+
+  await Promise.all(
+    domains.map((domain) => got.post(`https://${domain}/indexnow`, options))
+  );
 
   response.status(204).end();
 };
