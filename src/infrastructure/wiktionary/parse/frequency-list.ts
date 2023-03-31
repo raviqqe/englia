@@ -4,7 +4,7 @@ import * as domutils from "domutils";
 import { compact } from "lodash-unified";
 
 export const parseFrequencyList = (xml: string): string[] => {
-  const node = parseDocument(xml).firstChild;
+  const node = parseDocument(xml).firstChild?.next?.next;
 
   if (!node) {
     throw new Error("Not an element");
@@ -12,7 +12,7 @@ export const parseFrequencyList = (xml: string): string[] => {
 
   return compact(
     cssSelect
-      .selectAll("a[href^=/wiki/]", node)
+      .selectAll("div[class=mw-parser-output] > p > a[href^=/wiki/]", node)
       .map(
         (node) =>
           node.type === ElementType.Tag &&
