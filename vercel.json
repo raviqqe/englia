@@ -1,7 +1,7 @@
 {
   "crons": [
     {
-      "path": "/api/bing-index-now",
+      "path": "/api/index-now",
       "schedule": "0 0 * * *"
     }
   ]
