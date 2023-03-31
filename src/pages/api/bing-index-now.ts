@@ -3,7 +3,7 @@ import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { popularWordFetcher } from "@/main/server";
 
-const limit = 100;
+const limit = 10000;
 const url = "https://www.bing.com/indexnow";
 
 export default async (
