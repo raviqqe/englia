@@ -7,11 +7,13 @@ import type * as domain from "@/domain";
 interface Props {
   actionable?: boolean;
   partOfSpeech: domain.PartOfSpeech;
+  word: string;
 }
 
 export const PartOfSpeech = ({
   actionable,
   partOfSpeech: { attributes, partOfSpeech, definitions },
+  word,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.titleContainer}>
@@ -22,6 +24,7 @@ export const PartOfSpeech = ({
       actionable={actionable}
       component={PartOfSpeechDefinition}
       definitions={definitions}
+      word={word}
     />
   </div>
 );

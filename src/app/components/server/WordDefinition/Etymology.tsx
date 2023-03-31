@@ -42,7 +42,11 @@ export const Etymology = ({
     <ul className={styles.partsOfSpeech}>
       {etymology.partsOfSpeech.map((partOfSpeech) => (
         <li key={partOfSpeech.partOfSpeech}>
-          <PartOfSpeech actionable={actionable} partOfSpeech={partOfSpeech} />
+          <PartOfSpeech
+            actionable={actionable}
+            partOfSpeech={partOfSpeech}
+            word={etymology.word}
+          />
         </li>
       ))}
     </ul>

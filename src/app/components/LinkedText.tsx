@@ -2,7 +2,7 @@ import { WordLink } from "./WordLink";
 import { tokenize } from "@/domain";
 
 interface Props {
-  word: string;
+  word?: string;
   children: string;
 }
 

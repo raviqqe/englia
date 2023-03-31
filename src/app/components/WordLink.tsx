@@ -9,7 +9,7 @@ const ignoredWords = new Set([
 ]);
 
 interface Props {
-  highlighted: boolean;
+  highlighted?: boolean;
   children: string;
 }
 

@@ -10,11 +10,13 @@ import type * as domain from "@/domain";
 interface Props {
   actionable?: boolean;
   definition: domain.PartOfSpeechDefinition;
+  word: string;
 }
 
 export const PartOfSpeechDefinition = ({
   actionable,
   definition: { attributes, description, examples, subDefinitions },
+  word,
 }: Props): JSX.Element => (
   <ExamplesProvider>
     <div className={styles.container}>
@@ -32,11 +34,12 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
       </p>
-      <ExampleList examples={examples} />
+      <ExampleList examples={examples} word={word} />
       <PartOfSpeechDefinitionList
         actionable={actionable}
         component={PartOfSpeechDefinition}
         definitions={subDefinitions}
+        word={word}
       />
     </div>
   </ExamplesProvider>
