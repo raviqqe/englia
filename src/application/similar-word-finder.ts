@@ -9,10 +9,8 @@ export class SimilarWordFinder {
   ) {}
 
   public async find(word: string): Promise<string[]> {
-    return word
-      ? sortBy(await this.wordSuggester.suggest(word), (other) =>
-          distance(word, other)
-        ).slice(0, this.limit)
-      : [];
+    return sortBy(await this.wordSuggester.suggest(word), (other) =>
+      distance(word, other)
+    ).slice(0, this.limit);
   }
 }
