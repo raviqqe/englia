@@ -1,14 +1,12 @@
 "use client";
 
 import { useCallback } from "react";
-import { useAsync } from "react-use";
 import { WordPill } from "./WordPill";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Button, Title } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { useLinkClick } from "@/app/hooks";
-import { emptyName } from "@/app/utilities";
-import { wordListFinder } from "@/main/client";
+import { ListName } from "./ListName";
 
 interface Props {
   params: {
@@ -17,7 +15,6 @@ interface Props {
 }
 
 export const Page = ({ params: { id } }: Props): JSX.Element => {
-  const { value: list } = useAsync(async () => wordListFinder.find(id), []);
   const onClick = useLinkClick("/history");
   const renderWord = useCallback(
     (word: string) => <WordPill listId={id} word={word} />,
@@ -34,7 +31,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
                 Add to Word List
               </Breadcrumb>,
               <Breadcrumb href={`/history/add-to-list/${id}`} key={1}>
-                {list?.name ?? emptyName}
+                <ListName id={id} />
               </Breadcrumb>,
             ]}
           </BreadcrumbList>

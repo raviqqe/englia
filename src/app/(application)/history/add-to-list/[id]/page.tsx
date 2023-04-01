@@ -1,5 +1,7 @@
 import { Page } from "./ClientPage";
 
+export const dynamic = "force-static";
+
 interface Props {
   params: {
     id: string;
