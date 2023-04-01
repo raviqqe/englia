@@ -4,6 +4,7 @@ export * from "./BreadcrumbList";
 export * from "./Button";
 export * from "./ButtonGroup";
 export * from "./CancelButton";
+export * from "./Card";
 export * from "./CircleButton";
 export * from "./CloseButton";
 export * from "./CloseIconButton";

@@ -1,8 +1,7 @@
-import classNames from "classnames";
-import styles from "./ReferenceList.module.scss";
 import { similarWordFinder } from "@/main/server";
 import { WordPillSet } from "../WordPillSet";
 import { WordPillLink } from "../WordPillLink";
+import { Card } from "../Card";
 
 interface Props {
   className?: string;
@@ -16,13 +15,12 @@ export const SimilarWordList = async ({
   const words = await similarWordFinder.find(word);
 
   return words.length ? (
-    <div className={classNames(styles.container, className)}>
-      <h2 className={styles.title}>Similar words</h2>
+    <Card className={className} title="Similar words">
       <WordPillSet>
         {words.map((word) => (
           <WordPillLink word={word} />
         ))}
       </WordPillSet>
-    </div>
+    </Card>
   ) : null;
 };

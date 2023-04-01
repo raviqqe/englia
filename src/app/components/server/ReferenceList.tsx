@@ -1,7 +1,7 @@
-import classNames from "classnames";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
 import { wikipediaPageFetcher } from "@/main/server";
+import { Card } from "../Card";
 
 interface Props {
   className?: string;
@@ -16,8 +16,7 @@ export const ReferenceList = async ({
   const page = await wikipediaPageFetcher.fetch(word);
 
   return (
-    <div className={classNames(styles.container, className)}>
-      <h2 className={styles.title}>See more...</h2>
+    <Card className={className} title="See more...">
       <ul className={styles.links}>
         {page && (
           <li>
@@ -34,6 +33,6 @@ export const ReferenceList = async ({
           </ExternalLink>
         </li>
       </ul>
-    </div>
+    </Card>
   );
 };
