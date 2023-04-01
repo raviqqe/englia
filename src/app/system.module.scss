@@ -93,6 +93,8 @@ $laptop-width: 1366px;
 
   --inverted-focus-color: #{$inverted-focus-color};
 
+  color-scheme: light;
+
   @include common-theme;
 }
 
