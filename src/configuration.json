@@ -18,6 +18,9 @@
   "wordSuggestion": {
     "limit": 10
   },
+  "similarWords": {
+    "limit": 10
+  },
   "subscription": {
     "price": 1
   },
