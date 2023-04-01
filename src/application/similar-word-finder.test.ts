@@ -22,7 +22,13 @@ it("does not include words too far", async () => {
   expect(await finder.find("apple")).toEqual([]);
 });
 
-it("filters out the same word", async () => {
+it("does not include the same word", async () => {
+  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+
+  expect(await finder.find("apple")).toEqual(["apples"]);
+});
+
+it("does not include the same capitalized word", async () => {
   wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
 
   expect(await finder.find("apple")).toEqual(["apples"]);
