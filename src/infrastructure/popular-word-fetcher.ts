@@ -23,6 +23,8 @@ export class PopularWordFetcher {
       }
     }
 
-    return [...words].sort();
+    return [...words]
+      .filter((word) => word === word.toLocaleLowerCase())
+      .sort();
   }
 }
