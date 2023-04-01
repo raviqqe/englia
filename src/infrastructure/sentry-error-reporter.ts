@@ -1,7 +1,7 @@
 import { sleep } from "@raviqqe/hidash";
 import { type ErrorReporter } from "./error-reporter";
-import configuration from "@/configuration.json";
 import { isIdleCallbackAvailable } from "@/app/utilities";
+import configuration from "@/configuration.json";
 
 const waitInterval = 10;
 
