@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const Dialog = ({ children }: Props): JSX.Element => (
-  <dialog>{children}</dialog>
+  <dialog open>{children}</dialog>
 );
