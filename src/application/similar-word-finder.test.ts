@@ -29,7 +29,7 @@ it("does not include the same word", async () => {
 });
 
 it("does not include the same capitalized word", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+  wordSuggester.suggest.mockResolvedValue(["Apple", "apples"]);
 
   expect(await finder.find("apple")).toEqual(["apples"]);
 });
