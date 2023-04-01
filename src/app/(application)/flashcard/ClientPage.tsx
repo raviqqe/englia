@@ -4,11 +4,16 @@ import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { WordListLink } from "../list/WordListLink";
 import styles from "./page.module.scss";
-import { Loading, NoWordListMessage, Section, Title } from "@/app/components";
+import {
+  Loading,
+  NoWordListMessage,
+  Section,
+  Title,
+  WordListList,
+} from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
-import { WordListList } from "@/app/components";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

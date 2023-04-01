@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useAsync } from "react-use";
@@ -8,7 +9,6 @@ import { LoadingText } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
 import { type WordList } from "@/domain";
 import { wordListRepository } from "@/main/client";
-import classNames from "classnames";
 
 interface Props {
   className?: string;

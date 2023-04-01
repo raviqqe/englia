@@ -10,12 +10,12 @@ import {
   Loading,
   NoWordListMessage,
   Title,
+  WordListList,
 } from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
-import { WordListList } from "@/app/components";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
