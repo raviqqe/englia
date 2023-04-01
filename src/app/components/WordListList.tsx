@@ -1,0 +1,10 @@
+import { ReactNode } from "react";
+import styles from "./WordListList.module.scss";
+
+interface Props {
+  children: ReactNode;
+}
+
+export const WordListList = ({ children }: Props): JSX.Element => (
+  <ul className={styles.container}>{children}</ul>
+);

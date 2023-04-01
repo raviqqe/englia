@@ -14,18 +14,7 @@
   flex: 1;
 }
 
-.lists {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-  align-items: stretch;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  max-width: var(--max-component-width);
-  list-style-type: none;
-}
-
-.list {
+.item {
   display: flex;
   flex-direction: column;
 
