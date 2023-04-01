@@ -1,6 +1,6 @@
-import { ReactNode } from "react";
-import styles from "./Dialog.module.scss";
 import classNames from "classnames";
+import { type ReactNode } from "react";
+import styles from "./Dialog.module.scss";
 
 interface Props {
   className?: string;
