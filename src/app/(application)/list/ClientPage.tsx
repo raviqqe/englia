@@ -10,6 +10,7 @@ import {
   Loading,
   NoWordListMessage,
   Title,
+  WordListList,
 } from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
@@ -35,16 +36,16 @@ export const Page = (): JSX.Element => {
         ) : settings.signedIn ? (
           <>
             {!!lists?.length && (
-              <ul className={styles.lists}>
-                <li>
+              <WordListList>
+                <li className={styles.item}>
                   <CreateListButton onCreate={retry} />
                 </li>
                 {lists.map((list) => (
-                  <li key={list.id}>
+                  <li className={styles.item} key={list.id}>
                     <WordListLink href={`/list/${list.id}`} list={list} />
                   </li>
                 ))}
-              </ul>
+              </WordListList>
             )}
             {lists?.length === 0 && <NoWordListMessage />}
             {!done && <Loading ref={ref} />}
