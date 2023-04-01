@@ -78,4 +78,4 @@ export const buildDefinitionLinkTitle = (word: string): string =>
   "Definition of " + word;
 
 export const isIdleCallbackAvailable = () =>
-  "requestIdleCallback" in window && !isSafari;
+  typeof window === "object" && "requestIdleCallback" in window && !isSafari;
