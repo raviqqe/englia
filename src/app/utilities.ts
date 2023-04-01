@@ -4,6 +4,7 @@ import {
   isEdge,
   isIOS,
   isMacOs,
+  isSafari,
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
@@ -75,3 +76,6 @@ export const buildCanonicalWordUrl = (
 
 export const buildDefinitionLinkTitle = (word: string): string =>
   "Definition of " + word;
+
+export const isIdleCallbackAvailable = (): boolean =>
+  typeof window === "object" && "requestIdleCallback" in window && !isSafari;
