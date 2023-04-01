@@ -1,15 +1,3 @@
-.container {
-  position: static;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: var(--page-padding);
-  margin: 0;
-  background: var(--card-background-color);
-  border: none;
-  border-radius: var(--largest-border-radius);
-}
-
 .header {
   display: flex;
   justify-content: space-between;

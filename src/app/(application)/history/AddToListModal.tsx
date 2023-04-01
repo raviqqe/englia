@@ -5,6 +5,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import {
   CloseIconButton,
+  Dialog,
   Link,
   Loading,
   NoWordListMessage,
@@ -27,7 +28,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
   });
 
   return (
-    <dialog className={styles.container} open>
+    <Dialog className={styles.container}>
       <div className={styles.header}>
         <Title>Add to Word List</Title>
         <CloseIconButton onClick={onClose} />
@@ -41,6 +42,6 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
-    </dialog>
+    </Dialog>
   );
 };
