@@ -20,7 +20,7 @@ export class SimilarWordFinder {
       (await this.wordSuggester.suggest(word))
         .slice(0, distanceCalculationLimit)
         .filter((other) => word !== other)
-        .map((other) => ({ word: other, distance: distance(word, other) }))
+        .map((other) => ({ distance: distance(word, other), word: other }))
         .filter(({ distance }) => distance < 5),
       "distance"
     )
