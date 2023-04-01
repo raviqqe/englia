@@ -15,7 +15,7 @@ import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedIn
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
-import { WordListList } from "@/app/components/WordListList";
+import { WordListList } from "@/app/components";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

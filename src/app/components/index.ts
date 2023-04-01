@@ -37,3 +37,4 @@ export * from "./WordNotFoundMessage";
 export * from "./WordPillButton";
 export * from "./WordPillLink";
 export * from "./WordPillSet";
+export * from "./WordListList";

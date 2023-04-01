@@ -8,7 +8,7 @@ import { Loading, NoWordListMessage, Section, Title } from "@/app/components";
 import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
-import { WordListList } from "@/app/components/WordListList";
+import { WordListList } from "@/app/components";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
