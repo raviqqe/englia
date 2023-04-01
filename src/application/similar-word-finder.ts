@@ -23,7 +23,7 @@ export class SimilarWordFinder {
     return sortBy(
       (await this.wordSuggester.suggest(word))
         .slice(0, distanceCalculationLimit)
-        .filter((other) => word !== other)
+        .filter((other) => word.toLowerCase() !== other.toLowerCase())
         .map((other) => ({ distance: distance(word, other), word: other }))
         .filter(({ distance }) => distance < maxDistance),
       "distance"
