@@ -3,6 +3,7 @@ import { sortBy } from "lodash-unified";
 import { normalizeText } from "@/domain";
 import { type WordSuggester, type Cache } from "@/infrastructure";
 
+const maxDistance = 4;
 const distanceCalculationLimit = 100;
 
 export class SimilarWordFinder {
@@ -24,7 +25,7 @@ export class SimilarWordFinder {
         .slice(0, distanceCalculationLimit)
         .filter((other) => word !== other)
         .map((other) => ({ distance: distance(word, other), word: other }))
-        .filter(({ distance }) => distance < 5),
+        .filter(({ distance }) => distance < maxDistance),
       "distance"
     )
       .slice(0, this.limit)
