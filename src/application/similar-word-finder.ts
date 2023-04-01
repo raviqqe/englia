@@ -9,7 +9,7 @@ export class SimilarWordFinder {
     private readonly limit: number
   ) {}
 
-  public async suggest(input: string): Promise<string[]> {
+  public async find(input: string): Promise<string[]> {
     input = normalizeText(input);
 
     return input
