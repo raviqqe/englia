@@ -1,6 +1,7 @@
 import { sleep } from "@raviqqe/hidash";
 import { type ErrorReporter } from "./error-reporter";
 import configuration from "@/configuration.json";
+import { isIdleCallbackAvailable } from "@/app/utilities";
 
 const waitInterval = 10;
 
@@ -8,7 +9,7 @@ export class SentryErrorReporter implements ErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
   constructor() {
-    if (typeof window === "object" && "requestIdleCallback" in window) {
+    if (typeof window === "object" && isIdleCallbackAvailable()) {
       window.requestIdleCallback(() => this.initialize());
     } else {
       this.initialize();

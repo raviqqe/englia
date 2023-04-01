@@ -1,3 +1,4 @@
+import { isIdleCallbackAvailable } from "@/app/utilities";
 import { AccountDeleter } from "@/application/account-deleter";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
@@ -159,7 +160,7 @@ export const flashcardWordListLister = new FlashcardWordListLister(
 
 // Jobs
 
-if (typeof window === "object" && "requestIdleCallback" in window) {
+if (typeof window === "object" && isIdleCallbackAvailable()) {
   window.requestIdleCallback(
     () =>
       void (async () => {
