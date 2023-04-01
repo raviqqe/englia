@@ -8,13 +8,15 @@ import { LoadingText } from "@/app/components";
 import { useAsyncIterable } from "@/app/hooks";
 import { type WordList } from "@/domain";
 import { wordListRepository } from "@/main/client";
+import classNames from "classnames";
 
 interface Props {
+  className?: string;
   list: WordList;
   href: string;
 }
 
-export const WordListLink = ({ list, href }: Props): JSX.Element => {
+export const WordListLink = ({ className, list, href }: Props): JSX.Element => {
   const iterable = useMemo(
     () => wordListRepository.listWords(list.id),
     [list.id]
@@ -28,7 +30,7 @@ export const WordListLink = ({ list, href }: Props): JSX.Element => {
   }, [words]);
 
   return (
-    <Link className={styles.container} href={href}>
+    <Link className={classNames(styles.container, className)} href={href}>
       <h2 className={styles.title}>{list.name}</h2>
       <div className={styles.words}>
         {!words ? (

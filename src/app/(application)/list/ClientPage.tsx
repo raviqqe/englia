@@ -36,11 +36,11 @@ export const Page = (): JSX.Element => {
           <>
             {!!lists?.length && (
               <ul className={styles.lists}>
-                <li>
+                <li className={styles.list}>
                   <CreateListButton onCreate={retry} />
                 </li>
                 {lists.map((list) => (
-                  <li key={list.id}>
+                  <li className={styles.list} key={list.id}>
                     <WordListLink href={`/list/${list.id}`} list={list} />
                   </li>
                 ))}

@@ -16,9 +16,19 @@
 
 .lists {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  align-items: stretch;
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style-type: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    flex: 1;
+  }
 }
