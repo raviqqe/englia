@@ -8,7 +8,7 @@ export class SentryErrorReporter implements ErrorReporter {
   private sentry?: typeof import("@sentry/nextjs");
 
   constructor() {
-    if (typeof window === "object") {
+    if (typeof window === "object" && "requestIdleCallback" in window) {
       window.requestIdleCallback(() => this.initialize());
     } else {
       this.initialize();

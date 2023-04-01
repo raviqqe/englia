@@ -159,7 +159,7 @@ export const flashcardWordListLister = new FlashcardWordListLister(
 
 // Jobs
 
-if (typeof window === "object") {
+if (typeof window === "object" && "requestIdleCallback" in window) {
   window.requestIdleCallback(
     () =>
       void (async () => {
