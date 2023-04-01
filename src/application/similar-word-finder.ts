@@ -1,7 +1,7 @@
 import { distance } from "fastest-levenshtein";
 import { sortBy } from "lodash-unified";
-import { type WordSuggester, type Cache } from "@/infrastructure";
 import { normalizeText } from "@/domain";
+import { type WordSuggester, type Cache } from "@/infrastructure";
 
 const distanceCalculationLimit = 100;
 
