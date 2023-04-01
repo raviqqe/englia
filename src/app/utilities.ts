@@ -77,5 +77,5 @@ export const buildCanonicalWordUrl = (
 export const buildDefinitionLinkTitle = (word: string): string =>
   "Definition of " + word;
 
-export const isIdleCallbackAvailable = () =>
+export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;
