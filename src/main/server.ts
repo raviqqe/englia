@@ -128,7 +128,7 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
   errorReporter
 );
 
-export const similarWordSuggester = new SimilarWordFinder(
+export const similarWordFinder = new SimilarWordFinder(
   infrastructureWordSuggester,
   configuration.similarWords.limit
 );
