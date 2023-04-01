@@ -1,3 +1,5 @@
+"use client";
+
 import { useAsyncRetry } from "react-use";
 import { AddIcon, WordPillButton } from "@/app/components";
 import { wordListRepository } from "@/main/client";

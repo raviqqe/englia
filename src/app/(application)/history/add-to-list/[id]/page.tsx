@@ -1,4 +1,10 @@
-import { Page } from "./ClientPage";
+import { DoneButton } from "./DoneButton";
+import { ListName } from "./ListName";
+import { SearchHistory } from "./SearchHistory";
+import styles from "./page.module.scss";
+import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
+
+export const dynamic = "force-static";
 
 interface Props {
   params: {
@@ -6,4 +12,23 @@ interface Props {
   };
 }
 
-export default (props: Props): JSX.Element => <Page {...props} />;
+export default ({ params: { id } }: Props): JSX.Element => (
+  <main className={styles.container}>
+    <div className={styles.header}>
+      <Title>
+        <BreadcrumbList>
+          {[
+            <Breadcrumb href="/history" key={0}>
+              Add to Word List
+            </Breadcrumb>,
+            <Breadcrumb href={`/history/add-to-list/${id}`} key={1}>
+              <ListName id={id} />
+            </Breadcrumb>,
+          ]}
+        </BreadcrumbList>
+      </Title>
+      <DoneButton />
+    </div>
+    <SearchHistory id={id} />
+  </main>
+);
