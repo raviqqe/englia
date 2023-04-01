@@ -1,5 +1,6 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { SimilarWordFinder } from "@/application/similar-word-finder";
 import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
@@ -84,6 +85,8 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 
 export const popularWordFetcher = new PopularWordFetcher(textHttpClient);
 
+const infrastructureWordSuggester = new FuseWordSuggester(words, index);
+
 // Application
 
 export const wordSearcher: WordSearcher = new FallbackWordSearcher(
@@ -107,7 +110,7 @@ export const wordSearcher: WordSearcher = new FallbackWordSearcher(
 );
 
 export const wordSuggester = new WordSuggester(
-  new FuseWordSuggester(words, index),
+  infrastructureWordSuggester,
   configuration.wordSuggestion.limit
 );
 
@@ -123,4 +126,9 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
   ),
   errorReporter
+);
+
+export const similarWordSuggester = new SimilarWordFinder(
+  infrastructureWordSuggester,
+  configuration.similarWords.limit
 );
