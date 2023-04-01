@@ -1,3 +1,5 @@
+"use client";
+
 import { SearchHistory as SearchHistoryComponent } from "@/app/components/client";
 import { useCallback } from "react";
 import { WordPill } from "./WordPill";
