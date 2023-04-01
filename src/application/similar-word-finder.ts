@@ -1,7 +1,7 @@
+import { distance } from "fastest-levenshtein";
+import { sortBy } from "lodash-unified";
 import { normalizeText } from "@/domain";
 import type * as infrastructure from "@/infrastructure";
-import { sortBy } from "lodash-unified";
-import { distance } from "fastest-levenshtein";
 
 export class SimilarWordFinder {
   constructor(

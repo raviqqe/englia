@@ -1,7 +1,7 @@
+import { Card } from "../Card";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
 import { wikipediaPageFetcher } from "@/main/server";
-import { Card } from "../Card";
 
 interface Props {
   className?: string;

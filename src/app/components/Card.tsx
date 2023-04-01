@@ -1,6 +1,6 @@
 import classNames from "classnames";
-import styles from "./ReferenceList.module.scss";
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
+import styles from "./Card.module.scss";
 
 interface Props {
   className?: string;

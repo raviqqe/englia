@@ -1,6 +1,6 @@
-import { wordSuggester } from "@/infrastructure/test";
-import { SimilarWordFinder } from "./similar-word-finder";
 import { it, expect } from "vitest";
+import { SimilarWordFinder } from "./similar-word-finder";
+import { wordSuggester } from "@/infrastructure/test";
 
 const finder = new SimilarWordFinder(wordSuggester, 2);
 

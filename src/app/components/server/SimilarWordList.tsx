@@ -1,7 +1,7 @@
-import { similarWordFinder } from "@/main/server";
-import { WordPillSet } from "../WordPillSet";
-import { WordPillLink } from "../WordPillLink";
 import { Card } from "../Card";
+import { WordPillLink } from "../WordPillLink";
+import { WordPillSet } from "../WordPillSet";
+import { similarWordFinder } from "@/main/server";
 
 interface Props {
   className?: string;
@@ -18,7 +18,7 @@ export const SimilarWordList = async ({
     <Card className={className} title="Similar words">
       <WordPillSet>
         {words.map((word) => (
-          <WordPillLink word={word} />
+          <WordPillLink key={word} word={word} />
         ))}
       </WordPillSet>
     </Card>
