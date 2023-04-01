@@ -130,5 +130,8 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
 
 export const similarWordFinder = new SimilarWordFinder(
   infrastructureWordSuggester,
+  new FirestoreJsonCache<string[]>(
+    new FirestoreCache(firebaseApp, "similarWords", 1)
+  ),
   configuration.similarWords.limit
 );

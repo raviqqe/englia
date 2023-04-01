@@ -1,11 +1,22 @@
 import { it, expect } from "vitest";
 import { SimilarWordFinder } from "./similar-word-finder";
 import { wordSuggester } from "@/infrastructure/test";
+import { MemoryCache } from "@/infrastructure/memory-cache";
 
-const finder = new SimilarWordFinder(wordSuggester, 2);
+const finder = new SimilarWordFinder(wordSuggester, new MemoryCache(), 2);
 
 it("finds similar words", async () => {
   wordSuggester.suggest.mockResolvedValue(["apple", "ape", "app", "apples"]);
+
+  expect(await finder.find("apple")).toEqual(["apple", "apples"]);
+});
+
+it("caches words", async () => {
+  wordSuggester.suggest.mockResolvedValue(["apple", "ape", "app", "apples"]);
+
+  expect(await finder.find("apple")).toEqual(["apple", "apples"]);
+
+  wordSuggester.suggest.mockResolvedValue([]);
 
   expect(await finder.find("apple")).toEqual(["apple", "apples"]);
 });
