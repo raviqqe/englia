@@ -12,9 +12,7 @@ export class SimilarWordFinder {
   ) {}
 
   public async find(word: string): Promise<string[]> {
-    return (
-      (await this.cache.getOrSet(word, () => this.findWithoutCache(word))) ?? []
-    );
+    return this.cache.getOrSet(word, () => this.findWithoutCache(word));
   }
 
   private async findWithoutCache(word: string): Promise<string[]> {

@@ -1,7 +1,7 @@
 import { it, expect } from "vitest";
 import { SimilarWordFinder } from "./similar-word-finder";
-import { wordSuggester } from "@/infrastructure/test";
 import { MemoryCache } from "@/infrastructure/memory-cache";
+import { wordSuggester } from "@/infrastructure/test";
 
 const finder = new SimilarWordFinder(wordSuggester, new MemoryCache(), 2);
 
