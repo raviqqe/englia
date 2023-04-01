@@ -12,7 +12,7 @@ import {
   useMemo,
   useEffect,
 } from "react";
-import { useAsync } from "react-use";
+import { useAsync, useSessionStorage } from "react-use";
 import { type WordList } from "@/domain";
 import { wordListFinder, wordListWordLister } from "@/main/client";
 
@@ -43,7 +43,10 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     [id]
   );
 
-  const [[word, ...restWords], setWords] = useState<string[]>([]);
+  const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
+    "flashcard-" + id,
+    []
+  );
   const href = useMemo(
     () =>
       `flashcard/list/${id}/` +
