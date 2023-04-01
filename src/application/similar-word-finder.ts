@@ -1,6 +1,5 @@
 import { distance } from "fastest-levenshtein";
 import { sortBy } from "lodash-unified";
-import { normalizeText } from "@/domain";
 import type * as infrastructure from "@/infrastructure";
 
 export class SimilarWordFinder {
@@ -9,12 +8,10 @@ export class SimilarWordFinder {
     private readonly limit: number
   ) {}
 
-  public async find(input: string): Promise<string[]> {
-    input = normalizeText(input);
-
-    return input
-      ? sortBy(await this.wordSuggester.suggest(input), (word) =>
-          distance(word, input)
+  public async find(word: string): Promise<string[]> {
+    return word
+      ? sortBy(await this.wordSuggester.suggest(word), (other) =>
+          distance(word, other)
         ).slice(0, this.limit)
       : [];
   }
