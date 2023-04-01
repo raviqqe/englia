@@ -7,7 +7,11 @@ import {
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components";
-import { ReferenceList, WordDefinition } from "@/app/components/server";
+import {
+  ReferenceList,
+  SimilarWordList,
+  WordDefinition,
+} from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
@@ -33,6 +37,8 @@ export default async ({
         )}
       </div>
       <aside className={styles.sideBar}>
+        {/* @ts-expect-error server component */}
+        <SimilarWordList word={word} />
         {/* @ts-expect-error server component */}
         {definition && <ReferenceList word={word} />}
         <Footer className={styles.footer}>
