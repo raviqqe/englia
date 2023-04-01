@@ -1,22 +1,39 @@
-import { it, expect } from "vitest";
+import { it, expect, beforeEach } from "vitest";
 import { SimilarWordFinder } from "./similar-word-finder";
 import { MemoryCache } from "@/infrastructure/memory-cache";
 import { wordSuggester } from "@/infrastructure/test";
 
-const finder = new SimilarWordFinder(wordSuggester, new MemoryCache(), 2);
+const cache = new MemoryCache<string[]>();
+const finder = new SimilarWordFinder(wordSuggester, cache, 2);
+
+beforeEach(() => {
+  cache.clear();
+});
 
 it("finds similar words", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple", "ape", "app", "apples"]);
+  wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apple", "apples"]);
+  expect(await finder.find("apple")).toEqual(["apples", "app"]);
+});
+
+it("does not include words too far", async () => {
+  wordSuggester.suggest.mockResolvedValue(["tomato"]);
+
+  expect(await finder.find("apple")).toEqual([]);
+});
+
+it("filters out the same word", async () => {
+  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+
+  expect(await finder.find("apple")).toEqual(["apples"]);
 });
 
 it("caches words", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple", "ape", "app", "apples"]);
+  wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apple", "apples"]);
+  expect(await finder.find("apple")).toEqual(["apples", "app"]);
 
   wordSuggester.suggest.mockResolvedValue([]);
 
-  expect(await finder.find("apple")).toEqual(["apple", "apples"]);
+  expect(await finder.find("apple")).toEqual(["apples", "app"]);
 });

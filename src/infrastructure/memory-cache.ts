@@ -12,4 +12,8 @@ export class MemoryCache<T> extends Cache<T> {
   public async set(key: string, value: T): Promise<void> {
     this.values[key] = value;
   }
+
+  public clear() {
+    this.values = {};
+  }
 }

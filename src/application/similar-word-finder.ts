@@ -17,11 +17,14 @@ export class SimilarWordFinder {
 
   private async findWithoutCache(word: string): Promise<string[]> {
     return sortBy(
-      (await this.wordSuggester.suggest(word)).slice(
-        0,
-        distanceCalculationLimit
-      ),
-      (other) => distance(word, other)
-    ).slice(0, this.limit);
+      (await this.wordSuggester.suggest(word))
+        .slice(0, distanceCalculationLimit)
+        .filter((other) => word !== other)
+        .map((other) => ({ word: other, distance: distance(word, other) }))
+        .filter(({ distance }) => distance < 5),
+      "distance"
+    )
+      .slice(0, this.limit)
+      .map(({ word }) => word);
   }
 }
