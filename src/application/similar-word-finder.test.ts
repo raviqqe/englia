@@ -28,6 +28,12 @@ it("filters out the same word", async () => {
   expect(await finder.find("apple")).toEqual(["apples"]);
 });
 
+it("normalizes a word", async () => {
+  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+
+  expect(await finder.find(" apple ")).toEqual(["apples"]);
+});
+
 it("caches words", async () => {
   wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
 

@@ -1,6 +1,7 @@
 import { distance } from "fastest-levenshtein";
 import { sortBy } from "lodash-unified";
 import { type WordSuggester, type Cache } from "@/infrastructure";
+import { normalizeText } from "@/domain";
 
 const distanceCalculationLimit = 100;
 
@@ -16,6 +17,8 @@ export class SimilarWordFinder {
   }
 
   private async findWithoutCache(word: string): Promise<string[]> {
+    word = normalizeText(word);
+
     return sortBy(
       (await this.wordSuggester.suggest(word))
         .slice(0, distanceCalculationLimit)
