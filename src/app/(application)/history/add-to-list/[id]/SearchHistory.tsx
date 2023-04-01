@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchHistory as SearchHistoryComponent } from "@/app/components/client";
+import { SearchHistory as GenericSearchHistory } from "@/app/components/client";
 import { useCallback } from "react";
 import { WordPill } from "./WordPill";
 
@@ -14,5 +14,5 @@ export const SearchHistory = ({ id }: Props): JSX.Element => {
     [id]
   );
 
-  return <SearchHistoryComponent renderWord={renderWord} />;
+  return <GenericSearchHistory renderWord={renderWord} />;
 };
