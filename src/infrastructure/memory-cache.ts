@@ -13,7 +13,7 @@ export class MemoryCache<T> extends Cache<T> {
     this.values[key] = value;
   }
 
-  public clear() {
+  public clear(): void {
     this.values = {};
   }
 }
