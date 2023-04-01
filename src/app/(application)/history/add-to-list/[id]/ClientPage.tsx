@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback } from "react";
-import { WordPill } from "./WordPill";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Button, Title } from "@/app/components";
-import { SearchHistory } from "@/app/components/client";
 import { useLinkClick } from "@/app/hooks";
 import { ListName } from "./ListName";
+import { SearchHistory } from "./SearchHistory";
 
 interface Props {
   params: {
@@ -16,10 +14,6 @@ interface Props {
 
 export const Page = ({ params: { id } }: Props): JSX.Element => {
   const onClick = useLinkClick("/history");
-  const renderWord = useCallback(
-    (word: string) => <WordPill listId={id} word={word} />,
-    [id]
-  );
 
   return (
     <main className={styles.container}>
@@ -38,7 +32,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
         </Title>
         <Button onClick={onClick}>Done</Button>
       </div>
-      <SearchHistory renderWord={renderWord} />
+      <SearchHistory id={id} />
     </main>
   );
 };
