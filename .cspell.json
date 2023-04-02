@@ -18,6 +18,7 @@
     "tokenizes",
     "translingual",
     "trpc",
+    "xcodeproj",
     "yota"
   ]
 }

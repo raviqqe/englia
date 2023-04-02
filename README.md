@@ -51,6 +51,16 @@ English dictionary for English learners.
 1. Set a signing key.
 1. Click a "Download Package" button.
 
+### iOS
+
+- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
+- Do not forget to configure:
+  - `InfiniDict.xcodeproj`
+    - `TARGETS` -> `InfiniDict`
+      - `General`
+        - `Identity`: Configure a category and a display name.
+        - `App Icons Source`: Enable `Include all app icon assets`.
+
 ## Technical notes
 
 Currently, a `redirect` function in Next.js 13 is very slow. Use it with server-side redirects in `next.config.js` always, or duplicate pages.
