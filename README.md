@@ -54,8 +54,12 @@ English dictionary for English learners.
 ### iOS
 
 - Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store?id=publishing).
-- Do not forget to click on:
-  - `InfiniDict.xcodeproj` -> `TARGETS: InfiniDict` -> `General` -> `App Icons Source` -> `Include all app icon assets`
+- Do not forget to configure:
+  - `InfiniDict.xcodeproj`
+    - `TARGETS` -> `InfiniDict`
+      - `General`
+        - `Identity`: Configure a category, etc.
+        - `App Icons Source`: Enable `Include all app icon assets`.
 
 ## Technical notes
 
