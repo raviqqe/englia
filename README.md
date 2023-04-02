@@ -53,7 +53,7 @@ English dictionary for English learners.
 
 ### iOS
 
-- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store?id=publishing).
+- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
 - Do not forget to configure:
   - `InfiniDict.xcodeproj`
     - `TARGETS` -> `InfiniDict`
