@@ -58,7 +58,7 @@ English dictionary for English learners.
   - `InfiniDict.xcodeproj`
     - `TARGETS` -> `InfiniDict`
       - `General`
-        - `Identity`: Configure a category, etc.
+        - `Identity`: Configure a category and a display name.
         - `App Icons Source`: Enable `Include all app icon assets`.
 
 ## Technical notes
