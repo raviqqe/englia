@@ -51,6 +51,10 @@ English dictionary for English learners.
 1. Set a signing key.
 1. Click a "Download Package" button.
 
+### iOS
+
+- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store?id=publishing).
+
 ## Technical notes
 
 Currently, a `redirect` function in Next.js 13 is very slow. Use it with server-side redirects in `next.config.js` always, or duplicate pages.
