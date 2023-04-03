@@ -54,6 +54,8 @@ English dictionary for English learners.
 ### iOS
 
 - Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
+  - Set "Image URL" to the one of a maskable image.
+  - Set "Permitted URLs" to the ones described later.
 - Do not forget to configure:
   - `InfiniDict.xcodeproj`
     - `TARGETS` -> `InfiniDict`
@@ -64,8 +66,9 @@ English dictionary for English learners.
 #### Permitted URLs
 
 - `accounts.google.com`
-- `login.microsoftonline.com`
+- `appleid.apple.com`
 - `login.live.com `
+- `login.microsoftonline.com`
 
 ## Technical notes
 
