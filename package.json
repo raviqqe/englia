@@ -73,7 +73,7 @@
     "@sentry/cli": "^2.16.1",
     "@testing-library/react": "^14.0.0",
     "@types/node": "^18.15.11",
-    "@types/react": "^18.0.31",
+    "@types/react": "^18.0.32",
     "@types/react-dom": "^18.0.11",
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
