@@ -29,7 +29,7 @@ export default async ({
   return (
     <>
       <div className={styles.definition}>
-        <Title>Definition and Meaning of {word}</Title>
+        <Title>Definition of "{word}"</Title>
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
