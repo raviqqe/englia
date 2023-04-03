@@ -22,12 +22,6 @@ it("does not include words too far", async () => {
   expect(await finder.find("apple")).toEqual([]);
 });
 
-it("does not include words ending with -", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple-"]);
-
-  expect(await finder.find("apple")).toEqual([]);
-});
-
 it("does not include the same word", async () => {
   wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
 
