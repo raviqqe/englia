@@ -64,8 +64,9 @@ English dictionary for English learners.
 #### Permitted URLs
 
 - `accounts.google.com`
-- `login.microsoftonline.com`
+- `appleid.apple.com`
 - `login.live.com `
+- `login.microsoftonline.com`
 
 ## Technical notes
 
