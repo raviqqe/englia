@@ -61,6 +61,12 @@ English dictionary for English learners.
         - `Identity`: Configure a category and a display name.
         - `App Icons Source`: Enable `Include all app icon assets`.
 
+#### Permitted URLs
+
+- `accounts.google.com`
+- `login.microsoftonline.com`
+- `login.live.com `
+
 ## Technical notes
 
 Currently, a `redirect` function in Next.js 13 is very slow. Use it with server-side redirects in `next.config.js` always, or duplicate pages.
