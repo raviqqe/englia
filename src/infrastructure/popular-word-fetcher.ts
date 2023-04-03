@@ -24,7 +24,7 @@ export class PopularWordFetcher {
     }
 
     return [...words]
-      .filter((word) => word === word.toLocaleLowerCase())
+      .filter((word) => word === word.toLocaleLowerCase() && !/-$/.test(word))
       .sort();
   }
 }
