@@ -1,6 +1,6 @@
 "use client";
 
-import { FaGoogle, FaMicrosoft } from "react-icons/fa";
+import { FaApple, FaGoogle, FaMicrosoft } from "react-icons/fa";
 import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
@@ -37,7 +37,11 @@ export const AccountSettingItem = (): JSX.Element => {
               name="Microsoft"
               provider={AuthenticationProvider.Microsoft}
             />
-            {/* TODO Add a Apple login button. */}
+            <SignInButton
+              icon={<FaApple />}
+              name="Apple"
+              provider={AuthenticationProvider.Apple}
+            />
           </div>
         )}
       </LoadingPlaceholder>
