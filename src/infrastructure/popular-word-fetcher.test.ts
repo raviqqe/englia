@@ -14,6 +14,7 @@ for (const count of [10000, 20000]) {
         "utf-8"
       )
     );
+
     expect(await fetcher.fetch()).toMatchSnapshot();
   });
 }
