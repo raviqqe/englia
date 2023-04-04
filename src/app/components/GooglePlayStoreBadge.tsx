@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import configuration from "@/configuration.json";
 import styles from "./MicrosoftStoreBadge.module.scss";
+import configuration from "@/configuration.json";
 
 export const GooglePlayStoreBadge = (): JSX.Element => (
   <Link

@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
+import { WebAppBadge } from "../components/WebAppBadge";
 import styles from "./Splash.module.scss";
 import { GooglePlayStoreBadge, MicrosoftStoreBadge } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
-import { WebAppBadge } from "../components/WebAppBadge";
 
 interface Props {
   children: ReactNode;
