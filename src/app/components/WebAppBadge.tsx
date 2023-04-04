@@ -7,6 +7,6 @@ export const WebAppBadge = (): JSX.Element => (
       <FaChrome />
       <FaFirefox />
     </div>
-    <div className={styles.text}>Web App</div>
+    <div className={styles.text}>Web app</div>
   </a>
 );

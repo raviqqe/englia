@@ -26,4 +26,4 @@ curl -fsSL 'https://play.google.com/intl/en_us/badges/static/images/badges/en_ba
 curl -fsSL 'https://get.microsoft.com/images/en-us%20dark.svg' >public/microsoft-store.svg
 inkscape --batch-process --export-filename public/microsoft-store.png --export-width 512 public/microsoft-store.svg
 
-mogrify -trim +repage -geometry x120 public/*-store.png
+mogrify -trim +repage -geometry x200 public/*-store.png

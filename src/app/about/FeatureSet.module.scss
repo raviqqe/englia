@@ -2,7 +2,11 @@
 @import "@/app/system.module";
 
 .container {
-  background: linear-gradient(to bottom left, #f4f1ee, #eee);
+  background: linear-gradient(
+    to bottom left,
+    #f4f1ee,
+    color.adjust($primary-color, $lightness: 50%)
+  );
   padding: 5rem 5rem 7rem;
   display: flex;
   flex-direction: column;

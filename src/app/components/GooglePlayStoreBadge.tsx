@@ -7,12 +7,13 @@ export const GooglePlayStoreBadge = (): JSX.Element => (
   <Link
     className={styles.container}
     href={configuration.applicationLinks.android}
+    target="_blank"
   >
     <Image
       alt="Get it on Google Play"
-      height={60}
+      height={50}
       src="/google-store.png"
-      width={200}
+      width={168}
     />
   </Link>
 );
