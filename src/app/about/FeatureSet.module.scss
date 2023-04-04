@@ -11,6 +11,7 @@
   overflow: hidden;
   margin-right: 2rem;
   box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
 
   @media (max-width: $phone-width) {
     padding: var(--page-padding);

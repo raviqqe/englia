@@ -2,8 +2,8 @@ import styles from "./Pricing.module.scss";
 import configuration from "@/configuration.json";
 
 export const Pricing = (): JSX.Element => (
-  <section className={styles.container} id="pricing">
-    <div>
+  <section className={styles.container}>
+    <div id="pricing">
       <h2 className={styles.title}>Pricing</h2>
       <p className={styles.description}>
         All basic features including unlimited search are available in a free
