@@ -61,6 +61,10 @@
   "bing": {
     "indexNowKey": "1c91ee8e6cbe42fcb79250827d25d92d"
   },
+  "applicationLinks": {
+    "android": "https://play.google.com/store/apps/details?id=org.code2d.dictionary",
+    "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
+  },
   "commonWords": [
     "a",
     "able",

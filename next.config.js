@@ -6,9 +6,10 @@ import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
   default-src 'self' ${configuration.domain} dictionary-d4b4f.firebaseapp.com
-    *.googleapis.com apis.google.com play.google.com
+    *.googleapis.com apis.google.com play.google.com get.microsoft.com
     *.sentry.io plausible.io
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
+  img-src 'self' play.google.com get.microsoft.com assets.vercel.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; 
   frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
@@ -59,6 +60,20 @@ const nextConfiguration = {
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: () => [{ source: "/:path*", headers }],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "play.google.com",
+        pathname: "/intl/**",
+      },
+      {
+        protocol: "https",
+        hostname: "get.microsoft.com",
+        pathname: "/images/**",
+      },
+    ],
+  },
   redirects: () => [
     {
       source: "/",

@@ -4,10 +4,11 @@
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 1rem;
+  padding: 8rem 1rem;
 
   @media (max-width: $phone-width) {
     padding: 0;
+    padding-top: 2rem;
   }
 
   > * {
@@ -19,10 +20,6 @@
     gap: 1.2rem;
     padding: var(--page-padding);
 
-    @media (max-width: $tablet-width) {
-      padding: 1.5rem;
-    }
-
     @media (max-width: $phone-width) {
       padding: 2rem 0;
       box-shadow: none;
@@ -32,7 +29,7 @@
 }
 
 .title {
-  color: var(--primary-color);
+  color: var(--secondary-text-color);
   font-size: 1.7rem;
   margin: 0;
 }
@@ -49,10 +46,6 @@
   }
 }
 
-.free {
-  color: var(--inverted-text-color);
-}
-
 .priceTable {
   border-collapse: collapse;
   border-spacing: 0;
@@ -67,7 +60,7 @@
     }
 
     &:first-child {
-      color: var(--primary-color);
+      color: var(--secondary-text-color);
       font-weight: 600;
     }
 
@@ -83,7 +76,7 @@
 
   tr {
     &:first-child {
-      background: var(--primary-color);
+      background: var(--secondary-text-color);
       color: var(--inverted-text-color);
       font-size: 1.3rem;
       font-weight: bold;
