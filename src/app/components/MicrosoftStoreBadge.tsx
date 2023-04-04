@@ -8,7 +8,7 @@ export const MicrosoftStoreBadge = (): JSX.Element => (
       alt="Get it on Microsoft Store"
       height={60}
       src="/microsoft-store.png"
-      width={120}
+      width={170}
     />
   </Link>
 );
