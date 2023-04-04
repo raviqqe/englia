@@ -1,17 +1,24 @@
 .container {
-  line-height: 0;
   display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background-color: black;
-  color: white;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--card-background-color);
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--small-box-shadow);
 }
 
 .icons {
   display: flex;
   gap: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 0;
 }
 
 .text {
-  font-size: 2rem;
+  font-size: 1.2rem;
+  white-space: nowrap;
 }

@@ -2,11 +2,11 @@ import { FaChrome, FaFirefox } from "react-icons/fa";
 import styles from "./WebAppBadge.module.scss";
 
 export const WebAppBadge = (): JSX.Element => (
-  <a className={styles.cotnainer} href="/">
+  <a className={styles.container} href="/">
     <div className={styles.icons}>
       <FaChrome />
       <FaFirefox />
     </div>
-    <div className="text">Web apps</div>
+    <div className={styles.text}>Web App</div>
   </a>
 );
