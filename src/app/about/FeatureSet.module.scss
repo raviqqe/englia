@@ -1,7 +1,7 @@
 @use "sass:color";
 
 .container {
-  background: #ddd;
+  background: linear-gradient(to bottom left, #f4f1ee, #eee);
   padding: var(--page-padding);
   display: flex;
   flex-direction: column;
