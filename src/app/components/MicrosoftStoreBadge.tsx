@@ -7,6 +7,7 @@ export const MicrosoftStoreBadge = (): JSX.Element => (
   <Link
     className={styles.container}
     href={configuration.applicationLinks.windows}
+    target="_blank"
   >
     <Image
       alt="Get it on Microsoft Store"
