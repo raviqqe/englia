@@ -13,10 +13,8 @@ export const Pricing = (): JSX.Element => (
         <tbody>
           <tr>
             <th></th>
-            <th className={styles.free}>Free</th>
-            <th>
-              <span>Premium</span>
-            </th>
+            <th>Free</th>
+            <th>Premium</th>
           </tr>
           <tr>
             <td>Price</td>
