@@ -1,13 +1,13 @@
 .container {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
   padding: 1rem;
   background-color: var(--card-background-color);
   color: var(--secondary-text-color);
   text-decoration: none;
   border: var(--border);
-  border-radius: var(--border-radius);
+  border-radius: var(--large-border-radius);
   box-shadow: var(--small-box-shadow);
 }
 
@@ -20,5 +20,6 @@
 
 .text {
   font-size: 1.2rem;
+  font-weight: 550;
   white-space: nowrap;
 }
