@@ -20,8 +20,7 @@
 
   @media (max-width: $phone-width) {
     gap: 2rem;
-    padding-left: 1rem;
-    padding-right: 2rem;
+    padding-inline: 1rem 2rem;
   }
 }
 
