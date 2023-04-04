@@ -27,11 +27,6 @@ export const Pricing = (): JSX.Element => (
             <td>Unlimited</td>
           </tr>
           <tr>
-            <td>Word information</td>
-            <td>All</td>
-            <td>All</td>
-          </tr>
-          <tr>
             <td>Search history</td>
             <td>
               <span>Limited to</span>{" "}
