@@ -9,7 +9,7 @@ const contentSecurityPolicy = `
     *.googleapis.com apis.google.com play.google.com
     *.sentry.io plausible.io
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
-  image-src 'self' play.google.com get.microsoft.com;
+  img-src 'self' play.google.com get.microsoft.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; 
   frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
