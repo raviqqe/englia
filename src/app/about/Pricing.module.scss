@@ -4,10 +4,11 @@
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 1rem;
+  padding: 8rem 1rem;
 
   @media (max-width: $phone-width) {
     padding: 0;
+    padding-top: 2rem;
   }
 
   > * {

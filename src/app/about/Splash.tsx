@@ -16,12 +16,12 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.faster}>FASTER</span>{" "}
         <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
-      <SearchBar basePath="/about" />
       <div className={styles.applicationLinks}>
         <GooglePlayStoreBadge />
         <MicrosoftStoreBadge />
         <WebAppBadge />
       </div>
+      <SearchBar basePath="/about" />
     </div>
     <div className={styles.wordDefinitionContainer}>{children}</div>
   </section>
