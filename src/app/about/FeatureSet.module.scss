@@ -1,7 +1,7 @@
 @use "sass:color";
 
 .container {
-  background: color.adjust(cadetblue, $lightness: 25%);
+  background: #ddd;
   padding: var(--page-padding);
   display: flex;
   flex-direction: column;
@@ -11,9 +11,7 @@
 }
 
 .title {
-  --partial-text-shadow: 1rem var(--primary-color);
-
-  color: var(--inverted-text-color);
+  color: #656062;
   font-size: 1.2rem;
   text-shadow: 0 0 var(--partial-text-shadow), 0 0 var(--partial-text-shadow);
   margin: 0;
