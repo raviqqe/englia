@@ -6,7 +6,7 @@ import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
   default-src 'self' ${configuration.domain} dictionary-d4b4f.firebaseapp.com
-    *.googleapis.com apis.google.com play.google.com
+    *.googleapis.com apis.google.com play.google.com get.microsoft.com
     *.sentry.io plausible.io
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
   img-src 'self' play.google.com get.microsoft.com assets.vercel.com;
