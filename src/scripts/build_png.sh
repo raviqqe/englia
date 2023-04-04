@@ -22,8 +22,8 @@ for file in asset/*.jpg; do
 done
 
 curl -fsSL 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' >public/google-store.png
-mogrify -trim +repage public/google-store.png
 
 curl -fsSL 'https://get.microsoft.com/images/en-us%20dark.svg' >public/microsoft-store.svg
 inkscape --batch-process --export-filename public/microsoft-store.png --export-width 512 public/microsoft-store.svg
-mogrify -trim +repage public/microsoft-store.png
+
+mogrify -trim +repage -geometry x120 public/*-store.png
