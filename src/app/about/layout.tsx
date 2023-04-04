@@ -17,7 +17,7 @@ export default ({ children }: Props): JSX.Element => (
       <Splash>{children}</Splash>
       <FeatureSet />
       <Pricing />
-      <Footer />
     </div>
+    <Footer />
   </main>
 );
