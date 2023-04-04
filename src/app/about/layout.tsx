@@ -13,9 +13,11 @@ interface Props {
 export default ({ children }: Props): JSX.Element => (
   <main className={styles.container}>
     <Header />
-    <Splash>{children}</Splash>
-    <FeatureSet />
-    <Pricing />
-    <Footer />
+    <div className={styles.content}>
+      <Splash>{children}</Splash>
+      <FeatureSet />
+      <Pricing />
+      <Footer />
+    </div>
   </main>
 );

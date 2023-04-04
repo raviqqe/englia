@@ -13,7 +13,6 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
   overflow-y: scroll;
   overflow-x: hidden;
 
@@ -25,4 +24,10 @@
     flex-shrink: 0;
     scroll-margin-top: 5rem;
   }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 }
