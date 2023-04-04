@@ -61,6 +61,9 @@
   "bing": {
     "indexNowKey": "1c91ee8e6cbe42fcb79250827d25d92d"
   },
+  "applicationLinks": {
+    "windows": "https://apps.microsoft.com/store/detail/infinidict/9NWRV1V75S3K"
+  },
   "commonWords": [
     "a",
     "able",
