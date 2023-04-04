@@ -7,7 +7,7 @@ export const GooglePlayStoreBadge = (): JSX.Element => (
     <Image
       alt="Get it on Google Play"
       height={100}
-      src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+      src="/google-store.png"
       width={260}
     />
   </Link>

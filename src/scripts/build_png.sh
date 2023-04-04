@@ -20,3 +20,6 @@ convert public/icon.png -strip -resize 180x180 public/apple-touch-icon.png
 for file in asset/*.jpg; do
   convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
 done
+
+curl -fsSL 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' >public/google-store.png
+mogrify -trim +repage public/google-store.png
