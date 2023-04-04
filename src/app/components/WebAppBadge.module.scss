@@ -1,0 +1,17 @@
+.container {
+  line-height: 0;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: black;
+  color: white;
+}
+
+.icons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.text {
+  font-size: 2rem;
+}

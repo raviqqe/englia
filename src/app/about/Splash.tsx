@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import styles from "./Splash.module.scss";
 import { GooglePlayStoreBadge, MicrosoftStoreBadge } from "@/app/components";
 import { SearchBar } from "@/app/components/client";
+import { WebAppBadge } from "../components/WebAppBadge";
 
 interface Props {
   children: ReactNode;
@@ -19,6 +20,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
       <div className={styles.applicationLinks}>
         <GooglePlayStoreBadge />
         <MicrosoftStoreBadge />
+        <WebAppBadge />
       </div>
     </div>
     <div className={styles.wordDefinitionContainer}>{children}</div>
