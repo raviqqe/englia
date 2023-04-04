@@ -6,9 +6,9 @@ export const MicrosoftStoreBadge = (): JSX.Element => (
   <Link href={configuration.applicationLinks.windows}>
     <Image
       alt="Get it on Microsoft Store"
-      height={50}
+      height={100}
       src="https://get.microsoft.com/images/en%20dark.svg"
-      width={130}
+      width={260}
     />
   </Link>
 );
