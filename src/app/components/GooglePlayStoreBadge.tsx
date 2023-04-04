@@ -1,0 +1,18 @@
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./MicrosoftStoreBadge.module.scss";
+import configuration from "@/configuration.json";
+
+export const GooglePlayStoreBadge = (): JSX.Element => (
+  <Link
+    className={styles.container}
+    href={configuration.applicationLinks.android}
+  >
+    <Image
+      alt="Get it on Google Play"
+      height={60}
+      src="/google-store.png"
+      width={200}
+    />
+  </Link>
+);
