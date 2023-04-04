@@ -48,6 +48,11 @@
   color: var(--primary-color);
 }
 
+.applicationLinks {
+  display: grid;
+  place-items: center;
+}
+
 .wordDefinitionContainer {
   display: flex;
   flex-direction: column;

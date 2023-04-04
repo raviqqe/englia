@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import styles from "./Splash.module.scss";
 import { SearchBar } from "@/app/components/client";
+import { GooglePlayStoreLink } from "../components/GooglePlayStoreLink";
 
 interface Props {
   children: ReactNode;
@@ -15,6 +16,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
       <SearchBar basePath="/about" />
+      <div className={styles.applicationLinks}>
+        <GooglePlayStoreLink />
+      </div>
     </div>
     <div className={styles.wordDefinitionContainer}>{children}</div>
   </section>
