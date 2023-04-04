@@ -59,6 +59,20 @@ const nextConfiguration = {
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   headers: () => [{ source: "/:path*", headers }],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "play.google.com",
+        pathname: "/intl/**",
+      },
+      {
+        protocol: "https",
+        hostname: "get.microsoft.com",
+        pathname: "/images/**",
+      },
+    ],
+  },
   redirects: () => [
     {
       source: "/",
