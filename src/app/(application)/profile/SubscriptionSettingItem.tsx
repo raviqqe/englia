@@ -3,14 +3,30 @@
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
-import { LoadingPlaceholder, SubscriptionDescription } from "@/app/components";
+import {
+  LoadingPlaceholder,
+  Notification,
+  SubscriptionDescription,
+} from "@/app/components";
 import { useSettings } from "@/app/hooks";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
-  const { subscribed, loading } = useSettings();
+  const { signedIn, subscribed, loading } = useSettings();
 
   return (
-    <SettingItem description={<SubscriptionDescription />} title="Premium plan">
+    <SettingItem
+      description={
+        <>
+          {!signedIn && (
+            <Notification>
+              Subscription to a premium plan requires account sign-in.
+            </Notification>
+          )}
+          <SubscriptionDescription />
+        </>
+      }
+      title="Premium plan"
+    >
       <LoadingPlaceholder loading={loading.subscribed}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}
       </LoadingPlaceholder>
