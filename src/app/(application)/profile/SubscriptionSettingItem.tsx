@@ -18,7 +18,9 @@ export const SubscriptionSettingItem = (): JSX.Element => {
       description={
         <>
           {!signedIn && (
-            <Notification>Subscriptiion requires sign-in.</Notification>
+            <Notification>
+              Subscriptiion requires an account sign-in.
+            </Notification>
           )}
           <SubscriptionDescription />
         </>
