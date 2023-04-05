@@ -35,6 +35,7 @@ export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
 export * from "./WiktionaryNotice";
+export * from "./WebAppBadge";
 export * from "./WordGroup";
 export * from "./WordListList";
 export * from "./WordNotFoundMessage";

@@ -1,7 +1,11 @@
 import { type ReactNode } from "react";
-import { WebAppBadge } from "../components/WebAppBadge";
+import { SearchBar } from "../components/client";
 import styles from "./Splash.module.scss";
-import { GooglePlayStoreBadge, MicrosoftStoreBadge } from "@/app/components";
+import {
+  WebAppBadge,
+  GooglePlayStoreBadge,
+  MicrosoftStoreBadge,
+} from "@/app/components";
 
 interface Props {
   children: ReactNode;
@@ -21,6 +25,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <WebAppBadge />
       </div>
     </div>
-    <div className={styles.wordDefinitionContainer}>{children}</div>
+    <div className={styles.demo}>
+      <SearchBar basePath="/about" className={styles.searchBar} />
+      <div className={styles.wordDefinition}>{children}</div>
+    </div>
   </section>
 );

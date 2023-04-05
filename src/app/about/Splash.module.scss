@@ -56,15 +56,27 @@
   flex-wrap: wrap;
 }
 
-.wordDefinitionContainer {
+.demo {
+  width: 50%;
+  min-width: 20rem;
+  flex: 1;
+}
+
+.searchBar {
+  position: relative;
+  max-width: 30rem;
+  box-shadow: var(--small-box-shadow);
+  margin-inline: 1rem;
+  margin-bottom: -1.5rem;
+}
+
+.wordDefinition {
   display: flex;
   flex-direction: column;
   background: var(--card-background-color);
-  width: 50%;
-  min-width: 20rem;
-  height: 60vh;
-  border-radius: 1rem 0 0 1rem;
+  height: 50vh;
+  border: var(--border);
+  border-radius: var(--large-border-radius) 0 0 var(--large-border-radius);
   box-shadow: var(--box-shadow);
-  flex: 1;
   padding: 4rem 1rem 3rem 3rem;
 }
