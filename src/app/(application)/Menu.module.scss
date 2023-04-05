@@ -44,7 +44,7 @@
 .sections {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex-grow: 1;
   flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
