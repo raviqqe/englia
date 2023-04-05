@@ -1,8 +1,8 @@
 .link {
-  --color: var(--primary-color);
+  --color: var(--inverted-text-color);
 
   color: var(--color);
-  background: var(--card-background-color);
+  background: var(--primary-color);
   font-weight: 600;
   font-size: 1.1rem;
   text-decoration: none;
