@@ -50,6 +50,7 @@
 .priceTable {
   border-collapse: collapse;
   border-spacing: 0;
+  font-size: 1.1rem;
 
   @mixin cell {
     text-align: center;
@@ -72,8 +73,9 @@
   th {
     @include cell;
 
-    &:first-child {
-      font-weight: normal;
+    &:not(:first-child) {
+      font-size: 1.3rem;
+      font-weight: bold;
     }
   }
 
@@ -90,12 +92,9 @@
     &:first-child {
       background: var(--primary-color);
       color: var(--inverted-text-color);
-      font-size: 1.3rem;
-      font-weight: bold;
     }
 
     &:not(:first-child) {
-      font-size: 1.1rem;
       border-bottom: var(--border);
     }
   }
