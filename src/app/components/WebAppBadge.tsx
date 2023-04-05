@@ -10,6 +10,6 @@ export const WebAppBadge = (): JSX.Element => (
       </>
     }
   >
-    Web app
+    Web
   </AppBadge>
 );
