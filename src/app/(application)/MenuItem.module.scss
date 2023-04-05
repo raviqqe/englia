@@ -5,6 +5,7 @@
   text-decoration: none;
   display: grid;
   position: relative;
+  flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
     place-items: center;
@@ -27,10 +28,15 @@
   gap: 0.5rem;
   align-items: center;
   overflow: hidden;
+
+  @media (max-width: $tablet-width) {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
 }
 
 .name {
   @media (max-width: $tablet-width) {
-    display: none;
+    font-size: var(--smallest-font-size);
   }
 }

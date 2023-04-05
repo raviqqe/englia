@@ -7,6 +7,7 @@
   padding-bottom: 1rem;
   box-shadow: var(--box-shadow);
   max-width: 14rem;
+  overflow: auto;
 
   @media (max-width: $tablet-width) {
     flex-direction: row;
@@ -43,7 +44,8 @@
 .sections {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
     flex-direction: row;
@@ -53,20 +55,22 @@
 .section {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 
   &.main {
     // TODO Can we automate this configuration?
-    flex: 4;
+    flex-grow: 4;
   }
 
   &.sub {
-    flex: 1;
+    flex-grow: 1;
     justify-content: flex-end;
   }
 
   > * {
-    flex-grow: 0;
+    min-width: 5rem;
     padding: 0.8rem 2.5rem;
+    box-sizing: border-box;
     font-size: 1rem;
   }
 
