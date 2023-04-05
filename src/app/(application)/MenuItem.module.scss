@@ -27,10 +27,14 @@
   gap: 0.5rem;
   align-items: center;
   overflow: hidden;
+
+  @media (max-width: $tablet-width) {
+    flex-direction: column;
+  }
 }
 
 .name {
   @media (max-width: $tablet-width) {
-    display: none;
+    font-size: var(--small-font-size);
   }
 }
