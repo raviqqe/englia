@@ -63,14 +63,11 @@
 }
 
 .searchBar {
+  position: relative;
+  max-width: 30rem;
+  box-shadow: var(--small-box-shadow);
   margin-inline: 1rem;
   margin-bottom: -1.5rem;
-
-  > * {
-    position: relative;
-    max-width: 30rem;
-    box-shadow: var(--small-box-shadow);
-  }
 }
 
 .wordDefinition {

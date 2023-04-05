@@ -23,9 +23,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
       </div>
     </div>
     <div className={styles.demo}>
-      <div className={styles.searchBar}>
-        <SearchBar basePath="/about" />
-      </div>
+      <SearchBar basePath="/about" className={styles.searchBar} />
       <div className={styles.wordDefinition}>{children}</div>
     </div>
   </section>
