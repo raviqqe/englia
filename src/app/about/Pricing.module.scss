@@ -17,7 +17,7 @@
     box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1.5rem;
     padding: var(--page-padding);
 
     @media (max-width: $phone-width) {
@@ -48,21 +48,18 @@
 }
 
 .priceTable {
+  --label-font-weight: 600;
+
   border-collapse: collapse;
   border-spacing: 0;
+  font-size: 1.1rem;
 
-  th,
-  td {
+  @mixin cell {
     text-align: center;
     padding: 2rem;
 
     @media (max-width: $tablet-width) {
       padding: 1rem;
-    }
-
-    &:first-child {
-      color: var(--secondary-text-color);
-      font-weight: 600;
     }
 
     > span {
@@ -75,16 +72,35 @@
     }
   }
 
+  th {
+    @include cell;
+
+    &:first-child {
+      font-weight: var(--label-font-weight);
+    }
+
+    &:not(:first-child) {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+  }
+
+  td {
+    @include cell;
+
+    &:first-child {
+      color: var(--secondary-text-color);
+      font-weight: var(--label-font-weight);
+    }
+  }
+
   tr {
     &:first-child {
       background: var(--primary-color);
       color: var(--inverted-text-color);
-      font-size: 1.3rem;
-      font-weight: bold;
     }
 
     &:not(:first-child) {
-      font-size: 1.1rem;
       border-bottom: var(--border);
     }
   }
