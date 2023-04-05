@@ -1,16 +1,11 @@
 @import "@/app/system.module";
 
 .container {
-  background: var(--primary-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 1.5rem;
-  position: sticky;
-  top: 0;
-  box-shadow: var(--box-shadow);
-  z-index: var(--max-z-index);
 }
 
 .leftContainer {
@@ -22,7 +17,7 @@
 .titleContainer {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   text-decoration: none;
 }
 
@@ -31,7 +26,7 @@
 }
 
 .title {
-  color: var(--inverted-text-color);
+  color: var(--primary-text-color);
   margin: 0;
   line-height: 1;
   font-size: 2.2rem;
@@ -46,7 +41,9 @@
   }
 
   > * {
-    color: var(--inverted-text-color);
+    --color: var(--primary-text-color);
+
+    color: var(--color);
     text-decoration: none;
 
     @media (pointer: coarse) {
@@ -54,7 +51,7 @@
     }
 
     &:visited {
-      color: var(--inverted-text-color);
+      color: var(--color);
     }
 
     &:hover {

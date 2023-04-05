@@ -60,6 +60,8 @@
   width: 50%;
   min-width: 20rem;
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .searchBar {
