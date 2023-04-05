@@ -1,13 +1,17 @@
+import classNames from "classnames";
 import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
+import { headlineFont } from "./utilities";
 import configuration from "@/configuration.json";
 
 const imageHeight = 200;
 
 export const FeatureSet = (): JSX.Element => (
   <section className={styles.container} id="features">
-    <h2 className={styles.title}>Features</h2>
+    <h2 className={classNames(styles.title, headlineFont.className)}>
+      Features
+    </h2>
     <ul className={styles.features}>
       <Feature
         image={

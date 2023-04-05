@@ -1,10 +1,12 @@
+import classNames from "classnames";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client";
 import styles from "./Splash.module.scss";
+import { headlineFont } from "./utilities";
 import {
   WebAppBadge,
-  GooglePlayStoreBadge,
-  MicrosoftStoreBadge,
+  AndroidAppBadge,
+  WindowsAppBadge,
 } from "@/app/components";
 
 interface Props {
@@ -14,14 +16,14 @@ interface Props {
 export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
-      <p className={styles.headline}>
+      <p className={classNames(styles.headline, headlineFont.className)}>
         Search, learn, and memorize words{" "}
         <span className={styles.faster}>FASTER</span>{" "}
         <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
       <div className={styles.applicationLinks}>
-        <GooglePlayStoreBadge />
-        <MicrosoftStoreBadge />
+        <AndroidAppBadge />
+        <WindowsAppBadge />
         <WebAppBadge />
       </div>
     </div>

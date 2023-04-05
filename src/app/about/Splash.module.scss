@@ -1,3 +1,4 @@
+@use "sass:color";
 @import "@/app/system.module";
 
 .container {
@@ -57,27 +58,51 @@
 .demo {
   width: 50%;
   min-width: 20rem;
+  padding: 3rem 4rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+  margin-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   flex: 1;
   position: relative;
   z-index: 1;
 }
 
 .searchBar {
-  position: relative;
   max-width: 30rem;
   box-shadow: var(--small-box-shadow);
-  margin-inline: 2rem 1rem;
-  margin-bottom: -1.5rem;
 }
 
 .wordDefinition {
   display: flex;
-  flex-direction: column;
-  background: var(--card-background-color);
   height: 50vh;
-  border: var(--border);
-  border-radius: var(--large-border-radius) 0 0 var(--large-border-radius);
-  box-shadow: var(--box-shadow);
-  padding: 4rem 1rem 3rem 3rem;
-  margin-left: 1rem;
+  flex-direction: column;
+
+  @mixin paper {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: var(--border);
+    box-shadow: var(--box-shadow);
+    z-index: -1;
+  }
+
+  &::before {
+    @include paper;
+
+    transform: rotate(-5deg) translateX(0.5rem);
+    background: color.adjust($primary-color, $lightness: 30%);
+  }
+
+  &::after {
+    @include paper;
+
+    transform: rotate(-2deg) translateX(0.5rem);
+    background: var(--card-background-color);
+  }
 }
