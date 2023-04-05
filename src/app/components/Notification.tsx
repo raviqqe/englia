@@ -5,6 +5,6 @@ interface Props {
   children: ReactNode;
 }
 
-export const Notfication = ({ children }: Props): JSX.Element => (
+export const Notification = ({ children }: Props): JSX.Element => (
   <p className={styles.container}>{children}</p>
 );
