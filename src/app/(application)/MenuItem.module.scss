@@ -5,6 +5,7 @@
   text-decoration: none;
   display: grid;
   position: relative;
+  flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
     place-items: center;
