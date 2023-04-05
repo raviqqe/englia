@@ -3,8 +3,8 @@ import { SearchBar } from "../components/client";
 import styles from "./Splash.module.scss";
 import {
   WebAppBadge,
-  GooglePlayStoreBadge,
-  MicrosoftStoreBadge,
+  AndroidAppBadge,
+  WindowsAppBadge,
 } from "@/app/components";
 
 interface Props {
@@ -20,8 +20,8 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
       <div className={styles.applicationLinks}>
-        <GooglePlayStoreBadge />
-        <MicrosoftStoreBadge />
+        <AndroidAppBadge />
+        <WindowsAppBadge />
         <WebAppBadge />
       </div>
     </div>
