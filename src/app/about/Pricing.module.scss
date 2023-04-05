@@ -51,18 +51,12 @@
   border-collapse: collapse;
   border-spacing: 0;
 
-  th,
-  td {
+  @mixin cell {
     text-align: center;
     padding: 2rem;
 
     @media (max-width: $tablet-width) {
       padding: 1rem;
-    }
-
-    &:first-child {
-      color: var(--secondary-text-color);
-      font-weight: 600;
     }
 
     > span {
@@ -72,6 +66,23 @@
 
     > b {
       color: var(--accent-color);
+    }
+  }
+
+  th {
+    @include cell;
+
+    &:first-child {
+      font-weight: normal;
+    }
+  }
+
+  td {
+    @include cell;
+
+    &:first-child {
+      color: var(--secondary-text-color);
+      font-weight: 600;
     }
   }
 
