@@ -1,7 +1,7 @@
-import styles from "./Pricing.module.scss";
-import configuration from "@/configuration.json";
-import { headlineFont } from "./utilities";
 import classNames from "classnames";
+import styles from "./Pricing.module.scss";
+import { headlineFont } from "./utilities";
+import configuration from "@/configuration.json";
 
 export const Pricing = (): JSX.Element => (
   <section className={styles.container} id="pricing">

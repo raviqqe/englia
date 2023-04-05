@@ -1,9 +1,9 @@
+import classNames from "classnames";
 import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
-import configuration from "@/configuration.json";
-import classNames from "classnames";
 import { headlineFont } from "./utilities";
+import configuration from "@/configuration.json";
 
 const imageHeight = 200;
 
