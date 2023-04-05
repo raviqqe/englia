@@ -1,4 +1,6 @@
 .container {
+  composes: clickButtonEffect from "../system.module.scss";
+  composes: hoverButtonEffect from "../system.module.scss";
   display: flex;
   align-items: center;
   gap: 0.8rem;

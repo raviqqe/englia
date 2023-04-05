@@ -17,8 +17,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
       <p className={classNames(styles.headline, headlineFont.className)}>
-        Search, learn, and memorize words{" "}
-        <span className={styles.faster}>FASTER</span>{" "}
+        Enlarge your vocabulary <span className={styles.faster}>FASTER</span>{" "}
         <span className={styles.anywhere}>ANYWHERE</span>.
       </p>
       <div className={styles.applicationLinks}>
