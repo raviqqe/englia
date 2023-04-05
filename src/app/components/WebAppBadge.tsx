@@ -1,12 +1,15 @@
 import { FaChrome, FaFirefox } from "react-icons/fa";
-import styles from "./WebAppBadge.module.scss";
+import { AppBadge } from "./AppBadge";
 
 export const WebAppBadge = (): JSX.Element => (
-  <a className={styles.container} href="/">
-    <div className={styles.icons}>
-      <FaChrome />
-      <FaFirefox />
-    </div>
-    <div className={styles.text}>Web app</div>
-  </a>
+  <AppBadge
+    icons={
+      <>
+        <FaChrome />
+        <FaFirefox />
+      </>
+    }
+  >
+    Web app
+  </AppBadge>
 );
