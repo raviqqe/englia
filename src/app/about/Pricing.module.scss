@@ -48,6 +48,8 @@
 }
 
 .priceTable {
+  --label-font-weight: 600;
+
   border-collapse: collapse;
   border-spacing: 0;
   font-size: 1.1rem;
@@ -73,6 +75,10 @@
   th {
     @include cell;
 
+    &:first-child {
+      font-weight: var(--label-font-weight);
+    }
+
     &:not(:first-child) {
       font-size: 1.3rem;
       font-weight: bold;
@@ -84,7 +90,7 @@
 
     &:first-child {
       color: var(--secondary-text-color);
-      font-weight: 600;
+      font-weight: var(--label-font-weight);
     }
   }
 
