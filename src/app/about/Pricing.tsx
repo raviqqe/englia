@@ -1,10 +1,14 @@
 import styles from "./Pricing.module.scss";
 import configuration from "@/configuration.json";
+import { headlineFont } from "./utilities";
+import classNames from "classnames";
 
 export const Pricing = (): JSX.Element => (
   <section className={styles.container} id="pricing">
     <div>
-      <h2 className={styles.title}>Pricing</h2>
+      <h2 className={classNames(styles.title, headlineFont.className)}>
+        Pricing
+      </h2>
       <p className={styles.description}>
         All basic features including unlimited search are available in a free
         plan.

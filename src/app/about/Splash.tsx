@@ -6,6 +6,8 @@ import {
   AndroidAppBadge,
   WindowsAppBadge,
 } from "@/app/components";
+import classNames from "classnames";
+import { headlineFont } from "./utilities";
 
 interface Props {
   children: ReactNode;
@@ -14,7 +16,7 @@ interface Props {
 export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
-      <p className={styles.headline}>
+      <p className={classNames(styles.headline, headlineFont.className)}>
         Search, learn, and memorize words{" "}
         <span className={styles.faster}>FASTER</span>{" "}
         <span className={styles.anywhere}>ANYWHERE</span>.
