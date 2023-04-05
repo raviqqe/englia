@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const AppBadge = ({ href, icons, children }: Props): JSX.Element => (
-  <a className={styles.container} href={href} target="_blank">
+  <a className={styles.container} href={href} rel="noreferrer" target="_blank">
     <div className={styles.icons}>{icons}</div>
     <div className={styles.text}>{children}</div>
   </a>
