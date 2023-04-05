@@ -26,6 +26,10 @@
     0% 100%
   );
 
+  @media (max-width: $tablet-width) {
+    margin-top: -2rem;
+  }
+
   @media (max-width: $phone-width) {
     --offset: 2rem;
 
