@@ -19,7 +19,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
         <>
           {!signedIn && (
             <Notification>
-              Subscriptiion to a premium plan requires account sign-in.
+              Subscription to a premium plan requires account sign-in.
             </Notification>
           )}
           <SubscriptionDescription />
