@@ -63,12 +63,13 @@
 }
 
 .searchBar {
-  margin-inline: 1rem 4rem;
+  margin-inline: 1rem;
   margin-bottom: -1.5rem;
 
   > * {
     position: relative;
-    box-shadow: var(--box-shadow);
+    max-width: 30rem;
+    box-shadow: var(--small-box-shadow);
   }
 }
 
@@ -77,6 +78,7 @@
   flex-direction: column;
   background: var(--card-background-color);
   height: 50vh;
+  border: var(--border);
   border-radius: 1rem 0 0 1rem;
   box-shadow: var(--box-shadow);
   padding: 4rem 1rem 3rem 3rem;
