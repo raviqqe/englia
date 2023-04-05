@@ -4,9 +4,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  padding: 1rem;
-  padding-right: 0;
-  min-height: 70vh;
+  min-height: 90vh;
 }
 
 .description {
@@ -16,11 +14,11 @@
   justify-content: center;
   gap: 3rem;
   min-height: 30vh;
-  padding: 2rem 3rem 4rem 2rem;
+  padding: 5rem 3rem;
 
   @media (max-width: $phone-width) {
     gap: 2rem;
-    padding-inline: 1rem 2rem;
+    padding-inline: 2rem;
   }
 }
 
@@ -60,13 +58,15 @@
   width: 50%;
   min-width: 20rem;
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .searchBar {
   position: relative;
   max-width: 30rem;
   box-shadow: var(--small-box-shadow);
-  margin-inline: 1rem;
+  margin-inline: 2rem 1rem;
   margin-bottom: -1.5rem;
 }
 
@@ -79,4 +79,5 @@
   border-radius: var(--large-border-radius) 0 0 var(--large-border-radius);
   box-shadow: var(--box-shadow);
   padding: 4rem 1rem 3rem 3rem;
+  margin-left: 1rem;
 }

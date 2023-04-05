@@ -1,11 +1,7 @@
 @import "@/app/system.module";
 
 .container {
-  background: linear-gradient(
-      to bottom right,
-      rgb(255 255 255 / 95%),
-      rgb(255 255 255 / 80%)
-    ),
+  background: linear-gradient(to bottom right, white, rgb(255 255 255 / 80%)),
     url("/background.jpg");
   background-repeat: no-repeat;
   background-size: cover;
@@ -24,11 +20,4 @@
     flex-shrink: 0;
     scroll-margin-top: 5rem;
   }
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-top: 3rem;
 }

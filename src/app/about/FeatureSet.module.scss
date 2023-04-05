@@ -4,27 +4,42 @@
 .container {
   background: linear-gradient(
     to bottom left,
-    #f4f1ee,
-    color.adjust($primary-color, $lightness: 50%)
+    color.adjust($primary-color, $lightness: 50%),
+    #f4f1ee
   );
-  padding: 5rem 5rem 7rem;
+  padding: 8rem 5rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   box-sizing: border-box;
   overflow: hidden;
-  margin-right: 2rem;
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius);
+  margin-top: -8rem;
+
+  --offset: 5rem;
+
+  clip-path: polygon(
+    0% var(--offset),
+    100% 0%,
+    100% calc(100% - var(--offset)),
+    0% 100%
+  );
+
+  @media (max-width: $tablet-width) {
+    margin-top: -2rem;
+  }
 
   @media (max-width: $phone-width) {
-    padding: var(--page-padding);
-    margin-right: 1rem;
+    --offset: 2rem;
+
+    padding: 5rem 2rem;
+    margin-top: 0;
   }
 }
 
 .title {
-  color: #656062;
+  color: var(--primary-color);
   font-size: 1.2rem;
   margin: 0;
 }
