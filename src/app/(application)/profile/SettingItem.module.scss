@@ -2,13 +2,17 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.2rem 2rem;
+  gap: 1.5rem 2rem;
   max-width: var(--max-component-width);
 }
 
 .definition {
   flex: 2.5;
   align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
   min-width: min(60ex, 100%);
 }
 
@@ -22,7 +26,10 @@
 
 .description {
   color: var(--secondary-text-color);
-  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .input {
