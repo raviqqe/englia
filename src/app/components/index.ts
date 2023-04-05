@@ -25,6 +25,7 @@ export * from "./MenuBox";
 export * from "./Message";
 export * from "./MicrosoftStoreBadge";
 export * from "./Modal";
+export * from "./Notification";
 export * from "./NoWordListMessage";
 export * from "./Section";
 export * from "./SectionTitle";
