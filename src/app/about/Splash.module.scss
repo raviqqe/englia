@@ -79,7 +79,7 @@
   background: var(--card-background-color);
   height: 50vh;
   border: var(--border);
-  border-radius: 1rem 0 0 1rem;
+  border-radius: var(--large-border-radius) 0 0 var(--large-border-radius);
   box-shadow: var(--box-shadow);
   padding: 4rem 1rem 3rem 3rem;
 }
