@@ -68,8 +68,9 @@
   }
 
   > * {
-    flex-grow: 0;
+    min-width: 5rem;
     padding: 0.8rem 2.5rem;
+    box-sizing: border-box;
     font-size: 1rem;
   }
 
