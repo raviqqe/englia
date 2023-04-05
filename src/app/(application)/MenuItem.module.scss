@@ -24,7 +24,7 @@
 
 .content {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.3rem;
   align-items: center;
   overflow: hidden;
 
@@ -35,6 +35,6 @@
 
 .name {
   @media (max-width: $tablet-width) {
-    font-size: var(--small-font-size);
+    font-size: var(--smallest-font-size);
   }
 }
