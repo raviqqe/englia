@@ -56,15 +56,23 @@
   flex-wrap: wrap;
 }
 
+.demo {
+  width: 50%;
+  min-width: 20rem;
+  flex: 1;
+}
+
+.searchBar {
+  margin-inline: 1rem;
+  margin-bottom: -50%;
+}
+
 .wordDefinition {
   display: flex;
   flex-direction: column;
   background: var(--card-background-color);
-  width: 50%;
-  min-width: 20rem;
-  height: 60vh;
+  height: 50vh;
   border-radius: 1rem 0 0 1rem;
   box-shadow: var(--box-shadow);
-  flex: 1;
   padding: 4rem 1rem 3rem 3rem;
 }
