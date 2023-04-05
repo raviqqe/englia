@@ -41,13 +41,16 @@
   }
 
   > * {
-    --color: var(--primary-text-color);
+    --color: var(--primary-color);
 
     color: var(--color);
+    font-weight: 500;
     text-decoration: none;
+    text-decoration-style: solid;
+    text-decoration-thickness: 0.15rem;
 
     @media (pointer: coarse) {
-      text-decoration: underline;
+      text-decoration-line: underline;
     }
 
     &:visited {
@@ -55,7 +58,7 @@
     }
 
     &:hover {
-      text-decoration: underline;
+      text-decoration-line: underline;
     }
   }
 }
