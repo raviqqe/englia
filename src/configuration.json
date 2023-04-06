@@ -63,6 +63,7 @@
   },
   "applicationLinks": {
     "android": "https://play.google.com/store/apps/details?id=org.code2d.dictionary",
+    "ios": "https://apps.apple.com/ca/app/infinidict/id6446819780",
     "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
   },
   "commonWords": [
