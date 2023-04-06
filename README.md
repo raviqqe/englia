@@ -57,6 +57,7 @@ English dictionary for English learners.
   - Set "Image URL" to a maskable icon.
   - Set "Permitted URLs" to the ones listed below.
     - `accounts.google.com`
+    - `accounts.youtube.com`
     - `appleid.apple.com`
     - `login.live.com `
     - `login.microsoftonline.com`
