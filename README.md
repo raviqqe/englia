@@ -79,6 +79,9 @@ Configure the following options in `InfiniDict.xcodeproj` -> TARGETS -> InfiniDi
     - Status bar style
   - App Icons and Launch Screen
     - App Icons Source (Enable "Include all app icon assets.")
+- Signing & Capabilities
+  - Signing
+    - Team
 
 ## Technical notes
 
