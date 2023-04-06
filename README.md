@@ -53,20 +53,37 @@ English dictionary for English learners.
 
 ### iOS
 
-- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
-  - Set "Image URL" to a maskable icon.
-  - Set "Permitted URLs" to the ones listed below.
-    - `accounts.google.com`
-    - `accounts.youtube.com`
-    - `appleid.apple.com`
-    - `login.live.com `
-    - `login.microsoftonline.com`
-- Do not forget to configure:
-  - `InfiniDict.xcodeproj`
-    - `TARGETS` -> `InfiniDict`
-      - `General`
-        - `Identity`: Configure a category and a display name.
-        - `App Icons Source`: Enable `Include all app icon assets`.
+#### PWA Builder
+
+Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
+
+- Set "Image URL" to a maskable icon.
+- Set "Permitted URLs" to the ones listed below.
+  - `accounts.google.com`
+  - `accounts.youtube.com`
+  - `appleid.apple.com`
+  - `login.live.com `
+  - `login.microsoftonline.com`
+
+#### XCode
+
+Configure the following options in `InfiniDict.xcodeproj` -> TARGETS -> InfiniDict.
+
+- General
+  - Identity
+    - Category
+    - Display name
+    - Version
+    - Build (optional)
+  - Deployment Info
+    - Status bar style
+  - App Icons and Launch Screen
+    - App Icons Source (Enable "Include all app icon assets.")
+- Signing & Capabilities
+  - Signing
+    - Team
+  - App Sandbox
+    - Remove unnecessary capabilities.
 
 ## Technical notes
 
