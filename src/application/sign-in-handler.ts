@@ -1,7 +1,7 @@
 import {
-  AuthenticationController,
-  AuthenticationProvider,
-  ClearableCache,
+  type AuthenticationController,
+  type AuthenticationProvider,
+  type ClearableCache,
 } from "@/infrastructure";
 
 export class SignInHandler {

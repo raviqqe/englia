@@ -1,4 +1,7 @@
-import { AuthenticationController, ClearableCache } from "@/infrastructure";
+import {
+  type AuthenticationController,
+  type ClearableCache,
+} from "@/infrastructure";
 
 export class SignOutHandler {
   constructor(
