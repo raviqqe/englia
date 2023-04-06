@@ -26,6 +26,11 @@ export class CachedSearchHistoryRepository implements SearchHistoryRepository {
     await this.repository.delete();
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
+    this.words = [];
+  }
+
   private async *listRaw(): AsyncIterable<SavedWord[]> {
     yield this.words;
 

@@ -6,14 +6,15 @@ import {
   type WordListUpdate,
   type WordListInput,
 } from "@/domain";
+import { Clearable } from "./clearable";
 
-export class CachedWordListRepository implements WordListRepository {
+export class CachedWordListRepository implements WordListRepository, Clearable {
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id)
   );
 
   private lists: Record<string, WordList> = {};
-  private readonly words: Record<string, Set<string>> = {};
+  private words: Record<string, Set<string>> = {};
 
   constructor(private readonly repository: WordListRepository) {}
 
@@ -79,6 +80,12 @@ export class CachedWordListRepository implements WordListRepository {
 
   public async containsWord(id: string, word: string): Promise<boolean> {
     return this.words[id]?.has(word) || this.repository.containsWord(id, word);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
+    this.lists = {};
+    this.words = {};
   }
 
   private async *listRaw(): AsyncIterable<WordList[]> {
