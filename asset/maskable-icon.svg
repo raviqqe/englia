@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 <svg
-  width="201.08334mm"
-  height="201.08334mm"
-  viewBox="0 0 201.08335 201.08335"
+  width="190.49998mm"
+  height="190.49998mm"
+  viewBox="0 0 190.49999 190.49999"
   version="1.1"
   id="svg5"
   sodipodi:docname="maskable-icon.svg"
@@ -26,8 +26,8 @@
     showgrid="true"
     showguides="true"
     inkscape:zoom="0.64558079"
-    inkscape:cx="374.85626"
-    inkscape:cy="418.22806"
+    inkscape:cx="206.01604"
+    inkscape:cy="398.09115"
     inkscape:window-width="1470"
     inkscape:window-height="806"
     inkscape:window-x="0"
@@ -38,8 +38,8 @@
     <inkscape:grid
       type="xygrid"
       id="grid9"
-      originx="31.750006"
-      originy="-2.6458281"
+      originx="26.458329"
+      originy="-7.9375051"
     />
   </sodipodi:namedview>
   <defs id="defs2">
@@ -85,15 +85,15 @@
     inkscape:label="Layer 1"
     inkscape:groupmode="layer"
     id="layer1"
-    transform="translate(31.750006,-2.6458271)"
+    transform="translate(26.458328,-7.9375038)"
   >
     <rect
-      style="fill:#5f9ea0;fill-opacity:1;stroke-width:25.3333"
+      style="fill:#5f9ea0;fill-opacity:1;stroke-width:24"
       id="rect350"
-      width="201.08334"
-      height="201.08334"
-      x="-31.750006"
-      y="2.6458271"
+      width="190.49998"
+      height="190.49998"
+      x="-26.458328"
+      y="7.9375038"
     />
     <path
       style="fill:none;fill-opacity:1;stroke:#424242;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
