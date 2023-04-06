@@ -7,7 +7,7 @@ const cache = new MemoryCache<string[]>();
 const finder = new SimilarWordFinder(wordSuggester, cache, 2);
 
 beforeEach(() => {
-  cache.clear();
+  await cache.clear();
 });
 
 it("finds similar words", async () => {
