@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { type ReactNode } from "react";
 import styles from "./ExternalLink.module.scss";
+import { ExternalLink as Link } from "@/app/components";
 
 interface Props {
   href: string;
@@ -8,5 +8,5 @@ interface Props {
 }
 
 export const ExternalLink = (props: Props): JSX.Element => (
-  <Link className={styles.link} target="_blank" {...props} />
+  <Link className={styles.link} {...props} />
 );
