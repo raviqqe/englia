@@ -1,17 +1,20 @@
 import { it, expect, beforeEach } from "vitest";
 import { MemoryCache } from "@/infrastructure/memory-cache";
-import { authenticationController, wordSuggester } from "@/infrastructure/test";
+import { authenticationController } from "@/infrastructure/test";
 import { SignInHandler } from "./sign-in-handler";
+import { AuthenticationProvider } from "@/infrastructure";
 
-const cache = new MemoryCache<string[]>();
+const cache = new MemoryCache<number>();
 const handler = new SignInHandler(authenticationController, [cache]);
 
-beforeEach(() => {
-  cache.clear();
+beforeEach(async () => {
+  await cache.clear();
 });
 
 it("signs in", async () => {
-  wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
+  await cache.set("foo", 42);
 
-  expect(await finder.find("apple")).toEqual(["apples", "app"]);
+  await handler.signIn(AuthenticationProvider.Apple);
+
+  expect(cache.get("foo")).toEqual(null);
 });
