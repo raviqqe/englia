@@ -54,6 +54,7 @@ English dictionary for English learners.
 ### iOS
 
 - Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
+  - Set "Image URL" to a maskable icon.
   - Set "Permitted URLs" to the ones listed below.
     - `accounts.google.com`
     - `appleid.apple.com`
