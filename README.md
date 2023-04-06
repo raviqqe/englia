@@ -67,13 +67,18 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
 
 #### XCode
 
-Configure the following options.
+Configure the following options in `InfiniDict.xcodeproj` -> TARGETS -> InfiniDict.
 
-- `InfiniDict.xcodeproj`
-  - `TARGETS` -> `InfiniDict`
-    - `General`
-      - `Identity`: Configure a category and a display name.
-      - `App Icons Source`: Enable `Include all app icon assets`.
+- General
+  - Identity
+    - Category
+    - Display name
+    - Version
+    - Build (optional)
+  - Deployment Info
+    - Status bar style
+  - App Icons and Launch Screen
+    - App Icons Source (Enable "Include all app icon assets.")
 
 ## Technical notes
 
