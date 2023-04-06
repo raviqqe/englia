@@ -3,7 +3,7 @@
   composes: hoverButtonEffect from "../system.module.scss";
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
   padding: 1.5rem 1rem;
   background-color: var(--card-background-color);
   color: var(--secondary-text-color);
@@ -23,7 +23,7 @@
 }
 
 .text {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 550;
   white-space: nowrap;
 }

@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { Link } from "./Link";
 
 interface Props {
+  className?: string;
   href: string;
   children?: ReactNode;
 }
