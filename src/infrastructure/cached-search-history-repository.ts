@@ -1,8 +1,11 @@
 import { flatSlice, filter } from "@raviqqe/hidash";
 import { type SearchHistoryRepository } from "./search-history-repository";
 import { type SavedWord } from "@/domain/saved-word";
+import { Clearable } from "./clearable";
 
-export class CachedSearchHistoryRepository implements SearchHistoryRepository {
+export class CachedSearchHistoryRepository
+  implements SearchHistoryRepository, Clearable
+{
   private words: SavedWord[] = [];
 
   constructor(private readonly repository: SearchHistoryRepository) {}
