@@ -1,6 +1,7 @@
-import { ClearableCache } from "./cache";
+import { Cache } from "./cache";
+import { type Clearable } from "./clearable";
 
-export class MemoryCache<T> extends ClearableCache<T> {
+export class MemoryCache<T> extends Cache<T> implements Clearable {
   private values: Record<string, T> = {};
 
   // eslint-disable-next-line @typescript-eslint/require-await

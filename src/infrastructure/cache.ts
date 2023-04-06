@@ -16,7 +16,3 @@ export abstract class Cache<T> {
   public abstract get(key: string): Promise<T | null>;
   public abstract set(key: string, value: T): Promise<void>;
 }
-
-export abstract class ClearableCache<T> extends Cache<T> {
-  public abstract clear(): Promise<void>;
-}

@@ -1,12 +1,12 @@
 import {
+  type Clearable,
   type AuthenticationController,
-  type ClearableCache,
 } from "@/infrastructure";
 
 export class SignOutHandler {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly caches: ClearableCache<unknown>[]
+    private readonly caches: Clearable[]
   ) {}
 
   public async signOut(): Promise<void> {
