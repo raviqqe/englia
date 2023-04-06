@@ -1,4 +1,4 @@
-import { AuthenticationProvider } from "@/domain";
+import { type AuthenticationProvider } from "@/domain";
 import {
   type AuthenticationController,
   type ClearableCache,

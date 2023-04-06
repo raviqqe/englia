@@ -1,4 +1,4 @@
-import { AuthenticationProvider } from "@/domain";
+import { type AuthenticationProvider } from "@/domain";
 
 export interface AuthenticationController {
   signIn(provider: AuthenticationProvider): Promise<void>;
