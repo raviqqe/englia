@@ -5,6 +5,7 @@ export * from "./error-reporter";
 export * from "./http";
 export * from "./logger";
 export * from "./search-history-repository";
+export * from "./singleton-cache";
 export * from "./word-list-repository";
 export * from "./word-searcher";
 export * from "./word-suggester";
