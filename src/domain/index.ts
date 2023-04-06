@@ -1,3 +1,4 @@
+export * from "./authentication-provider";
 export * from "./attribute";
 export * from "./etymology";
 export * from "./normalization";
@@ -5,8 +6,8 @@ export * from "./part-of-speech";
 export * from "./part-of-speech-definition";
 export * from "./sanitization";
 export * from "./saved-word";
+export * from "./simple-word-definition";
 export * from "./tokenization";
 export * from "./user";
 export * from "./word-definition";
 export * from "./word-list";
-export * from "./simple-word-definition";

@@ -1,6 +1,6 @@
+import { AuthenticationProvider } from "@/domain";
 import {
   type AuthenticationController,
-  type AuthenticationProvider,
   type ClearableCache,
 } from "@/infrastructure";
 

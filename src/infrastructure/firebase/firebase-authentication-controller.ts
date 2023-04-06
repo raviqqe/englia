@@ -16,10 +16,8 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS } from "react-device-detect";
-import {
-  AuthenticationProvider,
-  type AuthenticationController,
-} from "../authentication-controller";
+import { type AuthenticationController } from "../authentication-controller";
+import { AuthenticationProvider } from "@/domain";
 
 const statusCheckDelay = 10;
 
