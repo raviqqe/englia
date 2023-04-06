@@ -16,5 +16,5 @@ it("clears caches", async () => {
 
   await handler.signIn(AuthenticationProvider.Apple);
 
-  expect(cache.get("foo")).toEqual(null);
+  expect(await cache.get("foo")).toBe(null);
 });

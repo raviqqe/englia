@@ -15,5 +15,5 @@ it("clears caches", async () => {
 
   await handler.signOut();
 
-  expect(cache.get("foo")).toEqual(null);
+  expect(await cache.get("foo")).toBe(null);
 });
