@@ -15,7 +15,7 @@ import { WordListWordCreator } from "@/application/word-list-word-creator";
 import { WordListWordLister } from "@/application/word-list-word-lister";
 import configuration from "@/configuration.json";
 import {
-  type Clearable,
+  type DataClearer,
   type ErrorReporter,
   type SearchHistoryRepository,
 } from "@/infrastructure";
@@ -68,7 +68,7 @@ const currentUserRepository: CurrentUserRepository =
 const localSearchHistoryRepository: SearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
 
-const remoteSearchHistoryRepository: SearchHistoryRepository & Clearable =
+const remoteSearchHistoryRepository: SearchHistoryRepository & DataClearer =
   new CachedSearchHistoryRepository(
     new FirestoreSearchHistoryRepository(
       firebaseApp,
@@ -108,16 +108,16 @@ export const accountDeleter = new AccountDeleter(
   remoteSearchHistoryRepository
 );
 
-const userDataClearables = [remoteSearchHistoryRepository, wordListRepository];
+const dataClearers = [remoteSearchHistoryRepository, wordListRepository];
 
 export const signInHandler = new SignInHandler(
   authenticationController,
-  userDataClearables
+  dataClearers
 );
 
 export const signOutHandler = new SignOutHandler(
   authenticationController,
-  userDataClearables
+  dataClearers
 );
 
 export const searchHistoryLister = new SearchHistoryLister(

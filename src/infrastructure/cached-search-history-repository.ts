@@ -1,10 +1,10 @@
 import { flatSlice, filter } from "@raviqqe/hidash";
-import { type Clearable } from "./clearable";
+import { type DataClearer } from "./data-clearer";
 import { type SearchHistoryRepository } from "./search-history-repository";
 import { type SavedWord } from "@/domain/saved-word";
 
 export class CachedSearchHistoryRepository
-  implements SearchHistoryRepository, Clearable
+  implements SearchHistoryRepository, DataClearer
 {
   private words: SavedWord[] = [];
 

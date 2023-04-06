@@ -1,13 +1,13 @@
 import { type AuthenticationProvider } from "@/domain";
 import {
-  type Clearable,
+  type DataClearer,
   type AuthenticationController,
 } from "@/infrastructure";
 
 export class SignInHandler {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly caches: Clearable[]
+    private readonly caches: DataClearer[]
   ) {}
 
   public async signIn(provider: AuthenticationProvider): Promise<void> {

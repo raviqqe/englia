@@ -1,6 +1,6 @@
 export * from "./authentication-controller";
 export * from "./cache";
-export * from "./clearable";
+export * from "./data-clearer";
 export * from "./error-reporter";
 export * from "./http";
 export * from "./logger";

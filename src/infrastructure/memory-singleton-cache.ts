@@ -1,9 +1,9 @@
-import { type Clearable } from "./clearable";
+import { type DataClearer } from "./data-clearer";
 import { SingletonCache } from "./singleton-cache";
 
 export class MemorySingletonCache<T>
   extends SingletonCache<T>
-  implements Clearable
+  implements DataClearer
 {
   private value: T | null = null;
 

@@ -1,6 +1,6 @@
 import { defer, filter } from "@raviqqe/hidash";
 import { sortBy } from "lodash-unified";
-import { type Clearable } from "./clearable";
+import { type DataClearer } from "./data-clearer";
 import { type WordListRepository } from "./word-list-repository";
 import {
   type WordList,
@@ -8,7 +8,9 @@ import {
   type WordListInput,
 } from "@/domain";
 
-export class CachedWordListRepository implements WordListRepository, Clearable {
+export class CachedWordListRepository
+  implements WordListRepository, DataClearer
+{
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id)
   );
