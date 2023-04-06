@@ -31,4 +31,3 @@ Whether you're a student, a language learner, or just someone who loves words, o
 - Word lists
 - Flashcards
 - Data sync among devices
-- No ads
