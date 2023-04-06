@@ -11,7 +11,7 @@ beforeEach(async () => {
   await cache.clear();
 });
 
-it("signs in", async () => {
+it("clears caches", async () => {
   await cache.set("foo", 42);
 
   await handler.signIn(AuthenticationProvider.Apple);
