@@ -6,7 +6,7 @@ The snappy online English dictionary
 
 ## Promotion
 
-Unleash the power of words with our ad-free dictionary app! Fast search, word lists, and flashcards for language learners and enthusiasts alike.
+Unleash the power of words with our snappy dictionary app! Fast search, word lists, and flashcards for language learners and enthusiasts alike.
 
 ## Description
 
@@ -31,4 +31,3 @@ Whether you're a student, a language learner, or just someone who loves words, o
 - Word lists
 - Flashcards
 - Data sync among devices
-- No ads
