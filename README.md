@@ -53,14 +53,20 @@ English dictionary for English learners.
 
 ### iOS
 
-- Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
-  - Set "Image URL" to a maskable icon.
-  - Set "Permitted URLs" to the ones listed below.
-    - `accounts.google.com`
-    - `accounts.youtube.com`
-    - `appleid.apple.com`
-    - `login.live.com `
-    - `login.microsoftonline.com`
+#### PWA Builder
+
+Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
+
+- Set "Image URL" to a maskable icon.
+- Set "Permitted URLs" to the ones listed below.
+  - `accounts.google.com`
+  - `accounts.youtube.com`
+  - `appleid.apple.com`
+  - `login.live.com `
+  - `login.microsoftonline.com`
+
+#### XCode
+
 - Do not forget to configure:
   - `InfiniDict.xcodeproj`
     - `TARGETS` -> `InfiniDict`
