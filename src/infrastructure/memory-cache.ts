@@ -1,6 +1,6 @@
-import { Cache } from "./cache";
+import { ClearableCache } from "./cache";
 
-export class MemoryCache<T> extends Cache<T> {
+export class MemoryCache<T> extends ClearableCache<T> {
   private values: Record<string, T> = {};
 
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -13,7 +13,8 @@ export class MemoryCache<T> extends Cache<T> {
     this.values[key] = value;
   }
 
-  public clear(): void {
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
     this.values = {};
   }
 }
