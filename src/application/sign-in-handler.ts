@@ -1,18 +1,17 @@
 import {
   AuthenticationController,
   AuthenticationProvider,
-  Cache,
+  ClearableCache,
 } from "@/infrastructure";
 
 export class SignInHandler {
   constructor(
-    private readonly authenticationController: AuthenticationController
-    private readonly caches: Clear able Cache[[]
+    private readonly authenticationController: AuthenticationController,
+    private readonly caches: ClearableCache<unknown>[]
   ) {}
 
-  public async handle(provider: AuthenticationProvider): Promise<void> {
-    for (const repository of this.userDataRepositories) { 
-    }
+  public async signIn(provider: AuthenticationProvider): Promise<void> {
+    await Promise.all(this.caches.map((cache) => cache.clear()));
 
     await this.authenticationController.signIn(provider);
   }
