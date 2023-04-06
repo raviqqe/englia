@@ -1,5 +1,6 @@
 import { defer, filter } from "@raviqqe/hidash";
 import { sortBy } from "lodash-unified";
+import { type DataClearer } from "./data-clearer";
 import { type WordListRepository } from "./word-list-repository";
 import {
   type WordList,
@@ -7,13 +8,15 @@ import {
   type WordListInput,
 } from "@/domain";
 
-export class CachedWordListRepository implements WordListRepository {
+export class CachedWordListRepository
+  implements WordListRepository, DataClearer
+{
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id)
   );
 
   private lists: Record<string, WordList> = {};
-  private readonly words: Record<string, Set<string>> = {};
+  private words: Record<string, Set<string>> = {};
 
   constructor(private readonly repository: WordListRepository) {}
 
@@ -79,6 +82,12 @@ export class CachedWordListRepository implements WordListRepository {
 
   public async containsWord(id: string, word: string): Promise<boolean> {
     return this.words[id]?.has(word) || this.repository.containsWord(id, word);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
+    this.lists = {};
+    this.words = {};
   }
 
   private async *listRaw(): AsyncIterable<WordList[]> {

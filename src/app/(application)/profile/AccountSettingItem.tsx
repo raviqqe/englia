@@ -7,7 +7,7 @@ import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
 import { LoadingPlaceholder } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { AuthenticationProvider } from "@/infrastructure/authentication-controller";
+import { AuthenticationProvider } from "@/domain";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

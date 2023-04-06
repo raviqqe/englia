@@ -1,8 +1,11 @@
 import { flatSlice, filter } from "@raviqqe/hidash";
+import { type DataClearer } from "./data-clearer";
 import { type SearchHistoryRepository } from "./search-history-repository";
 import { type SavedWord } from "@/domain/saved-word";
 
-export class CachedSearchHistoryRepository implements SearchHistoryRepository {
+export class CachedSearchHistoryRepository
+  implements SearchHistoryRepository, DataClearer
+{
   private words: SavedWord[] = [];
 
   constructor(private readonly repository: SearchHistoryRepository) {}
@@ -24,6 +27,11 @@ export class CachedSearchHistoryRepository implements SearchHistoryRepository {
     this.words = [];
 
     await this.repository.delete();
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
+    this.words = [];
   }
 
   private async *listRaw(): AsyncIterable<SavedWord[]> {

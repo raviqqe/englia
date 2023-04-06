@@ -3,6 +3,8 @@ import { AccountDeleter } from "@/application/account-deleter";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
 import { SearchHistorySaver } from "@/application/search-history-saver";
+import { SignInHandler } from "@/application/sign-in-handler";
+import { SignOutHandler } from "@/application/sign-out-handler";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
 import { SubscriptionChecker } from "@/application/subscription-checker";
 import { WordListCreator } from "@/application/word-list-creator";
@@ -13,6 +15,7 @@ import { WordListWordCreator } from "@/application/word-list-word-creator";
 import { WordListWordLister } from "@/application/word-list-word-lister";
 import configuration from "@/configuration.json";
 import {
+  type DataClearer,
   type ErrorReporter,
   type SearchHistoryRepository,
 } from "@/infrastructure";
@@ -65,7 +68,7 @@ const currentUserRepository: CurrentUserRepository =
 const localSearchHistoryRepository: SearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
 
-const remoteSearchHistoryRepository: SearchHistoryRepository =
+const remoteSearchHistoryRepository: SearchHistoryRepository & DataClearer =
   new CachedSearchHistoryRepository(
     new FirestoreSearchHistoryRepository(
       firebaseApp,
@@ -103,6 +106,18 @@ export const accountDeleter = new AccountDeleter(
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository
+);
+
+const dataClearers = [remoteSearchHistoryRepository, wordListRepository];
+
+export const signInHandler = new SignInHandler(
+  authenticationController,
+  dataClearers
+);
+
+export const signOutHandler = new SignOutHandler(
+  authenticationController,
+  dataClearers
 );
 
 export const searchHistoryLister = new SearchHistoryLister(

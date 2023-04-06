@@ -3,7 +3,7 @@
 import { MdLogout } from "react-icons/md";
 import { Button } from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { authenticationController } from "@/main/client";
+import { signOutHandler } from "@/main/client";
 
 export const SignOutButton = (): JSX.Element => {
   const { reload } = useSettings();
@@ -12,7 +12,7 @@ export const SignOutButton = (): JSX.Element => {
     <Button
       icon={<MdLogout />}
       onClick={async () => {
-        await authenticationController.signOut();
+        await signOutHandler.signOut();
         reload();
       }}
       theme="secondary"

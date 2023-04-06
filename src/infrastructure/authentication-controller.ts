@@ -1,8 +1,4 @@
-export enum AuthenticationProvider {
-  Apple = "apple",
-  Google = "google",
-  Microsoft = "microsoft",
-}
+import { type AuthenticationProvider } from "@/domain";
 
 export interface AuthenticationController {
   signIn(provider: AuthenticationProvider): Promise<void>;

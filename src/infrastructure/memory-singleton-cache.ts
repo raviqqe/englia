@@ -1,0 +1,24 @@
+import { type DataClearer } from "./data-clearer";
+import { SingletonCache } from "./singleton-cache";
+
+export class MemorySingletonCache<T>
+  extends SingletonCache<T>
+  implements DataClearer
+{
+  private value: T | null = null;
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async get(): Promise<T | null> {
+    return this.value;
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async set(value: T): Promise<void> {
+    this.value = value;
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  public async clear(): Promise<void> {
+    this.value = null;
+  }
+}
