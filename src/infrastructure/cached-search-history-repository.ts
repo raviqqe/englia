@@ -1,7 +1,7 @@
 import { flatSlice, filter } from "@raviqqe/hidash";
+import { type Clearable } from "./clearable";
 import { type SearchHistoryRepository } from "./search-history-repository";
 import { type SavedWord } from "@/domain/saved-word";
-import { Clearable } from "./clearable";
 
 export class CachedSearchHistoryRepository
   implements SearchHistoryRepository, Clearable

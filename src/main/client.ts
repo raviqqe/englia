@@ -15,7 +15,7 @@ import { WordListWordCreator } from "@/application/word-list-word-creator";
 import { WordListWordLister } from "@/application/word-list-word-lister";
 import configuration from "@/configuration.json";
 import {
-  Clearable,
+  type Clearable,
   type ErrorReporter,
   type SearchHistoryRepository,
 } from "@/infrastructure";
