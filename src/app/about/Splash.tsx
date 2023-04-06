@@ -7,6 +7,7 @@ import {
   WebAppBadge,
   AndroidAppBadge,
   WindowsAppBadge,
+  IOsAppBadge,
 } from "@/app/components";
 
 interface Props {
@@ -22,6 +23,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
       </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
+        <IOsAppBadge />
         <WindowsAppBadge />
         <WebAppBadge />
       </div>
