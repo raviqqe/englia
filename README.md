@@ -82,6 +82,8 @@ Configure the following options in `InfiniDict.xcodeproj` -> TARGETS -> InfiniDi
 - Signing & Capabilities
   - Signing
     - Team
+  - App Sandbox
+    - Remove unnecessary capabilities.
 
 ## Technical notes
 
