@@ -3,6 +3,8 @@ import { AccountDeleter } from "@/application/account-deleter";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
 import { SearchHistoryLister } from "@/application/search-history-lister";
 import { SearchHistorySaver } from "@/application/search-history-saver";
+import { SignInHandler } from "@/application/sign-in-handler";
+import { SignOutHandler } from "@/application/sign-out-handler";
 import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
 import { SubscriptionChecker } from "@/application/subscription-checker";
 import { WordListCreator } from "@/application/word-list-creator";
@@ -104,6 +106,10 @@ export const accountDeleter = new AccountDeleter(
   localSearchHistoryRepository,
   remoteSearchHistoryRepository
 );
+
+export const signInHandler = new SignInHandler(authenticationController, []);
+
+export const signOutHandler = new SignOutHandler(authenticationController, []);
 
 export const searchHistoryLister = new SearchHistoryLister(
   subscriptionChecker,
