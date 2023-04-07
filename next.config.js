@@ -55,7 +55,6 @@ const nextConfiguration = {
       "node_modules/@swc/core-linux-x64-gnu",
       "node_modules/@swc/core-linux-x64-musl",
     ],
-    typedRoutes: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
