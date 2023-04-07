@@ -2,7 +2,7 @@ name: test
 on:
   push:
     branches:
-      - master
+      - main
   # TODO Enable tests on pull requests.
   # pull_request:
 concurrency:
