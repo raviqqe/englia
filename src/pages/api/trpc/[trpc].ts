@@ -6,13 +6,14 @@ const week = 7 * 24 * 60 * 60;
 
 export default createNextApiHandler({
   createContext,
-  router,
   responseMeta: ({ ctx, type, errors }) =>
     !ctx?.userId && !errors.length && type === "query"
       ? {
           headers: {
+            // eslint-disable-next-line @typescript-eslint/naming-convention
             "cache-control": `s-maxage=1, stale-while-revalidate=${week}`,
           },
         }
       : {},
+  router,
 });
