@@ -7,7 +7,7 @@ const week = 7 * 24 * 60 * 60;
 export default createNextApiHandler({
   createContext,
   responseMeta: ({ ctx, type, errors }) =>
-    !ctx?.userId && !errors.length && type === "query"
+    !ctx?.userId && type === "query" && !errors.length
       ? {
           headers: {
             // eslint-disable-next-line @typescript-eslint/naming-convention
