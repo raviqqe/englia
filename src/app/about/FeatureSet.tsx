@@ -16,21 +16,6 @@ export const FeatureSet = (): JSX.Element => (
       <Feature
         image={
           <Image
-            alt="Study"
-            height={imageHeight}
-            src="/undraw/study.svg"
-            width={imageHeight}
-          />
-        }
-        title="No ads, no distractions"
-      >
-        Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
-        <s>hate</s> are not really interested in ads. Instead, we provide a
-        premium plan for extra buffs.
-      </Feature>
-      <Feature
-        image={
-          <Image
             alt="Rocket"
             height={imageHeight}
             src="/undraw/rocket.svg"
@@ -70,6 +55,21 @@ export const FeatureSet = (): JSX.Element => (
       >
         Review words you searched repeatedly if you can't remember them by
         looking at them once. (like me ;)
+      </Feature>
+      <Feature
+        image={
+          <Image
+            alt="Study"
+            height={imageHeight}
+            src="/undraw/study.svg"
+            width={imageHeight}
+          />
+        }
+        title="No ads, no distractions"
+      >
+        Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
+        <s>hate</s> are not really interested in ads. Instead, we provide a
+        premium plan for extra buffs.
       </Feature>
     </ul>
   </section>
