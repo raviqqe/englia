@@ -18,7 +18,6 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Rocket"
             height={imageHeight}
-            placeholder="blur"
             src="/undraw/rocket.svg"
             width={1.2 * imageHeight}
           />
@@ -33,7 +32,6 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Multi-platform"
             height={imageHeight}
-            placeholder="blur"
             src="/undraw/multi-platform.svg"
             width={1.2 * imageHeight}
           />
@@ -49,7 +47,6 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Device sync"
             height={imageHeight}
-            placeholder="blur"
             src="/undraw/sync.svg"
             width={1.2 * imageHeight}
           />
@@ -64,7 +61,6 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Study"
             height={imageHeight}
-            placeholder="blur"
             src="/undraw/study.svg"
             width={imageHeight}
           />
