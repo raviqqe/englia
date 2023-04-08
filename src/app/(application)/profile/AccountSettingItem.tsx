@@ -21,9 +21,9 @@ export const AccountSettingItem = (): JSX.Element => {
         </>
       }
       status={
-        signedIn ? (
-          <BooleanStatus enabled={signedIn}>Signed in</BooleanStatus>
-        ) : null
+        <BooleanStatus enabled={signedIn}>
+          {signedIn ? "Signed in" : "Signed out"}
+        </BooleanStatus>
       }
       title="Account"
     >

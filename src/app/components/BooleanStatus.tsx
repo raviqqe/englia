@@ -12,7 +12,9 @@ interface Props {
 
 export const BooleanStatus = ({ enabled, children }: Props): JSX.Element => (
   <div className={classes("container", { enabled })}>
-    {enabled ? <FaCheckCircle /> : <FaRegTimesCircle />}
+    <div className={styles.icon}>
+      {enabled ? <FaCheckCircle /> : <FaRegTimesCircle />}
+    </div>
     {children}
   </div>
 );
