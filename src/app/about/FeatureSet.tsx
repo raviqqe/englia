@@ -38,8 +38,9 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Fast word search"
       >
-        {configuration.name} offers blazingly-fast word searches. You can find
-        definitions you're looking for in a matter of seconds.
+        {configuration.name} is designed to work seamlessly across all your
+        devices. You can access your search history, saved words, lists, and
+        preferences no matter where you are.
       </Feature>
       <Feature
         image={
