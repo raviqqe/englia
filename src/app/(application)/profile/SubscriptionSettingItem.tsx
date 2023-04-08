@@ -4,6 +4,7 @@ import { CancelSubscriptionButton } from "./CancelSubscriptionButton";
 import { SettingItem } from "./SettingItem";
 import { SubscribeButton } from "./SubscribeButton";
 import {
+  BooleanStatus,
   LoadingPlaceholder,
   Notification,
   SubscriptionDescription,
@@ -24,6 +25,11 @@ export const SubscriptionSettingItem = (): JSX.Element => {
           )}
           <SubscriptionDescription />
         </>
+      }
+      status={
+        <BooleanStatus enabled={signedIn}>
+          {subscribed ? "Subscribed" : "Not subscribed"}
+        </BooleanStatus>
       }
       title="Premium plan"
     >

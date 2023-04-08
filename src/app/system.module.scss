@@ -20,6 +20,8 @@ $secondary-text-color: dimgray;
 $dangerous-text-color: $dangerous-color;
 $interactive-text-color: $primary-color;
 $inverted-text-color: white;
+$active-text-color: green;
+$inactive-text-color: $secondary-text-color;
 
 $secondary-interactive-color: lightgray;
 
@@ -88,6 +90,8 @@ $laptop-width: 1366px;
   --dangerous-text-color: #{$dangerous-text-color};
   --interactive-text-color: #{$interactive-text-color};
   --inverted-text-color: #{$inverted-text-color};
+  --active-text-color: #{$active-text-color};
+  --inactive-text-color: #{$inactive-text-color};
 
   --secondary-interactive-color: #{$secondary-interactive-color};
 
@@ -111,6 +115,8 @@ $laptop-width: 1366px;
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
   --dangerous-text-color: #{dark-mode-color($dangerous-text-color)};
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
+  --active-text-color: #{dark-mode-color($active-text-color)};
+  --inactive-text-color: #{dark-mode-color($inactive-text-color)};
 
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 

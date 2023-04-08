@@ -16,6 +16,13 @@
   min-width: min(60ex, 100%);
 }
 
+.header {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
 .title {
   color: var(--primary-text-color);
   font-size: 1.3rem;

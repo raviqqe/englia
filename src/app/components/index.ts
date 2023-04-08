@@ -1,5 +1,6 @@
 export * from "./AndroidAppBadge";
 export * from "./ApplicationName";
+export * from "./BooleanStatus";
 export * from "./Breadcrumb";
 export * from "./BreadcrumbList";
 export * from "./Button";
