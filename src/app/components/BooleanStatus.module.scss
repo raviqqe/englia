@@ -1,9 +1,9 @@
 .container {
   display: flex;
   gap: 1rem;
-  color: var(--secondary-text-color);
+  color: var(--inactive-text-color);
 
   &.enabled {
-    color: var(--secondary-text-color);
+    color: var(--active-text-color);
   }
 }
