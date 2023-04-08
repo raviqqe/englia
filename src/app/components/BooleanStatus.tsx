@@ -1,7 +1,7 @@
-import { ReactNode } from "react";
-import styles from "./BooleanStatus.module.scss";
 import classNames from "classnames/bind";
+import { type ReactNode } from "react";
 import { FaCheckCircle, FaRegTimesCircle } from "react-icons/fa";
+import styles from "./BooleanStatus.module.scss";
 
 const classes = classNames.bind(styles);
 

@@ -20,12 +20,12 @@ export const AccountSettingItem = (): JSX.Element => {
           word lists, among multiple devices and web apps.
         </>
       }
-      title="Account"
       status={
         signedIn ? (
           <BooleanStatus enabled={signedIn}>Signed in</BooleanStatus>
         ) : null
       }
+      title="Account"
     >
       <LoadingPlaceholder loading={loading.signedIn}>
         {signedIn ? (
