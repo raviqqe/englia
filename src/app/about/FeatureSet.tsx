@@ -24,9 +24,8 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Fast word search"
       >
-        {configuration.name} is one of the fastest English dictionary on the
-        web. It works ubiquitously on your mobile devices and web browsers on
-        desktops and laptops.
+        {configuration.name} offers blazingly-fast word searches. You can find
+        definitions you're looking for in a matter of seconds.
       </Feature>
       <Feature
         image={
