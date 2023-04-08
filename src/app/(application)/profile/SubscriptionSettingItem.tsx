@@ -27,9 +27,11 @@ export const SubscriptionSettingItem = (): JSX.Element => {
         </>
       }
       status={
-        <BooleanStatus enabled={signedIn}>
-          {subscribed ? "Subscribed" : "Not subscribed"}
-        </BooleanStatus>
+        !loading.subscribed && (
+          <BooleanStatus enabled={subscribed}>
+            {subscribed ? "Subscribed" : "Not subscribed"}
+          </BooleanStatus>
+        )
       }
       title="Premium plan"
     >
