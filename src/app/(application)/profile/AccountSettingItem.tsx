@@ -5,7 +5,7 @@ import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
-import { LoadingPlaceholder } from "@/app/components";
+import { BooleanStatus, LoadingPlaceholder } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 import { AuthenticationProvider } from "@/domain";
 
@@ -19,6 +19,11 @@ export const AccountSettingItem = (): JSX.Element => {
           Sign in to synchronize application data, such as search history and
           word lists, among multiple devices and web apps.
         </>
+      }
+      status={
+        <BooleanStatus enabled={signedIn}>
+          {signedIn ? "Signed in" : "Signed out"}
+        </BooleanStatus>
       }
       title="Account"
     >
