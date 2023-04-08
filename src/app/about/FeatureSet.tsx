@@ -53,8 +53,9 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Device sync"
       >
-        Our app lets you access your search history, word lists, and preferences
-        from anywhere, thanks to its automatic device sync feature.
+        Our automatic device sync feature synchronizes your search history, word
+        lists, etc. across your devices seamlessly. You can pick up right where
+        you left off.
       </Feature>
       <Feature
         image={
