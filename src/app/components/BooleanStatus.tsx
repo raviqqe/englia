@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import styles from "./BooelanStatus.module.scss";
 
 interface Props {
   icon: ReactNode;
@@ -6,7 +7,7 @@ interface Props {
 }
 
 export const BooleanStatus = ({ icon, children }: Props): JSX.Element => (
-  <div>
+  <div className={styles.container}>
     {icon}
     {children}
   </div>
