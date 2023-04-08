@@ -25,7 +25,9 @@ export const FeatureSet = (): JSX.Element => (
         title="Fast word search"
       >
         {configuration.name} offers blazingly-fast word searches. You can find
-        definitions you're looking for in a matter of seconds.
+        definitions you're looking for in a matter of seconds. With our advanced
+        search algorithms and comprehensive definitions, you'll have all the
+        information you need to truly understand any word.
       </Feature>
       <Feature
         image={
@@ -53,8 +55,11 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Device sync"
       >
-        You can synchronize dictionary data across your devices and web apps. Go
-        over searched words anywhere anytime.
+        Our app lets you access your search history, saved words, lists, and
+        preferences from anywhere, thanks to its automatic device sync feature.
+        With seamless data updates across all your devices, you can pick up
+        right where you left off and stay on top of your vocabulary-building
+        journey.
       </Feature>
       <Feature
         image={
