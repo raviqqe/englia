@@ -3,12 +3,28 @@ import styles from "./BooelanStatus.module.scss";
 
 interface Props {
   icon: ReactNode;
-  children: ReactNode;
+  enabled: boolean;
+  enabledTitle: ReactNode;
+  disabledTitle: ReactNode;
 }
 
-export const BooleanStatus = ({ icon, children }: Props): JSX.Element => (
+export const BooleanStatus = ({
+  icon,
+  enabled,
+  enabledTitle,
+  disabledTitle,
+}: Props): JSX.Element => (
   <div className={styles.container}>
-    {icon}
-    {children}
+    {enabled ? (
+      <>
+        {icon}
+        {enabledTitle}
+      </>
+    ) : (
+      <>
+        {icon}
+        {disabledTitle}
+      </>
+    )}
   </div>
 );
