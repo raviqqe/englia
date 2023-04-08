@@ -30,6 +30,20 @@ export const FeatureSet = (): JSX.Element => (
       <Feature
         image={
           <Image
+            alt="Rocket"
+            height={imageHeight}
+            src="/undraw/multi-platform.svg"
+            width={1.2 * imageHeight}
+          />
+        }
+        title="Fast word search"
+      >
+        {configuration.name} offers blazingly-fast word searches. You can find
+        definitions you're looking for in a matter of seconds.
+      </Feature>
+      <Feature
+        image={
+          <Image
             alt="Device sync"
             height={imageHeight}
             src="/undraw/sync.svg"
