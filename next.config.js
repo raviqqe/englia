@@ -1,6 +1,3 @@
-import { flow } from "lodash-unified";
-import withBundleAnalyzer from "@next/bundle-analyzer";
-import withPwa from "@ducanh2912/next-pwa";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
@@ -46,7 +43,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-const nextConfiguration = {
+export default {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
@@ -101,8 +98,3 @@ const nextConfiguration = {
     },
   }),
 };
-
-export default flow(
-  withPwa({ dest: "public" }),
-  withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
-)(nextConfiguration);
