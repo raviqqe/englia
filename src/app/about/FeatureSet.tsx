@@ -35,7 +35,7 @@ export const FeatureSet = (): JSX.Element => (
             height={imageHeight}
             placeholder="blur"
             src="/undraw/multi-platform.svg"
-            width={1.74 * imageHeight}
+            width={1.2 * imageHeight}
           />
         }
         title="Multi-platform app"
