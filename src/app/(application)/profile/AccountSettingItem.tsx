@@ -5,7 +5,7 @@ import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem";
 import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
-import { LoadingPlaceholder } from "@/app/components";
+import { BooleanStatus, LoadingPlaceholder } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 import { AuthenticationProvider } from "@/domain";
 
@@ -21,6 +21,11 @@ export const AccountSettingItem = (): JSX.Element => {
         </>
       }
       title="Account"
+      status={
+        signedIn ? (
+          <BooleanStatus enabled={signedIn}>Signed in</BooleanStatus>
+        ) : null
+      }
     >
       <LoadingPlaceholder loading={loading.signedIn}>
         {signedIn ? (
