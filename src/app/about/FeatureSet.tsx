@@ -18,6 +18,7 @@ export const FeatureSet = (): JSX.Element => (
           <Image
             alt="Rocket"
             height={imageHeight}
+            placeholder="blur"
             src="/undraw/rocket.svg"
             width={1.2 * imageHeight}
           />
@@ -25,47 +26,45 @@ export const FeatureSet = (): JSX.Element => (
         title="Fast word search"
       >
         {configuration.name} offers blazingly-fast word searches. You can find
-        definitions you're looking for in a matter of seconds. With our advanced
-        search algorithms and comprehensive definitions, you'll have all the
-        information you need to truly understand any word.
+        definitions you're looking for in a matter of seconds.
       </Feature>
       <Feature
         image={
           <Image
             alt="Multi-platform"
             height={imageHeight}
+            placeholder="blur"
             src="/undraw/multi-platform.svg"
-            width={1.2 * imageHeight}
+            width={1.74 * imageHeight}
           />
         }
         title="Multi-platform app"
       >
         {configuration.name} is designed to work seamlessly across all your
-        devices. You can access your search history, saved words, lists, and
-        preferences no matter where you are.
+        devices. You can access your search history, word lists, and preferences
+        no matter where you are.
       </Feature>
       <Feature
         image={
           <Image
             alt="Device sync"
             height={imageHeight}
+            placeholder="blur"
             src="/undraw/sync.svg"
             width={1.2 * imageHeight}
           />
         }
         title="Device sync"
       >
-        Our app lets you access your search history, saved words, lists, and
-        preferences from anywhere, thanks to its automatic device sync feature.
-        With seamless data updates across all your devices, you can pick up
-        right where you left off and stay on top of your vocabulary-building
-        journey.
+        Our app lets you access your search history, word lists, and preferences
+        from anywhere, thanks to its automatic device sync feature.
       </Feature>
       <Feature
         image={
           <Image
             alt="Study"
             height={imageHeight}
+            placeholder="blur"
             src="/undraw/study.svg"
             width={imageHeight}
           />
