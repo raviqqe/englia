@@ -36,7 +36,7 @@ export const FeatureSet = (): JSX.Element => (
             width={1.2 * imageHeight}
           />
         }
-        title="Fast word search"
+        title="Multi-platform app"
       >
         {configuration.name} is designed to work seamlessly across all your
         devices. You can access your search history, saved words, lists, and
@@ -55,20 +55,6 @@ export const FeatureSet = (): JSX.Element => (
       >
         You can synchronize dictionary data across your devices and web apps. Go
         over searched words anywhere anytime.
-      </Feature>
-      <Feature
-        image={
-          <Image
-            alt="Search history"
-            height={imageHeight}
-            src="/undraw/history.svg"
-            width={1.1 * imageHeight}
-          />
-        }
-        title="Infinite search history"
-      >
-        Review words you searched repeatedly if you can't remember them by
-        looking at them once. (like me ;)
       </Feature>
       <Feature
         image={
