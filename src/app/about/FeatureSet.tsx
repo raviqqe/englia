@@ -55,7 +55,7 @@ export const FeatureSet = (): JSX.Element => (
       >
         Our automatic device sync feature synchronizes your search history, word
         lists, etc. across your devices seamlessly. You can pick up right where
-        you left off.
+        you left off in another device.
       </Feature>
       <Feature
         image={
