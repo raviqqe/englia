@@ -48,7 +48,7 @@ export const FeatureSet = (): JSX.Element => (
             alt="Device sync"
             height={imageHeight}
             src="/undraw/sync.svg"
-            width={1.2 * imageHeight}
+            width={1.33 * imageHeight}
           />
         }
         title="Device sync"
