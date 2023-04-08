@@ -1,5 +1,4 @@
 import classNames from "classnames/bind";
-import { type ReactNode } from "react";
 import { FaCheckCircle, FaRegTimesCircle } from "react-icons/fa";
 import styles from "./BooleanStatus.module.scss";
 
@@ -7,14 +6,19 @@ const classes = classNames.bind(styles);
 
 interface Props {
   enabled: boolean;
-  children: ReactNode;
+  enabledText: string;
+  disabledText: string;
 }
 
-export const BooleanStatus = ({ enabled, children }: Props): JSX.Element => (
+export const BooleanStatus = ({
+  enabled,
+  enabledText,
+  disabledText,
+}: Props): JSX.Element => (
   <div className={classes("container", { enabled })}>
     <div className={styles.icon}>
       {enabled ? <FaCheckCircle /> : <FaRegTimesCircle />}
     </div>
-    {children}
+    {enabled ? enabledText : disabledText}
   </div>
 );
