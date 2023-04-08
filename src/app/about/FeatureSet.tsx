@@ -30,7 +30,7 @@ export const FeatureSet = (): JSX.Element => (
       <Feature
         image={
           <Image
-            alt="Rocket"
+            alt="Multi-platform"
             height={imageHeight}
             src="/undraw/multi-platform.svg"
             width={1.2 * imageHeight}
