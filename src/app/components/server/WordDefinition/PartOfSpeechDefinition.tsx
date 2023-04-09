@@ -37,11 +37,7 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
       </p>
-      <ExampleList
-        examples={examples}
-        variants={compact(attributes.map(({ value }) => value))}
-        word={word}
-      />
+      <ExampleList examples={examples} variants={variants} word={word} />
       <PartOfSpeechDefinitionList
         actionable={actionable}
         component={PartOfSpeechDefinition}
