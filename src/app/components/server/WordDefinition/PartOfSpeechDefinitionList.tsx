@@ -8,8 +8,10 @@ interface Props {
   component: ComponentType<{
     actionable?: boolean;
     definition: PartOfSpeechDefinition;
+    variants: string[];
     word: string;
   }>;
+  variants: string[];
   word: string;
 }
 
@@ -17,6 +19,7 @@ export const PartOfSpeechDefinitionList = ({
   actionable,
   definitions,
   component,
+  variants,
   word,
 }: Props): JSX.Element | null => {
   const Component = component;
@@ -28,6 +31,7 @@ export const PartOfSpeechDefinitionList = ({
           <Component
             actionable={actionable}
             definition={definition}
+            variants={variants}
             word={word}
           />
         </li>
