@@ -18,6 +18,7 @@ export * from "./FlatButton";
 export * from "./Footer";
 export * from "./IconButton";
 export * from "./icons";
+export * from "./Image";
 export * from "./IOsAppBadge";
 export * from "./Link";
 export * from "./Loading";
