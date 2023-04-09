@@ -3694,7 +3694,49 @@ exports[`parses a page of sovereign 1`] = `
 }
 `;
 
-exports[`parses a page of suffocating 1`] = `null`;
+exports[`parses a page of suffocating 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "present participle of suffocate",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "suffocatings",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "suffocation",
+              "examples": [
+                "after explosion of thunderous horse-laughter, repeating that nub from time to time through his gaspings and shriekings and suffocatings.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/ˈsʌfəkeɪtɪŋ/",
+      "word": "suffocating",
+    },
+  ],
+}
+`;
 
 exports[`parses a page of synapse 1`] = `
 {
