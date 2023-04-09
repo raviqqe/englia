@@ -206,7 +206,7 @@ const pronunciation = (): Parser<ChildNode, string | null> =>
       many(not(choice(pronunciationHead(), etymologyHead()))),
       section(
         pronunciationHead(),
-        skipTo(choice(pronunciationList(), singlePronunciation()))
+        skipTo(choice(pronunciationList(), pronunciationParagraph()))
       )
     ),
     ([, pronunciation]) => pronunciation
@@ -218,7 +218,7 @@ const pronunciationList = (): Parser<ChildNode, string | null> =>
     findIpaPronunciation
   );
 
-const singlePronunciation = (): Parser<ChildNode, string | null> =>
+const pronunciationParagraph = (): Parser<ChildNode, string | null> =>
   map(
     token((node: ChildNode) => hasTag(node, "p")),
     findIpaPronunciation
