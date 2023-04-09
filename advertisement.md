@@ -3,7 +3,7 @@
 ## Headlines
 
 - The Snappy English Dictionary
-- Dictionary App Runs Anywhere
+- Dictionary Accessible Anywhere
 - Expand Your Vocabulary
 
 ## Descriptions
