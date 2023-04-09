@@ -3,6 +3,7 @@
 English dictionary for English learners.
 
 - [Store listing](store-listing.md)
+- [Advertisement](advertisement.md)
 
 ## Infrastructure
 
