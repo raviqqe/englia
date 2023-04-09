@@ -1,25 +1,25 @@
 import { type ComponentType } from "react";
 import styles from "./PartOfSpeechDefinitionList.module.scss";
-import { Attribute, type PartOfSpeechDefinition } from "@/domain";
+import { type PartOfSpeechDefinition } from "@/domain";
 
 interface Props {
   actionable?: boolean;
-  attributes: Attribute[];
   definitions: PartOfSpeechDefinition[];
   component: ComponentType<{
     actionable?: boolean;
-    attributes: Attribute[];
     definition: PartOfSpeechDefinition;
+    variants: string[];
     word: string;
   }>;
+  variants: string[];
   word: string;
 }
 
 export const PartOfSpeechDefinitionList = ({
   actionable,
-  attributes,
   definitions,
   component,
+  variants,
   word,
 }: Props): JSX.Element | null => {
   const Component = component;
@@ -30,8 +30,8 @@ export const PartOfSpeechDefinitionList = ({
         <li className={styles.definition} key={definition.description}>
           <Component
             actionable={actionable}
-            attributes={attributes}
             definition={definition}
+            variants={variants}
             word={word}
           />
         </li>
