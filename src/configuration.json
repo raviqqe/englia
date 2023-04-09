@@ -1,8 +1,8 @@
 {
   "name": "InfiniDict",
-  "title": "InfiniDict - the snappy online English dictionary",
-  "subtitle": "The snappy online English dictionary",
-  "description": "Search, learn, and memorize English words faster! The snappy online English dictionary with search history, word lists, etc.",
+  "title": "InfiniDict - the fast online English dictionary",
+  "subtitle": "The fast online English dictionary",
+  "description": "Search, learn, and memorize English words faster! The fast online English dictionary with search history, word lists, etc.",
   "author": "Yota Toyama",
   "domain": "dictionary.code2d.org",
   "searchHistory": {
