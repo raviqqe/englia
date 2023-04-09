@@ -25,11 +25,11 @@ import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cac
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
-import { PopularWordFetcher } from "@/infrastructure/popular-word-fetcher";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type UserRepository } from "@/infrastructure/user-repository";
@@ -83,7 +83,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
 
-export const popularWordFetcher = new PopularWordFetcher(textHttpClient);
+export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
 const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 
