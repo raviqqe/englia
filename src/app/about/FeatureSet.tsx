@@ -38,9 +38,9 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Multi-platform app"
       >
-        {configuration.name} is designed to work seamlessly across all your
-        devices. You can access your search history, word lists, and preferences
-        no matter where you are.
+        {configuration.name} is designed to work across all your devices. You
+        can access your search history, word lists, and preferences no matter
+        where you are.
       </Feature>
       <Feature
         image={
@@ -53,9 +53,9 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Device sync"
       >
-        Our automatic device sync feature synchronizes your search history, word
-        lists, etc. across your devices seamlessly. You can pick up right where
-        you left off in another device.
+        Our automatic device sync feature synchronizes your data across your
+        devices seamlessly. You can pick up right where you left off on another
+        device.
       </Feature>
       <Feature
         image={
