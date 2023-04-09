@@ -22,6 +22,7 @@ export const PartOfSpeech = ({
     </div>
     <PartOfSpeechDefinitionList
       actionable={actionable}
+      attributes={attributes}
       component={PartOfSpeechDefinition}
       definitions={definitions}
       word={word}
