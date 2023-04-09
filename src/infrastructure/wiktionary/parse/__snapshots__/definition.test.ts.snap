@@ -3694,6 +3694,8 @@ exports[`parses a page of sovereign 1`] = `
 }
 `;
 
+exports[`parses a page of suffocating 1`] = `null`;
+
 exports[`parses a page of synapse 1`] = `
 {
   "etymologies": [
