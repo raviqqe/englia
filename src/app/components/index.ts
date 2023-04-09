@@ -30,8 +30,6 @@ export * from "./Notification";
 export * from "./NoWordListMessage";
 export * from "./Section";
 export * from "./SectionTitle";
-export * from "./ShareButton";
-export * from "./SubscribeButton";
 export * from "./SubscriptionDescription";
 export * from "./ThreeDotMenu";
 export * from "./Title";
