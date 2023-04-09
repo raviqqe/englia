@@ -1,5 +1,13 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`renders a highlighted link 1`] = `
+<div>
+  <b>
+    foo
+  </b>
+</div>
+`;
+
 exports[`renders a link 1`] = `
 <div>
   <a

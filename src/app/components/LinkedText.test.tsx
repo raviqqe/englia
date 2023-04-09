@@ -6,6 +6,12 @@ it("renders a link", () => {
   expect(render(<LinkedText>infinity</LinkedText>).container).toMatchSnapshot();
 });
 
+it("renders a highlighted link", () => {
+  expect(
+    render(<LinkedText words={["foo"]}>foo</LinkedText>).container
+  ).toMatchSnapshot();
+});
+
 it("renders a non-link", () => {
   expect(render(<LinkedText>,</LinkedText>).container).toMatchSnapshot();
 });
