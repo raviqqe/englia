@@ -13,6 +13,7 @@ it("picks the first definition", async () => {
             attributes: [],
             definitions: [
               {
+                attributes: [],
                 description: "it is that.",
                 examples: [],
                 subDefinitions: [],
