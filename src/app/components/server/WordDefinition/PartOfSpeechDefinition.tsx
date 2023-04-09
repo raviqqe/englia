@@ -1,3 +1,4 @@
+import { compact } from "lodash-unified";
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExampleList } from "./ExampleList";
@@ -34,7 +35,11 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
       </p>
-      <ExampleList examples={examples} word={word} />
+      <ExampleList
+        examples={examples}
+        word={word}
+        variants={compact(attributes.map(({ value }) => value))}
+      />
       <PartOfSpeechDefinitionList
         actionable={actionable}
         component={PartOfSpeechDefinition}
