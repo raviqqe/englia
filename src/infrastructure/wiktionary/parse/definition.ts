@@ -204,7 +204,10 @@ const pronunciation = (): Parser<ChildNode, string | null> =>
   map(
     prefix(
       many(not(choice(pronunciationHead(), etymologyHead()))),
-      section(pronunciationHead(), skipTo(pronunciationList()))
+      section(
+        pronunciationHead(),
+        skipTo(choice(pronunciationList(), singlePronunciation()))
+      )
     ),
     ([, pronunciation]) => pronunciation
   );
@@ -212,12 +215,20 @@ const pronunciation = (): Parser<ChildNode, string | null> =>
 const pronunciationList = (): Parser<ChildNode, string | null> =>
   map(
     token((node: ChildNode) => hasTag(node, "ul")),
-    (node) => {
-      const element = cssSelect.selectOne('span[class="IPA"]', node);
-
-      return element ? domutils.textContent(element) : null;
-    }
+    findIpaPronunciation
   );
+
+const singlePronunciation = (): Parser<ChildNode, string | null> =>
+  map(
+    token((node: ChildNode) => hasTag(node, "p")),
+    findIpaPronunciation
+  );
+
+const findIpaPronunciation = (node: ChildNode): string | null => {
+  const element = cssSelect.selectOne('span[class="IPA"]', node);
+
+  return element ? domutils.textContent(element) : null;
+};
 
 const pronunciationHead = () =>
   token(
