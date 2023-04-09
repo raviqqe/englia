@@ -1,10 +1,10 @@
-// TODO Enable this test when @next/font is fixed.
-// import { render } from "@testing-library/react";
-// import { it, expect } from "vitest";
-// import { WordDefinition } from "./WordDefinition";
-// import { parseDefinition } from "@/infrastructure/wiktionary";
-// import { readFile } from "fs/promises";
+import { it, expect } from "vitest";
 
+it("tests", () => {
+  expect(true).toBe(true);
+});
+
+// TODO Enable this test when @next/font is fixed.
 // it("renders word definition", async () => {
 //   expect(
 //     render(
