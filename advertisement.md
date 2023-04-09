@@ -2,7 +2,7 @@
 
 ## Headlines
 
-- The Fast English Dictionary
+- Fast English Dictionary
 - Dictionary Accessible Anywhere
 - Expand Your Vocabulary
 
