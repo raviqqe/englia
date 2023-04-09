@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import { headlineFont } from "./utilities";
-import configuration from "@/configuration.json";
 
 const imageHeight = 200;
 
@@ -24,8 +23,8 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Fast word search"
       >
-        {configuration.name} offers blazingly-fast word searches. You can find
-        definitions you're looking for in a matter of seconds.
+        Our app offers blazingly-fast word searches. You can find definitions
+        you're looking for in a matter of seconds.
       </Feature>
       <Feature
         image={
@@ -38,9 +37,8 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Multi-platform app"
       >
-        {configuration.name} is designed to work seamlessly across all your
-        devices. You can access your search history, word lists, and preferences
-        no matter where you are.
+        Our app is designed to work across all your devices. You can access your
+        search history, word lists, and preferences no matter where you are.
       </Feature>
       <Feature
         image={
@@ -53,9 +51,23 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Device sync"
       >
-        Our automatic device sync feature synchronizes your search history, word
-        lists, etc. across your devices seamlessly. You can pick up right where
-        you left off in another device.
+        Our automatic device sync feature synchronizes your data across your
+        devices seamlessly. You can pick up right where you left off on another
+        device.
+      </Feature>
+      <Feature
+        image={
+          <Image
+            alt="Study"
+            height={imageHeight}
+            src="/undraw/study.svg"
+            width={imageHeight}
+          />
+        }
+        title="No ads, no hassle"
+      >
+        Enjoy an uninterrupted dictionary experience with our ad-free app. Say
+        goodbye to distractions and focus on building your vocabulary.
       </Feature>
     </ul>
   </section>
