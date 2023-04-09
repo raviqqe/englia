@@ -102,7 +102,7 @@ export const wordSearcher: WordSearcher = new FallbackWordSearcher(
     new FirestoreCache<WordDefinition>(
       firebaseApp,
       "words",
-      configuration.definitionParserVersion
+      configuration.wordDefinitions.version
     )
   ),
   new FreeDictionaryWordSearcher(jsonHttpClient),
@@ -131,7 +131,11 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
 export const similarWordFinder = new SimilarWordFinder(
   infrastructureWordSuggester,
   new FirestoreJsonCache<string[]>(
-    new FirestoreCache(firebaseApp, "similarWords", 1)
+    new FirestoreCache(
+      firebaseApp,
+      "similarWords",
+      configuration.similarWords.version
+    )
   ),
   configuration.similarWords.limit
 );

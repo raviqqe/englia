@@ -32,6 +32,7 @@ for (const page of [
   "Solanum",
   "sound",
   "sovereign",
+  "suffocating",
   "synapse",
 ]) {
   it(`parses a page of ${page}`, async () => {
