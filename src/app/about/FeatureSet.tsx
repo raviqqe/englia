@@ -68,9 +68,8 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="No ads, no distractions"
       >
-        Even a free plan of {configuration.name} doesn't come with any ads. We{" "}
-        <s>hate</s> are not really interested in ads. Instead, we provide a
-        premium plan for extra buffs.
+        Enjoy an uninterrupted dictionary experience with our ad-free app. Say
+        goodbye to distractions and focus on building your vocabulary.
       </Feature>
     </ul>
   </section>
