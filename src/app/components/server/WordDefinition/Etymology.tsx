@@ -1,5 +1,5 @@
 import { isNumber } from "lodash-unified";
-import { ShareButton } from "../../ShareButton";
+import { ShareButton } from "../../client/ShareButton";
 import { AddToListButton } from "../../client";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech";
