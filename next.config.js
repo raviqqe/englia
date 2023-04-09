@@ -1,6 +1,7 @@
 import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
+import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = `
@@ -98,6 +99,20 @@ const nextConfiguration = {
     experiments: {
       ...configuration.experiments,
       topLevelAwait: true,
+    },
+    optimization: {
+      ...configuration.optimization,
+      minimize: true,
+      minimizer: [
+        new TerserPlugin({
+          extractComments: true,
+          parallel: true,
+          terserOptions: {
+            module: true,
+            toplevel: true,
+          },
+        }),
+      ],
     },
   }),
 };
