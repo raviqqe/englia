@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`fetches popular words in 10000.html 1`] = `
+exports[`fetches frequent words in 10000.html 1`] = `
 [
   "a",
   "a bit",
@@ -8467,7 +8467,7 @@ exports[`fetches popular words in 10000.html 1`] = `
 ]
 `;
 
-exports[`fetches popular words in 20000.html 1`] = `
+exports[`fetches frequent words in 20000.html 1`] = `
 [
   "a cappella",
   "a priori",

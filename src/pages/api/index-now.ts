@@ -1,7 +1,7 @@
 import { got } from "got";
 import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
-import { popularWordFetcher } from "@/main/server";
+import { frequentWordFetcher } from "@/main/server";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -10,7 +10,7 @@ export default async (
   _: NextApiRequest,
   response: NextApiResponse
 ): Promise<void> => {
-  const words = await popularWordFetcher.fetch();
+  const words = await frequentWordFetcher.fetch();
   const options = {
     json: {
       host: configuration.domain,
