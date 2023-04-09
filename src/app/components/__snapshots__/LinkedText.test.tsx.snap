@@ -1,0 +1,60 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a highlighted link 1`] = `
+<div>
+  <b>
+    foo
+  </b>
+</div>
+`;
+
+exports[`renders a link 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/infinity"
+    title="Definition of infinity"
+  >
+    infinity
+  </a>
+</div>
+`;
+
+exports[`renders a link and a non-link 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/infinity"
+    title="Definition of infinity"
+  >
+    infinity
+  </a>
+  ,
+</div>
+`;
+
+exports[`renders a non-link 1`] = `
+<div>
+  ,
+</div>
+`;
+
+exports[`renders two links 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/infinity"
+    title="Definition of infinity"
+  >
+    infinity
+  </a>
+   
+  <a
+    class="_link_e34c75"
+    href="/definition/dictionary"
+    title="Definition of dictionary"
+  >
+    dictionary
+  </a>
+</div>
+`;

@@ -9,7 +9,9 @@
     "limit": 20,
     "batchSize": 50
   },
-  "definitionParserVersion": 9,
+  "wordDefinitions": {
+    "version": 10
+  },
   "wordList": {
     "limit": 10,
     "listBatchSize": 10,
@@ -19,7 +21,8 @@
     "limit": 10
   },
   "similarWords": {
-    "limit": 10
+    "limit": 10,
+    "version": 2
   },
   "subscription": {
     "price": 1
