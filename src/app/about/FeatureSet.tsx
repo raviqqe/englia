@@ -66,7 +66,7 @@ export const FeatureSet = (): JSX.Element => (
             width={imageHeight}
           />
         }
-        title="No ads, no distractions"
+        title="No ads, no hassle"
       >
         Enjoy an uninterrupted dictionary experience with our ad-free app. Say
         goodbye to distractions and focus on building your vocabulary.
