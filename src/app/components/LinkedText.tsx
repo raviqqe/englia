@@ -2,15 +2,15 @@ import { WordLink } from "./WordLink";
 import { tokenize } from "@/domain";
 
 interface Props {
-  word?: string;
+  words?: string[];
   children: string;
 }
 
-export const LinkedText = ({ word, children }: Props): JSX.Element => (
+export const LinkedText = ({ words, children }: Props): JSX.Element => (
   <>
     {tokenize(children).map(({ value, isWord }, index) =>
       isWord ? (
-        <WordLink highlighted={word === value} key={index}>
+        <WordLink highlighted={words?.includes(value)} key={index}>
           {value}
         </WordLink>
       ) : (
