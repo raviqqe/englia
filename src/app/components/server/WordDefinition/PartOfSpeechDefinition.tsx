@@ -1,4 +1,3 @@
-import { compact } from "lodash-unified";
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExampleList } from "./ExampleList";
