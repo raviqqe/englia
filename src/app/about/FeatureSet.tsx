@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Feature } from "./Feature";
 import styles from "./FeatureSet.module.scss";
 import { headlineFont } from "./utilities";
+import configuration from "@/configuration.json";
 
 const imageHeight = 200;
 
@@ -23,8 +24,8 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Fast word search"
       >
-        Our app offers blazingly-fast word searches. You can find definitions
-        you're looking for in a matter of seconds.
+        {configuration.name} offers blazingly-fast word searches. You can find
+        definitions you're looking for in a matter of seconds.
       </Feature>
       <Feature
         image={
@@ -37,9 +38,9 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Multi-platform app"
       >
-        Our app is designed to work seamlessly across all your devices. You can
-        access your search history, word lists, and preferences no matter where
-        you are.
+        {configuration.name} is designed to work seamlessly across all your
+        devices. You can access your search history, word lists, and preferences
+        no matter where you are.
       </Feature>
       <Feature
         image={
