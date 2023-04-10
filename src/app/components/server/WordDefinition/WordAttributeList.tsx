@@ -13,10 +13,10 @@ export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
         <Fragment key={attribute.name}>
           <i className={styles.attributeName}>{attribute.name}</i>
           {attribute.values.map((value, index) => (
-            <>
+            <Fragment key={value}>
               {index === 0 ? " " : ", "}
               <span className={styles.attributeValue}>{value}</span>
-            </>
+            </Fragment>
           ))}
           {index < attributes.length - 1 && ", "}
         </Fragment>
