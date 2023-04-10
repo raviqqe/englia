@@ -50,6 +50,10 @@ const headers = [
 const nextConfiguration = {
   experimental: {
     appDir: true,
+    // https://github.com/vercel/next.js/issues/42641
+    outputFileTracingExcludes: {
+      "*": ["node_modules/@swc/**/*"],
+    },
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
