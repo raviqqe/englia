@@ -71,7 +71,7 @@ exports[`renders an attribute with values 1`] = `
   >
     bar
   </span>
-  , 
+   or 
   <span
     class="_attributeValue_15abca"
   >

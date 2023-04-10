@@ -13,7 +13,7 @@ const Attributes = ({ attributes }: Props): JSX.Element => (
         <i className={styles.attributeName}>{attribute.name}</i>
         {attribute.values.map(({ attributes, value }, index) => (
           <Fragment key={value}>
-            {index === 0 ? " " : ", "}
+            {index ? " or " : " "}
             {!!attributes.length && (
               <>
                 (<Attributes attributes={attributes} />){" "}
