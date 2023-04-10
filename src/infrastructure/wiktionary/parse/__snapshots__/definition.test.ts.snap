@@ -375,7 +375,7 @@ exports[`parses a page of billy 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "-ɪli",
+      "pronunciation": null,
       "word": "billy",
     },
     {
@@ -427,7 +427,7 @@ exports[`parses a page of billy 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "-ɪli",
+      "pronunciation": null,
       "word": "billy",
     },
   ],
