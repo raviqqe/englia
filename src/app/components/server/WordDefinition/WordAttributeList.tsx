@@ -12,7 +12,7 @@ export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>
           <i className={styles.attributeName}>{attribute.name}</i>
-          {attribute.values.map((value, index) => (
+          {attribute.values.map(({ value }, index) => (
             <Fragment key={value}>
               {index === 0 ? " " : ", "}
               <span className={styles.attributeValue}>{value}</span>

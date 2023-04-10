@@ -192,7 +192,7 @@ export const wordAttribute = (): Parser<ChildNode, Attribute> =>
 
       return {
         name,
-        values: value ? [value] : [],
+        values: value ? [{ attributes: [], value }] : [],
       };
     }
   );

@@ -31,7 +31,11 @@ it("renders two attributes", () => {
 it("renders an attribute with a value", () => {
   expect(
     render(
-      <WordAttributeList attributes={[{ name: "foo", values: ["bar"] }]} />
+      <WordAttributeList
+        attributes={[
+          { name: "foo", values: [{ attributes: [], value: "bar" }] },
+        ]}
+      />
     ).container.firstChild
   ).toMatchSnapshot();
 });
@@ -40,7 +44,15 @@ it("renders an attribute with values", () => {
   expect(
     render(
       <WordAttributeList
-        attributes={[{ name: "foo", values: ["bar", "baz"] }]}
+        attributes={[
+          {
+            name: "foo",
+            values: [
+              { attributes: [], value: "bar" },
+              { attributes: [], value: "baz" },
+            ],
+          },
+        ]}
       />
     ).container.firstChild
   ).toMatchSnapshot();

@@ -33,7 +33,9 @@ it("renders an attribute with a value", () => {
   expect(
     render(
       <DefinitionAttributeList
-        attributes={[{ name: "foo", values: ["bar"] }]}
+        attributes={[
+          { name: "foo", values: [{ attributes: [], value: "bar" }] },
+        ]}
       />
     ).container.firstChild
   ).toMatchSnapshot();
@@ -43,7 +45,15 @@ it("renders an attribute with values", () => {
   expect(
     render(
       <DefinitionAttributeList
-        attributes={[{ name: "foo", values: ["bar", "baz"] }]}
+        attributes={[
+          {
+            name: "foo",
+            values: [
+              { attributes: [], value: "bar" },
+              { attributes: [], value: "baz" },
+            ],
+          },
+        ]}
       />
     ).container.firstChild
   ).toMatchSnapshot();
