@@ -11,7 +11,7 @@ it("renders no attribute", () => {
 it("renders an attribute", () => {
   expect(
     render(
-      <DefinitionAttributeList attributes={[{ name: "foo", value: null }]} />
+      <DefinitionAttributeList attributes={[{ name: "foo", values: [] }]} />
     ).container.firstChild
   ).toMatchSnapshot();
 });
@@ -21,8 +21,8 @@ it("renders two attributes", () => {
     render(
       <DefinitionAttributeList
         attributes={[
-          { name: "foo", value: null },
-          { name: "bar", value: null },
+          { name: "foo", values: [] },
+          { name: "bar", values: [] },
         ]}
       />
     ).container.firstChild
@@ -32,7 +32,19 @@ it("renders two attributes", () => {
 it("renders an attribute with a value", () => {
   expect(
     render(
-      <DefinitionAttributeList attributes={[{ name: "foo", value: "bar" }]} />
+      <DefinitionAttributeList
+        attributes={[{ name: "foo", values: ["bar"] }]}
+      />
+    ).container.firstChild
+  ).toMatchSnapshot();
+});
+
+it("renders an attribute with values", () => {
+  expect(
+    render(
+      <DefinitionAttributeList
+        attributes={[{ name: "foo", values: ["bar", "baz"] }]}
+      />
     ).container.firstChild
   ).toMatchSnapshot();
 });

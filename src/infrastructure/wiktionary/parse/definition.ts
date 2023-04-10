@@ -182,16 +182,19 @@ export const wordAttribute = (): Parser<ChildNode, Attribute> =>
         )
       )
     ),
-    ([name, values]) => ({
-      name,
-      value:
-        normalizeText(
-          normalizeText(values.map(domutils.textContent).join("")).replace(
-            /[(),]*$/,
-            ""
-          )
-        ) || null,
-    })
+    ([name, values]) => {
+      const value = normalizeText(
+        normalizeText(values.map(domutils.textContent).join("")).replace(
+          /[(),]*$/,
+          ""
+        )
+      );
+
+      return {
+        name,
+        values: value ? [value] : [],
+      };
+    }
   );
 
 const wordAttributeName = (): Parser<ChildNode, string> =>
@@ -314,7 +317,7 @@ const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
 const definitionAttribute = (): Parser<ChildNode, Attribute> =>
   map(many(not<ChildNode>(comma())), (nodes) => ({
     name: convertNodesToText(nodes),
-    value: null,
+    values: [],
   }));
 
 const description = (): Parser<ChildNode, string> =>
