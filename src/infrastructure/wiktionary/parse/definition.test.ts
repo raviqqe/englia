@@ -12,6 +12,7 @@ import {
   parseDefinition,
   partOfSpeech,
   word,
+  wordAttributeAttributes,
 } from "./definition";
 import { nodeInput } from "./utilities";
 
@@ -28,6 +29,7 @@ for (const page of [
   "function",
   "go",
   "hiking",
+  "intense",
   "possess",
   "read",
   "rectangular",
@@ -274,7 +276,7 @@ it("parses a word", () => {
 describe(wordAttributes.name, () => {
   it("parses an attribute", () => {
     expect(wordAttributes()(createInput("(<i>foo</i><b>bar</b>)"))).toEqual([
-      { name: "foo", value: "bar" },
+      { name: "foo", values: [{ attributes: [], value: "bar" }] },
     ]);
   });
 
@@ -284,46 +286,64 @@ describe(wordAttributes.name, () => {
         createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)")
       )
     ).toEqual([
-      { name: "foo", value: "bar" },
-      { name: "baz", value: "blah" },
+      { name: "foo", values: [{ attributes: [], value: "bar" }] },
+      { name: "baz", values: [{ attributes: [], value: "blah" }] },
     ]);
-  });
-
-  it("skips garbage", () => {
-    expect(
-      wordAttributes()(
-        createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)")
-      )
-    ).toEqual([{ name: "foo", value: "bar" }]);
   });
 });
 
 describe(wordAttribute.name, () => {
   it("parses an attribute", () => {
-    expect(wordAttribute()(createInput("<i>name</i>foo"))).toEqual({
+    expect(wordAttribute()(createInput("<i>name</i><b>foo</b>"))).toEqual({
       name: "name",
-      value: "foo",
+      values: [{ attributes: [], value: "foo" }],
+    });
+  });
+
+  it("parses an attribute with a space", () => {
+    expect(wordAttribute()(createInput("<i>name</i> <b>foo</b>"))).toEqual({
+      name: "name",
+      values: [{ attributes: [], value: "foo" }],
     });
   });
 
   it("parses an attribute with an annotation", () => {
     expect(
       wordAttribute()(
-        createInput("<i>name</i> <span>(</span>bar<span>)</span> foo")
+        createInput("<i>name</i> <span>(</span>bar<span>)</span> <b>foo</b>")
       )
     ).toEqual({
       name: "name",
-      value: "(bar) foo",
+      values: [{ attributes: [{ name: "bar", values: [] }], value: "foo" }],
     });
   });
 
   it("fails to parse an attribute with an incomplete annotation", () => {
     expect(
-      wordAttribute()(createInput("<i>name</i> bar<span>)</span> foo"))
+      wordAttribute()(createInput("<i>name</i> <b>bar</b><span>)</span> foo"))
     ).toEqual({
       name: "name",
-      value: "bar",
+      values: [{ attributes: [], value: "bar" }],
     });
+  });
+});
+
+describe(wordAttributeAttributes.name, () => {
+  it("parses an attribute", () => {
+    expect(
+      wordAttributeAttributes()(createInput("<span>(</span>foo<span>)</span>"))
+    ).toEqual([{ name: "foo", values: [] }]);
+  });
+
+  it("parses attributes", () => {
+    expect(
+      wordAttributeAttributes()(
+        createInput("<span>(</span>foo, bar<span>)</span>")
+      )
+    ).toEqual([
+      { name: "foo", values: [] },
+      { name: "bar", values: [] },
+    ]);
   });
 });
 

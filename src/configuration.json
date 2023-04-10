@@ -10,7 +10,7 @@
     "batchSize": 50
   },
   "wordDefinitions": {
-    "version": 11
+    "version": 12
   },
   "wordList": {
     "limit": 10,

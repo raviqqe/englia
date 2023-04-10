@@ -10,7 +10,7 @@ it("renders no attribute", () => {
 
 it("renders an attribute", () => {
   expect(
-    render(<WordAttributeList attributes={[{ name: "foo", value: null }]} />)
+    render(<WordAttributeList attributes={[{ name: "foo", values: [] }]} />)
       .container.firstChild
   ).toMatchSnapshot();
 });
@@ -20,8 +20,8 @@ it("renders two attributes", () => {
     render(
       <WordAttributeList
         attributes={[
-          { name: "foo", value: null },
-          { name: "bar", value: null },
+          { name: "foo", values: [] },
+          { name: "bar", values: [] },
         ]}
       />
     ).container.firstChild
@@ -30,7 +30,50 @@ it("renders two attributes", () => {
 
 it("renders an attribute with a value", () => {
   expect(
-    render(<WordAttributeList attributes={[{ name: "foo", value: "bar" }]} />)
-      .container.firstChild
+    render(
+      <WordAttributeList
+        attributes={[
+          { name: "foo", values: [{ attributes: [], value: "bar" }] },
+        ]}
+      />
+    ).container.firstChild
+  ).toMatchSnapshot();
+});
+
+it("renders an attribute with values", () => {
+  expect(
+    render(
+      <WordAttributeList
+        attributes={[
+          {
+            name: "foo",
+            values: [
+              { attributes: [], value: "bar" },
+              { attributes: [], value: "baz" },
+            ],
+          },
+        ]}
+      />
+    ).container.firstChild
+  ).toMatchSnapshot();
+});
+
+it("renders an attribute with a value with an attribute", () => {
+  expect(
+    render(
+      <WordAttributeList
+        attributes={[
+          {
+            name: "foo",
+            values: [
+              {
+                attributes: [{ name: "bar", values: [] }],
+                value: "baz",
+              },
+            ],
+          },
+        ]}
+      />
+    ).container.firstChild
   ).toMatchSnapshot();
 });
