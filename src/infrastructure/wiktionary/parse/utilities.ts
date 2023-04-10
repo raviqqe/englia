@@ -8,6 +8,7 @@ import {
   prefix,
   token,
 } from "@raviqqe/parsdown";
+import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType } from "htmlparser2";
@@ -55,7 +56,23 @@ export const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
 
 export const convertNodesToText = (nodes: ChildNode[]): string =>
-  normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")));
+  normalizeText(
+    removeAnnotations(
+      nodes
+        .map((node) => {
+          // TODO Parse and display MathML.
+          // Remove annotation elements in MathML.
+          if (isElement(node) && hasClass(node, "mwe-math-element")) {
+            for (const annotation of cssSelect.selectAll("annotation", node)) {
+              domutils.removeElement(annotation);
+            }
+          }
+
+          return domutils.textContent(node);
+        })
+        .join("")
+    )
+  );
 
 export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
   iterableInput<ChildNode>({

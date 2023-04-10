@@ -224,11 +224,11 @@ const pronunciationParagraph = (): Parser<ChildNode, string | null> =>
     findIpaPronunciation
   );
 
-const findIpaPronunciation = (node: ChildNode): string | null => {
-  const element = cssSelect.selectOne('span[class="IPA"]', node);
-
-  return element ? domutils.textContent(element) : null;
-};
+const findIpaPronunciation = (node: ChildNode): string | null =>
+  cssSelect
+    .selectAll('span[class="IPA"]', node)
+    .map(domutils.textContent)
+    .find((text) => text.startsWith("/") && text.endsWith("/")) ?? null;
 
 const pronunciationHead = () =>
   token(
@@ -385,7 +385,11 @@ const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
 
-const blank = () => text("");
+const blank = (): Parser<ChildNode, unknown> =>
+  choice(
+    text(""),
+    token((node: ChildNode) => hasTag(node, "div"))
+  );
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
