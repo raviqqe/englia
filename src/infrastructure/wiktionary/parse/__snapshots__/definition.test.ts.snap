@@ -2891,6 +2891,86 @@ exports[`parses a page of hiking 1`] = `
 }
 `;
 
+exports[`parses a page of intense 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "values": [
+                "intenser or more intense",
+              ],
+            },
+            {
+              "name": "superlative",
+              "values": [
+                "intensest or most intense",
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Strained; tightly drawn.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Strict, very close or earnest.",
+              "examples": [
+                "I rose by candle-light, and consumed, in the intensest application, the hours which every other individual of our party wasted in enervating slumbers, from the hesternal dissipation or debauch.",
+                "Of all the questions which, throughout the centuries, have escaped from the lips of man, there is none which has been asked with such persistence, none which has possessed interest more perennial, than \\"Whence do I come? Whither shall I go?\\" Man's origin, man's hereafter, have ever been of intensest interest to man.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Extreme in degree; excessive.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Extreme in size or strength.",
+              "examples": [
+                "And the bright air o’er every shape did weave / Intenser hues, so that the herbless stone, / The leafless bough among the leaves alone, / Had being clearer than its own could be […]",
+                "Floods in northern India, mostly in the small state of Uttarakhand, have wrought disaster on an enormous scale. The early, intense onset of the monsoon on June 14th swelled rivers, washing away roads, bridges, hotels and even whole villages.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Stressful and tiring.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Very severe.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Very emotional or passionate.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+      ],
+      "pronunciation": "/ɪnˈtɛns/",
+      "word": "intense",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of possess 1`] = `
 {
   "etymologies": [
