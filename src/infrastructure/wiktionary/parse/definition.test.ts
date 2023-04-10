@@ -334,6 +334,17 @@ describe(wordAttributeAttributes.name, () => {
       wordAttributeAttributes()(createInput("<span>(</span>foo<span>)</span>"))
     ).toEqual([{ name: "foo", values: [] }]);
   });
+
+  it("parses attributes", () => {
+    expect(
+      wordAttributeAttributes()(
+        createInput("<span>(</span>foo, bar<span>)</span>")
+      )
+    ).toEqual([
+      { name: "foo", values: [] },
+      { name: "bar", values: [] },
+    ]);
+  });
 });
 
 describe(parentheses.name, () => {
