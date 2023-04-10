@@ -60,6 +60,7 @@ export const convertNodesToText = (nodes: ChildNode[]): string =>
     removeAnnotations(
       nodes
         .map((node) => {
+          // TODO Parse and display MathML.
           if (isElement(node) && hasClass(node, "mwe-math-element")) {
             for (const annotation of cssSelect.selectAll("annotation", node)) {
               domutils.removeElement(annotation);
