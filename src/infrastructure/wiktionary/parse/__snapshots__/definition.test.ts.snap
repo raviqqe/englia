@@ -281,6 +281,159 @@ exports[`parses a page of apple 1`] = `
 }
 `;
 
+exports[`parses a page of billy 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "billies",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A billy club.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A billy goat.",
+              "examples": [
+                "Then, during three days, I was amazed to see nannies with kids attack and chase off large billies.",
+                "In fact, distinguishing between billies and nannies isn't necessarily a sure thing.",
+                "It isn't just billies that enter the bleak season with rut-depleted fat reserves, but rams, bull elk, buck deer, and others.",
+              ],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "A male goat; a ram.",
+                  "examples": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Tyneside",
+                  "value": null,
+                },
+              ],
+              "description": "A good friend.",
+              "examples": [
+                "Fareweel, my rhyme-compoſing billie! / Your native ſoil was right ill-willie; / But may ye flouriſh like a lily, / Now bonilie! / I'll toaſt ye in my hindmoſt gillie, / Tho' owre the Sea!",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A condom.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A slubbing or roving machine.",
+              "examples": [
+                "[…] at the time there existed in Dublin and its immediate neighbourhood, “forty-five manufacturers, having twenty-two billies, giving employment to 2885 work people, on whom depended for support 7386 individuals, manufacturing 29,312 pieces of cloth, of various qualities, valued at £336,380.”",
+                "On the second floor there were 2 billies, 1 carding and 1 scribbling machine.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "UK",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "A silk handkerchief.",
+              "examples": [
+                "All fighting coves you too must know, / Ben Caunt as well as Bendigo, / And to each mill be sure to go, / […] And you must sport a blue billy, / Or a yellow wipe […]",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "-ɪli",
+      "word": "billy",
+    },
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "billies",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "Australia",
+                  "value": null,
+                },
+                {
+                  "name": "New Zealand",
+                  "value": null,
+                },
+              ],
+              "description": "A tin with a swing handle used to boil tea over an open fire; a billycan; a billypot.",
+              "examples": [
+                "We had been absent from civilisation, so long, that our tin billies, the only boiling utensils we had, got completely worn or burnt out at the bottoms, and as the boilings for glue and oil must still go on, what were we to do with billies with no bottoms?",
+                "Oh there once was a swagman camped in the billabong, Under the shade of a coolibah tree, And he sang as he looked at the old billy boiling, 'Who'll come a'waltzing Matilda, with me.'",
+                "Mother prepared a splendid picnic. […] Rugs, food and the black billy for making tea, were packed into the old baby buggy and we trundled it straight down Simcoe Street.",
+                "Over the fence, in a shallow gully 100 metres away, this guy and his wife were living on the dirt in the open weather with just a blanket, billies, a dog and a transistor radio. They didn't even have water.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Australia",
+                  "value": null,
+                },
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A bong for smoking marijuana.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "-ɪli",
+      "word": "billy",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of conjunction 1`] = `
 {
   "etymologies": [
@@ -390,6 +543,196 @@ exports[`parses a page of conjunction 1`] = `
       ],
       "pronunciation": "/kənˈd͡ʒʌŋk.ʃən/",
       "word": "conjunction",
+    },
+  ],
+}
+`;
+
+exports[`parses a page of difference 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "countable and uncountable",
+              "value": null,
+            },
+            {
+              "name": "plural",
+              "value": "differences",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "The quality of being different.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "A characteristic of something that makes it different from something else.",
+              "examples": [
+                "But poverty’s scourge is fiercest below $1.25 (the average of the 15 poorest countries’ own poverty lines, measured in 2005 dollars and adjusted for differences in purchasing power): people below that level live lives that are poor, nasty, brutish and short.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "A disagreement or argument.",
+              "examples": [
+                "What was the difference? It was a contention in public.",
+                "Away therefore went I with the constable, leaving the old warden and the young constable to compose their difference as they could.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+                {
+                  "name": "uncountable",
+                  "value": null,
+                },
+              ],
+              "description": "Significant change in or effect on a situation or state.",
+              "examples": [
+                "The line of the horizon was clear and hard against the sky, and in one particular quarter it showed black against a silvery climbing phosphorescence that grew and grew. At last, over the rim of the waiting earth the moon lifted with slow majesty till it swung clear of the horizon and rode off, free of moorings; and once more they began to see surfaces—meadows wide-spread, and quiet gardens, and the river itself from bank to bank, all softly disclosed, all washed clean of mystery and terror, all radiant again as by day, but with a difference that was tremendous.",
+                "As she did so Fanny put down her book , stood up and stretched her arms, and at once Jessamy noticed a difference. It was the same Fanny but not the Fanny who climbed trees and tore her frock playing in the garden. It was as though a young lady film had settled over her, neatening her unruly hair, which was tied back with a large black bow, and primly composing her small mouth.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "countable",
+                  "value": null,
+                },
+              ],
+              "description": "The result of a subtraction; sometimes the absolute value of this result.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+              ],
+              "description": "Choice; preference.",
+              "examples": [
+                "That now be chooseth with vile difference To be a beast, and lack intelligence.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "heraldry",
+                  "value": null,
+                },
+              ],
+              "description": "An addition to a coat of arms to distinguish two people's bearings which would otherwise be the same. See augmentation and cadency.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "logic",
+                  "value": null,
+                },
+              ],
+              "description": "The quality or attribute which is added to those of the genus to constitute a species; a differentia.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "logic circuits",
+                  "value": null,
+                },
+              ],
+              "description": "A Boolean operation which is true when the two input variables are different but is otherwise false; the XOR operation ( A B ¯ + A ¯ B {\\\\displaystyle \\\\scriptstyle A{\\\\overline {B}}+{\\\\overline {A}}B} ).",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "relational algebra",
+                  "value": null,
+                },
+              ],
+              "description": "The set of elements that are in one set but not another ( A B ¯ {\\\\displaystyle \\\\scriptstyle A{\\\\overline {B}}} ).",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "differences",
+            },
+            {
+              "name": "present participle",
+              "value": "differencing",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "differenced",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "value": null,
+                },
+                {
+                  "name": "transitive",
+                  "value": null,
+                },
+              ],
+              "description": "To distinguish or differentiate.",
+              "examples": [
+                "This simple spectation of the lungs is differenced from that which concomitates a pleurisy.",
+                "[…] and souls, like in the mass, but differenced in themselves, with special gifts, duties and joys […]",
+                "In the Calais Roll the arms of William de Warren […] are differenced by the addition of a canton said to be that of Fitzalan […]",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈdɪfɹəns/",
+      "word": "difference",
     },
   ],
 }
@@ -1061,6 +1404,166 @@ exports[`parses a page of fire 1`] = `
       ],
       "pronunciation": "/ˈfaɪ.ə/",
       "word": "fire",
+    },
+  ],
+}
+`;
+
+exports[`parses a page of function 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "value": "functions",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "What something does or is used for.",
+              "examples": [
+                "Many genes with reproductive roles also have antibacterial and immune functions, which indicate that the threat of microbial attack on the sperm or egg may be a major influence on rapid evolution during reproduction.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A professional or official position.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "An official or social occasion.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Something which is dependent on or stems from another thing; a result or concomitant.",
+              "examples": [
+                "Though most of the cases here cover European encounters with non-Europeans, it is not the intention of the book to give the impression that genocide is a function of European colonialism and imperialism alone.",
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A relation where one thing is dependent on another for its existence, value, or significance.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "English Wikipedia has an article on:Function (mathematics)Wikipedia (mathematics) A relation in which each element of the domain is associated with exactly one element of the codomain.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "computing",
+                  "value": null,
+                },
+              ],
+              "description": "A routine that receives zero or more arguments and may return a result.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "biology",
+                  "value": null,
+                },
+              ],
+              "description": "The physiological activity of an organ or body part.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "chemistry",
+                  "value": null,
+                },
+              ],
+              "description": "The characteristic behavior of a chemical compound.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "anthropology",
+                  "value": null,
+                },
+              ],
+              "description": "The role of a social practice in the continued existence of the group.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "slang",
+                  "value": null,
+                },
+              ],
+              "description": "A party.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "value": "functions",
+            },
+            {
+              "name": "present participle",
+              "value": "functioning",
+            },
+            {
+              "name": "simple past and past participle",
+              "value": "functioned",
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To have a function.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "value": null,
+                },
+              ],
+              "description": "To carry out a function; to be in action.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈfʌŋ(k)ʃən/",
+      "word": "function",
     },
   ],
 }
