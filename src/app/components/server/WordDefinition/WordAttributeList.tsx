@@ -6,31 +6,34 @@ interface Props {
   attributes: Attribute[];
 }
 
-const Attributes = ({ attributes }: Props): JSX.Element => (
-  <>
-    {attributes.map((attribute, index) => (
-      <Fragment key={attribute.name}>
-        <i className={styles.attributeName}>{attribute.name}</i>
-        {attribute.values.map(({ attributes, value }, index) => (
-          <Fragment key={value}>
-            {index ? " or " : " "}
-            {!!attributes.length && (
-              <>
-                (<Attributes attributes={attributes} />){" "}
-              </>
-            )}
-            <span className={styles.attributeValue}>{value}</span>
-          </Fragment>
-        ))}
-        {index < attributes.length - 1 && ", "}
-      </Fragment>
-    ))}
-  </>
-);
-
 export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
   attributes.length > 0 ? (
     <p className={styles.container}>
-      <Attributes attributes={attributes} />
+      {attributes.map((attribute, index) => (
+        <Fragment key={attribute.name}>
+          <i className={styles.name}>{attribute.name}</i>
+          {attribute.values.map(({ attributes, value }, index) => (
+            <Fragment key={value}>
+              {index ? " or " : " "}
+              {!!attributes.length && (
+                <>
+                  <span className={styles.annotation}>
+                    (
+                    {attributes.map(({ name }) => (
+                      <Fragment key={name}>
+                        <i>{name}</i>
+                        {index < attributes.length - 1 && ", "}
+                      </Fragment>
+                    ))}
+                    )
+                  </span>{" "}
+                </>
+              )}
+              <span className={styles.value}>{value}</span>
+            </Fragment>
+          ))}
+          {index < attributes.length - 1 && ", "}
+        </Fragment>
+      ))}
     </p>
   ) : null;

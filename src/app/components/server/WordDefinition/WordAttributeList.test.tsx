@@ -77,3 +77,26 @@ it("renders an attribute with a value with an attribute", () => {
     ).container.firstChild
   ).toMatchSnapshot();
 });
+
+it("renders an attribute with a value with attributes", () => {
+  expect(
+    render(
+      <WordAttributeList
+        attributes={[
+          {
+            name: "foo",
+            values: [
+              {
+                attributes: [
+                  { name: "bar", values: [] },
+                  { name: "baz", values: [] },
+                ],
+                value: "blah",
+              },
+            ],
+          },
+        ]}
+      />
+    ).container.firstChild
+  ).toMatchSnapshot();
+});
