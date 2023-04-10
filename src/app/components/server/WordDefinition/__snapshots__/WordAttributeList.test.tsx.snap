@@ -44,7 +44,9 @@ exports[`renders an attribute with a value with an attribute 1`] = `
     class="_annotation_15abca"
   >
     (
-    bar
+    <i>
+      bar
+    </i>
     )
   </span>
    
@@ -52,6 +54,39 @@ exports[`renders an attribute with a value with an attribute 1`] = `
     class="_value_15abca"
   >
     baz
+  </span>
+</p>
+`;
+
+exports[`renders an attribute with a value with attributes 1`] = `
+<p
+  class="_container_15abca"
+>
+  <i
+    class="_name_15abca"
+  >
+    foo
+  </i>
+   
+  <span
+    class="_annotation_15abca"
+  >
+    (
+    <i>
+      bar
+    </i>
+    , 
+    <i>
+      baz
+    </i>
+    , 
+    )
+  </span>
+   
+  <span
+    class="_value_15abca"
+  >
+    blah
   </span>
 </p>
 `;
