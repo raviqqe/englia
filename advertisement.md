@@ -2,7 +2,7 @@
 
 ## Headlines
 
-- The Snappy English Dictionary
+- Snappy Word Search
 - Dictionary Accessible Anywhere
 - Expand Your Vocabulary
 
