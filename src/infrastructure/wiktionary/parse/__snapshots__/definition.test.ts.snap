@@ -1457,8 +1457,13 @@ exports[`parses a page of function 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [],
-              "description": "English Wikipedia has an article on: Function (mathematics) Wikipedia (mathematics) A relation in which each element of the domain is associated with exactly one element of the codomain.",
+              "attributes": [
+                {
+                  "name": "mathematics",
+                  "value": null,
+                },
+              ],
+              "description": "A relation in which each element of the domain is associated with exactly one element of the codomain.",
               "examples": [],
               "subDefinitions": [],
             },

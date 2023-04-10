@@ -385,7 +385,11 @@ const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
 
-const blank = () => text("");
+const blank = (): Parser<ChildNode, unknown> =>
+  choice(
+    text(""),
+    token((node: ChildNode) => hasTag(node, "div"))
+  );
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>
   token((node: ChildNode) => domutils.textContent(node).trim() === text);
