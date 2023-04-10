@@ -30,6 +30,24 @@ exports[`renders an attribute with a value 1`] = `
 </p>
 `;
 
+exports[`renders an attribute with a value with an attribute 1`] = `
+<p
+  class="_container_15abca"
+>
+  <i
+    class="_attributeName_15abca"
+  >
+    foo
+  </i>
+   
+  <span
+    class="_attributeValue_15abca"
+  >
+    baz
+  </span>
+</p>
+`;
+
 exports[`renders an attribute with values 1`] = `
 <p
   class="_container_15abca"
