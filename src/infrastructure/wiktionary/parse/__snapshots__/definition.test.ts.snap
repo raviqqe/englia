@@ -298,7 +298,9 @@ exports[`parses a page of billy 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "billies",
+              "values": [
+                "billies",
+              ],
             },
           ],
           "definitions": [
@@ -329,7 +331,7 @@ exports[`parses a page of billy 1`] = `
               "attributes": [
                 {
                   "name": "Tyneside",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A good friend.",
@@ -342,7 +344,7 @@ exports[`parses a page of billy 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A condom.",
@@ -362,15 +364,15 @@ exports[`parses a page of billy 1`] = `
               "attributes": [
                 {
                   "name": "UK",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A silk handkerchief.",
@@ -392,7 +394,9 @@ exports[`parses a page of billy 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "billies",
+              "values": [
+                "billies",
+              ],
             },
           ],
           "definitions": [
@@ -400,11 +404,11 @@ exports[`parses a page of billy 1`] = `
               "attributes": [
                 {
                   "name": "Australia",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "New Zealand",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A tin with a swing handle used to boil tea over an open fire; a billycan; a billypot.",
@@ -420,11 +424,11 @@ exports[`parses a page of billy 1`] = `
               "attributes": [
                 {
                   "name": "Australia",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A bong for smoking marijuana.",
@@ -567,11 +571,13 @@ exports[`parses a page of difference 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "differences",
+              "values": [
+                "differences",
+              ],
             },
           ],
           "definitions": [
@@ -579,7 +585,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The quality of being different.",
@@ -590,7 +596,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A characteristic of something that makes it different from something else.",
@@ -603,7 +609,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A disagreement or argument.",
@@ -617,11 +623,11 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Significant change in or effect on a situation or state.",
@@ -635,7 +641,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The result of a subtraction; sometimes the absolute value of this result.",
@@ -646,7 +652,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Choice; preference.",
@@ -659,7 +665,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "heraldry",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An addition to a coat of arms to distinguish two people's bearings which would otherwise be the same. See augmentation and cadency.",
@@ -670,7 +676,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "logic",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The quality or attribute which is added to those of the genus to constitute a species; a differentia.",
@@ -681,7 +687,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "logic circuits",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A Boolean operation which is true when the two input variables are different but is otherwise false; the XOR operation ( A B ¯ + A ¯ B ).",
@@ -692,7 +698,7 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "relational algebra",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The set of elements that are in one set but not another ( A B ¯ ).",
@@ -706,15 +712,21 @@ exports[`parses a page of difference 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "differences",
+              "values": [
+                "differences",
+              ],
             },
             {
               "name": "present participle",
-              "value": "differencing",
+              "values": [
+                "differencing",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "differenced",
+              "values": [
+                "differenced",
+              ],
             },
           ],
           "definitions": [
@@ -722,11 +734,11 @@ exports[`parses a page of difference 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To distinguish or differentiate.",
@@ -1446,7 +1458,9 @@ exports[`parses a page of function 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "functions",
+              "values": [
+                "functions",
+              ],
             },
           ],
           "definitions": [
@@ -1488,7 +1502,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "mathematics",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A relation in which each element of the domain is associated with exactly one element of the codomain.",
@@ -1499,7 +1513,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "computing",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A routine that receives zero or more arguments and may return a result.",
@@ -1510,7 +1524,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "biology",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The physiological activity of an organ or body part.",
@@ -1521,7 +1535,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "chemistry",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The characteristic behavior of a chemical compound.",
@@ -1532,7 +1546,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "anthropology",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The role of a social practice in the continued existence of the group.",
@@ -1543,7 +1557,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A party.",
@@ -1557,15 +1571,21 @@ exports[`parses a page of function 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "functions",
+              "values": [
+                "functions",
+              ],
             },
             {
               "name": "present participle",
-              "value": "functioning",
+              "values": [
+                "functioning",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "functioned",
+              "values": [
+                "functioned",
+              ],
             },
           ],
           "definitions": [
@@ -1573,7 +1593,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To have a function.",
@@ -1584,7 +1604,7 @@ exports[`parses a page of function 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To carry out a function; to be in action.",
