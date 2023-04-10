@@ -1,6 +1,6 @@
 "use client";
 
-import { SubscribeButton as Button } from "@/app/components";
+import { SubscribeButton as Button } from "@/app/components/client";
 import { useSettings } from "@/app/hooks";
 import { purchaseController } from "@/main/client";
 
