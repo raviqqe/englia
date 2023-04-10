@@ -1,4 +1,3 @@
-import * as cssSelect from "css-select";
 import {
   type Input,
   iterableInput,
@@ -9,6 +8,7 @@ import {
   prefix,
   token,
 } from "@raviqqe/parsdown";
+import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType } from "htmlparser2";
