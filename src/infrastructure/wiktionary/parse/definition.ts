@@ -225,9 +225,12 @@ const pronunciationParagraph = (): Parser<ChildNode, string | null> =>
   );
 
 const findIpaPronunciation = (node: ChildNode): string | null => {
-  const element = cssSelect.selectOne('span[class="IPA"]', node);
-
-  return element ? domutils.textContent(element) : null;
+  return (
+    cssSelect
+      .selectAll('span[class="IPA"]', node)
+      .map(domutils.textContent)
+      .find((text) => text.startsWith("/") && text.endsWith("/")) ?? null
+  );
 };
 
 const pronunciationHead = () =>
