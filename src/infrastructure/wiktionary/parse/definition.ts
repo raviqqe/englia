@@ -38,6 +38,7 @@ import {
   type PartOfSpeechDefinition,
   type WordDefinition,
   normalizeText,
+  type AttributeValue,
 } from "@/domain";
 
 interface Language {
@@ -153,7 +154,7 @@ export const word = (): Parser<
                 // spell-checker: disable-next-line
                 (hasTag(element, "span") && hasClass(element, "infl-inline"))
             ),
-            option(wordAttributes())
+            option(skipTo(wordAttributes()))
           )
         )
       )
@@ -166,7 +167,7 @@ export const word = (): Parser<
 
 export const wordAttributes = (): Parser<ChildNode, Attribute[]> =>
   surrounded(
-    skipTo(leftParenthesis()),
+    leftParenthesis(),
     separatedBy(wordAttribute(), comma()),
     rightParenthesis()
   );
@@ -175,32 +176,52 @@ export const wordAttribute = (): Parser<ChildNode, Attribute> =>
   map(
     sequence(
       wordAttributeName(),
-      many(
-        choice(
-          parentheses(),
-          not<ChildNode>(choice(leftParenthesis(), rightParenthesis(), comma()))
-        )
-      )
+      separatedBy(wordAttributeValue(), prefix(many(blank()), text("or")))
     ),
-    ([name, values]) => {
-      const value = normalizeText(
-        normalizeText(values.map(domutils.textContent).join("")).replace(
-          /[(),]*$/,
-          ""
-        )
-      );
-
-      return {
-        name,
-        values: value ? [{ attributes: [], value }] : [],
-      };
-    }
+    ([name, values]) => ({ name, values })
   );
 
 const wordAttributeName = (): Parser<ChildNode, string> =>
   map(
     token((node: ChildNode) => hasTag(node, "i")),
     (name) => normalizeText(domutils.textContent(name))
+  );
+
+const wordAttributeValue = (): Parser<ChildNode, AttributeValue> =>
+  map(
+    prefix(
+      many(blank()),
+      sequence(
+        option(wordAttributeAttributes()),
+        prefix(
+          many(blank()),
+          token((node: ChildNode) => hasTag(node, "b"))
+        )
+      )
+    ),
+    ([attributes, value]) => ({
+      attributes: attributes ?? [],
+      value: normalizeText(domutils.textContent(value)),
+    })
+  );
+
+export const wordAttributeAttributes = (): Parser<ChildNode, Attribute[]> =>
+  prefix(
+    many(blank()),
+    surrounded(
+      leftParenthesis(),
+      map(many(not(rightParenthesis())), (nodes) =>
+        nodes
+          .map(domutils.textContent)
+          .join("")
+          .split(",")
+          .map((name) => ({
+            name: normalizeText(name),
+            values: [],
+          }))
+      ),
+      rightParenthesis()
+    )
   );
 
 const pronunciation = (): Parser<ChildNode, string | null> =>

@@ -12,6 +12,7 @@ import {
   parseDefinition,
   partOfSpeech,
   word,
+  wordAttributeAttributes,
 } from "./definition";
 import { nodeInput } from "./utilities";
 
@@ -289,19 +290,18 @@ describe(wordAttributes.name, () => {
       { name: "baz", values: [{ attributes: [], value: "blah" }] },
     ]);
   });
-
-  it("skips garbage", () => {
-    expect(
-      wordAttributes()(
-        createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)")
-      )
-    ).toEqual([{ name: "foo", values: [{ attributes: [], value: "bar" }] }]);
-  });
 });
 
 describe(wordAttribute.name, () => {
   it("parses an attribute", () => {
-    expect(wordAttribute()(createInput("<i>name</i>foo"))).toEqual({
+    expect(wordAttribute()(createInput("<i>name</i><b>foo</b>"))).toEqual({
+      name: "name",
+      values: [{ attributes: [], value: "foo" }],
+    });
+  });
+
+  it("parses an attribute with a space", () => {
+    expect(wordAttribute()(createInput("<i>name</i> <b>foo</b>"))).toEqual({
       name: "name",
       values: [{ attributes: [], value: "foo" }],
     });
@@ -310,21 +310,29 @@ describe(wordAttribute.name, () => {
   it("parses an attribute with an annotation", () => {
     expect(
       wordAttribute()(
-        createInput("<i>name</i> <span>(</span>bar<span>)</span> foo")
+        createInput("<i>name</i> <span>(</span>bar<span>)</span> <b>foo</b>")
       )
     ).toEqual({
       name: "name",
-      values: [{ attributes: [], value: "(bar) foo" }],
+      values: [{ attributes: [{ name: "bar", values: [] }], value: "foo" }],
     });
   });
 
   it("fails to parse an attribute with an incomplete annotation", () => {
     expect(
-      wordAttribute()(createInput("<i>name</i> bar<span>)</span> foo"))
+      wordAttribute()(createInput("<i>name</i> <b>bar</b><span>)</span> foo"))
     ).toEqual({
       name: "name",
       values: [{ attributes: [], value: "bar" }],
     });
+  });
+});
+
+describe(wordAttributeAttributes.name, () => {
+  it("parses an attribute", () => {
+    expect(
+      wordAttributeAttributes()(createInput("<span>(</span>foo<span>)</span>"))
+    ).toEqual([{ name: "foo", values: [] }]);
   });
 });
 

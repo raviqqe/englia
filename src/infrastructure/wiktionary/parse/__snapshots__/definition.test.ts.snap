@@ -1724,7 +1724,16 @@ exports[`parses a page of go 1`] = `
               "values": [
                 {
                   "attributes": [],
-                  "value": "went or (archaic) yode",
+                  "value": "went",
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "archaic",
+                      "values": [],
+                    },
+                  ],
+                  "value": "yode",
                 },
               ],
             },
@@ -2993,7 +3002,11 @@ exports[`parses a page of intense 1`] = `
               "values": [
                 {
                   "attributes": [],
-                  "value": "intenser or more intense",
+                  "value": "intenser",
+                },
+                {
+                  "attributes": [],
+                  "value": "more intense",
                 },
               ],
             },
@@ -3002,7 +3015,11 @@ exports[`parses a page of intense 1`] = `
               "values": [
                 {
                   "attributes": [],
-                  "value": "intensest or most intense",
+                  "value": "intensest",
+                },
+                {
+                  "attributes": [],
+                  "value": "most intense",
                 },
               ],
             },
@@ -3382,7 +3399,20 @@ exports[`parses a page of read 1`] = `
               "values": [
                 {
                   "attributes": [],
-                  "value": "read or (archaic, dialectal) readen",
+                  "value": "read",
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "archaic",
+                      "values": [],
+                    },
+                    {
+                      "name": "dialectal",
+                      "values": [],
+                    },
+                  ],
+                  "value": "readen",
                 },
               ],
             },
