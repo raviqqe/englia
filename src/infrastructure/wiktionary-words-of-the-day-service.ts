@@ -1,4 +1,4 @@
-import { got } from "got";
+import ky from "ky-universal";
 import { parseWordsOfTheDay } from "./wiktionary/parse/word-of-the-day";
 import { type WordsOfTheDayService } from "./words-of-the-day-service";
 
@@ -7,6 +7,6 @@ const url =
 
 export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
   public async fetch(): Promise<string[]> {
-    return parseWordsOfTheDay((await got.get(url)).body);
+    return parseWordsOfTheDay(await (await ky.get(url)).text());
   }
 }
