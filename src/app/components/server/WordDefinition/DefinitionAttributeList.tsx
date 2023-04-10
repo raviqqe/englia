@@ -15,7 +15,7 @@ export const DefinitionAttributeList = ({
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>
           {attribute.name}
-          {attribute.values.length && ": " + attribute.values.join(", ")}
+          {!!attribute.values.length && ": " + attribute.values.join(", ")}
           {index < attributes.length - 1 && ", "}
         </Fragment>
       ))}

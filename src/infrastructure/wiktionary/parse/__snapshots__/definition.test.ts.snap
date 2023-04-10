@@ -34,7 +34,9 @@ exports[`parses a page of apple 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "apples",
+              "values": [
+                "apples",
+              ],
             },
           ],
           "definitions": [
@@ -82,15 +84,15 @@ exports[`parses a page of apple 1`] = `
                   "attributes": [
                     {
                       "name": "baseball",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "slang",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "obsolete",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "The ball in baseball.",
@@ -101,7 +103,7 @@ exports[`parses a page of apple 1`] = `
                   "attributes": [
                     {
                       "name": "informal",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "When smiling, the round, fleshy part of the cheeks between the eyes and the corners of the mouth.",
@@ -126,7 +128,7 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "Christianity",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
@@ -158,11 +160,11 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "in the plural",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "Cockney rhyming slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Short for apples and pears, slang for stairs.",
@@ -173,11 +175,11 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "derogatory",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "ethnic slur",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A Native American or red-skinned person who acts and/or thinks like a white (Caucasian) person.",
@@ -191,11 +193,11 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "ice hockey",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An assist.",
@@ -206,7 +208,7 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A CB radio enthusiast.",
@@ -222,15 +224,21 @@ exports[`parses a page of apple 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "apples",
+              "values": [
+                "apples",
+              ],
             },
             {
               "name": "present participle",
-              "value": "appling",
+              "values": [
+                "appling",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "appled",
+              "values": [
+                "appled",
+              ],
             },
           ],
           "definitions": [
@@ -238,11 +246,11 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To make or become apple-like.",
@@ -258,7 +266,7 @@ exports[`parses a page of apple 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To form buds, bulbs, or fruit.",
@@ -290,11 +298,13 @@ exports[`parses a page of conjunction 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "conjunctions",
+              "values": [
+                "conjunctions",
+              ],
             },
           ],
           "definitions": [
@@ -311,7 +321,7 @@ exports[`parses a page of conjunction 1`] = `
               "attributes": [
                 {
                   "name": "grammar",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A word used to join other words or phrases together into sentences. The specific conjunction used shows how the two joined parts are related.",
@@ -332,7 +342,7 @@ exports[`parses a page of conjunction 1`] = `
               "attributes": [
                 {
                   "name": "astronomy",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The alignment of two bodies in the solar system such that they have the same longitude when seen from Earth.",
@@ -345,7 +355,7 @@ exports[`parses a page of conjunction 1`] = `
               "attributes": [
                 {
                   "name": "astrology",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An aspect in which planets are in close proximity to one another.",
@@ -356,7 +366,7 @@ exports[`parses a page of conjunction 1`] = `
               "attributes": [
                 {
                   "name": "logic",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The proposition resulting from the combination of two or more propositions using the ∧ ( ∧ {\\\\displaystyle \\\\land } ) operator.",
@@ -375,7 +385,7 @@ exports[`parses a page of conjunction 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Sexual intercourse.",
@@ -404,11 +414,13 @@ exports[`parses a page of email 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "emails",
+              "values": [
+                "emails",
+              ],
             },
           ],
           "definitions": [
@@ -416,7 +428,7 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A system for transferring messages from one computer to another, usually through a network.",
@@ -427,7 +439,7 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A quantity of messages sent through an email system.",
@@ -438,7 +450,7 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A message sent through an email system.",
@@ -449,11 +461,11 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "informal",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An email address.",
@@ -467,15 +479,21 @@ exports[`parses a page of email 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "emails",
+              "values": [
+                "emails",
+              ],
             },
             {
               "name": "present participle",
-              "value": "emailing",
+              "values": [
+                "emailing",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "emailed",
+              "values": [
+                "emailed",
+              ],
             },
           ],
           "definitions": [
@@ -483,7 +501,7 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To send an email or emails to.",
@@ -494,11 +512,11 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "ditransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To send (something) through email.",
@@ -509,7 +527,7 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To send, or compose and send, an email or emails.",
@@ -529,7 +547,9 @@ exports[`parses a page of email 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "emails",
+              "values": [
+                "emails",
+              ],
             },
           ],
           "definitions": [
@@ -537,11 +557,11 @@ exports[`parses a page of email 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "rare",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Enamel (“an opaque, glossy coating”).",
@@ -572,11 +592,13 @@ exports[`parses a page of fire 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "fires",
+              "values": [
+                "fires",
+              ],
             },
           ],
           "definitions": [
@@ -584,7 +606,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering.",
@@ -595,7 +617,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire).",
@@ -608,7 +630,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The occurrence, often accidental, of fire in a certain place, causing damage and danger.",
@@ -621,15 +643,15 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "alchemy",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "philosophy",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy.",
@@ -640,11 +662,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "Britain",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A heater or stove used in place of a real fire (such as an electric fire).",
@@ -655,7 +677,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The elements necessary to start a fire.",
@@ -666,7 +688,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The bullets or other projectiles fired from a gun or other ranged weapon.",
@@ -677,7 +699,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "countable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
@@ -688,7 +710,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "astronautics",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An instance of firing one or more rocket engines.",
@@ -745,15 +767,21 @@ exports[`parses a page of fire 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "fires",
+              "values": [
+                "fires",
+              ],
             },
             {
               "name": "present participle",
-              "value": "firing",
+              "values": [
+                "firing",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "fired",
+              "values": [
+                "fired",
+              ],
             },
           ],
           "definitions": [
@@ -761,7 +789,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To set (something, often a building) on fire.",
@@ -776,7 +804,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To heat as with fire, but without setting on fire, as ceramic, metal objects, etc.",
@@ -789,7 +817,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To drive away by setting a fire.",
@@ -802,7 +830,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
@@ -815,11 +843,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "by extension",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To terminate a contract with a client; to drop a client.",
@@ -833,7 +861,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To shoot (a gun, rocket/missile, or analogous device).",
@@ -844,7 +872,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To shoot a gun, cannon, or similar weapon.",
@@ -855,7 +883,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "astronautics",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To operate a rocket engine to produce thrust.",
@@ -866,11 +894,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "mining",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To set off an explosive in a mine.",
@@ -883,11 +911,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "sports",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To shoot; to attempt to score a goal.",
@@ -900,11 +928,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "physiology",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To cause an action potential in a cell.",
@@ -915,7 +943,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To forcibly direct (something).",
@@ -926,15 +954,15 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "computer sciences, software engineering",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To initiate an event (by means of an event handler).",
@@ -945,7 +973,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To inflame; to irritate, as the passions.",
@@ -956,11 +984,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "dated",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be irritated or inflamed with passion.",
@@ -988,7 +1016,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To light up as if by fire; to illuminate.",
@@ -1001,11 +1029,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "farriery",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To cauterize.",
@@ -1016,11 +1044,11 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "dated",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To catch fire; to be kindled.",
@@ -1040,7 +1068,7 @@ exports[`parses a page of fire 1`] = `
           "attributes": [
             {
               "name": "not comparable",
-              "value": null,
+              "values": [],
             },
           ],
           "definitions": [
@@ -1048,7 +1076,7 @@ exports[`parses a page of fire 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Amazing; excellent.",
@@ -1075,19 +1103,27 @@ exports[`parses a page of go 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "goes",
+              "values": [
+                "goes",
+              ],
             },
             {
               "name": "present participle",
-              "value": "going",
+              "values": [
+                "going",
+              ],
             },
             {
               "name": "simple past",
-              "value": "went or (archaic) yode",
+              "values": [
+                "went or (archaic) yode",
+              ],
             },
             {
               "name": "past participle",
-              "value": "gone",
+              "values": [
+                "gone",
+              ],
             },
           ],
           "definitions": [
@@ -1100,7 +1136,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To move through space (especially to or through a place). (May be used of tangible things like people or cars, or intangible things like moods or information.)",
@@ -1116,7 +1152,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To move or travel through time (either literally—in a fictional or hypothetical situation in which time travel is possible—or in one's mind or knowledge of the historical record). (See also go back.)",
@@ -1130,7 +1166,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To navigate (to a file or folder on a computer, a site on the internet, a memory, etc).",
@@ -1153,7 +1189,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To move or travel in order to do something, or to do something while moving.",
@@ -1164,7 +1200,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To leave; to move away.",
@@ -1177,11 +1213,11 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "obsolete",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To walk; to travel on one's feet.",
@@ -1198,11 +1234,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "chiefly of a machine",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To work or function (properly); to move or perform (as required).",
@@ -1216,7 +1252,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To start; to begin (an action or process).",
@@ -1229,7 +1265,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To take a turn, especially in a game.",
@@ -1240,7 +1276,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To attend.",
@@ -1256,7 +1292,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To proceed (often in a specified manner, indicating the perceived quality of an event or state).",
@@ -1272,15 +1308,15 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "colloquial",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "with another verb, sometimes linked by and",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To proceed (especially to do something foolish).",
@@ -1318,7 +1354,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To extend (from one point in time or space to another).",
@@ -1332,7 +1368,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To lead (to a place); to give access to.",
@@ -1345,7 +1381,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "copulative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To become. (The adjective that follows usually describes a negative state.)",
@@ -1367,11 +1403,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "copulative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To continuously or habitually be in a state.",
@@ -1382,7 +1418,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "copulative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To come to (a certain condition or state).",
@@ -1393,7 +1429,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To change (from one value to another) in the meaning of wend.",
@@ -1412,7 +1448,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To tend (toward a result).",
@@ -1437,11 +1473,11 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "of time",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To elapse, to pass; to slip away. (Compare go by.)",
@@ -1455,7 +1491,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To end or disappear. (Compare go away.)",
@@ -1466,7 +1502,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be spent or used up.",
@@ -1481,7 +1517,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To die.",
@@ -1495,11 +1531,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "cricket",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be lost or out:",
@@ -1509,15 +1545,15 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "cricket",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "of a wicket",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be lost.",
@@ -1528,15 +1564,15 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "cricket",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "of a batsman",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be out.",
@@ -1554,7 +1590,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To collapse or give way, to break apart.",
@@ -1569,7 +1605,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To break down or decay.",
@@ -1582,7 +1618,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be sold.",
@@ -1593,7 +1629,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be discarded or disposed of.",
@@ -1604,7 +1640,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be given, especially to be assigned or allotted.",
@@ -1617,11 +1653,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To survive or get by; to last or persist for a stated length of time.",
@@ -1636,11 +1672,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "sports",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To have a certain record.",
@@ -1656,7 +1692,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To have (final) authority; to be authoritative.",
@@ -1667,7 +1703,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be accepted.",
@@ -1680,7 +1716,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be valid.",
@@ -1700,11 +1736,11 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "transitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "slang",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To say (something, aloud or to oneself). (Often used in present tense.)",
@@ -1715,7 +1751,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "transitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To make the (specified) sound.",
@@ -1726,7 +1762,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To sound; to make a noise.",
@@ -1747,7 +1783,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To resort (to).",
@@ -1772,7 +1808,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To make an effort, to subject oneself (to something).",
@@ -1783,7 +1819,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To work (through or over), especially mentally.",
@@ -1801,11 +1837,11 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "often followed by a preposition",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To fit.",
@@ -1816,7 +1852,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To be compatible, especially of colors or food and drink.",
@@ -1827,7 +1863,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To belong (somewhere).",
@@ -1840,7 +1876,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To date.",
@@ -1851,7 +1887,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To (begin to) date or have sex with (a particular race).",
@@ -1876,7 +1912,7 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "intransitive",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To fight or attack.",
@@ -1889,19 +1925,19 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "transitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "obsolete",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "US",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "slang",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To fight.",
@@ -1914,11 +1950,11 @@ exports[`parses a page of go 1`] = `
                   "attributes": [
                     {
                       "name": "transitive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "Australian slang",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To attack.",
@@ -1944,7 +1980,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To take (a particular part or share); to participate in to the extent of.",
@@ -1957,7 +1993,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To yield or weigh.",
@@ -1970,11 +2006,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To offer, bid or bet an amount; to pay.",
@@ -1985,11 +2021,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "colloquial",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To enjoy. (Compare go for.)",
@@ -2000,11 +2036,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "colloquial",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To urinate or defecate.",
@@ -2017,7 +2053,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "imperative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Expressing encouragement or approval.",
@@ -2031,11 +2067,13 @@ exports[`parses a page of go 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "goes",
+              "values": [
+                "goes",
+              ],
             },
           ],
           "definitions": [
@@ -2043,7 +2081,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "uncommon",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The act of going.",
@@ -2088,11 +2126,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "dated",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A circumstance or occurrence; an incident, often unexpected.",
@@ -2109,7 +2147,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "dated",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The fashion or mode.",
@@ -2122,7 +2160,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "dated",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Noisy merriment.",
@@ -2135,11 +2173,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "archaic",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A glass of spirits; a quantity of spirits.",
@@ -2153,7 +2191,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "uncountable",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Power of going or doing; energy; vitality; perseverance.",
@@ -2164,7 +2202,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "cribbage",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The situation where a player cannot play a card which will not carry the aggregate count above thirty-one.",
@@ -2183,11 +2221,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "British slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A dandy; a fashionable person.",
@@ -2204,7 +2242,7 @@ exports[`parses a page of go 1`] = `
           "attributes": [
             {
               "name": "not comparable",
-              "value": null,
+              "values": [],
             },
           ],
           "definitions": [
@@ -2212,11 +2250,11 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "postpositive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "chiefly military and space flight",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Working correctly and ready to commence operation; approved and able to be put into action.",
@@ -2241,7 +2279,7 @@ exports[`parses a page of go 1`] = `
           "attributes": [
             {
               "name": "uncountable",
-              "value": null,
+              "values": [],
             },
           ],
           "definitions": [
@@ -2249,7 +2287,7 @@ exports[`parses a page of go 1`] = `
               "attributes": [
                 {
                   "name": "board games",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A strategic board game, originally from China, in which two players (black and white) attempt to control the largest area of the board with their counters.",
@@ -2288,11 +2326,13 @@ exports[`parses a page of hiking 1`] = `
           "attributes": [
             {
               "name": "usually uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "hikings",
+              "values": [
+                "hikings",
+              ],
             },
           ],
           "definitions": [
@@ -2332,15 +2372,21 @@ exports[`parses a page of possess 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "possesses",
+              "values": [
+                "possesses",
+              ],
             },
             {
               "name": "present participle",
-              "value": "possessing",
+              "values": [
+                "possessing",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "possessed",
+              "values": [
+                "possessed",
+              ],
             },
           ],
           "definitions": [
@@ -2348,7 +2394,7 @@ exports[`parses a page of possess 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "",
@@ -2392,11 +2438,11 @@ exports[`parses a page of possess 1`] = `
                   "attributes": [
                     {
                       "name": "also reflexive",
-                      "value": null,
+                      "values": [],
                     },
                     {
                       "name": "chiefly literary and poetic",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "Of a person: to control or dominate (oneself or someone, or one's own or someone's heart, mind, etc.).",
@@ -2422,7 +2468,7 @@ exports[`parses a page of possess 1`] = `
                   "attributes": [
                     {
                       "name": "archaic",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "",
@@ -2455,7 +2501,7 @@ exports[`parses a page of possess 1`] = `
                       "attributes": [
                         {
                           "name": "also literary",
-                          "value": null,
+                          "values": [],
                         },
                       ],
                       "description": "To obtain or seize (something); to gain, to win.",
@@ -2469,7 +2515,7 @@ exports[`parses a page of possess 1`] = `
                       "attributes": [
                         {
                           "name": "also reflexive",
-                          "value": null,
+                          "values": [],
                         },
                       ],
                       "description": "Chiefly followed by of or with: to vest ownership of something in (oneself or someone); to bestow upon, to endow.",
@@ -2489,7 +2535,7 @@ exports[`parses a page of possess 1`] = `
                   "attributes": [
                     {
                       "name": "law",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "To have control or possession of, but not to own (a chattel or an interest in land).",
@@ -2500,7 +2546,7 @@ exports[`parses a page of possess 1`] = `
                   "attributes": [
                     {
                       "name": "obsolete",
-                      "value": null,
+                      "values": [],
                     },
                   ],
                   "description": "",
@@ -2551,7 +2597,7 @@ exports[`parses a page of possess 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "",
@@ -2593,19 +2639,27 @@ exports[`parses a page of read 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "reads",
+              "values": [
+                "reads",
+              ],
             },
             {
               "name": "present participle",
-              "value": "reading",
+              "values": [
+                "reading",
+              ],
             },
             {
               "name": "simple past",
-              "value": "read",
+              "values": [
+                "read",
+              ],
             },
             {
               "name": "past participle",
-              "value": "read or (archaic, dialectal) readen",
+              "values": [
+                "read or (archaic, dialectal) readen",
+              ],
             },
           ],
           "definitions": [
@@ -2613,7 +2667,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive or intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To look at and interpret letters or other information that is written.",
@@ -2628,7 +2682,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive or intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To speak aloud words or other information that is written. (often construed with a to phrase or an indirect object)",
@@ -2642,7 +2696,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To read work(s) written by (a named author).",
@@ -2653,7 +2707,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To interpret, or infer a meaning, significance, thought, intention, etc., from.",
@@ -2670,7 +2724,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "ergative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Of text, etc., to be interpreted or read in a particular way.",
@@ -2681,7 +2735,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
@@ -2694,11 +2748,11 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "informal",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "usually ironic",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Used after a euphemism to introduce the intended, more blunt meaning of a term.",
@@ -2711,11 +2765,11 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "telecommunications",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be able to hear what another person is saying over a radio connection.",
@@ -2728,11 +2782,11 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "rail transport",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To observe and comprehend (a displayed signal).",
@@ -2743,15 +2797,15 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "Commonwealth",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "except Scotland",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To make a special study of, as by perusing textbooks.",
@@ -2764,11 +2818,11 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "computing",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To fetch data from (a storage medium, etc.).",
@@ -2779,11 +2833,11 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "LGBT",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To recognise (someone) as being transgender.",
@@ -2794,7 +2848,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "at first especially in the black LGBT community",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
@@ -2809,7 +2863,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "go",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To imagine sequences of potential moves and responses without actually placing stones.",
@@ -2820,7 +2874,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To think, believe; to consider (that).",
@@ -2833,7 +2887,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To advise; to counsel. See rede.",
@@ -2847,7 +2901,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To tell; to declare; to recite.",
@@ -2863,7 +2917,9 @@ exports[`parses a page of read 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "reads",
+              "values": [
+                "reads",
+              ],
             },
           ],
           "definitions": [
@@ -2881,7 +2937,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "in combination",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Something to be read; a written work.",
@@ -2898,7 +2954,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "at first especially in the black LGBT community",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "An instance of reading (“calling attention to someone's flaws; a taunt or insult”).",
@@ -2913,7 +2969,7 @@ exports[`parses a page of read 1`] = `
               "attributes": [
                 {
                   "name": "biochemistry",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
@@ -2971,15 +3027,19 @@ exports[`parses a page of rectangular 1`] = `
           "attributes": [
             {
               "name": "not generally comparable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "comparative",
-              "value": "more rectangular",
+              "values": [
+                "more rectangular",
+              ],
             },
             {
               "name": "superlative",
-              "value": "most rectangular",
+              "values": [
+                "most rectangular",
+              ],
             },
           ],
           "definitions": [
@@ -3015,7 +3075,9 @@ exports[`parses a page of savannah 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "savannahs",
+              "values": [
+                "savannahs",
+              ],
             },
           ],
           "definitions": [
@@ -3045,11 +3107,15 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "comparative",
-              "value": "sounder",
+              "values": [
+                "sounder",
+              ],
             },
             {
               "name": "superlative",
-              "value": "soundest",
+              "values": [
+                "soundest",
+              ],
             },
           ],
           "definitions": [
@@ -3074,11 +3140,11 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "mathematics",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "logic",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Having the property of soundness.",
@@ -3091,15 +3157,15 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "Britain",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "Ireland",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Good; acceptable; decent.",
@@ -3110,7 +3176,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "of sleep",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Quiet and deep.",
@@ -3136,11 +3202,15 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "comparative",
-              "value": "more sound",
+              "values": [
+                "more sound",
+              ],
             },
             {
               "name": "superlative",
-              "value": "most sound",
+              "values": [
+                "most sound",
+              ],
             },
           ],
           "definitions": [
@@ -3162,15 +3232,15 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "Britain",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "Ireland",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Yes; used to show agreement or understanding, generally without much enthusiasm.",
@@ -3190,11 +3260,13 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "countable and uncountable",
-              "value": null,
+              "values": [],
             },
             {
               "name": "plural",
-              "value": "sounds",
+              "values": [
+                "sounds",
+              ],
             },
           ],
           "definitions": [
@@ -3219,7 +3291,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "music",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A distinctive style and sonority of a particular musician, orchestra, &.",
@@ -3246,7 +3318,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "phonetics",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A segment as a part of spoken language, the smallest unit of spoken language, a speech sound.",
@@ -3260,15 +3332,21 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "sounds",
+              "values": [
+                "sounds",
+              ],
             },
             {
               "name": "present participle",
-              "value": "sounding",
+              "values": [
+                "sounding",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "sounded",
+              "values": [
+                "sounded",
+              ],
             },
           ],
           "definitions": [
@@ -3276,7 +3354,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To produce a sound.",
@@ -3287,7 +3365,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "copulative",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To convey an impression by one's sound.",
@@ -3300,7 +3378,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To be conveyed in sound; to be spread or published; to convey intelligence by sound.",
@@ -3313,11 +3391,11 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "obsolete",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To resound.",
@@ -3328,15 +3406,15 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "law",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "often with in",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To arise or to be recognizable as arising in or from a particular area of law, or as likely to result in a particular kind of legal remedy.",
@@ -3349,7 +3427,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To cause to produce a sound.",
@@ -3360,15 +3438,15 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "phonetics",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "of a vowel or consonant",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To pronounce.",
@@ -3388,7 +3466,9 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "sounds",
+              "values": [
+                "sounds",
+              ],
             },
           ],
           "definitions": [
@@ -3396,7 +3476,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "geography",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A long narrow inlet, or a strait between the mainland and an island; also, a strait connecting two seas, or connecting a sea or lake with the ocean.",
@@ -3424,15 +3504,21 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "sounds",
+              "values": [
+                "sounds",
+              ],
             },
             {
               "name": "present participle",
-              "value": "sounding",
+              "values": [
+                "sounding",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "sounded",
+              "values": [
+                "sounded",
+              ],
             },
           ],
           "definitions": [
@@ -3440,7 +3526,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Dive downwards, used of a whale.",
@@ -3469,7 +3555,7 @@ exports[`parses a page of sound 1`] = `
               "attributes": [
                 {
                   "name": "medicine",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To examine with the instrument called a sound or sonde, or by auscultation or percussion.",
@@ -3483,7 +3569,9 @@ exports[`parses a page of sound 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "sounds",
+              "values": [
+                "sounds",
+              ],
             },
           ],
           "definitions": [
@@ -3513,11 +3601,15 @@ exports[`parses a page of sovereign 1`] = `
           "attributes": [
             {
               "name": "comparative",
-              "value": "more sovereign",
+              "values": [
+                "more sovereign",
+              ],
             },
             {
               "name": "superlative",
-              "value": "most sovereign",
+              "values": [
+                "most sovereign",
+              ],
             },
           ],
           "definitions": [
@@ -3537,11 +3629,11 @@ exports[`parses a page of sovereign 1`] = `
               "attributes": [
                 {
                   "name": "now rare",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "pharmacology",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "Extremely potent or effective (of a medicine, remedy etc.).",
@@ -3584,7 +3676,9 @@ exports[`parses a page of sovereign 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "sovereigns",
+              "values": [
+                "sovereigns",
+              ],
             },
           ],
           "definitions": [
@@ -3639,11 +3733,11 @@ exports[`parses a page of sovereign 1`] = `
               "attributes": [
                 {
                   "name": "UK",
-                  "value": null,
+                  "values": [],
                 },
                 {
                   "name": "slang",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "A large, garish ring; a sovereign ring.",
@@ -3660,15 +3754,21 @@ exports[`parses a page of sovereign 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "sovereigns",
+              "values": [
+                "sovereigns",
+              ],
             },
             {
               "name": "present participle",
-              "value": "sovereigning",
+              "values": [
+                "sovereigning",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "sovereigned",
+              "values": [
+                "sovereigned",
+              ],
             },
           ],
           "definitions": [
@@ -3676,7 +3776,7 @@ exports[`parses a page of sovereign 1`] = `
               "attributes": [
                 {
                   "name": "transitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To rule over as a sovereign.",
@@ -3715,7 +3815,9 @@ exports[`parses a page of suffocating 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "suffocatings",
+              "values": [
+                "suffocatings",
+              ],
             },
           ],
           "definitions": [
@@ -3747,7 +3849,9 @@ exports[`parses a page of synapse 1`] = `
           "attributes": [
             {
               "name": "plural",
-              "value": "synapses",
+              "values": [
+                "synapses",
+              ],
             },
           ],
           "definitions": [
@@ -3764,15 +3868,21 @@ exports[`parses a page of synapse 1`] = `
           "attributes": [
             {
               "name": "third-person singular simple present",
-              "value": "synapses",
+              "values": [
+                "synapses",
+              ],
             },
             {
               "name": "present participle",
-              "value": "synapsing",
+              "values": [
+                "synapsing",
+              ],
             },
             {
               "name": "simple past and past participle",
-              "value": "synapsed",
+              "values": [
+                "synapsed",
+              ],
             },
           ],
           "definitions": [
@@ -3780,7 +3890,7 @@ exports[`parses a page of synapse 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To form a synapse.",
@@ -3791,7 +3901,7 @@ exports[`parses a page of synapse 1`] = `
               "attributes": [
                 {
                   "name": "intransitive",
-                  "value": null,
+                  "values": [],
                 },
               ],
               "description": "To undergo synapsis.",

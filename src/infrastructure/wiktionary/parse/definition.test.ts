@@ -271,7 +271,7 @@ it("parses a word", () => {
 describe(wordAttributes.name, () => {
   it("parses an attribute", () => {
     expect(wordAttributes()(createInput("(<i>foo</i><b>bar</b>)"))).toEqual([
-      { name: "foo", value: "bar" },
+      { name: "foo", values: ["bar"] },
     ]);
   });
 
@@ -281,8 +281,8 @@ describe(wordAttributes.name, () => {
         createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)")
       )
     ).toEqual([
-      { name: "foo", value: "bar" },
-      { name: "baz", value: "blah" },
+      { name: "foo", values: ["bar"] },
+      { name: "baz", values: ["blah"] },
     ]);
   });
 
@@ -291,7 +291,7 @@ describe(wordAttributes.name, () => {
       wordAttributes()(
         createInput("<strong>apple</strong>(<i>foo</i><b>bar</b>)")
       )
-    ).toEqual([{ name: "foo", value: "bar" }]);
+    ).toEqual([{ name: "foo", values: ["bar"] }]);
   });
 });
 
@@ -299,7 +299,7 @@ describe(wordAttribute.name, () => {
   it("parses an attribute", () => {
     expect(wordAttribute()(createInput("<i>name</i>foo"))).toEqual({
       name: "name",
-      value: "foo",
+      values: ["foo"],
     });
   });
 
@@ -310,7 +310,7 @@ describe(wordAttribute.name, () => {
       )
     ).toEqual({
       name: "name",
-      value: "(bar) foo",
+      values: ["(bar) foo"],
     });
   });
 
@@ -319,7 +319,7 @@ describe(wordAttribute.name, () => {
       wordAttribute()(createInput("<i>name</i> bar<span>)</span> foo"))
     ).toEqual({
       name: "name",
-      value: "bar",
+      values: ["bar"],
     });
   });
 });
