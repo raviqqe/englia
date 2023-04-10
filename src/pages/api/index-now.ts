@@ -1,4 +1,4 @@
-import { got } from "got";
+import ky from "ky-universal";
 import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { frequentWordFetcher } from "@/main/server";
@@ -28,7 +28,7 @@ export default async (
   };
 
   await Promise.all(
-    domains.map((domain) => got.post(`https://${domain}/indexnow`, options))
+    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options))
   );
 
   response.status(204).end();
