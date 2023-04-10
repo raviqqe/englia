@@ -19,7 +19,7 @@ export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
                 <>
                   <span className={styles.annotation}>
                     (
-                    {attributes.map(({ name }) => (
+                    {attributes.map(({ name }, index) => (
                       <Fragment key={name}>
                         <i>{name}</i>
                         {index < attributes.length - 1 && ", "}

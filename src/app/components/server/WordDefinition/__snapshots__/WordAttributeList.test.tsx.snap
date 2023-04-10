@@ -79,7 +79,6 @@ exports[`renders an attribute with a value with attributes 1`] = `
     <i>
       baz
     </i>
-    , 
     )
   </span>
    
