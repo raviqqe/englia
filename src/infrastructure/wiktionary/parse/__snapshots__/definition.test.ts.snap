@@ -35,7 +35,10 @@ exports[`parses a page of apple 1`] = `
             {
               "name": "plural",
               "values": [
-                "apples",
+                {
+                  "attributes": [],
+                  "value": "apples",
+                },
               ],
             },
           ],
@@ -225,19 +228,28 @@ exports[`parses a page of apple 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "apples",
+                {
+                  "attributes": [],
+                  "value": "apples",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "appling",
+                {
+                  "attributes": [],
+                  "value": "appling",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "appled",
+                {
+                  "attributes": [],
+                  "value": "appled",
+                },
               ],
             },
           ],
@@ -299,7 +311,10 @@ exports[`parses a page of billy 1`] = `
             {
               "name": "plural",
               "values": [
-                "billies",
+                {
+                  "attributes": [],
+                  "value": "billies",
+                },
               ],
             },
           ],
@@ -395,7 +410,10 @@ exports[`parses a page of billy 1`] = `
             {
               "name": "plural",
               "values": [
-                "billies",
+                {
+                  "attributes": [],
+                  "value": "billies",
+                },
               ],
             },
           ],
@@ -460,7 +478,10 @@ exports[`parses a page of conjunction 1`] = `
             {
               "name": "plural",
               "values": [
-                "conjunctions",
+                {
+                  "attributes": [],
+                  "value": "conjunctions",
+                },
               ],
             },
           ],
@@ -576,7 +597,10 @@ exports[`parses a page of difference 1`] = `
             {
               "name": "plural",
               "values": [
-                "differences",
+                {
+                  "attributes": [],
+                  "value": "differences",
+                },
               ],
             },
           ],
@@ -713,19 +737,28 @@ exports[`parses a page of difference 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "differences",
+                {
+                  "attributes": [],
+                  "value": "differences",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "differencing",
+                {
+                  "attributes": [],
+                  "value": "differencing",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "differenced",
+                {
+                  "attributes": [],
+                  "value": "differenced",
+                },
               ],
             },
           ],
@@ -774,7 +807,10 @@ exports[`parses a page of email 1`] = `
             {
               "name": "plural",
               "values": [
-                "emails",
+                {
+                  "attributes": [],
+                  "value": "emails",
+                },
               ],
             },
           ],
@@ -835,19 +871,28 @@ exports[`parses a page of email 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "emails",
+                {
+                  "attributes": [],
+                  "value": "emails",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "emailing",
+                {
+                  "attributes": [],
+                  "value": "emailing",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "emailed",
+                {
+                  "attributes": [],
+                  "value": "emailed",
+                },
               ],
             },
           ],
@@ -903,7 +948,10 @@ exports[`parses a page of email 1`] = `
             {
               "name": "plural",
               "values": [
-                "emails",
+                {
+                  "attributes": [],
+                  "value": "emails",
+                },
               ],
             },
           ],
@@ -952,7 +1000,10 @@ exports[`parses a page of fire 1`] = `
             {
               "name": "plural",
               "values": [
-                "fires",
+                {
+                  "attributes": [],
+                  "value": "fires",
+                },
               ],
             },
           ],
@@ -1123,19 +1174,28 @@ exports[`parses a page of fire 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "fires",
+                {
+                  "attributes": [],
+                  "value": "fires",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "firing",
+                {
+                  "attributes": [],
+                  "value": "firing",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "fired",
+                {
+                  "attributes": [],
+                  "value": "fired",
+                },
               ],
             },
           ],
@@ -1459,7 +1519,10 @@ exports[`parses a page of function 1`] = `
             {
               "name": "plural",
               "values": [
-                "functions",
+                {
+                  "attributes": [],
+                  "value": "functions",
+                },
               ],
             },
           ],
@@ -1572,19 +1635,28 @@ exports[`parses a page of function 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "functions",
+                {
+                  "attributes": [],
+                  "value": "functions",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "functioning",
+                {
+                  "attributes": [],
+                  "value": "functioning",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "functioned",
+                {
+                  "attributes": [],
+                  "value": "functioned",
+                },
               ],
             },
           ],
@@ -1632,25 +1704,37 @@ exports[`parses a page of go 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "goes",
+                {
+                  "attributes": [],
+                  "value": "goes",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "going",
+                {
+                  "attributes": [],
+                  "value": "going",
+                },
               ],
             },
             {
               "name": "simple past",
               "values": [
-                "went or (archaic) yode",
+                {
+                  "attributes": [],
+                  "value": "went or (archaic) yode",
+                },
               ],
             },
             {
               "name": "past participle",
               "values": [
-                "gone",
+                {
+                  "attributes": [],
+                  "value": "gone",
+                },
               ],
             },
           ],
@@ -2600,7 +2684,10 @@ exports[`parses a page of go 1`] = `
             {
               "name": "plural",
               "values": [
-                "goes",
+                {
+                  "attributes": [],
+                  "value": "goes",
+                },
               ],
             },
           ],
@@ -2859,7 +2946,10 @@ exports[`parses a page of hiking 1`] = `
             {
               "name": "plural",
               "values": [
-                "hikings",
+                {
+                  "attributes": [],
+                  "value": "hikings",
+                },
               ],
             },
           ],
@@ -2901,13 +2991,19 @@ exports[`parses a page of intense 1`] = `
             {
               "name": "comparative",
               "values": [
-                "intenser or more intense",
+                {
+                  "attributes": [],
+                  "value": "intenser or more intense",
+                },
               ],
             },
             {
               "name": "superlative",
               "values": [
-                "intensest or most intense",
+                {
+                  "attributes": [],
+                  "value": "intensest or most intense",
+                },
               ],
             },
           ],
@@ -2981,19 +3077,28 @@ exports[`parses a page of possess 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "possesses",
+                {
+                  "attributes": [],
+                  "value": "possesses",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "possessing",
+                {
+                  "attributes": [],
+                  "value": "possessing",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "possessed",
+                {
+                  "attributes": [],
+                  "value": "possessed",
+                },
               ],
             },
           ],
@@ -3248,25 +3353,37 @@ exports[`parses a page of read 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "reads",
+                {
+                  "attributes": [],
+                  "value": "reads",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "reading",
+                {
+                  "attributes": [],
+                  "value": "reading",
+                },
               ],
             },
             {
               "name": "simple past",
               "values": [
-                "read",
+                {
+                  "attributes": [],
+                  "value": "read",
+                },
               ],
             },
             {
               "name": "past participle",
               "values": [
-                "read or (archaic, dialectal) readen",
+                {
+                  "attributes": [],
+                  "value": "read or (archaic, dialectal) readen",
+                },
               ],
             },
           ],
@@ -3526,7 +3643,10 @@ exports[`parses a page of read 1`] = `
             {
               "name": "plural",
               "values": [
-                "reads",
+                {
+                  "attributes": [],
+                  "value": "reads",
+                },
               ],
             },
           ],
@@ -3640,13 +3760,19 @@ exports[`parses a page of rectangular 1`] = `
             {
               "name": "comparative",
               "values": [
-                "more rectangular",
+                {
+                  "attributes": [],
+                  "value": "more rectangular",
+                },
               ],
             },
             {
               "name": "superlative",
               "values": [
-                "most rectangular",
+                {
+                  "attributes": [],
+                  "value": "most rectangular",
+                },
               ],
             },
           ],
@@ -3684,7 +3810,10 @@ exports[`parses a page of savannah 1`] = `
             {
               "name": "plural",
               "values": [
-                "savannahs",
+                {
+                  "attributes": [],
+                  "value": "savannahs",
+                },
               ],
             },
           ],
@@ -3716,13 +3845,19 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "comparative",
               "values": [
-                "sounder",
+                {
+                  "attributes": [],
+                  "value": "sounder",
+                },
               ],
             },
             {
               "name": "superlative",
               "values": [
-                "soundest",
+                {
+                  "attributes": [],
+                  "value": "soundest",
+                },
               ],
             },
           ],
@@ -3811,13 +3946,19 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "comparative",
               "values": [
-                "more sound",
+                {
+                  "attributes": [],
+                  "value": "more sound",
+                },
               ],
             },
             {
               "name": "superlative",
               "values": [
-                "most sound",
+                {
+                  "attributes": [],
+                  "value": "most sound",
+                },
               ],
             },
           ],
@@ -3873,7 +4014,10 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "plural",
               "values": [
-                "sounds",
+                {
+                  "attributes": [],
+                  "value": "sounds",
+                },
               ],
             },
           ],
@@ -3941,19 +4085,28 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "sounds",
+                {
+                  "attributes": [],
+                  "value": "sounds",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "sounding",
+                {
+                  "attributes": [],
+                  "value": "sounding",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "sounded",
+                {
+                  "attributes": [],
+                  "value": "sounded",
+                },
               ],
             },
           ],
@@ -4075,7 +4228,10 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "plural",
               "values": [
-                "sounds",
+                {
+                  "attributes": [],
+                  "value": "sounds",
+                },
               ],
             },
           ],
@@ -4113,19 +4269,28 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "sounds",
+                {
+                  "attributes": [],
+                  "value": "sounds",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "sounding",
+                {
+                  "attributes": [],
+                  "value": "sounding",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "sounded",
+                {
+                  "attributes": [],
+                  "value": "sounded",
+                },
               ],
             },
           ],
@@ -4178,7 +4343,10 @@ exports[`parses a page of sound 1`] = `
             {
               "name": "plural",
               "values": [
-                "sounds",
+                {
+                  "attributes": [],
+                  "value": "sounds",
+                },
               ],
             },
           ],
@@ -4210,13 +4378,19 @@ exports[`parses a page of sovereign 1`] = `
             {
               "name": "comparative",
               "values": [
-                "more sovereign",
+                {
+                  "attributes": [],
+                  "value": "more sovereign",
+                },
               ],
             },
             {
               "name": "superlative",
               "values": [
-                "most sovereign",
+                {
+                  "attributes": [],
+                  "value": "most sovereign",
+                },
               ],
             },
           ],
@@ -4285,7 +4459,10 @@ exports[`parses a page of sovereign 1`] = `
             {
               "name": "plural",
               "values": [
-                "sovereigns",
+                {
+                  "attributes": [],
+                  "value": "sovereigns",
+                },
               ],
             },
           ],
@@ -4363,19 +4540,28 @@ exports[`parses a page of sovereign 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "sovereigns",
+                {
+                  "attributes": [],
+                  "value": "sovereigns",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "sovereigning",
+                {
+                  "attributes": [],
+                  "value": "sovereigning",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "sovereigned",
+                {
+                  "attributes": [],
+                  "value": "sovereigned",
+                },
               ],
             },
           ],
@@ -4424,7 +4610,10 @@ exports[`parses a page of suffocating 1`] = `
             {
               "name": "plural",
               "values": [
-                "suffocatings",
+                {
+                  "attributes": [],
+                  "value": "suffocatings",
+                },
               ],
             },
           ],
@@ -4458,7 +4647,10 @@ exports[`parses a page of synapse 1`] = `
             {
               "name": "plural",
               "values": [
-                "synapses",
+                {
+                  "attributes": [],
+                  "value": "synapses",
+                },
               ],
             },
           ],
@@ -4477,19 +4669,28 @@ exports[`parses a page of synapse 1`] = `
             {
               "name": "third-person singular simple present",
               "values": [
-                "synapses",
+                {
+                  "attributes": [],
+                  "value": "synapses",
+                },
               ],
             },
             {
               "name": "present participle",
               "values": [
-                "synapsing",
+                {
+                  "attributes": [],
+                  "value": "synapsing",
+                },
               ],
             },
             {
               "name": "simple past and past participle",
               "values": [
-                "synapsed",
+                {
+                  "attributes": [],
+                  "value": "synapsed",
+                },
               ],
             },
           ],
