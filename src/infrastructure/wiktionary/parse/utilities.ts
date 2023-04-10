@@ -1,3 +1,4 @@
+import * as cssSelect from "css-select";
 import {
   type Input,
   iterableInput,
@@ -55,7 +56,21 @@ export const isElement = (node: ChildNode | null): node is Element =>
   node?.type === ElementType.Tag;
 
 export const convertNodesToText = (nodes: ChildNode[]): string =>
-  normalizeText(removeAnnotations(nodes.map(domutils.textContent).join("")));
+  normalizeText(
+    removeAnnotations(
+      nodes
+        .map((node) => {
+          if (isElement(node) && hasClass(node, "mwe-math-element")) {
+            for (const annotation of cssSelect.selectAll("annotation", node)) {
+              domutils.removeElement(annotation);
+            }
+          }
+
+          return domutils.textContent(node);
+        })
+        .join("")
+    )
+  );
 
 export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>
   iterableInput<ChildNode>({
