@@ -1,4 +1,9 @@
 export interface Attribute {
   name: string;
-  value: string | null;
+  values: AttributeValue[];
+}
+
+export interface AttributeValue {
+  attributes: Attribute[];
+  value: string;
 }
