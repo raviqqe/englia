@@ -5,7 +5,7 @@ exports[`renders an attribute 1`] = `
   class="_container_15abca"
 >
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     foo
   </i>
@@ -17,13 +17,13 @@ exports[`renders an attribute with a value 1`] = `
   class="_container_15abca"
 >
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     foo
   </i>
    
   <span
-    class="_attributeValue_15abca"
+    class="_value_15abca"
   >
     bar
   </span>
@@ -35,21 +35,21 @@ exports[`renders an attribute with a value with an attribute 1`] = `
   class="_container_15abca"
 >
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     foo
   </i>
    
-  (
-  <i
-    class="_attributeName_15abca"
+  <span
+    class="_annotation_15abca"
   >
+    (
     bar
-  </i>
-  )
+    )
+  </span>
    
   <span
-    class="_attributeValue_15abca"
+    class="_value_15abca"
   >
     baz
   </span>
@@ -61,19 +61,19 @@ exports[`renders an attribute with values 1`] = `
   class="_container_15abca"
 >
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     foo
   </i>
    
   <span
-    class="_attributeValue_15abca"
+    class="_value_15abca"
   >
     bar
   </span>
    or 
   <span
-    class="_attributeValue_15abca"
+    class="_value_15abca"
   >
     baz
   </span>
@@ -87,13 +87,13 @@ exports[`renders two attributes 1`] = `
   class="_container_15abca"
 >
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     foo
   </i>
   , 
   <i
-    class="_attributeName_15abca"
+    class="_name_15abca"
   >
     bar
   </i>

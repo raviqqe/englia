@@ -10,16 +10,18 @@ const Attributes = ({ attributes }: Props): JSX.Element => (
   <>
     {attributes.map((attribute, index) => (
       <Fragment key={attribute.name}>
-        <i className={styles.attributeName}>{attribute.name}</i>
+        <i className={styles.name}>{attribute.name}</i>
         {attribute.values.map(({ attributes, value }, index) => (
           <Fragment key={value}>
             {index ? " or " : " "}
             {!!attributes.length && (
               <>
-                (<Attributes attributes={attributes} />){" "}
+                <span className={styles.annotation}>
+                  ({attributes.map(({ name }) => name).join(", ")})
+                </span>{" "}
               </>
             )}
-            <span className={styles.attributeValue}>{value}</span>
+            <span className={styles.value}>{value}</span>
           </Fragment>
         ))}
         {index < attributes.length - 1 && ", "}
