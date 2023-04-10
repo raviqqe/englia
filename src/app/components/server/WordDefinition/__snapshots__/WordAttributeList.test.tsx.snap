@@ -40,6 +40,14 @@ exports[`renders an attribute with a value with an attribute 1`] = `
     foo
   </i>
    
+  (
+  <i
+    class="_attributeName_15abca"
+  >
+    bar
+  </i>
+  )
+   
   <span
     class="_attributeValue_15abca"
   >
