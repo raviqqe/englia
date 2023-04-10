@@ -51,10 +51,12 @@ const nextConfiguration = {
   experimental: {
     appDir: true,
     // https://github.com/vercel/next.js/issues/42641
-    outputFileTracingExcludes: [
-      "node_modules/@swc/core-linux-x64-gnu",
-      "node_modules/@swc/core-linux-x64-musl",
-    ],
+    outputFileTracingExcludes: {
+      "*": [
+        "node_modules/@swc/core-linux-x64-gnu",
+        "node_modules/@swc/core-linux-x64-musl",
+      ],
+    },
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
