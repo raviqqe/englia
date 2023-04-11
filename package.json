@@ -24,6 +24,7 @@
     "format": "prettier --write '{asset,src,test}/**/*.{html,scss,svg,ts,tsx}'",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
+    "test:examples": "tsx src/scripts/generate-examples.ts",
     "deploy": "firebase deploy",
     "sentry:login": "sentry-cli login"
   },
