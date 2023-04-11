@@ -5,7 +5,7 @@ interface Props {
   feature: string;
 }
 
-export const SignedInRequiredMessage = ({ feature }: Props): JSX.Element => (
+export const SignInRequiredMessage = ({ feature }: Props): JSX.Element => (
   <Message>
     Account sign-in is required for {feature}. Go to{" "}
     <Link href="/profile">a profile page</Link> and sign in.

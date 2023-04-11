@@ -8,10 +8,10 @@ import {
   Loading,
   NoWordListMessage,
   Section,
+  SignInRequiredMessage,
   Title,
   WordListList,
 } from "@/app/components";
-import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
 
@@ -49,7 +49,7 @@ export const Page = (): JSX.Element => {
             {!done && <Loading ref={ref} />}
           </>
         ) : (
-          <WordListNotSignedInMessage />
+          <SignInRequiredMessage feature="word lists" />
         )}
       </Section>
     </main>

@@ -9,10 +9,10 @@ import {
   Link,
   Loading,
   NoWordListMessage,
+  SignInRequiredMessage,
   Title,
   WordListList,
 } from "@/app/components";
-import { WordListNotSignedInMessage } from "@/app/components/WordListNotSignedInMessage";
 import { useAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
@@ -51,7 +51,7 @@ export const Page = (): JSX.Element => {
             {!done && <Loading ref={ref} />}
           </>
         ) : (
-          <WordListNotSignedInMessage />
+          <SignInRequiredMessage feature="word lists" />
         )}
       </div>
       {!settings.loading.subscribed && !settings.subscribed && (
