@@ -31,6 +31,7 @@ export * from "./Notification";
 export * from "./NoWordListMessage";
 export * from "./Section";
 export * from "./SectionTitle";
+export * from "./SignInRequiredMessage";
 export * from "./SubscriptionDescription";
 export * from "./TextInput";
 export * from "./ThreeDotMenu";
