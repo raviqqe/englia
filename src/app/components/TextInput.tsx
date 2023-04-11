@@ -9,6 +9,6 @@ export const TextInput = ({ id, onChange }: Props): JSX.Element => (
   <input
     className={styles.input}
     id={id}
-    onChange={(event) => onChange(event.currentTarget.value ?? "")}
+    onChange={(event) => onChange(event.currentTarget.value)}
   />
 );

@@ -29,7 +29,7 @@ export const Button = ({
         ? undefined
         : (event) => {
             event.preventDefault();
-            onClick?.();
+            onClick();
           }
     }
   >

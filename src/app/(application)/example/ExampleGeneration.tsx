@@ -1,11 +1,11 @@
 "use client";
 
-import { Button, TextInput } from "@/app/components";
-import { normalizeText } from "@/domain";
 import { useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
+import { Button, TextInput } from "@/app/components";
 import { Field } from "@/app/components/Field";
 import { Label } from "@/app/components/Label";
+import { normalizeText } from "@/domain";
 
 export const ExampleGeneration = (): JSX.Element => {
   const [word, setWord] = useState<string | null>(null);
@@ -34,6 +34,15 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
         <div className={styles.buttons}>
+          <Button
+            onClick={() => {
+              setWord(null);
+              setContextWords([]);
+            }}
+            theme="secondary"
+          >
+            Reset
+          </Button>
           <Button onClick={() => setVisible(true)}>Generate</Button>
         </div>
       </form>
