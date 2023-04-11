@@ -17,5 +17,5 @@ while (true) {
     break;
   }
 
-  console.log(result.value);
+  process.stdout.write(result.value);
 }

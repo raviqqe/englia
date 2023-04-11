@@ -2,6 +2,8 @@ import { ChatGPTAPI } from "chatgpt";
 import { ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
 
+const limit = 3;
+
 export class OpenAiExampleGenerationService
   implements ExampleGenerationService
 {
@@ -28,6 +30,8 @@ export class OpenAiExampleGenerationService
             }
           },
         });
+
+        controller.close();
       },
     });
   }
@@ -36,7 +40,7 @@ export class OpenAiExampleGenerationService
     const inContext = context ? ` in the context of "${context}"` : "";
 
     return normalizeText(`
-      Generate a few usage examples of the word "${word}"${inContext}. 
+      Generate ${limit} usage examples of the word "${word}"${inContext}. 
       The example sentences must be preceded by a dash '-' and separated by newline characters.
       You should show only results but no prologue text.
     `);
