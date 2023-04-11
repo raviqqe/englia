@@ -1,19 +1,30 @@
-import { ChatGPTAPI } from "chatgpt";
+import { z } from "zod";
+import {
+  ChatCompletionRequestMessageRoleEnum,
+  Configuration,
+  OpenAIApi,
+} from "openai";
 import { type ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
+import { IncomingMessage } from "http";
 
 const limit = 3;
+
+const deltaResponseSchema = z.object({
+  choices: z.array(
+    z.object({
+      delta: z.object({ content: z.optional(z.string()) }),
+    })
+  ),
+});
 
 export class OpenAiExampleGenerationService
   implements ExampleGenerationService
 {
-  private readonly api: ChatGPTAPI;
+  private readonly api: OpenAIApi;
 
   constructor(apiKey: string) {
-    this.api = new ChatGPTAPI({
-      apiKey,
-      completionParams: { model: "gpt-3.5-turbo" },
-    });
+    this.api = new OpenAIApi(new Configuration({ apiKey }));
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -23,16 +34,43 @@ export class OpenAiExampleGenerationService
   ): Promise<ReadableStream<string>> {
     return new ReadableStream({
       start: async (controller) => {
-        await this.api.sendMessage(this.buildPrompt(word, context), {
-          onProgress: ({ delta }) => {
-            if (delta) {
-              controller.enqueue(delta);
-            }
+        const decoder = new TextDecoder();
+        const response = await this.api.createChatCompletion(
+          {
+            messages: [
+              {
+                content: this.buildPrompt(word, context),
+                role: ChatCompletionRequestMessageRoleEnum.User,
+              },
+            ],
+            model: "gpt-3.5-turbo",
+            stream: true,
           },
-          stream: true,
-        });
+          { responseType: "stream" }
+        );
 
-        controller.close();
+        const message = response.data as unknown as IncomingMessage;
+
+        message.on("data", (data) => {
+          for (const rawResponse of decoder
+            .decode(data)
+            .split("\n")
+            .map((text) => text.replace(/^data: /, "").trim())
+            .filter(Boolean)) {
+            if (rawResponse === "[DONE]") {
+              controller.close();
+              break;
+            }
+
+            const response = deltaResponseSchema.parse(JSON.parse(rawResponse));
+
+            for (const choice of response.choices) {
+              if (choice.delta.content) {
+                controller.enqueue(choice.delta.content);
+              }
+            }
+          }
+        });
       },
     });
   }
