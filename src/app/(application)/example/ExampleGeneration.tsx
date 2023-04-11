@@ -30,16 +30,16 @@ export const ExampleGeneration = (): JSX.Element => {
           <Label id="word">Word (or idiom)</Label>
           <TextInput
             id="word"
-            value={word ?? ""}
             onChange={(word) => setWord(normalizeText(word))}
+            value={word}
           />
         </Field>
         <Field>
           <Label id="context">Context words</Label>
           <TextInput
             id="context"
-            value={contextWordsString}
             onChange={setContextWordsString}
+            value={contextWordsString}
           />
         </Field>
         <div className={styles.buttons}>
@@ -52,7 +52,7 @@ export const ExampleGeneration = (): JSX.Element => {
           >
             Reset
           </Button>
-          <Button disabled={!word} onClick={() => setVisible(true)}>
+          <Button disabled={!word} type="submit">
             Generate
           </Button>
         </div>
