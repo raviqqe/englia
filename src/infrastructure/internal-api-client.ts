@@ -1,3 +1,4 @@
+import ky from "ky";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
@@ -13,11 +14,7 @@ export class InternalApiClient {
     this.trpcClient = createTRPCProxyClient<Router>({
       links: [
         httpBatchLink({
-          headers: async () => {
-            const token = await this.auth.currentUser?.getIdToken();
-
-            return token ? { authorization: "Bearer " + token } : {};
-          },
+          headers: () => this.getHeaders(),
           url: "/api/trpc",
         }),
       ],
@@ -42,5 +39,23 @@ export class InternalApiClient {
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.trpcClient.updateSubscriptionStatus.mutate();
+  }
+
+  public async generateExamples(
+    word: string,
+    context: string | null
+  ): Promise<ReadableStream<string>> {
+    const response = await ky.get("/api/examples", {
+      searchParams: { word, context: context ?? "" },
+      headers: await this.getHeaders(),
+    });
+
+    return response.body;
+  }
+
+  private async getHeaders(): Promise<Record<string, string>> {
+    const token = await this.auth.currentUser?.getIdToken();
+
+    return token ? { authorization: "Bearer " + token } : {};
   }
 }
