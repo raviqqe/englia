@@ -57,6 +57,7 @@ export class InternalApiClient {
           return;
         }
 
+        const decoder = new TextDecoder();
         const reader = response.body.getReader();
 
         for (;;) {
@@ -66,7 +67,7 @@ export class InternalApiClient {
             break;
           }
 
-          controller.enqueue(result.value.toString());
+          controller.enqueue(decoder.decode(result.value));
         }
 
         controller.close();
