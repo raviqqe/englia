@@ -51,7 +51,7 @@ export class OpenAiExampleGenerationService
 
         const message = response.data as unknown as IncomingMessage;
 
-        message.on("data", (data) => {
+        message.on("data", (data: Buffer) => {
           for (const rawResponse of decoder
             .decode(data)
             .split("\n")
