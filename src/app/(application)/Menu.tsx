@@ -1,7 +1,7 @@
 import classNames from "classnames/bind";
 import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
-import { FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
+import { FaBoxes, FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
@@ -27,7 +27,7 @@ export const Menu = (): JSX.Element => (
           longName="Word Definitions"
           name="Definitions"
         />
-        <MenuItem href="/example" icon={<FaSearch />} name="Examples" />
+        <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
         <MenuItem
           href="/history"
           icon={<FaHistory />}
