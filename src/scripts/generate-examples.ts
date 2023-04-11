@@ -10,7 +10,7 @@ const reader = (
   await new OpenAiExampleGenerationService(apiKey).generate(word, context)
 ).getReader();
 
-while (true) {
+for (;;) {
   const result = await reader.read();
 
   if (result.done) {

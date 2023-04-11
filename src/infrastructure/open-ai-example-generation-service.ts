@@ -1,5 +1,5 @@
 import { ChatGPTAPI } from "chatgpt";
-import { ExampleGenerationService } from "./example-generation-service";
+import { type ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
 
 const limit = 3;
@@ -16,19 +16,20 @@ export class OpenAiExampleGenerationService
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async generate(
     word: string,
-    context: string
+    context: string | null
   ): Promise<ReadableStream<string>> {
     return new ReadableStream({
       start: async (controller) => {
         await this.api.sendMessage(this.buildPrompt(word, context), {
-          stream: true,
           onProgress: ({ delta }) => {
             if (delta) {
               controller.enqueue(delta);
             }
           },
+          stream: true,
         });
 
         controller.close();
@@ -36,7 +37,7 @@ export class OpenAiExampleGenerationService
     });
   }
 
-  private buildPrompt(word: string, context: string): string {
+  private buildPrompt(word: string, context: string | null): string {
     const inContext = context ? ` in the context of "${context}"` : "";
 
     return normalizeText(`
