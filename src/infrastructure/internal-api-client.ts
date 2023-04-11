@@ -1,10 +1,10 @@
-import ky from "ky";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
+import ky from "ky";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
@@ -46,11 +46,32 @@ export class InternalApiClient {
     context: string | null
   ): Promise<ReadableStream<string>> {
     const response = await ky.get("/api/examples", {
-      searchParams: { word, context: context ?? "" },
+      searchParams: { context: context ?? "", word },
       headers: await this.getHeaders(),
     });
 
-    return response.body;
+    return new ReadableStream({
+      start: async (controller) => {
+        if (!response.body) {
+          controller.close();
+          return;
+        }
+
+        const reader = response.body?.getReader();
+
+        for (;;) {
+          const result = await reader.read();
+
+          if (result.done) {
+            break;
+          } else if (result.value) {
+            controller.enqueue(result.value.toString());
+          }
+        }
+
+        controller.close();
+      },
+    });
   }
 
   private async getHeaders(): Promise<Record<string, string>> {
