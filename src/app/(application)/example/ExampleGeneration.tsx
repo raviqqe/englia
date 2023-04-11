@@ -27,7 +27,7 @@ export const ExampleGeneration = (): JSX.Element => {
         }}
       >
         <Field>
-          <Label id="word">Word (or idiom)</Label>
+          <Label htmlFor="word">Word (or idiom)</Label>
           <TextInput
             id="word"
             onChange={(word) => setWord(normalizeText(word))}
@@ -35,7 +35,7 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
         <Field>
-          <Label id="context">Context words</Label>
+          <Label htmlFor="context">Context words</Label>
           <TextInput
             id="context"
             onChange={setContextWordsString}

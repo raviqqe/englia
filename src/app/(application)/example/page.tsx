@@ -9,8 +9,6 @@ export const metadata: Metadata = { title: createTitle("Examples") };
 export default (): JSX.Element => (
   <main className={styles.container}>
     <Title>Examples</Title>
-    <div className={styles.content}>
-      <ExampleGeneration />
-    </div>
+    <ExampleGeneration />
   </main>
 );
