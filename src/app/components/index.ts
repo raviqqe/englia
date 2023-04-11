@@ -32,6 +32,7 @@ export * from "./NoWordListMessage";
 export * from "./Section";
 export * from "./SectionTitle";
 export * from "./SubscriptionDescription";
+export * from "./TextInput";
 export * from "./ThreeDotMenu";
 export * from "./Title";
 export * from "./WebAppBadge";

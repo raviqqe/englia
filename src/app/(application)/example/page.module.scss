@@ -13,12 +13,3 @@
   gap: 1.5rem;
   flex: 1;
 }
-
-.item {
-  display: flex;
-  flex-direction: column;
-
-  > * {
-    flex: 1;
-  }
-}
