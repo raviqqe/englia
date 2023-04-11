@@ -1,6 +1,6 @@
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 
-export default async (request: Request): Promise<Response> => {
+export const GET = async (request: Request): Promise<Response> => {
   await httpRequestAuthorizer.authorize(request.headers.get("authorization"));
 
   const { searchParams } = new URL(request.url);
