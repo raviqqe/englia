@@ -8,6 +8,7 @@ interface Props {
   icon?: ReactNode;
   theme?: "primary" | "secondary" | "dangerous";
   disabled?: boolean;
+  className?: string;
   children: ReactNode;
   onClick: () => void;
 }
@@ -16,13 +17,21 @@ export const Button = ({
   icon,
   theme,
   disabled,
+  className,
   children,
   onClick,
 }: Props): JSX.Element => (
   <button
     aria-disabled={disabled}
-    className={classes({ button: true, disabled }, theme)}
-    onClick={disabled ? undefined : onClick}
+    className={classes({ button: true, disabled }, theme, className)}
+    onClick={
+      disabled
+        ? undefined
+        : (event) => {
+            event.preventDefault();
+            onClick?.();
+          }
+    }
   >
     {icon && <span className={styles.icon}>{icon}</span>}
     {children}
