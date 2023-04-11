@@ -1,12 +1,12 @@
-import { z } from "zod";
+import { type IncomingMessage } from "http";
 import {
   ChatCompletionRequestMessageRoleEnum,
   Configuration,
   OpenAIApi,
 } from "openai";
+import { z } from "zod";
 import { type ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
-import { IncomingMessage } from "http";
 
 const limit = 3;
 
