@@ -46,8 +46,8 @@ export class InternalApiClient {
     context: string | null
   ): Promise<ReadableStream<string>> {
     const response = await ky.get("/api/examples", {
-      searchParams: { context: context ?? "", word },
       headers: await this.getHeaders(),
+      searchParams: { context: context ?? "", word },
     });
 
     return new ReadableStream({
@@ -57,16 +57,16 @@ export class InternalApiClient {
           return;
         }
 
-        const reader = response.body?.getReader();
+        const reader = response.body.getReader();
 
         for (;;) {
           const result = await reader.read();
 
           if (result.done) {
             break;
-          } else if (result.value) {
-            controller.enqueue(result.value.toString());
           }
+
+          controller.enqueue(result.value.toString());
         }
 
         controller.close();
