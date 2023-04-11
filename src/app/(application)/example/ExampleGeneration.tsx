@@ -19,7 +19,13 @@ export const ExampleGeneration = (): JSX.Element => {
 
   return (
     <div className={styles.container}>
-      <form className={styles.form}>
+      <form
+        className={styles.form}
+        onSubmit={(event) => {
+          event.preventDefault();
+          setVisible(true);
+        }}
+      >
         <Field>
           <Label id="word">Word (or idiom)</Label>
           <TextInput
@@ -46,7 +52,9 @@ export const ExampleGeneration = (): JSX.Element => {
           >
             Reset
           </Button>
-          <Button onClick={() => setVisible(true)}>Generate</Button>
+          <Button disabled={!word} onClick={() => setVisible(true)}>
+            Generate
+          </Button>
         </div>
       </form>
       <div>
