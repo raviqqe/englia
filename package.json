@@ -43,7 +43,7 @@
     "firebase": "^9.19.1",
     "firebase-admin": "^11.6.0",
     "fuse.js": "^6.6.2",
-    "googleapis": "^114.0.0",
+    "googleapis": "^115.0.0",
     "got": "^12.6.0",
     "htmlparser2": "^8.0.2",
     "localforage": "^1.10.0",
