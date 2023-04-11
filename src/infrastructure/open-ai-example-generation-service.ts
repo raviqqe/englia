@@ -24,9 +24,9 @@ export class OpenAiExampleGenerationService
       start: async (controller) => {
         await this.api.sendMessage(this.buildPrompt(word, context), {
           stream: true,
-          onProgress: (response) => {
-            if (response.delta) {
-              controller.enqueue(response.delta);
+          onProgress: ({ delta }) => {
+            if (delta) {
+              controller.enqueue(delta);
             }
           },
         });
