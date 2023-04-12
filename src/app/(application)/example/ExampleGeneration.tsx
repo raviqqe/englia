@@ -2,7 +2,6 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
-import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
   AiIcon,
@@ -14,7 +13,7 @@ import {
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components";
-import { useAsyncIterable, useSettings } from "@/app/hooks";
+import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText, parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
@@ -25,12 +24,7 @@ export const ExampleGeneration = (): JSX.Element => {
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
   >();
-  // TODO Use a non-batched version of useAsyncIterable.
-  const { value, next } = useAsyncIterable(iterable);
-
-  useAsync(async () => {
-    await next();
-  }, [next]);
+  const { value } = useAutomaticAsyncIterable(iterable);
 
   return loading.signedIn ? (
     <Loading />
@@ -40,6 +34,7 @@ export const ExampleGeneration = (): JSX.Element => {
         className={styles.form}
         onSubmit={(event) => {
           event.preventDefault();
+          // TODO Use a non-batched version of useAsyncIterable.
           setIterable(
             map(internalApiClient.generateExamples(word, context), (value) => [
               value,
