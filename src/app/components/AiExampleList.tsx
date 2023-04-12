@@ -1,6 +1,10 @@
+import { parseList } from "@/domain"
 import styles from "./AiExampleList.module.scss"
+import { LinkedText } from "./LinkedText"
 
-export const AiExampleList = () : JSX.Element => <div className={styles.ai}>
+interface Props { list: string}
+
+export const AiExampleList = ({ list}:Props): JSX.Element => <div className={styles.ai}>
           <div className={styles.icon}>
             <AiIcon />
           </div>
