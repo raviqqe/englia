@@ -73,7 +73,7 @@ export const ExampleGeneration = (): JSX.Element => {
         </div>
       </form>
       {iterable && (
-        <AiExampleList words={[word]} list={value?.join("") ?? ""} />
+        <AiExampleList list={value?.join("") ?? ""} words={[word]} />
       )}
     </div>
   ) : (

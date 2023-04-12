@@ -1,7 +1,7 @@
-import { parseList } from "@/domain";
 import styles from "./AiExampleList.module.scss";
 import { LinkedText } from "./LinkedText";
 import { AiIcon } from "./icons";
+import { parseList } from "@/domain";
 
 interface Props {
   words?: string[];
