@@ -52,7 +52,7 @@ export class InternalApiClient {
     });
 
     if (!response.body) {
-      return;
+      throw new Error("Body is not defined");
     }
 
     for await (const delta of iterable(bytesToStrings(response.body))) {
