@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const AiExampleList = ({ words, list }: Props): JSX.Element => (
-  <div className={styles.ai}>
+  <div className={styles.container}>
     <div className={styles.icon}>
       <AiIcon />
     </div>
