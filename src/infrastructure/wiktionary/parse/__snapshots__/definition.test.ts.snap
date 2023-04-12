@@ -85,7 +85,7 @@ exports[`parses a page of Commonwealth 1`] = `
         },
       ],
       "pronunciation": "/ˈkɒmənˌwelθ/",
-      "word": "Commonwealth or the Commonwealth",
+      "word": "Commonwealth",
     },
   ],
 }
