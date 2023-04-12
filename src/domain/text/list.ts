@@ -22,8 +22,7 @@ const line = (): Parser<string, string> =>
     (characters) => normalizeText(characters.join(""))
   );
 
-const dash = (): Parser<string, unknown> =>
-  sequence(character("-"), character(" "));
+const dash = (): Parser<string, unknown> => character("-");
 
 const blank = (): Parser<string, unknown> => choice(space(), newline());
 

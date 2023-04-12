@@ -5,6 +5,10 @@ it("parses a list", () => {
   expect(parseList("- foo\n")).toEqual(["foo"]);
 });
 
+it("parses a list without a leading space", () => {
+  expect(parseList("-foo\n")).toEqual(["foo"]);
+});
+
 it("parses a list with a space", () => {
   expect(parseList("- foo bar\n")).toEqual(["foo bar"]);
 });
