@@ -4,17 +4,16 @@ import { map } from "@raviqqe/hidash";
 import { useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import {
-  AiIcon,
+  AiExampleList,
   Button,
   Field,
   Label,
-  LinkedText,
   Loading,
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
-import { normalizeText, parseList } from "@/domain";
+import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
 export const ExampleGeneration = (): JSX.Element => {
@@ -68,18 +67,7 @@ export const ExampleGeneration = (): JSX.Element => {
         </div>
       </form>
       {iterable && (
-        <div className={styles.ai}>
-          <div className={styles.icon}>
-            <AiIcon />
-          </div>
-          <ul className={styles.examples}>
-            {parseList(value?.join("") ?? "").map((example) => (
-              <li key={example}>
-                <LinkedText words={[word]}>{example}</LinkedText>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <AiExampleList words={[word]} list={value?.join("") ?? ""} />
       )}
     </div>
   ) : (
