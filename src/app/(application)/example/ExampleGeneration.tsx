@@ -5,13 +5,15 @@ import { useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
+  AiIcon,
   Button,
+  Field,
+  Label,
+  LinkedText,
   Loading,
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components";
-import { Field } from "@/app/components/Field";
-import { Label } from "@/app/components/Label";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText, parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
@@ -72,11 +74,18 @@ export const ExampleGeneration = (): JSX.Element => {
           </Button>
         </div>
       </form>
-      <ul className={styles.examples}>
-        {parseList(value?.join("") ?? "").map((example) => (
-          <li key={example}>{example}</li>
-        ))}
-      </ul>
+      <div className={styles.ai}>
+        <div className={styles.icon}>
+          <AiIcon />
+        </div>
+        <ul className={styles.examples}>
+          {parseList(value?.join("") ?? "").map((example) => (
+            <li key={example}>
+              <LinkedText words={[word]}>{example}</LinkedText>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
