@@ -27,6 +27,8 @@ export const Menu = (): JSX.Element => (
           longName="Word Definitions"
           name="Definitions"
         />
+        {/* TODO */}
+        {/* <MenuItem href="/example" icon={<FaBoxes />} name="Examples" /> */}
         <MenuItem
           href="/history"
           icon={<FaHistory />}
@@ -39,12 +41,7 @@ export const Menu = (): JSX.Element => (
           longName="Word Lists"
           name="Lists"
         />
-        <MenuItem
-          href="/flashcard"
-          icon={<IoMdFlash />}
-          longName="Flashcards"
-          name="Flashcards"
-        />
+        <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
       </div>
       <div className={classes("section", "sub")}>
         <MenuItem

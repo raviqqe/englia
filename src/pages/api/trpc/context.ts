@@ -9,7 +9,11 @@ export const createContext = async ({
   req,
 }: CreateNextContextOptions): Promise<Context> => {
   try {
-    return { userId: await httpRequestAuthorizer.authorize(req.headers) };
+    return {
+      userId: await httpRequestAuthorizer.authorize(
+        req.headers.authorization ?? null
+      ),
+    };
   } catch {
     return { userId: null };
   }

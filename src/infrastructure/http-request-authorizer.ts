@@ -8,11 +8,7 @@ export class HttpRequestAuthorizer {
     this.auth = getAuth(app);
   }
 
-  public async authorize(
-    headers: Record<string, string | string[] | undefined>
-  ): Promise<string> {
-    const header = headers.authorization;
-
+  public async authorize(header: string | null): Promise<string> {
     if (!header || Array.isArray(header)) {
       throw new Error("Invalid authorization header: " + String(header));
     }

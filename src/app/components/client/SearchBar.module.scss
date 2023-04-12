@@ -2,7 +2,7 @@
   display: flex;
   box-shadow: var(--box-shadow);
   flex-shrink: 0;
-  font-size: 1.1rem;
+  font-size: var(--large-font-size);
   overflow: hidden;
   border-radius: var(--border-radius);
 

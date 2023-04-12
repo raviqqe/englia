@@ -1,0 +1,15 @@
+.input {
+  background: var(--card-background-color);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--small-box-shadow);
+  font-size: var(--large-font-size);
+  color: var(--primary-text-color);
+  padding: 0.5em 1em;
+  min-width: 0;
+
+  &::placeholder {
+    color: var(--secondary-text-color);
+    opacity: 1;
+  }
+}

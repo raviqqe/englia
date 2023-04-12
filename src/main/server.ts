@@ -17,6 +17,7 @@ import {
   type TextHttpClient,
 } from "@/infrastructure";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
+import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
@@ -30,6 +31,7 @@ import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
+import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
 import { type UserRepository } from "@/infrastructure/user-repository";
@@ -139,3 +141,6 @@ export const similarWordFinder = new SimilarWordFinder(
   ),
   configuration.similarWords.limit
 );
+
+export const exampleGenerationService: ExampleGenerationService =
+  new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? "");

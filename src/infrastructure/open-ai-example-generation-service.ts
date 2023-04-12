@@ -1,0 +1,88 @@
+import { type IncomingMessage } from "http";
+import { iterable } from "@raviqqe/hidash";
+import {
+  ChatCompletionRequestMessageRoleEnum,
+  Configuration,
+  OpenAIApi,
+} from "openai";
+import { z } from "zod";
+import { type ExampleGenerationService } from "./example-generation-service";
+import { normalizeText } from "@/domain";
+
+const limit = 3;
+
+const deltaResponseSchema = z.object({
+  choices: z.array(
+    z.object({
+      delta: z.object({ content: z.optional(z.string()) }),
+    })
+  ),
+});
+
+export class OpenAiExampleGenerationService
+  implements ExampleGenerationService
+{
+  private readonly api: OpenAIApi;
+
+  constructor(apiKey: string) {
+    this.api = new OpenAIApi(new Configuration({ apiKey }));
+  }
+
+  public generate(word: string, context: string | null): AsyncIterable<string> {
+    return iterable(
+      new ReadableStream({
+        start: async (controller) => {
+          const decoder = new TextDecoder();
+          const response = await this.api.createChatCompletion(
+            {
+              messages: [
+                {
+                  content: this.buildPrompt(word, context),
+                  role: ChatCompletionRequestMessageRoleEnum.User,
+                },
+              ],
+              model: "gpt-3.5-turbo",
+              stream: true,
+            },
+            { responseType: "stream" }
+          );
+
+          const message = response.data as unknown as IncomingMessage;
+
+          message.on("data", (data: Buffer) => {
+            for (const rawResponse of decoder
+              .decode(data)
+              .split("\n")
+              .map((text) => text.replace(/^data: /, "").trim())
+              .filter(Boolean)) {
+              if (rawResponse === "[DONE]") {
+                controller.close();
+                break;
+              }
+
+              const response = deltaResponseSchema.parse(
+                JSON.parse(rawResponse)
+              );
+
+              for (const choice of response.choices) {
+                if (choice.delta.content) {
+                  controller.enqueue(choice.delta.content);
+                }
+              }
+            }
+          });
+        },
+      })
+    );
+  }
+
+  private buildPrompt(word: string, context: string | null): string {
+    const inContext = context ? ` in the context of "${context}"` : "";
+
+    return normalizeText(`
+      Generate ${limit} usage examples of the word "${word}"${inContext}. 
+      The example sentences must be preceded by a dash '-' and separated by newline characters.
+      You should show only results but no prologue text.
+    `);
+  }
+}

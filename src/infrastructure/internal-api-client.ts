@@ -1,9 +1,11 @@
+import { bytesToStrings, iterable } from "@raviqqe/hidash";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
+import ky from "ky";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
@@ -13,11 +15,7 @@ export class InternalApiClient {
     this.trpcClient = createTRPCProxyClient<Router>({
       links: [
         httpBatchLink({
-          headers: async () => {
-            const token = await this.auth.currentUser?.getIdToken();
-
-            return token ? { authorization: "Bearer " + token } : {};
-          },
+          headers: () => this.getHeaders(),
           url: "/api/trpc",
         }),
       ],
@@ -42,5 +40,29 @@ export class InternalApiClient {
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.trpcClient.updateSubscriptionStatus.mutate();
+  }
+
+  public async *generateExamples(
+    word: string,
+    context: string | null
+  ): AsyncIterable<string> {
+    const response = await ky.get("/api/examples", {
+      headers: await this.getHeaders(),
+      searchParams: { context: context ?? "", word },
+    });
+
+    if (!response.body) {
+      throw new Error("Body is not defined");
+    }
+
+    for await (const delta of iterable(bytesToStrings(response.body))) {
+      yield delta;
+    }
+  }
+
+  private async getHeaders(): Promise<Record<string, string>> {
+    const token = await this.auth.currentUser?.getIdToken();
+
+    return token ? { authorization: "Bearer " + token } : {};
   }
 }
