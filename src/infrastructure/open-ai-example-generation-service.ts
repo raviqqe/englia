@@ -7,6 +7,7 @@ import {
 import { z } from "zod";
 import { type ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
+import { iterable } from "@raviqqe/hidash";
 
 const limit = 3;
 
@@ -27,52 +28,52 @@ export class OpenAiExampleGenerationService
     this.api = new OpenAIApi(new Configuration({ apiKey }));
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
-  public async generate(
-    word: string,
-    context: string | null
-  ): Promise<ReadableStream<string>> {
-    return new ReadableStream({
-      start: async (controller) => {
-        const decoder = new TextDecoder();
-        const response = await this.api.createChatCompletion(
-          {
-            messages: [
-              {
-                content: this.buildPrompt(word, context),
-                role: ChatCompletionRequestMessageRoleEnum.User,
-              },
-            ],
-            model: "gpt-3.5-turbo",
-            stream: true,
-          },
-          { responseType: "stream" }
-        );
+  public generate(word: string, context: string | null): AsyncIterable<string> {
+    return iterable(
+      new ReadableStream({
+        start: async (controller) => {
+          const decoder = new TextDecoder();
+          const response = await this.api.createChatCompletion(
+            {
+              messages: [
+                {
+                  content: this.buildPrompt(word, context),
+                  role: ChatCompletionRequestMessageRoleEnum.User,
+                },
+              ],
+              model: "gpt-3.5-turbo",
+              stream: true,
+            },
+            { responseType: "stream" }
+          );
 
-        const message = response.data as unknown as IncomingMessage;
+          const message = response.data as unknown as IncomingMessage;
 
-        message.on("data", (data: Buffer) => {
-          for (const rawResponse of decoder
-            .decode(data)
-            .split("\n")
-            .map((text) => text.replace(/^data: /, "").trim())
-            .filter(Boolean)) {
-            if (rawResponse === "[DONE]") {
-              controller.close();
-              break;
-            }
+          message.on("data", (data: Buffer) => {
+            for (const rawResponse of decoder
+              .decode(data)
+              .split("\n")
+              .map((text) => text.replace(/^data: /, "").trim())
+              .filter(Boolean)) {
+              if (rawResponse === "[DONE]") {
+                controller.close();
+                break;
+              }
 
-            const response = deltaResponseSchema.parse(JSON.parse(rawResponse));
+              const response = deltaResponseSchema.parse(
+                JSON.parse(rawResponse)
+              );
 
-            for (const choice of response.choices) {
-              if (choice.delta.content) {
-                controller.enqueue(choice.delta.content);
+              for (const choice of response.choices) {
+                if (choice.delta.content) {
+                  controller.enqueue(choice.delta.content);
+                }
               }
             }
-          }
-        });
-      },
-    });
+          });
+        },
+      })
+    );
   }
 
   private buildPrompt(word: string, context: string | null): string {

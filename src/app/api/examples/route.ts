@@ -1,4 +1,5 @@
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
+import { stream, stringsToBytes } from "@raviqqe/hidash";
 
 export const GET = async (request: Request): Promise<Response> => {
   await httpRequestAuthorizer.authorize(request.headers.get("authorization"));
@@ -11,5 +12,7 @@ export const GET = async (request: Request): Promise<Response> => {
     throw new Error("Word not defined");
   }
 
-  return new Response(await exampleGenerationService.generate(word, context));
+  return new Response(
+    stringsToBytes(stream(exampleGenerationService.generate(word, context)))
+  );
 };

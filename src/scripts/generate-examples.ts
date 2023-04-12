@@ -6,16 +6,9 @@ const [, , word, context] = z
   .tuple([z.string(), z.string(), z.string().min(1), z.string()])
   .parse(process.argv);
 
-const reader = (
-  await new OpenAiExampleGenerationService(apiKey).generate(word, context)
-).getReader();
-
-for (;;) {
-  const result = await reader.read();
-
-  if (result.done) {
-    break;
-  }
-
-  process.stdout.write(result.value);
+for await (const delta of new OpenAiExampleGenerationService(apiKey).generate(
+  word,
+  context
+)) {
+  process.stdout.write(delta);
 }
