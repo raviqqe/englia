@@ -49,7 +49,7 @@ export const ExampleGeneration = (): JSX.Element => {
             value={word}
           />
         </Field>
-        <Field label={<Label htmlFor="context">Context words</Label>}>
+        <Field label={<Label htmlFor="context">Context</Label>}>
           <TextInput id="context" onChange={setContext} value={context} />
         </Field>
         <div className={styles.buttons}>
