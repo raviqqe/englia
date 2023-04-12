@@ -2,9 +2,13 @@ import { type ReactNode } from "react";
 import styles from "./Field.module.scss";
 
 interface Props {
+  label: ReactNode;
   children: ReactNode;
 }
 
-export const Field = ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+export const Field = ({ label, children }: Props): JSX.Element => (
+  <div className={styles.container}>
+    {label}
+    {children}
+  </div>
 );

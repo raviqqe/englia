@@ -47,16 +47,14 @@ export const ExampleGeneration = (): JSX.Element => {
           );
         }}
       >
-        <Field>
-          <Label htmlFor="word">Word (or idiom)</Label>
+        <Field label={<Label htmlFor="word">Word (or idiom)</Label>}>
           <TextInput
             id="word"
             onChange={(word) => setWord(normalizeText(word))}
             value={word}
           />
         </Field>
-        <Field>
-          <Label htmlFor="context">Context words</Label>
+        <Field label={<Label htmlFor="context">Context words</Label>}>
           <TextInput id="context" onChange={setContext} value={context} />
         </Field>
         <div className={styles.buttons}>
