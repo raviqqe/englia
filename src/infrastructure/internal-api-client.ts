@@ -6,6 +6,7 @@ import {
 import { type Auth } from "firebase/auth";
 import ky from "ky";
 import type { Router } from "@/pages/api/trpc/router";
+import { bytesToStrings, iterable } from "@raviqqe/hidash";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;
@@ -41,38 +42,22 @@ export class InternalApiClient {
     return this.trpcClient.updateSubscriptionStatus.mutate();
   }
 
-  public async generateExamples(
+  public async *generateExamples(
     word: string,
     context: string | null
-  ): Promise<ReadableStream<string>> {
+  ): AsyncIterable<string> {
     const response = await ky.get("/api/examples", {
       headers: await this.getHeaders(),
       searchParams: { context: context ?? "", word },
     });
 
-    return new ReadableStream({
-      start: async (controller) => {
-        if (!response.body) {
-          controller.close();
-          return;
-        }
+    if (!response.body) {
+      return;
+    }
 
-        const decoder = new TextDecoder();
-        const reader = response.body.getReader();
-
-        for (;;) {
-          const result = await reader.read();
-
-          if (result.done) {
-            break;
-          }
-
-          controller.enqueue(decoder.decode(result.value));
-        }
-
-        controller.close();
-      },
-    });
+    for await (const delta of iterable(bytesToStrings(response.body))) {
+      yield delta;
+    }
   }
 
   private async getHeaders(): Promise<Record<string, string>> {
