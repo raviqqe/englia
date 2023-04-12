@@ -1,29 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
-import { Button, TextInput } from "@/app/components";
+import {
+  Button,
+  Loading,
+  SignInRequiredMessage,
+  TextInput,
+} from "@/app/components";
 import { Field } from "@/app/components/Field";
 import { Label } from "@/app/components/Label";
 import { normalizeText } from "@/domain";
+import { useAsyncIterable, useSettings } from "@/app/hooks";
+import { internalApiClient } from "@/main/client";
+import { map } from "@raviqqe/hidash";
+import { useAsync } from "react-use";
 
 export const ExampleGeneration = (): JSX.Element => {
+  const { signedIn, loading } = useSettings();
   const [word, setWord] = useState("");
-  const [contextWordsString, setContextWordsString] = useState("");
-  const [visible, setVisible] = useState(false);
+  const [context, setContext] = useState("");
+  const [iterable, setIterable] = useState<
+    AsyncIterable<string[]> | undefined
+  >();
+  // TODO Use a non-batched version of useAsyncIterable.
+  const { value, next } = useAsyncIterable(iterable);
 
-  const contextWords = useMemo(
-    () => contextWordsString.split(" ").map(normalizeText).filter(Boolean),
-    [contextWordsString]
-  );
+  useAsync(async () => {
+    await next();
+  }, [next]);
 
-  return (
+  return loading.signedIn ? (
+    <Loading />
+  ) : signedIn ? (
     <div className={styles.container}>
       <form
         className={styles.form}
         onSubmit={(event) => {
           event.preventDefault();
-          setVisible(true);
+          setIterable(
+            map(internalApiClient.generateExamples(word, context), (value) => [
+              value,
+            ])
+          );
         }}
       >
         <Field>
@@ -36,17 +55,13 @@ export const ExampleGeneration = (): JSX.Element => {
         </Field>
         <Field>
           <Label htmlFor="context">Context words</Label>
-          <TextInput
-            id="context"
-            onChange={setContextWordsString}
-            value={contextWordsString}
-          />
+          <TextInput id="context" onChange={setContext} value={context} />
         </Field>
         <div className={styles.buttons}>
           <Button
             onClick={() => {
               setWord("");
-              setContextWordsString("");
+              setContext("");
             }}
             theme="secondary"
           >
@@ -57,13 +72,9 @@ export const ExampleGeneration = (): JSX.Element => {
           </Button>
         </div>
       </form>
-      <div>
-        {visible && (
-          <>
-            {word} {contextWords.join(" ")}
-          </>
-        )}
-      </div>
+      <div className={styles.examples}>{value?.join("")}</div>
     </div>
+  ) : (
+    <SignInRequiredMessage feature="Examples" />
   );
 };
