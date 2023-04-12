@@ -2,6 +2,7 @@
 
 import { sleep } from "@raviqqe/hidash";
 import { useCallback, useEffect, useState } from "react";
+import { useAsync } from "react-use";
 
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
@@ -43,4 +44,18 @@ export const useAsyncIterable = <T>(
   }, [iterable]);
 
   return { done, loading, next, value: array };
+};
+
+export const useAutomaticAsyncIterable = <T>(
+  iterable?: AsyncIterable<T[]>
+): { value: T[] | null; loading: boolean } => {
+  const { value, loading, next } = useAsyncIterable(iterable);
+
+  useAsync(async () => {
+    if (!loading) {
+      await next();
+    }
+  }, [loading, next]);
+
+  return { loading, value };
 };
