@@ -13,7 +13,7 @@ import {
 import { Field } from "@/app/components/Field";
 import { Label } from "@/app/components/Label";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
-import { normalizeText } from "@/domain";
+import { normalizeText, parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
 export const ExampleGeneration = (): JSX.Element => {
@@ -72,7 +72,11 @@ export const ExampleGeneration = (): JSX.Element => {
           </Button>
         </div>
       </form>
-      <div className={styles.examples}>{value?.join("")}</div>
+      <ul className={styles.examples}>
+        {parseList(value?.join("") ?? "").map((example) => (
+          <li key={example}>{example}</li>
+        ))}
+      </ul>
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
