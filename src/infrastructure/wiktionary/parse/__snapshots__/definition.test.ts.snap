@@ -1,5 +1,96 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`parses a page of Commonwealth 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "The Commonwealth of Nations, a loose confederation of nations based around the former British Empire.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Britain",
+                  "values": [],
+                },
+              ],
+              "description": "The Commonwealth of England, which existed from 1649 to 1660, under Cromwell.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Australia",
+                  "values": [],
+                },
+              ],
+              "description": "Australia, the Commonwealth of Australia, often referring to its federal government.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "in Kentucky",
+                  "values": [],
+                },
+              ],
+              "description": "Kentucky, the Commonwealth of Kentucky, often referring to its government.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "in Massachusetts",
+                  "values": [],
+                },
+              ],
+              "description": "Massachusetts, the Commonwealth of Massachusetts, often referring to its government.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "in Pennsylvania",
+                  "values": [],
+                },
+              ],
+              "description": "Pennsylvania, the Commonwealth of Pennsylvania, often referring to its government.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "in Virginia",
+                  "values": [],
+                },
+              ],
+              "description": "Virginia, the Commonwealth of Virginia, often referring to its government.",
+              "examples": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "proper noun",
+        },
+      ],
+      "pronunciation": "/ˈkɒmənˌwelθ/",
+      "word": "Commonwealth or the Commonwealth",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of Solanum 1`] = `
 {
   "etymologies": [
