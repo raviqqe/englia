@@ -1,4 +1,5 @@
 import { type IncomingMessage } from "http";
+import { iterable } from "@raviqqe/hidash";
 import {
   ChatCompletionRequestMessageRoleEnum,
   Configuration,
@@ -7,7 +8,6 @@ import {
 import { z } from "zod";
 import { type ExampleGenerationService } from "./example-generation-service";
 import { normalizeText } from "@/domain";
-import { iterable } from "@raviqqe/hidash";
 
 const limit = 3;
 

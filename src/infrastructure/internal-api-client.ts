@@ -1,3 +1,4 @@
+import { bytesToStrings, iterable } from "@raviqqe/hidash";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
@@ -6,7 +7,6 @@ import {
 import { type Auth } from "firebase/auth";
 import ky from "ky";
 import type { Router } from "@/pages/api/trpc/router";
-import { bytesToStrings, iterable } from "@raviqqe/hidash";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;

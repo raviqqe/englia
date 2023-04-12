@@ -1,5 +1,5 @@
-import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 import { stream, stringsToBytes } from "@raviqqe/hidash";
+import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 
 export const GET = async (request: Request): Promise<Response> => {
   await httpRequestAuthorizer.authorize(request.headers.get("authorization"));
