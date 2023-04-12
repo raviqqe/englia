@@ -74,18 +74,20 @@ export const ExampleGeneration = (): JSX.Element => {
           </Button>
         </div>
       </form>
-      <div className={styles.ai}>
-        <div className={styles.icon}>
-          <AiIcon />
+      {iterable && (
+        <div className={styles.ai}>
+          <div className={styles.icon}>
+            <AiIcon />
+          </div>
+          <ul className={styles.examples}>
+            {parseList(value?.join("") ?? "").map((example) => (
+              <li key={example}>
+                <LinkedText words={[word]}>{example}</LinkedText>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className={styles.examples}>
-          {parseList(value?.join("") ?? "").map((example) => (
-            <li key={example}>
-              <LinkedText words={[word]}>{example}</LinkedText>
-            </li>
-          ))}
-        </ul>
-      </div>
+      )}
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
