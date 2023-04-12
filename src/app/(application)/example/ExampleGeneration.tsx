@@ -45,11 +45,17 @@ export const ExampleGeneration = (): JSX.Element => {
           <TextInput
             id="word"
             onChange={(word) => setWord(normalizeText(word))}
+            placeholder="apple"
             value={word}
           />
         </Field>
         <Field label={<Label htmlFor="context">Context</Label>}>
-          <TextInput id="context" onChange={setContext} value={context} />
+          <TextInput
+            id="context"
+            onChange={setContext}
+            placeholder="business, academic, cooking..."
+            value={context}
+          />
         </Field>
         <div className={styles.buttons}>
           <Button

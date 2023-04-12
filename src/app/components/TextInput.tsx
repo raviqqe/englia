@@ -3,14 +3,14 @@ import styles from "./TextInput.module.scss";
 interface Props {
   id: string;
   value?: string;
+  placeholder?: string;
   onChange: (text: string) => void;
 }
 
-export const TextInput = ({ id, value, onChange }: Props): JSX.Element => (
+export const TextInput = ({ onChange, ...props }: Props): JSX.Element => (
   <input
+    {...props}
     className={styles.input}
-    id={id}
     onChange={(event) => onChange(event.currentTarget.value)}
-    value={value}
   />
 );
