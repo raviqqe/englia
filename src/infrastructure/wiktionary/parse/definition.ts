@@ -13,6 +13,7 @@ import {
   separatedBy,
   choice,
   lazy,
+  any,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
@@ -148,11 +149,15 @@ export const word = (): Parser<
         prefix(
           many(blank()),
           sequence(
-            element(
-              (element) =>
-                (hasTag(element, "strong") && hasClass(element, "headword")) ||
-                // spell-checker: disable-next-line
-                (hasTag(element, "span") && hasClass(element, "infl-inline"))
+            inner(
+              element(
+                (element) =>
+                  (hasTag(element, "strong") &&
+                    hasClass(element, "headword")) ||
+                  // spell-checker: disable-next-line
+                  (hasTag(element, "span") && hasClass(element, "infl-inline"))
+              ),
+              any()
             ),
             option(skipTo(wordAttributes()))
           )
@@ -161,7 +166,7 @@ export const word = (): Parser<
     ),
     ([element, attributes]) => ({
       attributes: attributes ?? [],
-      word: domutils.textContent(element),
+      word: normalizeText(domutils.textContent(element)),
     })
   );
 
