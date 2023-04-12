@@ -1,6 +1,8 @@
 "use client";
 
+import { map } from "@raviqqe/hidash";
 import { useState } from "react";
+import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
   Button,
@@ -10,11 +12,9 @@ import {
 } from "@/app/components";
 import { Field } from "@/app/components/Field";
 import { Label } from "@/app/components/Label";
-import { normalizeText } from "@/domain";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
+import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { map } from "@raviqqe/hidash";
-import { useAsync } from "react-use";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
