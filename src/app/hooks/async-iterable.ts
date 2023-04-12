@@ -57,5 +57,5 @@ export const useAutomaticAsyncIterable = <T>(
     }
   }, [loading, next]);
 
-  return { value, loading };
+  return { loading, value };
 };
