@@ -13,8 +13,8 @@ export default (): JSX.Element => (
         <h1 className={styles.title}>Sign In</h1>
         <p className={styles.description}>
           Account sign-in enables device sync, word lists, flashcards, and even
-          more! If you subscribe to a premium plan, it will be associated with
-          your account.
+          more! If you subscribe to a premium plan later, it will be associated
+          with your account.
         </p>
       </div>
       <div className={styles.buttons}>
