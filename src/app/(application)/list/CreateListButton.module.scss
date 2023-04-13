@@ -2,10 +2,9 @@
   composes: card from "./WordList.module.scss";
   composes: clickButtonEffect from "@/app/system.module.scss";
   composes: hoverButtonEffect from "@/app/system.module.scss";
-  color: var(--secondary-text-color);
-  width: 100%;
 }
 
 .icon {
+  color: var(--secondary-text-color);
   font-size: 1.5rem;
 }
