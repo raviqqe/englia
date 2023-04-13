@@ -1,10 +1,10 @@
 import { stream, stringsToBytes } from "@raviqqe/hidash";
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 
-export const GET = async (request: Request): Promise<Response> => {
-  await httpRequestAuthorizer.authorize(request.headers.get("authorization"));
+export const GET = async ({ headers, url }: Request): Promise<Response> => {
+  await httpRequestAuthorizer.authorize(headers.get("authorization"));
 
-  const { searchParams } = new URL(request.url);
+  const { searchParams } = new URL(url);
   const word = searchParams.get("word");
   const context = searchParams.get("context");
 
