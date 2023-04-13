@@ -11,7 +11,7 @@ $primary-color: color.adjust(cadetblue, $lightness: -10%);
 $accent-color: #e62000;
 $dangerous-color: crimson;
 
-$background-color: whitesmoke;
+$background-surface-color: whitesmoke;
 $primary-surface-color: white;
 $border-color: lightgray;
 
@@ -69,7 +69,7 @@ $laptop-width: 1366px;
   --large-line-height: 1.5;
 
   color: var(--primary-text-color);
-  background: var(--background-color);
+  background: var(--background-surface-color);
   font-size: var(--font-size);
   accent-color: var(--primary-color);
 }
@@ -83,7 +83,7 @@ $laptop-width: 1366px;
   --small-shadow-color: #{$small-shadow-color};
   --inverted-shadow-color: #{$inverted-shadow-color};
 
-  --background-color: #{$background-color};
+  --background-surface-color: #{$background-surface-color};
   --primary-surface-color: #{$primary-surface-color};
   --border-color: #{$border-color};
 
@@ -109,7 +109,7 @@ $laptop-width: 1366px;
 
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
-  --background-color: #{dark-mode-color($background-color)};
+  --background-surface-color: #{dark-mode-color($background-surface-color)};
   --primary-surface-color: #{dark-mode-color($primary-surface-color)};
   --border-color: #{dark-mode-color($border-color)};
 
