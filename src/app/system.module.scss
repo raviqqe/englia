@@ -67,11 +67,14 @@ $laptop-width: 1366px;
   --max-component-width: 52rem;
   --modal-width: calc(100dvw - 2rem);
 
-  --font-size: 16px;
-  --small-font-size: 0.9rem;
   --smallest-font-size: 0.8rem;
+  --small-font-size: 0.9rem;
+  --font-size: 16px;
   --large-font-size: 1.1rem;
   --larger-font-size: 1.2rem;
+
+  --small-title-font-size: 1.3rem;
+  --title-font-size: 1.4rem;
 
   --high-z-index: 100;
   --modal-z-index: 1000;

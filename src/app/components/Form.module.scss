@@ -9,6 +9,11 @@
   box-shadow: var(--box-shadow);
 }
 
+.title {
+  font-size: var(--title-font-size);
+  margin: 0;
+}
+
 .buttons {
   display: flex;
   justify-content: flex-end;
