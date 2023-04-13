@@ -27,6 +27,7 @@ export * from "./Label";
 export * from "./Link";
 export * from "./LinkedText";
 export * from "./Loading";
+export * from "./LoadingEllipsis";
 export * from "./LoadingPlaceholder";
 export * from "./LoadingText";
 export * from "./MenuBox";
