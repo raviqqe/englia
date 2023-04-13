@@ -3,7 +3,7 @@
 .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: flex-end;
+  align-items: center;
   gap: 1rem;
   max-width: var(--max-component-width);
 
