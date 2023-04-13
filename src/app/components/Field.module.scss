@@ -13,3 +13,9 @@
     grid-template-rows: 1fr 1fr;
   }
 }
+
+.definition {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
