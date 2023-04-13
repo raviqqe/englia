@@ -7,22 +7,21 @@
   font-size: inherit;
   padding: 0.7em 1em;
   color: var(--inverted-text-color);
-  border: 0.1rem solid var(--primary-interactive-color);
+  border: var(--primary-interactive-border);
   border-radius: var(--large-border-radius);
   box-shadow: var(--box-shadow);
   flex-shrink: 0;
 }
 
 .secondary {
-  color: var(--secondary-text-color);
   background: var(--primary-surface-color);
-  border-color: var(--secondary-interactive-color);
-  box-shadow: var(--small-box-shadow);
+  border: var(--secondary-interactive-border);
+  color: var(--secondary-text-color);
 }
 
 .dangerous {
   background: var(--dangerous-interactive-color);
-  border-color: var(--dangerous-interactive-color);
+  border: var(--dangerous-interactive-border);
 }
 
 .disabled {

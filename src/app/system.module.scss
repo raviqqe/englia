@@ -13,17 +13,20 @@ $dangerous-color: crimson;
 
 $background-surface-color: whitesmoke;
 $primary-surface-color: white;
+
 $border-color: lightgray;
+$strong-border-color: darkgray;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
+$tertiary-text-color: #999;
 $dangerous-text-color: $dangerous-color;
 $interactive-text-color: $primary-color;
 $inverted-text-color: white;
 $active-text-color: green;
 $inactive-text-color: $secondary-text-color;
 
-$secondary-interactive-color: lightgray;
+$secondary-interactive-color: darkgray;
 
 $inverted-focus-color: rgba(255 255 255 / 40%);
 
@@ -39,11 +42,19 @@ $laptop-width: 1366px;
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
 
+  --weak-border: 0.04rem solid var(--border-color);
   --border: 0.07rem solid var(--border-color);
-  --thin-border: 0.04rem solid var(--border-color);
+  --strong-border: 0.08rem solid var(--strong-border-color);
+  --interactive-border-base: 0.1rem solid;
+  --primary-interactive-border: var(--interactive-border-base)
+    var(--primary-interactive-color);
+  --secondary-interactive-border: var(--interactive-border-base)
+    var(--secondary-interactive-color);
+  --dangerous-interactive-border: var(--interactive-border-base)
+    var(--dangerous-interactive-color);
 
-  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
   --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
+  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
 
   --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
 
@@ -56,11 +67,14 @@ $laptop-width: 1366px;
   --max-component-width: 52rem;
   --modal-width: calc(100dvw - 2rem);
 
-  --font-size: 16px;
-  --small-font-size: 0.9rem;
   --smallest-font-size: 0.8rem;
+  --small-font-size: 0.9rem;
+  --font-size: 16px;
   --large-font-size: 1.1rem;
   --larger-font-size: 1.2rem;
+
+  --small-title-font-size: 1.3rem;
+  --title-font-size: 1.4rem;
 
   --high-z-index: 100;
   --modal-z-index: 1000;
@@ -85,10 +99,13 @@ $laptop-width: 1366px;
 
   --background-surface-color: #{$background-surface-color};
   --primary-surface-color: #{$primary-surface-color};
+
   --border-color: #{$border-color};
+  --strong-border-color: #{$strong-border-color};
 
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
+  --tertiary-text-color: #{$tertiary-text-color};
   --dangerous-text-color: #{$dangerous-text-color};
   --interactive-text-color: #{$interactive-text-color};
   --inverted-text-color: #{$inverted-text-color};
@@ -111,10 +128,13 @@ $laptop-width: 1366px;
 
   --background-surface-color: #{dark-mode-color($background-surface-color)};
   --primary-surface-color: #{dark-mode-color($primary-surface-color)};
+
   --border-color: #{dark-mode-color($border-color)};
+  --strong-border-color: #{dark-mode-color($strong-border-color)};
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
+  --tertiary-text-color: #{dark-mode-color($tertiary-text-color)};
   --dangerous-text-color: #{dark-mode-color($dangerous-text-color)};
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
   --active-text-color: #{dark-mode-color($active-text-color)};

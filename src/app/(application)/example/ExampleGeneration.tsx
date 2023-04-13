@@ -2,9 +2,12 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
+import { FaArrowDown } from "react-icons/fa";
 import styles from "./ExampleGeneration.module.scss";
 import {
+  Ai,
   AiExampleList,
+  AiLoading,
   Button,
   Field,
   Form,
@@ -57,6 +60,7 @@ export const ExampleGeneration = (): JSX.Element => {
           );
           setCurrentWord(word);
         }}
+        title="Input"
       >
         <Field
           description="A word or phrase to use in examples"
@@ -76,14 +80,26 @@ export const ExampleGeneration = (): JSX.Element => {
           <TextInput
             id="context"
             onChange={setContext}
-            placeholder="cooking, mathematics, programming..."
+            placeholder="cooking, business..."
             value={context}
           />
         </Field>
       </Form>
-      {iterable && (
-        <AiExampleList list={value?.join("") ?? ""} words={[currentWord]} />
-      )}
+      <div className={styles.icon}>
+        <FaArrowDown />
+      </div>
+      <div className={styles.section}>
+        <h2 className={styles.title}>Output</h2>
+        <div className={styles.output}>
+          {!iterable ? (
+            <Ai>Hello!</Ai>
+          ) : value ? (
+            <AiExampleList list={value.join("")} words={[currentWord]} />
+          ) : (
+            <AiLoading />
+          )}
+        </div>
+      </div>
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />

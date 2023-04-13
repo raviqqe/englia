@@ -1,7 +1,7 @@
 .container {
   margin: 0;
   color: var(--secondary-text-color);
-  font-size: 1.4rem;
+  font-size: var(--title-font-size);
   padding-bottom: 0.2em;
   border-bottom: 0.15rem solid var(--primary-color);
 }

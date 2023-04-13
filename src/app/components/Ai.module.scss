@@ -1,0 +1,19 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+
+  &.multiLine {
+    align-items: flex-start;
+  }
+}
+
+.icon {
+  font-size: 2rem;
+  line-height: 0;
+}
+
+.content {
+  font-size: var(--larger-font-size);
+}
