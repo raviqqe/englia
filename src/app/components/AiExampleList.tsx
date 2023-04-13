@@ -1,5 +1,6 @@
 import styles from "./AiExampleList.module.scss";
 import { LinkedText } from "./LinkedText";
+import { LoadingEllipsis } from "./LoadingEllipsis";
 import { AiIcon } from "./icons";
 import { parseList } from "@/domain";
 
@@ -14,11 +15,17 @@ export const AiExampleList = ({ words, list }: Props): JSX.Element => (
       <AiIcon />
     </div>
     <ul className={styles.examples}>
-      {parseList(list).map((example) => (
-        <li key={example}>
-          <LinkedText words={words}>{example}</LinkedText>
+      {list ? (
+        parseList(list).map((example) => (
+          <li key={example}>
+            <LinkedText words={words}>{example}</LinkedText>
+          </li>
+        ))
+      ) : (
+        <li>
+          <LoadingEllipsis className={styles.loading} />
         </li>
-      ))}
+      )}
     </ul>
   </div>
 );
