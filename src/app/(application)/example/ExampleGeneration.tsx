@@ -16,6 +16,7 @@ import {
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { FaArrowDown } from "react-icons/fa";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -82,9 +83,18 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {iterable && (
-        <AiExampleList list={value?.join("") ?? ""} words={[currentWord]} />
-      )}
+      <div className={styles.icon}>
+        <FaArrowDown />
+      </div>
+      <div className={styles.section}>
+        <h2 className={styles.title}>Output</h2>
+        <div className={styles.output}>
+          <AiExampleList
+            list={iterable ? value?.join("") ?? "" : "- Hello, sir!"}
+            words={[currentWord]}
+          />
+        </div>
+      </div>
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
