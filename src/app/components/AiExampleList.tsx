@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const AiExampleList = ({ words, list }: Props): JSX.Element => (
-  <Ai>
+  <Ai multiLine>
     <ul className={styles.examples}>
       {parseList(list).map((example) => (
         <li key={example}>
