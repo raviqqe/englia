@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AppLink } from "./AppLink";
 import styles from "./Header.module.scss";
-import { ApplicationName, Image } from "@/app/components";
+import { ApplicationLogo, ApplicationName, Image } from "@/app/components";
 
 const logoSize = 42;
 
@@ -9,13 +9,7 @@ export const Header = (): JSX.Element => (
   <header className={styles.container}>
     <div className={styles.leftContainer}>
       <Link className={styles.titleContainer} href="/about">
-        <Image
-          alt="Logo"
-          className={styles.icon}
-          height={logoSize}
-          src="/icon.svg"
-          width={logoSize}
-        />
+        <ApplicationLogo className={styles.icon} size={logoSize} />
         <h1 className={styles.title}>
           <ApplicationName />
         </h1>

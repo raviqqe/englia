@@ -7,11 +7,20 @@ import {
 
 export default (): JSX.Element => (
   <main className={styles.container}>
-    <h1 className={styles.title}>Sign In</h1>
-    <div className={styles.buttons}>
-      <GoogleSignInButton />
-      <MicrosoftSignInButton />
-      <AppleSignInButton />
+    <div className={styles.content}>
+      <div className={styles.descriptionContainer}>
+        <h1 className={styles.title}>Sign In</h1>
+        <p className={styles.description}>
+          Account sign-in enables device sync, word lists, flashcards, and even
+          more! If you subscribe to a premium plan, it will be associated with
+          your account.
+        </p>
+      </div>
+      <div className={styles.buttons}>
+        <GoogleSignInButton />
+        <MicrosoftSignInButton />
+        <AppleSignInButton />
+      </div>
     </div>
   </main>
 );
