@@ -2,10 +2,8 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
-import { FaArrowDown } from "react-icons/fa";
 import styles from "./ExampleGeneration.module.scss";
 import {
-  Ai,
   AiExampleList,
   AiLoading,
   Button,
@@ -47,7 +45,7 @@ export const ExampleGeneration = (): JSX.Element => {
               Reset
             </Button>
             <Button disabled={!word} type="submit">
-              Generate
+              View
             </Button>
           </>
         }
@@ -60,7 +58,7 @@ export const ExampleGeneration = (): JSX.Element => {
           );
           setCurrentWord(word);
         }}
-        title="Input"
+        title="Inputs"
       >
         <Field
           description="A word or phrase to use in examples"
@@ -85,21 +83,18 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      <div className={styles.icon}>
-        <FaArrowDown />
-      </div>
-      <div className={styles.section}>
-        <h2 className={styles.title}>Output</h2>
-        <div className={styles.output}>
-          {!iterable ? (
-            <Ai>Hello!</Ai>
-          ) : value ? (
-            <AiExampleList list={value.join("")} words={[currentWord]} />
-          ) : (
-            <AiLoading />
-          )}
+      {iterable && (
+        <div className={styles.section}>
+          <h2 className={styles.title}>Examples</h2>
+          <div className={styles.output}>
+            {value ? (
+              <AiExampleList list={value.join("")} words={[currentWord]} />
+            ) : (
+              <AiLoading />
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />

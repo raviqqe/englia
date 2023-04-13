@@ -1,6 +1,6 @@
 export * from "./Ai";
-export * from "./AiLoading";
 export * from "./AiExampleList";
+export * from "./AiLoading";
 export * from "./AndroidAppBadge";
 export * from "./AppleSignInButton";
 export * from "./ApplicationLogo";
@@ -27,6 +27,7 @@ export * from "./GoogleSignInButton";
 export * from "./IconButton";
 export * from "./icons";
 export * from "./Image";
+export * from "./InformationButton";
 export * from "./IOsAppBadge";
 export * from "./Label";
 export * from "./LegalLinkList";

@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import { Description } from "./Field/Description";
 import styles from "./Field.module.scss";
+import { InformationButton } from "./InformationButton";
 
 interface Props {
   label: ReactNode;
@@ -10,9 +10,9 @@ interface Props {
 
 export const Field = ({ label, description, children }: Props): JSX.Element => (
   <div className={styles.container}>
-    <div className={styles.definition}>
+    <div className={styles.label}>
       {label}
-      {description && <Description>{description}</Description>}
+      {description && <InformationButton>{description}</InformationButton>}
     </div>
     {children}
   </div>
