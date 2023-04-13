@@ -1,8 +1,11 @@
-import styles from "./page.module.scss";"
+import { FaApple, FaGoogle, FaMicrosoft } from "react-icons/fa";
+import { SignInButton } from "../(application)/profile/SignInButton";
+import styles from "./page.module.scss";
+import { AuthenticationProvider } from "@/domain";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
-    <h1>Sign In</h1>
+    <h1 className={styles.title}>Sign In</h1>
     <div className={styles.buttons}>
       <SignInButton
         icon={<FaGoogle />}
