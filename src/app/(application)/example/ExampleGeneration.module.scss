@@ -11,12 +11,11 @@
   gap: 1.5rem;
   padding: 1.5rem;
   box-shadow: var(--box-shadow);
-  border: 0.1rem solid var(--primary-color);
+  border: var(--highlight-border);
   border-radius: var(--border-radius);
 }
 
 .title {
-  font-size: var(--small-title-font-size);
   margin: 0;
 }
 

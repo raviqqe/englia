@@ -16,6 +16,7 @@ $primary-surface-color: white;
 
 $border-color: lightgray;
 $strong-border-color: darkgray;
+$highlight-border-color: color.adjust(cadetblue, $lightness: 30%);
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
@@ -45,6 +46,7 @@ $laptop-width: 1366px;
   --weak-border: 0.04rem solid var(--border-color);
   --border: 0.07rem solid var(--border-color);
   --strong-border: 0.08rem solid var(--strong-border-color);
+  --highlight-border: 0.08rem solid var(--highlight-border-color);
   --interactive-border-base: 0.1rem solid;
   --primary-interactive-border: var(--interactive-border-base)
     var(--primary-interactive-color);
@@ -102,6 +104,7 @@ $laptop-width: 1366px;
 
   --border-color: #{$border-color};
   --strong-border-color: #{$strong-border-color};
+  --highlight-border-color: #{$highlight-border-color};
 
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
@@ -131,6 +134,7 @@ $laptop-width: 1366px;
 
   --border-color: #{dark-mode-color($border-color)};
   --strong-border-color: #{dark-mode-color($strong-border-color)};
+  --highlight-border-color: #{dark-mode-color($highlight-border-color)};
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
