@@ -4,7 +4,6 @@ import { map } from "@raviqqe/hidash";
 import { useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import {
-  Ai,
   AiExampleList,
   AiLoading,
   Button,
@@ -46,7 +45,7 @@ export const ExampleGeneration = (): JSX.Element => {
               Reset
             </Button>
             <Button disabled={!word} type="submit">
-              Generate
+              View
             </Button>
           </>
         }
