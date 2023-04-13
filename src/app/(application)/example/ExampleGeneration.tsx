@@ -59,8 +59,8 @@ export const ExampleGeneration = (): JSX.Element => {
         }}
       >
         <Field
-          label={<Label htmlFor="word">Word</Label>}
           description="A word or phrase to use in examples"
+          label={<Label htmlFor="word">Word</Label>}
         >
           <TextInput
             id="word"
@@ -70,8 +70,8 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
         <Field
-          label={<Label htmlFor="context">Context</Label>}
           description="Words or sentences describing context where the word is used. (optional)"
+          label={<Label htmlFor="context">Context</Label>}
         >
           <TextInput
             id="context"
