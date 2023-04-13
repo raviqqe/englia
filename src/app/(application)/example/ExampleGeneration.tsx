@@ -2,7 +2,6 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
-import { FaArrowDown } from "react-icons/fa";
 import styles from "./ExampleGeneration.module.scss";
 import {
   Ai,
@@ -19,6 +18,7 @@ import {
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { MdDoubleArrow } from "react-icons/md";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -86,7 +86,7 @@ export const ExampleGeneration = (): JSX.Element => {
         </Field>
       </Form>
       <div className={styles.icon}>
-        <FaArrowDown />
+        <MdDoubleArrow />
       </div>
       <div className={styles.section}>
         <h2 className={styles.title}>Output</h2>
