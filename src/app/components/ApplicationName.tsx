@@ -1,6 +1,6 @@
+import classNames from "classnames";
 import { Teko } from "next/font/google";
 import configuration from "@/configuration.json";
-import classNames from "classnames";
 
 const font = Teko({ subsets: ["latin"], weight: "300" });
 

@@ -3,9 +3,13 @@
 import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
+import { Footer } from "../Footer";
+import { Link } from "../Link";
+import { Loading } from "../Loading";
+import { Message } from "../Message";
 import { WordGroup } from "../WordGroup";
+import { WordPillLink } from "../WordPillLink";
 import styles from "./SearchHistory.module.scss";
-import { Footer, Link, WordPillLink, Loading, Message } from "@/app/components";
 import { useAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";

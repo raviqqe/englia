@@ -1,9 +1,9 @@
 "use client";
 
-import { authenticationController } from "@/main/client";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAsync } from "react-use";
+import { authenticationController } from "@/main/client";
 
 export const SignInRedirect = (): null => {
   const router = useRouter();
@@ -13,7 +13,7 @@ export const SignInRedirect = (): null => {
     if (value) {
       router.push("/");
     }
-  }, [value]);
+  }, [router, value]);
 
   return null;
 };
