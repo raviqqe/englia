@@ -1,27 +1,17 @@
-import { FaApple, FaGoogle, FaMicrosoft } from "react-icons/fa";
-import { SignInButton } from "../(application)/profile/SignInButton";
 import styles from "./page.module.scss";
-import { AuthenticationProvider } from "@/domain";
+import {
+  AppleSignInButton,
+  GoogleSignInButton,
+  MicrosoftSignInButton,
+} from "@/app/components";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
     <h1 className={styles.title}>Sign In</h1>
     <div className={styles.buttons}>
-      <SignInButton
-        icon={<FaGoogle />}
-        name="Google"
-        provider={AuthenticationProvider.Google}
-      />
-      <SignInButton
-        icon={<FaMicrosoft />}
-        name="Microsoft"
-        provider={AuthenticationProvider.Microsoft}
-      />
-      <SignInButton
-        icon={<FaApple />}
-        name="Apple"
-        provider={AuthenticationProvider.Apple}
-      />
+      <GoogleSignInButton />
+      <MicrosoftSignInButton />
+      <AppleSignInButton />
     </div>
   </main>
 );
