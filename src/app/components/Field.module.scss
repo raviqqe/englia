@@ -1,4 +1,4 @@
-@import "@/app/system.module.scss";
+@import "@/app/system.module";
 
 .container {
   display: grid;
@@ -9,5 +9,7 @@
   max-width: var(--max-component-width);
 
   @container (max-width: $phone-width) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
   }
 }
