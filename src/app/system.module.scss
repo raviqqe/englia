@@ -15,7 +15,7 @@ $background-surface-color: whitesmoke;
 $primary-surface-color: white;
 
 $border-color: lightgray;
-$strong-border-color: white;
+$strong-border-color: dimgray;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
@@ -41,9 +41,9 @@ $laptop-width: 1366px;
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
 
-  --thin-border: 0.04rem solid var(--border-color);
+  --weak-border: 0.04rem solid var(--border-color);
   --border: 0.07rem solid var(--border-color);
-  --strong-border: 0.1rem solid var(--strong-border-color);
+  --strong-border: 0.08rem solid var(--strong-border-color);
 
   --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
   --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
@@ -88,7 +88,9 @@ $laptop-width: 1366px;
 
   --background-surface-color: #{$background-surface-color};
   --primary-surface-color: #{$primary-surface-color};
+
   --border-color: #{$border-color};
+  --strong-border-color: #{$strong-border-color};
 
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
@@ -114,7 +116,9 @@ $laptop-width: 1366px;
 
   --background-surface-color: #{dark-mode-color($background-surface-color)};
   --primary-surface-color: #{dark-mode-color($primary-surface-color)};
+
   --border-color: #{dark-mode-color($border-color)};
+  --strong-border-color: #{dark-mode-color($strong-border-color)};
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
