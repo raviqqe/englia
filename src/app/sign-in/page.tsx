@@ -1,3 +1,4 @@
+import { SignInRedirect } from "./SignInRedirect";
 import styles from "./page.module.scss";
 import {
   AppleSignInButton,
@@ -21,6 +22,7 @@ export default (): JSX.Element => (
         <MicrosoftSignInButton />
         <AppleSignInButton />
       </div>
+      <SignInRedirect />
     </div>
   </main>
 );
