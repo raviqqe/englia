@@ -41,7 +41,7 @@
 
   // We assume that back sides are always larger than front ones.
   &.back {
-    background: var(--card-background-color);
+    background: var(--primary-surface-color);
     border: var(--border);
     transform: rotateY(180deg);
   }

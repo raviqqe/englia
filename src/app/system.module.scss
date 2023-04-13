@@ -11,8 +11,8 @@ $primary-color: color.adjust(cadetblue, $lightness: -10%);
 $accent-color: #e62000;
 $dangerous-color: crimson;
 
-$background-color: whitesmoke;
-$card-background-color: white;
+$background-surface-color: whitesmoke;
+$primary-surface-color: white;
 $border-color: lightgray;
 
 $primary-text-color: #363636;
@@ -69,7 +69,7 @@ $laptop-width: 1366px;
   --large-line-height: 1.5;
 
   color: var(--primary-text-color);
-  background: var(--background-color);
+  background: var(--background-surface-color);
   font-size: var(--font-size);
   accent-color: var(--primary-color);
 }
@@ -83,8 +83,8 @@ $laptop-width: 1366px;
   --small-shadow-color: #{$small-shadow-color};
   --inverted-shadow-color: #{$inverted-shadow-color};
 
-  --background-color: #{$background-color};
-  --card-background-color: #{$card-background-color};
+  --background-surface-color: #{$background-surface-color};
+  --primary-surface-color: #{$primary-surface-color};
   --border-color: #{$border-color};
 
   --primary-text-color: #{$primary-text-color};
@@ -109,8 +109,8 @@ $laptop-width: 1366px;
 
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
-  --background-color: #{dark-mode-color($background-color)};
-  --card-background-color: #{dark-mode-color($card-background-color)};
+  --background-surface-color: #{dark-mode-color($background-surface-color)};
+  --primary-surface-color: #{dark-mode-color($primary-surface-color)};
   --border-color: #{dark-mode-color($border-color)};
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};

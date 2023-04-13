@@ -102,6 +102,6 @@
     @include paper;
 
     transform: rotate(-2deg) translateX(0.5rem);
-    background: var(--card-background-color);
+    background: var(--primary-surface-color);
   }
 }
