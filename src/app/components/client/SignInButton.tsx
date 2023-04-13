@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { Button } from "@/app/components";
+import { Button } from "../Button";
 import { useSettings } from "@/app/hooks";
 import { type AuthenticationProvider } from "@/domain";
 import { signInHandler } from "@/main/client";

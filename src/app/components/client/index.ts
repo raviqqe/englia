@@ -4,5 +4,6 @@ export * from "./AddToListButton";
 export * from "./SearchBar";
 export * from "./SearchHistory";
 export * from "./ShareButton";
+export * from "./SignInButton";
 export * from "./SubscribeButton";
 export * from "./Toaster";

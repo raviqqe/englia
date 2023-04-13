@@ -1,13 +1,16 @@
 "use client";
 
-import { FaApple, FaGoogle, FaMicrosoft } from "react-icons/fa";
 import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem";
-import { SignInButton } from "./SignInButton";
 import { SignOutButton } from "./SignOutButton";
-import { BooleanStatus, LoadingPlaceholder } from "@/app/components";
+import {
+  AppleSignInButton,
+  BooleanStatus,
+  GoogleSignInButton,
+  LoadingPlaceholder,
+  MicrosoftSignInButton,
+} from "@/app/components";
 import { useSettings } from "@/app/hooks";
-import { AuthenticationProvider } from "@/domain";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -36,21 +39,9 @@ export const AccountSettingItem = (): JSX.Element => {
           <SignOutButton />
         ) : (
           <div className={styles.buttons}>
-            <SignInButton
-              icon={<FaGoogle />}
-              name="Google"
-              provider={AuthenticationProvider.Google}
-            />
-            <SignInButton
-              icon={<FaMicrosoft />}
-              name="Microsoft"
-              provider={AuthenticationProvider.Microsoft}
-            />
-            <SignInButton
-              icon={<FaApple />}
-              name="Apple"
-              provider={AuthenticationProvider.Apple}
-            />
+            <GoogleSignInButton />
+            <MicrosoftSignInButton />
+            <AppleSignInButton />
           </div>
         )}
       </LoadingPlaceholder>

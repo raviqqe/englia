@@ -1,4 +1,4 @@
-import { ExternalLink } from "./ExternalLink";
+import { LegalLinkList } from "../components";
 import styles from "./Footer.module.scss";
 import configuration from "@/configuration.json";
 
@@ -9,8 +9,7 @@ export const Footer = (): JSX.Element => (
       reserved.
     </div>
     <div>
-      <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
-      <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>
+      <LegalLinkList />
     </div>
   </footer>
 );
