@@ -57,8 +57,8 @@ export const ExampleGeneration = (): JSX.Element => {
         }}
       >
         <Field
-          label={<Label htmlFor="word">Word (or idiom)</Label>}
-          description="The word to use in examples"
+          label={<Label htmlFor="word">Word</Label>}
+          description="A word or phrase to use in examples"
         >
           <TextInput
             id="word"
