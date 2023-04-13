@@ -7,6 +7,7 @@ import {
   AiExampleList,
   Button,
   Field,
+  Form,
   Label,
   Loading,
   SignInRequiredMessage,
@@ -29,10 +30,8 @@ export const ExampleGeneration = (): JSX.Element => {
     <Loading />
   ) : signedIn ? (
     <div className={styles.container}>
-      <form
-        className={styles.form}
-        onSubmit={(event) => {
-          event.preventDefault();
+      <Form
+        onSubmit={() => {
           // TODO Use a non-batched version of useAsyncIterable.
           setIterable(
             map(internalApiClient.generateExamples(word, context), (value) => [
@@ -71,7 +70,7 @@ export const ExampleGeneration = (): JSX.Element => {
             Generate
           </Button>
         </div>
-      </form>
+      </Form>
       {iterable && (
         <AiExampleList list={value?.join("") ?? ""} words={[word]} />
       )}
