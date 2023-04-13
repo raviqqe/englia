@@ -20,6 +20,7 @@ import { internalApiClient } from "@/main/client";
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
   const [word, setWord] = useState("");
+  const [currentWord, setCurrentWord] = useState("");
   const [context, setContext] = useState("");
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
@@ -54,9 +55,13 @@ export const ExampleGeneration = (): JSX.Element => {
               value,
             ])
           );
+          setCurrentWord(word);
         }}
       >
-        <Field label={<Label htmlFor="word">Word (or idiom)</Label>}>
+        <Field
+          description="A word or phrase to use in examples"
+          label={<Label htmlFor="word">Word</Label>}
+        >
           <TextInput
             id="word"
             onChange={(word) => setWord(normalizeText(word))}
@@ -64,17 +69,20 @@ export const ExampleGeneration = (): JSX.Element => {
             value={word}
           />
         </Field>
-        <Field label={<Label htmlFor="context">Context</Label>}>
+        <Field
+          description="Words or sentences describing context where the word is used. (optional)"
+          label={<Label htmlFor="context">Context</Label>}
+        >
           <TextInput
             id="context"
             onChange={setContext}
-            placeholder="business, academic, cooking..."
+            placeholder="cooking, mathematics, programming..."
             value={context}
           />
         </Field>
       </Form>
       {iterable && (
-        <AiExampleList list={value?.join("") ?? ""} words={[word]} />
+        <AiExampleList list={value?.join("") ?? ""} words={[currentWord]} />
       )}
     </div>
   ) : (
