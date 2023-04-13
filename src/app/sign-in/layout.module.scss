@@ -16,9 +16,13 @@
 .header {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.8rem;
+  justify-content: space-between;
   padding: 1rem 1.5rem;
+}
+
+.titleContainer {
+  display: flex;
+  gap: 0.8rem;
 }
 
 .title {
