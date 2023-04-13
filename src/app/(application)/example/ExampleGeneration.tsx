@@ -31,6 +31,22 @@ export const ExampleGeneration = (): JSX.Element => {
   ) : signedIn ? (
     <div className={styles.container}>
       <Form
+        buttons={
+          <>
+            <Button
+              onClick={() => {
+                setWord("");
+                setContext("");
+              }}
+              theme="secondary"
+            >
+              Reset
+            </Button>
+            <Button disabled={!word} type="submit">
+              Generate
+            </Button>
+          </>
+        }
         onSubmit={() => {
           // TODO Use a non-batched version of useAsyncIterable.
           setIterable(
@@ -56,20 +72,6 @@ export const ExampleGeneration = (): JSX.Element => {
             value={context}
           />
         </Field>
-        <div className={styles.buttons}>
-          <Button
-            onClick={() => {
-              setWord("");
-              setContext("");
-            }}
-            theme="secondary"
-          >
-            Reset
-          </Button>
-          <Button disabled={!word} type="submit">
-            Generate
-          </Button>
-        </div>
       </Form>
       {iterable && (
         <AiExampleList list={value?.join("") ?? ""} words={[word]} />

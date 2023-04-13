@@ -4,3 +4,9 @@
   gap: 1.5rem;
   container-type: inline-size;
 }
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}

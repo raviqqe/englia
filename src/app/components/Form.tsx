@@ -1,12 +1,13 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./Form.module.scss";
 
 interface Props {
   children: ReactNode;
+  buttons?: ReactNode;
   onSubmit?: () => void;
 }
 
-export const Form = ({ children, onSubmit }: Props): JSX.Element => (
+export const Form = ({ children, buttons, onSubmit }: Props): JSX.Element => (
   <form
     className={styles.container}
     onSubmit={(event) => {
@@ -15,5 +16,6 @@ export const Form = ({ children, onSubmit }: Props): JSX.Element => (
     }}
   >
     {children}
+    {buttons && <div className={styles.buttons}>{buttons}</div>}
   </form>
 );
