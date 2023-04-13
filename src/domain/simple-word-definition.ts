@@ -1,4 +1,4 @@
-import { WordDefinition } from "./word-definition";
+import { type WordDefinition } from "./word-definition";
 
 export interface SimpleWordDefinition {
   definition: string;

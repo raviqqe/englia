@@ -2,9 +2,12 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
+import { FaArrowDown } from "react-icons/fa";
 import styles from "./ExampleGeneration.module.scss";
 import {
+  Ai,
   AiExampleList,
+  AiLoading,
   Button,
   Field,
   Form,
@@ -16,7 +19,6 @@ import {
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { FaArrowDown } from "react-icons/fa";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -89,10 +91,13 @@ export const ExampleGeneration = (): JSX.Element => {
       <div className={styles.section}>
         <h2 className={styles.title}>Output</h2>
         <div className={styles.output}>
-          <AiExampleList
-            list={iterable ? value?.join("") ?? "" : "- Hello, sir!"}
-            words={[currentWord]}
-          />
+          {!iterable ? (
+            <Ai>Hello!</Ai>
+          ) : value ? (
+            <AiExampleList list={value.join("")} words={[currentWord]} />
+          ) : (
+            <AiLoading />
+          )}
         </div>
       </div>
     </div>
