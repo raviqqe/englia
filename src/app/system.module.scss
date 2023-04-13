@@ -44,6 +44,13 @@ $laptop-width: 1366px;
   --weak-border: 0.04rem solid var(--border-color);
   --border: 0.07rem solid var(--border-color);
   --strong-border: 0.08rem solid var(--strong-border-color);
+  --interactive-border-base: 0.1rem solid;
+  --primary-interactive-border: var(--interactive-border-base)
+    var(--primary-interactive-color);
+  --secondary-interactive-border: var(--interactive-border-base)
+    var(--secondary-interactive-color);
+  --dangerous-interactive-border: var(--interactive-border-base)
+    var(--dangerous-interactive-color);
 
   --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
   --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
