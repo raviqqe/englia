@@ -1,10 +1,11 @@
 import { type Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Ubuntu_Mono } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import configuration from "@/configuration.json";
 import "./global.scss";
+import classNames from "classnames";
 
 export const metadata: Metadata = {
   description: configuration.description,
@@ -16,7 +17,12 @@ export const metadata: Metadata = {
   title: configuration.title,
 };
 
-const font = Inter({ subsets: ["latin"] });
+const monospaceFont = Ubuntu_Mono({
+  subsets: ["latin"],
+  variable: "--monospace-font",
+  weight: "400",
+});
+const defaultFont = Inter({ subsets: ["latin"] });
 
 interface Props {
   children: ReactNode;
@@ -25,7 +31,9 @@ interface Props {
 export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head />
-    <body className={font.className}>{children}</body>
+    <body className={classNames(defaultFont.className, monospaceFont.variable)}>
+      {children}
+    </body>
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
   </html>
