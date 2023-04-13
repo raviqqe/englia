@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./AiExampleList.module.scss";
+import styles from "./Ai.module.scss";
 import { AiIcon } from "./icons";
 
 interface Props {
