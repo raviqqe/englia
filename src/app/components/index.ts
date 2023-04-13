@@ -18,6 +18,7 @@ export * from "./Field";
 export * from "./Flashcard";
 export * from "./FlatButton";
 export * from "./Footer";
+export * from "./Form";
 export * from "./IconButton";
 export * from "./icons";
 export * from "./Image";
