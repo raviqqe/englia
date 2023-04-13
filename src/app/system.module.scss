@@ -13,7 +13,9 @@ $dangerous-color: crimson;
 
 $background-surface-color: whitesmoke;
 $primary-surface-color: white;
+
 $border-color: lightgray;
+$strong-border-color: white;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
@@ -39,11 +41,12 @@ $laptop-width: 1366px;
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
 
-  --border: 0.07rem solid var(--border-color);
   --thin-border: 0.04rem solid var(--border-color);
+  --border: 0.07rem solid var(--border-color);
+  --strong-border: 0.1rem solid var(--strong-border-color);
 
-  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
   --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
+  --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
 
   --text-shadow: 0 0.05rem 0.2rem var(--shadow-color);
 
