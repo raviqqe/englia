@@ -10,7 +10,12 @@ export const LinkedText = ({ words, children }: Props): JSX.Element => (
   <>
     {tokenize(children).map(({ value, isWord }, index) =>
       isWord ? (
-        <WordLink highlighted={words?.includes(value)} key={index}>
+        <WordLink
+          highlighted={
+            !!words?.find((word) => word.toLowerCase() === value.toLowerCase())
+          }
+          key={index}
+        >
           {value}
         </WordLink>
       ) : (
