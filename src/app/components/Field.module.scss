@@ -1,16 +1,14 @@
 @import "@/app/system.module";
 
 .container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
   max-width: var(--max-component-width);
 
   @container (max-width: #{$phone-width}) {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    flex-direction: column;
   }
 }
 
