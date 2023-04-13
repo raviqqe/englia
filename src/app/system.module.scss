@@ -19,6 +19,7 @@ $strong-border-color: darkgray;
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;
+$tertiary-text-color: #999;
 $dangerous-text-color: $dangerous-color;
 $interactive-text-color: $primary-color;
 $inverted-text-color: white;
@@ -101,6 +102,7 @@ $laptop-width: 1366px;
 
   --primary-text-color: #{$primary-text-color};
   --secondary-text-color: #{$secondary-text-color};
+  --tertiary-text-color: #{$tertiary-text-color};
   --dangerous-text-color: #{$dangerous-text-color};
   --interactive-text-color: #{$interactive-text-color};
   --inverted-text-color: #{$inverted-text-color};
@@ -129,6 +131,7 @@ $laptop-width: 1366px;
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
   --secondary-text-color: #{dark-mode-color($secondary-text-color)};
+  --tertiary-text-color: #{dark-mode-color($tertiary-text-color)};
   --dangerous-text-color: #{dark-mode-color($dangerous-text-color)};
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
   --active-text-color: #{dark-mode-color($active-text-color)};
