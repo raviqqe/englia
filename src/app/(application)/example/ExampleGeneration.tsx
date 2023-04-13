@@ -76,7 +76,7 @@ export const ExampleGeneration = (): JSX.Element => {
           <TextInput
             id="context"
             onChange={setContext}
-            placeholder="cooking, mathematics, programming..."
+            placeholder="cooking, business..."
             value={context}
           />
         </Field>
