@@ -56,7 +56,10 @@ export const ExampleGeneration = (): JSX.Element => {
           );
         }}
       >
-        <Field label={<Label htmlFor="word">Word (or idiom)</Label>}>
+        <Field
+          label={<Label htmlFor="word">Word (or idiom)</Label>}
+          description="The word to use in examples"
+        >
           <TextInput
             id="word"
             onChange={(word) => setWord(normalizeText(word))}
@@ -64,7 +67,10 @@ export const ExampleGeneration = (): JSX.Element => {
             value={word}
           />
         </Field>
-        <Field label={<Label htmlFor="context">Context</Label>}>
+        <Field
+          label={<Label htmlFor="context">Context</Label>}
+          description="Words or sentences describing context where the word is used. (Optional)"
+        >
           <TextInput
             id="context"
             onChange={setContext}
