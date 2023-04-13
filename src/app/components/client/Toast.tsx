@@ -9,7 +9,7 @@ interface Props {
 export const Toast = ({ toast: value }: Props): JSX.Element => (
   <ToastBar
     style={{
-      background: "var(--card-background-color)",
+      background: "var(--primary-surface-color)",
       border: "var(--border)",
       boxShadow: "var(--box-shadow)",
       color: "var(--primary-text-color)",

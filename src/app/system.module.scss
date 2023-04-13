@@ -12,7 +12,7 @@ $accent-color: #e62000;
 $dangerous-color: crimson;
 
 $background-color: whitesmoke;
-$card-background-color: white;
+$primary-surface-color: white;
 $border-color: lightgray;
 
 $primary-text-color: #363636;
@@ -84,7 +84,7 @@ $laptop-width: 1366px;
   --inverted-shadow-color: #{$inverted-shadow-color};
 
   --background-color: #{$background-color};
-  --card-background-color: #{$card-background-color};
+  --primary-surface-color: #{$primary-surface-color};
   --border-color: #{$border-color};
 
   --primary-text-color: #{$primary-text-color};
@@ -110,7 +110,7 @@ $laptop-width: 1366px;
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
   --background-color: #{dark-mode-color($background-color)};
-  --card-background-color: #{dark-mode-color($card-background-color)};
+  --primary-surface-color: #{dark-mode-color($primary-surface-color)};
   --border-color: #{dark-mode-color($border-color)};
 
   --primary-text-color: #{dark-mode-color($primary-text-color)};
