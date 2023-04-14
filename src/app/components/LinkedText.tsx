@@ -20,17 +20,18 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
     }
 
     for (const word of words) {
+      const length = 2 * word.split(" ").length - 1;
       if (
         word ===
         textWords
-          .slice(0, 2 * word.split(" ").length - 1)
+          .slice(0, length)
           .map(({ value }) => value.toLowerCase())
           .join("")
       ) {
         elements.push(
           <WordLink highlighted key={elements.length}>
             {textWords
-              .splice(0, words.length)
+              .splice(0, length)
               .map(({ value }) => value)
               .join(" ")}
           </WordLink>
@@ -41,7 +42,7 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
 
     const word = textWords.shift();
 
-    if (word) {
+    if (word?.isWord) {
       elements.push(<WordLink key={elements.length}>{word.value}</WordLink>);
     }
   }

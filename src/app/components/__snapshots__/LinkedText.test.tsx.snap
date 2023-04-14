@@ -11,22 +11,8 @@ exports[`renders a highlighted link 1`] = `
 exports[`renders a highlighted phrase 1`] = `
 <div>
   <b>
-    foo
+    foo   bar
   </b>
-  <a
-    class="_link_e34c75"
-    href="/definition/%20"
-    title="Definition of  "
-  >
-     
-  </a>
-  <a
-    class="_link_e34c75"
-    href="/definition/bar"
-    title="Definition of bar"
-  >
-    bar
-  </a>
 </div>
 `;
 
@@ -34,18 +20,21 @@ exports[`renders a highlighted phrase in sentence 1`] = `
 <div>
   <a
     class="_link_e34c75"
-    href="/definition/foo"
-    title="Definition of foo"
+    href="/definition/apple"
+    title="Definition of apple"
   >
-    foo
+    apple
   </a>
    
+  <b>
+    foo   bar
+  </b>
   <a
     class="_link_e34c75"
-    href="/definition/bar"
-    title="Definition of bar"
+    href="/definition/pen"
+    title="Definition of pen"
   >
-    bar
+    pen
   </a>
 </div>
 `;
@@ -78,6 +67,17 @@ exports[`renders a link and a non-link 1`] = `
 exports[`renders a non-link 1`] = `
 <div>
   ,
+</div>
+`;
+
+exports[`renders two highlighted phrases 1`] = `
+<div>
+  <b>
+    foo   bar
+  </b>
+  <b>
+    baz   blah
+  </b>
 </div>
 `;
 
