@@ -3956,6 +3956,45 @@ exports[`parses a page of savannah 1`] = `
 }
 `;
 
+exports[`parses a page of seventh-art 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "uncountable",
+              "values": [],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "film",
+                  "values": [],
+                },
+              ],
+              "description": "Chiefly preceded by the: the art of making motion pictures; filmmaking.",
+              "examples": [
+                "Georges Charensol's Panorama du cinema, originally published in 1927, […] was the bible of devotees of the seventh art.",
+                "Because of the inherent interdisciplinarity of studying film—once called, appositely, the \\"seventh art\\"—film studies was among the first disciplines to embrace such theories and methodologies as feminism, semiotics, and structuralism.",
+                "Cannes is the world's largest annual convention, and a yearly thermometer for the temperature of the seventh art.",
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/ˌsɛvnθ ˈɑːt/",
+      "word": "seventh art",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of sound 1`] = `
 {
   "etymologies": [
