@@ -33,3 +33,10 @@ it("renders a highlighted phrase", () => {
     render(<LinkedText words={["foo bar"]}>foo bar</LinkedText>).container
   ).toMatchSnapshot();
 });
+
+it("renders a highlighted phrase in sentence", () => {
+  expect(
+    render(<LinkedText words={["apple foo bar pen"]}>foo bar</LinkedText>)
+      .container
+  ).toMatchSnapshot();
+});
