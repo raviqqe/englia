@@ -58,13 +58,9 @@ exports[`renders a highlighted phrase with a dash 1`] = `
 
 exports[`renders a highlighted phrase with no space 1`] = `
 <div>
-  <a
-    class="_link_e34c75"
-    href="/definition/FooBar"
-    title="Definition of FooBar"
-  >
+  <b>
     FooBar
-  </a>
+  </b>
 </div>
 `;
 

@@ -39,7 +39,18 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
     if (word) {
       elements.push(
         word.isWord ? (
-          <WordLink key={elements.length}>{word.value}</WordLink>
+          <WordLink
+            highlighted={
+              !!words.find(
+                (other) =>
+                  word.value.toLowerCase() ===
+                  other.replace(" ", "").toLowerCase()
+              )
+            }
+            key={elements.length}
+          >
+            {word.value}
+          </WordLink>
         ) : (
           word.value
         )
