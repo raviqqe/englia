@@ -4,7 +4,7 @@ import styles from "./Form.module.scss";
 
 interface Props {
   className?: string;
-  title: ReactNode;
+  title?: ReactNode;
   children: ReactNode;
   buttons?: ReactNode;
   onSubmit?: () => void;
@@ -24,7 +24,7 @@ export const Form = ({
       onSubmit?.();
     }}
   >
-    <h2 className={styles.title}>{title}</h2>
+    {title && <h2 className={styles.title}>{title}</h2>}
     {children}
     {buttons && <div className={styles.buttons}>{buttons}</div>}
   </form>

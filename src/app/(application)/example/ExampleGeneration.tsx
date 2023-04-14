@@ -59,7 +59,6 @@ export const ExampleGeneration = (): JSX.Element => {
           );
           setCurrentWord(word);
         }}
-        title="Inputs"
       >
         <Field
           description="A word or phrase to use in examples"
