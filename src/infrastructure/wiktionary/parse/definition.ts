@@ -157,7 +157,15 @@ export const word = (): Parser<
                   // spell-checker: disable-next-line
                   (hasTag(element, "span") && hasClass(element, "infl-inline"))
               ),
-              any()
+              choice<ChildNode, [ChildNode[], ChildNode[]]>(
+                many1(
+                  token(
+                    (node: ChildNode) =>
+                      domutils.isText(node) || hasTag(node, "a")
+                  )
+                ),
+                sequence(any<ChildNode>())
+              )
             ),
             option(skipTo(wordAttributes()))
           )
