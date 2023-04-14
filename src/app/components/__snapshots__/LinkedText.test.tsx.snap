@@ -1,9 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`renders a highlighted link 1`] = `
+exports[`renders a highlighted capitalized word 1`] = `
 <div>
   <b>
     foo
+  </b>
+</div>
+`;
+
+exports[`renders a highlighted capitalized word in text 1`] = `
+<div>
+  <b>
+    FOO
   </b>
 </div>
 `;
@@ -40,15 +48,11 @@ exports[`renders a highlighted phrase in sentence 1`] = `
 </div>
 `;
 
-exports[`renders a link 1`] = `
+exports[`renders a highlighted word 1`] = `
 <div>
-  <a
-    class="_link_e34c75"
-    href="/definition/infinity"
-    title="Definition of infinity"
-  >
-    infinity
-  </a>
+  <b>
+    foo
+  </b>
 </div>
 `;
 
@@ -71,6 +75,18 @@ exports[`renders a non-link 1`] = `
 </div>
 `;
 
+exports[`renders a word 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/infinity"
+    title="Definition of infinity"
+  >
+    infinity
+  </a>
+</div>
+`;
+
 exports[`renders two highlighted phrases 1`] = `
 <div>
   <b>
@@ -83,7 +99,7 @@ exports[`renders two highlighted phrases 1`] = `
 </div>
 `;
 
-exports[`renders two links 1`] = `
+exports[`renders two words 1`] = `
 <div>
   <a
     class="_link_e34c75"

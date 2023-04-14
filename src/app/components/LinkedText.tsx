@@ -15,7 +15,7 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
       const length = 2 * word.split(" ").length - 1;
 
       if (
-        word ===
+        word.toLowerCase() ===
         textWords
           .slice(0, length)
           .map(({ value }) => value.toLowerCase())
