@@ -35,6 +35,7 @@ for (const page of [
   "read",
   "rectangular",
   "savannah",
+  "seventh-art",
   "Solanum",
   "sound",
   "sovereign",
