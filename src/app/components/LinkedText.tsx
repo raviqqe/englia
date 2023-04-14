@@ -1,4 +1,3 @@
-import { isEqual } from "lodash-unified";
 import { WordLink } from "./WordLink";
 import { tokenize } from "@/domain";
 
@@ -7,11 +6,7 @@ interface Props {
   children: string;
 }
 
-export const LinkedText = ({
-  words: phrases = [],
-  children,
-}: Props): JSX.Element => {
-  const phraseWords = phrases.map((word) => word.toLowerCase().split(" "));
+export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
   const textWords = tokenize(children);
   const elements: (string | JSX.Element)[] = [];
 
@@ -24,14 +19,13 @@ export const LinkedText = ({
       }
     }
 
-    for (const words of phraseWords) {
+    for (const word of words) {
       if (
-        isEqual(
-          words,
-          textWords
-            .slice(0, words.length)
-            .map(({ value }) => value.toLowerCase())
-        )
+        word ===
+        textWords
+          .slice(0, 2 * word.split(" ").length - 1)
+          .map(({ value }) => value.toLowerCase())
+          .join("")
       ) {
         elements.push(
           <WordLink highlighted key={elements.length}>

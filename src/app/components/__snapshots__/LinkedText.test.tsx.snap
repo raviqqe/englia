@@ -10,14 +10,16 @@ exports[`renders a highlighted link 1`] = `
 
 exports[`renders a highlighted phrase 1`] = `
 <div>
+  <b>
+    foo
+  </b>
   <a
     class="_link_e34c75"
-    href="/definition/foo"
-    title="Definition of foo"
+    href="/definition/%20"
+    title="Definition of  "
   >
-    foo
+     
   </a>
-   
   <a
     class="_link_e34c75"
     href="/definition/bar"
