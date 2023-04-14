@@ -57,7 +57,7 @@ export const ExampleGeneration = (): JSX.Element => {
               value,
             ])
           );
-          setCurrentWord(word);
+          setCurrentWord(normalizeText(word));
         }}
       >
         <Field
@@ -66,7 +66,7 @@ export const ExampleGeneration = (): JSX.Element => {
         >
           <TextInput
             id="word"
-            onChange={(word) => setWord(normalizeText(word))}
+            onChange={(word) => setWord(word)}
             placeholder="apple"
             value={word}
           />
