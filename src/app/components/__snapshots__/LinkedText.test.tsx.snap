@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`renders a highlighted link 1`] = `
+exports[`renders a highlighted capitalized word 1`] = `
 <div>
   <b>
     foo
@@ -8,15 +8,51 @@ exports[`renders a highlighted link 1`] = `
 </div>
 `;
 
-exports[`renders a link 1`] = `
+exports[`renders a highlighted capitalized word in text 1`] = `
+<div>
+  <b>
+    FOO
+  </b>
+</div>
+`;
+
+exports[`renders a highlighted phrase 1`] = `
+<div>
+  <b>
+    foo bar
+  </b>
+</div>
+`;
+
+exports[`renders a highlighted phrase in sentence 1`] = `
 <div>
   <a
     class="_link_e34c75"
-    href="/definition/infinity"
-    title="Definition of infinity"
+    href="/definition/apple"
+    title="Definition of apple"
   >
-    infinity
+    apple
   </a>
+   
+  <b>
+    foo bar
+  </b>
+   
+  <a
+    class="_link_e34c75"
+    href="/definition/pen"
+    title="Definition of pen"
+  >
+    pen
+  </a>
+</div>
+`;
+
+exports[`renders a highlighted word 1`] = `
+<div>
+  <b>
+    foo
+  </b>
 </div>
 `;
 
@@ -39,7 +75,31 @@ exports[`renders a non-link 1`] = `
 </div>
 `;
 
-exports[`renders two links 1`] = `
+exports[`renders a word 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/infinity"
+    title="Definition of infinity"
+  >
+    infinity
+  </a>
+</div>
+`;
+
+exports[`renders two highlighted phrases 1`] = `
+<div>
+  <b>
+    foo bar
+  </b>
+   
+  <b>
+    baz blah
+  </b>
+</div>
+`;
+
+exports[`renders two words 1`] = `
 <div>
   <a
     class="_link_e34c75"

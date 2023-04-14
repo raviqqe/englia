@@ -6,21 +6,46 @@ interface Props {
   children: string;
 }
 
-export const LinkedText = ({ words, children }: Props): JSX.Element => (
-  <>
-    {tokenize(children).map(({ value, isWord }, index) =>
-      isWord ? (
-        <WordLink
-          highlighted={
-            !!words?.find((word) => word.toLowerCase() === value.toLowerCase())
-          }
-          key={index}
-        >
-          {value}
-        </WordLink>
-      ) : (
-        value
-      )
-    )}
-  </>
-);
+export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
+  const textWords = tokenize(children);
+  const elements: (string | JSX.Element)[] = [];
+
+  while (textWords.length) {
+    for (const word of words) {
+      const length = 2 * word.split(" ").length - 1;
+
+      if (
+        word.toLowerCase() ===
+        textWords
+          .slice(0, length)
+          .map(({ value }) => value.toLowerCase())
+          .join("")
+      ) {
+        elements.push(
+          <WordLink highlighted key={elements.length}>
+            {textWords
+              .splice(0, length)
+              .map(({ value }) => value)
+              .join("")}
+          </WordLink>
+        );
+        continue;
+      }
+    }
+
+    const word = textWords.shift();
+
+    if (word) {
+      elements.push(
+        word.isWord ? (
+          <WordLink key={elements.length}>{word.value}</WordLink>
+        ) : (
+          word.value
+        )
+      );
+    }
+  }
+
+  // eslint-disable-next-line react/jsx-no-useless-fragment
+  return <>{elements}</>;
+};
