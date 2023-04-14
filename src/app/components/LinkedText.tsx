@@ -15,11 +15,12 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
       const length = 2 * word.split(" ").length - 1;
 
       if (
-        word.toLowerCase() ===
-        textWords
-          .slice(0, length)
-          .map(({ value }) => value.toLowerCase())
-          .join("")
+        new RegExp(word.replace(" ", "[ -]"), "i").test(
+          textWords
+            .slice(0, length)
+            .map(({ value }) => value.toLowerCase())
+            .join("")
+        )
       ) {
         elements.push(
           <WordLink highlighted key={elements.length}>
@@ -38,7 +39,18 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
     if (word) {
       elements.push(
         word.isWord ? (
-          <WordLink key={elements.length}>{word.value}</WordLink>
+          <WordLink
+            highlighted={
+              !!words.find(
+                (other) =>
+                  word.value.toLowerCase() ===
+                  other.replace(" ", "").toLowerCase()
+              )
+            }
+            key={elements.length}
+          >
+            {word.value}
+          </WordLink>
         ) : (
           word.value
         )
