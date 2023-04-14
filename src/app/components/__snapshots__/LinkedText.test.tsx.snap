@@ -8,6 +8,26 @@ exports[`renders a highlighted link 1`] = `
 </div>
 `;
 
+exports[`renders a highlighted phrase 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/foo"
+    title="Definition of foo"
+  >
+    foo
+  </a>
+   
+  <a
+    class="_link_e34c75"
+    href="/definition/bar"
+    title="Definition of bar"
+  >
+    bar
+  </a>
+</div>
+`;
+
 exports[`renders a link 1`] = `
 <div>
   <a

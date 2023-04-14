@@ -27,3 +27,9 @@ it("renders two links", () => {
     render(<LinkedText>infinity dictionary</LinkedText>).container
   ).toMatchSnapshot();
 });
+
+it("renders a highlighted phrase", () => {
+  expect(
+    render(<LinkedText words={["foo bar"]}>foo bar</LinkedText>).container
+  ).toMatchSnapshot();
+});

@@ -13,7 +13,7 @@ export const LinkedText = ({
 }: Props): JSX.Element => {
   const phraseWords = phrases.map((word) => word.toLowerCase().split(" "));
   const textWords = tokenize(children);
-  const elements = [];
+  const elements: (string | JSX.Element)[] = [];
 
   while (textWords.length) {
     while (textWords[0]?.isWord === false) {
@@ -41,7 +41,14 @@ export const LinkedText = ({
               .join(" ")}
           </WordLink>
         );
+        continue;
       }
+    }
+
+    const word = textWords.shift();
+
+    if (word) {
+      elements.push(<WordLink key={elements.length}>{word.value}</WordLink>);
     }
   }
 
