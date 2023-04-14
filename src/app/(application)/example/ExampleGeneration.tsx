@@ -49,6 +49,7 @@ export const ExampleGeneration = (): JSX.Element => {
             </Button>
           </>
         }
+        className={styles.form}
         onSubmit={() => {
           // TODO Use a non-batched version of useAsyncIterable.
           setIterable(
@@ -58,7 +59,6 @@ export const ExampleGeneration = (): JSX.Element => {
           );
           setCurrentWord(word);
         }}
-        title="Inputs"
       >
         <Field
           description="A word or phrase to use in examples"
