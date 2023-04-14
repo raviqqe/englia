@@ -34,7 +34,7 @@ export const LinkedText = ({
         )
       ) {
         elements.push(
-          <WordLink highlighted={true} key={elements.length}>
+          <WordLink highlighted key={elements.length}>
             {textWords
               .splice(0, words.length)
               .map(({ value }) => value)
@@ -52,5 +52,6 @@ export const LinkedText = ({
     }
   }
 
+  // eslint-disable-next-line react/jsx-no-useless-fragment
   return <>{elements}</>;
 };
