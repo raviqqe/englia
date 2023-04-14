@@ -13,6 +13,7 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
   while (textWords.length) {
     for (const word of words) {
       const length = 2 * word.split(" ").length - 1;
+
       if (
         word ===
         textWords
