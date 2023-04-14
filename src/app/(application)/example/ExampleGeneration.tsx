@@ -49,6 +49,7 @@ export const ExampleGeneration = (): JSX.Element => {
             </Button>
           </>
         }
+        className={styles.form}
         onSubmit={() => {
           // TODO Use a non-batched version of useAsyncIterable.
           setIterable(

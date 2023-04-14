@@ -1,7 +1,9 @@
 import { type ReactNode } from "react";
 import styles from "./Form.module.scss";
+import classNames from "classnames";
 
 interface Props {
+  className?: string;
   title: ReactNode;
   children: ReactNode;
   buttons?: ReactNode;
@@ -9,13 +11,14 @@ interface Props {
 }
 
 export const Form = ({
+  className,
   title,
   children,
   buttons,
   onSubmit,
 }: Props): JSX.Element => (
   <form
-    className={styles.container}
+    className={classNames(styles.container, className)}
     onSubmit={(event) => {
       event.preventDefault();
       onSubmit?.();
