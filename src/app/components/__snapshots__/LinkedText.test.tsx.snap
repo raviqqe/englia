@@ -48,6 +48,26 @@ exports[`renders a highlighted phrase in sentence 1`] = `
 </div>
 `;
 
+exports[`renders a highlighted phrase with a dash 1`] = `
+<div>
+  <b>
+    foo-bar
+  </b>
+</div>
+`;
+
+exports[`renders a highlighted phrase with no space 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/FooBar"
+    title="Definition of FooBar"
+  >
+    FooBar
+  </a>
+</div>
+`;
+
 exports[`renders a highlighted word 1`] = `
 <div>
   <b>

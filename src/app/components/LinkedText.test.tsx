@@ -60,3 +60,15 @@ it("renders two highlighted phrases", () => {
     ).container
   ).toMatchSnapshot();
 });
+
+it("renders a highlighted phrase with no space", () => {
+  expect(
+    render(<LinkedText words={["foo bar"]}>FooBar</LinkedText>).container
+  ).toMatchSnapshot();
+});
+
+it("renders a highlighted phrase with a dash", () => {
+  expect(
+    render(<LinkedText words={["foo bar"]}>foo-bar</LinkedText>).container
+  ).toMatchSnapshot();
+});
