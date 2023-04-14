@@ -11,14 +11,6 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
   const elements: (string | JSX.Element)[] = [];
 
   while (textWords.length) {
-    while (textWords[0]?.isWord === false) {
-      const word = textWords.shift();
-
-      if (word) {
-        elements.push(word.value);
-      }
-    }
-
     for (const word of words) {
       const length = 2 * word.split(" ").length - 1;
       if (
@@ -42,8 +34,14 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
 
     const word = textWords.shift();
 
-    if (word?.isWord) {
-      elements.push(<WordLink key={elements.length}>{word.value}</WordLink>);
+    if (word) {
+      elements.push(
+        word.isWord ? (
+          <WordLink key={elements.length}>{word.value}</WordLink>
+        ) : (
+          word.value
+        )
+      );
     }
   }
 

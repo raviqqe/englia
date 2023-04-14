@@ -29,6 +29,7 @@ exports[`renders a highlighted phrase in sentence 1`] = `
   <b>
     foo   bar
   </b>
+   
   <a
     class="_link_e34c75"
     href="/definition/pen"
@@ -75,6 +76,7 @@ exports[`renders two highlighted phrases 1`] = `
   <b>
     foo   bar
   </b>
+   
   <b>
     baz   blah
   </b>
