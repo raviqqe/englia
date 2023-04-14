@@ -25,7 +25,7 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
             {textWords
               .splice(0, length)
               .map(({ value }) => value)
-              .join(" ")}
+              .join("")}
           </WordLink>
         );
         continue;

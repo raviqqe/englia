@@ -11,7 +11,7 @@ exports[`renders a highlighted link 1`] = `
 exports[`renders a highlighted phrase 1`] = `
 <div>
   <b>
-    foo   bar
+    foo bar
   </b>
 </div>
 `;
@@ -27,7 +27,7 @@ exports[`renders a highlighted phrase in sentence 1`] = `
   </a>
    
   <b>
-    foo   bar
+    foo bar
   </b>
    
   <a
@@ -74,11 +74,11 @@ exports[`renders a non-link 1`] = `
 exports[`renders two highlighted phrases 1`] = `
 <div>
   <b>
-    foo   bar
+    foo bar
   </b>
    
   <b>
-    baz   blah
+    baz blah
   </b>
 </div>
 `;
