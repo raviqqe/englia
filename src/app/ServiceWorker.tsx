@@ -1,19 +1,26 @@
 "use client";
 
-import { isFirefox } from "react-device-detect";
-import { useInterval } from "react-use";
+import { useAsync } from "react-use";
+import configuration from "@/configuration.json";
 
-const interval = 5000;
-
-// TODO Remove this component if service workers' performance bug is fixed on Firefox.
+// TODO Remove this component if service workers' performance bug is fixed.
 export const ServiceWorker = (): null => {
-  useInterval(async () => {
-    if (isFirefox) {
-      for (const registration of await window.navigator.serviceWorker.getRegistrations()) {
-        await registration.unregister();
-      }
+  useAsync(async () => {
+    if (configuration.serviceWorker) {
+      return;
     }
-  }, interval);
+
+    const registrations =
+      await window.navigator.serviceWorker.getRegistrations();
+
+    for (const registration of registrations) {
+      await registration.unregister();
+    }
+
+    if (registrations.length) {
+      window.location.reload();
+    }
+  }, []);
 
   return null;
 };

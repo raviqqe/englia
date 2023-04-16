@@ -5,6 +5,6 @@ import { wordSuggester } from "@/main/server";
 
 export const suggestWords = t.procedure
   .use(loggingMiddleware)
-  .input(z.object({ input: z.string() }))
+  .input(z.string())
   .output(z.array(z.string()))
-  .query(({ input: { input } }) => wordSuggester.suggest(input));
+  .query(({ input }) => wordSuggester.suggest(input));
