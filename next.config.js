@@ -120,6 +120,6 @@ const nextConfiguration = {
 };
 
 export default flow(
-  process.env.ENABLE_SERVICE_WORKER ? withPwa({ dest: "public" }) : identity,
+  configuration.serviceWorker ? withPwa({ dest: "public" }) : identity,
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
 )(nextConfiguration);
