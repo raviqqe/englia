@@ -8,3 +8,4 @@ export * from "./memo-retry";
 export * from "./settings";
 export * from "./share";
 export * from "./visible";
+export * from "./word-suggestion";
