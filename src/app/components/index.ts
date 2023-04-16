@@ -1,4 +1,5 @@
 export * from "./Ai";
+export * from "./AiBadge";
 export * from "./AiExampleList";
 export * from "./AiLoading";
 export * from "./AndroidAppBadge";

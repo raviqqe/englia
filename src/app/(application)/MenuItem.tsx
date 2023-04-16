@@ -12,6 +12,7 @@ interface Props {
   icon: ReactNode;
   name: string;
   longName?: string;
+  badge?: ReactNode;
   href: string;
 }
 
@@ -19,6 +20,7 @@ export const MenuItem = ({
   icon,
   name,
   longName,
+  badge,
   href,
 }: Props): JSX.Element => {
   const path = usePathname();
@@ -34,6 +36,7 @@ export const MenuItem = ({
         {icon}
         <span className={styles.name}>{name}</span>
       </div>
+      {badge && <div className={styles.badge}>{badge}</div>}
     </Link>
   );
 };

@@ -1,0 +1,25 @@
+@import "@/app/system.module";
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  background: var(--accent-color);
+  border-radius: var(--largest-border-radius);
+  box-shadow: var(--small-box-shadow);
+  font-size: var(--smallest-font-size);
+  color: var(--inverted-text-color);
+  padding: 0.3rem 0.5rem;
+  box-sizing: border-box;
+}
+
+.icon {
+  font-size: 1.1em;
+  line-height: 0;
+}
+
+.name {
+  @media (max-width: $tablet-width) {
+    display: none;
+  }
+}

@@ -3,12 +3,16 @@
 .container {
   color: var(--inverted-text-color);
   text-decoration: none;
-  display: grid;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   position: relative;
   flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
-    place-items: center;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
   }
 
   &.current::after {
@@ -28,6 +32,7 @@
   gap: 0.5rem;
   align-items: center;
   overflow: hidden;
+  flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
     flex-direction: column;
@@ -38,5 +43,12 @@
 .name {
   @media (max-width: $tablet-width) {
     font-size: var(--smallest-font-size);
+  }
+}
+
+.badge {
+  @media (max-width: $tablet-width) {
+    margin-top: -0.5rem;
+    margin-left: -1rem;
   }
 }
