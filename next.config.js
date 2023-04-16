@@ -1,4 +1,4 @@
-import { flow } from "lodash-unified";
+import { flow, identity } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
@@ -120,6 +120,6 @@ const nextConfiguration = {
 };
 
 export default flow(
-  withPwa({ dest: "public" }),
+  process.env.ENABLE_SERVICE_WORKER ? withPwa({ dest: "public" }) : identity,
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
 )(nextConfiguration);
