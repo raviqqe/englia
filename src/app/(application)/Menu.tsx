@@ -28,7 +28,7 @@ export const Menu = (): JSX.Element => (
           name="Definitions"
         />
         <MenuItem
-          badge={<AiBadge flexible={true} />}
+          badge={<AiBadge flexible />}
           href="/example"
           icon={<FaBoxes />}
           name="Examples"
