@@ -32,3 +32,11 @@ it("lists word variants", async () => {
 
   expect(await lister.list("foo")).toEqual(["foo"]);
 });
+
+it("lists nothing for an empty word", async () => {
+  expect(await lister.list(" ")).toEqual([]);
+});
+
+it("lists nothing for a non-existent word", async () => {
+  expect(await lister.list("jabberwock")).toEqual([]);
+});

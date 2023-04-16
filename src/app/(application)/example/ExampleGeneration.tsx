@@ -26,8 +26,9 @@ export const ExampleGeneration = (): JSX.Element => {
   const [currentWord, setCurrentWord] = useState("");
   const [context, setContext] = useState("");
   const { value: variants } = useAsync(
-    () => internalApiClient.getWordVariants(currentWord),
-    [currentWord]
+    async () =>
+      signedIn ? internalApiClient.getWordVariants(currentWord) : [],
+    [signedIn, currentWord]
   );
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
@@ -88,7 +89,7 @@ export const ExampleGeneration = (): JSX.Element => {
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
-            {value ? (
+            {value?.length ? (
               <AiExampleList
                 list={value.join("")}
                 words={[currentWord, ...(variants ?? [])]}
