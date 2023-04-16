@@ -4,6 +4,7 @@ import { SimilarWordFinder } from "@/application/similar-word-finder";
 import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
+import { WordVariantLister } from "@/application/word-variant-lister";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
@@ -89,6 +90,9 @@ export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
 const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 
+export const exampleGenerationService: ExampleGenerationService =
+  new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? "");
+
 // Application
 
 export const wordSearcher: WordSearcher = new FallbackWordSearcher(
@@ -142,5 +146,4 @@ export const similarWordFinder = new SimilarWordFinder(
   configuration.similarWords.limit
 );
 
-export const exampleGenerationService: ExampleGenerationService =
-  new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? "");
+export const wordVariantLister = new WordVariantLister(wordSearcher);
