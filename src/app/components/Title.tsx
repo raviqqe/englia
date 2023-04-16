@@ -7,11 +7,13 @@ const font = Roboto_Slab({ subsets: ["latin"] });
 
 interface Props {
   className?: string;
+  badge?: ReactNode;
   children: ReactNode;
 }
 
-export const Title = ({ className, children }: Props): JSX.Element => (
+export const Title = ({ className, badge, children }: Props): JSX.Element => (
   <h1 className={classNames(styles.container, font.className, className)}>
-    {children}
+    <span>{children}</span>
+    {badge}
   </h1>
 );
