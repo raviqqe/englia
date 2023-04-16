@@ -89,7 +89,7 @@ export const ExampleGeneration = (): JSX.Element => {
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
-            {value ? (
+            {value?.length ? (
               <AiExampleList
                 list={value.join("")}
                 words={[currentWord, ...(variants ?? [])]}
