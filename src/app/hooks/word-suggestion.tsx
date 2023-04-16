@@ -1,8 +1,8 @@
 "use client";
 
-import { internalApiClient } from "@/main/client";
 import { useState } from "react";
 import { useDebounce } from "react-use";
+import { internalApiClient } from "@/main/client";
 
 const searchDelay = 500;
 

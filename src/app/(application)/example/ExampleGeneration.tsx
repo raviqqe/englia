@@ -14,10 +14,10 @@ import {
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components";
+import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { WordInput } from "@/app/components/client";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

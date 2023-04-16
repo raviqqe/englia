@@ -1,8 +1,8 @@
 "use client";
 
-import { useWordSuggestion } from "@/app/hooks";
-import { TextInput } from "../TextInput";
 import { useId } from "react";
+import { TextInput } from "../TextInput";
+import { useWordSuggestion } from "@/app/hooks";
 
 interface Props {
   id: string;
