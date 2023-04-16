@@ -91,6 +91,18 @@ exports[`renders a non-link 1`] = `
 </div>
 `;
 
+exports[`renders a variant not highlighted 1`] = `
+<div>
+  <a
+    class="_link_e34c75"
+    href="/definition/apples"
+    title="Definition of apples"
+  >
+    apples
+  </a>
+</div>
+`;
+
 exports[`renders a word 1`] = `
 <div>
   <a
