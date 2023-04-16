@@ -17,6 +17,7 @@ import {
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { WordInput } from "@/app/components/client";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -64,12 +65,7 @@ export const ExampleGeneration = (): JSX.Element => {
           description="A word or phrase to use in examples"
           label={<Label htmlFor="word">Word</Label>}
         >
-          <TextInput
-            id="word"
-            onChange={(word) => setWord(word)}
-            placeholder="apple"
-            value={word}
-          />
+          <WordInput id="word" onChange={setWord} word={word} />
         </Field>
         <Field
           description="Words or sentences describing context where the word is used. (optional)"
