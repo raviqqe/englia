@@ -18,12 +18,17 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { useAsync } from "react-use";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
   const [word, setWord] = useState("");
   const [currentWord, setCurrentWord] = useState("");
   const [context, setContext] = useState("");
+  const { value: variants } = useAsync(
+    () => internalApiClient.getWordVariants(currentWord),
+    [currentWord]
+  );
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
   >();
@@ -84,7 +89,10 @@ export const ExampleGeneration = (): JSX.Element => {
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
             {value ? (
-              <AiExampleList list={value.join("")} words={[currentWord]} />
+              <AiExampleList
+                list={value.join("")}
+                words={[currentWord, ...(variants ?? [])]}
+              />
             ) : (
               <AiLoading />
             )}
