@@ -56,14 +56,6 @@ exports[`renders a highlighted phrase with a dash 1`] = `
 </div>
 `;
 
-exports[`renders a highlighted phrase with a dash 2`] = `
-<div>
-  <b>
-    foos
-  </b>
-</div>
-`;
-
 exports[`renders a highlighted phrase with no space 1`] = `
 <div>
   <b>
@@ -101,9 +93,13 @@ exports[`renders a non-link 1`] = `
 
 exports[`renders a variant not highlighted 1`] = `
 <div>
-  <b>
+  <a
+    class="_link_e34c75"
+    href="/definition/foos"
+    title="Definition of foos"
+  >
     foos
-  </b>
+  </a>
 </div>
 `;
 
