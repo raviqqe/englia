@@ -8,6 +8,6 @@ interface Props {
 
 export const AiBadge = ({ className }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
-    <AiIcon /> AI
+    <AiIcon className={styles.icon} /> AI
   </div>
 );
