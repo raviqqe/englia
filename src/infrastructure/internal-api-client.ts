@@ -30,6 +30,10 @@ export class InternalApiClient {
     return this.trpcClient.suggestWords.query({ input });
   }
 
+  public async getWordVariants(word: string): Promise<string[]> {
+    return this.trpcClient.getWordVariants.query(word);
+  }
+
   public async verifySubscription(token: string): Promise<boolean> {
     return this.trpcClient.verifySubscription.mutate({ token });
   }

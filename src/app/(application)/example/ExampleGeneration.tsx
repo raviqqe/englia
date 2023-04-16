@@ -2,6 +2,7 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
+import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
   AiExampleList,
@@ -24,6 +25,10 @@ export const ExampleGeneration = (): JSX.Element => {
   const [word, setWord] = useState("");
   const [currentWord, setCurrentWord] = useState("");
   const [context, setContext] = useState("");
+  const { value: variants } = useAsync(
+    () => internalApiClient.getWordVariants(currentWord),
+    [currentWord]
+  );
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
   >();
@@ -84,7 +89,10 @@ export const ExampleGeneration = (): JSX.Element => {
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
             {value ? (
-              <AiExampleList list={value.join("")} words={[currentWord]} />
+              <AiExampleList
+                list={value.join("")}
+                words={[currentWord, ...(variants ?? [])]}
+              />
             ) : (
               <AiLoading />
             )}
