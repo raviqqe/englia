@@ -1,6 +1,6 @@
 import classNames from "classnames";
-import { AiIcon } from "./icons";
 import styles from "./AiBadge.module.scss";
+import { AiIcon } from "./icons";
 
 interface Props {
   className?: string;
