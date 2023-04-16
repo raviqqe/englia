@@ -20,7 +20,7 @@ export const generateMetadata = async ({
 }: Props): Promise<Metadata> => {
   word = decodeWordSlug(word, "");
   const definition = await wordSearcher.search(word);
-  const canonicalUrl = buildCanonicalWordUrl(word, definition);
+  const canonicalUrl = buildCanonicalWordUrl(definition);
 
   return {
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
