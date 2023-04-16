@@ -1,13 +1,17 @@
 .container {
   display: flex;
-  gap: 0.2em;
-  border: 0.7rem solid var(--accent-color);
+  align-items: center;
+  gap: 0.15rem;
+  background: var(--accent-color);
   border-radius: var(--largest-border-radius);
   box-shadow: var(--small-box-shadow);
-  color: var(--accent-color);
+  font-size: var(--smallest-font-size);
+  color: var(--interted-text-color);
+  padding: 0.3rem 0.5rem;
+  box-sizing: border-box;
 }
 
 .icon {
-  font-size: 1.2rem;
+  font-size: 1.1em;
   line-height: 0;
 }
