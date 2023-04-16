@@ -35,8 +35,8 @@ export const MenuItem = ({
       <div className={styles.content}>
         {icon}
         <span className={styles.name}>{name}</span>
-        {badge}
       </div>
+      {badge && <div className={styles.badge}>{badge}</div>}
     </Link>
   );
 };

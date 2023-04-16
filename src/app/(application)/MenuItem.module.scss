@@ -3,12 +3,16 @@
 .container {
   color: var(--inverted-text-color);
   text-decoration: none;
-  display: grid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
   position: relative;
   flex-shrink: 0;
 
   @media (max-width: $tablet-width) {
-    place-items: center;
+    align-items: flex-start;
+    gap: 0rem;
   }
 
   &.current::after {
@@ -38,5 +42,12 @@
 .name {
   @media (max-width: $tablet-width) {
     font-size: var(--smallest-font-size);
+  }
+}
+
+.badge {
+  @media (max-width: $tablet-width) {
+    margin-top: -0.5rem;
+    margin-left: -1rem;
   }
 }
