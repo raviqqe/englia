@@ -1,13 +1,17 @@
-import classNames from "classnames";
+import classNames from "classnames/bind";
 import styles from "./AiBadge.module.scss";
 import { AiIcon } from "./icons";
 
+const classes = classNames.bind(styles);
+
 interface Props {
   className?: string;
+  flexible?: boolean;
 }
 
-export const AiBadge = ({ className }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
-    <AiIcon className={styles.icon} /> AI
+export const AiBadge = ({ className, flexible }: Props): JSX.Element => (
+  <div className={classes("container", className)}>
+    <AiIcon className={styles.icon} />{" "}
+    <span className={classes({ name: flexible })}>AI</span>
   </div>
 );
