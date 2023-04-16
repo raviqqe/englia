@@ -56,6 +56,14 @@ exports[`renders a highlighted phrase with a dash 1`] = `
 </div>
 `;
 
+exports[`renders a highlighted phrase with a dash 2`] = `
+<div>
+  <b>
+    foos
+  </b>
+</div>
+`;
+
 exports[`renders a highlighted phrase with no space 1`] = `
 <div>
   <b>

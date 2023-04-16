@@ -72,3 +72,9 @@ it("renders a highlighted phrase with a dash", () => {
     render(<LinkedText words={["foo bar"]}>foo-bar</LinkedText>).container
   ).toMatchSnapshot();
 });
+
+it("renders a highlighted phrase with a dash", () => {
+  expect(
+    render(<LinkedText words={["foo"]}>foos</LinkedText>).container
+  ).toMatchSnapshot();
+});
