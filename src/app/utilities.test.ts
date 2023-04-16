@@ -64,23 +64,9 @@ it("builds a definition URL", () => {
 });
 
 describe(buildCanonicalWordUrl.name, () => {
-  it("does not build a canonical word URL for a normalized word", () => {
+  it("builds a canonical word URL for a normalized word", () => {
     expect(
-      buildCanonicalWordUrl("foo", {
-        etymologies: [
-          {
-            partsOfSpeech: [],
-            pronunciation: "",
-            word: "foo",
-          },
-        ],
-      })
-    ).toBe(null);
-  });
-
-  it("builds a canonical word URL for a capitalized word", () => {
-    expect(
-      buildCanonicalWordUrl("Foo", {
+      buildCanonicalWordUrl({
         etymologies: [
           {
             partsOfSpeech: [],
@@ -90,5 +76,19 @@ describe(buildCanonicalWordUrl.name, () => {
         ],
       })
     ).toBe(`https://${configuration.domain}/definition/foo`);
+  });
+
+  it("builds a canonical word URL for a capitalized word", () => {
+    expect(
+      buildCanonicalWordUrl({
+        etymologies: [
+          {
+            partsOfSpeech: [],
+            pronunciation: "",
+            word: "Foo",
+          },
+        ],
+      })
+    ).toBe(`https://${configuration.domain}/definition/Foo`);
   });
 });
