@@ -1,5 +1,5 @@
 import { uniq } from "lodash-unified";
-import { WordDefinition } from "./word-definition";
+import { type WordDefinition } from "./word-definition";
 
 export const getVariants = (definition: WordDefinition): string[] =>
   uniq(

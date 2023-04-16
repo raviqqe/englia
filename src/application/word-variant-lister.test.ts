@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { wordSearcher } from "@/infrastructure/test";
 import { WordVariantLister } from "./word-variant-lister";
+import { wordSearcher } from "@/infrastructure/test";
 
 const lister = new WordVariantLister(wordSearcher);
 

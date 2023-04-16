@@ -1,5 +1,5 @@
 import { getVariants } from "@/domain";
-import { WordSearcher } from "@/infrastructure";
+import { type WordSearcher } from "@/infrastructure";
 
 export class WordVariantLister {
   constructor(private readonly wordSearcher: WordSearcher) {}
