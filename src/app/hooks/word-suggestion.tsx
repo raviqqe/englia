@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useDebounce } from "react-use";
 import { internalApiClient } from "@/main/client";
 
-const searchDelay = 500;
+const searchDelay = 200;
 
 export const useWordSuggestion = (word: string): string[] => {
   const [words, setWords] = useState<string[]>([]);
