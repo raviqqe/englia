@@ -1,10 +1,11 @@
 import { z } from "zod";
-import { loggingMiddleware } from "./middleware";
+import { authorizationMiddleware, loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
 import { wordSuggester } from "@/main/server";
 
-export const getFoo = t.procedure
+export const getPartsOfSpeech = t.procedure
   .use(loggingMiddleware)
+  .use(authorizationMiddleware)
   .input(z.object({ input: z.string() }))
   .output(z.array(z.string()))
   .query(({ input: { input } }) => wordSuggester.suggest(input));
