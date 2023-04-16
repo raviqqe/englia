@@ -1,3 +1,5 @@
+"use client";
+
 import { internalApiClient } from "@/main/client";
 import { useState } from "react";
 import { useDebounce } from "react-use";
