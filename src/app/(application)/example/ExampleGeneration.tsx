@@ -2,6 +2,7 @@
 
 import { map } from "@raviqqe/hidash";
 import { useState } from "react";
+import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
   AiExampleList,
@@ -18,7 +19,6 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { useAsync } from "react-use";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
