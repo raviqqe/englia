@@ -73,7 +73,7 @@ it("renders a highlighted phrase with a dash", () => {
   ).toMatchSnapshot();
 });
 
-it("renders a highlighted phrase with a dash", () => {
+it("renders a variant not highlighted", () => {
   expect(
     render(<LinkedText words={["foo"]}>foos</LinkedText>).container
   ).toMatchSnapshot();
