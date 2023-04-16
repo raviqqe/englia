@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const Title = ({ className, badge, children }: Props): JSX.Element => (
-  <h1 className={classNames(styles.container, className)}>
-    <span className={classNames(styles.title, font.className)}>{children}</span>
+  <div className={classNames(styles.container, className)}>
+    <h1 className={classNames(styles.title, font.className)}>{children}</h1>
     {badge}
-  </h1>
+  </div>
 );
