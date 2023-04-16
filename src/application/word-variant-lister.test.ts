@@ -38,5 +38,5 @@ it("lists nothing for an empty word", async () => {
 });
 
 it("lists nothing for a non-existent word", async () => {
-  expect(await lister.list("flowerghost")).toEqual([]);
+  expect(await lister.list("jabberwock")).toEqual([]);
 });
