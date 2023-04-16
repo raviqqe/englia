@@ -19,7 +19,7 @@
 }
 
 .name {
-  @media (max-width: $phone-width) {
+  @media (max-width: $tablet-width) {
     display: none;
   }
 }
