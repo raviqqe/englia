@@ -6,7 +6,6 @@
   flex-direction: column;
   padding-bottom: 1rem;
   box-shadow: var(--box-shadow);
-  max-width: 15rem;
   overflow: auto;
 
   @media (max-width: $tablet-width) {
@@ -39,6 +38,7 @@
 .subtitle {
   font-size: var(--small-font-size);
   margin: 0;
+  max-width: 12rem;
 }
 
 .sections {
