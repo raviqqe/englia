@@ -10,7 +10,6 @@ export default createNextApiHandler({
     !ctx?.userId && type === "query" && !errors.length
       ? {
           headers: {
-            // eslint-disable-next-line @typescript-eslint/naming-convention
             "cache-control": `s-maxage=1, stale-while-revalidate=${week}`,
           },
         }
