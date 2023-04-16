@@ -95,10 +95,10 @@ exports[`renders a variant not highlighted 1`] = `
 <div>
   <a
     class="_link_e34c75"
-    href="/definition/foos"
-    title="Definition of foos"
+    href="/definition/apples"
+    title="Definition of apples"
   >
-    foos
+    apples
   </a>
 </div>
 `;
