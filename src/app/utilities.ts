@@ -64,12 +64,11 @@ export const buildCanonicalUrl = (path: string): string =>
   `https://${configuration.domain}${path}`;
 
 export const buildCanonicalWordUrl = (
-  word: string,
   definition: WordDefinition | null
 ): string | null => {
   const definitionWord = definition?.etymologies[0]?.word;
 
-  return definitionWord && word !== definitionWord
+  return definitionWord
     ? buildCanonicalUrl(`/definition/${definitionWord}`)
     : null;
 };
