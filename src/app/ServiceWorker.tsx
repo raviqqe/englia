@@ -6,10 +6,19 @@ import configuration from "@/configuration.json";
 // TODO Remove this component if service workers' performance bug is fixed.
 export const ServiceWorker = (): null => {
   useAsync(async () => {
-    if (!configuration.serviceWorker) {
-      for (const registration of await window.navigator.serviceWorker.getRegistrations()) {
-        await registration.unregister();
-      }
+    if (configuration.serviceWorker) {
+      return;
+    }
+
+    const registrations =
+      await window.navigator.serviceWorker.getRegistrations();
+
+    for (const registration of registrations) {
+      await registration.unregister();
+    }
+
+    if (registrations.length) {
+      window.location.reload();
     }
   }, []);
 
