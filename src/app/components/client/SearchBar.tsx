@@ -5,13 +5,12 @@ import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
+import { useWordSuggestion } from "@/app/hooks";
 import { sanitizeInput } from "@/app/utilities";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
-import { internalApiClient } from "@/main/client";
 
 const prefetchDelay = 200;
-const searchDelay = 500;
 
 interface Props {
   className?: string;
@@ -36,15 +35,7 @@ export const SearchBar = ({ className, basePath }: Props): JSX.Element => {
     prefetchDelay,
     [word]
   );
-
-  const [words, setWords] = useState<string[]>([]);
-
-  // TODO Inject a word suggestion handler.
-  useDebounce(
-    async () => setWords(await internalApiClient.suggestWords(word)),
-    searchDelay,
-    [word]
-  );
+  const words = useWordSuggestion(word);
 
   return (
     <form
