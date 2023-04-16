@@ -5,6 +5,7 @@
   "description": "Search, learn, and memorize English words faster! The snappy online English dictionary with search history, word lists, etc.",
   "author": "Yota Toyama",
   "domain": "dictionary.code2d.org",
+  "serviceWorker": true,
   "searchHistory": {
     "limit": 20,
     "batchSize": 50
