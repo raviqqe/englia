@@ -26,8 +26,9 @@ export const ExampleGeneration = (): JSX.Element => {
   const [currentWord, setCurrentWord] = useState("");
   const [context, setContext] = useState("");
   const { value: variants } = useAsync(
-    () => internalApiClient.getWordVariants(currentWord),
-    [currentWord]
+    async () =>
+      signedIn ? internalApiClient.getWordVariants(currentWord) : [],
+    [signedIn, currentWord]
   );
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
