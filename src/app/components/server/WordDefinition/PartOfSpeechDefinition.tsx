@@ -4,7 +4,7 @@ import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { QuotationList } from "./QuotationList";
 import { QuotationSwitch } from "./QuotationSwitch";
-import { QuotationProvider } from "./hooks/quotations";
+import { QuotationProvider } from "./hooks/quotation";
 import type * as domain from "@/domain";
 
 interface Props {

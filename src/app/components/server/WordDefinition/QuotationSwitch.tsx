@@ -1,7 +1,7 @@
 "use client";
 
 import { PillSwitch } from "../../PillSwitch";
-import { useQuotation } from "./hooks/quotations";
+import { useQuotation } from "./hooks/quotation";
 
 interface Props {
   className?: string;
