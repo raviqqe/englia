@@ -53,29 +53,12 @@
 }
 
 .section {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   flex-shrink: 0;
-
-  &.main {
-    // TODO Can we automate this configuration?
-    flex-grow: 5;
-  }
-
-  &.sub {
-    flex-grow: 1;
-    justify-content: flex-end;
-  }
-
-  > * {
-    min-width: 6rem;
-    padding: 0.8rem 2.5rem;
-    box-sizing: border-box;
-  }
+  padding: 0.8rem 2.5rem;
+  box-sizing: border-box;
 
   @media (max-width: $tablet-width) {
-    flex-direction: row;
-
     > * {
       flex: 1 0 0;
       padding: 1rem;
