@@ -6,7 +6,7 @@ const classes = classNames.bind(styles);
 
 interface Props {
   children: ReactNode;
-  value?: boolean;
+  value: boolean;
   onChange: (value: boolean) => void;
 }
 
