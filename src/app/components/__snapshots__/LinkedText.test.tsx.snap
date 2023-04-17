@@ -2,25 +2,31 @@
 
 exports[`renders a highlighted capitalized word 1`] = `
 <div>
-  <b>
-    foo
-  </b>
+  <i>
+    <b>
+      foo
+    </b>
+  </i>
 </div>
 `;
 
 exports[`renders a highlighted capitalized word in text 1`] = `
 <div>
-  <b>
-    FOO
-  </b>
+  <i>
+    <b>
+      FOO
+    </b>
+  </i>
 </div>
 `;
 
 exports[`renders a highlighted phrase 1`] = `
 <div>
-  <b>
-    foo bar
-  </b>
+  <i>
+    <b>
+      foo bar
+    </b>
+  </i>
 </div>
 `;
 
@@ -34,9 +40,11 @@ exports[`renders a highlighted phrase in sentence 1`] = `
     apple
   </a>
    
-  <b>
-    foo bar
-  </b>
+  <i>
+    <b>
+      foo bar
+    </b>
+  </i>
    
   <a
     class="_link_e34c75"
@@ -50,25 +58,31 @@ exports[`renders a highlighted phrase in sentence 1`] = `
 
 exports[`renders a highlighted phrase with a dash 1`] = `
 <div>
-  <b>
-    foo-bar
-  </b>
+  <i>
+    <b>
+      foo-bar
+    </b>
+  </i>
 </div>
 `;
 
 exports[`renders a highlighted phrase with no space 1`] = `
 <div>
-  <b>
-    FooBar
-  </b>
+  <i>
+    <b>
+      FooBar
+    </b>
+  </i>
 </div>
 `;
 
 exports[`renders a highlighted word 1`] = `
 <div>
-  <b>
-    foo
-  </b>
+  <i>
+    <b>
+      foo
+    </b>
+  </i>
 </div>
 `;
 
@@ -117,13 +131,17 @@ exports[`renders a word 1`] = `
 
 exports[`renders two highlighted phrases 1`] = `
 <div>
-  <b>
-    foo bar
-  </b>
+  <i>
+    <b>
+      foo bar
+    </b>
+  </i>
    
-  <b>
-    baz blah
-  </b>
+  <i>
+    <b>
+      baz blah
+    </b>
+  </i>
 </div>
 `;
 

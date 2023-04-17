@@ -7,9 +7,11 @@ exports[`does not render a common word as a link 1`] = `a`;
 exports[`does not render a word not friendly with SEO as a link 1`] = `this`;
 
 exports[`renders a highlighted word 1`] = `
-<b>
-  foo
-</b>
+<i>
+  <b>
+    foo
+  </b>
+</i>
 `;
 
 exports[`renders a link 1`] = `
