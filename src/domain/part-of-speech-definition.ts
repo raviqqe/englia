@@ -1,9 +1,10 @@
 import { type Attribute } from "./attribute";
+import { Quotation } from "./quotation";
 
 export interface PartOfSpeechDefinition {
   attributes: Attribute[];
   description: string;
-  // TODO Rename this field quotations.
   examples: string[];
+  quotations: Quotation[];
   subDefinitions: PartOfSpeechDefinition[];
 }
