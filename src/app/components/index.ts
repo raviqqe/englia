@@ -44,6 +44,7 @@ export * from "./MicrosoftSignInButton";
 export * from "./Modal";
 export * from "./Notification";
 export * from "./NoWordListMessage";
+export * from "./PillButton";
 export * from "./Section";
 export * from "./SectionTitle";
 export * from "./SignInRequiredMessage";
