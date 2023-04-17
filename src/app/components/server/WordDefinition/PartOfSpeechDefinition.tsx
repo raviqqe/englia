@@ -1,5 +1,7 @@
 import { LinkedText } from "../../LinkedText";
+import { PillSwitch } from "../../PillSwitch";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
+import { ExampleButton } from "./ExampleButton";
 import { ExampleList } from "./ExampleList";
 import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
@@ -29,6 +31,7 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
+        {actionable && <ExampleButton />}
         {actionable && examples.length > 0 && (
           <>
             {" "}
