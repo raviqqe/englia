@@ -3,11 +3,15 @@
 import { PillSwitch } from "../../PillSwitch";
 import { useExamples } from "./hooks/examples";
 
-export const ExampleSwitch = (): JSX.Element => {
+interface Props {
+  className?: string;
+}
+
+export const ExampleSwitch = ({ className }: Props): JSX.Element => {
   const { on, setOn } = useExamples();
 
   return (
-    <PillSwitch onChange={setOn} value={on}>
+    <PillSwitch className={className} onChange={setOn} value={on}>
       examples
     </PillSwitch>
   );
