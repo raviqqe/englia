@@ -4,11 +4,12 @@ import classNames from "classnames/bind";
 import { LinkedText } from "../../LinkedText";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
+import { Quotation } from "@/domain";
 
 const classes = classNames.bind(styles);
 
 interface Props {
-  quotations: string[];
+  quotations: Quotation[];
   word: string;
   variants: string[];
 }
@@ -22,8 +23,8 @@ export const QuotationList = ({
 
   return quotations.length ? (
     <ul className={classes("container", { on })}>
-      {quotations.map((quotation) => (
-        <li className={styles.item} key={quotation}>
+      {quotations.map(({ material, quotation }) => (
+        <li className={styles.item} key={material}>
           <p className={styles.quotation}>
             {/* Avoid instantiating too many elements on SSG. */}
             {on ? (

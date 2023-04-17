@@ -18,6 +18,7 @@ it("lists word variants", async () => {
                 attributes: [],
                 description: "",
                 examples: [],
+                quotations: [],
                 subDefinitions: [],
               },
             ],

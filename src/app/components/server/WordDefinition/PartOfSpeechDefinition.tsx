@@ -16,7 +16,7 @@ interface Props {
 
 export const PartOfSpeechDefinition = ({
   actionable,
-  definition: { attributes, description, examples, subDefinitions },
+  definition: { attributes, description, quotations, subDefinitions },
   word,
   variants,
 }: Props): JSX.Element => (
@@ -29,11 +29,11 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
-        {actionable && examples.length > 0 && (
+        {actionable && quotations.length > 0 && (
           <QuotationSwitch className={styles.switch} />
         )}
       </p>
-      <QuotationList quotations={examples} variants={variants} word={word} />
+      <QuotationList quotations={quotations} variants={variants} word={word} />
       <PartOfSpeechDefinitionList
         actionable={actionable}
         component={PartOfSpeechDefinition}

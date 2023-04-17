@@ -327,6 +327,10 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
         attributes: attributes ?? [],
         description,
         examples: examples ?? [],
+        quotations: (examples ?? []).map((quotation) => ({
+          material: "",
+          quotation,
+        })),
         subDefinitions: subDefinitions ?? [],
       })
     )
