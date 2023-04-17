@@ -15,7 +15,7 @@ export const PillSwitch = ({
   icon,
   children,
   value,
-  onChange: onChange,
+  onChange,
 }: Props): JSX.Element => (
   <button
     className={classes("container", { on: value })}
