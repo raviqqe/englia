@@ -24,7 +24,6 @@ export const Button = ({
   type,
 }: Props): JSX.Element => (
   <button
-    aria-disabled={disabled}
     disabled={disabled}
     className={classes("button", { disabled }, theme, className)}
     onClick={
