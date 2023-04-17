@@ -1,14 +1,14 @@
 "use client";
 
 import { PillSwitch } from "../../PillSwitch";
-import { useExamples } from "./hooks/examples";
+import { useQuotations } from "./hooks/quotations";
 
 interface Props {
   className?: string;
 }
 
-export const ExampleSwitch = ({ className }: Props): JSX.Element => {
-  const { on, setOn } = useExamples();
+export const QuotationSwitch = ({ className }: Props): JSX.Element => {
+  const { on, setOn } = useQuotations();
 
   return (
     <PillSwitch className={className} onChange={setOn} value={on}>

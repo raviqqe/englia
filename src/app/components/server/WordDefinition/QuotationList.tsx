@@ -2,34 +2,34 @@
 
 import classNames from "classnames/bind";
 import { LinkedText } from "../../LinkedText";
-import styles from "./ExampleList.module.scss";
-import { useExamples } from "./hooks/examples";
+import styles from "./QuotationList.module.scss";
+import { useQuotations } from "./hooks/quotations";
 
 const classes = classNames.bind(styles);
 
 interface Props {
-  examples: string[];
+  quotations: string[];
   word: string;
   variants: string[];
 }
 
-export const ExampleList = ({
-  examples,
+export const QuotationList = ({
+  quotations,
   word,
   variants,
 }: Props): JSX.Element | null => {
-  const { on } = useExamples();
+  const { on } = useQuotations();
 
-  return examples.length ? (
+  return quotations.length ? (
     <ul className={classes("container", { on })}>
-      {examples.map((example) => (
-        <li className={styles.item} key={example}>
-          <p className={styles.example}>
+      {quotations.map((quotation) => (
+        <li className={styles.item} key={quotation}>
+          <p className={styles.quotation}>
             {/* Avoid instantiating too many elements on SSG. */}
             {on ? (
-              <LinkedText words={[word, ...variants]}>{example}</LinkedText>
+              <LinkedText words={[word, ...variants]}>{quotation}</LinkedText>
             ) : (
-              example
+              quotation
             )}
           </p>
         </li>
