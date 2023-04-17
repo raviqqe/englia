@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
-import { SimpleWordDefinitionSearcher } from "./simple-word-definition-searcher";
+import { SimpleWordDefinitionFinder } from "./simple-word-definition-finder";
 import { wordSearcher } from "@/infrastructure/test";
 
-const searcher = new SimpleWordDefinitionSearcher(wordSearcher);
+const searcher = new SimpleWordDefinitionFinder(wordSearcher);
 
 it("picks the first definition", async () => {
   wordSearcher.search.mockResolvedValue({
