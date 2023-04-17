@@ -2,7 +2,7 @@ import { createNextApiHandler } from "@trpc/server/adapters/next";
 import { createContext } from "./context";
 import { router } from "./router";
 
-const week = 7 * 24 * 60 * 60;
+const expiry = 7 * 24 * 60 * 60;
 const cacheablePaths = ["getWordVariants", "suggestWords"];
 
 export default createNextApiHandler({
@@ -14,7 +14,11 @@ export default createNextApiHandler({
       ? {
           headers: {
             // eslint-disable-next-line @typescript-eslint/naming-convention
-            "cache-control": `s-maxage=1, stale-while-revalidate=${week}`,
+            "cache-control": [
+              `max-age=1`,
+              `s-maxage=1`,
+              `stale-while-revalidate=${expiry}`,
+            ].join(", "),
           },
         }
       : {},
