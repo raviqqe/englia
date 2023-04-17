@@ -1,7 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext } from "react";
-import { useToggle as useState } from "react-use";
+import { createContext, type ReactNode, useContext, useState } from "react";
 
 interface ExamplesState {
   on: boolean;
