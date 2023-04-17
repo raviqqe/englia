@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { PillSwitch } from "../../PillSwitch";
 
-export const ExampleButton = (): JSX.Element => {
+export const ExampleSwitch = (): JSX.Element => {
   const [on, setOn] = useState(false);
 
   return (
-    <PillSwitch value={on} onChange={() => setOn}>
+    <PillSwitch value={on} onChange={setOn}>
       examples
     </PillSwitch>
   );
