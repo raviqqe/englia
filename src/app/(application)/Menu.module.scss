@@ -42,18 +42,22 @@
 }
 
 .items {
+  $main-item-count: 5;
+  $sub-item-count: 1;
   --min-item-width: 6rem;
 
   display: grid;
-  grid-template-rows: repeat(5, min-content) 1fr min-content;
+  grid-template-rows:
+    repeat($main-item-count, min-content) 1fr
+    repeat($sub-item-count, min-content);
   flex: 1 0;
 
   > * {
     padding: 0.8rem 2.5rem;
     box-sizing: border-box;
 
-    &:nth-child(n + 6) {
-      grid-row-start: 7;
+    &:nth-child(n + #{$main-item-count + 1}) {
+      grid-row-start: $main-item-count + $sub-item-count + 1;
 
       @media (max-width: $tablet-width) {
         grid-row-start: initial;
