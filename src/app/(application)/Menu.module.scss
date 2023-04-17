@@ -41,23 +41,15 @@
   max-width: 12rem;
 }
 
-.sections {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  flex-shrink: 0;
-
-  @media (max-width: $tablet-width) {
-    flex-direction: row;
-  }
-}
-
 .items {
   display: grid;
   grid-template-rows: repeat(6, 1fr);
-  flex-shrink: 0;
-  padding: 0.8rem 2.5rem;
-  box-sizing: border-box;
+  flex: 1 0;
+
+  > * {
+    padding: 0.8rem 2.5rem;
+    box-sizing: border-box;
+  }
 
   @media (max-width: $tablet-width) {
     grid-template-columns: repeat(6, 1fr);
