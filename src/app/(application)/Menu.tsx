@@ -45,7 +45,12 @@ export const Menu = (): JSX.Element => (
         name="Lists"
       />
       <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
-      <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
+      <MenuItem
+        className={styles.profile}
+        href="/profile"
+        icon={<FaUser />}
+        name="Profile"
+      />
     </div>
   </nav>
 );
