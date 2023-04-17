@@ -24,8 +24,8 @@ export const Button = ({
   type,
 }: Props): JSX.Element => (
   <button
-    disabled={disabled}
     className={classes("button", { disabled }, theme, className)}
+    disabled={disabled}
     onClick={
       onClick &&
       ((event) => {
