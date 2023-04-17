@@ -15,7 +15,9 @@ interface Props {
 
 export const WordLink = ({ highlighted, children }: Props): JSX.Element =>
   highlighted ? (
-    <b>{children}</b>
+    <i>
+      <b>{children}</b>
+    </i>
   ) : ignoredWords.has(children.toLowerCase()) ? (
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>{children}</>

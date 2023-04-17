@@ -26,6 +26,7 @@ $interactive-text-color: $primary-color;
 $inverted-text-color: white;
 $active-text-color: green;
 $inactive-text-color: $secondary-text-color;
+$highlight-text-color: $accent-color;
 
 $secondary-interactive-color: darkgray;
 
@@ -114,6 +115,7 @@ $laptop-width: 1366px;
   --inverted-text-color: #{$inverted-text-color};
   --active-text-color: #{$active-text-color};
   --inactive-text-color: #{$inactive-text-color};
+  --highlight-text-color: #{$highlight-text-color};
 
   --secondary-interactive-color: #{$secondary-interactive-color};
 
@@ -143,6 +145,7 @@ $laptop-width: 1366px;
   --interactive-text-color: #{dark-mode-color($interactive-text-color)};
   --active-text-color: #{dark-mode-color($active-text-color)};
   --inactive-text-color: #{dark-mode-color($inactive-text-color)};
+  --highlight-text-color: #{dark-mode-color($highlight-text-color)};
 
   --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
 

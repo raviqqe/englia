@@ -1,10 +1,10 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
-import { ExampleList } from "./ExampleList";
-import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { ExamplesProvider } from "./hooks/examples";
+import { QuotationList } from "./QuotationList";
+import { QuotationSwitch } from "./QuotationSwitch";
+import { QuotationProvider } from "./hooks/quotation";
 import type * as domain from "@/domain";
 
 interface Props {
@@ -20,7 +20,7 @@ export const PartOfSpeechDefinition = ({
   word,
   variants,
 }: Props): JSX.Element => (
-  <ExamplesProvider>
+  <QuotationProvider>
     <div className={styles.container}>
       <p className={styles.definition}>
         {attributes.length > 0 && (
@@ -30,13 +30,10 @@ export const PartOfSpeechDefinition = ({
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
         {actionable && examples.length > 0 && (
-          <>
-            {" "}
-            <ExamplesButton examples={examples} />
-          </>
+          <QuotationSwitch className={styles.switch} />
         )}
       </p>
-      <ExampleList examples={examples} variants={variants} word={word} />
+      <QuotationList quotations={examples} variants={variants} word={word} />
       <PartOfSpeechDefinitionList
         actionable={actionable}
         component={PartOfSpeechDefinition}
@@ -45,5 +42,5 @@ export const PartOfSpeechDefinition = ({
         word={word}
       />
     </div>
-  </ExamplesProvider>
+  </QuotationProvider>
 );
