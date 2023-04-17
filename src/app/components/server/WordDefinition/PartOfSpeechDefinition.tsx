@@ -1,5 +1,4 @@
 import { LinkedText } from "../../LinkedText";
-import { PillSwitch } from "../../PillSwitch";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExampleButton } from "./ExampleButton";
 import { ExampleList } from "./ExampleList";
