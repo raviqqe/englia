@@ -57,7 +57,7 @@
     box-sizing: border-box;
 
     &:nth-child(n + #{$main-item-count + 1}) {
-      grid-row-start: $main-item-count + $sub-item-count + 1;
+      grid-row-start: $main-item-count + 2;
 
       @media (max-width: $tablet-width) {
         grid-row-start: initial;
