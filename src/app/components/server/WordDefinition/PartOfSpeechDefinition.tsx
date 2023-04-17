@@ -29,7 +29,9 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
-        {actionable && <ExampleSwitch className={styles.switch} />}
+        {actionable && examples.length > 0 && (
+          <ExampleSwitch className={styles.switch} />
+        )}
       </p>
       <ExampleList examples={examples} variants={variants} word={word} />
       <PartOfSpeechDefinitionList
