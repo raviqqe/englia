@@ -9,6 +9,7 @@ import styles from "./MenuItem.module.scss";
 const classes = classNames.bind(styles);
 
 interface Props {
+  className?: string;
   icon: ReactNode;
   name: string;
   longName?: string;
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export const MenuItem = ({
+  className,
   icon,
   name,
   longName,
@@ -28,7 +30,11 @@ export const MenuItem = ({
   return (
     <Link
       aria-label={name}
-      className={classes("container", { current: path?.startsWith(href) })}
+      className={classes(
+        "container",
+        { current: path?.startsWith(href) },
+        className
+      )}
       href={href}
       title={longName ?? name}
     >
