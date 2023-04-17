@@ -1,6 +1,6 @@
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
-import styles from "./PillButton.module.scss";
+import styles from "./PillSwitch.module.scss";
 
 const classes = classNames.bind(styles);
 
@@ -11,7 +11,7 @@ interface Props {
   onClick: () => void;
 }
 
-export const PillButton = ({
+export const PillSwitch = ({
   disabled,
   icon,
   children,
