@@ -5,20 +5,20 @@ import styles from "./PillSwitch.module.scss";
 const classes = classNames.bind(styles);
 
 interface Props {
-  disabled?: boolean;
   icon?: ReactNode;
   children: ReactNode;
-  onClick: () => void;
+  value?: boolean;
+  onChange: (on: boolean) => void;
 }
 
 export const PillSwitch = ({
-  disabled,
   icon,
   children,
-  onClick,
+  value,
+  onChange: onClick,
 }: Props): JSX.Element => (
   <button
-    className={classes("container", { disabled })}
+    className={classes("container", { on: value })}
     disabled={disabled}
     onClick={onClick}
   >
