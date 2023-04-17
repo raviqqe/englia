@@ -8,7 +8,7 @@ interface Props {
   icon?: ReactNode;
   children: ReactNode;
   value?: boolean;
-  onClick: () => void;
+  onClick: (on: boolean) => void;
 }
 
 export const PillSwitch = ({
@@ -20,7 +20,7 @@ export const PillSwitch = ({
   <button
     className={classes("container", { on: value })}
     disabled={disabled}
-    onClick={onClick}
+    onClick={() => onClick(!value)}
   >
     {icon}
     {children}
