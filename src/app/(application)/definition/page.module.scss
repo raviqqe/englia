@@ -25,10 +25,4 @@
 
 .words {
   justify-content: center;
-  width: 42rem;
-  max-width: 100%;
-
-  @media (max-width: $tablet-width) {
-    width: auto;
-  }
 }
