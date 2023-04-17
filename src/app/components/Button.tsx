@@ -26,7 +26,7 @@ export const Button = ({
   <button
     aria-disabled={disabled}
     disabled={disabled}
-    className={classes({ button: true, disabled }, theme, className)}
+    className={classes("button", { disabled }, theme, className)}
     onClick={
       onClick &&
       ((event) => {
