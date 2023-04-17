@@ -30,7 +30,10 @@ export const PartOfSpeechDefinition = ({
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
         {actionable && examples.length > 0 && (
-          <QuotationSwitch className={styles.switch} />
+          <>
+            &nbsp;&nbsp;
+            <QuotationSwitch />
+          </>
         )}
       </p>
       <QuotationList quotations={examples} variants={variants} word={word} />
