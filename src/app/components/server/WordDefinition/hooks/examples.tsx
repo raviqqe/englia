@@ -1,16 +1,16 @@
 "use client";
 
 import { createContext, type ReactNode, useContext } from "react";
-import { useToggle } from "react-use";
+import { useToggle as useState } from "react-use";
 
 interface ExamplesState {
   on: boolean;
-  toggle: () => void;
+  setOn: (on: boolean) => void;
 }
 
 const ExamplesContext = createContext<ExamplesState>({
   on: false,
-  toggle: () => {
+  setOn: () => {
     // Do nothing.
   },
 });
@@ -22,10 +22,10 @@ interface Props {
 }
 
 export const ExamplesProvider = ({ children }: Props): JSX.Element => {
-  const [on, toggle] = useToggle(false);
+  const [on, setOn] = useState(false);
 
   return (
-    <ExamplesContext.Provider value={{ on, toggle }}>
+    <ExamplesContext.Provider value={{ on, setOn }}>
       {children}
     </ExamplesContext.Provider>
   );

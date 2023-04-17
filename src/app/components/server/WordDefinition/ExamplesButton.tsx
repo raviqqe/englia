@@ -13,13 +13,13 @@ interface Props {
 }
 
 export const ExamplesButton = ({ examples }: Props): JSX.Element | null => {
-  const { on, toggle } = useExamples();
+  const { on, setOn } = useExamples();
 
   return examples.length ? (
     <button
       aria-label={label}
       className={styles.button}
-      onClick={toggle}
+      onClick={() => setOn(!on)}
       title={label}
     >
       <VscTriangleUp className={classes("icon", { on })} />

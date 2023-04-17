@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { PillSwitch } from "../../PillSwitch";
+import { useExamples } from "./hooks/examples";
 
 export const ExampleSwitch = (): JSX.Element => {
-  const [on, setOn] = useState(false);
+  const { on, setOn } = useExamples();
 
   return (
     <PillSwitch value={on} onChange={setOn}>
