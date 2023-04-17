@@ -2,7 +2,6 @@ import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
 import { ExampleList } from "./ExampleList";
 import { ExampleSwitch } from "./ExampleSwitch";
-import { ExamplesButton } from "./ExamplesButton";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { ExamplesProvider } from "./hooks/examples";
@@ -31,12 +30,6 @@ export const PartOfSpeechDefinition = ({
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
         {actionable && <ExampleSwitch className={styles.switch} />}
-        {actionable && examples.length > 0 && (
-          <>
-            {" "}
-            <ExamplesButton examples={examples} />
-          </>
-        )}
       </p>
       <ExampleList examples={examples} variants={variants} word={word} />
       <PartOfSpeechDefinitionList
