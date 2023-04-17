@@ -52,13 +52,17 @@
   }
 }
 
-.section {
+.items {
   display: grid;
+  grid-template-rows: repeat(6, 1fr);
   flex-shrink: 0;
   padding: 0.8rem 2.5rem;
   box-sizing: border-box;
 
   @media (max-width: $tablet-width) {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: initial;
+
     > * {
       flex: 1 0 0;
       padding: 1rem;
