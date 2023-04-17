@@ -1,9 +1,9 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
-import { QuotationList } from "./QuotationList";
-import { QuotationSwitch } from "./QuotationSwitch";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
+import { QuotationList } from "./QuotationList";
+import { QuotationSwitch } from "./QuotationSwitch";
 import { QuotationProvider } from "./hooks/quotations";
 import type * as domain from "@/domain";
 

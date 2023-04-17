@@ -14,7 +14,8 @@ const QuotationsContext = createContext<QuotationsState>({
   },
 });
 
-export const useQuotations = (): QuotationsState => useContext(QuotationsContext);
+export const useQuotations = (): QuotationsState =>
+  useContext(QuotationsContext);
 
 interface Props {
   children: ReactNode;
