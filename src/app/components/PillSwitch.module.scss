@@ -1,7 +1,6 @@
 .container {
   composes: clickButtonEffect from "../system.module.scss";
   composes: hoverButtonEffect from "../system.module.scss";
-
   padding: 0.1rem 0.5rem;
   border: var(--strong-border);
   border-color: var(--interactive-text-color);

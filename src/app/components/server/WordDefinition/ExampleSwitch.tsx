@@ -7,7 +7,7 @@ export const ExampleSwitch = (): JSX.Element => {
   const { on, setOn } = useExamples();
 
   return (
-    <PillSwitch value={on} onChange={setOn}>
+    <PillSwitch onChange={setOn} value={on}>
       examples
     </PillSwitch>
   );
