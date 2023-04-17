@@ -5,14 +5,12 @@ import styles from "./PillSwitch.module.scss";
 const classes = classNames.bind(styles);
 
 interface Props {
-  icon?: ReactNode;
   children: ReactNode;
   value?: boolean;
   onChange: (value: boolean) => void;
 }
 
 export const PillSwitch = ({
-  icon,
   children,
   value,
   onChange,
@@ -21,7 +19,6 @@ export const PillSwitch = ({
     className={classes("container", { on: value })}
     onClick={() => onChange(!value)}
   >
-    {icon}
     {children}
   </button>
 );
