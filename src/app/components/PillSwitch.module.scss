@@ -9,6 +9,7 @@
   font-size: var(--smallest-font-size);
   color: var(--interactive-text-color);
   background: var(--primary-surface-color);
+  transition: all 0.1s;
   flex-shrink: 0;
 
   &.on {
