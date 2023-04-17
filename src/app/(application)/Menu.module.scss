@@ -51,6 +51,14 @@
   > * {
     padding: 0.8rem 2.5rem;
     box-sizing: border-box;
+
+    &:nth-child(6) {
+      grid-row-start: 7;
+
+      @media (max-width: $tablet-width) {
+        grid-row-start: initial;
+      }
+    }
   }
 
   @media (max-width: $tablet-width) {
@@ -63,13 +71,5 @@
       padding: 1rem;
       font-size: 1.2rem;
     }
-  }
-}
-
-.profile {
-  grid-row-start: 7;
-
-  @media (max-width: $tablet-width) {
-    grid-row-start: initial;
   }
 }
