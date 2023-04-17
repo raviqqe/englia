@@ -25,14 +25,14 @@ export const Button = ({
 }: Props): JSX.Element => (
   <button
     aria-disabled={disabled}
+    disabled={disabled}
     className={classes({ button: true, disabled }, theme, className)}
     onClick={
-      disabled || !onClick
-        ? undefined
-        : (event) => {
-            event.preventDefault();
-            onClick();
-          }
+      onClick &&
+      ((event) => {
+        event.preventDefault();
+        onClick();
+      })
     }
     type={type ?? "button"}
   >
