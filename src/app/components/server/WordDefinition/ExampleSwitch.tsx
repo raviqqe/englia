@@ -12,7 +12,7 @@ export const ExampleSwitch = ({ className }: Props): JSX.Element => {
 
   return (
     <PillSwitch className={className} onChange={setOn} value={on}>
-      examples
+      quotations
     </PillSwitch>
   );
 };
