@@ -8,7 +8,7 @@ interface Props {
   icon?: ReactNode;
   children: ReactNode;
   value?: boolean;
-  onChange: (on: boolean) => void;
+  onChange: (value: boolean) => void;
 }
 
 export const PillSwitch = ({
