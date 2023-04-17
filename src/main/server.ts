@@ -1,7 +1,7 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
-import { SimpleWordDefinitionSearcher } from "@/application/simple-word-definition-searcher";
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { WordSampler } from "@/application/word-sampler";
 import { WordSuggester } from "@/application/word-suggester";
 import { WordVariantLister } from "@/application/word-variant-lister";
@@ -122,7 +122,7 @@ export const wordSuggester = new WordSuggester(
 
 export const wordSampler = new WordSampler();
 
-export const simpleWordDefinitionSearcher = new SimpleWordDefinitionSearcher(
+export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
   wordSearcher
 );
 

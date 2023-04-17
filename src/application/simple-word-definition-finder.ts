@@ -1,7 +1,7 @@
 import { convertToSimpleDefinition, type SimpleWordDefinition } from "@/domain";
 import { type WordSearcher } from "@/infrastructure";
 
-export class SimpleWordDefinitionSearcher {
+export class SimpleWordDefinitionFinder {
   constructor(private readonly wordSearcher: WordSearcher) {}
 
   public async search(word: string): Promise<SimpleWordDefinition> {
