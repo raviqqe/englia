@@ -14,7 +14,7 @@ const QuotationsContext = createContext<QuotationsState>({
   },
 });
 
-export const useQuotations = (): QuotationsState =>
+export const useQuotation = (): QuotationsState =>
   useContext(QuotationsContext);
 
 interface Props {

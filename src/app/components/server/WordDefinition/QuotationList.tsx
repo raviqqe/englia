@@ -3,7 +3,7 @@
 import classNames from "classnames/bind";
 import { LinkedText } from "../../LinkedText";
 import styles from "./QuotationList.module.scss";
-import { useQuotations } from "./hooks/quotations";
+import { useQuotation } from "./hooks/quotations";
 
 const classes = classNames.bind(styles);
 
@@ -18,7 +18,7 @@ export const QuotationList = ({
   word,
   variants,
 }: Props): JSX.Element | null => {
-  const { on } = useQuotations();
+  const { on } = useQuotation();
 
   return quotations.length ? (
     <ul className={classes("container", { on })}>
