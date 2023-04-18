@@ -1,10 +1,10 @@
 "use client";
 
 import classNames from "classnames/bind";
+import { Quotation } from "./Quotation";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
-import * as domain from "@/domain";
-import { Quotation } from "./Quotation";
+import type * as domain from "@/domain";
 
 const classes = classNames.bind(styles);
 
