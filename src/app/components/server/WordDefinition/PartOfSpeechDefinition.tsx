@@ -39,12 +39,14 @@ export const PartOfSpeechDefinition = ({
               <QuotationSwitch />
             </>
           )}
-          {actionable && !subDefinitions.length && (
-            <>
-              &nbsp;&nbsp;
-              <ExampleSwitch />
-            </>
-          )}
+          {actionable &&
+            !subDefinitions.length &&
+            !attributes.some((attribute) => attribute.name === "obsolete") && (
+              <>
+                &nbsp;&nbsp;
+                <ExampleSwitch />
+              </>
+            )}
         </p>
         <ExampleList definition={description} variants={variants} word={word} />
         <QuotationList
