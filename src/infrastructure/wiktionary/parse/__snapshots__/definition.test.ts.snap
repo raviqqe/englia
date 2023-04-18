@@ -291,15 +291,15 @@ exports[`parses a page of apple 1`] = `
                       "quotation": "Elsie went away with her parents to Belgium and the convent-school on the twelfth, and as they left The Firs in the battered station cab surrounded by boxes and trunks, Willie could not speak. The apple in his throat rose and remained there […]",
                     },
                     {
-                      "material": "1999, Liam O'Flaherty, The Collected Stories, Wolfhound Press (IE) (→ISBN)",
+                      "material": "1999, Liam O'Flaherty, The Collected Stories, Wolfhound Press (IE)",
                       "quotation": "The apple in his neck was hitting against his collar every time he drew breath and he tore at his collar nervously.",
                     },
                     {
-                      "material": "2005, Sandra Benitez, Night of the Radishes, Hyperion, →ISBN",
+                      "material": "2005, Sandra Benitez, Night of the Radishes, Hyperion",
                       "quotation": "The apple in his neck bobbles as he gulps. “You've got to be kidding.” “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars.\\"",
                     },
                     {
-                      "material": "2020, George R. R. Martin, A Storm of Swords, Bantam, →ISBN, page 959",
+                      "material": "2020, George R. R. Martin, A Storm of Swords, Bantam, page 959",
                       "quotation": "If the Hound had not been moving, the knife might have cored the apple of his throat; instead it only grazed his ribs, and wound up quivering in the wall near the door. He laughed then, a laugh as cold and hollow as if it had come from the bottom of a deep well.",
                     },
                   ],
@@ -346,7 +346,7 @@ exports[`parses a page of apple 1`] = `
                   "quotation": "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
                 },
                 {
-                  "material": "2009, Sid Gardner, The Faults of the Owens Valley, →ISBN, page 34",
+                  "material": "2009, Sid Gardner, The Faults of the Owens Valley, page 34",
                   "quotation": "Used to be apple orchards, used to be the river and irrigation ditches that watered the apples, used to be mining towns.",
                 },
                 {
@@ -394,11 +394,11 @@ exports[`parses a page of apple 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1998, Opal J. Moore, “Git That Gal a Red Dress: A Conversation Between Female Faculty at a State School in Virginia”, in Daryl Cumber Dance, editor, Honey, Hush!: An Anthology of African American Women's Humor, W. W. Norton & Company, →ISBN, page 537",
+                  "material": "1998, Opal J. Moore, “Git That Gal a Red Dress: A Conversation Between Female Faculty at a State School in Virginia”, in Daryl Cumber Dance, editor, Honey, Hush!: An Anthology of African American Women's Humor, W. W. Norton & Company, page 537",
                   "quotation": "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
                 },
                 {
-                  "material": "2012 November 12, Joel Spring, The Cultural Transformation of A Native American Family and Its Tribe 1763-1995: A Basket of Apples‎, Routledge, →ISBN, ch. 9",
+                  "material": "2012 November 12, Joel Spring, The Cultural Transformation of A Native American Family and Its Tribe 1763-1995: A Basket of Apples‎, Routledge, ch. 9",
                   "quotation": "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
                 },
               ],
@@ -575,11 +575,11 @@ exports[`parses a page of billy 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1970 August, Valerius Geist, Mountain Goat Mysteries, Field & Stream, page 62,",
+                  "material": "1970 August, Valerius Geist, Mountain Goat Mysteries, Field & Stream, page 62",
                   "quotation": "Then, during three days, I was amazed to see nannies with kids attack and chase off large billies.",
                 },
                 {
-                  "material": "1992, Dwight R. Schuh, Mountain Goat (Oreamnos americanus), in Bowhunter's Encyclopedia, page 276,",
+                  "material": "1992, Dwight R. Schuh, Mountain Goat (Oreamnos americanus), in Bowhunter's Encyclopedia, page 276",
                   "quotation": "In fact, distinguishing between billies and nannies isn't necessarily a sure thing.",
                 },
                 {
@@ -608,7 +608,7 @@ exports[`parses a page of billy 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1786 July 31, Robert Burns, “On a Scotch Bard Gone to the West Indies”, in Poems, Chiefly in the Scottish Dialect, Kilmarnock, East Ayrshire: Printed by John Wilson, →OCLC; reprinted Kilmarnock: James McKie, March 1867, →OCLC, page 184",
+                  "material": "1786 July 31, Robert Burns, “On a Scotch Bard Gone to the West Indies”, in Poems, Chiefly in the Scottish Dialect, Kilmarnock, East Ayrshire: Printed by John Wilson, ; reprinted Kilmarnock: James McKie, March 1867, page 184",
                   "quotation": "Fareweel, my rhyme-compoſing billie! / Your native ſoil was right ill-willie; / But may ye flouriſh like a lily, / Now bonilie! / I'll toaſt ye in my hindmoſt gillie, / Tho' owre the Sea!",
                 },
               ],
@@ -632,7 +632,7 @@ exports[`parses a page of billy 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1840, The Citizen, page 347,",
+                  "material": "1840, The Citizen, page 347",
                   "quotation": "[…] at the time there existed in Dublin and its immediate neighbourhood, “forty-five manufacturers, having twenty-two billies, giving employment to 2885 work people, on whom depended for support 7386 individuals, manufacturing 29,312 pieces of cloth, of various qualities, valued at £336,380.”",
                 },
                 {
@@ -704,7 +704,7 @@ exports[`parses a page of billy 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1889, Ernest Giles, Australia Twice Traversed, 2004, page 239,",
+                  "material": "1889, Ernest Giles, Australia Twice Traversed, 2004, page 239",
                   "quotation": "We had been absent from civilisation, so long, that our tin billies, the only boiling utensils we had, got completely worn or burnt out at the bottoms, and as the boilings for glue and oil must still go on, what were we to do with billies with no bottoms?",
                 },
                 {
@@ -716,7 +716,7 @@ exports[`parses a page of billy 1`] = `
                   "quotation": "Mother prepared a splendid picnic. […] Rugs, food and the black billy for making tea, were packed into the old baby buggy and we trundled it straight down Simcoe Street.",
                 },
                 {
-                  "material": "2011, Rod Moss, The Hard Light of Day: An Artist's Story of Friendships in Arrernte Country, unnumbered page,",
+                  "material": "2011, Rod Moss, The Hard Light of Day: An Artist's Story of Friendships in Arrernte Country, unnumbered page",
                   "quotation": "Over the fence, in a shallow gully 100 metres away, this guy and his wife were living on the dirt in the open weather with just a blanket, billies, a dog and a transistor radio. They didn't even have water.",
                 },
               ],
@@ -827,7 +827,7 @@ exports[`parses a page of conjunction 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2011, Starf*cker […] , Ev Cochrane, →ISBN, page 140",
+                  "material": "2011, Starf*cker […] , Ev Cochrane, page 140",
                   "quotation": "The spectacular conjunction of Venus and Mars gave rise to a myriad of mythical interpretations.",
                 },
               ],
@@ -959,7 +959,7 @@ exports[`parses a page of difference 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1611 April (first recorded performance), William Shakespeare, “The Tragedie of Cymbeline”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, →OCLC, [Act I, scene v]",
+                  "material": "1611 April (first recorded performance), William Shakespeare, “The Tragedie of Cymbeline”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act I, scene v]",
                   "quotation": "What was the difference? It was a contention in public.",
                 },
                 {
@@ -984,11 +984,11 @@ exports[`parses a page of difference 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1908 October, Kenneth Grahame, The Wind in the Willows, New York, N.Y.: Charles Scribner’s Sons, →OCLC",
+                  "material": "1908 October, Kenneth Grahame, The Wind in the Willows, New York, N.Y.: Charles Scribner’s Sons",
                   "quotation": "The line of the horizon was clear and hard against the sky, and in one particular quarter it showed black against a silvery climbing phosphorescence that grew and grew. At last, over the rim of the waiting earth the moon lifted with slow majesty till it swung clear of the horizon and rode off, free of moorings; and once more they began to see surfaces—meadows wide-spread, and quiet gardens, and the river itself from bank to bank, all softly disclosed, all washed clean of mystery and terror, all radiant again as by day, but with a difference that was tremendous.",
                 },
                 {
-                  "material": "1967, Barbara Sleigh, Jessamy, 1993 edition, Sevenoaks, Kent: Bloomsbury, →ISBN, page 105",
+                  "material": "1967, Barbara Sleigh, Jessamy, 1993 edition, Sevenoaks, Kent: Bloomsbury, page 105",
                   "quotation": "As she did so Fanny put down her book , stood up and stretched her arms, and at once Jessamy noticed a difference. It was the same Fanny but not the Fanny who climbed trees and tore her frock playing in the garden. It was as though a young lady film had settled over her, neatening her unruly hair, which was tied back with a large black bow, and primly composing her small mouth.",
                 },
               ],
@@ -1017,7 +1017,7 @@ exports[`parses a page of difference 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1590, Edmund Spenser, “Book II, Canto XII”, in The Faerie Queene. […], London: […] [John Wolfe] for William Ponsonbie, →OCLC",
+                  "material": "1590, Edmund Spenser, “Book II, Canto XII”, in The Faerie Queene. […], London: […] [John Wolfe] for William Ponsonbie",
                   "quotation": "That now be chooseth with vile difference To be a beast, and lack intelligence.",
                 },
               ],
@@ -1692,11 +1692,11 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1979, Richard Collins Rea, Operating a Successful Accounting Practice: A Collection of Material from the Journal of Accountancy Practitioners Forum, →ISBN, OCLC 122394178, page 288",
+                  "material": "1979, Richard Collins Rea, Operating a Successful Accounting Practice: A Collection of Material from the Journal of Accountancy Practitioners Forum, OCLC 122394178, page 288",
                   "quotation": "Don't be hesitant to fire a client - cull out the deadwood. If a client doesn't meet the above criteria, you are better off without him. You don't do your best work for a client you'd rather not have.",
                 },
                 {
-                  "material": "2020, Rebecca Migdal, Museum Mercenary: A Handbook for Independent Museum Professionals, →ISBN, OCLC 1202618438, page 278",
+                  "material": "2020, Rebecca Migdal, Museum Mercenary: A Handbook for Independent Museum Professionals, OCLC 1202618438, page 278",
                   "quotation": "Maintaining a collegial attitude even when doing the more difficult business work, like firing a client, is another part. If you are struggling through the relationship, the client might be struggling as well, so firing them may be mutually beneficial, and you should try and do it on the best of terms.",
                 },
               ],
@@ -2023,7 +2023,7 @@ exports[`parses a page of function 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2008 June 1, A. Dirk Moses, “Preface”, in Empire, Colony, Genocide: Conquest, Occupation, and Subaltern Resistance in World History, Berghahn Books, →ISBN, page x",
+                  "material": "2008 June 1, A. Dirk Moses, “Preface”, in Empire, Colony, Genocide: Conquest, Occupation, and Subaltern Resistance in World History, Berghahn Books, page x",
                   "quotation": "Though most of the cases here cover European encounters with non-Europeans, it is not the intention of the book to give the impression that genocide is a function of European colonialism and imperialism alone.",
                 },
               ],
@@ -2252,11 +2252,11 @@ exports[`parses a page of go 1`] = `
                       "quotation": "She was so mad she wouldn't speak to me for quite a spell, but at last I coaxed her into going up to Miss Emmeline's room and fetching down a tintype of the missing Deacon man.",
                     },
                     {
-                      "material": "2005, David Neilson, Standstill, →ISBN, page 159",
+                      "material": "2005, David Neilson, Standstill, page 159",
                       "quotation": "[...] there was a general sense of panic going through the house; [...]",
                     },
                     {
-                      "material": "2013, Mike Vouri, The Pig War: Standoff at Griffin Bay, →ISBN, page 177",
+                      "material": "2013, Mike Vouri, The Pig War: Standoff at Griffin Bay, page 177",
                       "quotation": "Telegrams to London went by wire to Halifax, Nova Scotia, thence by steam mail packet to Liverpool, [...]",
                     },
                     {
@@ -2281,7 +2281,7 @@ exports[`parses a page of go 1`] = `
                       "quotation": "You have to go all the way back to Herbert Hoover to see a performance in the Standard & Poors 500 equal to what we are experiencing right now.",
                     },
                     {
-                      "material": "2010, Charlotte Sadler, Time for One More Dance, →ISBN, page 162",
+                      "material": "2010, Charlotte Sadler, Time for One More Dance, page 162",
                       "quotation": "\\"I don't know how to tell you this, Aubrey, but you can't go back to 1938 [...] the program won't accept any date that I input before 1941.\\" [...] \\"Well, I'll go to 1941, then.\\"",
                     },
                   ],
@@ -2298,15 +2298,15 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2009, David J. Clark, The Unofficial Guide to Microsoft Office Word 2007, →ISBN, page 536",
+                      "material": "2009, David J. Clark, The Unofficial Guide to Microsoft Office Word 2007, page 536",
                       "quotation": "To access Office-related TechNet resources, go to www.microsoft.com/technet/prodtechnol/office.",
                     },
                     {
-                      "material": "2009, Lisa W. Coyne; Amy R. Murrell, The Joy of Parenting, →ISBN",
+                      "material": "2009, Lisa W. Coyne; Amy R. Murrell, The Joy of Parenting",
                       "quotation": "Go to your earliest memory and to your favorite one, then to one that's difficult to consider.",
                     },
                     {
-                      "material": "2012, Glen E. Clarke; Edward Tetz, CompTIA A+ Certification All-in-One For Dummies, →ISBN, page 280",
+                      "material": "2012, Glen E. Clarke; Edward Tetz, CompTIA A+ Certification All-in-One For Dummies, page 280",
                       "quotation": "Go to drive C: through My Computer (or Computer in Windows 7 and Vista) and double-click the c:\\\\data folder.",
                     },
                   ],
@@ -2318,7 +2318,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2003, Harrison E. Salisbury, The 900 Days: The Siege of Leningrad, →ISBN, page 307",
+                      "material": "2003, Harrison E. Salisbury, The 900 Days: The Siege of Leningrad, page 307",
                       "quotation": "The car went a short distance, then halted. There was something wrong with the carburetor.",
                     },
                   ],
@@ -2403,7 +2403,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "'Although the lemon is now black and shrivelled the motor is still going strong. If I can make my small motor run for month after month on a single lemon, just imagine how much \\"juice\\" there must be in a whole sackful', Mr Ashill said.",
                 },
                 {
-                  "material": "2008, Michael Buckley, Shangri-La: A Practical Guide to the Himalayan Dream, →ISBN, page 146",
+                  "material": "2008, Michael Buckley, Shangri-La: A Practical Guide to the Himalayan Dream, page 146",
                   "quotation": "[...] though his publisher swears black and blue that Kelder is still going strong and still remains an intensely private person.",
                 },
               ],
@@ -2420,7 +2420,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2001 June 18, a prophecy, quoted in Mary and the Unity of the Church →ISBN, page 49",
+                  "material": "2001 June 18, a prophecy, quoted in Mary and the Unity of the Church page 49",
                   "quotation": "Be listening for my voice. Go when you hear my voice say go.",
                 },
               ],
@@ -2504,7 +2504,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2011, Debra Glass, Scarlet Widow, →ISBN, page 96",
+                      "material": "2011, Debra Glass, Scarlet Widow, page 96",
                       "quotation": "And even if she had believed the story about a John Smith, she might go telling everyone in town about what she'd seen.",
                     },
                   ],
@@ -2536,7 +2536,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2010, Luke Dixon, Khartoum, →ISBN, page 60",
+                      "material": "2010, Luke Dixon, Khartoum, page 60",
                       "quotation": "A shady promenade went the length of the street and the entrance to the hotel was a few steps back in the darkness, away from the glaring sunshine.",
                     },
                   ],
@@ -2559,7 +2559,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "I think those figures start from 1932 and go to 1941, inclusive, [...]",
                 },
                 {
-                  "material": "2007, Math for All: Differentiating instruction, grades K-2, →ISBN, page 38",
+                  "material": "2007, Math for All: Differentiating instruction, grades K-2, page 38",
                   "quotation": "Even though they can give a basic fact such as 4×4, I don't know that this knowledge goes very deep for them.",
                 },
               ],
@@ -2576,7 +2576,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2013, Without Delusion, →ISBN, page 191",
+                  "material": "2013, Without Delusion, page 191",
                   "quotation": "“Where does this door go?” Bev asked as she pointed to a door painted a darker green than the powder green color of the carpet. Janet answered. “That door goes to the back yard.”",
                 },
               ],
@@ -2593,7 +2593,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, →ISBN, page 18",
+                  "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, page 18",
                   "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that \\"you can't possibly explain the Hollywood communists away [...]\\"",
                 },
               ],
@@ -2609,7 +2609,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "There is scarcely a business man who is not occasionally asked to go bail for somebody.",
                 },
                 {
-                  "material": "2010, Jane Sanders, Youth Justice: Your Guide to Cops and Courts, →ISBN",
+                  "material": "2010, Jane Sanders, Youth Justice: Your Guide to Cops and Courts",
                   "quotation": "Most welfare workers are not allowed to go surety for clients.",
                 },
               ],
@@ -2661,7 +2661,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2014, Tim Harris, Politics Under the Later Stuarts, →ISBN, page 195",
+                  "material": "2014, Tim Harris, Politics Under the Later Stuarts, page 195",
                   "quotation": "When Wharton had to relinquish his seat in Buckinghamshire on his elevation to the peerage in 1696, he was unable to replace himself with a suitable man, and the by-election went in favour of a local Tory, Lord Cheyne.",
                 },
               ],
@@ -2720,7 +2720,7 @@ exports[`parses a page of go 1`] = `
                       "quotation": "But the days went and went, and she never came; and then I thought I would come here where you were.",
                     },
                     {
-                      "material": "2008, Sue Raymond, Hidden Secrets, →ISBN, page 357",
+                      "material": "2008, Sue Raymond, Hidden Secrets, page 357",
                       "quotation": "The rest of the morning went quickly and before Su knew it Jean was knocking on the door [...]",
                     },
                   ],
@@ -2749,7 +2749,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2011, Ross Macdonald, Black Money, →ISBN, page 29",
+                      "material": "2011, Ross Macdonald, Black Money, page 29",
                       "quotation": "All I have is a sleeping bag right now. All my money goes to keep up the cars.",
                     },
                   ],
@@ -2772,7 +2772,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "By Saint George, he's gone! That spear wound hath our master sped.",
                 },
                 {
-                  "material": "1997, John Wheatcroft, The Education of Malcolm Palmer‎, →ISBN, page 85",
+                  "material": "1997, John Wheatcroft, The Education of Malcolm Palmer‎, page 85",
                   "quotation": "\\"Your father's gone.\\" \\"Okay, okay, the Gaffer's kicked off. What happened?\\"",
                 },
               ],
@@ -2852,15 +2852,15 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "1998, Annie Dillard, Pilgrim at Tinker Creek‎, →ISBN, page 157",
+                      "material": "1998, Annie Dillard, Pilgrim at Tinker Creek‎, page 157",
                       "quotation": "I wonder if I hopped up and down, would the bridge go?",
                     },
                     {
-                      "material": "2011, Shaunti Feldhahn, The Lights of Tenth Street, →ISBN",
+                      "material": "2011, Shaunti Feldhahn, The Lights of Tenth Street",
                       "quotation": "Sober-eyed commentators safe in their television studios interviewed engineers about the chances that the rest of the dam could go.",
                     },
                     {
-                      "material": "2012, Carolyn Keene, Mardi Gras Masquerade, →ISBN, page 38",
+                      "material": "2012, Carolyn Keene, Mardi Gras Masquerade, page 38",
                       "quotation": "Jackson shook his head. \\"The contractor said those panes could go at any moment.\\" \\"Right. Just like the wiring could go at any moment, and the roof could go at any moment.\\"",
                     },
                   ],
@@ -2915,7 +2915,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2007, David Bouchier, The Song of Suburbia: Scenes from Suburban Life, →ISBN, page 19",
+                  "material": "2007, David Bouchier, The Song of Suburbia: Scenes from Suburban Life, page 19",
                   "quotation": "If my money goes to education, I want a report card.",
                 },
               ],
@@ -2944,7 +2944,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "England have now gone four games without a win at Wembley, their longest sequence without a victory in 30 years, and still have much work to do to reach Euro 2012 as they prepare for a testing trip to face Bulgaria in Sofia in September.",
                 },
                 {
-                  "material": "2011, H. R. F. Keating, Zen there was Murder →ISBN",
+                  "material": "2011, H. R. F. Keating, Zen there was Murder",
                   "quotation": "'Surely one cannot go for long in this world to-day without at least a thought for St Simon Stylites?'",
                 },
               ],
@@ -3012,7 +3012,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "2014, Shayna Lance King, If You'd Read This Book: You'd Be Employed By Now, →ISBN, page 22",
+                      "material": "2014, Shayna Lance King, If You'd Read This Book: You'd Be Employed By Now, page 22",
                       "quotation": "[To job interviews, wear] muted colors. No pink or paisley (that goes for you too, guys!) [...]",
                     },
                   ],
@@ -3108,7 +3108,7 @@ exports[`parses a page of go 1`] = `
                       "quotation": "Seeing himself confronted by so many, like a resolute orator, he went not to denial, but to justify his cruel falsehood.",
                     },
                     {
-                      "material": "1990, Celestine Sibley, Tokens of myself, →ISBN, page 73",
+                      "material": "1990, Celestine Sibley, Tokens of myself, page 73",
                       "quotation": "Now I didn't go to make that mistake about the record-breaking drought of more than fifty years ago, but, boy, am I glad I made it. Otherwise, I wouldn't have heard from Joe Almand.",
                     },
                   ],
@@ -3211,35 +3211,35 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2005, Frederick Smith, Down For Whatever‎, Kensington Books, →ISBN, LCCN 2006298303, OCLC 1083644743, page 197",
+                  "material": "2005, Frederick Smith, Down For Whatever‎, Kensington Books, LCCN 2006298303, OCLC 1083644743, page 197",
                   "quotation": "You can date black, you can do white, on a slow night maybe even go for an Asian boy, but most likely you'll go Latino unless the aforementioned guys speak a little Spanish […]",
                 },
                 {
-                  "material": "2010 November 9, Greg Fitzsimmons, Dear Mrs. Fitzsimmons: Tales of Redemption from an Irish Mailbox‎, Simon and Schuster, →ISBN, page 166",
+                  "material": "2010 November 9, Greg Fitzsimmons, Dear Mrs. Fitzsimmons: Tales of Redemption from an Irish Mailbox‎, Simon and Schuster, page 166",
                   "quotation": "I felt that was an insult to John Lennon, but I married her anyway. Thinking back, I should have gone Asian.",
                 },
                 {
-                  "material": "2010, Marty Nazzaro, The City of Presidents, FriesenPress, →ISBN, page 131",
+                  "material": "2010, Marty Nazzaro, The City of Presidents, FriesenPress, page 131",
                   "quotation": "“I could give a flying fuck less if Ronnie dated a Martian, but the fact of the matter is that it would not be cool for him to go Asian. He knows it and I know it.” Ronnie did not respond at all. Shit, he wanted to date Tai in the worst way, […]",
                 },
                 {
-                  "material": "2011 May 3, Sandra Guzmn, The New Latina's Bible: The Modern Latina's Guide to Love, Spirituality, Family, and La Vida‎, Basic Books, →ISBN, LCCN 2010045413, OCLC 1201935737",
+                  "material": "2011 May 3, Sandra Guzmn, The New Latina's Bible: The Modern Latina's Guide to Love, Spirituality, Family, and La Vida‎, Basic Books, LCCN 2010045413, OCLC 1201935737",
                   "quotation": "In fact, Hispanics and Asians are riding the wave—26 percent of Latino and 31 percent of Asian newlywed couples were mixed race or ethnicity. And, when marrying out, we went white—four in ten Latinos married a white spouse, […]",
                 },
                 {
-                  "material": "2012 March 1, Sylvia Lett, All Night Lover‎, Kensington Publishing Corp., →ISBN, OCLC 1226583034, page 182",
+                  "material": "2012 March 1, Sylvia Lett, All Night Lover‎, Kensington Publishing Corp., OCLC 1226583034, page 182",
                   "quotation": "She's gone black now. That's a big change for you, Cassie. So tell me, is it true what they say about black men?",
                 },
                 {
-                  "material": "2017 May 16, Judith A. Yates, \\"She Is Evil!\\": Madness and Murder in Memphis‎, WildBlue Press, →ISBN, OCLC 1158711979",
+                  "material": "2017 May 16, Judith A. Yates, \\"She Is Evil!\\": Madness and Murder in Memphis‎, WildBlue Press, OCLC 1158711979",
                   "quotation": "“She went black,” he remembers. “She only started dating black guys. Or foreigners.”",
                 },
                 {
-                  "material": "2018 November 27, M.J. Kane, A Heart Not Easily Broken (Butterfly Memoirs)‎, Written Musings, →ISBN",
+                  "material": "2018 November 27, M.J. Kane, A Heart Not Easily Broken (Butterfly Memoirs)‎, Written Musings",
                   "quotation": "“Your twin is dating a white man,” Lashana interjected. […] “ […] Now, let me get this straight, Eb, you've gone white?”",
                 },
                 {
-                  "material": "2022 January 4, Radhika Sanghani, 30 Things I Love About Myself‎, Penguin, →ISBN, LCCN 2021013684, OCLC 1289372173",
+                  "material": "2022 January 4, Radhika Sanghani, 30 Things I Love About Myself‎, Penguin, LCCN 2021013684, OCLC 1289372173",
                   "quotation": "She's hot. Hey, how are your parents about it all? I mean, you're breaking two taboos there—you're dating women, and you've gone white.",
                 },
               ],
@@ -3320,7 +3320,7 @@ exports[`parses a page of go 1`] = `
                       "quotation": "Then I′m sure I heard him mutter ‘Why don′t you get fucked,’ under his breath. / It was at that moment that I became a true professional. Instead of going him, I announced the next song.",
                     },
                     {
-                      "material": "2005, Joy Dettman, One Sunday, page 297,",
+                      "material": "2005, Joy Dettman, One Sunday, page 297",
                       "quotation": "Tom stepped back, considered the hill, and taking off down it. She was going to go him for blowing that flamin′ whistle in her ear all day.",
                     },
                   ],
@@ -3334,7 +3334,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1982, Fernand Braudel, On History, →ISBN, page 40",
+                  "material": "1982, Fernand Braudel, On History, page 40",
                   "quotation": "They are fairly rough and ready as models go, not often driven to the rigor of an authentic scientific law, and never worried about coming out with some revolutionary mathematical language — but models nonetheless, [...]",
                 },
                 {
@@ -3425,7 +3425,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2006, Kevin Blue, Practical Justice: Living Off-Center in a Self-Centered World, →ISBN, page 54",
+                  "material": "2006, Kevin Blue, Practical Justice: Living Off-Center in a Self-Centered World, page 54",
                   "quotation": "Clarence was just as surprised to see Richard, and he went—right there in the doorway. I had slept through all this mayhem on the other side of the apartment. By the time I got up, these were all semi-comical memories and the urine had been cleaned up.",
                 },
               ],
@@ -3474,11 +3474,11 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1993, Francis J. Sheed, Theology and Sanity (→ISBN)",
+                  "material": "1993, Francis J. Sheed, Theology and Sanity",
                   "quotation": "The Apostles were to be the first of a line. They would multiply successors, and the successors would die and their successors after them, but the line would never fail; and the come and go of men would not matter, since it is the one Christ operating through all of them.",
                 },
                 {
-                  "material": "2009, Mark Raney, David Midgett, →ISBN, page 68",
+                  "material": "2009, Mark Raney, David Midgett, page 68",
                   "quotation": "They talk easily together and they hear the come and go of the breeze in the soon to be turning burnt leaves of the high trees.",
                 },
               ],
@@ -3497,7 +3497,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2012, Alex Montgomery, Martin O'Neill: The Biography, →ISBN, page 196",
+                  "material": "2012, Alex Montgomery, Martin O'Neill: The Biography, page 196",
                   "quotation": "You have to stay and we will have a go at winning the championship next season.\\"",
                 },
               ],
@@ -3513,7 +3513,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "\\"Well, Tom, is it a go? You can trust me, for you'll have the thousand in your pocket before you start.[...]\\"",
                 },
                 {
-                  "material": "2009, Craig Nelson, Rocket Men: The Epic Story of the First Men on the Moon, →ISBN",
+                  "material": "2009, Craig Nelson, Rocket Men: The Epic Story of the First Men on the Moon",
                   "quotation": "And as soon as we gave them the go to continue, we lost communication.",
                 },
               ],
@@ -3525,7 +3525,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1598, John Marston, Pigmalion, The Metamorphosis of Pigmalions Image and Certaine Satyres, 1856, J. O. Halliwell (editor), The Works of John Marston: Reprinted from the Original Editions, Volume 3, page 211,",
+                  "material": "1598, John Marston, Pigmalion, The Metamorphosis of Pigmalions Image and Certaine Satyres, 1856, J. O. Halliwell (editor), The Works of John Marston: Reprinted from the Original Editions, Volume 3, page 211",
                   "quotation": "Let this suffice, that that same happy night, So gracious were the goes of marriage [...]",
                 },
               ],
@@ -3546,7 +3546,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1839, Charles Dickens, Nicholas Nickleby, in 1868, The Works of Charles Dickens, Volume 2: Nicholas Nickleby, Martin Chuzzlewit, American Notes, page 306,",
+                  "material": "1839, Charles Dickens, Nicholas Nickleby, in 1868, The Works of Charles Dickens, Volume 2: Nicholas Nickleby, Martin Chuzzlewit, American Notes, page 306",
                   "quotation": "“Well, this is a pretty go, is this here! An uncommon pretty go!",
                 },
                 {
@@ -3657,7 +3657,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1995, William Noel, The Harley Psalter, →ISBN, page 65",
+                  "material": "1995, William Noel, The Harley Psalter, page 65",
                   "quotation": "This could mean that the artist traced the illustration in two goes, as it were, or that the Utrecht Psalter slipped while he was tracing, but I do not think that the relative proportions are consistent enough to demonstrate this.",
                 },
               ],
@@ -3722,11 +3722,11 @@ exports[`parses a page of go 1`] = `
                   "quotation": "\\"Life support system is go,\\" said the earphone.",
                 },
                 {
-                  "material": "2011, Matthew Stover, Luke Skywalker and the Shadows of Mindor: Star Wars Legends, Del Rey, →ISBN",
+                  "material": "2011, Matthew Stover, Luke Skywalker and the Shadows of Mindor: Star Wars Legends, Del Rey",
                   "quotation": "“Green One has four starts and is go.”",
                 },
                 {
-                  "material": "2016, Tim Brewster, Stuck: It's About to Get Very Weird..., Lulu.com, →ISBN, page 118",
+                  "material": "2016, Tim Brewster, Stuck: It's About to Get Very Weird..., Lulu.com, page 118",
                   "quotation": "“Weapons ready?” Sam and I pull our loaded BB guns out of the bag and slot them into place in the longholsters on our backs.“ Weapons are go,” Sam replied.",
                 },
               ],
@@ -3890,11 +3890,11 @@ exports[`parses a page of intense 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1828, [Edward Bulwer-Lytton], chapter XX, in Pelham; or, The Adventures of a Gentleman. […], volume II, London: Henry Colburn, […], →OCLC, page 196",
+                  "material": "1828, [Edward Bulwer-Lytton], chapter XX, in Pelham; or, The Adventures of a Gentleman. […], volume II, London: Henry Colburn, […], page 196",
                   "quotation": "I rose by candle-light, and consumed, in the intensest application, the hours which every other individual of our party wasted in enervating slumbers, from the hesternal dissipation or debauch.",
                 },
                 {
-                  "material": "1886, Annie Besant, Life, Death, and Immortality, London: Freethought Publishing Company, […], →OCLC, page 3",
+                  "material": "1886, Annie Besant, Life, Death, and Immortality, London: Freethought Publishing Company, […], page 3",
                   "quotation": "Of all the questions which, throughout the centuries, have escaped from the lips of man, there is none which has been asked with such persistence, none which has possessed interest more perennial, than \\"Whence do I come? Whither shall I go?\\" Man's origin, man's hereafter, have ever been of intensest interest to man.",
                 },
               ],
@@ -3913,7 +3913,7 @@ exports[`parses a page of intense 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1818, Percy Bysshe Shelley, “(please specify the page)”, in The Revolt of Islam; […], London: […] [F]or C[harles] and J[ames] Ollier, […]; by B. M‘Millan, […], →OCLC, (please specify the stanza number)",
+                  "material": "1818, Percy Bysshe Shelley, “(please specify the page)”, in The Revolt of Islam; […], London: […] [F]or C[harles] and J[ames] Ollier, […]; by B. M‘Millan, […], (please specify the stanza number)",
                   "quotation": "And the bright air o’er every shape did weave / Intenser hues, so that the herbless stone, / The leafless bough among the leaves alone, / Had being clearer than its own could be […]",
                 },
                 {
@@ -4044,7 +4044,7 @@ exports[`parses a page of possess 1`] = `
                       "quotation": "A horrid mistrust of the whole house possessed me. I saw it in the light of a deadly trap.",
                     },
                     {
-                      "material": "1925, F[rancis] Scott Fitzgerald, chapter I, in The Great Gatsby, New York, N.Y.: Charles Scribner’s Sons, OCLC 884653065; republished New York, N.Y.: Charles Scribner’s Sons, 1953, →ISBN, page 17",
+                      "material": "1925, F[rancis] Scott Fitzgerald, chapter I, in The Great Gatsby, New York, N.Y.: Charles Scribner’s Sons, OCLC 884653065; republished New York, N.Y.: Charles Scribner’s Sons, 1953, page 17",
                       "quotation": "I saw that turbulent emotions possessed her, so I asked what I thought would be some sedative questions about her little girl.",
                     },
                   ],
@@ -4181,7 +4181,7 @@ exports[`parses a page of possess 1`] = `
                       "examples": [],
                       "quotations": [
                         {
-                          "material": "1653, Iz[aak] Wa[lton], chapter I, in The Compleat Angler or The Contemplative Man’s Recreation. Being a Discourse of Fish and Fishing, […], London: […] T. Maxey for Rich[ard] Marriot, […], OCLC 1097101645; reprinted as The Compleat Angler (Homo Ludens; 6), Nieuwkoop, South Holland, Netherlands: Miland Publishers, 1969, →ISBN",
+                          "material": "1653, Iz[aak] Wa[lton], chapter I, in The Compleat Angler or The Contemplative Man’s Recreation. Being a Discourse of Fish and Fishing, […], London: […] T. Maxey for Rich[ard] Marriot, […], OCLC 1097101645; reprinted as The Compleat Angler (Homo Ludens; 6), Nieuwkoop, South Holland, Netherlands: Miland Publishers, 1969",
                           "quotation": "[W]hen he [Henry Wotton] was beyond ſeventy years of age he made this deſcription of a part of the preſent pleaſure that poſſeſt him, […]",
                         },
                         {
@@ -4466,7 +4466,7 @@ exports[`parses a page of read 1`] = `
                   "quotation": "She reads Playgirl magazine, goes to a male-strip joint and then complains about sexual harassment on the job.",
                 },
                 {
-                  "material": "1983, Shen, James C. H., “A Round of Calls”, in Robert Myers, editor, The U.S. & Free China: How the U.S. Sold Out Its Ally‎, Washington, D.C.: Acropolis Books Ltd., →ISBN, LCCN 82-13884, OCLC 8708915, page 112",
+                  "material": "1983, Shen, James C. H., “A Round of Calls”, in Robert Myers, editor, The U.S. & Free China: How the U.S. Sold Out Its Ally‎, Washington, D.C.: Acropolis Books Ltd., LCCN 82-13884, OCLC 8708915, page 112",
                   "quotation": "On this occasion he was carrying in his right hand a copy of the English-language China News, an odd touch because the President did not read English.",
                 },
               ],
@@ -4568,7 +4568,7 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2009, Suzee Vlk; et al, The GRE Test for Dummies, Sixth Edition, Wiley Publishing, →ISBN, page 191",
+                  "material": "2009, Suzee Vlk; et al, The GRE Test for Dummies, Sixth Edition, Wiley Publishing, page 191",
                   "quotation": "Eliminate illogical (read: stupid) answer choices.",
                 },
               ],
@@ -4834,7 +4834,7 @@ exports[`parses a page of read 1`] = `
                   "quotation": "Like most African-American women, Pearlie Mae uses snapping in many of the same ways that black gay men use it: to accentuate a read.",
                 },
                 {
-                  "material": "2013, bell hooks, Teaching Critical Thinking: Practical Wisdom, →ISBN",
+                  "material": "2013, bell hooks, Teaching Critical Thinking: Practical Wisdom",
                   "quotation": "I learned that it was acceptable to be witty, especially if you were one of the wearblackallthetime, deconstructivist, radical, feministbitchydiva girls who could give a harsh read (i.e., critique) or throw shade […] .",
                 },
               ],
@@ -5013,15 +5013,15 @@ exports[`parses a page of seventh-art 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1948, Jacques Queval, \\"Three French Histories of Film\\" (book reviews), Hollywood Quarterly, vol. 3, no. 4, p. 454,",
+                  "material": "1948, Jacques Queval, \\"Three French Histories of Film\\" (book reviews), Hollywood Quarterly, vol. 3, no. 4, p. 454",
                   "quotation": "Georges Charensol's Panorama du cinema, originally published in 1927, […] was the bible of devotees of the seventh art.",
                 },
                 {
-                  "material": "2004, Barry Keith Grant, \\"Diversity or Dilution? Thoughts on Film Studies and the SCMS,\\" Cinema Journal, vol. 43, no. 3, p. 90,",
+                  "material": "2004, Barry Keith Grant, \\"Diversity or Dilution? Thoughts on Film Studies and the SCMS,\\" Cinema Journal, vol. 43, no. 3, p. 90",
                   "quotation": "Because of the inherent interdisciplinarity of studying film—once called, appositely, the \\"seventh art\\"—film studies was among the first disciplines to embrace such theories and methodologies as feminism, semiotics, and structuralism.",
                 },
                 {
-                  "material": "2008, Richard Corliss and Mary Corliss, \\"Can Cannes Still Do It?,\\" Time, 14 May,",
+                  "material": "2008, Richard Corliss and Mary Corliss, \\"Can Cannes Still Do It?,\\" Time, 14 May",
                   "quotation": "Cannes is the world's largest annual convention, and a yearly thermometer for the temperature of the seventh art.",
                 },
               ],
@@ -5108,7 +5108,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1992, Rudolf M[athias] Schuster, The Hepaticae and Anthocerotae of North America: East of the Hundredth Meridian, volume V, New York, N.Y.: Columbia University Press, →ISBN, page vii",
+                  "material": "1992, Rudolf M[athias] Schuster, The Hepaticae and Anthocerotae of North America: East of the Hundredth Meridian, volume V, New York, N.Y.: Columbia University Press, page vii",
                   "quotation": "With fresh material, taxonomic conclusions are leavened by recognition that the material examined reflects the site it occupied; a herbarium packet gives one only a small fraction of the data desirable for sound conclusions. Herbarium material does not, indeed, allow one to extrapolate safely: what you see is what you get […]",
                 },
               ],
@@ -5602,7 +5602,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], part 1, 2nd edition, London: […] [R. Robinson for] Richard Iones, […], published 1592, OCLC 932920499; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire; London: Scolar Press, 1973, →ISBN, Act III, scene ii",
+                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], part 1, 2nd edition, London: […] [R. Robinson for] Richard Iones, […], published 1592, OCLC 932920499; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire; London: Scolar Press, 1973, Act III, scene ii",
                   "quotation": "As when the Sea-man […] All fearefull foldes his ſailes, and ſounds the maine,Lifting his prayers to the heauens for aid,Againſt the terrour of the winds and waues.",
                 },
               ],

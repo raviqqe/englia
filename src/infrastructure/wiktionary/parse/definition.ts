@@ -41,6 +41,7 @@ import {
   type AttributeValue,
   type Quotation,
 } from "@/domain";
+import { removeCitationLinks } from "../normalization";
 
 interface Language {
   id: string;
@@ -375,10 +376,7 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
   skipTo(
     map(
       sequence(
-        choice<ChildNode, [string, string]>(
-          skipTo(extractText(citationWhole())),
-          textLike()
-        ),
+        quotationMaterial(),
         skipTo(
           inner(
             element((element) => hasTag(element, "dl")),
@@ -386,16 +384,23 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
           )
         )
       ),
-      (quotation) =>
-        quotation[0] && quotation[1].length
+      ([material, lines]) =>
+        material && lines.length
           ? {
-              material: quotation[0].replace(/:$/, ""),
-              quotation: normalizeText(
-                compact(quotation[1]).join(multiLineSeparator)
-              ),
+              material,
+              quotation: normalizeText(compact(lines).join(multiLineSeparator)),
             }
           : null
     )
+  );
+
+const quotationMaterial = () =>
+  map(
+    choice<ChildNode, [string, string]>(
+      skipTo(extractText(citationWhole())),
+      textLike()
+    ),
+    (text) => normalizeText(removeCitationLinks(text.replace(/:$/, "")))
   );
 
 const citationWhole = () =>
