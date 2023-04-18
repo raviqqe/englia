@@ -3,6 +3,7 @@ export * from "./authentication-provider";
 export * from "./etymology";
 export * from "./part-of-speech";
 export * from "./part-of-speech-definition";
+export * from "./quotation";
 export * from "./saved-word";
 export * from "./simple-word-definition";
 export * from "./text";

@@ -47,6 +47,7 @@ export class FreeDictionaryWordSearcher implements WordSearcher {
             attributes: [],
             description: definition.definition,
             examples: [],
+            quotations: [],
             subDefinitions: [],
           })),
           partOfSpeech: meaning.partOfSpeech,

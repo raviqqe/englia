@@ -20,7 +20,6 @@ import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
-import { removeAnnotations } from "../normalization";
 import {
   convertNodesToText,
   element,
@@ -40,6 +39,7 @@ import {
   type WordDefinition,
   normalizeText,
   type AttributeValue,
+  type Quotation,
 } from "@/domain";
 
 interface Language {
@@ -319,14 +319,17 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
       sequence(
         many(blank()),
         option(definitionAttributes()),
-        description(),
-        option(examples()),
+        textLike(),
+        option(quotations()),
         lazy(() => option(definitions()))
       ),
-      ([, attributes, description, examples, subDefinitions]) => ({
+      ([, attributes, description, quotations, subDefinitions]) => ({
         attributes: attributes ?? [],
         description,
-        examples: examples ?? [],
+        // TODO Parse examples.
+        // https://github.com/raviqqe/dictionary/issues/857
+        examples: [],
+        quotations: quotations ?? [],
         subDefinitions: subDefinitions ?? [],
       })
     )
@@ -346,57 +349,62 @@ const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
   );
 
 const definitionAttribute = (): Parser<ChildNode, Attribute> =>
-  map(many(not<ChildNode>(comma())), (nodes) => ({
+  map(many1(not<ChildNode>(comma())), (nodes) => ({
     name: convertNodesToText(nodes),
     values: [],
   }));
 
-const description = (): Parser<ChildNode, string> =>
-  map(
-    many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))),
-    convertNodesToText
-  );
-
-const examples = (): Parser<ChildNode, string[]> =>
+const quotations = (): Parser<ChildNode, Quotation[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ul"))),
-    map(many(example()), compact)
+    map(many(quotation()), compact)
   );
 
-const example = (): Parser<ChildNode, string | null> =>
-  map(
-    inner(
-      skipTo(element((element) => hasTag(element, "li"))),
-      option(
-        choice(
-          unwrappedExample(),
+export const quotation = (): Parser<ChildNode, Quotation | null> =>
+  inner(
+    skipTo(element((element) => hasTag(element, "li"))),
+    option(
+      choice(
+        unwrappedQuotation(),
+        inner(skipTo(citationWhole()), unwrappedQuotation())
+      )
+    )
+  );
+
+const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
+  skipTo(
+    map(
+      sequence(
+        choice<ChildNode, [string, string]>(
+          skipTo(extractText(citationWhole())),
+          textLike()
+        ),
+        skipTo(
           inner(
-            skipTo(
-              element(
-                (element) =>
-                  hasTag(element, "div") && hasClass(element, "citation-whole")
-              )
-            ),
-            unwrappedExample()
+            element((element) => hasTag(element, "dl")),
+            many1(skipTo(quotationLine()))
           )
         )
-      )
-    ),
-    (element) =>
-      element
-        ? normalizeText(
-            element.children
-              .filter((node) => hasTag(node, "dd"))
-              .map((node) =>
-                normalizeText(removeAnnotations(domutils.textContent(node)))
-              )
-              .join(multiLineSeparator)
-          ) || null
-        : null
+      ),
+      (quotation) =>
+        quotation[0] && quotation[1].length
+          ? {
+              material: quotation[0].replace(/:$/, ""),
+              quotation: normalizeText(
+                compact(quotation[1]).join(multiLineSeparator)
+              ),
+            }
+          : null
+    )
   );
 
-const unwrappedExample = () =>
-  skipTo(element((element) => hasTag(element, "dl")));
+const citationWhole = () =>
+  element(
+    (element) => hasTag(element, "div") && hasClass(element, "citation-whole")
+  );
+
+const quotationLine = (): Parser<ChildNode, string> =>
+  extractText(token((node: ChildNode) => hasTag(node, "dd")));
 
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
@@ -418,6 +426,17 @@ const leftParenthesis = () => text("(");
 const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
+
+const textLike = (): Parser<ChildNode, string> =>
+  extractText(many1(not(block())));
+
+const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
+  map(parser, (nodes) =>
+    convertNodesToText(Array.isArray(nodes) ? nodes : [nodes])
+  );
+
+const block = () =>
+  token((node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]));
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(

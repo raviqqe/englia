@@ -14,6 +14,7 @@ it("coverts a definition to a simple one", () => {
                   attributes: [],
                   description: "it is that.",
                   examples: [],
+                  quotations: [],
                   subDefinitions: [],
                 },
               ],
