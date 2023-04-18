@@ -372,25 +372,31 @@ const quotation = (): Parser<ChildNode, Quotation | null> =>
     inner(
       skipTo(element((element) => hasTag(element, "li"))),
       option(
-        choice(
-          unwrappedQuotation(),
-          inner(
-            skipTo(
-              element(
-                (element) =>
-                  hasTag(element, "div") && hasClass(element, "citation-whole")
-              )
-            ),
-            unwrappedQuotation()
+        sequence(
+          textLike(),
+          choice(
+            unwrappedQuotation(),
+            inner(
+              skipTo(
+                element(
+                  (element) =>
+                    hasTag(element, "div") &&
+                    hasClass(element, "citation-whole")
+                )
+              ),
+              unwrappedQuotation()
+            )
           )
         )
       )
     ),
-    (lines) =>
-      lines?.length
+    (quotation) =>
+      quotation?.[1]?.length
         ? {
-            material: "",
-            quotation: normalizeText(compact(lines).join(multiLineSeparator)),
+            material: quotation[0],
+            quotation: normalizeText(
+              compact(quotation[1]).join(multiLineSeparator)
+            ),
           }
         : null
   );
@@ -404,10 +410,7 @@ const unwrappedQuotation = (): Parser<ChildNode, string[]> =>
   );
 
 const quotationLine = (): Parser<ChildNode, string> =>
-  map(
-    token((node) => hasTag(node, "dd")),
-    (node) => normalizeText(removeAnnotations(domutils.textContent(node)))
-  );
+  extractText(token((node: ChildNode) => hasTag(node, "dd")));
 
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
@@ -429,6 +432,17 @@ const leftParenthesis = () => text("(");
 const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
+
+const textLike = (): Parser<ChildNode, string> =>
+  extractText(many1(not(block())));
+
+const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
+  map(parser, (nodes) =>
+    normalizeText(removeAnnotations(domutils.textContent(nodes)))
+  );
+
+const block = () =>
+  token((node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]));
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
