@@ -21,5 +21,5 @@ export const removeCitationLinks = (text: string): string =>
     text
       .replace(new RegExp(`\\(${citationLink}\\)`, "gi"), "")
       .replace(new RegExp(citationLink, "gi"), "")
-      .replace(/,\s*$/, "")
+      .replace(/,\s*(;|$)/, "$1")
   );

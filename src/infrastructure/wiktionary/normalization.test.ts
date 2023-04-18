@@ -57,6 +57,7 @@ describe(removeCitationLinks.name, () => {
     ["→foo,", ""],
     [", →foo", ""],
     ["→foo;", ";"],
+    [", →foo;", ";"],
     ["(→foo)", ""],
   ]) {
     it(`removes citation links from ${JSON.stringify(input)}`, () => {

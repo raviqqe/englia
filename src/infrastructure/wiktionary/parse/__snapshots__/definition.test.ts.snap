@@ -608,7 +608,7 @@ exports[`parses a page of billy 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1786 July 31, Robert Burns, “On a Scotch Bard Gone to the West Indies”, in Poems, Chiefly in the Scottish Dialect, Kilmarnock, East Ayrshire: Printed by John Wilson, ; reprinted Kilmarnock: James McKie, March 1867, page 184",
+                  "material": "1786 July 31, Robert Burns, “On a Scotch Bard Gone to the West Indies”, in Poems, Chiefly in the Scottish Dialect, Kilmarnock, East Ayrshire: Printed by John Wilson; reprinted Kilmarnock: James McKie, March 1867, page 184",
                   "quotation": "Fareweel, my rhyme-compoſing billie! / Your native ſoil was right ill-willie; / But may ye flouriſh like a lily, / Now bonilie! / I'll toaſt ye in my hindmoſt gillie, / Tho' owre the Sea!",
                 },
               ],
