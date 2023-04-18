@@ -5,6 +5,7 @@ import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { QuotationList } from "./QuotationList";
 import { QuotationSwitch } from "./QuotationSwitch";
+import { ExampleProvider } from "./hooks/example";
 import { QuotationProvider } from "./hooks/quotation";
 import type * as domain from "@/domain";
 
@@ -21,36 +22,42 @@ export const PartOfSpeechDefinition = ({
   word,
   variants,
 }: Props): JSX.Element => (
-  <QuotationProvider>
-    <div className={styles.container}>
-      <p className={styles.definition}>
-        {attributes.length > 0 && (
-          <>
-            <DefinitionAttributeList attributes={attributes} />{" "}
-          </>
-        )}
-        {actionable ? <LinkedText>{description}</LinkedText> : description}
-        {actionable && (
-          <>
-            &nbsp;&nbsp;
-            <ExampleSwitch />
-          </>
-        )}
-        {actionable && quotations.length > 0 && (
-          <>
-            &nbsp;&nbsp;
-            <QuotationSwitch />
-          </>
-        )}
-      </p>
-      <QuotationList quotations={quotations} variants={variants} word={word} />
-      <PartOfSpeechDefinitionList
-        actionable={actionable}
-        component={PartOfSpeechDefinition}
-        definitions={subDefinitions}
-        variants={variants}
-        word={word}
-      />
-    </div>
-  </QuotationProvider>
+  <ExampleProvider>
+    <QuotationProvider>
+      <div className={styles.container}>
+        <p className={styles.definition}>
+          {attributes.length > 0 && (
+            <>
+              <DefinitionAttributeList attributes={attributes} />{" "}
+            </>
+          )}
+          {actionable ? <LinkedText>{description}</LinkedText> : description}
+          {actionable && (
+            <>
+              &nbsp;&nbsp;
+              <ExampleSwitch />
+            </>
+          )}
+          {actionable && quotations.length > 0 && (
+            <>
+              &nbsp;&nbsp;
+              <QuotationSwitch />
+            </>
+          )}
+        </p>
+        <QuotationList
+          quotations={quotations}
+          variants={variants}
+          word={word}
+        />
+        <PartOfSpeechDefinitionList
+          actionable={actionable}
+          component={PartOfSpeechDefinition}
+          definitions={subDefinitions}
+          variants={variants}
+          word={word}
+        />
+      </div>
+    </QuotationProvider>
+  </ExampleProvider>
 );
