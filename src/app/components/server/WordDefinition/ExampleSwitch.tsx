@@ -1,8 +1,8 @@
 "use client";
 
-import { useSettings } from "@/app/hooks";
 import { PillSwitch } from "../../PillSwitch";
 import { useExample } from "./hooks/example";
+import { useSettings } from "@/app/hooks";
 
 interface Props {
   className?: string;

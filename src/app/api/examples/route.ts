@@ -17,8 +17,8 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
     stringsToBytes(
       stream(
         exampleGenerationService.generate(word, {
-          definition: definition ?? "",
           context: context ?? "",
+          definition: definition ?? "",
         })
       )
     )
