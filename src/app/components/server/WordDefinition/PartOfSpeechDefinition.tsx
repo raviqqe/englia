@@ -1,5 +1,6 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
+import { ExampleList } from "./ExampleList";
 import { ExampleSwitch } from "./ExampleSwitch";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
@@ -45,6 +46,9 @@ export const PartOfSpeechDefinition = ({
             </>
           )}
         </p>
+        {!subDefinitions.length && (
+          <ExampleList definition={description} variants={variants} word={word} />
+        )}
         <QuotationList
           quotations={quotations}
           variants={variants}
