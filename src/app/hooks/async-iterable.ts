@@ -36,7 +36,7 @@ export const useChunkedAsyncIterable = <T>(
   }, [iterable]);
 
   const next = useCallback(async () => {
-    if (!iterable || done) {
+    if (!iterable || loading || done) {
       return;
     }
 
