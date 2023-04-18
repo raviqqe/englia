@@ -1,4 +1,5 @@
 const nonSquareBrackets = "[^\\]]*";
+const citationLink = "→[a-z]+,?";
 
 export const removeAnnotations = (text: string): string =>
   text
@@ -14,3 +15,11 @@ export const removeAnnotations = (text: string): string =>
     .replace(new RegExp(`\\[(from|see) ${nonSquareBrackets}\\]`, "g"), "")
     .replace(/,\s+,/g, ",")
     .replace(/\.\s+\./g, ".");
+
+export const removeCitationLinks = (text: string): string =>
+  removeAnnotations(
+    text
+      .replace(new RegExp(`\\(${citationLink}\\)`, "gi"), "")
+      .replace(new RegExp(citationLink, "gi"), "")
+      .replace(/,\s*(;|$)/, "$1")
+  );
