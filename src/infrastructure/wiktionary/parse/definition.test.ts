@@ -13,6 +13,7 @@ import {
   partOfSpeech,
   word,
   wordAttributeAttributes,
+  quotation,
 } from "./definition";
 import { nodeInput } from "./utilities";
 
@@ -346,6 +347,26 @@ describe(wordAttributeAttributes.name, () => {
       { name: "foo", values: [] },
       { name: "bar", values: [] },
     ]);
+  });
+});
+
+describe(quotation.name, () => {
+  it("parses a quotation in a wrong format", () => {
+    expect(
+      quotation()(
+        createInput(`
+          <li>
+            <div class="citation-whole">
+              <span class="cited-source">foo</span>
+              <dl><dd></dd></dl>
+            </div>
+            <dl>
+              <dd>bar</dd>
+            </dl>
+          </li>
+        `)
+      )
+    ).toEqual({ material: "foo", quotation: "bar" });
   });
 });
 

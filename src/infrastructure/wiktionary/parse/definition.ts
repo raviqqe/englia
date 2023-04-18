@@ -360,21 +360,13 @@ const quotations = (): Parser<ChildNode, Quotation[]> =>
     map(many(quotation()), compact)
   );
 
-const quotation = (): Parser<ChildNode, Quotation | null> =>
+export const quotation = (): Parser<ChildNode, Quotation | null> =>
   inner(
     skipTo(element((element) => hasTag(element, "li"))),
     option(
       choice(
         unwrappedQuotation(),
-        inner(
-          skipTo(
-            element(
-              (element) =>
-                hasTag(element, "div") && hasClass(element, "citation-whole")
-            )
-          ),
-          unwrappedQuotation()
-        )
+        inner(skipTo(citationWhole()), unwrappedQuotation())
       )
     )
   );
@@ -383,7 +375,10 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
   skipTo(
     map(
       sequence(
-        textLike(),
+        choice<ChildNode, [string, string]>(
+          textLike(),
+          extractText(citationWhole())
+        ),
         inner(
           element((element) => hasTag(element, "dl")),
           many1(skipTo(quotationLine()))
@@ -399,6 +394,11 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
             }
           : null
     )
+  );
+
+const citationWhole = () =>
+  element(
+    (element) => hasTag(element, "div") && hasClass(element, "citation-whole")
   );
 
 const quotationLine = (): Parser<ChildNode, string> =>
