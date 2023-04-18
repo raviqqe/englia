@@ -387,7 +387,7 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
         )
       ),
       (quotation) =>
-        quotation?.[1]?.length
+        quotation[0] && quotation[1].length
           ? {
               material: quotation[0].replace(/:$/, ""),
               quotation: normalizeText(
