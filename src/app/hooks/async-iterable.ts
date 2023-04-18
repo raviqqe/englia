@@ -1,6 +1,7 @@
 "use client";
 
-import { map, sleep } from "@raviqqe/hidash";
+import { sleep } from "@raviqqe/hidash";
+import { identity } from "lodash-unified";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 
@@ -19,12 +20,15 @@ interface AutomaticAsyncIterableState<T> {
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
 ): AsyncIterableState<T> =>
-  useChunkedAsyncIterable(
-    iterable ? map(iterable, (value) => [value]) : undefined
-  );
+  usePreprocessedAsyncIterable(iterable, (value) => [value]);
 
 export const useChunkedAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
+): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, identity);
+
+const usePreprocessedAsyncIterable = <T, S>(
+  iterable: AsyncIterable<S> | undefined,
+  preprocess: (value: S) => T[]
 ): AsyncIterableState<T> => {
   const [array, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
@@ -50,7 +54,7 @@ export const useChunkedAsyncIterable = <T>(
 
     setArray((array) => [
       ...(array ?? []),
-      ...(result.done ? [] : result.value),
+      ...(result.done ? [] : preprocess(result.value)),
     ]);
     setDone(result.done ?? false);
 
