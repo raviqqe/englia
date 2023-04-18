@@ -30,8 +30,8 @@ export const PillSwitch = ({
       className
     )}
     disabled={disabled}
-    title={title}
     onClick={() => onChange(!value)}
+    title={title}
   >
     {children}
   </button>

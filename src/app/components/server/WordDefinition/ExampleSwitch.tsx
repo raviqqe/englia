@@ -18,10 +18,10 @@ export const ExampleSwitch = ({ className }: Props): JSX.Element => {
       disabled={!signedIn}
       highlighted
       onChange={setOn}
-      value={on}
       title={
         signedIn ? undefined : "Examples are only available to signed-in users."
       }
+      value={on}
     >
       examples
     </PillSwitch>
