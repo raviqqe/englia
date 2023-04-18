@@ -393,7 +393,7 @@ const quotation = (): Parser<ChildNode, Quotation | null> =>
     (quotation) =>
       quotation?.[1]?.length
         ? {
-            material: quotation[0],
+            material: quotation[0].replace(/:$/, ""),
             quotation: normalizeText(
               compact(quotation[1]).join(multiLineSeparator)
             ),
