@@ -1,0 +1,15 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quotation {
+  margin: 0;
+}
+
+.material {
+  font-size: var(--small-font-size);
+  color: var(--secondary-text-color);
+  margin: 0;
+}

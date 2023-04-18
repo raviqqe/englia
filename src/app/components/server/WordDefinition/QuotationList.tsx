@@ -1,15 +1,15 @@
 "use client";
 
 import classNames from "classnames/bind";
-import { LinkedText } from "../../LinkedText";
+import { Quotation } from "./Quotation";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
-import { type Quotation } from "@/domain";
+import type * as domain from "@/domain";
 
 const classes = classNames.bind(styles);
 
 interface Props {
-  quotations: Quotation[];
+  quotations: domain.Quotation[];
   word: string;
   variants: string[];
 }
@@ -23,16 +23,9 @@ export const QuotationList = ({
 
   return quotations.length ? (
     <ul className={classes("container", { on })}>
-      {quotations.map(({ material, quotation }) => (
-        <li className={styles.item} key={material}>
-          <p className={styles.quotation}>
-            {/* Avoid instantiating too many elements on SSG. */}
-            {on ? (
-              <LinkedText words={[word, ...variants]}>{quotation}</LinkedText>
-            ) : (
-              quotation
-            )}
-          </p>
+      {quotations.map((quotation) => (
+        <li className={styles.item} key={quotation.material}>
+          <Quotation quotation={quotation} words={[word, ...variants]} />
         </li>
       ))}
     </ul>
