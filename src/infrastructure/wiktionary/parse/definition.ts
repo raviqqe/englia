@@ -386,26 +386,28 @@ const quotation = (): Parser<ChildNode, Quotation | null> =>
         )
       )
     ),
-    (element) => {
-      if (!element) {
-        return null;
-      }
-
-      const quotation = normalizeText(
-        element.children
-          .filter((node) => hasTag(node, "dd"))
-          .map((node) =>
-            normalizeText(removeAnnotations(domutils.textContent(node)))
-          )
-          .join(multiLineSeparator)
-      );
-
-      return quotation ? { material: "", quotation } : null;
-    }
+    (lines) =>
+      lines?.length
+        ? {
+            material: "",
+            quotation: normalizeText(compact(lines).join(multiLineSeparator)),
+          }
+        : null
   );
 
-const unwrappedQuotation = () =>
-  skipTo(element((element) => hasTag(element, "dl")));
+const unwrappedQuotation = (): Parser<ChildNode, string[]> =>
+  skipTo(
+    inner(
+      element((element) => hasTag(element, "dl")),
+      many1(skipTo(quotationLine()))
+    )
+  );
+
+const quotationLine = (): Parser<ChildNode, string> =>
+  map(
+    token((node) => hasTag(node, "dd")),
+    (node) => normalizeText(removeAnnotations(domutils.textContent(node)))
+  );
 
 export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
   map(
