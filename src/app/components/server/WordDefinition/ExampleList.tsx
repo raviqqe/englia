@@ -5,9 +5,9 @@ import { LinkedText } from "../../LinkedText";
 import { LoadingText } from "../../LoadingText";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
+import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { useAutomaticAsyncIterable } from "@/app/hooks";
 
 interface Props {
   word: string;

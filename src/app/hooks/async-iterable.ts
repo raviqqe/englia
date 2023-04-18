@@ -62,15 +62,13 @@ export const useChunkedAsyncIterable = <T>(
 
 export const useAutomaticAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
-): AutomaticAsyncIterableState<T> => {
-  return useAutomaticAsyncIterableState(useAsyncIterable(iterable));
-};
+): AutomaticAsyncIterableState<T> =>
+  useAutomaticAsyncIterableState(useAsyncIterable(iterable));
 
 export const useAutomaticChunkedAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
-): AutomaticAsyncIterableState<T> => {
-  return useAutomaticAsyncIterableState(useChunkedAsyncIterable(iterable));
-};
+): AutomaticAsyncIterableState<T> =>
+  useAutomaticAsyncIterableState(useChunkedAsyncIterable(iterable));
 
 const useAutomaticAsyncIterableState = <T>({
   loading,
