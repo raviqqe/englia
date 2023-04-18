@@ -6,6 +6,7 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
 
   const { searchParams } = new URL(url);
   const word = searchParams.get("word");
+  const definition = searchParams.get("definition");
   const context = searchParams.get("context");
 
   if (!word) {
@@ -13,6 +14,13 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
   }
 
   return new Response(
-    stringsToBytes(stream(exampleGenerationService.generate(word, context)))
+    stringsToBytes(
+      stream(
+        exampleGenerationService.generate(word, {
+          context: context ?? "",
+          definition: definition ?? "",
+        })
+      )
+    )
   );
 };

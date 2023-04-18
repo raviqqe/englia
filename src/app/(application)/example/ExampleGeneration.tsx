@@ -60,9 +60,10 @@ export const ExampleGeneration = (): JSX.Element => {
         onSubmit={() => {
           // TODO Use a non-batched version of useAsyncIterable.
           setIterable(
-            map(internalApiClient.generateExamples(word, context), (value) => [
-              value,
-            ])
+            map(
+              internalApiClient.generateExamples(word, { context }),
+              (value) => [value]
+            )
           );
           setCurrentWord(normalizeText(word));
         }}

@@ -1,20 +1,33 @@
 .container {
-  composes: clickButtonEffect from "../system.module.scss";
   composes: hoverButtonEffect from "../system.module.scss";
+
+  --off-color: var(--interactive-text-color);
+  --on-color: var(--primary-color);
+
   padding: 0.1rem 0.5rem;
   border: var(--strong-border);
-  border-color: var(--interactive-text-color);
+  border-color: var(--off-color);
   border-radius: 1.5rem;
   box-shadow: var(--small-box-shadow);
   font-size: var(--smallest-font-size);
-  color: var(--interactive-text-color);
+  color: var(--off-color);
   background: var(--primary-surface-color);
   transition: all 0.1s;
   flex-shrink: 0;
 
   &.on {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
+    background: var(--on-color);
+    border-color: var(--on-color);
     color: var(--inverted-text-color);
   }
+}
+
+.highlighted {
+  --off-color: var(--highlight-text-color);
+  --on-color: var(--accent-color);
+}
+
+.disabled {
+  composes: disabled from "../system.module.scss";
+  opacity: 0.5;
 }

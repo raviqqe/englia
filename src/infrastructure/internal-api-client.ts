@@ -6,6 +6,7 @@ import {
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
 import ky from "ky";
+import { type ExampleGenerationOptions } from "@/infrastructure";
 import type { Router } from "@/pages/api/trpc/router";
 
 export class InternalApiClient {
@@ -48,11 +49,11 @@ export class InternalApiClient {
 
   public async *generateExamples(
     word: string,
-    context: string | null
+    options: ExampleGenerationOptions
   ): AsyncIterable<string> {
     const response = await ky.get("/api/examples", {
       headers: await this.getHeaders(),
-      searchParams: { context: context ?? "", word },
+      searchParams: { ...options, word },
     });
 
     if (!response.body) {
