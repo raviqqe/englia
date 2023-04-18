@@ -1,17 +1,26 @@
 "use client";
 
-import { sleep } from "@raviqqe/hidash";
+import { map, sleep } from "@raviqqe/hidash";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 
-export const useChunkedAsyncIterable = <T>(
-  iterable?: AsyncIterable<T[]>
-): {
+interface AsyncIterableState<T> {
   value: T[] | null;
   done: boolean;
   loading: boolean;
   next: () => Promise<void>;
-} => {
+}
+
+export const useAsyncIterable = <T>(
+  iterable?: AsyncIterable<T>
+): AsyncIterableState<T> =>
+  useChunkedAsyncIterable(
+    iterable ? map(iterable, (value) => [value]) : undefined
+  );
+
+export const useChunkedAsyncIterable = <T>(
+  iterable?: AsyncIterable<T[]>
+): AsyncIterableState<T> => {
   const [array, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,6 +53,20 @@ export const useChunkedAsyncIterable = <T>(
   }, [iterable]);
 
   return { done, loading, next, value: array };
+};
+
+export const useAutomaticAsyncIterable = <T>(
+  iterable?: AsyncIterable<T>
+): { value: T[] | null; loading: boolean } => {
+  const { value, loading, next } = useAsyncIterable(iterable);
+
+  useAsync(async () => {
+    if (!loading) {
+      await next();
+    }
+  }, [loading, next]);
+
+  return { loading, value };
 };
 
 export const useAutomaticChunkedAsyncIterable = <T>(
