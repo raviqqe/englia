@@ -36,7 +36,7 @@ export const useChunkedAsyncIterable = <T>(
   }, [iterable]);
 
   const next = useCallback(async () => {
-    if (!iterable) {
+    if (!iterable || done) {
       return;
     }
 
@@ -72,14 +72,15 @@ export const useAutomaticChunkedAsyncIterable = <T>(
 
 const useAutomaticAsyncIterableState = <T>({
   loading,
+  done,
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
   useAsync(async () => {
-    if (!loading) {
+    if (!loading && !done) {
       await next();
     }
-  }, [loading, next]);
+  }, [loading, done, next]);
 
   return { loading, value };
 };
