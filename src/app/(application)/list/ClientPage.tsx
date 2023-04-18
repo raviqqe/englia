@@ -13,23 +13,14 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
-import {
-  useFlatAsyncIterable,
-  useMemoRetry,
-  useSettings,
-} from "@/app/hooks";
+import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
-  const {
-    value: lists,
-    done,
-    next,
-    loading,
-  } = useFlatAsyncIterable(iterable);
+  const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

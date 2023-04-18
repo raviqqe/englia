@@ -17,10 +17,11 @@ interface AutomaticAsyncIterableState<T> {
   loading: boolean;
 }
 
+const chunk = <T>(value: T) => [value];
+
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
-): AsyncIterableState<T> =>
-  usePreprocessedAsyncIterable(iterable, (value) => [value]);
+): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, chunk);
 
 export const useFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
@@ -59,7 +60,7 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(result.done ?? false);
 
     setLoading(false);
-  }, [iterable, loading, done]);
+  }, [iterable, preprocess, loading, done]);
 
   return { done, loading, next, value: array };
 };

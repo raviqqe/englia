@@ -18,12 +18,7 @@ import { flashcardWordListLister } from "@/main/client";
 export const Page = (): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo(() => flashcardWordListLister.list(), []);
-  const {
-    value: lists,
-    done,
-    next,
-    loading,
-  } = useFlatAsyncIterable(iterable);
+  const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,
