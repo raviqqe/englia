@@ -9,6 +9,7 @@ interface Props {
   children: ReactNode;
   value: boolean;
   onChange: (value: boolean) => void;
+  highlighted?: boolean;
 }
 
 export const PillSwitch = ({
@@ -16,9 +17,10 @@ export const PillSwitch = ({
   children,
   value,
   onChange,
+  highlighted,
 }: Props): JSX.Element => (
   <button
-    className={classes("container", { on: value }, className)}
+    className={classes("container", { highlighted, on: value }, className)}
     onClick={() => onChange(!value)}
   >
     {children}

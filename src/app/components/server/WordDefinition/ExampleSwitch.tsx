@@ -11,7 +11,7 @@ export const ExampleSwitch = ({ className }: Props): JSX.Element => {
   const { on, setOn } = useExample();
 
   return (
-    <PillSwitch className={className} onChange={setOn} value={on}>
+    <PillSwitch className={className} highlighted onChange={setOn} value={on}>
       examples
     </PillSwitch>
   );
