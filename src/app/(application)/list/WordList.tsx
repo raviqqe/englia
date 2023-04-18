@@ -18,7 +18,7 @@ import {
   WordPillSet,
   WordPillButton,
 } from "@/app/components";
-import { useChunkedAsyncIterable, useMemoRetry } from "@/app/hooks";
+import { useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
 import type * as domain from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
 
@@ -32,12 +32,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     () => wordListRepository.listWords(list.id),
     [list.id]
   );
-  const {
-    value: words,
-    done,
-    next,
-    loading,
-  } = useChunkedAsyncIterable(iterable);
+  const { value: words, done, next, loading } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

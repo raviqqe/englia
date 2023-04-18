@@ -1,6 +1,7 @@
 "use client";
 
-import { map, sleep } from "@raviqqe/hidash";
+import { sleep } from "@raviqqe/hidash";
+import { identity } from "lodash-unified";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 
@@ -16,15 +17,19 @@ interface AutomaticAsyncIterableState<T> {
   loading: boolean;
 }
 
+const chunk = <T>(value: T) => [value];
+
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
-): AsyncIterableState<T> =>
-  useChunkedAsyncIterable(
-    iterable ? map(iterable, (value) => [value]) : undefined
-  );
+): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, chunk);
 
-export const useChunkedAsyncIterable = <T>(
+export const useFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
+): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, identity);
+
+const usePreprocessedAsyncIterable = <T, S>(
+  iterable: AsyncIterable<S> | undefined,
+  preprocess: (value: S) => T[]
 ): AsyncIterableState<T> => {
   const [array, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
@@ -50,12 +55,12 @@ export const useChunkedAsyncIterable = <T>(
 
     setArray((array) => [
       ...(array ?? []),
-      ...(result.done ? [] : result.value),
+      ...(result.done ? [] : preprocess(result.value)),
     ]);
     setDone(result.done ?? false);
 
     setLoading(false);
-  }, [iterable, loading, done]);
+  }, [iterable, preprocess, loading, done]);
 
   return { done, loading, next, value: array };
 };
@@ -65,10 +70,10 @@ export const useAutomaticAsyncIterable = <T>(
 ): AutomaticAsyncIterableState<T> =>
   useAutomaticAsyncIterableState(useAsyncIterable(iterable));
 
-export const useAutomaticChunkedAsyncIterable = <T>(
+export const useAutomaticFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): AutomaticAsyncIterableState<T> =>
-  useAutomaticAsyncIterableState(useChunkedAsyncIterable(iterable));
+  useAutomaticAsyncIterableState(useFlatAsyncIterable(iterable));
 
 const useAutomaticAsyncIterableState = <T>({
   loading,
