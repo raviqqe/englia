@@ -1,5 +1,5 @@
 import { type Attribute } from "./attribute";
-import { Quotation } from "./quotation";
+import { type Quotation } from "./quotation";
 
 export interface PartOfSpeechDefinition {
   attributes: Attribute[];

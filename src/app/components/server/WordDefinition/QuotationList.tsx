@@ -4,7 +4,7 @@ import classNames from "classnames/bind";
 import { LinkedText } from "../../LinkedText";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
-import { Quotation } from "@/domain";
+import { type Quotation } from "@/domain";
 
 const classes = classNames.bind(styles);
 

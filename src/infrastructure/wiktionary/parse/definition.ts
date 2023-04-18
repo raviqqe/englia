@@ -40,7 +40,7 @@ import {
   type WordDefinition,
   normalizeText,
   type AttributeValue,
-  Quotation,
+  type Quotation,
 } from "@/domain";
 
 interface Language {
