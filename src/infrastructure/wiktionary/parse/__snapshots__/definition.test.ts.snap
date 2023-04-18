@@ -1120,7 +1120,7 @@ exports[`parses a page of difference 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1672, Gideon Harvey, Morbus Anglicus, Or, The Anatomy of Consumptions",
                   "quotation": "This simple spectation of the lungs is differenced from that which concomitates a pleurisy.",
                 },
                 {
@@ -1513,7 +1513,7 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1687, Francis Atterbury, An Answer to Some Considerations on the Spirit of Martin Luther and the Original of the Reformation; […], Oxford, Oxfordshire: […] [Sheldonian] Theater, OCLC 1227545844",
                   "quotation": "He had fire in his temper.",
                 },
               ],
@@ -1637,7 +1637,7 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1908, W[illiam] B[lair] M[orton] Ferguson, chapter IV, in Zollenstein, New York, N.Y.: D. Appleton & Company, OCLC 731476803",
                   "quotation": "So this was my future home, I thought! Certainly it made a brave picture. I had seen similar ones fired-in on many a Heidelberg stein. Backed by towering hills, […] a sky of palest Gobelin flecked with fat, fleecy little clouds, it in truth looked a dear little city; the city of one's dreams.",
                 },
               ],
@@ -1859,7 +1859,7 @@ exports[`parses a page of fire 1`] = `
                   "quotation": "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — \\"That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
                 },
                 {
-                  "material": "",
+                  "material": "1700, [John] Dryden, “Cymon and Iphigenia, from Boccace”, in Fables Ancient and Modern; […], London: […] Jacob Tonson, […], OCLC 228732415",
                   "quotation": "Love had fired my mind.",
                 },
               ],
@@ -4733,7 +4733,7 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1528 October 2, William Tyndale, The Obediẽce of a Christen Man […], [Antwerp: Johannes Hoochstraten]",
                   "quotation": "Therfore, I read thee, get to Gods word, and thereby trye all doctrine […]",
                 },
                 {
@@ -5511,7 +5511,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1605, M. N. [pseudonym; William Camden], Remaines of a Greater Worke, Concerning Britaine, […], London: […] G[eorge] E[ld] for Simon Waterson, OCLC 1064186951",
                   "quotation": "The Sound of Denmarke, where ships pay toll.",
                 },
               ],
@@ -5590,7 +5590,7 @@ exports[`parses a page of sound 1`] = `
                   "quotation": "I was in Jeſt: And by that offer meant to ſound your breaſt.",
                 },
                 {
-                  "material": "",
+                  "material": "1712 (date written), [Joseph] Addison, Cato, a Tragedy. […], London: […] J[acob] Tonson, […], published 1713, OCLC 79426475, Act I, scene i, page 1",
                   "quotation": "I've sounded my Numidians man by man.",
                 },
               ],
@@ -5718,7 +5718,7 @@ exports[`parses a page of sovereign 1`] = `
                   "quotation": "Homer of Moly and Nepenthe singes: Moly, the gods most soveraigne hearbe divine. Nepenth Hellen's drink, which gladnes brings,— Hart's greife repells, and doth ye witts refine.",
                 },
                 {
-                  "material": "",
+                  "material": "1681, John Dryden, The Spanish Fryar: Or, the Double Discovery. […], London: […] Richard Tonson and Jacob Tonson, […], OCLC 6484883, (please specify the page number)",
                   "quotation": "a sovereign remedy",
                 },
                 {
@@ -5758,7 +5758,7 @@ exports[`parses a page of sovereign 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "",
+                  "material": "1594–1597, Richard Hooker, J[ohn] S[penser], editor, Of the Lawes of Ecclesiastical Politie, […], London: […] Will[iam] Stansby [for Matthew Lownes], published 1611, OCLC 931154958, (please specify the page)",
                   "quotation": "We acknowledge him [God] our sovereign good.",
                 },
               ],
