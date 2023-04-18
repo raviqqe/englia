@@ -376,12 +376,14 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
     map(
       sequence(
         choice<ChildNode, [string, string]>(
-          textLike(),
-          extractText(citationWhole())
+          skipTo(extractText(citationWhole())),
+          textLike()
         ),
-        inner(
-          element((element) => hasTag(element, "dl")),
-          many1(skipTo(quotationLine()))
+        skipTo(
+          inner(
+            element((element) => hasTag(element, "dl")),
+            many1(skipTo(quotationLine()))
+          )
         )
       ),
       (quotation) =>
