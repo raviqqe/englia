@@ -92,8 +92,9 @@ export class OpenAiExampleGenerationService
     const inContext = context ? ` in the context of "${context}"` : "";
 
     return normalizeText(`
-      Generate ${limit} usage examples of the word "${word}"${withDefinition}${inContext}. 
-      The example sentences must be preceded by a dash '-' and separated by newline characters.
+      Generate ${limit} example sentences of use of the word "${word}"${withDefinition}${inContext}. 
+      The example sentences must be separated by newline characters.
+      Each example sentence must start immediately in each line and end with proper punctuation.
       You should show only results but no prologue text.
     `);
   }
