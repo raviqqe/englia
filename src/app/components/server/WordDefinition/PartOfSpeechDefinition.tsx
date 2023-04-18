@@ -47,7 +47,11 @@ export const PartOfSpeechDefinition = ({
           )}
         </p>
         {!subDefinitions.length && (
-          <ExampleList definition={description} variants={variants} word={word} />
+          <ExampleList
+            definition={description}
+            variants={variants}
+            word={word}
+          />
         )}
         <QuotationList
           quotations={quotations}
