@@ -11,6 +11,11 @@ interface AsyncIterableState<T> {
   next: () => Promise<void>;
 }
 
+interface AutomaticAsyncIterableState<T> {
+  value: T[] | null;
+  loading: boolean;
+}
+
 export const useAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
 ): AsyncIterableState<T> =>
@@ -57,23 +62,21 @@ export const useChunkedAsyncIterable = <T>(
 
 export const useAutomaticAsyncIterable = <T>(
   iterable?: AsyncIterable<T>
-): { value: T[] | null; loading: boolean } => {
-  const { value, loading, next } = useAsyncIterable(iterable);
-
-  useAsync(async () => {
-    if (!loading) {
-      await next();
-    }
-  }, [loading, next]);
-
-  return { loading, value };
+): AutomaticAsyncIterableState<T> => {
+  return useAutomaticAsyncIterableState(useAsyncIterable(iterable));
 };
 
 export const useAutomaticChunkedAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
-): { value: T[] | null; loading: boolean } => {
-  const { value, loading, next } = useChunkedAsyncIterable(iterable);
+): AutomaticAsyncIterableState<T> => {
+  return useAutomaticAsyncIterableState(useChunkedAsyncIterable(iterable));
+};
 
+const useAutomaticAsyncIterableState = <T>({
+  loading,
+  next,
+  value,
+}: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
   useAsync(async () => {
     if (!loading) {
       await next();
