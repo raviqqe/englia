@@ -16,7 +16,7 @@ import {
   TextInput,
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
+import { useAutomaticChunkedAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
@@ -33,7 +33,7 @@ export const ExampleGeneration = (): JSX.Element => {
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
   >();
-  const { value } = useAutomaticAsyncIterable(iterable);
+  const { value } = useAutomaticChunkedAsyncIterable(iterable);
 
   return loading.signedIn ? (
     <Loading />

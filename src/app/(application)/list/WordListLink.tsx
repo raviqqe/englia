@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
-import { useAsyncIterable } from "@/app/hooks";
+import { useChunkedAsyncIterable } from "@/app/hooks";
 import { type WordList } from "@/domain";
 import { wordListRepository } from "@/main/client";
 
@@ -21,7 +21,7 @@ export const WordListLink = ({ className, list, href }: Props): JSX.Element => {
     () => wordListRepository.listWords(list.id),
     [list.id]
   );
-  const { value: words, next } = useAsyncIterable(iterable);
+  const { value: words, next } = useChunkedAsyncIterable(iterable);
 
   useAsync(async () => {
     if (!words) {

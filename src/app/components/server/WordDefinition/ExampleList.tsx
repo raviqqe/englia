@@ -6,7 +6,7 @@ import { LinkedText } from "../../LinkedText";
 import { LoadingText } from "../../LoadingText";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
-import { useAutomaticAsyncIterable } from "@/app/hooks";
+import { useAutomaticChunkedAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
@@ -25,7 +25,7 @@ export const ExampleList = ({
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
   >();
-  const { value } = useAutomaticAsyncIterable(iterable);
+  const { value } = useAutomaticChunkedAsyncIterable(iterable);
 
   useEffect(() => {
     if (on) {

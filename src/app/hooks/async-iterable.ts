@@ -4,7 +4,7 @@ import { sleep } from "@raviqqe/hidash";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 
-export const useAsyncIterable = <T>(
+export const useChunkedAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): {
   value: T[] | null;
@@ -46,10 +46,10 @@ export const useAsyncIterable = <T>(
   return { done, loading, next, value: array };
 };
 
-export const useAutomaticAsyncIterable = <T>(
+export const useAutomaticChunkedAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): { value: T[] | null; loading: boolean } => {
-  const { value, loading, next } = useAsyncIterable(iterable);
+  const { value, loading, next } = useChunkedAsyncIterable(iterable);
 
   useAsync(async () => {
     if (!loading) {
