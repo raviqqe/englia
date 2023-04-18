@@ -11,7 +11,7 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components";
-import { useChunkedAsyncIterable } from "@/app/hooks";
+import { useFlatAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
 
 interface Props {
@@ -25,7 +25,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
     done,
     next,
     loading,
-  } = useChunkedAsyncIterable(iterable);
+  } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

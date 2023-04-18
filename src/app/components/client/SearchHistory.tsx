@@ -10,7 +10,7 @@ import { Message } from "../Message";
 import { WordGroup } from "../WordGroup";
 import { WordPillLink } from "../WordPillLink";
 import styles from "./SearchHistory.module.scss";
-import { useChunkedAsyncIterable, useSettings } from "@/app/hooks";
+import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
@@ -40,7 +40,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     done,
     next,
     loading,
-  } = useChunkedAsyncIterable(iterable);
+  } = useFlatAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,

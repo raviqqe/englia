@@ -14,7 +14,7 @@ import {
   WordListList,
 } from "@/app/components";
 import {
-  useChunkedAsyncIterable,
+  useFlatAsyncIterable,
   useMemoRetry,
   useSettings,
 } from "@/app/hooks";
@@ -29,7 +29,7 @@ export const Page = (): JSX.Element => {
     done,
     next,
     loading,
-  } = useChunkedAsyncIterable(iterable);
+  } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

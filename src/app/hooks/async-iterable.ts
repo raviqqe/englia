@@ -22,7 +22,7 @@ export const useAsyncIterable = <T>(
 ): AsyncIterableState<T> =>
   usePreprocessedAsyncIterable(iterable, (value) => [value]);
 
-export const useChunkedAsyncIterable = <T>(
+export const useFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, identity);
 
@@ -69,10 +69,10 @@ export const useAutomaticAsyncIterable = <T>(
 ): AutomaticAsyncIterableState<T> =>
   useAutomaticAsyncIterableState(useAsyncIterable(iterable));
 
-export const useAutomaticChunkedAsyncIterable = <T>(
+export const useAutomaticFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): AutomaticAsyncIterableState<T> =>
-  useAutomaticAsyncIterableState(useChunkedAsyncIterable(iterable));
+  useAutomaticAsyncIterableState(useFlatAsyncIterable(iterable));
 
 const useAutomaticAsyncIterableState = <T>({
   loading,
