@@ -1,5 +1,4 @@
 .container {
-  composes: clickButtonEffect from "../system.module.scss";
   composes: hoverButtonEffect from "../system.module.scss";
 
   --off-color: var(--interactive-text-color);
