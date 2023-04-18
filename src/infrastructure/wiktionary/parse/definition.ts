@@ -368,44 +368,43 @@ const quotations = (): Parser<ChildNode, Quotation[]> =>
   );
 
 const quotation = (): Parser<ChildNode, Quotation | null> =>
-  map(
-    inner(
-      skipTo(element((element) => hasTag(element, "li"))),
-      option(
-        sequence(
-          textLike(),
-          choice(
-            unwrappedQuotation(),
-            inner(
-              skipTo(
-                element(
-                  (element) =>
-                    hasTag(element, "div") &&
-                    hasClass(element, "citation-whole")
-                )
-              ),
-              unwrappedQuotation()
+  inner(
+    skipTo(element((element) => hasTag(element, "li"))),
+    option(
+      choice(
+        unwrappedQuotation(),
+        inner(
+          skipTo(
+            element(
+              (element) =>
+                hasTag(element, "div") && hasClass(element, "citation-whole")
             )
-          )
+          ),
+          unwrappedQuotation()
         )
       )
-    ),
-    (quotation) =>
-      quotation?.[1]?.length
-        ? {
-            material: quotation[0].replace(/:$/, ""),
-            quotation: normalizeText(
-              compact(quotation[1]).join(multiLineSeparator)
-            ),
-          }
-        : null
+    )
   );
 
-const unwrappedQuotation = (): Parser<ChildNode, string[]> =>
+const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
   skipTo(
-    inner(
-      element((element) => hasTag(element, "dl")),
-      many1(skipTo(quotationLine()))
+    map(
+      sequence(
+        textLike(),
+        inner(
+          element((element) => hasTag(element, "dl")),
+          many1(skipTo(quotationLine()))
+        )
+      ),
+      (quotation) =>
+        quotation?.[1]?.length
+          ? {
+              material: quotation[0].replace(/:$/, ""),
+              quotation: normalizeText(
+                compact(quotation[1]).join(multiLineSeparator)
+              ),
+            }
+          : null
     )
   );
 
