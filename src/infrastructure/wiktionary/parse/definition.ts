@@ -20,7 +20,6 @@ import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
-import { removeAnnotations } from "../normalization";
 import {
   convertNodesToText,
   element,
@@ -320,7 +319,7 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
       sequence(
         many(blank()),
         option(definitionAttributes()),
-        description(),
+        textLike(),
         option(quotations()),
         lazy(() => option(definitions()))
       ),
@@ -350,16 +349,10 @@ const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
   );
 
 const definitionAttribute = (): Parser<ChildNode, Attribute> =>
-  map(many(not<ChildNode>(comma())), (nodes) => ({
+  map(many1(not<ChildNode>(comma())), (nodes) => ({
     name: convertNodesToText(nodes),
     values: [],
   }));
-
-const description = (): Parser<ChildNode, string> =>
-  map(
-    many1(token((node) => !hasAnyTag(node, ["dl", "ol", "ul"]))),
-    convertNodesToText
-  );
 
 const quotations = (): Parser<ChildNode, Quotation[]> =>
   inner(
@@ -437,7 +430,7 @@ const textLike = (): Parser<ChildNode, string> =>
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
   map(parser, (nodes) =>
-    normalizeText(removeAnnotations(domutils.textContent(nodes)))
+    convertNodesToText(Array.isArray(nodes) ? nodes : [nodes])
   );
 
 const block = () =>
