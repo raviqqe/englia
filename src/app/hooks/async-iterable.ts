@@ -55,7 +55,7 @@ export const useChunkedAsyncIterable = <T>(
     setDone(result.done ?? false);
 
     setLoading(false);
-  }, [iterable]);
+  }, [iterable, loading, done]);
 
   return { done, loading, next, value: array };
 };
