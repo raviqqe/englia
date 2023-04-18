@@ -21,9 +21,9 @@
     border-color: var(--on-color);
     color: var(--inverted-text-color);
   }
+}
 
-  &.highlighted {
-    --off-color: var(--highlight-text-color);
-    --on-color: var(--accent-color);
-  }
+.highlighted {
+  --off-color: var(--highlight-text-color);
+  --on-color: var(--accent-color);
 }
