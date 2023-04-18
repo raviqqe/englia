@@ -41,7 +41,7 @@ export const PartOfSpeechDefinition = ({
           )}
           {actionable &&
             !subDefinitions.length &&
-            !attributes.some((attribute) => attribute.name === "obsolete") && (
+            !attributes.some(({ name }) => name === "obsolete") && (
               <>
                 &nbsp;&nbsp;
                 <ExampleSwitch />
