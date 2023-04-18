@@ -111,7 +111,8 @@ export const wordSearcher: WordSearcher = new FallbackWordSearcher(
     )
   ),
   new FreeDictionaryWordSearcher(jsonHttpClient),
-  errorReporter
+  errorReporter,
+  configuration.wiktionary.deletedWords
 );
 
 export const wordSuggester = new WordSuggester(

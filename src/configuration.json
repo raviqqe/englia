@@ -70,6 +70,9 @@
     "ios": "https://apps.apple.com/ca/app/infinidict/id6446819780",
     "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
   },
+  "wiktionary": {
+    "deletedWords": ["dwell on"]
+  },
   "commonWords": [
     "a",
     "able",
