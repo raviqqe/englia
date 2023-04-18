@@ -6,7 +6,7 @@ import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton";
 import { WordListCheckBox } from "./WordListCheckBox";
 import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components";
-import { useAsyncIterable } from "@/app/hooks";
+import { useChunkedAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
 
 interface Props {
@@ -15,7 +15,12 @@ interface Props {
 
 export const AddToListModal = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => wordListLister.list(), []);
-  const { value: lists, done, next, loading } = useAsyncIterable(iterable);
+  const {
+    value: lists,
+    done,
+    next,
+    loading,
+  } = useChunkedAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

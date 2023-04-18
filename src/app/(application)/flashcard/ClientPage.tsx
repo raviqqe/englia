@@ -12,13 +12,18 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
-import { useAsyncIterable, useSettings } from "@/app/hooks";
+import { useChunkedAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo(() => flashcardWordListLister.list(), []);
-  const { value: lists, done, next, loading } = useAsyncIterable(iterable);
+  const {
+    value: lists,
+    done,
+    next,
+    loading,
+  } = useChunkedAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

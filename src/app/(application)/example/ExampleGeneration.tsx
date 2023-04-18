@@ -1,6 +1,5 @@
 "use client";
 
-import { map } from "@raviqqe/hidash";
 import { useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
@@ -30,9 +29,7 @@ export const ExampleGeneration = (): JSX.Element => {
       signedIn ? internalApiClient.getWordVariants(currentWord) : [],
     [signedIn, currentWord]
   );
-  const [iterable, setIterable] = useState<
-    AsyncIterable<string[]> | undefined
-  >();
+  const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
 
   return loading.signedIn ? (
@@ -58,13 +55,7 @@ export const ExampleGeneration = (): JSX.Element => {
         }
         className={styles.form}
         onSubmit={() => {
-          // TODO Use a non-batched version of useAsyncIterable.
-          setIterable(
-            map(
-              internalApiClient.generateExamples(word, { context }),
-              (value) => [value]
-            )
-          );
+          setIterable(internalApiClient.generateExamples(word, { context }));
           setCurrentWord(normalizeText(word));
         }}
       >
