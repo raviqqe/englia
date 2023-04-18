@@ -20,6 +20,7 @@ import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash-unified";
+import { removeCitationLinks } from "../normalization";
 import {
   convertNodesToText,
   element,
@@ -41,7 +42,6 @@ import {
   type AttributeValue,
   type Quotation,
 } from "@/domain";
-import { removeCitationLinks } from "../normalization";
 
 interface Language {
   id: string;
