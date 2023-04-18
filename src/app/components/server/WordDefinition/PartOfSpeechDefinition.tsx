@@ -10,6 +10,8 @@ import { ExampleProvider } from "./hooks/example";
 import { QuotationProvider } from "./hooks/quotation";
 import type * as domain from "@/domain";
 
+const switchSpace = "&nbsp;&nbsp;";
+
 interface Props {
   actionable?: boolean;
   definition: domain.PartOfSpeechDefinition;
@@ -33,16 +35,16 @@ export const PartOfSpeechDefinition = ({
             </>
           )}
           {actionable ? <LinkedText>{description}</LinkedText> : description}
-          {actionable && !subDefinitions.length && (
-            <>
-              &nbsp;&nbsp;
-              <ExampleSwitch />
-            </>
-          )}
           {actionable && quotations.length > 0 && (
             <>
-              &nbsp;&nbsp;
+              {switchSpace}
               <QuotationSwitch />
+            </>
+          )}
+          {actionable && !subDefinitions.length && (
+            <>
+              {switchSpace}
+              <ExampleSwitch />
             </>
           )}
         </p>
