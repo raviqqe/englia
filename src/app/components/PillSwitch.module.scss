@@ -26,3 +26,8 @@
   --off-color: var(--highlight-text-color);
   --on-color: var(--accent-color);
 }
+
+.disabled {
+  composes: disabled from "../system.module.scss";
+  opacity: 0.5;
+}
