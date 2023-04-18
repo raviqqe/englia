@@ -7,9 +7,9 @@ import configuration from "./src/configuration.json" assert { type: "json" };
 const contentSecurityPolicy = `
   default-src 'self' ${configuration.domain} dictionary-d4b4f.firebaseapp.com
     *.googleapis.com apis.google.com play.google.com get.microsoft.com
-    *.sentry.io plausible.io
+    *.sentry.io plausible.io www.google-analytics.com
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
-  img-src 'self' play.google.com get.microsoft.com assets.vercel.com;
+  img-src 'self' play.google.com get.microsoft.com assets.vercel.com www.google-analytics.com;
   script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com www.googletagmanager.com plausible.io vercel.live;
   style-src 'self' 'unsafe-inline'; 
   frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
