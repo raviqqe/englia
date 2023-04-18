@@ -1,5 +1,6 @@
 import { LinkedText } from "../../LinkedText";
 import { DefinitionAttributeList } from "./DefinitionAttributeList";
+import { ExampleSwitch } from "./ExampleSwitch";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
 import { QuotationList } from "./QuotationList";
@@ -29,6 +30,12 @@ export const PartOfSpeechDefinition = ({
           </>
         )}
         {actionable ? <LinkedText>{description}</LinkedText> : description}
+        {actionable && (
+          <>
+            &nbsp;&nbsp;
+            <ExampleSwitch />
+          </>
+        )}
         {actionable && quotations.length > 0 && (
           <>
             &nbsp;&nbsp;
