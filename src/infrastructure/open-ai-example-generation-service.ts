@@ -93,7 +93,7 @@ export class OpenAiExampleGenerationService
 
     return normalizeText(`
       Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
-      The example sentences must be separated by newline characters.
+      The example sentences must be separated by newline characters (not escaped.)
       Each example sentence must start immediately in each line and end with proper punctuation.
       You should show only results but no prologue text.
     `);
