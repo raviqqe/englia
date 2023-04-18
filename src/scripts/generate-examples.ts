@@ -8,7 +8,7 @@ const [, , word, context] = z
 
 for await (const delta of new OpenAiExampleGenerationService(apiKey).generate(
   word,
-  context
+  { context }
 )) {
   process.stdout.write(delta);
 }

@@ -2,6 +2,7 @@ export * from "./authentication-controller";
 export * from "./cache";
 export * from "./data-clearer";
 export * from "./error-reporter";
+export * from "./example-generation-service";
 export * from "./http";
 export * from "./logger";
 export * from "./search-history-repository";

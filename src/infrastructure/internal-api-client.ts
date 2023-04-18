@@ -1,4 +1,5 @@
 import { bytesToStrings, iterable } from "@raviqqe/hidash";
+import { ExampleGenerationOptions } from "@/infrastructure";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
@@ -48,11 +49,11 @@ export class InternalApiClient {
 
   public async *generateExamples(
     word: string,
-    context: string | null
+    options: ExampleGenerationOptions
   ): AsyncIterable<string> {
     const response = await ky.get("/api/examples", {
       headers: await this.getHeaders(),
-      searchParams: { context: context ?? "", word },
+      searchParams: { ...options, word },
     });
 
     if (!response.body) {

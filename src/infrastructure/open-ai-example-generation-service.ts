@@ -6,7 +6,10 @@ import {
   OpenAIApi,
 } from "openai";
 import { z } from "zod";
-import { type ExampleGenerationService } from "./example-generation-service";
+import {
+  type ExampleGenerationService,
+  type ExampleGenerationOptions,
+} from "./example-generation-service";
 import { normalizeText } from "@/domain";
 
 const limit = 3;
@@ -28,7 +31,10 @@ export class OpenAiExampleGenerationService
     this.api = new OpenAIApi(new Configuration({ apiKey }));
   }
 
-  public generate(word: string, context: string | null): AsyncIterable<string> {
+  public generate(
+    word: string,
+    options: ExampleGenerationOptions
+  ): AsyncIterable<string> {
     return iterable(
       new ReadableStream({
         start: async (controller) => {
@@ -37,7 +43,7 @@ export class OpenAiExampleGenerationService
             {
               messages: [
                 {
-                  content: this.buildPrompt(word, context),
+                  content: this.buildPrompt(word, options),
                   role: ChatCompletionRequestMessageRoleEnum.User,
                 },
               ],
@@ -76,11 +82,17 @@ export class OpenAiExampleGenerationService
     );
   }
 
-  private buildPrompt(word: string, context: string | null): string {
+  private buildPrompt(
+    word: string,
+    { definition, context }: ExampleGenerationOptions
+  ): string {
+    const withDefinition = definition
+      ? ` based on the definition of the word "${word}" that is "${definition}"`
+      : "";
     const inContext = context ? ` in the context of "${context}"` : "";
 
     return normalizeText(`
-      Generate ${limit} usage examples of the word "${word}"${inContext}. 
+      Generate ${limit} usage examples of the word "${word}"${withDefinition}${inContext}. 
       The example sentences must be preceded by a dash '-' and separated by newline characters.
       You should show only results but no prologue text.
     `);

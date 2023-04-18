@@ -16,7 +16,11 @@ interface Props {
   variants: string[];
 }
 
-export const ExampleList = ({ word, variants }: Props): JSX.Element | null => {
+export const ExampleList = ({
+  word,
+  definition,
+  variants,
+}: Props): JSX.Element | null => {
   const { on } = useExample();
   const [iterable, setIterable] = useState<
     AsyncIterable<string[]> | undefined
@@ -27,7 +31,10 @@ export const ExampleList = ({ word, variants }: Props): JSX.Element | null => {
     if (on) {
       // TODO Use a non-batched version of useAsyncIterable.
       setIterable(
-        map(internalApiClient.generateExamples(word, null), (value) => [value])
+        map(
+          internalApiClient.generateExamples(word, { definition }),
+          (value) => [value]
+        )
       );
     }
   }, [on, word]);
