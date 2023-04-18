@@ -27,6 +27,7 @@ export const PillSwitch = ({
       { disabled, highlighted, on: value },
       className
     )}
+    disabled={disabled}
     onClick={() => onChange(!value)}
   >
     {children}
