@@ -33,7 +33,7 @@ export const PartOfSpeechDefinition = ({
             </>
           )}
           {actionable ? <LinkedText>{description}</LinkedText> : description}
-          {actionable && (
+          {actionable && !subDefinitions.length && (
             <>
               &nbsp;&nbsp;
               <ExampleSwitch />
@@ -46,13 +46,7 @@ export const PartOfSpeechDefinition = ({
             </>
           )}
         </p>
-        {!subDefinitions.length && (
-          <ExampleList
-            definition={description}
-            variants={variants}
-            word={word}
-          />
-        )}
+        <ExampleList definition={description} variants={variants} word={word} />
         <QuotationList
           quotations={quotations}
           variants={variants}
