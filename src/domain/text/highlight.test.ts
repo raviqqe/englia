@@ -1,78 +1,56 @@
-import { highlight } from "@testing-library/react";
 import { it, expect } from "vitest";
+import { highlightWords } from "./highlight";
 
 it("highlights a word", () => {
-  expect(highlightWords(<LinkedText>infinity</LinkedText>)).toMatchSnapshot();
+  expect(highlightWords("infinity", [])).toMatchSnapshot();
 });
 
 it("highlights a highlighted word", () => {
-  expect(
-    highlightWords(<LinkedText words={["foo"]}>foo</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("foo", ["foo"])).toMatchSnapshot();
 });
 
 it("highlights a highlighted capitalized word", () => {
-  expect(
-    highlightWords(<LinkedText words={["FOO"]}>foo</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("foo", ["FOO"])).toMatchSnapshot();
 });
 
 it("highlights a highlighted capitalized word in text", () => {
-  expect(
-    highlightWords(<LinkedText words={["foo"]}>FOO</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("FOO", ["foo"])).toMatchSnapshot();
 });
 
 it("highlights a non-link", () => {
-  expect(highlightWords(<LinkedText>,</LinkedText>)).toMatchSnapshot();
+  expect(highlightWords(",", [])).toMatchSnapshot();
 });
 
 it("highlights a link and a non-link", () => {
-  expect(highlightWords(<LinkedText>infinity,</LinkedText>)).toMatchSnapshot();
+  expect(highlightWords("infinity,", [])).toMatchSnapshot();
 });
 
 it("highlights two words", () => {
-  expect(
-    highlightWords(<LinkedText>infinity dictionary</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("infinity dictionary", [])).toMatchSnapshot();
 });
 
 it("highlights a highlighted phrase", () => {
-  expect(
-    highlightWords(<LinkedText words={["foo bar"]}>foo bar</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("foo bar", ["foo bar"])).toMatchSnapshot();
 });
 
 it("highlights a highlighted phrase in sentence", () => {
-  expect(
-    highlightWords(
-      <LinkedText words={["foo bar"]}>apple foo bar pen</LinkedText>
-    )
-  ).toMatchSnapshot();
+  expect(highlightWords("apple foo bar pen", ["foo bar"])).toMatchSnapshot();
 });
 
 it("highlights two highlighted phrases", () => {
   expect(
-    highlightWords(
-      <LinkedText words={["foo bar", "baz blah"]}>foo bar baz blah</LinkedText>
-    )
+    highlightWords("foo bar baz blah", ["foo bar", "baz blah"])
   ).toMatchSnapshot();
 });
 
 it("highlights a highlighted phrase with no space", () => {
-  expect(
-    highlightWords(<LinkedText words={["foo bar"]}>FooBar</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("FooBar", ["foo bar"])).toMatchSnapshot();
 });
 
 it("highlights a highlighted phrase with a dash", () => {
-  expect(
-    highlightWords(<LinkedText words={["foo bar"]}>foo-bar</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("foo-bar", ["foo bar"])).toMatchSnapshot();
 });
 
 it("highlights a variant not highlighted", () => {
-  expect(
-    highlightWords(<LinkedText words={["apple"]}>apples</LinkedText>)
-  ).toMatchSnapshot();
+  expect(highlightWords("apples", ["apple"])).toMatchSnapshot();
 });
