@@ -1,13 +1,10 @@
 "use client";
 
-import classNames from "classnames/bind";
 import { DefinitionComplement } from "./DefinitionComplement";
 import { Quotation } from "./Quotation";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
 import type * as domain from "@/domain";
-
-const classes = classNames.bind(styles);
 
 interface Props {
   quotations: domain.Quotation[];
@@ -22,8 +19,8 @@ export const QuotationList = ({
 }: Props): JSX.Element | null => {
   const { on } = useQuotation();
 
-  return quotations.length ? (
-    <DefinitionComplement className={classes({ off: !on })} title="Quotations">
+  return on && quotations.length ? (
+    <DefinitionComplement title="Quotations">
       <ul className={styles.list}>
         {quotations.map((quotation) => (
           <li className={styles.item} key={quotation.material}>
