@@ -9,6 +9,7 @@ import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { AiBadge } from "../../AiBadge";
 
 interface Props {
   word: string;
@@ -32,7 +33,7 @@ export const ExampleList = ({
   }, [on, word, definition]);
 
   return on ? (
-    <DefinitionComplement title="Examples">
+    <DefinitionComplement title="Examples" badge={<AiBadge />}>
       {value ? (
         <ul className={styles.list}>
           {parseList(value.join("")).map((example, index) => (
