@@ -7,7 +7,6 @@ export * from "./quotation";
 export * from "./saved-word";
 export * from "./simple-word-definition";
 export * from "./text";
-export * from "./tokenization";
 export * from "./user";
 export * from "./variant";
 export * from "./word-definition";
