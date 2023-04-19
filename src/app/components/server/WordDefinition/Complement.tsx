@@ -6,7 +6,7 @@ interface Props {
   children: ReactNode;
 }
 
-export const Appendix = ({ title, children }: Props): JSX.Element => (
+export const Complement = ({ title, children }: Props): JSX.Element => (
   <div className={styles.container}>
     <h3 className={styles.title}>{title}</h3>
     {children}

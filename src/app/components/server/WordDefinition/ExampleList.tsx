@@ -8,6 +8,7 @@ import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { Complement } from "./Complement";
 
 interface Props {
   word: string;
@@ -31,13 +32,15 @@ export const ExampleList = ({
   }, [on, word, definition]);
 
   return !on ? null : value ? (
-    <ul className={styles.container}>
-      {parseList(value.join("")).map((example, index) => (
-        <li className={styles.item} key={index}>
-          <LinkedText words={[word, ...variants]}>{example}</LinkedText>
-        </li>
-      ))}
-    </ul>
+    <Complement title="Quotations">
+      <ul className={styles.container}>
+        {parseList(value.join("")).map((example, index) => (
+          <li className={styles.item} key={index}>
+            <LinkedText words={[word, ...variants]}>{example}</LinkedText>
+          </li>
+        ))}
+      </ul>
+    </Complement>
   ) : (
     <LoadingText />
   );

@@ -5,6 +5,7 @@ import { Quotation } from "./Quotation";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
 import type * as domain from "@/domain";
+import { Complement } from "./Complement";
 
 const classes = classNames.bind(styles);
 
@@ -22,12 +23,14 @@ export const QuotationList = ({
   const { on } = useQuotation();
 
   return quotations.length ? (
-    <ul className={classes("container", { on })}>
-      {quotations.map((quotation) => (
-        <li className={styles.item} key={quotation.material}>
-          <Quotation quotation={quotation} words={[word, ...variants]} />
-        </li>
-      ))}
-    </ul>
+    <Complement title="Quotations">
+      <ul className={classes("container", { on })}>
+        {quotations.map((quotation) => (
+          <li className={styles.item} key={quotation.material}>
+            <Quotation quotation={quotation} words={[word, ...variants]} />
+          </li>
+        ))}
+      </ul>
+    </Complement>
   ) : null;
 };
