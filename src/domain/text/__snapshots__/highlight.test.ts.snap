@@ -90,6 +90,16 @@ exports[`highlights a highlighted word 1`] = `
 ]
 `;
 
+exports[`highlights a hyphened phrase 1`] = `
+[
+  {
+    "highlighted": true,
+    "isWord": true,
+    "value": "foo-bar",
+  },
+]
+`;
+
 exports[`highlights a link and a non-link 1`] = `
 [
   {

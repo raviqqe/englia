@@ -1,5 +1,7 @@
 import { type Token, tokenize } from "./tokenization";
 
+const separator = /[ -]/;
+
 interface HighlightToken extends Token {
   highlighted: boolean;
 }
@@ -8,15 +10,20 @@ export const highlightWords = (
   text: string,
   words: string[]
 ): HighlightToken[] => {
+  const patterns = words.map((word) => ({
+    pattern: new RegExp(`^${word.replace(separator, "[ -]?")}$`, "i"),
+    componentCount: word.split(separator).length,
+  }));
+
   const textWords = tokenize(text);
   const tokens = [];
 
   while (textWords.length) {
-    for (const word of words) {
-      const length = 2 * word.split(" ").length - 1;
+    for (const { pattern, componentCount } of patterns) {
+      const length = 2 * componentCount - 1;
 
       if (
-        new RegExp(`^${word.replace(" ", "[ -]")}$`, "i").test(
+        pattern.test(
           textWords
             .slice(0, length)
             .map(({ value }) => value.toLowerCase())
@@ -42,10 +49,7 @@ export const highlightWords = (
         ...word,
         highlighted:
           word.isWord &&
-          !!words.find(
-            (other) =>
-              word.value.toLowerCase() === other.replace(" ", "").toLowerCase()
-          ),
+          !!patterns.find(({ pattern }) => pattern.test(word.value)),
       });
     }
   }

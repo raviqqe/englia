@@ -17,6 +17,30 @@ it("highlights a highlighted capitalized word in text", () => {
   expect(highlightWords("FOO", ["foo"])).toMatchSnapshot();
 });
 
+it("highlights a hyphened phrase", () => {
+  expect(highlightWords("foo-bar", ["foo-bar"])).toMatchSnapshot();
+});
+
+it("highlights a hyphened phrase", () => {
+  expect(highlightWords("foo-bar", ["foo-bar"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo-bar",
+    },
+  ]);
+});
+
+it("highlights a spaced phrase", () => {
+  expect(highlightWords("foo bar", ["foo-bar"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo bar",
+    },
+  ]);
+});
+
 it("highlights a non-link", () => {
   expect(highlightWords(",", [])).toMatchSnapshot();
 });
