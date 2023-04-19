@@ -3,11 +3,16 @@ import { Readable } from "stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
 import { type ByteStream, StreamCache } from "../stream-cache";
+import { ErrorReporter } from "../error-reporter";
 
 export class FirebaseStorageStreamCache extends StreamCache {
   private readonly storage: Storage;
 
-  constructor(app: App, private readonly directoryName: string) {
+  constructor(
+    app: App,
+    private readonly errorReporter: ErrorReporter,
+    private readonly directoryName: string
+  ) {
     super();
 
     this.storage = getStorage(app);
@@ -25,7 +30,13 @@ export class FirebaseStorageStreamCache extends StreamCache {
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async set(key: string, value: ByteStream): Promise<void> {
-    this.getFile(key).createWriteStream().write(value);
+    this.getFile(key)
+      .createWriteStream()
+      .write(value, (error) => {
+        if (error) {
+          this.errorReporter.report(error);
+        }
+      });
   }
 
   private getFile(id: string) {
