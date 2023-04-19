@@ -23,8 +23,8 @@ export const QuotationList = ({
   const { on } = useQuotation();
 
   return quotations.length ? (
-    <Complement title="Quotations">
-      <ul className={classes("container", { on })}>
+    <Complement className={classes({ on })} title="Quotations">
+      <ul className={styles.list}>
         {quotations.map((quotation) => (
           <li className={styles.item} key={quotation.material}>
             <Quotation quotation={quotation} words={[word, ...variants]} />
