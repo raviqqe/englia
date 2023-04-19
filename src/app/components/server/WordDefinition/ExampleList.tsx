@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { LinkedText } from "../../LinkedText";
-import { LoadingText } from "../../LoadingText";
 import { Complement } from "./Complement";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { Loading } from "../../Loading";
 
 interface Props {
   word: string;
@@ -31,17 +31,19 @@ export const ExampleList = ({
     }
   }, [on, word, definition]);
 
-  return !on ? null : value ? (
+  return on ? (
     <Complement title="Examples">
-      <ul className={styles.list}>
-        {parseList(value.join("")).map((example, index) => (
-          <li className={styles.item} key={index}>
-            <LinkedText words={[word, ...variants]}>{example}</LinkedText>
-          </li>
-        ))}
-      </ul>
+      {value ? (
+        <ul className={styles.list}>
+          {parseList(value.join("")).map((example, index) => (
+            <li className={styles.item} key={index}>
+              <LinkedText words={[word, ...variants]}>{example}</LinkedText>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Loading />
+      )}
     </Complement>
-  ) : (
-    <LoadingText />
-  );
+  ) : null;
 };
