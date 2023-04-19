@@ -33,7 +33,7 @@ export const ExampleList = ({
 
   return !on ? null : value ? (
     <Complement title="Examples">
-      <ul className={styles.container}>
+      <ul className={styles.list}>
         {parseList(value.join("")).map((example, index) => (
           <li className={styles.item} key={index}>
             <LinkedText words={[word, ...variants]}>{example}</LinkedText>
