@@ -1,7 +1,7 @@
 import { Token, tokenize } from "./tokenization";
 
 interface HighlightToken extends Token {
-  highlight: boolean;
+  highlighted: boolean;
 }
 
 export const highlightWords = (
@@ -24,7 +24,7 @@ export const highlightWords = (
         )
       ) {
         tokens.push({
-          highlight: true,
+          highlighted: true,
           isWord: true,
           value: textWords
             .splice(0, length)
@@ -40,7 +40,7 @@ export const highlightWords = (
     if (word) {
       tokens.push({
         ...word,
-        highlight:
+        highlighted:
           word.isWord &&
           !!words.find(
             (other) =>

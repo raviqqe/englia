@@ -1,5 +1,5 @@
 import { WordLink } from "./WordLink";
-import { tokenize } from "@/domain";
+import { highlightWords, tokenize } from "@/domain";
 
 interface Props {
   words?: string[];
@@ -59,5 +59,18 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => {
   }
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  return <>{elements}</>;
+  return (
+    <>
+      {highlightWords(children, words).map(
+        ({ value, isWord, highlighted }, index) =>
+          isWord ? (
+            <WordLink highlighted={highlighted} key={index}>
+              {value}
+            </WordLink>
+          ) : (
+            value
+          )
+      )}
+    </>
+  );
 };
