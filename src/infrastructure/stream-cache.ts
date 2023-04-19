@@ -1,4 +1,4 @@
-type ByteStream = ReadableStream<Uint8Array>;
+export type ByteStream = ReadableStream<Uint8Array>;
 
 export abstract class StreamCache {
   public async getOrSet(
