@@ -10,7 +10,7 @@ import {
   token,
 } from "@raviqqe/parsdown";
 
-interface Token {
+export interface Token {
   value: string;
   isWord: boolean;
 }

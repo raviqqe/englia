@@ -1,11 +1,14 @@
-import { Token } from "../tokenization"
+import { Token, tokenize } from "../tokenization";
 
-interface HighlightToken extends Token { 
-  highlight: boolean
+interface HighlightToken extends Token {
+  highlight: boolean;
 }
 
-export highlightWords = (text:string): HighlightToken[] => { 
-  const textWords = tokenize(children);
+export const highlightWords = (
+  text: string,
+  words: string[]
+): HighlightToken[] => {
+  const textWords = tokenize(text);
   const tokens = [];
 
   while (textWords.length) {
@@ -20,14 +23,14 @@ export highlightWords = (text:string): HighlightToken[] => {
             .join("")
         )
       ) {
-        tokens.push(
-          { highlight: true, 
-            isWord: true,
-            value: textWords
+        tokens.push({
+          highlight: true,
+          isWord: true,
+          value: textWords
             .splice(0, length)
             .map(({ value }) => value)
-            .join("")}
-        );
+            .join(""),
+        });
         continue;
       }
     }
@@ -35,13 +38,15 @@ export highlightWords = (text:string): HighlightToken[] => {
     const word = textWords.shift();
 
     if (word) {
-      tokens.push(
-        {...word, highlight : word.isWord && !!words.find(
-                (other) =>
-                  word.value.toLowerCase() ===
-                  other.replace(" ", "").toLowerCase()
-              )}
-      );
+      tokens.push({
+        ...word,
+        highlight:
+          word.isWord &&
+          !!words.find(
+            (other) =>
+              word.value.toLowerCase() === other.replace(" ", "").toLowerCase()
+          ),
+      });
     }
   }
 
