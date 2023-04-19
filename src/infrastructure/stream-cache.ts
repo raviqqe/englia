@@ -13,11 +13,11 @@ export abstract class StreamCache {
 
     const values = (await getValue()).tee();
 
-    void this.set(key, values[1]);
+    this.set(key, values[1]);
 
     return values[0];
   }
 
   public abstract get(key: string): Promise<ByteStream | null>;
-  public abstract set(key: string, value: ByteStream): Promise<void>;
+  public abstract set(key: string, value: ByteStream): void;
 }
