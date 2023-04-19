@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames/bind";
-import { Complement } from "./Complement";
+import { DefinitionComplement } from "./DefinitionComplement";
 import { Quotation } from "./Quotation";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation";
@@ -23,7 +23,7 @@ export const QuotationList = ({
   const { on } = useQuotation();
 
   return quotations.length ? (
-    <Complement className={classes({ off: !on })} title="Quotations">
+    <DefinitionComplement className={classes({ off: !on })} title="Quotations">
       <ul className={styles.list}>
         {quotations.map((quotation) => (
           <li className={styles.item} key={quotation.material}>
@@ -31,6 +31,6 @@ export const QuotationList = ({
           </li>
         ))}
       </ul>
-    </Complement>
+    </DefinitionComplement>
   ) : null;
 };

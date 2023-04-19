@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./Complement.module.scss";
+import styles from "./DefinitionComplement.module.scss";
 
 interface Props {
   className?: string;
@@ -8,7 +8,7 @@ interface Props {
   children: ReactNode;
 }
 
-export const Complement = ({
+export const DefinitionComplement = ({
   className,
   title,
   children,

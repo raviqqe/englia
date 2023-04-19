@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { LinkedText } from "../../LinkedText";
 import { Loading } from "../../Loading";
-import { Complement } from "./Complement";
+import { DefinitionComplement } from "./DefinitionComplement";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
@@ -32,7 +32,7 @@ export const ExampleList = ({
   }, [on, word, definition]);
 
   return on ? (
-    <Complement title="Examples">
+    <DefinitionComplement title="Examples">
       {value ? (
         <ul className={styles.list}>
           {parseList(value.join("")).map((example, index) => (
@@ -44,6 +44,6 @@ export const ExampleList = ({
       ) : (
         <Loading />
       )}
-    </Complement>
+    </DefinitionComplement>
   ) : null;
 };
