@@ -12,8 +12,8 @@ export class FirebaseStorageCache<T> extends Cache<T> {
     this.storage = getStorage(app);
   }
 
-  public async get(id: string): Promise<T | null> {
-    const file = this.getFile(id);
+  public async get(key: string): Promise<T | null> {
+    const file = this.getFile(key);
 
     if (!(await file.exists())[0]) {
       return null;
@@ -24,17 +24,17 @@ export class FirebaseStorageCache<T> extends Cache<T> {
     return JSON.parse(buffer.toString()) as T;
   }
 
-  public async set(id: string, data: T): Promise<void> {
-    await this.getFile(id).save(JSON.stringify(data));
+  public async set(key: string, data: T): Promise<void> {
+    await this.getFile(key).save(JSON.stringify(data));
   }
 
-  private getFile(id: string) {
+  private getFile(key: string) {
     return this.storage
       .bucket()
-      .file(join(this.directoryName, this.convertId(id)));
+      .file(join(this.directoryName, this.convertKey(key)));
   }
 
-  private convertId(id: string): string {
-    return id.replaceAll("/", "_");
+  private convertKey(key: string): string {
+    return key.replaceAll("/", "_");
   }
 }

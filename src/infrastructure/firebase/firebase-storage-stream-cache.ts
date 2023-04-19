@@ -39,13 +39,13 @@ export class FirebaseStorageStreamCache extends StreamCache {
       });
   }
 
-  private getFile(id: string) {
+  private getFile(key: string) {
     return this.storage
       .bucket()
-      .file(join(this.directoryName, this.convertKey(id)));
+      .file(join(this.directoryName, this.convertKey(key)));
   }
 
-  private convertKey(id: string): string {
-    return id.replaceAll("/", "_");
+  private convertKey(key: string): string {
+    return key.replaceAll("/", "_");
   }
 }
