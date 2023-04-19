@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
@@ -21,13 +21,12 @@ import { internalApiClient } from "@/main/client";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
-  const [word, setWord] = useState("");
-  const [currentWord, setCurrentWord] = useState("");
+  const [rawWord, setWord] = useState("");
+  const word = useMemo(() => normalizeText(rawWord), [rawWord]);
   const [context, setContext] = useState("");
   const { value: variants } = useAsync(
-    async () =>
-      signedIn ? internalApiClient.getWordVariants(currentWord) : [],
-    [signedIn, currentWord]
+    async () => (signedIn ? internalApiClient.getWordVariants(word) : []),
+    [signedIn, word]
   );
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
@@ -54,16 +53,15 @@ export const ExampleGeneration = (): JSX.Element => {
           </>
         }
         className={styles.form}
-        onSubmit={() => {
-          setIterable(internalApiClient.generateExamples(word, { context }));
-          setCurrentWord(normalizeText(word));
-        }}
+        onSubmit={() =>
+          setIterable(internalApiClient.generateExamples(word, { context }))
+        }
       >
         <Field
           description="A word or phrase to use in examples"
           label={<Label htmlFor="word">Word</Label>}
         >
-          <WordInput id="word" onChange={setWord} word={word} />
+          <WordInput id="word" onChange={setWord} word={rawWord} />
         </Field>
         <Field
           description="Words or sentences describing context where the word is used. (optional)"
@@ -84,7 +82,7 @@ export const ExampleGeneration = (): JSX.Element => {
             {value?.length ? (
               <AiExampleList
                 list={value.join("")}
-                words={[currentWord, ...(variants ?? [])]}
+                words={[word, ...(variants ?? [])]}
               />
             ) : (
               <AiLoading />
