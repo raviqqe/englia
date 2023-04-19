@@ -11,8 +11,8 @@ export const highlightWords = (
   words: string[]
 ): HighlightToken[] => {
   const patterns = words.map((word) => ({
-    pattern: new RegExp(`^${word.replace(separator, "[ -]?")}$`, "i"),
     componentCount: word.split(separator).length,
+    pattern: new RegExp(`^${word.replace(separator, "[ -]?")}$`, "i"),
   }));
 
   const textWords = tokenize(text);
