@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AiBadge } from "../../AiBadge";
 import { LinkedText } from "../../LinkedText";
 import { Loading } from "../../Loading";
 import { DefinitionComplement } from "./DefinitionComplement";
@@ -9,7 +10,6 @@ import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { AiBadge } from "../../AiBadge";
 
 interface Props {
   word: string;
@@ -33,7 +33,7 @@ export const ExampleList = ({
   }, [on, word, definition]);
 
   return on ? (
-    <DefinitionComplement title="Examples" badge={<AiBadge />}>
+    <DefinitionComplement badge={<AiBadge />} title="Examples">
       {value ? (
         <ul className={styles.list}>
           {parseList(value.join("")).map((example, index) => (
