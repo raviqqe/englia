@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { AiBadge } from "../../AiBadge";
 import { LinkedText } from "../../LinkedText";
 import { Loading } from "../../Loading";
@@ -23,14 +23,12 @@ export const ExampleList = ({
   variants,
 }: Props): JSX.Element | null => {
   const { on } = useExample();
-  const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
+  const iterable = useMemo(
+    () =>
+      on ? internalApiClient.generateExamples(word, { definition }) : undefined,
+    [on, word, definition]
+  );
   const { value } = useAutomaticAsyncIterable(iterable);
-
-  useEffect(() => {
-    if (on) {
-      setIterable(internalApiClient.generateExamples(word, { definition }));
-    }
-  }, [on, word, definition]);
 
   return on ? (
     <DefinitionComplement badge={<AiBadge />} title="Examples">
