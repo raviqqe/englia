@@ -1,7 +1,8 @@
 import { join } from "path";
+import { Readable } from "stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { ByteStream, StreamCache } from "../stream-cache";
+import { type ByteStream, StreamCache } from "../stream-cache";
 
 export class FirebaseStorageStreamCache extends StreamCache {
   private readonly storage: Storage;
@@ -19,9 +20,10 @@ export class FirebaseStorageStreamCache extends StreamCache {
       return null;
     }
 
-    return file.requestStream({ uri: "." }).read();
+    return Readable.toWeb(file.createReadStream()) as ByteStream;
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async set(key: string, value: ByteStream): Promise<void> {
     this.getFile(key).createWriteStream().write(value);
   }
