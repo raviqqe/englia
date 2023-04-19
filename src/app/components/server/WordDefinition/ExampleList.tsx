@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { LinkedText } from "../../LinkedText";
-import { LoadingText } from "../../LoadingText";
+import { Loading } from "../../Loading";
+import { Complement } from "./Complement";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
@@ -30,15 +31,19 @@ export const ExampleList = ({
     }
   }, [on, word, definition]);
 
-  return !on ? null : value ? (
-    <ul className={styles.container}>
-      {parseList(value.join("")).map((example, index) => (
-        <li className={styles.item} key={index}>
-          <LinkedText words={[word, ...variants]}>{example}</LinkedText>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <LoadingText />
-  );
+  return on ? (
+    <Complement title="Examples">
+      {value ? (
+        <ul className={styles.list}>
+          {parseList(value.join("")).map((example, index) => (
+            <li className={styles.item} key={index}>
+              <LinkedText words={[word, ...variants]}>{example}</LinkedText>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Loading />
+      )}
+    </Complement>
+  ) : null;
 };
