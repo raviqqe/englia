@@ -32,7 +32,7 @@ export const ExampleList = ({
   }, [on, word, definition]);
 
   return !on ? null : value ? (
-    <Complement title="Quotations">
+    <Complement title="Examples">
       <ul className={styles.container}>
         {parseList(value.join("")).map((example, index) => (
           <li className={styles.item} key={index}>
