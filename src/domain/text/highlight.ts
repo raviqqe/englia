@@ -1,4 +1,4 @@
-import { Token, tokenize } from "./tokenization";
+import { type Token, tokenize } from "./tokenization";
 
 interface HighlightToken extends Token {
   highlighted: boolean;
