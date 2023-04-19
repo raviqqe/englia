@@ -1,24 +1,169 @@
 import { it, expect } from "vitest";
 import { highlightWords } from "./highlight";
 
+it("highlights no word", () => {
+  expect(highlightWords("foo", [])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "foo",
+    },
+  ]);
+});
+
 it("highlights a word", () => {
-  expect(highlightWords("infinity", [])).toMatchSnapshot();
+  expect(highlightWords("foo", ["foo"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo",
+    },
+  ]);
 });
 
-it("highlights a highlighted word", () => {
-  expect(highlightWords("foo", ["foo"])).toMatchSnapshot();
+it("highlights a capitalized word", () => {
+  expect(highlightWords("foo", ["FOO"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo",
+    },
+  ]);
 });
 
-it("highlights a highlighted capitalized word", () => {
-  expect(highlightWords("foo", ["FOO"])).toMatchSnapshot();
+it("highlights a capitalized word in text", () => {
+  expect(highlightWords("FOO", ["foo"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "FOO",
+    },
+  ]);
 });
 
-it("highlights a highlighted capitalized word in text", () => {
-  expect(highlightWords("FOO", ["foo"])).toMatchSnapshot();
+it("highlights a non-link", () => {
+  expect(highlightWords(",", [])).toEqual([
+    {
+      highlighted: false,
+      isWord: false,
+      value: ",",
+    },
+  ]);
 });
 
-it("highlights a hyphened phrase", () => {
-  expect(highlightWords("foo-bar", ["foo-bar"])).toMatchSnapshot();
+it("highlights a link and a non-link", () => {
+  expect(highlightWords("infinity,", [])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "infinity",
+    },
+    {
+      highlighted: false,
+      isWord: false,
+      value: ",",
+    },
+  ]);
+});
+
+it("does not highlight words", () => {
+  expect(highlightWords("infinity dictionary", [])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "infinity",
+    },
+    {
+      highlighted: false,
+      isWord: false,
+      value: " ",
+    },
+    {
+      highlighted: false,
+      isWord: true,
+      value: "dictionary",
+    },
+  ]);
+});
+
+it("highlights a phrase", () => {
+  expect(highlightWords("foo bar", ["foo bar"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo bar",
+    },
+  ]);
+});
+
+it("highlights a phrase in sentence", () => {
+  expect(highlightWords("apple foo bar pen", ["foo bar"])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "apple",
+    },
+    {
+      highlighted: false,
+      isWord: false,
+      value: " ",
+    },
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo bar",
+    },
+    {
+      highlighted: false,
+      isWord: false,
+      value: " ",
+    },
+    {
+      highlighted: false,
+      isWord: true,
+      value: "pen",
+    },
+  ]);
+});
+
+it("highlights two phrases", () => {
+  expect(highlightWords("foo bar baz blah", ["foo bar", "baz blah"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo bar",
+    },
+    {
+      highlighted: false,
+      isWord: false,
+      value: " ",
+    },
+    {
+      highlighted: true,
+      isWord: true,
+      value: "baz blah",
+    },
+  ]);
+});
+
+it("highlights a phrase with no space", () => {
+  expect(highlightWords("FooBar", ["foo bar"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "FooBar",
+    },
+  ]);
+});
+
+it("highlights a phrase with a dash", () => {
+  expect(highlightWords("foo-bar", ["foo bar"])).toEqual([
+    {
+      highlighted: true,
+      isWord: true,
+      value: "foo-bar",
+    },
+  ]);
 });
 
 it("highlights a hyphened phrase", () => {
@@ -41,40 +186,12 @@ it("highlights a spaced phrase", () => {
   ]);
 });
 
-it("highlights a non-link", () => {
-  expect(highlightWords(",", [])).toMatchSnapshot();
-});
-
-it("highlights a link and a non-link", () => {
-  expect(highlightWords("infinity,", [])).toMatchSnapshot();
-});
-
-it("highlights two words", () => {
-  expect(highlightWords("infinity dictionary", [])).toMatchSnapshot();
-});
-
-it("highlights a highlighted phrase", () => {
-  expect(highlightWords("foo bar", ["foo bar"])).toMatchSnapshot();
-});
-
-it("highlights a highlighted phrase in sentence", () => {
-  expect(highlightWords("apple foo bar pen", ["foo bar"])).toMatchSnapshot();
-});
-
-it("highlights two highlighted phrases", () => {
-  expect(
-    highlightWords("foo bar baz blah", ["foo bar", "baz blah"])
-  ).toMatchSnapshot();
-});
-
-it("highlights a highlighted phrase with no space", () => {
-  expect(highlightWords("FooBar", ["foo bar"])).toMatchSnapshot();
-});
-
-it("highlights a highlighted phrase with a dash", () => {
-  expect(highlightWords("foo-bar", ["foo bar"])).toMatchSnapshot();
-});
-
-it("highlights a variant not highlighted", () => {
-  expect(highlightWords("apples", ["apple"])).toMatchSnapshot();
+it("does not highlight a variant", () => {
+  expect(highlightWords("apples", ["apple"])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "apples",
+    },
+  ]);
 });
