@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
@@ -40,5 +41,6 @@ export default ({ children }: Props): JSX.Element => (
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
     <GoogleAnalytics />
+    <Analytics />
   </html>
 );
