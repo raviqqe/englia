@@ -93,10 +93,10 @@ export class OpenAiExampleGenerationService
 
     return normalizeText(`
       Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
-      Each example sentence must start at a new line.
-      Each example sentence must start immediately in each line and end with proper punctuation.
+      Each sentence must start at a new line.
+      Each sentence must start immediately in each line and end with proper punctuation.
       You should show only results with no prologue text.
-      If you cannot show any example sentences, you must output nothing.
+      If you cannot show any sentence, you must output nothing.
     `);
   }
 }
