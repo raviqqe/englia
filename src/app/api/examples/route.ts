@@ -1,5 +1,6 @@
 import { stream, stringsToBytes } from "@raviqqe/hidash";
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
+import { defaultRouteHeaders } from "@/app/utilities";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
   await httpRequestAuthorizer.authorize(headers.get("authorization"));
@@ -21,6 +22,7 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
           definition: definition ?? "",
         })
       )
-    )
+    ),
+    { headers: defaultRouteHeaders }
   );
 };

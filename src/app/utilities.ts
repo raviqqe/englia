@@ -78,3 +78,7 @@ export const buildDefinitionLinkTitle = (word: string): string =>
 
 export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;
+
+export const defaultRouteHeaders: HeadersInit = {
+  "cache-control": "max-age=1 s-maxage=1 stale-while-validate=${24 * 60 * 60}",
+};
