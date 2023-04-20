@@ -95,9 +95,7 @@ const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 export const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
     new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? ""),
-    new ExampleCache(
-      new FirebaseStorageStreamCache(firebaseApp, errorReporter, "examples")
-    )
+    new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
   );
 
 // Application

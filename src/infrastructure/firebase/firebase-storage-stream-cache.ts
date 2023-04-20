@@ -1,18 +1,13 @@
 import { join } from "path";
-import { Readable } from "stream";
+import { Readable, Writable } from "stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { type ErrorReporter } from "../error-reporter";
 import { type ByteStream, StreamCache } from "../stream-cache";
 
 export class FirebaseStorageStreamCache extends StreamCache {
   private readonly storage: Storage;
 
-  constructor(
-    app: App,
-    private readonly errorReporter: ErrorReporter,
-    private readonly directoryName: string
-  ) {
+  constructor(app: App, private readonly directoryName: string) {
     super();
 
     this.storage = getStorage(app);
@@ -28,15 +23,8 @@ export class FirebaseStorageStreamCache extends StreamCache {
     return Readable.toWeb(file.createReadStream()) as ByteStream;
   }
 
-  public set(key: string, value: ByteStream): void {
-    this.getFile(key)
-      .createWriteStream()
-      // eslint-disable-next-line @typescript-eslint/no-misused-promises
-      .write(value, async (error) => {
-        if (error) {
-          await this.errorReporter.report(error);
-        }
-      });
+  public async set(key: string, value: ByteStream): Promise<void> {
+    await value.pipeTo(Writable.toWeb(this.getFile(key).createWriteStream()));
   }
 
   private getFile(key: string) {
