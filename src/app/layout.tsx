@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
@@ -7,7 +8,6 @@ import { Axe } from "./Axe";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
-import { Analytics } from "@vercel/analytics/react";
 import "./global.scss";
 
 export const metadata: Metadata = {
