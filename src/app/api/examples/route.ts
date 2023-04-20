@@ -1,4 +1,4 @@
-import { stream, stringsToBytes } from "@raviqqe/hidash";
+import { toByteStream, toStream } from "@raviqqe/hidash/dist/stream";
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
@@ -14,8 +14,8 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
   }
 
   return new Response(
-    stringsToBytes(
-      stream(
+    toByteStream(
+      toStream(
         exampleGenerationService.generate(word, {
           context: context ?? "",
           definition: definition ?? "",

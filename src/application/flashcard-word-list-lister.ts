@@ -1,4 +1,4 @@
-import { filter } from "@raviqqe/hidash";
+import { filter } from "@raviqqe/hidash/dist/promise";
 import { compact } from "lodash-unified";
 import { type WordListLister } from "./word-list-lister";
 import { type WordList } from "@/domain";

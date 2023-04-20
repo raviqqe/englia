@@ -1,6 +1,6 @@
 "use client";
 
-import { toFlatArray } from "@raviqqe/hidash";
+import { toFlatArray } from "@raviqqe/hidash/dist/promise";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation";
 import {

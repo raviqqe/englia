@@ -1,6 +1,6 @@
 "use client";
 
-import { sleep } from "@raviqqe/hidash";
+import { sleep } from "@raviqqe/hidash/dist/promise";
 import { identity } from "lodash-unified";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";

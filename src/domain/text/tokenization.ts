@@ -1,4 +1,4 @@
-import { isAlphabetic } from "@raviqqe/hidash";
+import { isAlphabetic } from "@raviqqe/hidash/dist/string";
 import {
   choice,
   many,

@@ -1,4 +1,4 @@
-import { flatSlice, defer } from "@raviqqe/hidash";
+import { flatSlice, defer } from "@raviqqe/hidash/dist/promise";
 import { type SubscriptionChecker } from "./subscription-checker";
 import { type SavedWord } from "@/domain";
 import {

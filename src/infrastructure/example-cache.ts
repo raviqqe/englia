@@ -1,9 +1,9 @@
 import {
-  bytesToStrings,
-  iterable,
-  stream,
-  stringsToBytes,
-} from "@raviqqe/hidash";
+  toByteStream,
+  toIterable,
+  toStream,
+  toStringStream,
+} from "@raviqqe/hidash/dist/stream";
 import { type ExampleGenerationOptions } from "./example-generation-service";
 import { type StreamCache } from "./stream-cache";
 import { formatJson } from "@/domain/utilities/server";
@@ -16,12 +16,12 @@ export class ExampleCache {
     options: ExampleGenerationOptions,
     getValue: () => AsyncIterable<string>
   ): AsyncIterable<string> {
-    for await (const value of iterable(
-      bytesToStrings(
+    for await (const value of toIterable(
+      toStringStream(
         await this.streamCache.getOrSet(
           this.createKey(word, options),
           // eslint-disable-next-line @typescript-eslint/require-await
-          async () => stringsToBytes(stream(getValue()))
+          async () => toByteStream(toStream(getValue()))
         )
       )
     )) {
