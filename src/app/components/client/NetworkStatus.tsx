@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffectOnce } from "react-use";
 import { toast } from "@/app/utilities/client";
 
 const notify = () => {
@@ -10,7 +10,7 @@ const notify = () => {
 };
 
 export const NetworkStatus = (): null => {
-  useEffect(() => {
+  useEffectOnce(() => {
     window.addEventListener("offline", notify);
 
     return () => window.removeEventListener("offline", notify);
