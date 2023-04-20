@@ -87,7 +87,7 @@ export class OpenAiExampleGenerationService
     { definition, context }: ExampleGenerationOptions
   ): string {
     const withDefinition = definition
-      ? ` based on the definition of the word "${word}" that is "${definition}"`
+      ? ` based on the word's definition of "${definition}"`
       : "";
     const inContext = context ? ` in the context of "${context}"` : "";
 
