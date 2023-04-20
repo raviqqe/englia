@@ -70,6 +70,10 @@
     "ios": "https://apps.apple.com/ca/app/infinidict/id6446819780",
     "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
   },
+  "http": {
+    "cacheAge": 60,
+    "revalidationExpiry": 604800
+  },
   "wiktionary": {
     "deletedWords": ["dwell on"]
   },

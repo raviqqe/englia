@@ -78,3 +78,12 @@ export const buildDefinitionLinkTitle = (word: string): string =>
 
 export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;
+
+export const defaultRouteHeaders: Record<string, string> = {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  "cache-control": [
+    `max-age=${configuration.http.cacheAge}`,
+    `s-maxage=${configuration.http.cacheAge}`,
+    `stale-while-revalidate=${configuration.http.revalidationExpiry}`,
+  ].join(" "),
+};
