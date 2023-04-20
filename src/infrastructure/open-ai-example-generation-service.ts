@@ -87,15 +87,16 @@ export class OpenAiExampleGenerationService
     { definition, context }: ExampleGenerationOptions
   ): string {
     const withDefinition = definition
-      ? ` based on the definition of the word "${word}" that is "${definition}"`
+      ? ` based on the word's definition of "${definition}"`
       : "";
     const inContext = context ? ` in the context of "${context}"` : "";
 
     return normalizeText(`
       Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
-      The example sentences must be separated by newline characters (not escaped.)
-      Each example sentence must start immediately in each line and end with proper punctuation.
-      You should show only results but no prologue text.
+      Each sentence must start in a new line.
+      Each sentence must start immediately in each line and end with proper punctuation.
+      You should show only the sentences with no prologue text.
+      If you cannot show any sentence, you must output nothing.
     `);
   }
 }
