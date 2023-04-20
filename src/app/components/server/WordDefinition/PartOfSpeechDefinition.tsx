@@ -8,7 +8,7 @@ import { QuotationList } from "./QuotationList";
 import { QuotationSwitch } from "./QuotationSwitch";
 import { ExampleProvider } from "./hooks/example";
 import { QuotationProvider } from "./hooks/quotation";
-import type * as domain from "@/domain";
+import * as domain from "@/domain";
 
 const SwitchSpace = () => <>&nbsp;&nbsp;</>;
 
@@ -43,7 +43,7 @@ export const PartOfSpeechDefinition = ({
           )}
           {actionable &&
             !subDefinitions.length &&
-            !attributes.some(({ name }) => name === "obsolete") && (
+            domain.isDefinitionCommon(attributes) && (
               <>
                 <SwitchSpace />
                 <ExampleSwitch />
