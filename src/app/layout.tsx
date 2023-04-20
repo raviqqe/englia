@@ -7,6 +7,7 @@ import { Axe } from "./Axe";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
+import { Analytics } from "@vercel/analytics/react";
 import "./global.scss";
 
 export const metadata: Metadata = {
@@ -40,5 +41,6 @@ export default ({ children }: Props): JSX.Element => (
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
     <GoogleAnalytics />
+    <Analytics />
   </html>
 );
