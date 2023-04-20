@@ -79,13 +79,10 @@ export const buildDefinitionLinkTitle = (word: string): string =>
 export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;
 
-const age = 60;
-const expiry = 7 * 24 * 60 * 60;
-
 export const defaultRouteHeaders: Record<string, string> = {
   "cache-control": [
-    `max-age=${age}`,
-    `s-maxage=${age}`,
-    `stale-while-revalidate=${expiry}`,
+    `max-age=${configuration.http.cacheAge}`,
+    `s-maxage=${configuration.http.cacheAge}`,
+    `stale-while-revalidate=${configuration.http.revalidationExpiry}`,
   ].join(" "),
 };
