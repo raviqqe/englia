@@ -13,7 +13,7 @@ export abstract class StreamCache {
 
     const values = (await getValue()).tee();
 
-    this.set(key, values[1]);
+    void this.set(key, values[1]);
 
     return values[0];
   }
