@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash";
+import { sleep } from "@raviqqe/hidash/dist/promise";
 import { FirebaseError, type FirebaseApp } from "firebase/app";
 import {
   type Auth,
