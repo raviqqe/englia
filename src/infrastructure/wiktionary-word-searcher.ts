@@ -1,4 +1,4 @@
-import { capitalizeText } from "@raviqqe/hidash";
+import { capitalizeText } from "@raviqqe/hidash/string.js";
 import * as wiktionary from "./wiktionary";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { type WordSearcher } from "./word-searcher";

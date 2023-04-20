@@ -1,5 +1,5 @@
 import { type IncomingMessage } from "http";
-import { iterable } from "@raviqqe/hidash";
+import { toIterable } from "@raviqqe/hidash/stream.js";
 import {
   ChatCompletionRequestMessageRoleEnum,
   Configuration,
@@ -35,7 +35,7 @@ export class OpenAiExampleGenerationService
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    return iterable(
+    return toIterable(
       new ReadableStream({
         start: async (controller) => {
           const decoder = new TextDecoder();

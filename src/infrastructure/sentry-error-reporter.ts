@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash";
+import { sleep } from "@raviqqe/hidash/promise.js";
 import { type ErrorReporter } from "./error-reporter";
 import { isIdleCallbackAvailable } from "@/app/utilities";
 import configuration from "@/configuration.json";

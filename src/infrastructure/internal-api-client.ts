@@ -1,4 +1,4 @@
-import { bytesToStrings, iterable } from "@raviqqe/hidash";
+import { toStringStream, toIterable } from "@raviqqe/hidash/stream.js";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
@@ -60,7 +60,7 @@ export class InternalApiClient {
       throw new Error("Body is not defined");
     }
 
-    for await (const delta of iterable(bytesToStrings(response.body))) {
+    for await (const delta of toIterable(toStringStream(response.body))) {
       yield delta;
     }
   }
