@@ -13,5 +13,6 @@ export default ({ children }: Props): JSX.Element => (
       <Menu />
       {children}
     </ApplicationContainer>
+    <NetworkStatus />
   </SettingsProvider>
 );
