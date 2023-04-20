@@ -16,11 +16,14 @@ import {
   GotTextHttpClient,
   type TextHttpClient,
 } from "@/infrastructure";
+import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
+import { ExampleCache } from "@/infrastructure/example-cache";
 import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
 import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
+import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
@@ -90,7 +93,10 @@ export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 
 export const exampleGenerationService: ExampleGenerationService =
-  new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? "");
+  new CachedExampleGenerationService(
+    new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? ""),
+    new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
+  );
 
 // Application
 
