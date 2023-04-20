@@ -1,4 +1,4 @@
-import { Attribute } from "./attribute";
+import { type Attribute } from "./attribute";
 import { type Etymology } from "./etymology";
 
 export interface WordDefinition {

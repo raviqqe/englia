@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
+import { type Attribute } from "./attribute";
 import { isDefiinitionCommon } from "./word-definition";
-import { Attribute } from "./attribute";
 
 const cases: [Attribute[], boolean][] = [
   [[], true] as [Attribute[], boolean],
