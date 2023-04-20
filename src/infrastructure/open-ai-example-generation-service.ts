@@ -1,5 +1,5 @@
 import { type IncomingMessage } from "http";
-import { toIterable } from "@raviqqe/hidash/dist/stream";
+import { toIterable } from "@raviqqe/hidash/stream.js";
 import {
   ChatCompletionRequestMessageRoleEnum,
   Configuration,

@@ -1,4 +1,4 @@
-import { defer, filter } from "@raviqqe/hidash/dist/promise";
+import { defer, filter } from "@raviqqe/hidash/promise.js";
 import { sortBy } from "lodash-unified";
 import { type DataClearer } from "./data-clearer";
 import { type WordListRepository } from "./word-list-repository";

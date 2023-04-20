@@ -1,4 +1,4 @@
-import { toStringStream, toIterable } from "@raviqqe/hidash/dist/stream";
+import { toStringStream, toIterable } from "@raviqqe/hidash/stream.js";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,

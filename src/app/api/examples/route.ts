@@ -1,4 +1,4 @@
-import { toByteStream, toStream } from "@raviqqe/hidash/dist/stream";
+import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
 import { exampleGenerationService, httpRequestAuthorizer } from "@/main/server";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {

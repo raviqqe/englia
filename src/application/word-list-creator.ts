@@ -1,4 +1,4 @@
-import { defer } from "@raviqqe/hidash/dist/promise";
+import { defer } from "@raviqqe/hidash/promise.js";
 import { type SubscriptionChecker } from "./subscription-checker";
 import { sanitizeName } from "@/domain";
 import {
