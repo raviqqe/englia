@@ -7,7 +7,7 @@ export interface WordDefinition {
 
 const uncommonAttributeNames = ["obsolete", "rare", "sex"];
 
-export const isDefiinitionCommon = (attributes: Attribute[]): boolean =>
+export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   !attributes.some(({ name }) =>
     uncommonAttributeNames.some((attribute) => name.startsWith(attribute))
   );

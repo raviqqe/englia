@@ -43,7 +43,7 @@ export const PartOfSpeechDefinition = ({
           )}
           {actionable &&
             !subDefinitions.length &&
-            domain.isDefiinitionCommon(attributes) && (
+            domain.isDefinitionCommon(attributes) && (
               <>
                 <SwitchSpace />
                 <ExampleSwitch />
