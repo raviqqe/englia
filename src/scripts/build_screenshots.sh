@@ -23,9 +23,9 @@ for url in $(jq -r .urls[] screenshots.json); do
       scale=$(dimension scale)
 
       npx capture-website \
-        --width $width \
-        --height $height \
-        --scale-factor $([ $scale = null ] && echo 1 || echo $scale) \
+        --width $(expr $width / $scale) \
+        --height $(expr $height / $scale) \
+        --scale-factor $scale \
         --output $directory/$platform/${width}x$height/$(echo "$url" | tr / _).png \
         "https://$domain$url"
     done
