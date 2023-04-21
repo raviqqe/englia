@@ -1,5 +1,11 @@
 #!/bin/sh
 
-set -e
+set -ex
 
-echo Hello, world!
+cd $(dirname $0)/../../
+
+domain=$(jq -r .domain src/configuration.json)
+
+for url in $(jq -r .urls[] screenshots.json); do
+  npx capture-website "$url" --output assets/screenshots/$(echo "$url" | tr / _).png
+done

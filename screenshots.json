@@ -1,4 +1,11 @@
 {
+  "urls": [
+    "/marketing/word-search",
+    "/marketing/examples",
+    "/marketing/search-history",
+    "/marketing/word-lists",
+    "/marketing/flashcards"
+  ],
   "apple": {
     "sizes": [
       {
