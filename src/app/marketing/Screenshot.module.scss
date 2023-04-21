@@ -3,7 +3,6 @@
   height: 100%;
   border: none;
   border-radius: var(--largest-border-radius);
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
   box-shadow: var(--box-shadow);
+  box-sizing: border-box;
 }
