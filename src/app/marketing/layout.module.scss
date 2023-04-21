@@ -1,0 +1,10 @@
+@import "@/app/system.module";
+
+.container {
+  display: flex;
+  align-items: center;
+
+  @media (max-width: $phone-width) {
+    flex-direction: column;
+  }
+}
