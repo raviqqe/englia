@@ -6,6 +6,6 @@ export default (): JSX.Element => (
     <Headline>
       Never lose track of your past searches with automatic search history.
     </Headline>
-    <Screenshot path="/history" />
+    <Screenshot path="/history?fake=true" />
   </>
 );
