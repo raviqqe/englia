@@ -5,4 +5,5 @@
   border-radius: var(--largest-border-radius);
   box-shadow: var(--box-shadow);
   box-sizing: border-box;
+  pointer-events: none;
 }
