@@ -1,3 +1,5 @@
+@import "@/app/system.module";
+
 .container {
   display: grid;
   grid-template-rows: 1fr 2.5fr;
@@ -13,4 +15,8 @@
     70%,
     var(--accent-color)
   );
+
+  @media (max-width: $phone-width) {
+    padding: 2rem;
+  }
 }
