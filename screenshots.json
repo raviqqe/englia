@@ -11,17 +11,17 @@
       {
         "width": 1290,
         "height": 2796,
-        "scale": 2
+        "scale": 4
       },
       {
         "width": 1284,
-        "height": 2778,
-        "scale": 2
+        "height": 4778,
+        "scale": 4
       },
       {
-        "width": 2732,
-        "height": 2048,
-        "scale": 2
+        "width": 4732,
+        "height": 4048,
+        "scale": 4
       }
     ]
   },
