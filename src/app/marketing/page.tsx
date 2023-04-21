@@ -3,7 +3,7 @@ import styles from "./page.module.scss";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
-    <ul>
+    <ul className={styles.list}>
       <li>
         <Link href="/marketing/word-search">Word search</Link>
       </li>
