@@ -1,0 +1,51 @@
+{
+  "urls": [
+    "/marketing/word-search",
+    "/marketing/examples",
+    "/marketing/search-history",
+    "/marketing/word-lists",
+    "/marketing/flashcards"
+  ],
+  "apple": {
+    "sizes": [
+      {
+        "width": 1290,
+        "height": 2796,
+        "scale": 2
+      },
+      {
+        "width": 1284,
+        "height": 2778,
+        "scale": 2
+      },
+      {
+        "width": 2732,
+        "height": 2048,
+        "scale": 2
+      }
+    ]
+  },
+  "google": {
+    "sizes": [
+      {
+        "width": 2160,
+        "height": 3840,
+        "scale": 4
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "scale": 4
+      }
+    ]
+  },
+  "microsoft": {
+    "sizes": [
+      {
+        "width": 3840,
+        "height": 2160,
+        "scale": 4
+      }
+    ]
+  }
+}

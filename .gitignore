@@ -1,8 +1,10 @@
+*.bin
 *.tsbuildinfo
 .next
 .sentryclirc
 .vercel
 .vscode
+asset/screenshots
 build
 data/*
 node_modules
