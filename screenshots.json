@@ -2,8 +2,16 @@
   "apple": {
     "sizes": [
       {
-        "width": 300,
-        "height": 300
+        "width": 1290,
+        "height": 2796
+      },
+      {
+        "width": 1284,
+        "height": 2778
+      },
+      {
+        "width": 1290,
+        "height": 2796
       }
     ]
   },
@@ -12,14 +20,18 @@
       {
         "width": 2160,
         "height": 3840
+      },
+      {
+        "width": 3840,
+        "height": 2160
       }
     ]
   },
   "windows": {
     "sizes": [
       {
-        "width": 300,
-        "height": 300
+        "width": 3840,
+        "height": 2160
       }
     ]
   }
