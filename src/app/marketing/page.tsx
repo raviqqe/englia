@@ -5,13 +5,13 @@ export default (): JSX.Element => (
   <main className={styles.container}>
     <ul>
       <li>
-        <Link href="/marketing/word-search">Fast word search</Link>
+        <Link href="/marketing/word-search">Word search</Link>
       </li>
       <li>
-        <Link href="/marketing/examples">AI-generated examples</Link>
+        <Link href="/marketing/examples">Examples</Link>
       </li>
       <li>
-        <Link href="/marketing/search-history">search-history</Link>
+        <Link href="/marketing/search-history">Search history</Link>
       </li>
       <li>
         <Link href="/marketing/word-lists">Word lists</Link>
