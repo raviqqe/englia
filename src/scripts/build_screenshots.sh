@@ -23,7 +23,7 @@ for url in $(jq -r .urls[] screenshots.json); do
       scale=$(dimension scale)
 
       npx capture-website \
-        --delay 2 \
+        --delay 5 \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
