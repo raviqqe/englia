@@ -897,6 +897,8 @@ exports[`parses a page of conjunction 1`] = `
 }
 `;
 
+exports[`parses a page of destabilise 1`] = `null`;
+
 exports[`parses a page of difference 1`] = `
 {
   "etymologies": [
