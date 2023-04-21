@@ -4,6 +4,7 @@
 .sentryclirc
 .vercel
 .vscode
+assets/screenshots
 build
 data/*
 node_modules
