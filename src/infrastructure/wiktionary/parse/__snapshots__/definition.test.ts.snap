@@ -897,7 +897,93 @@ exports[`parses a page of conjunction 1`] = `
 }
 `;
 
-exports[`parses a page of destabilise 1`] = `null`;
+exports[`parses a page of destabilise 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "destabilises",
+                },
+              ],
+            },
+            {
+              "name": "present participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "destabilising",
+                },
+              ],
+            },
+            {
+              "name": "simple past and past participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "destabilised",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+              ],
+              "description": "To make something unstable.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2023 January 25, “Network News: New stone shores up landslip at Carstairs”, in RAIL, number 975, page 14",
+                  "quotation": "The route had been closed on December 30 2022, after heavy rain destabilised the foundations beneath more than 40 metres of the railway.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+              ],
+              "description": "To undermine a government, especially by means of subversion or terrorism.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+              ],
+              "description": "To become unstable.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/diːˈsteɪbɪlaɪz/",
+      "word": "destabilise",
+    },
+  ],
+}
+`;
 
 exports[`parses a page of difference 1`] = `
 {
