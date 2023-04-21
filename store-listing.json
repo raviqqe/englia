@@ -1,11 +1,26 @@
 {
   "apple": {
-    "sizes": []
+    "sizes": [
+      {
+        "width": 300,
+        "height": 300
+      }
+    ]
   },
   "googlePlay": {
-    "sizes": []
+    "sizes": [
+      {
+        "width": 300,
+        "height": 300
+      }
+    ]
   },
   "windows": {
-    "sizes": []
+    "sizes": [
+      {
+        "width": 300,
+        "height": 300
+      }
+    ]
   }
 }
