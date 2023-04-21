@@ -15,7 +15,7 @@ for url in $(jq -r .urls[] screenshots.json); do
       index=$((index - 1))
 
       dimension() {
-        jq -r .$platform.sizes[$index].$1 screenshots.json
+        jq .$platform.sizes[$index].$1 screenshots.json
       }
 
       width=$(dimension width)
