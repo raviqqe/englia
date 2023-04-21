@@ -6,5 +6,5 @@ interface Props {
 }
 
 export default ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+  <main className={styles.container}>{children}</main>
 );
