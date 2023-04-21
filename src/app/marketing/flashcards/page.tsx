@@ -3,7 +3,7 @@ import { Screenshot } from "../Screenshot";
 
 export default (): JSX.Element => (
   <>
-    <Headline>Hello, world!</Headline>
-    <Screenshot path="/definition/infinity" />
+    <Headline>Master new words with our interactive flashcards!</Headline>
+    <Screenshot path="/flashcard/-/word/perish" />
   </>
 );
