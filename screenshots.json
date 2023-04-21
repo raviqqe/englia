@@ -22,7 +22,7 @@
       }
     ]
   },
-  "googlePlay": {
+  "google": {
     "sizes": [
       {
         "width": 2160,
@@ -34,7 +34,7 @@
       }
     ]
   },
-  "windows": {
+  "microsoft": {
     "sizes": [
       {
         "width": 3840,
