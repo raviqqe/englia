@@ -3,11 +3,11 @@
 import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
-import configuration from "@/configuration.json";
 import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
-import { emptyName } from "@/app/utilities";
-import { wordListFinder } from "@/main/client";
 import { useFake } from "@/app/hooks";
+import { emptyName } from "@/app/utilities";
+import configuration from "@/configuration.json";
+import { wordListFinder } from "@/main/client";
 
 const fakeList = {
   id: "",
