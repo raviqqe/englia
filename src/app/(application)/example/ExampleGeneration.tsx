@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
@@ -18,7 +19,6 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { useSearchParams } from "next/navigation";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
