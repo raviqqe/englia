@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import Link from "next/link";
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { useAsync } from "react-use";
 import styles from "./WordListLink.module.scss";
 import { LoadingText } from "@/app/components";
@@ -16,31 +16,34 @@ interface Props {
   href: string;
 }
 
-export const WordListLink = ({ className, list, href }: Props): JSX.Element => {
-  const iterable = useMemo(
-    () => wordListRepository.listWords(list.id),
-    [list.id]
-  );
-  const { value: words, next } = useFlatAsyncIterable(iterable);
+export const WordListLink = memo(
+  ({ className, list, href }: Props): JSX.Element => {
+    const iterable = useMemo(
+      () => wordListRepository.listWords(list.id),
+      [list.id]
+    );
+    const { value: words, next } = useFlatAsyncIterable(iterable);
 
-  useAsync(async () => {
-    if (!words) {
-      await next();
-    }
-  }, [words]);
+    useAsync(async () => {
+      if (!words) {
+        await next();
+      }
+    }, [words]);
 
-  return (
-    <Link className={classNames(styles.container, className)} href={href}>
-      <h2 className={styles.title}>{list.name}</h2>
-      <div className={styles.words}>
-        {!words ? (
-          <LoadingText />
-        ) : words.length ? (
-          words.join(", ")
-        ) : (
-          "No word is in this list."
-        )}
-      </div>
-    </Link>
-  );
-};
+    return (
+      <Link className={classNames(styles.container, className)} href={href}>
+        <h2 className={styles.title}>{list.name}</h2>
+        <div className={styles.words}>
+          {!words ? (
+            <LoadingText />
+          ) : words.length ? (
+            words.join(", ")
+          ) : (
+            "No word is in this list."
+          )}
+        </div>
+      </Link>
+    );
+  }
+);
+WordListLink.displayName = "WordListLink";
