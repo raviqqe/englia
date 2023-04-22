@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
@@ -13,20 +14,22 @@ interface Props {
   children: string;
 }
 
-export const WordLink = ({ highlighted, children }: Props): JSX.Element =>
-  highlighted ? (
-    <i>
-      <b>{children}</b>
-    </i>
-  ) : ignoredWords.has(children.toLowerCase()) ? (
-    // eslint-disable-next-line react/jsx-no-useless-fragment
-    <>{children}</>
-  ) : (
-    <Link
-      className={styles.link}
-      href={buildDefinitionUrl(children)}
-      title={buildDefinitionLinkTitle(children)}
-    >
-      {children}
-    </Link>
-  );
+export const WordLink = memo(
+  ({ highlighted, children }: Props): JSX.Element =>
+    highlighted ? (
+      <i>
+        <b>{children}</b>
+      </i>
+    ) : ignoredWords.has(children.toLowerCase()) ? (
+      // eslint-disable-next-line react/jsx-no-useless-fragment
+      <>{children}</>
+    ) : (
+      <Link
+        className={styles.link}
+        href={buildDefinitionUrl(children)}
+        title={buildDefinitionLinkTitle(children)}
+      >
+        {children}
+      </Link>
+    )
+);
