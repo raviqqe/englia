@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { useAsyncRetry } from "react-use";
 import { AddIcon, WordPillButton } from "@/app/components";
 import { wordListRepository } from "@/main/client";
@@ -9,7 +10,7 @@ interface Props {
   listId: string;
 }
 
-export const WordPill = ({ word, listId }: Props): JSX.Element => {
+export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
   const { value: added, retry } = useAsyncRetry(() =>
     wordListRepository.containsWord(listId, word)
   );
@@ -25,4 +26,4 @@ export const WordPill = ({ word, listId }: Props): JSX.Element => {
       word={word}
     />
   );
-};
+});
