@@ -44,13 +44,14 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const router = useRouter();
 
   const fake = useFake();
-  const name = fake ? configuration.fake.listName : list.name;
   const words = fake ? configuration.fake.words : value;
 
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{name}</h2>
+        <h2 className={styles.title}>
+          {fake ? configuration.fake.listName : list.name}
+        </h2>
         {deletingWords ? (
           <Button onClick={() => setDeletingWords(false)}>Done</Button>
         ) : (
