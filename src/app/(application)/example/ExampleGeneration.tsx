@@ -87,7 +87,7 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {iterable && (
+      {(iterable || fake) && (
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
