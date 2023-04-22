@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import styles from "./Screenshot.module.scss";
+import { useMeasure } from "react-use";
 
 interface Props {
   path: string;
@@ -9,19 +10,17 @@ interface Props {
 
 export const Screenshot = ({ path }: Props): JSX.Element => {
   const parameters = useSearchParams();
+  const [ref, { width, height }] = useMeasure<HTMLDivElement>();
   const scale = Number(parameters?.get("scale")) || 1;
-  const dimension = `${100 / scale}%`;
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={ref}>
       <iframe
         className={styles.frame}
         src={path}
-        style={{
-          height: dimension,
-          transform: `scale(${scale})`,
-          width: dimension,
-        }}
+        width={width * scale}
+        height={height * scale}
+        style={{ transform: `scale(${1 / scale})` }}
         title="Screenshot"
       />
     </div>
