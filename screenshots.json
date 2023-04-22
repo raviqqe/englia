@@ -11,16 +11,19 @@
       {
         "width": 1290,
         "height": 2796,
+        "deviceWidth": 414,
         "scale": 4
       },
       {
         "width": 1284,
         "height": 4778,
+        "deviceWidth": 414,
         "scale": 4
       },
       {
         "width": 4732,
         "height": 4048,
+        "deviceWidth": 414,
         "scale": 4
       }
     ]
@@ -30,11 +33,13 @@
       {
         "width": 2160,
         "height": 3840,
+        "deviceWidth": 414,
         "scale": 4
       },
       {
         "width": 3840,
         "height": 2160,
+        "deviceWidth": 1280,
         "scale": 4
       }
     ]
