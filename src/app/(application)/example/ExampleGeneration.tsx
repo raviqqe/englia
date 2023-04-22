@@ -39,6 +39,7 @@ export const ExampleGeneration = (): JSX.Element => {
 
   const parameters = useSearchParams();
 
+  // Primarily for store listing screenshots
   useEffect(() => {
     const context = parameters?.get("context");
 
