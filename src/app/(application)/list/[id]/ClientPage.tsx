@@ -3,19 +3,25 @@
 import { useAsyncRetry } from "react-use";
 import { WordList } from "../WordList";
 import styles from "./page.module.scss";
+import configuration from "@/configuration.json";
 import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
 import { emptyName } from "@/app/utilities";
 import { wordListFinder } from "@/main/client";
+import { useFake } from "@/app/hooks";
 
 interface Props {
   params: { id: string };
 }
 
 export const Page = ({ params: { id } }: Props): JSX.Element => {
-  const { value: list, retry } = useAsyncRetry(
+  const { value, retry } = useAsyncRetry(
     async () => wordListFinder.find(id),
     []
   );
+  const fake = useFake();
+  const list = fake
+    ? { id: "", name: configuration.fake.listName, time: new Date() }
+    : value;
 
   return (
     <main className={styles.container}>

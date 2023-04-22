@@ -49,9 +49,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>
-          {fake ? configuration.fake.listName : list.name}
-        </h2>
+        <h2 className={styles.title}>{list.name}</h2>
         {deletingWords ? (
           <Button onClick={() => setDeletingWords(false)}>Done</Button>
         ) : (
