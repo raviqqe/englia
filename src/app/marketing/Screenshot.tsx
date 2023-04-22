@@ -1,8 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import styles from "./Screenshot.module.scss";
 import { useMeasure } from "react-use";
+import styles from "./Screenshot.module.scss";
 
 interface Props {
   path: string;
@@ -17,11 +17,11 @@ export const Screenshot = ({ path }: Props): JSX.Element => {
     <div className={styles.container} ref={ref}>
       <iframe
         className={styles.frame}
-        src={path}
-        width={width * scale}
         height={height * scale}
+        src={path}
         style={{ transform: `scale(${1 / scale})` }}
         title="Screenshot"
+        width={width * scale}
       />
     </div>
   );
