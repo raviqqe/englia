@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
@@ -18,6 +18,7 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { useSearchParams } from "next/navigation";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -30,6 +31,28 @@ export const ExampleGeneration = (): JSX.Element => {
   );
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
+  const submit = useCallback(
+    (word: string, context: string) =>
+      setIterable(internalApiClient.generateExamples(word, { context })),
+    [setIterable]
+  );
+
+  const searchParameters = useSearchParams();
+
+  useEffect(() => {
+    const context = searchParameters?.get("context");
+
+    if (context) {
+      setContext(context);
+    }
+
+    const word = searchParameters?.get("word");
+
+    if (word) {
+      setWord(word);
+      submit(word, context ?? "");
+    }
+  }, [searchParameters]);
 
   return loading.signedIn ? (
     <Loading />
@@ -53,9 +76,7 @@ export const ExampleGeneration = (): JSX.Element => {
           </>
         }
         className={styles.form}
-        onSubmit={() =>
-          setIterable(internalApiClient.generateExamples(word, { context }))
-        }
+        onSubmit={() => submit(word, context)}
       >
         <Field
           description="A word or phrase to use in examples"
