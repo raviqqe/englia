@@ -5,5 +5,7 @@ interface Props {
 }
 
 export const Screenshot = ({ path }: Props): JSX.Element => (
-  <iframe className={styles.container} src={path} title="Screenshot" />
+  <div className={styles.container}>
+    <iframe className={styles.frame} src={path} title="Screenshot" />
+  </div>
 );
