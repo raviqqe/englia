@@ -24,7 +24,6 @@ for platform in google apple microsoft; do
 
       npx capture-website \
         --delay 5 \
-        --emulate-device "Pixel 5" \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
