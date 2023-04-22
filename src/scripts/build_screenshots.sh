@@ -11,9 +11,9 @@ rm -rf $directory
 
 for platform in google apple microsoft; do
   for index in $(seq $(jq ".$platform.sizes | length" screenshots.json)); do
-    for url in $(jq -r .urls[] screenshots.json); do
-      index=$((index - 1))
+    index=$((index - 1))
 
+    for url in $(jq -r .urls[] screenshots.json); do
       dimension() {
         jq .$platform.sizes[$index].$1 screenshots.json
       }
