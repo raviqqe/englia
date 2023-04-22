@@ -20,15 +20,16 @@ for platform in google apple microsoft; do
 
       width=$(dimension width)
       height=$(dimension height)
+      device_width=$(dimension device.width)
       scale=$(dimension scale)
 
       npx capture-website \
-        --delay 5 \
+        --delay 2 \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
         --output $directory/$platform/${width}x$height/$(basename "$url").png \
-        "https://$domain$url"
+        "https://$domain$url?width=$device_width"
     done
   done
 done

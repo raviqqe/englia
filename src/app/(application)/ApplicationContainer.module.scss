@@ -24,6 +24,10 @@
   @media (max-width: $tablet-width) {
     flex-direction: column;
 
+    &.fake {
+      flex-direction: column-reverse;
+    }
+
     @media (pointer: coarse) {
       flex-direction: column-reverse;
     }
