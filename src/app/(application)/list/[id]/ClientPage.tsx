@@ -9,6 +9,12 @@ import { emptyName } from "@/app/utilities";
 import { wordListFinder } from "@/main/client";
 import { useFake } from "@/app/hooks";
 
+const fakeList = {
+  id: "",
+  name: configuration.fake.listName,
+  time: new Date(),
+};
+
 interface Props {
   params: { id: string };
 }
@@ -19,9 +25,7 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
     []
   );
   const fake = useFake();
-  const list = fake
-    ? { id: "", name: configuration.fake.listName, time: new Date() }
-    : value;
+  const list = fake ? fakeList : value;
 
   return (
     <main className={styles.container}>
