@@ -24,7 +24,7 @@ for platform in google apple microsoft; do
       scale=$(dimension scale)
 
       npx capture-website \
-        --delay 5 \
+        --delay 2 \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
