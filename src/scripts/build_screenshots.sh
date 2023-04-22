@@ -9,9 +9,9 @@ directory=asset/screenshots
 
 rm -rf $directory
 
-for url in $(jq -r .urls[] screenshots.json); do
-  for platform in google apple microsoft; do
-    for index in $(seq $(jq ".$platform.sizes | length" screenshots.json)); do
+for platform in google apple microsoft; do
+  for index in $(seq $(jq ".$platform.sizes | length" screenshots.json)); do
+    for url in $(jq -r .urls[] screenshots.json); do
       index=$((index - 1))
 
       dimension() {
