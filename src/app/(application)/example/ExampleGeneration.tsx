@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
@@ -19,6 +18,7 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import { useFake } from "@/app/hooks/fake";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
@@ -37,23 +37,20 @@ export const ExampleGeneration = (): JSX.Element => {
     [setIterable]
   );
 
-  const parameters = useSearchParams();
+  const fake = useFake();
 
-  // Primarily for store listing screenshots
   useEffect(() => {
-    const context = parameters?.get("context");
-
-    if (context) {
-      setContext(context);
+    if (!fake) {
+      return;
     }
 
-    const word = parameters?.get("word");
+    const word = "bureaucratic";
+    const context = "politics";
 
-    if (word) {
-      setWord(word);
-      submit(word, context ?? "");
-    }
-  }, [parameters, submit]);
+    setWord(word);
+    setContext(context);
+    submit(word, context);
+  }, [fake, submit]);
 
   return loading.signedIn ? (
     <Loading />
