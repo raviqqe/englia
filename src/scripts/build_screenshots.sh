@@ -27,7 +27,7 @@ for url in $(jq -r .urls[] screenshots.json); do
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
-        --output $directory/$platform/${width}x$height/$(echo "$url" | tr / _).png \
+        --output $directory/$platform/${width}x$height/$(basename "$url").png \
         "https://$domain$url"
     done
   done
