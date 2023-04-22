@@ -37,22 +37,22 @@ export const ExampleGeneration = (): JSX.Element => {
     [setIterable]
   );
 
-  const searchParameters = useSearchParams();
+  const parameters = useSearchParams();
 
   useEffect(() => {
-    const context = searchParameters?.get("context");
+    const context = parameters?.get("context");
 
     if (context) {
       setContext(context);
     }
 
-    const word = searchParameters?.get("word");
+    const word = parameters?.get("word");
 
     if (word) {
       setWord(word);
       submit(word, context ?? "");
     }
-  }, [searchParameters]);
+  }, [parameters, submit]);
 
   return loading.signedIn ? (
     <Loading />
