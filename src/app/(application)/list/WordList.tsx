@@ -19,9 +19,9 @@ import {
   WordPillButton,
 } from "@/app/components";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
+import configuration from "@/configuration.json";
 import type * as domain from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
-import configuration from "@/configuration.json";
 
 interface Props {
   list: domain.WordList;

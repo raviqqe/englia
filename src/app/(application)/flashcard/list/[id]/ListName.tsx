@@ -1,7 +1,7 @@
 "use client";
 
-import { useFake } from "@/app/hooks";
 import { useWordList } from "./hooks/word-list";
+import { useFake } from "@/app/hooks";
 import { emptyName } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
