@@ -16,9 +16,9 @@ import {
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
+import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import configuration from "@/configuration.json";
 
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
