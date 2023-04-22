@@ -15,8 +15,7 @@ import {
   TextInput,
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
-import { useFake } from "@/app/hooks/fake";
+import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
