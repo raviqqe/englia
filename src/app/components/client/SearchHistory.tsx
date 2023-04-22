@@ -26,8 +26,8 @@ const getTimes = (): { name: string; time: Date }[] => [
 const restTimeName = "Even before...";
 
 const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
-  word,
   time: new Date(),
+  word,
 }));
 
 interface Props {
@@ -40,7 +40,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     () => searchHistoryLister.list(),
     []
   );
-  let { value: words, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { value, done, next, loading } = useFlatAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
@@ -50,7 +50,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   const times = getTimes();
 
   const fake = useFake();
-  words = fake ? fakeWords : words;
+  const words = fake ? fakeWords : value;
 
   return !words ? (
     <Loading ref={ref} />

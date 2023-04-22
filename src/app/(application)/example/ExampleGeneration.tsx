@@ -33,7 +33,7 @@ export const ExampleGeneration = (): JSX.Element => {
   const submit = useCallback(
     (word: string, context: string) =>
       setIterable(internalApiClient.generateExamples(word, { context })),
-    [setIterable]
+    []
   );
 
   const fake = useFake();
