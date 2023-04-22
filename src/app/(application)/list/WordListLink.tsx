@@ -46,3 +46,4 @@ export const WordListLink = memo(
     );
   }
 );
+WordListLink.displayName = "WordListLink";

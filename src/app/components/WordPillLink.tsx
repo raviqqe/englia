@@ -22,3 +22,4 @@ export const WordPillLink = memo(
     </li>
   )
 );
+WordPillLink.displayName = "WordPillLink";

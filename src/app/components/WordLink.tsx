@@ -33,3 +33,4 @@ export const WordLink = memo(
       </Link>
     )
 );
+WordLink.displayName = "WordLink";

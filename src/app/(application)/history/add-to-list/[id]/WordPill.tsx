@@ -27,3 +27,4 @@ export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
     />
   );
 });
+WordPill.displayName = "WordPill";
