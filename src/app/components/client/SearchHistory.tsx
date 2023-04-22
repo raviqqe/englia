@@ -10,7 +10,7 @@ import { Message } from "../Message";
 import { WordGroup } from "../WordGroup";
 import { WordPillLink } from "../WordPillLink";
 import styles from "./SearchHistory.module.scss";
-import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
+import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
@@ -25,6 +25,11 @@ const getTimes = (): { name: string; time: Date }[] => [
 ];
 const restTimeName = "Even before...";
 
+const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
+  time: new Date(),
+  word,
+}));
+
 interface Props {
   renderWord?: (word: string) => ReactNode;
 }
@@ -35,7 +40,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     () => searchHistoryLister.list(),
     []
   );
-  const { value: words, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { value, done, next, loading } = useFlatAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
@@ -43,6 +48,9 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     onLoadMore: next,
   });
   const times = getTimes();
+
+  const fake = useFake();
+  const words = fake ? fakeWords : value;
 
   return !words ? (
     <Loading ref={ref} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
@@ -15,11 +15,13 @@ import {
   TextInput,
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
+import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
+import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
 export const ExampleGeneration = (): JSX.Element => {
+  const fake = useFake();
   const { signedIn, loading } = useSettings();
   const [rawWord, setWord] = useState("");
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
@@ -30,10 +32,20 @@ export const ExampleGeneration = (): JSX.Element => {
   );
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
+  const text = fake
+    ? configuration.fake.example.examples.join("\n")
+    : value?.join("") ?? "";
+
+  useEffect(() => {
+    if (fake) {
+      setWord(configuration.fake.example.word);
+      setContext(configuration.fake.example.context);
+    }
+  }, [fake]);
 
   return loading.signedIn ? (
     <Loading />
-  ) : signedIn ? (
+  ) : signedIn || fake ? (
     <div className={styles.container}>
       <Form
         buttons={
@@ -79,11 +91,8 @@ export const ExampleGeneration = (): JSX.Element => {
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
-            {value?.length ? (
-              <AiExampleList
-                list={value.join("")}
-                words={[word, ...(variants ?? [])]}
-              />
+            {text ? (
+              <AiExampleList list={text} words={[word, ...(variants ?? [])]} />
             ) : (
               <AiLoading />
             )}

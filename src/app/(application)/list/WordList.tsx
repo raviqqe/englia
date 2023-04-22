@@ -18,7 +18,8 @@ import {
   WordPillSet,
   WordPillButton,
 } from "@/app/components";
-import { useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
+import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
+import configuration from "@/configuration.json";
 import type * as domain from "@/domain";
 import { wordListRepository, wordListUpdater } from "@/main/client";
 
@@ -32,7 +33,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     () => wordListRepository.listWords(list.id),
     [list.id]
   );
-  const { value: words, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { value, done, next, loading } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,
@@ -41,6 +42,9 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [deletingWords, setDeletingWords] = useState(false);
   const router = useRouter();
+
+  const fake = useFake();
+  const words = fake ? configuration.fake.words : value;
 
   return (
     <div className={styles.container}>
