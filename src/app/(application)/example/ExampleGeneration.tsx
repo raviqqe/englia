@@ -16,9 +16,9 @@ import {
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
+import { useFake } from "@/app/hooks/fake";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
-import { useFake } from "@/app/hooks";
 
 export const ExampleGeneration = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
