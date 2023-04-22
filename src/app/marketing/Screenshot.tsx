@@ -11,7 +11,7 @@ interface Props {
 export const Screenshot = ({ path }: Props): JSX.Element => {
   const parameters = useSearchParams();
   const [ref, { width, height }] = useMeasure<HTMLDivElement>();
-  const scale = Number(parameters?.get("scale")) || 1;
+  const scale = (Number(parameters?.get("width")) || width) / width;
 
   return (
     <div className={styles.container} ref={ref}>
