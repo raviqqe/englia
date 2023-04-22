@@ -51,13 +51,18 @@ const usePreprocessedAsyncIterable = <T, S>(
     // This probably prevents a loading flag from being set back to false in a synchronous way.
     await sleep(0);
 
+    console.log("FETCH", done);
     const result = await iterable[Symbol.asyncIterator]().next();
+    console.log("BEFORE", result);
 
+    console.log("SET ARRAY");
     setArray((array) => [
       ...(array ?? []),
       ...(result.done ? [] : preprocess(result.value)),
     ]);
+    console.log("SET DONE");
     setDone(result.done ?? false);
+    console.log("AFTER", result);
 
     setLoading(false);
   }, [iterable, preprocess, loading, done]);
