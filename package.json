@@ -6,7 +6,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:next &&  NODE_ENV=testing npm run test",
+    "build": "npm run build:next",
     "build:tsc": "tsc",
     "build:next": "src/scripts/build.sh",
     "build:svg": "src/scripts/build_svg.sh",

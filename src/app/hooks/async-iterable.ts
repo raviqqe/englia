@@ -41,6 +41,7 @@ const usePreprocessedAsyncIterable = <T, S>(
   }, [iterable]);
 
   const next = useCallback(async () => {
+    console.log("NEXT CALL", { iterable, loading, done });
     if (!iterable || loading || done) {
       return;
     }
@@ -49,7 +50,7 @@ const usePreprocessedAsyncIterable = <T, S>(
 
     // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
     // This probably prevents a loading flag from being set back to false in a synchronous way.
-    await sleep(0);
+    await sleep(1);
 
     console.log("FETCH", done);
     const result = await iterable[Symbol.asyncIterator]().next();
