@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 
 interface Props {
-  searchParams: { scale?: string };
+  searchParams?: { scale?: string };
   children: ReactNode;
 }
 
