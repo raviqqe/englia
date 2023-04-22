@@ -53,7 +53,7 @@ export const ExampleGeneration = (): JSX.Element => {
 
   return loading.signedIn ? (
     <Loading />
-  ) : signedIn && !fake ? (
+  ) : signedIn || fake ? (
     <div className={styles.container}>
       <Form
         buttons={
