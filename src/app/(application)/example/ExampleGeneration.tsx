@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 import styles from "./ExampleGeneration.module.scss";
 import {
@@ -18,8 +18,10 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
+import configuration from "@/configuration.json";
 
 export const ExampleGeneration = (): JSX.Element => {
+  const fake = useFake();
   const { signedIn, loading } = useSettings();
   const [rawWord, setWord] = useState("");
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
@@ -30,26 +32,16 @@ export const ExampleGeneration = (): JSX.Element => {
   );
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
-  const submit = useCallback(
-    (word: string, context: string) =>
-      setIterable(internalApiClient.generateExamples(word, { context })),
-    []
-  );
-
-  const fake = useFake();
+  const text = fake
+    ? configuration.fake.example.examples.join("\n")
+    : value?.join("") ?? "";
 
   useEffect(() => {
-    if (!fake) {
-      return;
+    if (fake) {
+      setWord(configuration.fake.example.word);
+      setContext(configuration.fake.example.context);
     }
-
-    const word = "bureaucratic";
-    const context = "politics";
-
-    setWord(word);
-    setContext(context);
-    submit(word, context);
-  }, [fake, submit]);
+  }, [fake]);
 
   return loading.signedIn ? (
     <Loading />
@@ -73,7 +65,9 @@ export const ExampleGeneration = (): JSX.Element => {
           </>
         }
         className={styles.form}
-        onSubmit={() => submit(word, context)}
+        onSubmit={() =>
+          setIterable(internalApiClient.generateExamples(word, { context }))
+        }
       >
         <Field
           description="A word or phrase to use in examples"
@@ -97,11 +91,8 @@ export const ExampleGeneration = (): JSX.Element => {
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
-            {value?.length ? (
-              <AiExampleList
-                list={value.join("")}
-                words={[word, ...(variants ?? [])]}
-              />
+            {text ? (
+              <AiExampleList list={text} words={[word, ...(variants ?? [])]} />
             ) : (
               <AiLoading />
             )}
