@@ -9,6 +9,7 @@ import {
   Loading,
   NoWordListMessage,
   Title,
+  WordListList,
 } from "@/app/components";
 import { WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable } from "@/app/hooks";
@@ -34,13 +35,15 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
         <CloseIconButton onClick={onClose} />
       </div>
       <div className={styles.lists}>
-        {(lists ?? []).map((list) => (
-          <WordListLink
-            href={`/history/add-to-list/${list.id}`}
-            key={list.id}
-            list={list}
-          />
-        ))}
+        <WordListList>
+          {(lists ?? []).map((list) => (
+            <WordListLink
+              href={`/history/add-to-list/${list.id}`}
+              key={list.id}
+              list={list}
+            />
+          ))}
+        </WordListList>
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>
