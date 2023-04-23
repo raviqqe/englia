@@ -1,7 +1,7 @@
 .container {
   position: relative;
-  min-width: min-content;
-  max-width: max-content;
+  width: fit-content;
+  height: fit-content;
 }
 
 .children {
