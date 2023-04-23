@@ -1,22 +1,6 @@
-import { WordLink } from "./WordLink";
-import { highlightWords } from "@/domain";
-
 interface Props {
   words?: string[];
   children: string;
 }
 
-export const LinkedText = ({ words = [], children }: Props): JSX.Element => (
-  <>
-    {highlightWords(children, words).map(
-      ({ value, isWord, highlighted }, index) =>
-        isWord ? (
-          <WordLink highlighted={highlighted} key={index}>
-            {value}
-          </WordLink>
-        ) : (
-          value
-        )
-    )}
-  </>
-);
+export const LinkedText = ({ children }: Props): JSX.Element => <>{children}</>;
