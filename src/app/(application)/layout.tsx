@@ -1,5 +1,4 @@
 import { type ReactNode } from "react";
-import { Menu } from "./Menu";
 import { ApplicationContainer } from "./ApplicationContainer";
 
 interface Props {
@@ -7,8 +6,5 @@ interface Props {
 }
 
 export default ({ children }: Props): JSX.Element => (
-  <ApplicationContainer>
-    <Menu />
-    {children}
-  </ApplicationContainer>
+  <ApplicationContainer>{children}</ApplicationContainer>
 );
