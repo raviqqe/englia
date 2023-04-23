@@ -1,17 +1,19 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useMeasure } from "react-use";
 import styles from "./Screenshot.module.scss";
 
 interface Props {
   path: string;
+  width?: number;
 }
 
-export const Screenshot = ({ path }: Props): JSX.Element => {
-  const parameters = useSearchParams();
+export const Screenshot = ({
+  path,
+  width: defaultWidth,
+}: Props): JSX.Element => {
   const [ref, { width, height }] = useMeasure<HTMLDivElement>();
-  const scale = (Number(parameters?.get("width")) || width) / width;
+  const scale = (defaultWidth || width) / width;
 
   return (
     <div className={styles.container} ref={ref}>
