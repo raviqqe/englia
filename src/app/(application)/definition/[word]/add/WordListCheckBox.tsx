@@ -40,7 +40,9 @@ export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
         }}
         type="checkbox"
       />
-      <label htmlFor={id}>{list.name}</label>
+      <label className={styles.label} htmlFor={id}>
+        {list.name}
+      </label>
     </div>
   );
 };
