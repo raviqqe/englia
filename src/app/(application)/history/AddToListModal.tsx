@@ -10,9 +10,9 @@ import {
   NoWordListMessage,
   Title,
 } from "@/app/components";
+import { WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
-import { WordListLink } from "@/app/components/client";
 
 interface Props {
   onClose: () => void;

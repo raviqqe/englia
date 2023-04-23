@@ -11,9 +11,9 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
+import { WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
-import { WordListLink } from "@/app/components/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

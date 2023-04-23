@@ -12,10 +12,10 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
+import { WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
-import { WordListLink } from "@/app/components/client";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
