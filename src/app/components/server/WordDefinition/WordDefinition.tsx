@@ -28,3 +28,4 @@ export const WordDefinition = memo(
     </div>
   )
 );
+WordDefinition.displayName = "WordDefinition";
