@@ -136,9 +136,7 @@ export const searchHistorySaver = new SearchHistorySaver(
 
 export const wordListCreator = new WordListCreator(
   authenticationController,
-  subscriptionChecker,
-  wordListRepository,
-  configuration.wordList.limit
+  wordListRepository
 );
 
 export const wordListFinder = new WordListFinder(
@@ -148,9 +146,7 @@ export const wordListFinder = new WordListFinder(
 
 export const wordListLister = new WordListLister(
   authenticationController,
-  subscriptionChecker,
-  wordListRepository,
-  configuration.wordList.limit
+  wordListRepository
 );
 
 export const wordListUpdater = new WordListUpdater(

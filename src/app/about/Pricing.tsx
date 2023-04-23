@@ -33,8 +33,7 @@ export const Pricing = (): JSX.Element => (
           <tr>
             <td>Search history</td>
             <td>
-              <span>Limited to</span>{" "}
-              <span>{configuration.searchHistory.limit} words</span>
+              <b>Unlimited</b>
             </td>
             <td>
               <b>Unlimited</b>
@@ -43,8 +42,7 @@ export const Pricing = (): JSX.Element => (
           <tr>
             <td>Word lists</td>
             <td>
-              <span>Limited to</span>{" "}
-              <span>{configuration.wordList.limit} lists</span>
+              <b>Unlimited</b>
             </td>
             <td>
               <b>Unlimited</b>

@@ -1,6 +1,5 @@
 import { toArray } from "@raviqqe/hidash/promise.js";
 import { it, expect, beforeEach } from "vitest";
-import { SubscriptionChecker } from "./subscription-checker";
 import { WordListLister } from "./word-list-lister";
 import {
   authenticationController,
@@ -10,13 +9,7 @@ import {
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 
-const buildLister = (limit: number) =>
-  new WordListLister(
-    authenticationController,
-    new SubscriptionChecker(authenticationController, currentUserRepository),
-    wordListRepository,
-    limit
-  );
+const lister = new WordListLister(authenticationController, wordListRepository);
 
 beforeEach(() => {
   wordListRepository.countWords.mockResolvedValue(1);
@@ -25,7 +18,7 @@ beforeEach(() => {
 it("lists nothing", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).done).toEqual(true);
 });
@@ -38,7 +31,7 @@ it("lists a list", async () => {
     yield [list];
   });
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([list]);
   expect((await iterator.next()).done).toEqual(true);
@@ -53,7 +46,7 @@ it("lists an empty list", async () => {
   });
   wordListRepository.countWords.mockResolvedValue(0);
 
-  expect(await toArray(buildLister(1).list())).toEqual([[list]]);
+  expect(await toArray(lister.list())).toEqual([[list]]);
 });
 
 it("lists two lists", async () => {
@@ -67,7 +60,7 @@ it("lists two lists", async () => {
     yield lists;
   });
 
-  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(lists);
   expect((await iterator.next()).done).toEqual(true);
@@ -85,7 +78,7 @@ it("lists two lists from two batches", async () => {
     yield [lists[1]!];
   });
 
-  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([lists[0]]);
   expect((await iterator.next()).value).toEqual([lists[1]]);
@@ -103,7 +96,7 @@ it("lists a list hitting a limit", async () => {
     yield lists;
   });
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([lists[0]]);
   expect((await iterator.next()).done).toEqual(true);
@@ -121,14 +114,14 @@ it("lists lists for a subscribed user", async () => {
     yield lists;
   });
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(lists);
   expect((await iterator.next()).done).toEqual(true);
 });
 
 it("throws an error if a user is not signed in", async () => {
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   await expect(iterator.next()).rejects.toThrowError();
 });

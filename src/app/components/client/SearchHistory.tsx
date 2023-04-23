@@ -79,7 +79,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
         )}
         {!done && <Loading ref={ref} />}
       </div>
-      {!settings.loading.subscribed && !settings.subscribed && (
+      {!settings.loading.signedIn && !settings.signedIn && (
         <Footer>
           <LimitMessage
             size="size"

@@ -14,7 +14,6 @@
     "version": 14
   },
   "wordList": {
-    "limit": 10,
     "listBatchSize": 10,
     "wordBatchSize": 50
   },

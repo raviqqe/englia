@@ -3,9 +3,6 @@
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
 import {
-  Footer,
-  LimitMessage,
-  Link,
   Loading,
   NoWordListMessage,
   SignInRequiredMessage,
@@ -14,7 +11,6 @@ import {
 } from "@/app/components";
 import { CreateListButton, WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
-import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";
 
 export const Page = (): JSX.Element => {
@@ -54,16 +50,6 @@ export const Page = (): JSX.Element => {
           <SignInRequiredMessage feature="word lists" />
         )}
       </div>
-      {!settings.loading.subscribed && !settings.subscribed && (
-        <Footer>
-          <LimitMessage
-            size="number"
-            subject="word lists"
-            limit={configuration.wordList.limit}
-            unit="lists"
-          />
-        </Footer>
-      )}
     </main>
   );
 };

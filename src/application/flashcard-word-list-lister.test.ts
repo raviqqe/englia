@@ -1,26 +1,18 @@
 import { toArray } from "@raviqqe/hidash/promise.js";
 import { it, expect, beforeEach } from "vitest";
 import { FlashcardWordListLister } from "./flashcard-word-list-lister";
-import { SubscriptionChecker } from "./subscription-checker";
 import { WordListLister } from "./word-list-lister";
 import {
   authenticationController,
-  currentUserRepository,
   wordListRepository,
 } from "@/infrastructure/test";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 
-const buildLister = (limit: number) =>
-  new FlashcardWordListLister(
-    new WordListLister(
-      authenticationController,
-      new SubscriptionChecker(authenticationController, currentUserRepository),
-      wordListRepository,
-      limit
-    ),
-    wordListRepository
-  );
+const lister = new FlashcardWordListLister(
+  new WordListLister(authenticationController, wordListRepository),
+  wordListRepository
+);
 
 beforeEach(() => {
   wordListRepository.countWords.mockResolvedValue(1);
@@ -29,7 +21,7 @@ beforeEach(() => {
 it("lists nothing", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).done).toEqual(true);
 });
@@ -42,7 +34,7 @@ it("lists a list", async () => {
     yield [list];
   });
 
-  const iterator = buildLister(1).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual([list]);
   expect((await iterator.next()).done).toEqual(true);
@@ -57,7 +49,7 @@ it("does not list any empty list", async () => {
   });
   wordListRepository.countWords.mockResolvedValue(0);
 
-  expect(await toArray(buildLister(1).list())).toEqual([]);
+  expect(await toArray(lister.list())).toEqual([]);
 });
 
 it("lists two lists", async () => {
@@ -71,7 +63,7 @@ it("lists two lists", async () => {
     yield lists;
   });
 
-  const iterator = buildLister(2).list()[Symbol.asyncIterator]();
+  const iterator = lister.list()[Symbol.asyncIterator]();
 
   expect((await iterator.next()).value).toEqual(lists);
   expect((await iterator.next()).done).toEqual(true);
