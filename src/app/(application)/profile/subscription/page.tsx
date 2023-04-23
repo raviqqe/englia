@@ -7,7 +7,7 @@ import {
   Dialog,
   ButtonGroup,
   Modal,
-  SubscriptionDescription,
+  PremiumPlanDescription,
   Title,
 } from "@/app/components";
 
@@ -18,7 +18,7 @@ export default (): JSX.Element => (
       <Dialog>
         <Title>Premium plan</Title>
         <SubscriptionPrice />
-        <SubscriptionDescription />
+        <PremiumPlanDescription />
         <ButtonGroup>
           <CancelButton />
           <SubscribeButton />
