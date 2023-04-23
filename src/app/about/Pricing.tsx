@@ -13,12 +13,14 @@ export const Pricing = (): JSX.Element => (
         All basic features including unlimited search are available in a free
         plan.
       </p>
-      <table className={styles.priceTable}>
+      <table className={styles.table}>
         <tbody>
           <tr>
             <th>Plan</th>
             <th>Free</th>
-            <th>Premium</th>
+            <th>
+              <span className={styles.preimum}>Premium</span>
+            </th>
           </tr>
           <tr>
             <td>Price</td>
