@@ -1,5 +1,5 @@
+import { AddIcon } from "../icons";
 import styles from "./CreateListButton.module.scss";
-import { AddIcon } from "@/app/components";
 import { wordListCreator } from "@/main/client";
 
 const label = "Create a list";
