@@ -10,8 +10,8 @@ export const Pricing = (): JSX.Element => (
         Pricing
       </h2>
       <p className={styles.description}>
-        All basic features including unlimited search are available in a free
-        plan.
+        Subsribe to a premium plan for ad-free experience! All basic features
+        including unlimited search and storage are available in a free plan.
       </p>
       <table className={styles.table}>
         <tbody>
