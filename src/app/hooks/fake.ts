@@ -1,9 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParam } from "react-use";
 
-export const useFake = (): boolean => {
-  const parameters = useSearchParams();
-
-  return !!parameters?.has("fake");
-};
+export const useFake = (): boolean => !!useSearchParam("fake");
