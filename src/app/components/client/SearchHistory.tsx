@@ -4,6 +4,7 @@ import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer";
+import { LimitMessage } from "../LimitMessage";
 import { Link } from "../Link";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
@@ -15,7 +16,6 @@ import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
-import { LimitMessage } from "../LimitMessage";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -82,9 +82,9 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
       {!settings.loading.signedIn && !settings.signedIn && (
         <Footer>
           <LimitMessage
+            limit={configuration.searchHistory.limit}
             size="size"
             subject="search history"
-            limit={configuration.searchHistory.limit}
             unit="words"
           />
         </Footer>
