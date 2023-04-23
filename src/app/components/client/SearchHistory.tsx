@@ -81,8 +81,8 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
       {!settings.loading.subscribed && !settings.subscribed && (
         <Footer>
           The size of search history is limited to{" "}
-          {configuration.searchHistory.limit} words in a free plan. Upgrade to a
-          premium plan for infinite search history in{" "}
+          {configuration.searchHistory.limit} words for a guest account. Sign in
+          for infinite search history in{" "}
           <Link href="/profile">a profile page</Link>!
         </Footer>
       )}
