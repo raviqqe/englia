@@ -32,7 +32,7 @@ export const Pricing = (): JSX.Element => (
           </tr>
           <tr>
             <td>
-              Definition Search,
+              Word Search,
               <br />
               Search History,
               <br />
