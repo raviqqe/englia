@@ -16,6 +16,9 @@ export const ApplicationContainer = ({ children }: Props): JSX.Element => {
   const { theme } = useSettings();
   const fake = useFake();
 
+  console.log({ fake });
+  console.log({ className: classes("content", { fake }) });
+
   return (
     <div className={classes("container", theme)}>
       <div className={classes("content", { fake })}>{children}</div>
