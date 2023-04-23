@@ -2343,14 +2343,14 @@ exports[`parses a page of given 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "Already arranged.",
+              "description": "Already arranged. (Can we add an example for this sense?)",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "Currently discussed.",
+              "description": "Currently discussed. (Can we add an example for this sense?)",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
