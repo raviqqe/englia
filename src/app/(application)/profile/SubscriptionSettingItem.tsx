@@ -7,7 +7,7 @@ import {
   BooleanStatus,
   LoadingPlaceholder,
   Notification,
-  SubscriptionDescription,
+  PremiumPlanDescription,
 } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 
@@ -23,7 +23,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
               Subscription to a premium plan requires account sign-in.
             </Notification>
           )}
-          <SubscriptionDescription />
+          <PremiumPlanDescription />
         </>
       }
       status={

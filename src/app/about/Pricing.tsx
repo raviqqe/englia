@@ -10,15 +10,15 @@ export const Pricing = (): JSX.Element => (
         Pricing
       </h2>
       <p className={styles.description}>
-        All basic features including unlimited search are available in a free
-        plan.
+        Subscribe to a premium plan for ad-free experience! All basic features
+        including unlimited search and storage are available in a free plan.
       </p>
-      <table className={styles.priceTable}>
+      <table className={styles.table}>
         <tbody>
           <tr>
             <th>Plan</th>
             <th>Free</th>
-            <th>Premium</th>
+            <th className={styles.premium}>Premium</th>
           </tr>
           <tr>
             <td>Price</td>
@@ -26,27 +26,20 @@ export const Pricing = (): JSX.Element => (
             <td>${configuration.subscription.price} per month in US</td>
           </tr>
           <tr>
-            <td>Definition search</td>
-            <td>Unlimited</td>
-            <td>Unlimited</td>
+            <td>Ads</td>
+            <td>Yes</td>
+            <td>No</td>
           </tr>
           <tr>
-            <td>Search history</td>
             <td>
-              <b>Unlimited</b>
+              Word Search,
+              <br />
+              Search History,
+              <br />
+              Word Lists
             </td>
-            <td>
-              <b>Unlimited</b>
-            </td>
-          </tr>
-          <tr>
-            <td>Word lists</td>
-            <td>
-              <b>Unlimited</b>
-            </td>
-            <td>
-              <b>Unlimited</b>
-            </td>
+            <td>Unlimited</td>
+            <td>Unlimited</td>
           </tr>
         </tbody>
       </table>

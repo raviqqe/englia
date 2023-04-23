@@ -49,7 +49,7 @@ export * from "./PillSwitch";
 export * from "./Section";
 export * from "./SectionTitle";
 export * from "./SignInRequiredMessage";
-export * from "./SubscriptionDescription";
+export * from "./PremiumPlanDescription";
 export * from "./TextInput";
 export * from "./ThreeDotMenu";
 export * from "./Title";
