@@ -6,13 +6,13 @@ import styles from "./AddToListModal.module.scss";
 import {
   CloseIconButton,
   Dialog,
-  Link,
   Loading,
   NoWordListMessage,
   Title,
 } from "@/app/components";
 import { useFlatAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
+import { WordListLink } from "../list/WordListLink";
 
 interface Props {
   onClose: () => void;
@@ -35,9 +35,11 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       </div>
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
-          <Link href={`/history/add-to-list/${list.id}`} key={list.id}>
-            {list.name}
-          </Link>
+          <WordListLink
+            key={list.id}
+            href={`/history/add-to-list/${list.id}`}
+            list={list}
+          />
         ))}
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
