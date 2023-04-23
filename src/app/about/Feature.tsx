@@ -1,11 +1,6 @@
-"use client";
-
-import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./Feature.module.scss";
-import { useVisible } from "@/app/hooks";
-
-const classes = classNames.bind(styles);
+import { FeatureContainer } from "./Feature/FeatureContainer";
 
 interface Props {
   title: ReactNode;
@@ -14,13 +9,11 @@ interface Props {
 }
 
 export const Feature = ({ title, image, children }: Props): JSX.Element => {
-  const { ref, visible } = useVisible(0.3);
-
   return (
-    <li className={classes("container", { visible })} ref={ref}>
+    <FeatureContainer>
       <div className={styles.image}>{image}</div>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{children}</p>
-    </li>
+    </FeatureContainer>
   );
 };
