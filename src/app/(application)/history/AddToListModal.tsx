@@ -37,11 +37,12 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       <div className={styles.content}>
         <WordListList>
           {(lists ?? []).map((list) => (
-            <WordListLink
-              href={`/history/add-to-list/${list.id}`}
-              key={list.id}
-              list={list}
-            />
+            <li key={list.id}>
+              <WordListLink
+                href={`/history/add-to-list/${list.id}`}
+                list={list}
+              />
+            </li>
           ))}
         </WordListList>
         {lists?.length === 0 && <NoWordListMessage />}
