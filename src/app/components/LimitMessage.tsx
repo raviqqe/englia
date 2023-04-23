@@ -8,7 +8,7 @@ interface Props {
   unit: string;
 }
 
-export const SignInPromptMessage = ({
+export const LimitMessage = ({
   size,
   subject,
   limit,
