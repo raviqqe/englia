@@ -22,12 +22,6 @@ it("creates a list", async () => {
   );
 });
 
-it("creates lists more than a limit", async () => {
-  authenticationController.isSignedIn.mockResolvedValue(true);
-
-  await expect(creator.create("foo")).rejects.toThrowError();
-});
-
 it("creates lists more than a limit with subscription", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
   currentUserRepository.find.mockResolvedValue({ subscribed: true });

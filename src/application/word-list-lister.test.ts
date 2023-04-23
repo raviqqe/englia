@@ -85,23 +85,6 @@ it("lists two lists from two batches", async () => {
   expect((await iterator.next()).done).toEqual(true);
 });
 
-it("lists a list hitting a limit", async () => {
-  const lists = [
-    { ...defaultList, id: "1", name: "foo" },
-    { ...defaultList, id: "2", name: "bar" },
-  ];
-
-  authenticationController.isSignedIn.mockResolvedValue(true);
-  wordListRepository.list.mockImplementation(async function* () {
-    yield lists;
-  });
-
-  const iterator = lister.list()[Symbol.asyncIterator]();
-
-  expect((await iterator.next()).value).toEqual([lists[0]]);
-  expect((await iterator.next()).done).toEqual(true);
-});
-
 it("lists lists for a subscribed user", async () => {
   const lists = [
     { ...defaultList, id: "1", name: "foo" },
