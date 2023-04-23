@@ -12,7 +12,7 @@ import {
 } from "@/app/components";
 import { useFlatAsyncIterable } from "@/app/hooks";
 import { wordListLister } from "@/main/client";
-import { WordListLink } from "../list/WordListLink";
+import { WordListLink } from "@/app/components/client";
 
 interface Props {
   onClose: () => void;
@@ -36,8 +36,8 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
       <div className={styles.lists}>
         {(lists ?? []).map((list) => (
           <WordListLink
-            key={list.id}
             href={`/history/add-to-list/${list.id}`}
+            key={list.id}
             list={list}
           />
         ))}
