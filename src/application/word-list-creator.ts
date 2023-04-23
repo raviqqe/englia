@@ -26,7 +26,7 @@ export class WordListCreator {
       (await this.wordListRepository.count()) >= this.limit
     ) {
       throw new Error(
-        `A number of word lists is limited to ${this.limit} for a free plan`
+        `The number of word lists is limited to ${this.limit} for a guest account.`
       );
     }
 

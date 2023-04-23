@@ -15,6 +15,7 @@ import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain";
 import * as time from "@/domain/time";
 import { searchHistoryLister } from "@/main/client";
+import { LimitMessage } from "../LimitMessage";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -80,10 +81,12 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
       </div>
       {!settings.loading.subscribed && !settings.subscribed && (
         <Footer>
-          The size of search history is limited to{" "}
-          {configuration.searchHistory.limit} words for a guest account. Sign in
-          for infinite search history in{" "}
-          <Link href="/profile">a profile page</Link>!
+          <LimitMessage
+            size="size"
+            subject="search history"
+            limit={configuration.searchHistory.limit}
+            unit="words"
+          />
         </Footer>
       )}
     </div>

@@ -4,6 +4,7 @@ import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
 import {
   Footer,
+  LimitMessage,
   Link,
   Loading,
   NoWordListMessage,
@@ -55,9 +56,12 @@ export const Page = (): JSX.Element => {
       </div>
       {!settings.loading.subscribed && !settings.subscribed && (
         <Footer>
-          A number of word lists is limited to {configuration.wordList.limit} in
-          a free plan. Upgrade to a premium plan for infinite word lists in{" "}
-          <Link href="/profile">a profile page</Link>!
+          <LimitMessage
+            size="number"
+            subject="word lists"
+            limit={configuration.wordList.limit}
+            unit="lists"
+          />
         </Footer>
       )}
     </main>
