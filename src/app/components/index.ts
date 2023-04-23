@@ -32,6 +32,7 @@ export * from "./InformationButton";
 export * from "./IOsAppBadge";
 export * from "./Label";
 export * from "./LegalLinkList";
+export * from "./LimitMessage";
 export * from "./Link";
 export * from "./LinkedText";
 export * from "./Loading";
