@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
-import { LinkIcon } from "./icons/LinkIcon";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "@//app/utilities";
 
 interface Props {
@@ -17,7 +16,6 @@ export const WordPillLink = memo(
         title={buildDefinitionLinkTitle(word)}
       >
         {word}
-        <LinkIcon />
       </Link>
     </li>
   )
