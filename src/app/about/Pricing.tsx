@@ -26,6 +26,11 @@ export const Pricing = (): JSX.Element => (
             <td>${configuration.subscription.price} per month in US</td>
           </tr>
           <tr>
+            <td>Ads</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
             <td>Definition search, search history, & word lists</td>
             <td>Unlimited</td>
             <td>Unlimited</td>
