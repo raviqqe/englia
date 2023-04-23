@@ -13,12 +13,11 @@ interface Props {
 export const MenuItem = ({
   icon,
   name,
-  longName,
   badge,
   ...props
 }: Props): JSX.Element => {
   return (
-    <MenuItemContainer {...props} name={name} longName={longName}>
+    <MenuItemContainer {...props} name={name}>
       <div className={styles.content}>
         {icon}
         <span className={styles.name}>{name}</span>
