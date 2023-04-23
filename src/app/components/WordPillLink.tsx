@@ -13,6 +13,7 @@ export const WordPillLink = memo(
       <Link
         className={styles.container}
         href={buildDefinitionUrl(word)}
+        prefetch={false}
         title={buildDefinitionLinkTitle(word)}
       >
         {word}

@@ -11,5 +11,9 @@ interface Props {
 }
 
 export const Link = ({ className, ...props }: Props): JSX.Element => (
-  <NextLink className={classNames(styles.link, className)} {...props} />
+  <NextLink
+    className={classNames(styles.link, className)}
+    prefetch={false}
+    {...props}
+  />
 );
