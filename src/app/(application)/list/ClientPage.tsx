@@ -1,8 +1,6 @@
 "use client";
 
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { CreateListButton } from "./CreateListButton";
-import { WordListLink } from "./WordListLink";
 import styles from "./page.module.scss";
 import {
   Footer,
@@ -13,6 +11,7 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
+import { CreateListButton, WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { wordListLister } from "@/main/client";

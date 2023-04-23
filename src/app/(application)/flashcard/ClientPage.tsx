@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { WordListLink } from "../list/WordListLink";
 import styles from "./page.module.scss";
 import {
   Loading,
@@ -12,6 +11,7 @@ import {
   Title,
   WordListList,
 } from "@/app/components";
+import { WordListLink } from "@/app/components/client";
 import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
 import { flashcardWordListLister } from "@/main/client";
 
