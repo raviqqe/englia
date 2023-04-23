@@ -35,7 +35,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
         <CloseIconButton onClick={onClose} />
       </div>
       <div className={styles.content}>
-        {lists?.length !== 0 ? (
+        {lists?.length ? (
           <WordListList>
             {(lists ?? []).map((list) => (
               <li key={list.id}>
