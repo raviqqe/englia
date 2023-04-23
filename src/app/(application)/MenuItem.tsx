@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import styles from "./MenuItem.module.scss";
 import { MenuItemContainer } from "./MenuItem/MenuItemContainer";
+import styles from "./MenuItem.module.scss";
 
 interface Props {
   icon: ReactNode;
@@ -15,14 +15,12 @@ export const MenuItem = ({
   name,
   badge,
   ...props
-}: Props): JSX.Element => {
-  return (
-    <MenuItemContainer {...props} name={name}>
-      <div className={styles.content}>
-        {icon}
-        <span className={styles.name}>{name}</span>
-      </div>
-      {badge && <div className={styles.badge}>{badge}</div>}
-    </MenuItemContainer>
-  );
-};
+}: Props): JSX.Element => (
+  <MenuItemContainer {...props} name={name}>
+    <div className={styles.content}>
+      {icon}
+      <span className={styles.name}>{name}</span>
+    </div>
+    {badge && <div className={styles.badge}>{badge}</div>}
+  </MenuItemContainer>
+);

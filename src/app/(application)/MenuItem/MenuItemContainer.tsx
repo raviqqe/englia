@@ -31,3 +31,4 @@ export const MenuItemContainer = memo(
     );
   }
 );
+MenuItemContainer.displayName = "MenuItemContainer";
