@@ -18,7 +18,7 @@ export const Pricing = (): JSX.Element => (
           <tr>
             <th>Plan</th>
             <th>Free</th>
-            <th className={styles.premium}>Premium</th>
+            <th>Premium</th>
           </tr>
           <tr>
             <td>Price</td>
@@ -31,7 +31,13 @@ export const Pricing = (): JSX.Element => (
             <td>No</td>
           </tr>
           <tr>
-            <td>Definition search, search history, & word lists</td>
+            <td>
+              Definition Search,
+              <br />
+              Search History,
+              <br />
+              Word Lists
+            </td>
             <td>Unlimited</td>
             <td>Unlimited</td>
           </tr>
