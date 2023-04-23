@@ -2265,6 +2265,133 @@ exports[`parses a page of function 1`] = `
 }
 `;
 
+exports[`parses a page of given 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "past participle of give",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Considering; taking into account.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "preposition",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "givens",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A condition that is assumed to be true without further evaluation.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "more given",
+                },
+              ],
+            },
+            {
+              "name": "superlative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "most given",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Already arranged. (Can we add an example for this sense?)",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Currently discussed. (Can we add an example for this sense?)",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Particular, specific.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Assumed as fact or hypothesis.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "with to",
+                  "values": [],
+                },
+              ],
+              "description": "Prone, disposed.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+      ],
+      "pronunciation": "/ˈɡɪv.ən/",
+      "word": "given",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of go 1`] = `
 {
   "etymologies": [
