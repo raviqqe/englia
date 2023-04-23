@@ -9,4 +9,5 @@ export * from "./SignInButton";
 export * from "./SubscribeButton";
 export * from "./Toaster";
 export * from "./WordInput";
+export * from "./WordList";
 export * from "./WordListLink";
