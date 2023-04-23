@@ -108,5 +108,5 @@
 }
 
 .premium {
-  color: color.adjust($accent-color, $lightness: 30%);
+  background-color: var(--accent-color);
 }
