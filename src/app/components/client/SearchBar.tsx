@@ -30,7 +30,9 @@ export const SearchBar = ({ className, basePath }: Props): JSX.Element => {
 
   useDebounce(
     () => {
-      router.prefetch(createLink(word));
+      if (word) {
+        router.prefetch(createLink(word));
+      }
     },
     prefetchDelay,
     [word]
