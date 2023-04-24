@@ -2,13 +2,16 @@ import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
-import PlausibleProvider from "next-plausible";
+import defaultPlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { GoogleAnalytics } from "./GoogleAnalytics.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";
 import "./global.scss";
+import { defaultImport } from "default-import";
+
+const PlausibleProvider = defaultImport(defaultPlausibleProvider);
 
 export const metadata: Metadata = {
   description: configuration.description,
