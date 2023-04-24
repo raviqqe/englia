@@ -66,7 +66,7 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Infinite remote storage"
       >
-        With remote storage, your search history, word lists are always
+        With remote storage, your search history and word lists are always
         available on any devices. Never lose your progress and easily continue
         where you left off.
       </Feature>
