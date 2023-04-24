@@ -2,7 +2,7 @@
 
 import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
@@ -16,6 +16,9 @@ import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain.js";
 import * as time from "@/domain/time.js";
 import { searchHistoryLister } from "@/main/client.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

@@ -1,8 +1,14 @@
-import Link from "next/link.js";
+import defaultLink from "next/link.js";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon.js";
-import { buildDefinitionLinkTitle, buildDefinitionUrl } from "@//app/utilities.js";
+import {
+  buildDefinitionLinkTitle,
+  buildDefinitionUrl,
+} from "@//app/utilities.js";
+import { defaultImport } from "default-import";
+
+const Link = defaultImport(defaultLink);
 
 interface Props {
   word: string;
