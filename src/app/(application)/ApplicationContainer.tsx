@@ -23,3 +23,4 @@ export const ApplicationContainer = memo(({ children }: Props): JSX.Element => {
     </div>
   );
 });
+ApplicationContainer.displayName = "ApplicationContainer";
