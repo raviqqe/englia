@@ -11,7 +11,7 @@ import {
   WiktionaryNotice,
 } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 export const metadata = { title: createTitle("Profile") };
 

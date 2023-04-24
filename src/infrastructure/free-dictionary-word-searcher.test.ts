@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher.js";
 import { HttpError } from "./http.js";
 import { jsonHttpClient } from "./test.js";
-import apple from "@/../test/free-dictionary-api/apple.json.js";
+import apple from "@/../test/free-dictionary-api/apple.json";
 
 const searcher = new FreeDictionaryWordSearcher(jsonHttpClient);
 

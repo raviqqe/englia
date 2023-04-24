@@ -1,7 +1,7 @@
 "use client";
 
 import { GoogleAnalytics as Component } from "nextjs-google-analytics";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 export const GoogleAnalytics = (): JSX.Element => (
   <Component

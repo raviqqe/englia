@@ -1,11 +1,11 @@
-import index from "@/../data/index.json.js";
-import words from "@/../data/words.json.js";
+import index from "@/../data/index.json";
+import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
 import {
   CachedJsonHttpClient,

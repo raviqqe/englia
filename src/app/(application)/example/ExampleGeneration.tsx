@@ -16,7 +16,7 @@ import {
 } from "@/app/components.js";
 import { WordInput } from "@/app/components/client.js";
 import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { internalApiClient } from "@/main/client.js";
 

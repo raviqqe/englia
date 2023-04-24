@@ -4,7 +4,7 @@ import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss.js";
 import { LoadingPlaceholder } from "@/app/components.js";
 import { useLocale } from "@/app/hooks.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { type Price } from "@/infrastructure/purchase-controller.js";
 import { purchaseController } from "@/main/client.js";
 
