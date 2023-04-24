@@ -1,9 +1,16 @@
 import { Headline } from "../Headline";
 import { Screenshot } from "../Screenshot";
 
-export default (): JSX.Element => (
+interface Props {
+  searchParams?: Record<string, string>;
+}
+
+export default ({ searchParams }: Props): JSX.Element => (
   <>
     <Headline>Master new words with our interactive flashcards!</Headline>
-    <Screenshot path="/flashcard/list/-/word/astound?fake=true" />
+    <Screenshot
+      path="/flashcard/list/-/word/astound?fake=true"
+      width={Number(searchParams?.width)}
+    />
   </>
 );

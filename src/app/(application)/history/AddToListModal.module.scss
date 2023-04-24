@@ -1,5 +1,6 @@
 .container {
-  max-width: min(64rem, var(--modal-width));
+  width: 42rem;
+  max-width: 100%;
 }
 
 .header {
@@ -9,10 +10,9 @@
   gap: 1rem;
 }
 
-.lists {
+.content {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  max-height: 50vh;
+  gap: 1rem;
   overflow: auto;
 }

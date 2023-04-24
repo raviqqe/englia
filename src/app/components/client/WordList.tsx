@@ -4,20 +4,17 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import useInfiniteScroll from "react-infinite-scroll-hook";
+import { Button } from "../Button";
+import { FlatButton } from "../FlatButton";
+import { Loading } from "../Loading";
+import { MenuBox } from "../MenuBox";
+import { Message } from "../Message";
+import { ThreeDotMenu } from "../ThreeDotMenu";
+import { WordPillButton } from "../WordPillButton";
+import { WordPillLink } from "../WordPillLink";
+import { WordPillSet } from "../WordPillSet";
+import { CloseIcon, DeleteIcon } from "../icons";
 import styles from "./WordList.module.scss";
-import {
-  Button,
-  CloseIcon,
-  DeleteIcon,
-  FlatButton,
-  WordPillLink,
-  Loading,
-  MenuBox,
-  Message,
-  ThreeDotMenu,
-  WordPillSet,
-  WordPillButton,
-} from "@/app/components";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain";

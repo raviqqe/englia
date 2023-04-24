@@ -4,6 +4,7 @@ import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer";
+import { LimitMessage } from "../LimitMessage";
 import { Link } from "../Link";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
@@ -78,12 +79,14 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
         )}
         {!done && <Loading ref={ref} />}
       </div>
-      {!settings.loading.subscribed && !settings.subscribed && (
+      {!settings.loading.signedIn && !settings.signedIn && (
         <Footer>
-          The size of search history is limited to{" "}
-          {configuration.searchHistory.limit} words in a free plan. Upgrade to a
-          premium plan for infinite search history in{" "}
-          <Link href="/profile">a profile page</Link>!
+          <LimitMessage
+            limit={configuration.searchHistory.limit}
+            size="size"
+            subject="search history"
+            unit="words"
+          />
         </Footer>
       )}
     </div>

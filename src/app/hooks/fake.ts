@@ -1,7 +1,6 @@
-import { useSearchParams } from "next/navigation";
+"use client";
 
-export const useFake = (): boolean => {
-  const parameters = useSearchParams();
+import { useSearchParam } from "react-use";
 
-  return !!parameters?.has("fake");
-};
+// Do not use useSearchParams from Next.js to keep static rendering.
+export const useFake = (): boolean => !!useSearchParam("fake");

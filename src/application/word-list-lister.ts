@@ -1,5 +1,3 @@
-import { flatSlice, defer } from "@raviqqe/hidash/promise.js";
-import { type SubscriptionChecker } from "./subscription-checker";
 import { type WordList } from "@/domain";
 import {
   type AuthenticationController,
@@ -7,15 +5,9 @@ import {
 } from "@/infrastructure";
 
 export class WordListLister {
-  private readonly isUserSubscribed = defer(() =>
-    this.subscriptionChecker.check()
-  );
-
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly subscriptionChecker: SubscriptionChecker,
-    private readonly wordListRepository: WordListRepository,
-    private readonly limit: number
+    private readonly wordListRepository: WordListRepository
   ) {}
 
   public async *list(): AsyncIterable<WordList[]> {
@@ -23,11 +15,7 @@ export class WordListLister {
       throw new Error("User is not signed in.");
     }
 
-    for await (const lists of flatSlice(
-      this.wordListRepository.list(),
-      0,
-      (await this.isUserSubscribed()) ? Infinity : this.limit
-    )) {
+    for await (const lists of this.wordListRepository.list()) {
       yield lists;
     }
   }

@@ -13,6 +13,7 @@ export const removeAnnotations = (text: string): string =>
     .replace(/\[(|.*( |-|–))[0-9]+th .*\]/g, "")
     .replace(/\[[0-9]+\]/g, "")
     .replace(new RegExp(`\\[(from|see) ${nonSquareBrackets}\\]`, "g"), "")
+    .replace(/\(can .*[a-z]\?\)/is, "")
     .replace(/,\s+,/g, ",")
     .replace(/\.\s+\./g, ".");
 

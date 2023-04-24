@@ -1,9 +1,9 @@
 "use client";
 
 import { useAsyncRetry } from "react-use";
-import { WordList } from "../WordList";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components";
+import { WordList } from "@/app/components/client";
 import { useFake } from "@/app/hooks";
 import { emptyName } from "@/app/utilities";
 import configuration from "@/configuration.json";

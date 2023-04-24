@@ -18,6 +18,7 @@ describe(removeAnnotations.name, () => {
     ["foo [123] baz", "foo  baz"],
     ["foo [123]] baz", "foo ] baz"],
     ["[123]foo[456]", "foo"],
+    ["(Can we add an example for this sense?)", ""],
   ]) {
     it(`removes annotations from ${JSON.stringify(input)}`, () => {
       expect(removeAnnotations(input)).toBe(output);

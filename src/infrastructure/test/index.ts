@@ -2,6 +2,7 @@ export * from "./authentication-controller";
 export * from "./cache";
 export * from "./current-user-repository";
 export * from "./error-reporter";
+export * from "./json-http-client";
 export * from "./local-search-history-repository";
 export * from "./purchase-controller";
 export * from "./remote-search-history-repository";
