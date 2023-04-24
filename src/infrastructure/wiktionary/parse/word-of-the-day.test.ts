@@ -7,7 +7,7 @@ it("parses words of the day", async () => {
   expect(
     parseWordsOfTheDay(
       await readFile(
-        resolve(__dirname, "../../../../test/words-of-the-day.xml.js"),
+        resolve(__dirname, "../../../../test/words-of-the-day.xml"),
         "utf-8"
       )
     )
