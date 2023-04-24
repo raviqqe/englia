@@ -1,8 +1,8 @@
 import { capitalizeText } from "@raviqqe/hidash/string.js";
-import * as wiktionary from "./wiktionary";
-import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import { type WordSearcher } from "./word-searcher";
-import { type WordDefinition } from "@/domain";
+import * as wiktionary from "./wiktionary.js";
+import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import { type WordSearcher } from "./word-searcher.js";
+import { type WordDefinition } from "@/domain.js";
 
 export class WiktionaryWordSearcher implements WordSearcher {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}

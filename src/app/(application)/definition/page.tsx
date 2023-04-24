@@ -1,9 +1,9 @@
 import { type Metadata } from "next";
-import { SearchPromotion } from "./SearchPromotion";
-import styles from "./page.module.scss";
-import { Title } from "@/app/components";
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
-import { createTitle } from "@/app/utilities";
+import { SearchPromotion } from "./SearchPromotion.js";
+import styles from "./page.module.scss.js";
+import { Title } from "@/app/components.js";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.js";
+import { createTitle } from "@/app/utilities.js";
 
 export const metadata: Metadata = {
   title: createTitle("Word Definitions"),

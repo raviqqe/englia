@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { buildCanonicalUrl } from "../utilities";
-import Page from "./[word]/page";
+import { buildCanonicalUrl } from "../utilities.js";
+import Page from "./[word]/page.js";
 
 export const metadata: Metadata = {
   alternates: {

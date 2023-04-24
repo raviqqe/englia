@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./DefinitionPage.module.scss";
+import styles from "./DefinitionPage.module.scss.js";
 
 interface Props {
   children: ReactNode;

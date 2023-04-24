@@ -1,9 +1,9 @@
 "use client";
 
-import { useWordList } from "./hooks/word-list";
-import { useFake } from "@/app/hooks";
-import { emptyName } from "@/app/utilities";
-import configuration from "@/configuration.json";
+import { useWordList } from "./hooks/word-list.js";
+import { useFake } from "@/app/hooks.js";
+import { emptyName } from "@/app/utilities.js";
+import configuration from "@/configuration.json.js";
 
 export const ListName = (): JSX.Element => {
   const { list } = useWordList();

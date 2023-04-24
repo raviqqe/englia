@@ -1,7 +1,7 @@
 import { got } from "got";
 import { type NextApiRequest, type NextApiResponse } from "next";
-import configuration from "@/configuration.json";
-import { frequentWordFetcher } from "@/main/server";
+import configuration from "@/configuration.json.js";
+import { frequentWordFetcher } from "@/main/server.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];

@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
-import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher";
-import { HttpError } from "./http";
-import { jsonHttpClient } from "./test";
-import apple from "@/../test/free-dictionary-api/apple.json";
+import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher.js";
+import { HttpError } from "./http.js";
+import { jsonHttpClient } from "./test.js";
+import apple from "@/../test/free-dictionary-api/apple.json.js";
 
 const searcher = new FreeDictionaryWordSearcher(jsonHttpClient);
 

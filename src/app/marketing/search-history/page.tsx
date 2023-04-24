@@ -1,5 +1,5 @@
-import { Headline } from "../Headline";
-import { Screenshot } from "../Screenshot";
+import { Headline } from "../Headline.js";
+import { Screenshot } from "../Screenshot.js";
 
 interface Props {
   searchParams?: Record<string, string>;

@@ -2,8 +2,8 @@
 
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
-import styles from "./FeatureContainer.module.scss";
-import { useVisible } from "@/app/hooks";
+import styles from "./FeatureContainer.module.scss.js";
+import { useVisible } from "@/app/hooks.js";
 
 const classes = classNames.bind(styles);
 

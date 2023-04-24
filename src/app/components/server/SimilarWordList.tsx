@@ -1,7 +1,7 @@
-import { Card } from "../Card";
-import { WordPillLink } from "../WordPillLink";
-import { WordPillSet } from "../WordPillSet";
-import { similarWordFinder } from "@/main/server";
+import { Card } from "../Card.js";
+import { WordPillLink } from "../WordPillLink.js";
+import { WordPillSet } from "../WordPillSet.js";
+import { similarWordFinder } from "@/main/server.js";
 
 interface Props {
   className?: string;

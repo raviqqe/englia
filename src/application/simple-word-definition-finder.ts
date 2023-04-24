@@ -1,5 +1,5 @@
-import { convertToSimpleDefinition, type SimpleWordDefinition } from "@/domain";
-import { type WordSearcher } from "@/infrastructure";
+import { convertToSimpleDefinition, type SimpleWordDefinition } from "@/domain.js";
+import { type WordSearcher } from "@/infrastructure.js";
 
 export class SimpleWordDefinitionFinder {
   constructor(private readonly wordSearcher: WordSearcher) {}

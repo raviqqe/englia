@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
-import styles from "./ExampleGeneration.module.scss";
+import styles from "./ExampleGeneration.module.scss.js";
 import {
   AiExampleList,
   AiLoading,
@@ -13,12 +13,12 @@ import {
   Loading,
   SignInRequiredMessage,
   TextInput,
-} from "@/app/components";
-import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
-import configuration from "@/configuration.json";
-import { normalizeText } from "@/domain";
-import { internalApiClient } from "@/main/client";
+} from "@/app/components.js";
+import { WordInput } from "@/app/components/client.js";
+import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks.js";
+import configuration from "@/configuration.json.js";
+import { normalizeText } from "@/domain.js";
+import { internalApiClient } from "@/main/client.js";
 
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();

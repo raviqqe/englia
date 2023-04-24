@@ -1,6 +1,6 @@
-import { LegalLinkList } from "../components";
-import styles from "./Footer.module.scss";
-import configuration from "@/configuration.json";
+import { LegalLinkList } from "../components.js";
+import styles from "./Footer.module.scss.js";
+import configuration from "@/configuration.json.js";
 
 export const Footer = (): JSX.Element => (
   <footer className={styles.container}>

@@ -4,11 +4,11 @@ import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
-import styles from "./SearchBar.module.scss";
-import { useWordSuggestion } from "@/app/hooks";
-import { sanitizeInput } from "@/app/utilities";
-import configuration from "@/configuration.json";
-import { normalizeText } from "@/domain";
+import styles from "./SearchBar.module.scss.js";
+import { useWordSuggestion } from "@/app/hooks.js";
+import { sanitizeInput } from "@/app/utilities.js";
+import configuration from "@/configuration.json.js";
+import { normalizeText } from "@/domain.js";
 
 const prefetchDelay = 200;
 

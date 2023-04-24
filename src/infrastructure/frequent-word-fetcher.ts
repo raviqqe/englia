@@ -1,6 +1,6 @@
 import { range } from "lodash-unified";
-import { type TextHttpClient } from "./http";
-import { parseFrequencyList } from "./wiktionary/parse/frequency-list";
+import { type TextHttpClient } from "./http.js";
+import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
 
 const url =
   "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";

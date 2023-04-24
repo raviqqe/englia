@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { parseList } from "./list";
+import { parseList } from "./list.js";
 
 it("parses a list", () => {
   expect(parseList("- foo\n")).toEqual(["foo"]);

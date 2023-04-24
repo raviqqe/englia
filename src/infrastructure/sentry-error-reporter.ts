@@ -1,7 +1,7 @@
 import { sleep } from "@raviqqe/hidash/promise.js";
-import { type ErrorReporter } from "./error-reporter";
-import { isIdleCallbackAvailable } from "@/app/utilities";
-import configuration from "@/configuration.json";
+import { type ErrorReporter } from "./error-reporter.js";
+import { isIdleCallbackAvailable } from "@/app/utilities.js";
+import configuration from "@/configuration.json.js";
 
 const waitInterval = 10;
 

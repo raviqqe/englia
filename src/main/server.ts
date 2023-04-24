@@ -1,12 +1,12 @@
-import index from "@/../data/index.json";
-import words from "@/../data/words.json";
-import { SimilarWordFinder } from "@/application/similar-word-finder";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
-import { WordSuggester } from "@/application/word-suggester";
-import { WordVariantLister } from "@/application/word-variant-lister";
-import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
-import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain";
+import index from "@/../data/index.json.js";
+import words from "@/../data/words.json.js";
+import { SimilarWordFinder } from "@/application/similar-word-finder.js";
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordSuggester } from "@/application/word-suggester.js";
+import { WordVariantLister } from "@/application/word-variant-lister.js";
+import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder.js";
+import configuration from "@/configuration.json.js";
+import { type WordDefinition } from "@/domain.js";
 import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
@@ -15,33 +15,33 @@ import {
   type ErrorReporter,
   GotTextHttpClient,
   type TextHttpClient,
-} from "@/infrastructure";
-import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
-import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
-import { ExampleCache } from "@/infrastructure/example-cache";
-import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
-import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
-import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
-import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache";
-import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
-import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
-import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
-import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
-import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
-import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
-import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
-import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
-import { type UserRepository } from "@/infrastructure/user-repository";
-import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
-import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
-import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+} from "@/infrastructure.js";
+import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
+import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher.js";
+import { ExampleCache } from "@/infrastructure/example-cache.js";
+import { type ExampleGenerationService } from "@/infrastructure/example-generation-service.js";
+import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher.js";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
+import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
+import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache.js";
+import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
+import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
+import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher.js";
+import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
+import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
+import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
+import { type UserRepository } from "@/infrastructure/user-repository.js";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher.js";
+import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

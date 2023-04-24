@@ -1,17 +1,17 @@
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
-import { AccountSettingItem } from "./AccountSettingItem";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
-import { ThemeSettingItem } from "./ThemeSettingItem";
-import { WebAppSettingItem } from "./WebAppSettingItem";
-import styles from "./page.module.scss";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
+import { AccountSettingItem } from "./AccountSettingItem.js";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
+import { ThemeSettingItem } from "./ThemeSettingItem.js";
+import { WebAppSettingItem } from "./WebAppSettingItem.js";
+import styles from "./page.module.scss.js";
 import {
   ExternalLink,
   Footer,
   Title,
   WiktionaryNotice,
-} from "@/app/components";
-import { createTitle } from "@/app/utilities";
-import configuration from "@/configuration.json";
+} from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
+import configuration from "@/configuration.json.js";
 
 export const metadata = { title: createTitle("Profile") };
 

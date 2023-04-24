@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service";
+import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service.js";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
 const [, , word, context] = z

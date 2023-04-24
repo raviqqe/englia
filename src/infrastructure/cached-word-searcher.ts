@@ -1,5 +1,5 @@
-import { type WordDefinition } from "@/domain";
-import { type WordSearcher, type Cache } from "@/infrastructure";
+import { type WordDefinition } from "@/domain.js";
+import { type WordSearcher, type Cache } from "@/infrastructure.js";
 
 export class CachedWordSearcher implements WordSearcher {
   constructor(

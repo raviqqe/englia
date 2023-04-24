@@ -1,12 +1,12 @@
 import { defer, filter } from "@raviqqe/hidash/promise.js";
 import { sortBy } from "lodash-unified";
-import { type DataClearer } from "./data-clearer";
-import { type WordListRepository } from "./word-list-repository";
+import { type DataClearer } from "./data-clearer.js";
+import { type WordListRepository } from "./word-list-repository.js";
 import {
   type WordList,
   type WordListUpdate,
   type WordListInput,
-} from "@/domain";
+} from "@/domain.js";
 
 export class CachedWordListRepository
   implements WordListRepository, DataClearer

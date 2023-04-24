@@ -3,10 +3,10 @@ import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
 import { FaBoxes, FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
 import { IoMdFlash } from "react-icons/io";
-import styles from "./Menu.module.scss";
-import { MenuItem } from "./MenuItem";
-import { AiBadge, ApplicationName } from "@/app/components";
-import configuration from "@/configuration.json";
+import styles from "./Menu.module.scss.js";
+import { MenuItem } from "./MenuItem.js";
+import { AiBadge, ApplicationName } from "@/app/components.js";
+import configuration from "@/configuration.json.js";
 
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });

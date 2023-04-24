@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { highlightWords } from "./highlight";
+import { highlightWords } from "./highlight.js";
 
 it("highlights no word", () => {
   expect(highlightWords("foo", [])).toEqual([

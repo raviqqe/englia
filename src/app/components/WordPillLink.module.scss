@@ -1,4 +1,4 @@
 .container {
-  composes: container from "./WordPillButton.module.scss";
+  composes: container from "./WordPillButton.module.scss.js";
   text-decoration: none;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AddToListModal } from "./AddToListModal";
+import { AddToListModal } from "./AddToListModal.js";
 import {
   AddIcon,
   CloseIcon,
@@ -9,8 +9,8 @@ import {
   MenuBox,
   Modal,
   ThreeDotMenu,
-} from "@/app/components";
-import { useSettings } from "@/app/hooks";
+} from "@/app/components.js";
+import { useSettings } from "@/app/hooks.js";
 
 export const Menu = (): JSX.Element => {
   const { signedIn } = useSettings();

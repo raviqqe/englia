@@ -1,10 +1,10 @@
 import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { defaultRouteHeaders } from "@/app/utilities.js";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
   // TODO Make this a static import.
   const { exampleGenerationService, httpRequestAuthorizer } = await import(
-    "@/main/server"
+    "@/main/server.js"
   );
 
   await httpRequestAuthorizer.authorize(headers.get("authorization"));

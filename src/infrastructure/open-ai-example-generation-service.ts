@@ -9,8 +9,8 @@ import { z } from "zod";
 import {
   type ExampleGenerationService,
   type ExampleGenerationOptions,
-} from "./example-generation-service";
-import { normalizeText } from "@/domain";
+} from "./example-generation-service.js";
+import { normalizeText } from "@/domain.js";
 
 const limit = 3;
 

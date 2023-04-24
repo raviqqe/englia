@@ -1,10 +1,10 @@
-import { SignInRedirect } from "./SignInRedirect";
-import styles from "./page.module.scss";
+import { SignInRedirect } from "./SignInRedirect.js";
+import styles from "./page.module.scss.js";
 import {
   AppleSignInButton,
   GoogleSignInButton,
   MicrosoftSignInButton,
-} from "@/app/components";
+} from "@/app/components.js";
 
 export default (): JSX.Element => (
   <main className={styles.container}>

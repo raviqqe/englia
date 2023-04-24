@@ -4,9 +4,9 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream.js";
-import { type ExampleGenerationOptions } from "./example-generation-service";
-import { type StreamCache } from "./stream-cache";
-import { formatJson } from "@/domain/utilities/server";
+import { type ExampleGenerationOptions } from "./example-generation-service.js";
+import { type StreamCache } from "./stream-cache.js";
+import { formatJson } from "@/domain/utilities/server.js";
 
 export class ExampleCache {
   constructor(private readonly streamCache: StreamCache) {}

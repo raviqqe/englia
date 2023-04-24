@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./MenuBox.module.scss";
+import styles from "./MenuBox.module.scss.js";
 
 interface Props {
   children: ReactNode;

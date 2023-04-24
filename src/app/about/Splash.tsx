@@ -1,14 +1,14 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import { SearchBar } from "../components/client";
-import styles from "./Splash.module.scss";
-import { headlineFont } from "./utilities";
+import { SearchBar } from "../components/client.js";
+import styles from "./Splash.module.scss.js";
+import { headlineFont } from "./utilities.js";
 import {
   WebAppBadge,
   AndroidAppBadge,
   WindowsAppBadge,
   IOsAppBadge,
-} from "@/app/components";
+} from "@/app/components.js";
 
 interface Props {
   children: ReactNode;

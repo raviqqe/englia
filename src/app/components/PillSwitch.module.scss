@@ -1,5 +1,5 @@
 .container {
-  composes: hoverButtonEffect from "../system.module.scss";
+  composes: hoverButtonEffect from "../system.module.scss.js";
 
   --off-color: var(--interactive-text-color);
   --on-color: var(--primary-color);
@@ -28,6 +28,6 @@
 }
 
 .disabled {
-  composes: disabled from "../system.module.scss";
+  composes: disabled from "../system.module.scss.js";
   opacity: 0.5;
 }

@@ -1,5 +1,5 @@
 .button {
-  composes: clickButtonEffect from "../system.module.scss";
+  composes: clickButtonEffect from "../system.module.scss.js";
   display: flex;
   align-items: center;
   gap: 0.5em;
@@ -13,7 +13,7 @@
 }
 
 .disabled {
-  composes: disabled from "../system.module.scss";
+  composes: disabled from "../system.module.scss.js";
   opacity: 0.5;
 }
 

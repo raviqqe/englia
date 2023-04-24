@@ -1,8 +1,8 @@
 import classNames from "classnames";
-import { Feature } from "./Feature";
-import styles from "./FeatureSet.module.scss";
-import { headlineFont } from "./utilities";
-import { Image } from "@/app/components";
+import { Feature } from "./Feature.js";
+import styles from "./FeatureSet.module.scss.js";
+import { headlineFont } from "./utilities.js";
+import { Image } from "@/app/components.js";
 
 const imageHeight = 200;
 

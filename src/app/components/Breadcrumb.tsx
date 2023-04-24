@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
-import styles from "./Breadcrumb.module.scss";
+import styles from "./Breadcrumb.module.scss.js";
 
 interface Props {
   href: string;

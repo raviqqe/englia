@@ -1,14 +1,14 @@
 "use client";
 
-export * from "./AddToListButton";
-export * from "./CreateListButton";
-export * from "./NetworkStatus";
-export * from "./SearchBar";
-export * from "./SearchHistory";
-export * from "./ShareButton";
-export * from "./SignInButton";
-export * from "./SubscribeButton";
-export * from "./Toaster";
-export * from "./WordInput";
-export * from "./WordList";
-export * from "./WordListLink";
+export * from "./AddToListButton.js";
+export * from "./CreateListButton.js";
+export * from "./NetworkStatus.js";
+export * from "./SearchBar.js";
+export * from "./SearchHistory.js";
+export * from "./ShareButton.js";
+export * from "./SignInButton.js";
+export * from "./SubscribeButton.js";
+export * from "./Toaster.js";
+export * from "./WordInput.js";
+export * from "./WordList.js";
+export * from "./WordListLink.js";

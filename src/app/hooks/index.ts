@@ -1,12 +1,12 @@
 "use client";
 
-export * from "./async-iterable";
-export * from "./fake";
-export * from "./letter-id";
-export * from "./link-click";
-export * from "./locale";
-export * from "./memo-retry";
-export * from "./settings";
-export * from "./share";
-export * from "./visible";
-export * from "./word-suggestion";
+export * from "./async-iterable.js";
+export * from "./fake.js";
+export * from "./letter-id.js";
+export * from "./link-click.js";
+export * from "./locale.js";
+export * from "./memo-retry.js";
+export * from "./settings.js";
+export * from "./share.js";
+export * from "./visible.js";
+export * from "./word-suggestion.js";

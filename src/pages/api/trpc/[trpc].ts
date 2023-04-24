@@ -1,7 +1,7 @@
 import { createNextApiHandler } from "@trpc/server/adapters/next";
-import { createContext } from "./context";
-import { router } from "./router";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { createContext } from "./context.js";
+import { router } from "./router.js";
+import { defaultRouteHeaders } from "@/app/utilities.js";
 
 const cacheablePaths = ["getWordVariants", "suggestWords"];
 

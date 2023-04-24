@@ -7,8 +7,8 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
-import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain";
+import configuration from "@/configuration.json.js";
+import { type WordDefinition } from "@/domain.js";
 
 const maxDescriptionLength = 150;
 

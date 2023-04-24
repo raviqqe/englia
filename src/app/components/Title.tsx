@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { Roboto_Slab } from "next/font/google";
 import { type ReactNode } from "react";
-import styles from "./Title.module.scss";
+import styles from "./Title.module.scss.js";
 
 const font = Roboto_Slab({ subsets: ["latin"] });
 

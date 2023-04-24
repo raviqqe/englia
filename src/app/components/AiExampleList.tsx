@@ -1,7 +1,7 @@
-import { Ai } from "./Ai";
-import styles from "./AiExampleList.module.scss";
-import { LinkedText } from "./LinkedText";
-import { parseList } from "@/domain";
+import { Ai } from "./Ai.js";
+import styles from "./AiExampleList.module.scss.js";
+import { LinkedText } from "./LinkedText.js";
+import { parseList } from "@/domain.js";
 
 interface Props {
   words?: string[];

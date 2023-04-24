@@ -1,7 +1,7 @@
 import {
   type AuthenticationController,
   type SearchHistoryRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class SearchHistorySaver {
   constructor(

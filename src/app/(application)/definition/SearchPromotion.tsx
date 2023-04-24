@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { Caveat } from "next/font/google";
 import { HiArrowCircleUp } from "react-icons/hi";
-import styles from "./SearchPromotion.module.scss";
+import styles from "./SearchPromotion.module.scss.js";
 
 const font = Caveat({ subsets: ["latin"] });
 

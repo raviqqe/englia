@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { it, expect } from "vitest";
-import { FrequentWordFetcher } from "./frequent-word-fetcher";
-import { textHttpClient } from "./test";
+import { FrequentWordFetcher } from "./frequent-word-fetcher.js";
+import { textHttpClient } from "./test.js";
 
 const fetcher = new FrequentWordFetcher(textHttpClient);
 
