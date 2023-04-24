@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import styles from "./page.module.scss";
-import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { WordDefinition } from "@/app/components/server.js";
+import { Link, WordNotFoundMessage } from "@/app/components.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,

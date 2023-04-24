@@ -1,3 +1,4 @@
+import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
@@ -6,7 +7,6 @@ import {
   buildDefinitionLinkTitle,
   buildDefinitionUrl,
 } from "@//app/utilities.js";
-import { defaultImport } from "default-import";
 
 const Link = defaultImport(defaultLink);
 

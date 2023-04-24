@@ -1,6 +1,6 @@
 import { capitalizeText } from "@raviqqe/hidash/string.js";
-import * as wiktionary from "./wiktionary.js";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import * as wiktionary from "./wiktionary.js";
 import { type WordSearcher } from "./word-searcher.js";
 import { type WordDefinition } from "@/domain.js";
 

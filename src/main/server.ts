@@ -7,15 +7,6 @@ import { WordVariantLister } from "@/application/word-variant-lister.js";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder.js";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
-import {
-  CachedJsonHttpClient,
-  GotJsonHttpClient,
-  type JsonHttpClient,
-  type WordSearcher,
-  type ErrorReporter,
-  GotTextHttpClient,
-  type TextHttpClient,
-} from "@/infrastructure.js";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
@@ -42,6 +33,15 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
+import {
+  CachedJsonHttpClient,
+  GotJsonHttpClient,
+  type JsonHttpClient,
+  type WordSearcher,
+  type ErrorReporter,
+  GotTextHttpClient,
+  type TextHttpClient,
+} from "@/infrastructure.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

@@ -1,7 +1,7 @@
 import classNames from "classnames";
+import { defaultImport } from "default-import";
 import defaultComponent, { type ImageProps } from "next/image.js";
 import styles from "./Image.module.scss";
-import { defaultImport } from "default-import";
 
 const Component = defaultImport(defaultComponent);
 

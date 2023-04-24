@@ -1,11 +1,11 @@
 "use client";
 
 import classNames from "classnames/bind.js";
+import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { usePathname } from "next/navigation.js";
 import { memo, type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
-import { defaultImport } from "default-import";
 
 const Link = defaultImport(defaultLink);
 
@@ -25,7 +25,7 @@ export const MenuItemContainer = memo(
     return (
       <Link
         aria-label={name}
-        className={classes("container", { current: path?.startsWith(href) })}
+        className={classes("container", { current: path.startsWith(href) })}
         href={href}
         title={longName ?? name}
       >

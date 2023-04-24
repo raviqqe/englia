@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
@@ -8,7 +9,6 @@ import { WordListCheckBox } from "./WordListCheckBox.js";
 import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components.js";
 import { useFlatAsyncIterable } from "@/app/hooks.js";
 import { wordListLister } from "@/main/client.js";
-import { defaultImport } from "default-import";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

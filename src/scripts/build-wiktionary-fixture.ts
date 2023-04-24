@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { GotJsonHttpClient } from "@/infrastructure.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { GotJsonHttpClient } from "@/infrastructure.js";
 
 const fixtureDirectory = "test";
 const [word] = z.tuple([z.string().min(1)]).parse(process.argv.slice(2));

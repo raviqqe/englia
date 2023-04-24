@@ -2,16 +2,16 @@ import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
 import {
+  ReferenceList,
+  SimilarWordList,
+  WordDefinition,
+} from "@/app/components/server.js";
+import {
   Footer,
   Title,
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components.js";
-import {
-  ReferenceList,
-  SimilarWordList,
-  WordDefinition,
-} from "@/app/components/server.js";
 import { decodeWordSlug } from "@/app/utilities.js";
 import { wordSearcher } from "@/main/server.js";
 
