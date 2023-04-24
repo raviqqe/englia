@@ -2,12 +2,13 @@
   "extends": ["next/core-web-vitals", "@raviqqe"],
   "rules": {
     "canonical/no-unused-exports": "off",
-    "import/extensions": "off",
+    // TODO Remove this.
+    // https://github.com/import-js/eslint-plugin-import/issues/1810
     "import/no-unresolved": "warn"
   },
   "overrides": [
     {
-      "files": ["src/app/components/index.ts", "src/infrastructure/index.ts"],
+      "files": ["src/app/components.ts", "src/infrastructure.ts"],
       "rules": {
         "canonical/no-unused-exports": "off"
       }
