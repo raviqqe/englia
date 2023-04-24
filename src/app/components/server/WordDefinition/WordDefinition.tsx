@@ -1,5 +1,4 @@
 import classNames from "classnames";
-import { memo } from "react";
 import { Etymology } from "./Etymology";
 import { SaveSearchHistory } from "./SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
