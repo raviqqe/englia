@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames/bind";
-import { type ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 import { Memo } from "@/app/components";
 import { Toaster } from "@/app/components/client";
@@ -13,7 +13,7 @@ interface Props {
   children: ReactNode;
 }
 
-export const ApplicationContainer = ({ children }: Props): JSX.Element => {
+export const ApplicationContainer = memo(({ children }: Props): JSX.Element => {
   const { theme } = useSettings();
   const fake = useFake();
 
@@ -25,4 +25,5 @@ export const ApplicationContainer = ({ children }: Props): JSX.Element => {
       <Toaster />
     </div>
   );
-};
+});
+ApplicationContainer.displayName = "ApplicationContainer";
