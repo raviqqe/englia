@@ -64,11 +64,11 @@ export const FeatureSet = (): JSX.Element => (
             width={imageHeight}
           />
         }
-        title="Infinite data"
+        title="Infinite remote storage"
       >
-        With infinite storage, your search history and word lists are always
-        available. Never lose your progress and easily continue where you left
-        off.
+        With remote storage, your search history, word lists are always
+        available on any devices. Never lose your progress and easily continue
+        where you left off.
       </Feature>
     </ul>
   </section>
