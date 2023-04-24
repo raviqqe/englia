@@ -3,7 +3,7 @@
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
-import { useQuotation } from "./hooks/quotation.js";
+import { useQuotation } from "./hooks/quotation.jsx";
 import type * as domain from "@/domain.js";
 
 interface Props {

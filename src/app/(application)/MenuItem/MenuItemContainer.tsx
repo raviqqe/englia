@@ -29,7 +29,7 @@ export const MenuItemContainer = ({
   return (
     <Link
       aria-label={name}
-      className={classes("container", { current: path?.startsWith(href) })}
+      className={classes("container", { current: path.startsWith(href) })}
       href={href}
       title={longName ?? name}
     >
