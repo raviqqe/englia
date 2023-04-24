@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import Component, { type ImageProps } from "next/image";
+import Component, { type ImageProps } from "next/image.js";
 import styles from "./Image.module.scss";
 
 interface Props
