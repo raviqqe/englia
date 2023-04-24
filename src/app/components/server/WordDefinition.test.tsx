@@ -12,7 +12,7 @@ it("tests", () => {
 //         actionable
 //         definition={
 //           parseDefinition(
-//             await readFile("../../../../../test/go.html", "utf-8.js")
+//             await readFile("../../../../../test/go.html", "utf-8")
 //           )!
 //         }
 //       />
