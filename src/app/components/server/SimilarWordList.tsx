@@ -1,4 +1,4 @@
-import { Card } from "../Card.js";
+import { Card } from "../Card.jsx";
 import { WordPillLink } from "../WordPillLink.js";
 import { WordPillSet } from "../WordPillSet.js";
 import { similarWordFinder } from "@/main/server.js";

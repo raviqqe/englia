@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { ApplicationContainer } from "./ApplicationContainer.js";
-import { Menu } from "./Menu.js";
+import { Menu } from "./Menu.jsx";
 import { NetworkStatus } from "@/app/components/client.js";
 import { SettingsProvider } from "@/app/hooks.js";
 

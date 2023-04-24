@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
 import { FeatureSet } from "./FeatureSet.js";
-import { Footer } from "./Footer.js";
-import { Header } from "./Header.js";
-import { Pricing } from "./Pricing.js";
-import { Splash } from "./Splash.js";
+import { Footer } from "./Footer.jsx";
+import { Header } from "./Header.jsx";
+import { Pricing } from "./Pricing.jsx";
+import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.scss";
 
 interface Props {

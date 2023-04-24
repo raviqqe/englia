@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { Feature } from "./Feature.js";
+import { Feature } from "./Feature.jsx";
 import styles from "./FeatureSet.module.scss";
 import { headlineFont } from "./utilities.js";
 import { Image } from "@/app/components.js";

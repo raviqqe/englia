@@ -5,7 +5,7 @@ import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import defaultPlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
-import { Axe } from "./Axe.js";
+import { Axe } from "./Axe.jsx";
 import { GoogleAnalytics } from "./GoogleAnalytics.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";

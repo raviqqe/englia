@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { Menu } from "./Menu.js";
+import { Menu } from "./Menu.jsx";
 import styles from "./page.module.scss";
 import { SearchHistory } from "@/app/components/client.js";
 import { Title } from "@/app/components.js";

@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Section } from "./Section.js";
+import { Section } from "./Section.jsx";
 import styles from "./WordGroup.module.scss";
 import { WordPillSet } from "./WordPillSet.js";
 
