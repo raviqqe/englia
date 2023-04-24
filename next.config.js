@@ -105,6 +105,13 @@ const nextConfiguration = {
       ...configuration.experiments,
       topLevelAwait: true,
     },
+    resolve: {
+      ...configuration.resolve,
+      extensionAlias: {
+        ".js": [".ts", ".js"],
+        ".jsx": [".tsx", ".jsx"],
+      },
+    },
     optimization: {
       ...configuration.optimization,
       minimize: true,
