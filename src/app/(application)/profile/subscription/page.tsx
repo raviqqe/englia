@@ -1,4 +1,4 @@
-import Page from "../page.js";
+import Page from "../page.jsx";
 import { CancelButton } from "./CancelButton.jsx";
 import { SubscribeButton } from "./SubscribeButton.jsx";
 import { SubscriptionGuard } from "./SubscriptionGuard.jsx";
