@@ -1,4 +1,4 @@
-import { FaGoogle } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa/index.js";
 import { SignInButton } from "./client.js";
 import { AuthenticationProvider } from "@/domain.js";
 

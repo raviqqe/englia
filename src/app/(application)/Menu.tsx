@@ -1,8 +1,8 @@
 import classNames from "classnames/bind";
 import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
-import { FaBoxes, FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
-import { IoMdFlash } from "react-icons/io";
+import { FaBoxes, FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa/index.js";
+import { IoMdFlash } from "react-icons/io/index.js";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.js";
 import { AiBadge, ApplicationName } from "@/app/components.js";
