@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation.js";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md/index.js";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Button } from "../Button.js";
 import { FlatButton } from "../FlatButton.js";
 import { Loading } from "../Loading.js";
@@ -19,6 +19,9 @@ import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";
 import { wordListRepository, wordListUpdater } from "@/main/client.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   list: domain.WordList;
