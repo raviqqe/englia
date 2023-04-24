@@ -5,6 +5,7 @@ import Page from "./page.mdx";
 
 export const metadata: Metadata = { title: createTitle("Terms of Use") };
 
+// https://www.termsofusegenerator.net/
 export default (): JSX.Element => (
   <main className={styles.container}>
     <Page />
