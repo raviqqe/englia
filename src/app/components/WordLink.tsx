@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link.js";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities.js";
 import styles from "./WordLink.module.scss";

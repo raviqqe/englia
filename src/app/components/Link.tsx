@@ -1,7 +1,10 @@
 import classNames from "classnames";
-import NextLink from "next/link";
+import defaultNextLink from "next/link.js";
 import { type ReactNode } from "react";
 import styles from "./Link.module.scss";
+import { defaultImport } from "default-import";
+
+const NextLink = defaultImport(defaultNextLink);
 
 interface Props {
   href: string;
