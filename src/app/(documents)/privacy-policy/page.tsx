@@ -2,13 +2,13 @@ import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
+import Page from "./page.mdx";
 
 export const metadata: Metadata = { title: createTitle("Privacy Policy") };
 
-// TODO Use MDX.
-// https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
   <main className={styles.container}>
+    <Page />
     <h1>Privacy Policy</h1>
     <p>Last updated: February 3, 2023</p>
     <p>
