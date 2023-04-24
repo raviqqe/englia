@@ -64,10 +64,11 @@ export const FeatureSet = (): JSX.Element => (
             width={imageHeight}
           />
         }
-        title="No ads, no hassle"
+        title="Infinite data"
       >
-        Enjoy an uninterrupted dictionary experience with our ad-free app. Say
-        goodbye to distractions and focus on building your vocabulary.
+        With infinite storage, your search history and word lists are always
+        available. Never lose your progress and easily continue where you left
+        off.
       </Feature>
     </ul>
   </section>
