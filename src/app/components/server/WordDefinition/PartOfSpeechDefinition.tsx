@@ -6,8 +6,8 @@ import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
 import { QuotationList } from "./QuotationList.jsx";
 import { QuotationSwitch } from "./QuotationSwitch.jsx";
-import { ExampleProvider } from "./hooks/example.js";
-import { QuotationProvider } from "./hooks/quotation.js";
+import { ExampleProvider } from "./hooks/example.jsx";
+import { QuotationProvider } from "./hooks/quotation.jsx";
 import * as domain from "@/domain.js";
 
 const SwitchSpace = () => <>&nbsp;&nbsp;</>;
