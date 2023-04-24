@@ -1,5 +1,5 @@
 import { SignInRedirect } from "./SignInRedirect.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import {
   AppleSignInButton,
   GoogleSignInButton,

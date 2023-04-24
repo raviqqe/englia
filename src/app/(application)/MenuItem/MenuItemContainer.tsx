@@ -4,7 +4,7 @@ import classNames from "classnames/bind";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { memo, type ReactNode } from "react";
-import styles from "./MenuItemContainer.module.scss.js";
+import styles from "./MenuItemContainer.module.scss";
 
 const classes = classNames.bind(styles);
 

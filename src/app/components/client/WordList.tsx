@@ -14,7 +14,7 @@ import { WordPillButton } from "../WordPillButton.js";
 import { WordPillLink } from "../WordPillLink.js";
 import { WordPillSet } from "../WordPillSet.js";
 import { CloseIcon, DeleteIcon } from "../icons.js";
-import styles from "./WordList.module.scss.js";
+import styles from "./WordList.module.scss";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";

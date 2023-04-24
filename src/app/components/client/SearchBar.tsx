@@ -4,7 +4,7 @@ import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
-import styles from "./SearchBar.module.scss.js";
+import styles from "./SearchBar.module.scss";
 import { useWordSuggestion } from "@/app/hooks.js";
 import { sanitizeInput } from "@/app/utilities.js";
 import configuration from "@/configuration.json";

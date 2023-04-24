@@ -1,5 +1,5 @@
 import { compact } from "lodash-unified";
-import styles from "./PartOfSpeech.module.scss.js";
+import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.js";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
 import { WordAttributeList } from "./WordAttributeList.js";

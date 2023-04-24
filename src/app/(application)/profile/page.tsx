@@ -3,7 +3,7 @@ import { AccountSettingItem } from "./AccountSettingItem.js";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
 import { ThemeSettingItem } from "./ThemeSettingItem.js";
 import { WebAppSettingItem } from "./WebAppSettingItem.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import {
   ExternalLink,
   Footer,

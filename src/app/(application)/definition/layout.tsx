@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss.js";
+import styles from "./layout.module.scss";
 import { DefinitionPage } from "@/app/components.js";
 import { SearchBar } from "@/app/components/client.js";
 

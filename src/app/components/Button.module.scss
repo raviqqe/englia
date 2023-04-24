@@ -1,6 +1,6 @@
 .button {
-  composes: clickButtonEffect from "../system.module.scss.js";
-  composes: hoverButtonEffect from "../system.module.scss.js";
+  composes: clickButtonEffect from "../system.module.scss";
+  composes: hoverButtonEffect from "../system.module.scss";
   display: flex;
   align-items: center;
   background: var(--primary-interactive-color);
@@ -25,7 +25,7 @@
 }
 
 .disabled {
-  composes: disabled from "../system.module.scss.js";
+  composes: disabled from "../system.module.scss";
   opacity: 0.5;
 }
 

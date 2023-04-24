@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss.js";
+import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
 import {
   Footer,

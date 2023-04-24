@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useAsync } from "react-use";
-import styles from "./WordListCheckBox.module.scss.js";
+import styles from "./WordListCheckBox.module.scss";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client.js";
 

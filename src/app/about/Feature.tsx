@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { FeatureContainer } from "./Feature/FeatureContainer.js";
-import styles from "./Feature.module.scss.js";
+import styles from "./Feature.module.scss";
 
 interface Props {
   title: ReactNode;

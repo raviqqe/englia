@@ -1,5 +1,5 @@
 import { Ai } from "./Ai.js";
-import styles from "./AiExampleList.module.scss.js";
+import styles from "./AiExampleList.module.scss";
 import { LinkedText } from "./LinkedText.js";
 import { parseList } from "@/domain.js";
 

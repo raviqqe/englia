@@ -4,7 +4,7 @@ import { Footer } from "./Footer.js";
 import { Header } from "./Header.js";
 import { Pricing } from "./Pricing.js";
 import { Splash } from "./Splash.js";
-import styles from "./layout.module.scss.js";
+import styles from "./layout.module.scss";
 
 interface Props {
   children: ReactNode;

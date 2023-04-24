@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./AppBadge.module.scss.js";
+import styles from "./AppBadge.module.scss";
 
 interface Props {
   href: string;

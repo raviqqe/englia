@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client.js";
-import styles from "./Splash.module.scss.js";
+import styles from "./Splash.module.scss";
 import { headlineFont } from "./utilities.js";
 import {
   WebAppBadge,

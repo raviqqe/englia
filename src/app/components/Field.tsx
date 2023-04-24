@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./Field.module.scss.js";
+import styles from "./Field.module.scss";
 import { InformationButton } from "./InformationButton.js";
 
 interface Props {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
-import styles from "./ExternalLink.module.scss.js";
+import styles from "./ExternalLink.module.scss";
 
 interface Props {
   href: string;

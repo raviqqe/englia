@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import styles from "./WordAttributeList.module.scss.js";
+import styles from "./WordAttributeList.module.scss";
 import { type Attribute } from "@/domain.js";
 
 interface Props {

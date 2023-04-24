@@ -1,7 +1,7 @@
 .container {
-  composes: card from "./WordList.module.scss.js";
-  composes: clickButtonEffect from "@/app/system.module.scss.js";
-  composes: hoverButtonEffect from "@/app/system.module.scss.js";
+  composes: card from "./WordList.module.scss";
+  composes: clickButtonEffect from "@/app/system.module.scss";
+  composes: hoverButtonEffect from "@/app/system.module.scss";
 }
 
 .icon {
