@@ -1,4 +1,21 @@
+"use client";
+
+import { IoMdMegaphone } from "react-icons/io";
+import { CircleButton } from "../../CircleButton";
 import styles from "./Pronunciation.module.scss";
+import { isSsmlAvailable } from "@/app/utilities";
+
+const buildSsml = (word: string, pronunciation: string): string =>
+  `
+    <?xml version="1.0"?>
+    <speak version="1.0">
+      <voice>
+        <phoneme alphabet="ipa" ph="${pronunciation}">
+          ${word}
+        </phoneme>
+      </voice>
+    </speak>
+  `.trim();
 
 interface Props {
   pronunciation: string;
@@ -6,6 +23,26 @@ interface Props {
   actionable?: boolean;
 }
 
-export const Pronunciation = ({ pronunciation }: Props): JSX.Element => (
-  <div className={styles.container}>{pronunciation}</div>
+export const Pronunciation = ({
+  word,
+  pronunciation,
+  actionable,
+}: Props): JSX.Element => (
+  <div className={styles.container}>
+    {pronunciation}
+    {actionable && (
+      <CircleButton
+        label="Pronunciation"
+        onClick={() =>
+          window.speechSynthesis.speak(
+            new SpeechSynthesisUtterance(
+              isSsmlAvailable() ? buildSsml(word, pronunciation) : word
+            )
+          )
+        }
+      >
+        <IoMdMegaphone />
+      </CircleButton>
+    )}
+  </div>
 );
