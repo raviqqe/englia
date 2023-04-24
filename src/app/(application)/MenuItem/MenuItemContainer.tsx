@@ -4,7 +4,7 @@ import classNames from "classnames/bind.js";
 import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { usePathname } from "next/navigation.js";
-import { memo, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
 
 const Link = defaultImport(defaultLink);
@@ -18,20 +18,22 @@ interface Props {
   children: ReactNode;
 }
 
-export const MenuItemContainer = memo(
-  ({ name, longName, href, children }: Props): JSX.Element => {
-    const path = usePathname();
+export const MenuItemContainer = ({
+  name,
+  longName,
+  href,
+  children,
+}: Props): JSX.Element => {
+  const path = usePathname();
 
-    return (
-      <Link
-        aria-label={name}
-        className={classes("container", { current: path.startsWith(href) })}
-        href={href}
-        title={longName ?? name}
-      >
-        {children}
-      </Link>
-    );
-  }
-);
-MenuItemContainer.displayName = "MenuItemContainer";
+  return (
+    <Link
+      aria-label={name}
+      className={classes("container", { current: path?.startsWith(href) })}
+      href={href}
+      title={longName ?? name}
+    >
+      {children}
+    </Link>
+  );
+};

@@ -4,6 +4,7 @@
   "subtitle": "The snappy online English dictionary",
   "description": "Search, learn, and memorize English words faster! The snappy online English dictionary with search history, word lists, etc.",
   "author": "Yota Toyama",
+  "email": "raviqqe@gmail.com",
   "domain": "dictionary.code2d.org",
   "serviceWorker": false,
   "searchHistory": {
