@@ -10,7 +10,11 @@ export const useWordSuggestion = (word: string): string[] => {
   const [words, setWords] = useState<string[]>([]);
 
   useDebounce(
-    async () => setWords(await internalApiClient.suggestWords(word)),
+    async () => {
+      if (word) {
+        setWords(await internalApiClient.suggestWords(word));
+      }
+    },
     searchDelay,
     [word]
   );
