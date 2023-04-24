@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/extensions
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
 import { httpRequestAuthorizer } from "@/main/server.js";
 
