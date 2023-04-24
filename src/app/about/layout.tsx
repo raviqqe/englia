@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { FeatureSet } from "./FeatureSet.js";
+import { FeatureSet } from "./FeatureSet.jsx";
 import { Footer } from "./Footer.jsx";
 import { Header } from "./Header.jsx";
 import { Pricing } from "./Pricing.jsx";

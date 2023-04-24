@@ -1,6 +1,6 @@
 import { Ai } from "./Ai.jsx";
 import styles from "./AiExampleList.module.scss";
-import { LinkedText } from "./LinkedText.js";
+import { LinkedText } from "./LinkedText.jsx";
 import { parseList } from "@/domain.js";
 
 interface Props {

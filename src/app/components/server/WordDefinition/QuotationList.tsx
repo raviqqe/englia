@@ -1,6 +1,6 @@
 "use client";
 
-import { DefinitionComplement } from "./DefinitionComplement.js";
+import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation.js";

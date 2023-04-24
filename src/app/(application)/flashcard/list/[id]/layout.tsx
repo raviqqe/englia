@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { ListName } from "./ListName.js";
+import { ListName } from "./ListName.jsx";
 import { WordListProvider } from "./hooks/word-list.js";
 import styles from "./layout.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components.js";

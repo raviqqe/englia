@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { forwardRef, type Ref } from "react";
 import { BiLoaderAlt } from "react-icons/bi/index.js";
 import styles from "./Loading.module.scss";
-import { LoadingText } from "./LoadingText.js";
+import { LoadingText } from "./LoadingText.jsx";
 import { Message } from "./Message.jsx";
 
 interface Props {

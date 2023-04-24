@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleButton } from "../CircleButton.js";
+import { CircleButton } from "../CircleButton.jsx";
 import { StarIcon } from "../icons.js";
 import { useLinkClick, useSettings } from "@/app/hooks.js";
 import { buildDefinitionUrl } from "@/app/utilities.js";

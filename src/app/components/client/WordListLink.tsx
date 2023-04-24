@@ -5,7 +5,7 @@ import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo, useMemo } from "react";
 import { useAsync } from "react-use";
-import { LoadingText } from "../LoadingText.js";
+import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordListLink.module.scss";
 import { useFlatAsyncIterable } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";

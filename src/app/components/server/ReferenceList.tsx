@@ -1,5 +1,5 @@
 import { Card } from "../Card.jsx";
-import { ExternalLink } from "../ExternalLink.js";
+import { ExternalLink } from "../ExternalLink.jsx";
 import styles from "./ReferenceList.module.scss";
 import { wikipediaPageFetcher } from "@/main/server.js";
 
