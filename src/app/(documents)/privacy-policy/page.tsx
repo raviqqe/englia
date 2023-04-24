@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
+import Page from "./page.mdx";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
-import Page from "./page.mdx";
 
 export const metadata: Metadata = { title: createTitle("Privacy Policy") };
 
