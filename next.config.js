@@ -1,5 +1,6 @@
 import { flow, identity } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
+import withMdx from "@next/mdx";
 import withPwa from "@ducanh2912/next-pwa";
 import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
@@ -50,6 +51,7 @@ const headers = [
 const nextConfiguration = {
   experimental: {
     appDir: true,
+    mdxRs: true,
     optimizeCss: true,
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
@@ -122,5 +124,6 @@ const nextConfiguration = {
 
 export default flow(
   configuration.serviceWorker ? withPwa({ dest: "public" }) : identity,
+  withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
 )(nextConfiguration);
