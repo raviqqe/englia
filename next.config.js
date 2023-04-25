@@ -41,6 +41,7 @@ const contentSecurityPolicy = builder({
     "vercel.live",
     "pagead2.googlesyndication.com",
     "adservice.google.com",
+    "partner.googleadservices.com",
   ],
   styleSrc: ["'self'", "'unsafe-inline'"],
   frameSrc: ["'self'", "googleads.g.doubleclick.net"],
