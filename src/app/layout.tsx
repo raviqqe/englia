@@ -37,7 +37,13 @@ interface Props {
 
 export default ({ children }: Props): JSX.Element => (
   <html lang="en">
-    <head />
+    <head>
+      <Script
+        async
+        crossOrigin="anonymous"
+        src={configuration.adSense.script}
+      />
+    </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
       {children}
     </body>
