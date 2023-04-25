@@ -1,3 +1,3 @@
-export * from "./ReferenceList";
-export * from "./SimilarWordList";
-export * from "./WordDefinition";
+export * from "./server/ReferenceList";
+export * from "./server/SimilarWordList";
+export * from "./server/WordDefinition";
