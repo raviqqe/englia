@@ -1,14 +1,14 @@
 "use client";
 
-export * from "./AddToListButton";
-export * from "./CreateListButton";
-export * from "./NetworkStatus";
-export * from "./SearchBar";
-export * from "./SearchHistory";
-export * from "./ShareButton";
-export * from "./SignInButton";
-export * from "./SubscribeButton";
-export * from "./Toaster";
-export * from "./WordInput";
-export * from "./WordList";
-export * from "./WordListLink";
+export * from "./client/AddToListButton";
+export * from "./client/CreateListButton";
+export * from "./client/NetworkStatus";
+export * from "./client/SearchBar";
+export * from "./client/SearchHistory";
+export * from "./client/ShareButton";
+export * from "./client/SignInButton";
+export * from "./client/SubscribeButton";
+export * from "./client/Toaster";
+export * from "./client/WordInput";
+export * from "./client/WordList";
+export * from "./client/WordListLink";

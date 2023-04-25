@@ -1,12 +1,12 @@
 "use client";
 
-export * from "./async-iterable";
-export * from "./fake";
-export * from "./letter-id";
-export * from "./link-click";
-export * from "./locale";
-export * from "./memo-retry";
-export * from "./settings";
-export * from "./share";
-export * from "./visible";
-export * from "./word-suggestion";
+export * from "./hooks/async-iterable";
+export * from "./hooks/fake";
+export * from "./hooks/letter-id";
+export * from "./hooks/link-click";
+export * from "./hooks/locale";
+export * from "./hooks/memo-retry";
+export * from "./hooks/settings";
+export * from "./hooks/share";
+export * from "./hooks/visible";
+export * from "./hooks/word-suggestion";
