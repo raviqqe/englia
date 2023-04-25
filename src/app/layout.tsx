@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
+import Script from "next/script";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
@@ -33,7 +34,13 @@ interface Props {
 
 export default ({ children }: Props): JSX.Element => (
   <html lang="en">
-    <head />
+    <head>
+      <Script
+        async
+        crossOrigin="anonymous"
+        src={configuration.adSense.script}
+      />
+    </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
       {children}
     </body>
