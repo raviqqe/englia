@@ -30,7 +30,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
     </div>
     <div className={styles.demo}>
       <SearchBar
-        basePath="/about?word="
+        basePath="/about"
         className={styles.searchBar}
         searchParameter
       />
