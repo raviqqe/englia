@@ -2,13 +2,13 @@ import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
+import Script from "next/script";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
-import Script from "next/script";
 import "./global.scss";
 
 export const metadata: Metadata = {
@@ -37,8 +37,8 @@ export default ({ children }: Props): JSX.Element => (
     <head>
       <Script
         async
-        src={configuration.adSense.script}
         crossOrigin="anonymous"
+        src={configuration.adSense.script}
       />
     </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
