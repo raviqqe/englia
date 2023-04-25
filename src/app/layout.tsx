@@ -4,6 +4,7 @@ import classNames from "classnames";
 import { defaultImport } from "default-import";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
+import defaultScript from "next/script.js";
 import defaultPlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
@@ -13,6 +14,7 @@ import configuration from "@/configuration.json";
 import "./global.scss";
 
 const PlausibleProvider = defaultImport(defaultPlausibleProvider);
+const Script = defaultImport(defaultScript);
 
 export const metadata: Metadata = {
   description: configuration.description,

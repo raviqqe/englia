@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server.js";
 
 // spell-checker: disable-next-line
 const botPatterns = [/SemrushBot/i];
