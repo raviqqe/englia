@@ -29,6 +29,7 @@ const contentSecurityPolicy = builder({
     "get.microsoft.com",
     "assets.vercel.com",
     "www.google-analytics.com",
+    "pagead2.googlesyndication.com",
   ],
   scriptSrc: [
     "'self'",
@@ -38,9 +39,11 @@ const contentSecurityPolicy = builder({
     "www.googletagmanager.com",
     "plausible.io",
     "vercel.live",
-    "*.googlesyndication.com",
+    "pagead2.googlesyndication.com",
+    "adservice.google.com",
   ],
   styleSrc: ["'self'", "'unsafe-inline'"],
+  frameSrc: ["'self'", "googleads.g.doubleclick.net"],
   frameAncestors: [
     "'self'",
     "localhost:*",
