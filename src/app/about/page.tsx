@@ -5,8 +5,6 @@ import { WordDefinition } from "@/app/components/server";
 import { buildCanonicalUrl, buildDefinitionUrl } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
-export const dynamic = "force-static";
-
 export const metadata: Metadata = {
   alternates: {
     canonical: buildCanonicalUrl("/about"),
