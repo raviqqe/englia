@@ -23,14 +23,15 @@ const contentSecurityPolicy = builder({
       "assets.vercel.com",
       "vitals.vercel-insights.com",
       "vercel.live",
-      "*.pusher.com;",
-      "img-src",
+      "*.pusher.com",
+      "pagead2.googlesyndication.com",
+    ],
+    imgSrc: [
       "'self'",
       "play.google.com",
       "get.microsoft.com",
       "assets.vercel.com",
       "www.google-analytics.com",
-      "pagead2.googlesyndication.com",
     ],
     scriptSrc: [
       "'self'",
