@@ -1,6 +1,6 @@
 import classNames from "classnames";
-import { Etymology } from "./Etymology";
-import { SaveSearchHistory } from "./SaveSearchHistory";
+import { Etymology } from "./WordDefinition/Etymology";
+import { SaveSearchHistory } from "./WordDefinition/SaveSearchHistory";
 import styles from "./WordDefinition.module.scss";
 import type * as domain from "@/domain";
 
