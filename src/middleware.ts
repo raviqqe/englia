@@ -6,6 +6,7 @@ export const middleware = async (
   request: NextRequest
 ): Promise<NextResponse> => {
   const headers = new Headers(request.headers);
+
   if (
     botPatterns.some((pattern) => pattern.test(headers.get("user-agent") ?? ""))
   ) {
