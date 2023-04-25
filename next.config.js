@@ -52,6 +52,8 @@ const contentSecurityPolicy = builder({
       "localhost:*",
       configuration.domain,
       "*.vercel.app",
+      "tpc.googlesyndication.com",
+      "www.google.com",
     ],
   },
 });
