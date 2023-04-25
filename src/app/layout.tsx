@@ -8,6 +8,7 @@ import { Axe } from "./Axe";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
+import Script from "next/script";
 import "./global.scss";
 
 export const metadata: Metadata = {
@@ -33,7 +34,13 @@ interface Props {
 
 export default ({ children }: Props): JSX.Element => (
   <html lang="en">
-    <head />
+    <head>
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3202545350013263"
+        crossOrigin="anonymous"
+      />
+    </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
       {children}
     </body>
