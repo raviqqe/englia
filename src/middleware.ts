@@ -2,9 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const botPatterns = [/SemrushBot/i];
 
-export const middleware = async (
-  request: NextRequest
-): Promise<NextResponse> => {
+export const middleware = (request: NextRequest): NextResponse => {
   const headers = new Headers(request.headers);
 
   if (
