@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+const botNames = ["SemrushBot"];
+
 export const middleware = async (
   request: NextRequest
 ): Promise<NextResponse> => {
-  if (new Headers(request.headers)) {
+  const headers = new Headers(request.headers);
+  if (botNames.some((name) => headers.get("user-agent")?.includes(name))) {
     throw new Error();
   }
 
