@@ -7,7 +7,10 @@ export const middleware = async (
 ): Promise<NextResponse> => {
   const headers = new Headers(request.headers);
   if (botNames.some((name) => headers.get("user-agent")?.includes(name))) {
-    throw new Error();
+    return new NextResponse(null, {
+      status: 401,
+      headers: { "content-type": "application/json" },
+    });
   }
 
   return NextResponse.next();
