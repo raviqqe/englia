@@ -37,7 +37,7 @@ export default ({ children }: Props): JSX.Element => (
     <head>
       <Script
         async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3202545350013263"
+        src={configuration.adSense.script}
         crossOrigin="anonymous"
       />
     </head>
