@@ -15,17 +15,24 @@ const prefetchDelay = 200;
 interface Props {
   className?: string;
   basePath: string;
+  searchParameter?: boolean;
 }
 
-export const SearchBar = ({ className, basePath }: Props): JSX.Element => {
+export const SearchBar = ({
+  className,
+  basePath,
+  searchParameter,
+}: Props): JSX.Element => {
   const listId = useId();
   const router = useRouter();
   const [word, setWord] = useState("");
 
   const createLink = useCallback(
     (word: string): string =>
-      basePath + "/" + normalizeText(sanitizeInput(word)).toLowerCase(),
-    [basePath]
+      basePath +
+      (searchParameter ? "?word=" : "/") +
+      normalizeText(sanitizeInput(word)).toLowerCase(),
+    [basePath, searchParameter]
   );
 
   useDebounce(
