@@ -1,12 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const botNames = ["SemrushBot"];
+const botPatterns = [/SemrushBot/i];
 
 export const middleware = async (
   request: NextRequest
 ): Promise<NextResponse> => {
   const headers = new Headers(request.headers);
-  if (botNames.some((name) => headers.get("user-agent")?.includes(name))) {
+  if (
+    botPatterns.some((pattern) => pattern.test(headers.get("user-agent") ?? ""))
+  ) {
     return new NextResponse(null, { status: 403 });
   }
 
