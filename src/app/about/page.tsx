@@ -18,9 +18,8 @@ interface Props {
 }
 
 export default async ({
-  searchParams: { word } = {},
+  searchParams: { word = "infinity" } = {},
 }: Props): Promise<JSX.Element> => {
-  word = word ?? "infinity";
   const definition = await wordSearcher.search(word);
 
   return (
