@@ -41,7 +41,7 @@ const contentSecurityPolicy = builder({
       "www.googletagmanager.com",
       "plausible.io",
       "vercel.live",
-      "pagead2.googlesyndication.com",
+      "*.googlesyndication.com",
       "adservice.google.com",
       "partner.googleadservices.com",
     ],
