@@ -11,7 +11,7 @@ const contentSecurityPolicy = `
     *.sentry.io plausible.io www.google-analytics.com
     vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
   img-src 'self' play.google.com get.microsoft.com assets.vercel.com www.google-analytics.com;
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com 
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com
     www.googletagmanager.com plausible.io vercel.live *.googlesyndication.com;
   style-src 'self' 'unsafe-inline'; 
   frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
