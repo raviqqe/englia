@@ -1,10 +1,13 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 export const middleware = async (
   request: NextRequest
 ): Promise<NextResponse> => {
-  return NextResponse.redirect(new URL("/about-2", request.url));
+  if (new Headers(request.headers)) {
+    throw new Error();
+  }
+
+  return NextResponse.next();
 };
 
 export const config = {
