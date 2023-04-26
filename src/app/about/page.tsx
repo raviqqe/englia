@@ -4,8 +4,7 @@ import { WordDefinition } from "@/app/components/server";
 import { buildDefinitionUrl } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
-// TODO Enable SSG.
-// export const dynamic = "force-static";
+export const dynamic = "force-static";
 
 interface Props {
   searchParams?: { word?: string };
