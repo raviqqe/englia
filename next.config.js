@@ -32,6 +32,7 @@ const contentSecurityPolicy = builder({
       "get.microsoft.com",
       "assets.vercel.com",
       "www.google-analytics.com",
+      "pagead2.googlesyndication.com",
     ],
     scriptSrc: [
       "'self'",
