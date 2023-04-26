@@ -18,9 +18,11 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
       <p className={classNames(styles.headline, headlineFont.className)}>
-        AI-enhanced Vocabulary Builder
+        Search, Grasp, Expand Your Vocabulary
       </p>
-      <p className={styles.description}>AI-enhanced vocabulary builder</p>
+      <p className={styles.description}>
+        InfiniDict is an AI-powered English dictionary and vocabulary builder.
+      </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
         <IOsAppBadge />
