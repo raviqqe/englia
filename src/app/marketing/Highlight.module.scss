@@ -1,14 +1,3 @@
-@use "sass:color";
-@import "@/app/system.module";
-
 .container {
-  background: linear-gradient(
-    to bottom,
-    color.adjust($accent-color, $lightness: 35%),
-    color.adjust($accent-color, $lightness: 45%),
-    color.adjust($accent-color, $lightness: 35%)
-  );
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
+  color: white;
 }
