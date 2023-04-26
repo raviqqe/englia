@@ -49,6 +49,7 @@ const contentSecurityPolicy = builder({
     styleSrc: ["'self'", "'unsafe-inline'"],
     frameSrc: [
       "'self'",
+      configuration.domain,
       "googleads.g.doubleclick.net",
       "tpc.googlesyndication.com",
       "www.google.com",
