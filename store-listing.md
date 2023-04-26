@@ -2,34 +2,34 @@
 
 ## App name (up to 30 characters)
 
-InfiniDict: English Dictionary
+InfiniDict: AI English Dictionary
 
 ## Subtitle (up to 30 characters)
 
-AI-powered English dictionary
+Revolutionize your vocabulary!
 
 ## Short description (up to 80 characters)
 
-Search, grasp, and expand your vocabulary with AI! Word search, examples, search history, word lists, flashcards, etc.
+Elevate vocabulary skills with AI! Fast search, examples, lists, flashcards, and more.
 
 ## Promotion (up to 170 characters)
 
-Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
+Discover the ultimate AI-powered dictionary! Quick search, real-life examples, word lists, and flashcards tailored for language learners and enthusiasts.
 
 ## Description (up to 4000 characters)
 
-Welcome to InfiniDict, the AI-powered English dictionary app that delivers comprehensive word definitions and usage examples in seconds. Here are some of the key features that make our app stand out:
+Introducing InfiniDict, the innovative AI-powered English dictionary app that provides comprehensive word definitions and usage examples in a flash. Explore our distinctive features:
 
-- Lightning-fast search: Our app provides lightning-fast results for any word you're looking up, with rich definitions that include example sentences, variations, and audio pronunciations.
-- Real-life usage examples: With a vast database of sentences, our AI-powered examples help you understand how words are used in real-life situations, building your vocabulary and improving your language skills.
-- Automatic search history: Keep track of the words you've searched for with our automatic search history feature, and revisit any definition or example sentence whenever you need to.
-- Word lists: Organize the words you're learning or want to revisit later with our easy-to-use word lists feature, which allows you to categorize your words by topic, difficulty level, or any other criteria you choose.
-- Customizable flashcards: Take your vocabulary learning to the next level with our customizable flashcards feature. Create your own sets of words and use our flashcards to drill yourself on definitions, spelling, and more.
-- Data sync across devices: Whether you're using our app on your phone, tablet, or computer, your search history, lists, and preferences will be automatically synced across all your devices.
-- Infinite remote storage: Never worry about running out of storage for your word lists, flashcards, or search history. Keep everything you need at your fingertips, no matter how many words you're learning.
-- Ad-free premium plan: Upgrade to our premium plan and enjoy an ad-free experience, with no interruptions or distractions as you build your vocabulary.
+- Lightning-fast search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Real-life usage examples: Our expansive database of sentences, powered by AI, illustrates how words are used in actual contexts, enriching your vocabulary and language proficiency.
+- Automatic search history: Effortlessly track words you've looked up with our auto search history feature, and revisit definitions or examples whenever needed.
+- Word lists: Conveniently organize words you're learning or wish to review later using our user-friendly word lists, which can be categorized by topic, difficulty, or any custom criteria.
+- Customizable flashcards: Enhance your vocabulary learning with our personalized flashcards. Craft your own sets and quiz yourself on definitions, spelling, and more.
+- Data sync across devices: Experience seamless synchronization of your search history, lists, and preferences across all devices - be it a phone, tablet, or computer.
+- Infinite remote storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
+- Ad-free premium plan: Opt for our premium plan to enjoy an uninterrupted, ad-free experience while expanding your vocabulary.
 
-Whether you're a student, language learner, or just someone who loves words, InfiniDict has everything you need to enhance your language skills and broaden your vocabulary. Try it out today!
+InfiniDict caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
 
 # Features
 
