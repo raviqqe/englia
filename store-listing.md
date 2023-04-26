@@ -23,7 +23,7 @@ Welcome to InfiniDict, the AI-powered English dictionary app! With our app, you'
 - Flashcards: Take your vocabulary learning to the next level with our flashcards feature. Create your own sets of words, and use our customizable flashcards to drill yourself on definitions, spelling, and more.
 - Data sync among devices: Whether you're using our app on your phone, tablet, or computer, you can be sure that your search history, lists, and preferences will be automatically synced across all your devices. Never lose track of your favorite words again!
 - Infinite remote storage: You'll never have to worry about running out of storage for your word lists, flashcards, or search history. Keep everything you need at your fingertips, no matter how many words you're learning.
-- Ad-free exeprience: Upgrade to our premium plan and enjoy ad-free experience. Say goodbye to interruptions and distractions, and focus on building your vocabulary!
+- Ad-free experience: Upgrade to our premium plan and enjoy ad-free experience. Say goodbye to interruptions and distractions, and focus on building your vocabulary!
 
 Whether you're a student, a language learner, or just someone who loves words, our dictionary app has everything you need to take your vocabulary to the next level. Try it out today!
 
