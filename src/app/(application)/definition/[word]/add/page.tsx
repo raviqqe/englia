@@ -5,7 +5,8 @@ import { decodeWordSlug } from "@/app/utilities";
 
 const defaultWord = "a";
 
-export const dynamic = "force-static";
+// TODO Enable SSG.
+// export const dynamic = "force-static";
 
 export default ({ params: { word } }: Props): JSX.Element => (
   <Modal>
