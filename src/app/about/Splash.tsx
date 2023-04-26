@@ -18,9 +18,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.description}>
       <p className={classNames(styles.headline, headlineFont.className)}>
-        Enlarge your vocabulary <span className={styles.faster}>FASTER</span>{" "}
-        <span className={styles.anywhere}>ANYWHERE</span>.
+        AI-enhanced Vocabulary Builder
       </p>
+      <p className={styles.description}>AI-enhanced vocabulary builder</p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
         <IOsAppBadge />
