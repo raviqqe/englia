@@ -10,15 +10,11 @@
 
 .headlineContainer {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3rem;
-  min-height: 30vh;
-  padding: 5rem 3rem;
+  display: grid;
+  gap: 1rem;
+  padding: 3rem;
 
   @media (max-width: $phone-width) {
-    gap: 2rem;
     padding-inline: 2rem;
   }
 }
@@ -26,29 +22,31 @@
 .headline {
   font-size: 3rem;
   font-weight: bold;
-  color: var(--color-primary);
+  line-height: 1.1;
+  color: var(--primary-color);
   text-shadow: 0 0 1rem var(--inverted-shadow-color);
   margin: 0;
+
+  .green {
+    color: var(--primary-color);
+  }
+
+  .red {
+    color: var(--accent-color);
+  }
+
+  .blue {
+    color: #41729f;
+  }
 
   @media (max-width: $tablet-width) {
     font-size: 2.5rem;
   }
-
-  @media (max-width: $phone-width) {
-    font-size: 2rem;
-  }
-}
-
-.search {
-  color: var(--accent-color);
-}
-
-.grasp {
-  color: var(--primary-color);
 }
 
 .description {
-  color: var(--secondary-text-color);
+  color: var(--primary-text-color);
+  text-shadow: 0 0 1rem var(--inverted-shadow-color);
   margin: 0;
 }
 
@@ -56,8 +54,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
 }
 
 .demo {

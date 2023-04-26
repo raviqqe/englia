@@ -18,7 +18,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.headlineContainer}>
       <p className={classNames(styles.headline, headlineFont.className)}>
-        Search, Grasp, Expand Your Vocabulary
+        <span className={styles.green}>Search</span>,{" "}
+        <span className={styles.blue}>Grasp</span>,{" "}
+        <span className={styles.red}>Expand</span> Vocabulary
       </p>
       <p className={styles.description}>
         InfiniDict is an AI-powered English dictionary and vocabulary builder.
