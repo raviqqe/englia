@@ -10,7 +10,7 @@ AI-powered English dictionary
 
 ## Short description (up to 80 characters)
 
-AI-powered English dictionary
+Search, learn, and memorize English words with AI! The AI-powered English dictionary with examples, search history, word lists, flashcards, etc.
 
 ## Promotion (up to 170 characters)
 
