@@ -10,7 +10,7 @@ Revolutionize your vocabulary!
 
 ## Short description (up to 80 characters)
 
-Elevate vocabulary skills with AI! Fast search, examples, lists, flashcards, and more.
+Elevate vocabulary skills with AI! Fast search, examples, flashcards, and more.
 
 ## Promotion (up to 170 characters)
 
