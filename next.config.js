@@ -2,29 +2,70 @@ import { flow, identity } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import withPwa from "@ducanh2912/next-pwa";
+import builder from "content-security-policy-builder";
 import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
-const contentSecurityPolicy = `
-  default-src 'self' ${configuration.domain} dictionary-d4b4f.firebaseapp.com
-    *.googleapis.com apis.google.com play.google.com get.microsoft.com
-    *.sentry.io plausible.io www.google-analytics.com
-    vercel.com assets.vercel.com vitals.vercel-insights.com vercel.live *.pusher.com;
-  img-src 'self' play.google.com get.microsoft.com assets.vercel.com www.google-analytics.com;
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' apis.google.com
-    www.googletagmanager.com plausible.io vercel.live *.googlesyndication.com;
-  style-src 'self' 'unsafe-inline'; 
-  frame-ancestors 'self' localhost:* ${configuration.domain} *.vercel.app
-`;
+const contentSecurityPolicy = builder({
+  directives: {
+    defaultSrc: [
+      "'self'",
+      configuration.domain,
+      "dictionary-d4b4f.firebaseapp.com",
+      "*.googleapis.com",
+      "apis.google.com",
+      "play.google.com",
+      "get.microsoft.com",
+      "*.sentry.io",
+      "plausible.io",
+      "www.google-analytics.com",
+      "vercel.com",
+      "assets.vercel.com",
+      "vitals.vercel-insights.com",
+      "vercel.live",
+      "*.pusher.com",
+      "pagead2.googlesyndication.com",
+    ],
+    imgSrc: [
+      "'self'",
+      "play.google.com",
+      "get.microsoft.com",
+      "assets.vercel.com",
+      "www.google-analytics.com",
+      "pagead2.googlesyndication.com",
+    ],
+    scriptSrc: [
+      "'self'",
+      "'unsafe-inline'",
+      "'unsafe-eval'",
+      "apis.google.com",
+      "www.googletagmanager.com",
+      "plausible.io",
+      "vercel.live",
+      "*.googlesyndication.com",
+      "adservice.google.com",
+      "partner.googleadservices.com",
+    ],
+    styleSrc: ["'self'", "'unsafe-inline'"],
+    frameSrc: [
+      "'self'",
+      "googleads.g.doubleclick.net",
+      "tpc.googlesyndication.com",
+      "www.google.com",
+    ],
+    frameAncestors: [
+      "'self'",
+      "localhost:*",
+      configuration.domain,
+      "*.vercel.app",
+    ],
+  },
+});
 
 const headers = [
   {
     key: "content-security-policy",
-    // Critical domains:
-    //
-    // - dictionary-d4b4f.firebaseapp.com, apis.google.com: OAuth popup by Firebase
-    // - *.googleapis.com: Firestore API
-    value: contentSecurityPolicy.replace(/\s+/g, " "),
+    value: contentSecurityPolicy,
   },
   {
     key: "referrer-policy",
