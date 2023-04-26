@@ -24,7 +24,8 @@ export const Splash = ({ children }: Props): JSX.Element => (
         InfiniDict is an AI-powered English dictionary and vocabulary builder.
         It is equipped with swift searches, real-life examples, automatic search
         history, personalized word lists, and customizable flashcards. Our
-        multi-platform app is available on any of your devices.
+        multi-platform app is available on any of your devices. Master language
+        effortlessly!
       </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
