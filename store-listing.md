@@ -8,6 +8,10 @@ InfiniDict: English Dictionary
 
 AI-powered English dictionary
 
+## Short description (up to 80 characters)
+
+AI-powered English dictionary
+
 ## Promotion (up to 170 characters)
 
 Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
