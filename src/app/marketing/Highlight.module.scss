@@ -1,0 +1,6 @@
+@use "sass:color";
+@import "@/app/system.module";
+
+.container {
+  color: color.adjust($accent-color, $lightness: 30%);
+}

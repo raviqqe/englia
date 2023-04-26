@@ -1,4 +1,5 @@
 import { Headline } from "../Headline";
+import { Highlight } from "../Highlight";
 import { Screenshot } from "../Screenshot";
 
 interface Props {
@@ -7,7 +8,9 @@ interface Props {
 
 export default ({ searchParams }: Props): JSX.Element => (
   <>
-    <Headline>Create and organize word lists for easy reference.</Headline>
+    <Headline>
+      Create and organize <Highlight>word lists</Highlight> for easy reference.
+    </Headline>
     <Screenshot path="/list/-?fake=true" width={Number(searchParams?.width)} />
   </>
 );
