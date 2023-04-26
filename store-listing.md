@@ -12,7 +12,7 @@ AI-powered English dictionary
 
 Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
 
-## Description
+## Description (up to 4000 characters)
 
 Welcome to InfiniDict, the AI-powered English dictionary app! With our app, you'll have the power of a comprehensive dictionary right at your fingertips, whenever you need it. Here are some of the key features that make our app stand out:
 
