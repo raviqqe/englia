@@ -6,7 +6,7 @@ The AI-powered English dictionary
 
 ## Promotion
 
-Unleash the power of words with our snappy dictionary app! Fast search, word lists, and flashcards for language learners and enthusiasts alike.
+Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
 
 ## Description
 
