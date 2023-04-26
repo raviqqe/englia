@@ -1,6 +1,9 @@
+@use "sass:color";
 @import "@/app/system.module";
 
 .container {
+  @include dark-theme;
+
   display: grid;
   grid-template-rows: 1fr 2.5fr;
   place-items: center;
@@ -13,7 +16,7 @@
     to bottom,
     var(--primary-color),
     70%,
-    var(--accent-color)
+    color.adjust($primary-color, $lightness: -30%)
   );
 
   @media (max-width: $phone-width) {

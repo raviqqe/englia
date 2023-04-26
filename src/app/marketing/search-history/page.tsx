@@ -1,4 +1,5 @@
 import { Headline } from "../Headline";
+import { Highlight } from "../Highlight";
 import { Screenshot } from "../Screenshot";
 
 interface Props {
@@ -8,7 +9,8 @@ interface Props {
 export default ({ searchParams }: Props): JSX.Element => (
   <>
     <Headline>
-      Never lose track of your learning with automatic search history.
+      Never lose track of your learning with{" "}
+      <Highlight>automatic search history</Highlight>.
     </Headline>
     <Screenshot path="/history?fake=true" width={Number(searchParams?.width)} />
   </>
