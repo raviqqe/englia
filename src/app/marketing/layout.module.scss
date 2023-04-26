@@ -2,8 +2,6 @@
 @import "@/app/system.module";
 
 .container {
-  @include dark-theme;
-
   display: grid;
   grid-template-rows: 1fr 2.5fr;
   place-items: center;
