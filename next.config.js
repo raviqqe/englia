@@ -46,14 +46,17 @@ const contentSecurityPolicy = builder({
       "partner.googleadservices.com",
     ],
     styleSrc: ["'self'", "'unsafe-inline'"],
-    frameSrc: ["'self'", "googleads.g.doubleclick.net"],
+    frameSrc: [
+      "'self'",
+      "googleads.g.doubleclick.net",
+      "tpc.googlesyndication.com",
+      "www.google.com",
+    ],
     frameAncestors: [
       "'self'",
       "localhost:*",
       configuration.domain,
       "*.vercel.app",
-      "tpc.googlesyndication.com",
-      "www.google.com",
     ],
   },
 });
