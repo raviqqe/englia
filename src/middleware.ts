@@ -10,8 +10,6 @@ export const middleware = (request: NextRequest): NextResponse => {
     botPatterns.some((pattern) => pattern.test(headers.get("user-agent") ?? ""))
   ) {
     return new NextResponse(null, { status: 403 });
-  } else if (headers.get("rsc") === "1") {
-    return NextResponse.next({ headers: {} });
   }
 
   return NextResponse.next();
