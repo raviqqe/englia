@@ -1,39 +1,43 @@
 # Store listing
 
-## App name
+## App name (up to 30 characters)
 
-InfiniDict: English Dictionary
+InfiniDict: AI English Dictionary
 
-## Subtitle
+## Subtitle (up to 30 characters)
 
-The AI-powered English dictionary
+Revolutionize your vocabulary!
 
-## Promotion
+## Short description (up to 80 characters)
 
-Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
+Elevate vocabulary skills with AI! Fast search, examples, flashcards, and more.
 
-## Description
+## Promotion (up to 170 characters)
 
-Welcome to InfiniDict, the AI-powered English dictionary app! With our app, you'll have the power of a comprehensive dictionary right at your fingertips, whenever you need it. Here are some of the key features that make our app stand out:
+Discover the ultimate AI-powered dictionary! Quick search, real-life examples, word lists, and flashcards tailored for language learners and enthusiasts.
 
-- Fast word definition search: Our app is one of the fastest online dictionaries that provides lightning-fast results for any word you're looking up. Plus, with rich definitions that include example sentences, variations, and audio pronunciations, you'll have all the information you need to truly understand any word.
-- AI-powered examples: AI provides real-life context for each word, helping you understand how it's used in a sentence. With a vast database of sentences, you'll have access to a variety of usage examples that help you build your vocabulary and improve your language skills.
-- Automatic search history: Never forget words you've looked up with our automatic search history feature. You can easily access your previous searches and revisit any word's definition or example sentences.
-- Word lists: Keep track of the words you're learning or the ones you want to revisit later with our easy-to-use word lists feature. Organize your lists by topic, difficulty level, or any other criteria you choose.
-- Flashcards: Take your vocabulary learning to the next level with our flashcards feature. Create your own sets of words, and use our customizable flashcards to drill yourself on definitions, spelling, and more.
-- Data sync among devices: Whether you're using our app on your phone, tablet, or computer, you can be sure that your search history, lists, and preferences will be automatically synced across all your devices. Never lose track of your favorite words again!
-- Infinite remote storage: You'll never have to worry about running out of storage for your word lists, flashcards, or search history. Keep everything you need at your fingertips, no matter how many words you're learning.
-- Ad-free experience: Upgrade to our premium plan and enjoy ad-free experience. Say goodbye to interruptions and distractions, and focus on building your vocabulary!
+## Description (up to 4000 characters)
 
-Whether you're a student, a language learner, or just someone who loves words, our dictionary app has everything you need to take your vocabulary to the next level. Try it out today!
+Introducing InfiniDict, the innovative AI-powered English dictionary app that provides comprehensive word definitions and usage examples in a flash. Explore our distinctive features:
 
-## Features
+- Lightning-fast search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Real-life usage examples: Our expansive database of sentences, powered by AI, illustrates how words are used in actual contexts, enriching your vocabulary and language proficiency.
+- Automatic search history: Effortlessly track words you've looked up with our auto search history feature, and revisit definitions or examples whenever needed.
+- Word lists: Conveniently organize words you're learning or wish to review later using our user-friendly word lists, which can be categorized by topic, difficulty, or any custom criteria.
+- Customizable flashcards: Enhance your vocabulary learning with our personalized flashcards. Craft your own sets and quiz yourself on definitions, spelling, and more.
+- Data sync across devices: Experience seamless synchronization of your search history, lists, and preferences across all devices - be it a phone, tablet, or computer.
+- Infinite remote storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
+- Ad-free premium plan: Opt for our premium plan to enjoy an uninterrupted, ad-free experience while expanding your vocabulary.
 
-- Word definition search
-- Usage examples
+InfiniDict caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
+
+# Features
+
+- Lightning-fast search
+- Real-life usage examples
 - Automatic search history
 - Word lists
-- Flashcards
-- Data sync among devices
+- Customizable flashcards
+- Data sync across devices
 - Infinite remote storage
 - Ad-free premium plan
