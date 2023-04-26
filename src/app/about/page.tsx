@@ -1,15 +1,8 @@
-import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
-import { buildCanonicalUrl, buildDefinitionUrl } from "@/app/utilities";
+import { buildDefinitionUrl } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: buildCanonicalUrl("/about"),
-  },
-};
 
 interface Props {
   searchParams?: { word?: string };
