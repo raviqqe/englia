@@ -29,9 +29,11 @@ Whether you're a student, a language learner, or just someone who loves words, o
 
 ## Features
 
-- Fast word definition search
+- Word definition search
+- Usage examples
 - Automatic search history
 - Word lists
 - Flashcards
 - Data sync among devices
 - Infinite remote storage
+- Ad-free premium plan
