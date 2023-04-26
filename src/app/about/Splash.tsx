@@ -16,7 +16,7 @@ interface Props {
 
 export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
-    <div className={styles.description}>
+    <div className={styles.headlineContainer}>
       <p className={classNames(styles.headline, headlineFont.className)}>
         Search, Grasp, Expand Your Vocabulary
       </p>
