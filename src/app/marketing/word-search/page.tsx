@@ -1,4 +1,5 @@
 import { Headline } from "../Headline";
+import { Highlight } from "../Highlight";
 import { Screenshot } from "../Screenshot";
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 export default ({ searchParams }: Props): JSX.Element => (
   <>
     <Headline>
-      Find word meanings quickly with our lightning-fast search!
+      Find word meanings with our <Highlight>lightning-fast search</Highlight>!
     </Headline>
     <Screenshot
       path="/definition/infinity?fake=true"

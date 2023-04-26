@@ -22,14 +22,17 @@ for platform in google apple microsoft; do
       height=$(dimension height)
       device_width=$(dimension device.width)
       scale=$(dimension scale)
+      file=$directory/$platform/${width}x$height/$(basename "$url").png
 
       npx capture-website \
-        --delay 3 \
+        --delay 4 \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
-        --output $directory/$platform/${width}x$height/$(basename "$url").png \
+        --output $file \
         "https://$domain$url?width=$device_width"
+
+      mogrify -resize ${width}x${height}! $file
     done
   done
 done
