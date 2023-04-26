@@ -1,12 +1,12 @@
+import { type Metadata } from "next";
 import { type ReactNode } from "react";
+import { buildCanonicalUrl } from "../utilities";
 import { FeatureSet } from "./FeatureSet";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
-import { Metadata } from "next";
-import { buildCanonicalUrl } from "../utilities";
 
 export const metadata: Metadata = {
   alternates: {
