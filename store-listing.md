@@ -1,14 +1,14 @@
 # Store listing
 
-## App name
+## App name (up to 30 characters)
 
 InfiniDict: English Dictionary
 
-## Subtitle
+## Subtitle (up to 30 characters)
 
-The AI-powered English dictionary
+AI-powered English dictionary
 
-## Promotion
+## Promotion (up to 170 characters)
 
 Unleash the power of words with our AI-powered dictionary app! Fast search, examples, word lists, and flashcards for language learners and enthusiasts alike.
 
