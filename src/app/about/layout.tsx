@@ -5,6 +5,14 @@ import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
+import { Metadata } from "next";
+import { buildCanonicalUrl } from "../utilities";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: buildCanonicalUrl("/about"),
+  },
+};
 
 interface Props {
   children: ReactNode;
