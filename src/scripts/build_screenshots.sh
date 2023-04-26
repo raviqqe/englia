@@ -25,7 +25,7 @@ for platform in google apple microsoft; do
       file=$directory/$platform/${width}x$height/$(basename "$url").png
 
       npx capture-website \
-        --delay 3 \
+        --delay 4 \
         --width $(expr $width / $scale) \
         --height $(expr $height / $scale) \
         --scale-factor $scale \
