@@ -1,6 +1,9 @@
 import { type Metadata } from "next";
-import { buildCanonicalUrl } from "../utilities";
-import Page from "./[word]/page";
+import styles from "./page.module.scss";
+import { Link, WordNotFoundMessage } from "@/app/components";
+import { WordDefinition } from "@/app/components/server";
+import { buildCanonicalUrl, buildDefinitionUrl } from "@/app/utilities";
+import { wordSearcher } from "@/main/server";
 
 export const metadata: Metadata = {
   alternates: {
@@ -8,5 +11,27 @@ export const metadata: Metadata = {
   },
 };
 
-// @ts-expect-error server-component
-export default (): JSX.Element => <Page params={{ word: "infinity" }} />;
+interface Props {
+  searchParams?: { word?: string };
+}
+
+export default async ({
+  searchParams: { word = "infinity" } = {},
+}: Props): Promise<JSX.Element> => {
+  const definition = await wordSearcher.search(word);
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.definition}>
+        {definition ? (
+          <WordDefinition definition={definition} />
+        ) : (
+          <WordNotFoundMessage word={word} />
+        )}
+      </div>
+      <div className={styles.linkContainer}>
+        <Link href={buildDefinitionUrl(word)}>View in App</Link>
+      </div>
+    </div>
+  );
+};
