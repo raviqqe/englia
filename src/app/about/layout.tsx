@@ -10,6 +10,7 @@ import { Headline } from "./Headline";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
+import { ColorText } from "./ColorText";
 
 export const metadata: Metadata = {
   alternates: {
@@ -29,7 +30,9 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="center"
     >
-      <Headline>Embrace Language Mastery</Headline>
+      <Headline>
+        Embrace Language <ColorText color="red">Mastery</ColorText>
+      </Headline>
       <Description>
         Unleash your full language potential with InfiniDict's AI-driven
         capabilities. Dive into a world where words come to life, and learning
@@ -40,7 +43,9 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="right"
     >
-      <Headline>Accelerate Your Learning Journey</Headline>
+      <Headline>
+        <ColorText color="red">Accelerate</ColorText> Your Learning Journey
+      </Headline>
       <Description>
         {configuration.name}'s rapid search and real-life examples empower you
         to understand words in context and broaden your vocabulary, making
@@ -51,7 +56,10 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="left"
     >
-      <Headline>Personalize Your Word Adventure</Headline>
+      <Headline>
+        <ColorText color="blue">Personalize</ColorText> Your Word{" "}
+        <ColorText color="green">Adventure</ColorText>
+      </Headline>
       <Description>
         Customize your learning experience with tailored word lists and adaptive
         flashcards, specifically designed to cater to your unique language goals
@@ -62,7 +70,9 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="right"
     >
-      <Headline>Seamlessly Connected</Headline>
+      <Headline>
+        <ColorText color="blue">Seamlessly</ColorText> Connected
+      </Headline>
       <Description>
         Stay in sync with your language progress across multiple devices,
         ensuring your search history, word lists, and flashcards are always
@@ -73,7 +83,10 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="left"
     >
-      <Headline>Uninterrupted Learning Bliss</Headline>
+      <Headline>
+        <ColorText color="blue">Uninterrupted</ColorText>{" "}
+        <ColorText color="green">Learning</ColorText> Bliss
+      </Headline>
       <Description>
         Immerse yourself in an ad-free environment with InfiniDict's premium
         plan, allowing you to focus solely on expanding your vocabulary and
