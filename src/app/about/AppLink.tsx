@@ -8,6 +8,6 @@ export const AppLink = (): JSX.Element => (
     href="/"
     title={`${configuration.name} web app`}
   >
-    Go to app
+    Get Started
   </Link>
 );
