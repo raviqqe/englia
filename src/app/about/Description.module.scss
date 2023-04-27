@@ -1,3 +1,11 @@
+@import "@/app/system.module";
+
 .container {
+  font-size: 1.2rem;
+  color: #666;
   margin: 0;
+
+  @media (max-width: $phone-width) {
+    font-size: 1.1rem;
+  }
 }
