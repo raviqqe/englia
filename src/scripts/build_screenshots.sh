@@ -15,7 +15,7 @@ for platform in google apple microsoft; do
   for index in $(seq $(jq "$key.sizes | length" screenshots.json)); do
     index=$((index - 1))
 
-    for url in $(jq -r .urls[] screenshots.json); do
+    for url in $(jq -r .storeListing.urls[] screenshots.json); do
       dimension() {
         jq $key.sizes[$index].$1 screenshots.json
       }
