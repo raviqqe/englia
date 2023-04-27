@@ -14,7 +14,7 @@
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:png": "src/scripts/build_png.sh",
     "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
-    "build:screenshots:store-listing": "src/scripts/build_screenshots.sh",
+    "build:screenshots:store-listing": "src/scripts/build_store_listing_screenshots.sh",
     "analyze": "ANALYZE=true npm run build:next",
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
