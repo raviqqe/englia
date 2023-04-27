@@ -1,57 +1,76 @@
 {
-  "urls": [
-    "/marketing/word-search",
-    "/marketing/examples",
-    "/marketing/search-history",
-    "/marketing/word-lists",
-    "/marketing/flashcards"
-  ],
-  "apple": {
+  "landing": {
+    "urls": ["/definition/infinity?fake=true", "/history?fake=true"],
     "sizes": [
       {
-        "width": 1290,
-        "height": 2796,
-        "scale": 4,
-        "device": { "width": 414 }
-      },
-      {
-        "width": 1242,
-        "height": 2208,
-        "scale": 4,
-        "device": { "width": 414 }
-      },
-      {
-        "width": 2732,
+        "width": 1152,
         "height": 2048,
-        "scale": 4,
-        "device": { "width": 1024 }
-      }
-    ]
-  },
-  "google": {
-    "sizes": [
-      {
-        "width": 2160,
-        "height": 3840,
-        "scale": 4,
-        "device": { "width": 412 }
+        "scale": 2
       },
       {
-        "width": 3840,
-        "height": 2160,
-        "scale": 4,
-        "device": { "width": 1280 }
+        "width": 3200,
+        "height": 1800,
+        "scale": 2
       }
     ]
   },
-  "microsoft": {
-    "sizes": [
-      {
-        "width": 3840,
-        "height": 2160,
-        "scale": 4,
-        "device": { "width": 1280 }
+  "storeListing": {
+    "urls": [
+      "/marketing/word-search",
+      "/marketing/examples",
+      "/marketing/search-history",
+      "/marketing/word-lists",
+      "/marketing/flashcards"
+    ],
+    "platforms": {
+      "apple": {
+        "sizes": [
+          {
+            "width": 1290,
+            "height": 2796,
+            "scale": 4,
+            "device": { "width": 414 }
+          },
+          {
+            "width": 1242,
+            "height": 2208,
+            "scale": 4,
+            "device": { "width": 414 }
+          },
+          {
+            "width": 2732,
+            "height": 2048,
+            "scale": 4,
+            "device": { "width": 1024 }
+          }
+        ]
+      },
+      "google": {
+        "sizes": [
+          {
+            "width": 2160,
+            "height": 3840,
+            "scale": 4,
+            "device": { "width": 412 }
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "scale": 4,
+            "device": { "width": 1280 }
+          }
+        ]
+      },
+      "microsoft": {
+        "sizes": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "scale": 4,
+            "device": { "width": 1280 }
+          }
+        ]
       }
-    ]
+    }
   }
 }
