@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client";
+import { Headline } from "./Headline";
 import styles from "./Splash.module.scss";
 import { headlineFont } from "./utilities";
 import {
@@ -10,7 +11,6 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
-import { Headline } from "./Headline";
 
 interface Props {
   children: ReactNode;
