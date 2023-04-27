@@ -2,6 +2,7 @@ import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { Image } from "../components";
 import { buildCanonicalUrl } from "../utilities";
+import { ColorText } from "./ColorText";
 import { Description } from "./Description";
 import { Feature } from "./Feature";
 import { Footer } from "./Footer";
@@ -10,7 +11,6 @@ import { Headline } from "./Headline";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
-import { ColorText } from "./ColorText";
 
 export const metadata: Metadata = {
   alternates: {
