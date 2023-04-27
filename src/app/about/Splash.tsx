@@ -24,7 +24,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.blue}>Grasp</span>,{" "}
         <span className={styles.red}>Expand</span> Vocabulary
       </Headline>
-      <headline className={styles.description}>
+      <p className={styles.description}>
         Explore {configuration.name}, the AI-driven English dictionary for
         vocabulary growth. Enjoy swift searches, real-world examples, seamless
         history, personalized word lists, and adaptive flashcards. Master
