@@ -11,10 +11,11 @@
 .headlineContainer {
   flex: 1;
   display: grid;
-  gap: 1rem;
+  gap: 2rem;
   padding: 3rem;
 
   @media (max-width: $phone-width) {
+    gap: 1rem;
     padding: 2rem;
   }
 }
@@ -50,9 +51,14 @@
 }
 
 .description {
-  color: var(--primary-text-color);
+  font-size: 1.2rem;
+  color: #666;
   text-shadow: 0 0 1rem var(--inverted-shadow-color);
   margin: 0;
+
+  @media (max-width: $phone-width) {
+    font-size: 1.1rem;
+  }
 }
 
 .applicationLinks {
