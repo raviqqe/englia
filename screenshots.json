@@ -6,6 +6,22 @@
     "/marketing/word-lists",
     "/marketing/flashcards"
   ],
+  "general": {
+    "sizes": [
+      {
+        "width": 2160,
+        "height": 3840,
+        "scale": 4,
+        "device": { "width": 412 }
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "scale": 4,
+        "device": { "width": 1280 }
+      }
+    ]
+  },
   "apple": {
     "sizes": [
       {
