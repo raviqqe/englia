@@ -10,12 +10,14 @@ directory=asset/screenshots
 rm -rf $directory
 
 for platform in google apple microsoft; do
-  for index in $(seq $(jq ".$platform.sizes | length" screenshots.json)); do
+  key=.storeListing.$platform
+
+  for index in $(seq $(jq "$key.sizes | length" screenshots.json)); do
     index=$((index - 1))
 
     for url in $(jq -r .urls[] screenshots.json); do
       dimension() {
-        jq .$platform.sizes[$index].$1 screenshots.json
+        jq $key.sizes[$index].$1 screenshots.json
       }
 
       width=$(dimension width)
