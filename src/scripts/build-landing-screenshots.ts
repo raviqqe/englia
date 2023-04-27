@@ -12,8 +12,11 @@ for (const path of screenshotConfiguration.landing.urls) {
     const url = new URL(path, baseUrl);
     const file = join(directory, basename(url.pathname) + ".png");
 
+    // eslint-disable-nnext-line no-console
+    console.log({ url, file });
+
     await rm(file);
-    await captureWebsite.file(baseUrl + path, file, {
+    await captureWebsite.file(url.toString(), file, {
       delay: 4,
       height: options.height,
       scaleFactor: options.scale,
