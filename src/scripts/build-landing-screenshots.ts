@@ -13,7 +13,7 @@ for (const path of screenshotConfiguration.landing.urls) {
     const file = join(directory, basename(url.pathname) + ".png");
 
     // eslint-disable-nnext-line no-console
-    console.log({ url, file });
+    console.log({ url: url.toString(), file, options });
 
     await rm(file);
     await captureWebsite.file(url.toString(), file, {
