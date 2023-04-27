@@ -1,6 +1,6 @@
-import configuration from "@/configuration.json";
-import screenshotConfiguration from "@/../screenshots.json";
 import { rmdir, mkdir } from "node:fs/promises";
+import screenshotConfiguration from "@/../screenshots.json";
+import configuration from "@/configuration.json";
 import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer";
 
 const directory = "asset/screenshots/landing";

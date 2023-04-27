@@ -1,6 +1,6 @@
-import configuration from "@/configuration.json";
-import screenshotConfiguration from "@/../screenshots.json";
 import { mkdir, rmdir } from "node:fs/promises";
+import screenshotConfiguration from "@/../screenshots.json";
+import configuration from "@/configuration.json";
 import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer";
 
 for (const [platform, { sizes }] of Object.entries(
@@ -18,7 +18,9 @@ for (const [platform, { sizes }] of Object.entries(
       await capturer.capture(
         path +
           "?" +
-          new URLSearchParams({ width: options.device.width.toString() }),
+          new URLSearchParams({
+            width: options.device.width.toString(),
+          }).toString(),
         options
       );
     }

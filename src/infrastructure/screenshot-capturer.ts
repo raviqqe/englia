@@ -1,7 +1,7 @@
-import captureWebsite from "capture-website";
 import { exec } from "node:child_process";
 import { basename, join } from "node:path";
 import { promisify } from "node:util";
+import captureWebsite from "capture-website";
 
 interface ScreenshotConfiguration {
   width: number;
@@ -27,8 +27,14 @@ export class ScreenshotCapturer {
       basename(url.pathname) + ".png"
     );
 
-    // eslint-disable-nnext-line no-console
-    console.log({ url: url.toString(), file, width, height, scale });
+    // eslint-disable-next-line no-console
+    console.log({
+      file,
+      height,
+      scale,
+      url: url.toString(),
+      width,
+    });
 
     await captureWebsite.file(url.toString(), file, {
       delay: 4,
