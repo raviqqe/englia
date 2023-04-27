@@ -24,12 +24,11 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.red}>Expand</span> Vocabulary
       </p>
       <p className={styles.description}>
-        Discover <ApplicationName className={styles.applicationName} />, the
-        cutting-edge AI-powered English dictionary and vocabulary enhancement
-        tool. Experience rapid searches, real-world examples, seamless search
-        history management, tailored word lists, and adaptive flashcards. Our
-        versatile, multi-platform app adapts to all your devices, empowering you
-        to master language effortlessly and efficiently.
+        Explore <ApplicationName className={styles.applicationName} />, the
+        AI-driven English dictionary for vocabulary growth. Enjoy swift
+        searches, real-world examples, seamless history, personalized word
+        lists, and adaptive flashcards. Master language effortlessly across
+        devices.
       </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
