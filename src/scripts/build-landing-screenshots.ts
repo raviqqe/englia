@@ -7,7 +7,7 @@ const directory = "asset/screenshots/landing";
 
 const capturer = new ScreenshotCapturer(
   "https://" + configuration.domain,
-  "asset/screenshots/landing"
+  directory
 );
 
 await rmdir(directory, { recursive: true });
