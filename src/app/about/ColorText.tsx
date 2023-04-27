@@ -10,5 +10,5 @@ interface Props {
 }
 
 export const ColorText = ({ children, color }: Props): JSX.Element => (
-  <span className={classes("container", color)}>{children}</span>
+  <span className={classes(color)}>{children}</span>
 );
