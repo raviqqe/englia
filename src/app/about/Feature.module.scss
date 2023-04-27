@@ -20,15 +20,15 @@
   background-color: var(--primary-surface-color);
 
   &.green {
-    background: background-color($green-color);
+    background: #{background-color($green-color)};
   }
 
   &.red {
-    background: background-color($red-color);
+    background: #{background-color($red-color)};
   }
 
   &.blue {
-    background: background-color($blue-color);
+    background: #{background-color($blue-color)};
   }
 
   &.center {
