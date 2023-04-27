@@ -38,9 +38,9 @@ export class ScreenshotCapturer {
 
     await captureWebsite.file(url.toString(), file, {
       delay: 4,
-      height: height / scale,
+      height: Math.round(height / scale),
       scaleFactor: scale,
-      width: width / scale,
+      width: Math.round(width / scale),
     });
     await promisify(exec)(`mogrify -resize ${width}x${height}! ${file}`);
   }
