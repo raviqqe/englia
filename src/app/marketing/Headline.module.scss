@@ -1,7 +1,8 @@
+@use "sass:color";
 @import "@/app/system.module";
 
 .container {
-  color: #ddd;
+  color: color.adjust(#41729f, $lightness: 45%);
   font-size: 2.5rem;
   text-shadow: var(--text-shadow);
   margin: 0;
