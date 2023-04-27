@@ -1,7 +1,7 @@
+import { execFile } from "node:child_process";
 import { basename, join } from "node:path";
 import { promisify } from "node:util";
 import captureWebsite from "capture-website";
-import { execFile } from "node:child_process";
 
 interface ScreenshotConfiguration {
   width: number;
