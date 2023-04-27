@@ -26,7 +26,7 @@ Introducing InfiniDict, the innovative AI-powered English dictionary app that pr
 - Word lists: Conveniently organize words you're learning or wish to review later using our user-friendly word lists, which can be categorized by topic, difficulty, or any custom criteria.
 - Customizable flashcards: Enhance your vocabulary learning with our personalized flashcards. Craft your own sets and quiz yourself on definitions, spelling, and more.
 - Data sync across devices: Experience seamless synchronization of your search history, lists, and preferences across all devices - be it a phone, tablet, or computer.
-- Infinite remote storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
+- Infinite storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
 - Ad-free premium plan: Opt for our premium plan to enjoy an uninterrupted, ad-free experience while expanding your vocabulary.
 
 InfiniDict caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
@@ -39,5 +39,5 @@ InfiniDict caters to students, language learners, and word enthusiasts alike, of
 - Word lists
 - Customizable flashcards
 - Data sync across devices
-- Infinite remote storage
+- Infinite storage
 - Ad-free premium plan

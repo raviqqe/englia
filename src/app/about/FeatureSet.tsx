@@ -66,7 +66,7 @@ export const FeatureSet = (): JSX.Element => (
         }
         title="Infinite remote storage"
       >
-        With our app's infinite remote storage, you can save any amount of your
+        With our app's infinite storage, you can save any amount of your
         search history and word lists that are always available on any devices.
       </Feature>
     </ul>
