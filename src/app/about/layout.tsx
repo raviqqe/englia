@@ -31,8 +31,7 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="center"
     >
       <Headline>
-        <ColorText color="green">Embrace</ColorText> Language{" "}
-        <ColorText color="red">Mastery</ColorText>
+        <ColorText color="green">Embrace Language Mastery</ColorText>
       </Headline>
       <Description>
         Unleash your full language potential with InfiniDict's AI-driven
@@ -46,8 +45,7 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="right"
     >
       <Headline>
-        <ColorText color="red">Accelerate</ColorText> Your{" "}
-        <ColorText color="green">Learning</ColorText> Journey
+        <ColorText color="blue">Accelerate Your Learning Journey</ColorText>
       </Headline>
       <Description>
         {configuration.name}'s rapid search and real-life examples empower you
@@ -61,8 +59,7 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="left"
     >
       <Headline>
-        <ColorText color="blue">Personalize</ColorText> Your Word{" "}
-        <ColorText color="green">Adventure</ColorText>
+        <ColorText color="red">Personalize Your Word Adventure</ColorText>
       </Headline>
       <Description>
         Customize your learning experience with tailored word lists and adaptive
@@ -76,7 +73,7 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="right"
     >
       <Headline>
-        <ColorText color="red">Seamlessly</ColorText> Connected
+        <ColorText color="green">Seamlessly Connected</ColorText>
       </Headline>
       <Description>
         Stay in sync with your language progress across multiple devices,
@@ -90,8 +87,7 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="left"
     >
       <Headline>
-        <ColorText color="blue">Uninterrupted</ColorText>{" "}
-        <ColorText color="green">Learning</ColorText> Bliss
+        <ColorText color="blue">Uninterrupted Learning Bliss</ColorText>
       </Headline>
       <Description>
         Immerse yourself in an ad-free environment with InfiniDict's premium
