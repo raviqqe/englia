@@ -1,15 +1,15 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
+import { Image } from "../components";
 import { buildCanonicalUrl } from "../utilities";
-import configuration from "@/configuration.json";
+import { Description } from "./Description";
+import { Feature } from "./Feature";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Headline } from "./Headline";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
-import { Feature } from "./Feature";
-import { Headline } from "./Headline";
-import { Image } from "../components";
-import { Description } from "./Description";
+import configuration from "@/configuration.json";
 
 export const metadata: Metadata = {
   alternates: {
@@ -26,7 +26,7 @@ export default ({ children }: Props): JSX.Element => (
     <Header />
     <Splash>{children}</Splash>
     <Feature
-      image={<Image alt="icon" src="/icon.svg" height={100} width={100} />}
+      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
     >
       <Headline>Embrace Language Mastery</Headline>
       <Description>
@@ -36,7 +36,7 @@ export default ({ children }: Props): JSX.Element => (
       </Description>
     </Feature>
     <Feature
-      image={<Image alt="icon" src="/icon.svg" height={100} width={100} />}
+      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="center"
     >
       <Headline>Accelerate Your Learning Journey</Headline>
@@ -47,7 +47,7 @@ export default ({ children }: Props): JSX.Element => (
       </Description>
     </Feature>
     <Feature
-      image={<Image alt="icon" src="/icon.svg" height={100} width={100} />}
+      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="right"
     >
       <Headline>Personalize Your Word Adventure</Headline>
@@ -58,7 +58,7 @@ export default ({ children }: Props): JSX.Element => (
       </Description>
     </Feature>
     <Feature
-      image={<Image alt="icon" src="/icon.svg" height={100} width={100} />}
+      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="left"
     >
       <Headline>Seamlessly Connected</Headline>
@@ -69,7 +69,7 @@ export default ({ children }: Props): JSX.Element => (
       </Description>
     </Feature>
     <Feature
-      image={<Image alt="icon" src="/icon.svg" height={100} width={100} />}
+      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="center"
     >
       <Headline>Uninterrupted Learning Bliss</Headline>

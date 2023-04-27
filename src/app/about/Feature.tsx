@@ -1,6 +1,6 @@
-import { ReactNode } from "react";
-import styles from "./Feature.module.scss";
 import classNames from "classnames/bind";
+import { type ReactNode } from "react";
+import styles from "./Feature.module.scss";
 
 const classes = classNames.bind(styles);
 
