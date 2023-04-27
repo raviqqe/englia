@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client";
+import { ColorText } from "./ColorText";
 import { Description } from "./Description";
 import { Headline } from "./Headline";
 import styles from "./Splash.module.scss";
@@ -12,7 +13,6 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
-import { ColorText } from "./ColorText";
 
 interface Props {
   children: ReactNode;
