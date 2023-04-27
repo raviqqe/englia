@@ -71,7 +71,7 @@ export default ({ children }: Props): JSX.Element => (
     </Feature>
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
-      imagePosition="center"
+      imagePosition="left"
     >
       <Headline>Uninterrupted Learning Bliss</Headline>
       <Description>
