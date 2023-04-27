@@ -8,8 +8,8 @@ import {
   AndroidAppBadge,
   WindowsAppBadge,
   IOsAppBadge,
-  ApplicationName,
 } from "@/app/components";
+import configuration from "@/configuration.json";
 
 interface Props {
   children: ReactNode;
@@ -24,11 +24,10 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.red}>Expand</span> Vocabulary
       </p>
       <p className={styles.description}>
-        Explore <ApplicationName className={styles.applicationName} />, the
-        AI-driven English dictionary for vocabulary growth. Enjoy swift
-        searches, real-world examples, seamless history, personalized word
-        lists, and adaptive flashcards. Master language effortlessly across
-        devices.
+        Explore {configuration.name}, the AI-driven English dictionary for
+        vocabulary growth. Enjoy swift searches, real-world examples, seamless
+        history, personalized word lists, and adaptive flashcards. Master
+        language effortlessly across devices.
       </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
