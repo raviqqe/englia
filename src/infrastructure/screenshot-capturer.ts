@@ -1,7 +1,7 @@
-import { exec } from "node:child_process";
 import { basename, join } from "node:path";
 import { promisify } from "node:util";
 import captureWebsite from "capture-website";
+import { execFile } from "node:child_process";
 
 interface ScreenshotConfiguration {
   width: number;
@@ -42,6 +42,11 @@ export class ScreenshotCapturer {
       scaleFactor: scale,
       width: Math.round(width / scale),
     });
-    await promisify(exec)(`mogrify -resize ${width}x${height}! ${file}`);
+
+    await promisify(execFile)("mogrify", [
+      "-resize",
+      `${width}x${height}!`,
+      file,
+    ]);
   }
 }
