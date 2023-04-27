@@ -19,6 +19,6 @@ export const Feature = ({
 }: Props): JSX.Element => (
   <div className={classes(styles.container, imagePosition, className)}>
     <div className={styles.content}>{children}</div>
-    {image}
+    <div className={styles.image}>{image}</div>
   </div>
 );
