@@ -31,7 +31,8 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="center"
     >
       <Headline>
-        Embrace Language <ColorText color="red">Mastery</ColorText>
+        <ColorText color="green">Embrace</ColorText> Language{" "}
+        <ColorText color="red">Mastery</ColorText>
       </Headline>
       <Description>
         Unleash your full language potential with InfiniDict's AI-driven
@@ -44,7 +45,8 @@ export default ({ children }: Props): JSX.Element => (
       imagePosition="right"
     >
       <Headline>
-        <ColorText color="red">Accelerate</ColorText> Your Learning Journey
+        <ColorText color="red">Accelerate</ColorText> Your{" "}
+        <ColorText color="green">Learning</ColorText> Journey
       </Headline>
       <Description>
         {configuration.name}'s rapid search and real-life examples empower you
