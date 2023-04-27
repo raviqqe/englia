@@ -12,6 +12,7 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
+import { ColorText } from "./ColorText";
 
 interface Props {
   children: ReactNode;
@@ -21,9 +22,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.headlineContainer}>
       <Headline className={classNames(styles.headline, headlineFont.className)}>
-        <span className={styles.green}>Search</span>,{" "}
-        <span className={styles.blue}>Grasp</span>,{" "}
-        <span className={styles.red}>Expand</span> Vocabulary
+        <ColorText color="green">Search</ColorText>,{" "}
+        <ColorText color="blue">Grasp</ColorText>,{" "}
+        <ColorText color="red">Expand</ColorText> Vocabulary
       </Headline>
       <Description className={styles.description}>
         Explore {configuration.name}, the AI-driven English dictionary for
