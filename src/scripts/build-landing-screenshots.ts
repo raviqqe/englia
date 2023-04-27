@@ -5,10 +5,7 @@ import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer";
 
 const directory = "asset/screenshots/landing";
 
-const capturer = new ScreenshotCapturer(
-  "https://" + configuration.domain,
-  directory
-);
+const capturer = new ScreenshotCapturer(configuration.domain, directory);
 
 await rmdir(directory, { recursive: true });
 
