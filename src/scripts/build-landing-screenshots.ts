@@ -15,7 +15,7 @@ for (const path of screenshotConfiguration.landing.urls) {
     // eslint-disable-nnext-line no-console
     console.log({ url: url.toString(), file, options });
 
-    await rm(file);
+    await rm(file, { force: true });
     await captureWebsite.file(url.toString(), file, {
       delay: 4,
       height: options.height,
