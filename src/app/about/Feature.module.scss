@@ -4,8 +4,8 @@
 @function background-color($color) {
   @return linear-gradient(
     to bottom,
-    color.adjust($color, $lightness: 40%),
-    1%,
+    color.adjust($color, $lightness: 50%),
+    5%,
     white
   );
 }
