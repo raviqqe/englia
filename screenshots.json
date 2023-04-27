@@ -3,16 +3,14 @@
     "urls": ["/definition/astonish?fake=true", "/history?fake=true"],
     "sizes": [
       {
-        "width": 2160,
-        "height": 3840,
-        "scale": 4,
-        "device": { "width": 412 }
+        "width": 1152,
+        "height": 2048,
+        "scale": 2
       },
       {
-        "width": 3840,
-        "height": 2160,
-        "scale": 4,
-        "device": { "width": 1280 }
+        "width": 3200,
+        "height": 1800,
+        "scale": 2
       }
     ]
   },
