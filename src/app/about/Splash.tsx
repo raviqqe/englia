@@ -8,8 +8,8 @@ import {
   AndroidAppBadge,
   WindowsAppBadge,
   IOsAppBadge,
-  ApplicationName,
 } from "@/app/components";
+import configuration from "@/configuration.json";
 
 interface Props {
   children: ReactNode;
@@ -24,11 +24,10 @@ export const Splash = ({ children }: Props): JSX.Element => (
         <span className={styles.red}>Expand</span> Vocabulary
       </p>
       <p className={styles.description}>
-        <ApplicationName className={styles.applicationName} /> is an AI-powered
-        English dictionary and vocabulary builder. It is equipped with swift
-        searches, real-life examples, automatic search history, personalized
-        word lists, and customizable flashcards. Our multi-platform app is
-        available on any of your devices. Master language effortlessly!
+        Explore {configuration.name}, the AI-driven English dictionary for
+        vocabulary growth. Enjoy swift searches, real-world examples, seamless
+        history, personalized word lists, and adaptive flashcards. Master
+        language effortlessly across devices.
       </p>
       <div className={styles.applicationLinks}>
         <AndroidAppBadge />
