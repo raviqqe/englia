@@ -43,6 +43,7 @@ export default ({ children }: Props): JSX.Element => (
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="right"
+      backgroundColor="blue"
     >
       <Headline>
         <ColorText color="red">Accelerate</ColorText> Your{" "}
@@ -57,6 +58,7 @@ export default ({ children }: Props): JSX.Element => (
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="left"
+      backgroundColor="red"
     >
       <Headline>
         <ColorText color="blue">Personalize</ColorText> Your Word{" "}
@@ -71,9 +73,10 @@ export default ({ children }: Props): JSX.Element => (
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="right"
+      backgroundColor="green"
     >
       <Headline>
-        <ColorText color="blue">Seamlessly</ColorText> Connected
+        <ColorText color="red">Seamlessly</ColorText> Connected
       </Headline>
       <Description>
         Stay in sync with your language progress across multiple devices,
@@ -84,6 +87,7 @@ export default ({ children }: Props): JSX.Element => (
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="left"
+      backgroundColor="blue"
     >
       <Headline>
         <ColorText color="blue">Uninterrupted</ColorText>{" "}

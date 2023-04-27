@@ -9,6 +9,7 @@ interface Props {
   image: ReactNode;
   children: ReactNode;
   imagePosition?: "left" | "right" | "center";
+  backgroundColor?: "red" | "green" | "blue";
 }
 
 export const Feature = ({
@@ -16,8 +17,16 @@ export const Feature = ({
   image,
   children,
   imagePosition = "center",
+  backgroundColor,
 }: Props): JSX.Element => (
-  <div className={classes(styles.container, imagePosition, className)}>
+  <div
+    className={classes(
+      styles.container,
+      imagePosition,
+      backgroundColor,
+      className
+    )}
+  >
     <div className={styles.content}>{children}</div>
     <div className={styles.image}>{image}</div>
   </div>

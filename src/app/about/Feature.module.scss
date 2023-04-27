@@ -1,3 +1,15 @@
+@use "sass:color";
+@import "@/app/colors.module";
+
+@function background-color($color) {
+  @return linear-gradient(
+    to bottom,
+    color.adjust($color, $lightness: 40%),
+    1%,
+    white
+  );
+}
+
 .container {
   display: flex;
   justify-content: center;
@@ -6,6 +18,18 @@
   padding: 3rem;
   gap: 3rem;
   background-color: var(--primary-surface-color);
+
+  &.green {
+    background: background-color($green-color);
+  }
+
+  &.red {
+    background: background-color($red-color);
+  }
+
+  &.blue {
+    background: background-color($blue-color);
+  }
 
   &.center {
     flex-direction: column;
