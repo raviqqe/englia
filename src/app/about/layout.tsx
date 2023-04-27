@@ -30,9 +30,7 @@ export default ({ children }: Props): JSX.Element => (
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
       imagePosition="center"
     >
-      <Headline>
-        <ColorText color="green">Embrace Language Mastery</ColorText>
-      </Headline>
+      <Headline>Embrace Language Mastery</Headline>
       <Description>
         Unleash your full language potential with InfiniDict's AI-driven
         capabilities. Dive into a world where words come to life, and learning
