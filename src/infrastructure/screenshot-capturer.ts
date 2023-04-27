@@ -1,7 +1,9 @@
 import captureWebsite from "capture-website";
+import { exec } from "node:child_process";
 import { basename, join } from "node:path";
+import { promisify } from "node:util";
 
-interface ScreenshotOptions {
+interface ScreenshotConfiguration {
   width: number;
   height: number;
   scale: number;
@@ -16,7 +18,7 @@ export class ScreenshotCapturer {
 
   public async capture(
     path: string,
-    { width, height, scale }: ScreenshotOptions
+    { width, height, scale }: ScreenshotConfiguration
   ): Promise<void> {
     const url = new URL(path, this.baseUrl);
     const file = join(
@@ -34,5 +36,6 @@ export class ScreenshotCapturer {
       scaleFactor: scale,
       width: width / scale,
     });
+    await promisify(exec)(`mogrify -resize ${width}x${height}! ${file}`);
   }
 }

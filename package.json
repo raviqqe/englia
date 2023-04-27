@@ -15,7 +15,7 @@
     "build:png": "src/scripts/build_png.sh",
     "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
-    "build:screenshots:store-listing": "src/scripts/build_store_listing_screenshots.sh",
+    "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "analyze": "ANALYZE=true npm run build:next",
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
