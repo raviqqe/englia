@@ -1,5 +1,5 @@
 {
-  "about": {
+  "landing": {
     "urls": ["/definition/astonish?fake=true", "/history?fake=true"],
     "sizes": [
       {
