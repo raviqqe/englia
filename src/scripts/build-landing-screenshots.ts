@@ -2,10 +2,12 @@ import configuration from "@/configuration.json";
 import screenshotConfiguration from "@/../screenshots.json";
 import captureWebsite from "capture-website";
 import { basename, join } from "node:path";
-import { rm } from "node:fs/promises";
+import { rmdir } from "node:fs/promises";
 
 const baseUrl = "https://" + configuration.domain;
 const directory = "asset/screenshots/landing";
+
+await rmdir(directory, { recursive: true });
 
 for (const path of screenshotConfiguration.landing.urls) {
   for (const { width, height, scale } of screenshotConfiguration.landing
@@ -20,12 +22,11 @@ for (const path of screenshotConfiguration.landing.urls) {
     // eslint-disable-nnext-line no-console
     console.log({ url: url.toString(), file, width, height, scale });
 
-    await rm(file, { force: true });
     await captureWebsite.file(url.toString(), file, {
       delay: 4,
-      height,
+      height: height / scale,
       scaleFactor: scale,
-      width,
+      width: width / scale,
     });
   }
 }
