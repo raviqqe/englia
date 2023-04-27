@@ -26,12 +26,8 @@
 }
 
 .headline {
-  font-size: 4rem;
-  font-weight: 800;
-  line-height: 1.1;
   color: var(--primary-text-color);
   text-shadow: 0 0 1rem var(--inverted-shadow-color);
-  margin: 0;
 
   .green {
     color: var(--primary-color);
@@ -43,10 +39,6 @@
 
   .blue {
     color: #41729f;
-  }
-
-  @media (max-width: $tablet-width) {
-    font-size: 2.5rem;
   }
 }
 

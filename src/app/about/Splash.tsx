@@ -10,6 +10,7 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
+import { Headline } from "./Headline";
 
 interface Props {
   children: ReactNode;
@@ -18,12 +19,12 @@ interface Props {
 export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.headlineContainer}>
-      <p className={classNames(styles.headline, headlineFont.className)}>
+      <Headline className={classNames(styles.headline, headlineFont.className)}>
         <span className={styles.green}>Search</span>,{" "}
         <span className={styles.blue}>Grasp</span>,{" "}
         <span className={styles.red}>Expand</span> Vocabulary
-      </p>
-      <p className={styles.description}>
+      </Headline>
+      <headline className={styles.description}>
         Explore {configuration.name}, the AI-driven English dictionary for
         vocabulary growth. Enjoy swift searches, real-world examples, seamless
         history, personalized word lists, and adaptive flashcards. Master
