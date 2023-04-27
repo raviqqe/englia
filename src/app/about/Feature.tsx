@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./FeatureV2.module.scss";
+import styles from "./Feature.module.scss";
 import classNames from "classnames/bind";
 
 const classes = classNames.bind(styles);
@@ -11,14 +11,14 @@ interface Props {
   imagePosition?: "left" | "right" | "center";
 }
 
-export const FeatureV2 = ({
+export const Feature = ({
   className,
   image,
   children,
   imagePosition = "center",
 }: Props): JSX.Element => (
-  <div className={classes(styles.container, { imagePosition }, className)}>
-    {children}
+  <div className={classes(styles.container, imagePosition, className)}>
+    <div className={styles.content}>{children}</div>
     {image}
   </div>
 );
