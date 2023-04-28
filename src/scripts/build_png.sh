@@ -25,5 +25,8 @@ done
 for file in \
   asset/screenshots/landing/mobile/infinity.png \
   asset/screenshots/landing/desktop/dictionary.png; do
-  mv $file $(echo $file | sed s/asset/public/)
+  destination=$(echo $file | sed s/asset/public/)
+
+  mkdir -p $(dirname $destination)
+  cp $file $destination
 done
