@@ -1,9 +1,9 @@
 "use client";
 
 import classNames from "classnames/bind";
+import { type ReactNode } from "react";
 import styles from "./ImageContainer.module.scss";
 import { useVisible } from "@/app/hooks";
-import { ReactNode } from "react";
 
 const classes = classNames.bind(styles);
 
