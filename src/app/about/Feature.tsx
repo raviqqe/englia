@@ -1,6 +1,7 @@
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./Feature.module.scss";
+import { ImageContainer } from "./ImageContainer";
 
 const classes = classNames.bind(styles);
 
@@ -28,6 +29,6 @@ export const Feature = ({
     )}
   >
     <div className={styles.content}>{children}</div>
-    <div className={styles.image}>{image}</div>
+    <ImageContainer>{image}</ImageContainer>
   </div>
 );

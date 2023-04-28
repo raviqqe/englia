@@ -1,0 +1,21 @@
+.container {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  opacity: 0;
+
+  &.visible {
+    animation: animation 0.5s ease-out forwards;
+
+    @keyframes animation {
+      from {
+        transform: translateY(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
