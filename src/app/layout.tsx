@@ -39,7 +39,6 @@ export default ({ children }: Props): JSX.Element => (
         async
         crossOrigin="anonymous"
         src={configuration.adSense.script}
-        strategy="worker"
       />
     </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
