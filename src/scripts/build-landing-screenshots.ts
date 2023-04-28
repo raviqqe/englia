@@ -3,14 +3,16 @@ import screenshotConfiguration from "@/../screenshots.json";
 import configuration from "@/configuration.json";
 import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer";
 
-const directory = "asset/screenshots/landing";
+for (const [platform, options] of Object.entries(
+  screenshotConfiguration.landing.sizes
+)) {
+  const directory = `asset/screenshots/landing/${platform}`;
 
-const capturer = new ScreenshotCapturer(configuration.domain, directory);
+  const capturer = new ScreenshotCapturer(configuration.domain, directory);
 
-await mkdir(directory, { recursive: true });
-await rmdir(directory, { recursive: true });
+  await mkdir(directory, { recursive: true });
+  await rmdir(directory, { recursive: true });
 
-for (const options of screenshotConfiguration.landing.sizes) {
   for (const path of screenshotConfiguration.landing.urls) {
     await capturer.capture(path, options);
   }

@@ -5,18 +5,18 @@
       "/definition/dictionary?fake=true",
       "/history?fake=true"
     ],
-    "sizes": [
-      {
+    "sizes": {
+      "mobile": {
         "width": 900,
         "height": 1600,
         "scale": 2
       },
-      {
+      "desktop": {
         "width": 2560,
         "height": 1440,
         "scale": 2
       }
-    ]
+    }
   },
   "storeListing": {
     "urls": [

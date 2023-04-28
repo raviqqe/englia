@@ -21,3 +21,9 @@ convert public/mobile-maskable-icon.png -strip -resize 300x300 public/microsoft-
 for file in asset/*.jpg; do
   convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
 done
+
+for file in \
+  asset/screenshots/landing/mobile/infinity.png \
+  asset/screenshots/landing/desktop/dictionary.png; do
+  mv $file $(echo $file | sed s/asset/public/)
+done

@@ -21,11 +21,7 @@ export class ScreenshotCapturer {
     { width, height, scale }: ScreenshotConfiguration
   ): Promise<void> {
     const url = new URL(path, this.baseUrl);
-    const file = join(
-      this.directory,
-      `${width}x${height}`,
-      basename(url.pathname) + ".png"
-    );
+    const file = join(this.directory, basename(url.pathname) + ".png");
 
     // eslint-disable-next-line no-console
     console.log({
