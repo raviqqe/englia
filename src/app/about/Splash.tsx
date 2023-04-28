@@ -22,7 +22,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.headlineContainer}>
       <Headline className={classNames(styles.headline, headlineFont.className)}>
-        <ColorText color="green">Search</ColorText>,{" "}
+        <ColorText color="green">Discover</ColorText>,{" "}
         <ColorText color="blue">Grasp</ColorText>,{" "}
         <ColorText color="red">Expand</ColorText> Vocabulary
       </Headline>
