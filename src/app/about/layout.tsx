@@ -5,6 +5,7 @@ import { buildCanonicalUrl } from "../utilities";
 import { ColorText } from "./ColorText";
 import { Description } from "./Description";
 import { Feature } from "./Feature";
+import { FeatureList } from "./FeatureList";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Headline } from "./Headline";
@@ -12,7 +13,6 @@ import { Screenshot } from "./Screenshot";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
-import { FeatureList } from "./FeatureList";
 
 const imageHeight = 250;
 
