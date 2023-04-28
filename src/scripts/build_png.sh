@@ -23,7 +23,7 @@ for file in asset/*.jpg; do
 done
 
 for file in \
-  asset/screenshots/landing/mobile/infinity.png \
+  asset/screenshots/landing/phone/dictionary.png \
   asset/screenshots/landing/desktop/dictionary.png; do
   destination=$(echo $file | sed s/asset/public/)
 

@@ -7,7 +7,7 @@
       "/example?fake=true"
     ],
     "sizes": {
-      "mobile": {
+      "phone": {
         "width": 900,
         "height": 1600,
         "scale": 2
