@@ -28,7 +28,7 @@ export default ({ children }: Props): JSX.Element => (
     <Splash>{children}</Splash>
     <Feature
       image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
-      imagePosition="center"
+      imagePosition="bottom"
     >
       <Headline>Embrace Language Mastery</Headline>
       <Description>

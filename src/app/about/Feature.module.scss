@@ -31,12 +31,18 @@
     background: #{background-color($blue-color)};
   }
 
-  &.center {
+  &.bottom {
     flex-direction: column;
+    padding-bottom: 0;
   }
 
   &.left {
     flex-direction: row-reverse;
+    padding-left: 0;
+  }
+
+  &.right {
+    padding-right: 0;
   }
 }
 
