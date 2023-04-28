@@ -68,6 +68,8 @@
   z-index: -1;
   background: var(--primary-surface-color);
   box-shadow: var(--small-box-shadow);
+  transition: all 0.3s ease-in-out;
+  transform-origin: center right;
 
   $page-count: 5;
 
@@ -75,8 +77,12 @@
     &:nth-child(#{$index}) {
       $offset: ($page-count - $index) * 0.25rem;
 
-      transform: translate(-#{$offset}, #{$offset})
-        rotate(-#{($page-count - $index) * 2deg});
+      transform: translate(-#{$offset}, #{$offset});
+
+      .demo:hover > & {
+        transform: translate(-#{$offset}, #{$offset})
+          rotate(-#{($page-count - $index) * 2deg});
+      }
     }
   }
 
