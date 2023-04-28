@@ -56,30 +56,31 @@
   flex: 1;
   position: relative;
   z-index: 1;
+}
 
-  @mixin paper {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
+.paper {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: var(--primary-surface-color);
+  box-shadow: var(--small-box-shadow);
+
+  $pageCount: 4;
+
+  @for $index from 0 through $pageCount {
+    &:nth-child(#{$index}) {
+      $offset: ($pageCount - $index) * 0.25rem;
+      transform: translate(-#{$offset}, #{$offset});
+    }
   }
 
-  &::before {
-    @include paper;
-
-    transform: translate(-0.5rem, 0.5rem);
+  &:first-child {
     background: color.adjust($primary-color, $lightness: 30%);
     box-shadow: var(--box-shadow);
-  }
-
-  &::after {
-    @include paper;
-
-    background: var(--primary-surface-color);
-    box-shadow: var(--small-box-shadow);
   }
 }
 

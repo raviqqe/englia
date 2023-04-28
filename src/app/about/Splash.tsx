@@ -13,6 +13,9 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
+import { range } from "lodash-unified";
+
+const pageCount = 5;
 
 interface Props {
   children: ReactNode;
@@ -40,6 +43,9 @@ export const Splash = ({ children }: Props): JSX.Element => (
       </div>
     </div>
     <div className={styles.demo}>
+      {range(pageCount).map((index) => (
+        <div className={styles.paper} key={index} />
+      ))}
       <SearchBar
         basePath="/about"
         className={styles.searchBar}
