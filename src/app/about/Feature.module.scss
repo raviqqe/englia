@@ -19,6 +19,9 @@
   gap: 3rem;
   overflow: hidden;
   background-color: var(--primary-surface-color);
+  position: sticky;
+  top: 1rem;
+  box-shadow: var(--box-shadow);
 
   &.green {
     background: #{background-color($green-color)};
