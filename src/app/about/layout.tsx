@@ -12,6 +12,8 @@ import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
 
+const imageHeight = 250;
+
 export const metadata: Metadata = {
   alternates: {
     canonical: buildCanonicalUrl("/about"),
@@ -39,7 +41,14 @@ export default ({ children }: Props): JSX.Element => (
     </Feature>
     <Feature
       backgroundColor="blue"
-      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
+      image={
+        <Image
+          alt="Rocket"
+          height={imageHeight}
+          src="/undraw/rocket.svg"
+          width={1.2 * imageHeight}
+        />
+      }
       imagePosition="right"
     >
       <Headline>
@@ -53,7 +62,14 @@ export default ({ children }: Props): JSX.Element => (
     </Feature>
     <Feature
       backgroundColor="red"
-      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
+      image={
+        <Image
+          alt="Customization"
+          height={imageHeight}
+          src="/undraw/customize.svg"
+          width={1.17 * imageHeight}
+        />
+      }
       imagePosition="left"
     >
       <Headline>
@@ -67,7 +83,14 @@ export default ({ children }: Props): JSX.Element => (
     </Feature>
     <Feature
       backgroundColor="green"
-      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
+      image={
+        <Image
+          alt="Multi-platform"
+          height={imageHeight}
+          src="/undraw/multi-platform.svg"
+          width={1.2 * imageHeight}
+        />
+      }
       imagePosition="right"
     >
       <Headline>
@@ -81,7 +104,14 @@ export default ({ children }: Props): JSX.Element => (
     </Feature>
     <Feature
       backgroundColor="blue"
-      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
+      image={
+        <Image
+          alt="Study"
+          height={imageHeight}
+          src="/undraw/study.svg"
+          width={imageHeight}
+        />
+      }
       imagePosition="left"
     >
       <Headline>
