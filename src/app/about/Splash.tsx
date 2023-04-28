@@ -15,7 +15,7 @@ import {
 } from "@/app/components";
 import configuration from "@/configuration.json";
 
-const pageCount = 6;
+const pageCount = 5;
 
 interface Props {
   children: ReactNode;

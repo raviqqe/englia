@@ -69,7 +69,7 @@
   background: var(--primary-surface-color);
   box-shadow: var(--small-box-shadow);
 
-  $pageCount: 6;
+  $pageCount: 5;
 
   @for $index from 0 through $pageCount {
     &:nth-child(#{$index}) {
