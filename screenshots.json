@@ -3,13 +3,13 @@
     "urls": ["/definition/infinity?fake=true", "/history?fake=true"],
     "sizes": [
       {
-        "width": 1152,
-        "height": 2048,
+        "width": 900,
+        "height": 1600,
         "scale": 2
       },
       {
-        "width": 3200,
-        "height": 1800,
+        "width": 2560,
+        "height": 1440,
         "scale": 2
       }
     ]
