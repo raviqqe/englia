@@ -12,7 +12,11 @@ interface Props {
 }
 
 export const ImageContainer = ({ children }: Props): JSX.Element => {
-  const visible = useVisible();
+  const { ref, visible } = useVisible();
 
-  return <div className={classes("container", { visible })}>{children}</div>;
+  return (
+    <div className={classes("container", { visible })} ref={ref}>
+      {children}
+    </div>
+  );
 };
