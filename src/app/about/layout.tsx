@@ -11,6 +11,7 @@ import { Headline } from "./Headline";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
+import { ScreenshotSet } from "./ScreenshotSet";
 
 const imageHeight = 250;
 
@@ -29,7 +30,12 @@ export default ({ children }: Props): JSX.Element => (
     <Header />
     <Splash>{children}</Splash>
     <Feature
-      image={<Image alt="icon" height={100} src="/icon.svg" width={100} />}
+      image={
+        <ScreenshotSet
+          mobileSrc="/screenshots/landing/mobile/infinity.png"
+          desktopSrc="/screenshots/landing/desktop/dictionary.png"
+        />
+      }
       imagePosition="bottom"
     >
       <Headline>Embrace Language Mastery</Headline>

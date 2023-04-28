@@ -3,7 +3,8 @@
     "urls": [
       "/definition/infinity?fake=true",
       "/definition/dictionary?fake=true",
-      "/history?fake=true"
+      "/history?fake=true",
+      "/example?fake=true"
     ],
     "sizes": {
       "mobile": {
