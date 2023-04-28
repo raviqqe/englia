@@ -1,5 +1,5 @@
-import styles from "./Screenshot.module.scss";
 import { Image } from "../components";
+import styles from "./Screenshot.module.scss";
 
 interface Props {
   alt: string;
@@ -8,6 +8,6 @@ interface Props {
   height: number;
 }
 
-export const Screenshot = (props: Props): JSX.Element => (
-  <Image {...props} className={styles.container} />
+export const Screenshot = ({ alt, ...props }: Props): JSX.Element => (
+  <Image {...props} alt={alt} className={styles.container} />
 );

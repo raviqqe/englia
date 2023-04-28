@@ -8,10 +8,10 @@ import { Feature } from "./Feature";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Headline } from "./Headline";
+import { Screenshot } from "./Screenshot";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
-import { Screenshot } from "./Screenshot";
 
 const imageHeight = 250;
 
@@ -33,9 +33,9 @@ export default ({ children }: Props): JSX.Element => (
       image={
         <Screenshot
           alt="Desktop screenshot"
+          height={720}
           src="/screenshots/landing/desktop/dictionary.png"
           width={1280}
-          height={720}
         />
       }
       imagePosition="bottom"
