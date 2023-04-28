@@ -11,7 +11,7 @@ import { Headline } from "./Headline";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
-import { ScreenshotSet } from "./ScreenshotSet";
+import { Screenshot } from "./Screenshot";
 
 const imageHeight = 250;
 
@@ -31,9 +31,11 @@ export default ({ children }: Props): JSX.Element => (
     <Splash>{children}</Splash>
     <Feature
       image={
-        <ScreenshotSet
-          mobileSrc="/screenshots/landing/mobile/infinity.png"
-          desktopSrc="/screenshots/landing/desktop/dictionary.png"
+        <Screenshot
+          alt="Desktop screenshot"
+          src="/screenshots/landing/desktop/dictionary.png"
+          width={1280}
+          height={720}
         />
       }
       imagePosition="bottom"

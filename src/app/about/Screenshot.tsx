@@ -1,10 +1,13 @@
-import { ReactNode } from "react";
 import styles from "./Screenshot.module.scss";
+import { Image } from "../components";
 
 interface Props {
-  children: ReactNode;
+  alt: string;
+  src: string;
+  width: number;
+  height: number;
 }
 
-export const Screenshot = ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+export const Screenshot = (props: Props): JSX.Element => (
+  <Image {...props} className={styles.container} />
 );
