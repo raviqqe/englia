@@ -1,6 +1,10 @@
 {
   "landing": {
-    "urls": ["/definition/infinity?fake=true", "/history?fake=true"],
+    "urls": [
+      "/definition/infinity?fake=true",
+      "/definition/dictionary?fake=true",
+      "/history?fake=true"
+    ],
     "sizes": [
       {
         "width": 900,
