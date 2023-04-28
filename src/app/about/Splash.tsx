@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { range } from "lodash-unified";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client";
 import { ColorText } from "./ColorText";
@@ -13,7 +14,6 @@ import {
   IOsAppBadge,
 } from "@/app/components";
 import configuration from "@/configuration.json";
-import { range } from "lodash-unified";
 
 const pageCount = 5;
 
