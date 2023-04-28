@@ -3,6 +3,10 @@
 
   > * {
     position: sticky;
+
+    &:first-child {
+      padding-top: 6rem;
+    }
   }
 
   @for $index from 0 through 8 {

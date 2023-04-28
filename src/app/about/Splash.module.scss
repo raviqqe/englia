@@ -77,12 +77,8 @@
     &:nth-child(#{$index}) {
       $offset: ($page-count - $index) * 0.25rem;
 
-      transform: translate(-#{$offset}, #{$offset});
-
-      .demo:hover > & {
-        transform: translate(-#{$offset}, #{$offset})
-          rotate(-#{($page-count - $index) * 2deg});
-      }
+      transform: translate(-#{$offset}, #{$offset})
+        rotate(-#{($page-count - $index) * 1deg});
     }
   }
 
