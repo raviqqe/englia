@@ -1,0 +1,13 @@
+.container {
+  position: sticky;
+
+  > * {
+    position: sticky;
+  }
+
+  @for $index from 0 through 8 {
+    > :nth-child(#{$index}) {
+      top: ($index + 1) * 0.5rem;
+    }
+  }
+}
