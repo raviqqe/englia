@@ -12,6 +12,10 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
+      allow: "/ads.txt",
+      userAgent: "*",
+    },
+    {
       allow: "/seobilityverify_*.html",
       userAgent: "*",
     },
