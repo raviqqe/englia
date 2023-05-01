@@ -2,6 +2,8 @@ import { type MetadataRoute } from "next";
 import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
 
+const lastModified = new Date();
+
 export default (): MetadataRoute.Sitemap =>
   [
     "/about",
@@ -13,6 +15,6 @@ export default (): MetadataRoute.Sitemap =>
     "/profile",
     ...words.map((word) => `/definition/${word}`),
   ].map((path) => ({
-    lastModified: new Date(),
+    lastModified,
     url: new URL(path, `https://${configuration.domain}`).toString(),
   }));
