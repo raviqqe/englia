@@ -7,6 +7,7 @@ import { Description } from "./Description";
 import { Feature } from "./Feature";
 import { FeatureList } from "./FeatureList";
 import { Footer } from "./Footer";
+import { GetStarted } from "./GetStarted";
 import { Header } from "./Header";
 import { Headline } from "./Headline";
 import { Screenshot } from "./Screenshot";
@@ -132,6 +133,7 @@ export default ({ children }: Props): JSX.Element => (
         </Description>
       </Feature>
     </FeatureList>
+    <GetStarted />
     <Footer />
   </main>
 );

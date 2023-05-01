@@ -4,6 +4,7 @@ export * from "./components/AiExampleList";
 export * from "./components/AiLoading";
 export * from "./components/AndroidAppBadge";
 export * from "./components/AppleSignInButton";
+export * from "./components/ApplicationBadgeSet";
 export * from "./components/ApplicationLogo";
 export * from "./components/ApplicationName";
 export * from "./components/BooleanStatus";
