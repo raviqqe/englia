@@ -14,7 +14,7 @@
     },
     {
       "files": [
-        "src/app/**/{head,layout,loading,page}.tsx",
+        "src/app/**/{head,layout,loading,page,robots,sitemap}.ts{,x}",
         "src/pages/api/**/*.ts"
       ],
       "rules": {
