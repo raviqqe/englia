@@ -33,6 +33,10 @@ export default {
         userAgent: "*",
         allow: "/definition",
       },
+      {
+        userAgent: "googlebot",
+        disallow: "/definition",
+      },
     ],
   },
 };
