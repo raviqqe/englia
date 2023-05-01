@@ -46,7 +46,7 @@ export default ({ children }: Props): JSX.Element => (
       >
         <Headline>Embrace Language Mastery</Headline>
         <Description>
-          Unleash your full language potential with InfiniDict's AI-driven
+          Unleash your full language potential with {configuration.name}'s AI-driven
           capabilities. Dive into a world where words come to life, and learning
           becomes an enriching experience.
         </Description>
@@ -127,7 +127,7 @@ export default ({ children }: Props): JSX.Element => (
           <ColorText color="blue">Uninterrupted Learning Bliss</ColorText>
         </Headline>
         <Description>
-          Immerse yourself in an ad-free environment with InfiniDict's premium
+          Immerse yourself in an ad-free environment with {configuration.name}'s premium
           plan, allowing you to focus solely on expanding your vocabulary and
           language skills without distractions.
         </Description>
