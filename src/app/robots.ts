@@ -16,6 +16,7 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
+      // spell-checker: disable-next-line
       allow: "/seobilityverify_*.html",
       userAgent: "*",
     },
@@ -29,6 +30,7 @@ export default (): MetadataRoute.Robots => ({
     },
     {
       disallow: "/definition",
+      // spell-checker: disable-next-line
       userAgent: "Googlebot",
     },
   ],
