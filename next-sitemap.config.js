@@ -34,7 +34,7 @@ export default {
         allow: "/definition",
       },
       {
-        userAgent: "googlebot",
+        userAgent: "Googlebot",
         disallow: "/definition",
       },
     ],
