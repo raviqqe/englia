@@ -1,0 +1,12 @@
+.container {
+  position: sticky;
+
+  > * {
+    position: sticky;
+    top: 0;
+
+    &:first-child {
+      padding-top: 6rem;
+    }
+  }
+}

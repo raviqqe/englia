@@ -1,17 +1,34 @@
+import classNames from "classnames/bind";
 import { type ReactNode } from "react";
-import { FeatureContainer } from "./Feature/FeatureContainer";
 import styles from "./Feature.module.scss";
+import { ImageContainer } from "./ImageContainer";
+
+const classes = classNames.bind(styles);
 
 interface Props {
-  title: ReactNode;
+  className?: string;
   image: ReactNode;
   children: ReactNode;
+  imagePosition?: "bottom" | "left" | "right";
+  backgroundColor?: "red" | "green" | "blue";
 }
 
-export const Feature = ({ title, image, children }: Props): JSX.Element => (
-  <FeatureContainer>
-    <div className={styles.image}>{image}</div>
-    <h3 className={styles.title}>{title}</h3>
-    <p className={styles.description}>{children}</p>
-  </FeatureContainer>
+export const Feature = ({
+  className,
+  image,
+  children,
+  imagePosition = "bottom",
+  backgroundColor,
+}: Props): JSX.Element => (
+  <div
+    className={classes(
+      styles.container,
+      imagePosition,
+      backgroundColor,
+      className
+    )}
+  >
+    <div className={styles.content}>{children}</div>
+    <ImageContainer>{image}</ImageContainer>
+  </div>
 );

@@ -1,4 +1,5 @@
 @use "sass:color";
+@import "./colors.module";
 
 @function dark-mode-color($color, $lightness: 15%) {
   @return color.adjust(
@@ -7,8 +8,8 @@
   );
 }
 
-$primary-color: color.adjust(cadetblue, $lightness: -10%);
-$accent-color: #e62000;
+$primary-color: $green-color;
+$accent-color: $red-color;
 $dangerous-color: crimson;
 
 $background-surface-color: whitesmoke;
@@ -16,7 +17,7 @@ $primary-surface-color: white;
 
 $border-color: lightgray;
 $strong-border-color: darkgray;
-$highlight-border-color: color.adjust(cadetblue, $lightness: 30%);
+$highlight-border-color: color.adjust($primary-color, $lightness: 40%);
 
 $primary-text-color: #363636;
 $secondary-text-color: dimgray;

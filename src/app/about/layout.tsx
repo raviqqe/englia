@@ -1,12 +1,21 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
+import { Image } from "../components";
 import { buildCanonicalUrl } from "../utilities";
-import { FeatureSet } from "./FeatureSet";
+import { ColorText } from "./ColorText";
+import { Description } from "./Description";
+import { Feature } from "./Feature";
+import { FeatureList } from "./FeatureList";
 import { Footer } from "./Footer";
+import { GetStarted } from "./GetStarted";
 import { Header } from "./Header";
-import { Pricing } from "./Pricing";
+import { Headline } from "./Headline";
+import { Screenshot } from "./Screenshot";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
+import configuration from "@/configuration.json";
+
+const imageHeight = 250;
 
 export const metadata: Metadata = {
   alternates: {
@@ -22,8 +31,109 @@ export default ({ children }: Props): JSX.Element => (
   <main className={styles.container}>
     <Header />
     <Splash>{children}</Splash>
-    <FeatureSet />
-    <Pricing />
+    <FeatureList>
+      <Feature
+        image={
+          <Screenshot
+            alt="Desktop screenshot"
+            height={720}
+            phoneSrc="/screenshots/landing/phone/dictionary.png"
+            src="/screenshots/landing/desktop/dictionary.png"
+            width={1280}
+          />
+        }
+        imagePosition="bottom"
+      >
+        <Headline>Embrace Language Mastery</Headline>
+        <Description>
+          Unleash your full language potential with InfiniDict's AI-driven
+          capabilities. Dive into a world where words come to life, and learning
+          becomes an enriching experience.
+        </Description>
+      </Feature>
+      <Feature
+        backgroundColor="blue"
+        image={
+          <Image
+            alt="Rocket"
+            height={imageHeight}
+            src="/undraw/rocket.svg"
+            width={1.2 * imageHeight}
+          />
+        }
+        imagePosition="right"
+      >
+        <Headline>
+          <ColorText color="blue">Accelerate Your Learning Journey</ColorText>
+        </Headline>
+        <Description>
+          {configuration.name}'s rapid search and real-life examples empower you
+          to understand words in context and broaden your vocabulary, making
+          language learning more efficient and enjoyable.
+        </Description>
+      </Feature>
+      <Feature
+        image={
+          <Image
+            alt="Customization"
+            height={imageHeight}
+            src="/undraw/customize.svg"
+            width={1.17 * imageHeight}
+          />
+        }
+        imagePosition="left"
+      >
+        <Headline>Personalize Your Word Adventure</Headline>
+        <Description>
+          Customize your learning experience with tailored word lists and
+          adaptive flashcards, specifically designed to cater to your unique
+          language goals and interests.
+        </Description>
+      </Feature>
+      <Feature
+        backgroundColor="green"
+        image={
+          <Image
+            alt="Multi-platform"
+            height={imageHeight}
+            src="/undraw/multi-platform.svg"
+            width={1.2 * imageHeight}
+          />
+        }
+        imagePosition="right"
+      >
+        <Headline>
+          <ColorText color="green">Seamlessly Connected</ColorText>
+        </Headline>
+        <Description>
+          Stay in sync with your language progress across multiple devices,
+          ensuring your search history, word lists, and flashcards are always
+          accessible, whenever and wherever you need them.
+        </Description>
+      </Feature>
+      <Feature
+        backgroundColor="blue"
+        image={
+          <Image
+            alt="Study"
+            height={imageHeight}
+            src="/undraw/study.svg"
+            width={imageHeight}
+          />
+        }
+        imagePosition="left"
+      >
+        <Headline>
+          <ColorText color="blue">Uninterrupted Learning Bliss</ColorText>
+        </Headline>
+        <Description>
+          Immerse yourself in an ad-free environment with InfiniDict's premium
+          plan, allowing you to focus solely on expanding your vocabulary and
+          language skills without distractions.
+        </Description>
+      </Feature>
+    </FeatureList>
+    <GetStarted />
     <Footer />
   </main>
 );

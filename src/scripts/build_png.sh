@@ -21,3 +21,12 @@ convert public/mobile-maskable-icon.png -strip -resize 300x300 public/microsoft-
 for file in asset/*.jpg; do
   convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
 done
+
+for file in \
+  asset/screenshots/landing/phone/dictionary.png \
+  asset/screenshots/landing/desktop/dictionary.png; do
+  destination=$(echo $file | sed s/asset/public/)
+
+  mkdir -p $(dirname $destination)
+  cp $file $destination
+done

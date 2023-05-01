@@ -26,7 +26,7 @@ export default async ({
         )}
       </div>
       <div className={styles.linkContainer}>
-        <Link href={buildDefinitionUrl(word)}>View in App</Link>
+        <Link href={buildDefinitionUrl(word)}>View in Web App</Link>
       </div>
     </div>
   );

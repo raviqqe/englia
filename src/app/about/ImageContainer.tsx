@@ -2,7 +2,7 @@
 
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
-import styles from "./FeatureContainer.module.scss";
+import styles from "./ImageContainer.module.scss";
 import { useVisible } from "@/app/hooks";
 
 const classes = classNames.bind(styles);
@@ -11,12 +11,12 @@ interface Props {
   children: ReactNode;
 }
 
-export const FeatureContainer = ({ children }: Props): JSX.Element => {
-  const { ref, visible } = useVisible(0.3);
+export const ImageContainer = ({ children }: Props): JSX.Element => {
+  const { ref, visible } = useVisible();
 
   return (
-    <li className={classes("container", { visible })} ref={ref}>
+    <div className={classes("container", { visible })} ref={ref}>
       {children}
-    </li>
+    </div>
   );
 };

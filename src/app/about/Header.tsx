@@ -14,10 +14,7 @@ export const Header = (): JSX.Element => (
           <ApplicationName />
         </h1>
       </Link>
-      <div className={styles.links}>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-      </div>
+      <div className={styles.links}>{/* TODO Put links. */}</div>
     </div>
     <AppLink />
   </header>
