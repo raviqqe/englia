@@ -1,7 +1,14 @@
+import words from "./data/words.json" assert { type: "json" };
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 /** @type {import('next-sitemap').IConfig} */
 export default {
+  additionalPaths: () =>
+    words.map((word) => ({
+      loc: `/definition/${word}`,
+      lastmod: new Date().toISOString(),
+      changefreq: "weekly",
+    })),
   siteUrl: "https://" + configuration.domain,
   generateRobotsTxt: true,
   robotsTxtOptions: {
@@ -21,6 +28,14 @@ export default {
       {
         userAgent: "*",
         allow: "/about",
+      },
+      {
+        userAgent: "*",
+        allow: "/definition",
+      },
+      {
+        userAgent: "Googlebot",
+        disallow: "/definition",
       },
     ],
   },
