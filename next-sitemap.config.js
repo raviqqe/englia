@@ -10,33 +10,4 @@ export default {
       changefreq: "weekly",
     })),
   siteUrl: "https://" + configuration.domain,
-  generateRobotsTxt: true,
-  robotsTxtOptions: {
-    policies: [
-      {
-        userAgent: "*",
-        disallow: "/",
-      },
-      {
-        userAgent: "*",
-        allow: "/sitemap*.xml",
-      },
-      {
-        userAgent: "*",
-        allow: "/seobilityverify_*.html",
-      },
-      {
-        userAgent: "*",
-        allow: "/about",
-      },
-      {
-        userAgent: "*",
-        allow: "/definition",
-      },
-      {
-        userAgent: "Googlebot",
-        disallow: "/definition",
-      },
-    ],
-  },
 };
