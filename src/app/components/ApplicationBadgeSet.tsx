@@ -6,9 +6,9 @@ import { WindowsAppBadge } from "./WindowsAppBadge";
 
 export const ApplicationBadgeSet = (): JSX.Element => (
   <div className={styles.container}>
+    <WebAppBadge />
     <AndroidAppBadge />
     <IOsAppBadge />
     <WindowsAppBadge />
-    <WebAppBadge />
   </div>
 );
