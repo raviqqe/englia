@@ -1,3 +1,8 @@
 {
-  "crons": []
+  "crons": [
+    {
+      "path": "/api/index-now",
+      "schedule": "0 0 * * *"
+    }
+  ]
 }
