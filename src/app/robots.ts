@@ -4,28 +4,28 @@ import configuration from "@/configuration.json";
 export default (): MetadataRoute.Robots => ({
   rules: [
     {
-      userAgent: "*",
       disallow: "/",
+      userAgent: "*",
     },
     {
-      userAgent: "*",
       allow: "/sitemap*.xml",
+      userAgent: "*",
     },
     {
-      userAgent: "*",
       allow: "/seobilityverify_*.html",
+      userAgent: "*",
     },
     {
-      userAgent: "*",
       allow: "/about",
-    },
-    {
       userAgent: "*",
-      allow: "/definition",
     },
     {
-      userAgent: "Googlebot",
+      allow: "/definition",
+      userAgent: "*",
+    },
+    {
       disallow: "/definition",
+      userAgent: "Googlebot",
     },
   ],
   sitemap: `https://${configuration.domain}/sitemap.xml`,
