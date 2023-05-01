@@ -13,7 +13,7 @@ export const GetStarted = (): JSX.Element => (
         to download from your preferred app store and embark on your journey to
         vocabulary mastery today!
       </Description>
+      <ApplicationBadgeSet className={styles.applicationBadges} />
     </div>
-    <ApplicationBadgeSet />
   </div>
 );

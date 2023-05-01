@@ -30,7 +30,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
         history, personalized word lists, and adaptive flashcards. Master
         language effortlessly across devices.
       </Description>
-      <ApplicationBadgeSet />
+      <ApplicationBadgeSet className={styles.applicationBadges} />
     </div>
     <div className={styles.demo}>
       {range(pageCount).map((index) => (
