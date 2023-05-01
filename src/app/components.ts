@@ -16,7 +16,6 @@ export * from "./components/Card";
 export * from "./components/CircleButton";
 export * from "./components/CloseButton";
 export * from "./components/CloseIconButton";
-export * from "./components/DefinitionPage";
 export * from "./components/Dialog";
 export * from "./components/ExternalLink";
 export * from "./components/Field";
