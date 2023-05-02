@@ -8,6 +8,7 @@ import { type Auth } from "firebase/auth";
 import ky from "ky";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 import type { Router } from "@/pages/api/trpc/router";
+import { Synonym, validateSynonym } from "@/domain";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;
@@ -45,6 +46,24 @@ export class InternalApiClient {
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.trpcClient.updateSubscriptionStatus.mutate();
+  }
+
+  public async *listSynonyms(
+    word: string,
+    options: ExampleGenerationOptions
+  ): AsyncIterable<Synonym> {
+    const response = await ky.get("/api/synonyms", {
+      headers: await this.getHeaders(),
+      searchParams: { ...options, word },
+    });
+
+    if (!response.body) {
+      throw new Error("Body is not defined");
+    }
+
+    for await (const json of toIterable(toStringStream(response.body))) {
+      yield validateSynonym(JSON.parse(json));
+    }
   }
 
   public async *generateExamples(

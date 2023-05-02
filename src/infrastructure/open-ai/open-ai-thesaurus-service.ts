@@ -1,10 +1,8 @@
-import { z } from "zod";
 import { type ThesaurusService } from "../thesaurus-service";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
-import { type Synonym, normalizeText } from "@/domain";
+import { type Synonym, normalizeText, validateSynonym } from "@/domain";
 
 const limit = 30;
-const synonymSchema = z.object({ similarity: z.number(), word: z.string() });
 
 export class OpenAiThesaurusService implements ThesaurusService {
   constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
@@ -33,7 +31,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
   }
 
   private parseJsonLine(line: string): Synonym {
-    return synonymSchema.parse(JSON.parse(line));
+    return validateSynonym(JSON.parse(line));
   }
 
   private buildPrompt(word: string): string {
