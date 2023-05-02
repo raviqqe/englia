@@ -33,7 +33,7 @@ export const MenuItemContainer = ({
         current: path?.startsWith(href),
         disabled,
       })}
-      data-tooltip="This feature is still work in progress. Stay tuned!"
+      data-tooltip="This feature will be available soon. Stay tuned!"
       href={disabled ? "." : href}
       title={longName ?? name}
     >
