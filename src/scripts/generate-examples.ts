@@ -1,9 +1,9 @@
+import { Configuration, OpenAIApi } from "openai";
 import { z } from "zod";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
 } from "@/infrastructure/open-ai";
-import { Configuration, OpenAIApi } from "openai";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
 const [, , word] = z

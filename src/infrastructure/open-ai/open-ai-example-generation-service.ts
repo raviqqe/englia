@@ -2,8 +2,8 @@ import {
   type ExampleGenerationService,
   type ExampleGenerationOptions,
 } from "../example-generation-service";
+import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
 import { normalizeText } from "@/domain";
-import { OpenAiChatCompleter } from "./open-ai-chat-completer";
 
 const limit = 3;
 

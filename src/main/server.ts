@@ -1,3 +1,4 @@
+import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
@@ -15,7 +16,7 @@ import {
   type ErrorReporter,
   GotTextHttpClient,
   type TextHttpClient,
-  ThesaurusService,
+  type ThesaurusService,
 } from "@/infrastructure";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
@@ -47,7 +48,6 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
-import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
