@@ -18,7 +18,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
       const [former, latter] = delta.split("\n");
 
       if (typeof latter === "string") {
-        yield synonymSchema.parse(line + former);
+        yield this.parseJsonLine(line + former);
         line = latter;
       } else {
         line += former ?? "";
@@ -28,8 +28,12 @@ export class OpenAiThesaurusService implements ThesaurusService {
     line = normalizeText(line);
 
     if (line) {
-      yield synonymSchema.parse(line);
+      yield this.parseJsonLine(line);
     }
+  }
+
+  private parseJsonLine(line: string): Synonym {
+    return synonymSchema.parse(JSON.parse(line));
   }
 
   private buildPrompt(word: string): string {
@@ -38,7 +42,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
 			Output must be in the JSON lines format.
 			Each element in the output must have a type of \`{ word: string, similarity: number }\` in TypeScript.
 			You can include up to ${limit} synonyms in the output.
-			The elements in the output must be sorted by the values of similarity.
+			The elements in the output must be sorted by the values of similarity in the descending order.
 			You must show only the results but no prologue text.
     `);
   }
