@@ -1,4 +1,4 @@
-import { Image } from "../components";
+import { Image } from "./Image";
 import styles from "./ScreenshotSet.module.scss";
 
 interface Props {
