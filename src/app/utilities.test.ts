@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import { resolve } from "path";
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import {
   buildCanonicalWordUrl,
