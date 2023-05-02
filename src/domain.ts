@@ -6,6 +6,7 @@ export * from "./domain/part-of-speech-definition";
 export * from "./domain/quotation";
 export * from "./domain/saved-word";
 export * from "./domain/simple-word-definition";
+export * from "./domain/synonym";
 export * from "./domain/text";
 export * from "./domain/user";
 export * from "./domain/variant";

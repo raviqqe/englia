@@ -1,6 +1,6 @@
+import { type IncomingMessage } from "http";
 import { toIterable } from "@raviqqe/hidash/stream";
-import { IncomingMessage } from "http";
-import { ChatCompletionRequestMessageRoleEnum, OpenAIApi } from "openai";
+import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
 
 const deltaResponseSchema = z.object({

@@ -1,3 +1,5 @@
+import { Synonym } from "@/domain";
+
 export interface ThesaurusService {
-  generate: (word: string) => AsyncIterable<string>;
+  list: (word: string) => AsyncIterable<Synonym>;
 }
