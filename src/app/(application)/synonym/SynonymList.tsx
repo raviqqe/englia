@@ -10,7 +10,7 @@ import {
   WordPillSet,
 } from "@/app/components";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
-import { Synonym } from "@/domain";
+import { type Synonym } from "@/domain";
 
 export const SynonymList = (): JSX.Element => {
   const { signedIn, loading } = useSettings();
