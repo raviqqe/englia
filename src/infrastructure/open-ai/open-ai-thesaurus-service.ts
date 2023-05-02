@@ -21,7 +21,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
         yield this.parseJsonLine(line + former);
         line = latter;
       } else {
-        line += former ?? "";
+        line += former;
       }
     }
 
