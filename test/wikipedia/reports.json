@@ -1,0 +1,41 @@
+{
+  "parse": {
+    "title": "Reports",
+    "pageid": 17157041,
+    "revid": 763563767,
+    "text": "<div class=\"mw-parser-output\"><div class=\"redirectMsg\"><p>Redirect to:</p><ul class=\"redirectText\"><li><a href=\"/wiki/Report\" title=\"Report\">Report</a></li></ul></div><div class=\"rcat rcat-R_from_plural\">\n<ul><li><b><a href=\"/wiki/Category:Redirects_from_plurals\" title=\"Category:Redirects from plurals\">From the plural form</a></b>: This is a redirect from a plural noun to its singular form.  Either &#123;&#123;<a href=\"/wiki/Template:R_from_plural\" title=\"Template:R from plural\">R from plural</a>&#125;&#125; or &#123;&#123;<a href=\"/wiki/Template:R_to_singular\" class=\"mw-redirect\" title=\"Template:R to singular\">R to singular</a>&#125;&#125; may be used to tag plural redirects.\n<ul><li>This redirect link is used for convenience; it is often preferable to add the plural directly after the link (for example, <code class=\"mw-highlight mw-highlight-lang-text mw-content-ltr\" id=\"\" style=\"\" dir=\"ltr\">[[link]]s</code>).  However, do not replace these redirected links with a simpler link unless the page is updated for another reason (see <a href=\"/wiki/Wikipedia:NOTBROKEN\" class=\"mw-redirect\" title=\"Wikipedia:NOTBROKEN\">WP:NOTBROKEN</a>).</li>\n<li>Use this rcat to tag <em>only</em> <a href=\"/wiki/Wikipedia:Mainspace\" class=\"mw-redirect\" title=\"Wikipedia:Mainspace\">mainspace</a> redirects; when plural forms are found in other namespaces, use &#123;&#123;<a href=\"/wiki/Template:R_from_modification\" title=\"Template:R from modification\">R from modification</a>&#125;&#125; <em>instead</em>.</li></ul></li></ul>\n</div>\n<!-- \nNewPP limit report\nParsed by mw1462\nCached time: 20230502115317\nCache expiry: 1814400\nReduced expiry: false\nComplications: []\nCPU time usage: 0.024 seconds\nReal time usage: 0.038 seconds\nPreprocessor visited node count: 95/1000000\nPost‐expand include size: 3244/2097152 bytes\nTemplate argument size: 110/2097152 bytes\nHighest expansion depth: 7/100\nExpensive parser function count: 1/500\nUnstrip recursion depth: 0/20\nUnstrip post‐expand size: 106/5000000 bytes\nLua time usage: 0.005/10.000 seconds\nLua memory usage: 634630/52428800 bytes\nNumber of Wikibase entities loaded: 0/400\n-->\n<!--\nTransclusion expansion time report (%,ms,calls,template)\n100.00%   29.266      1 Template:R_from_plural\n100.00%   29.266      1 -total\n 94.48%   27.651      1 Template:Redirect_template\n  8.14%    2.383      1 Template:Code\n  8.11%    2.372      3 Template:Tl\n  5.41%    1.583      2 Template:Em\n-->\n\n<!-- Saved in parser cache with key enwiki:pcache:idhash:17157041-0!canonical and timestamp 20230502115317 and revision id 763563767. Rendering was triggered because: api-parse\n -->\n</div>",
+    "langlinks": [],
+    "categories": [
+      { "sortkey": "", "category": "Redirects_from_plurals", "hidden": true },
+      { "sortkey": "", "category": "Unprintworthy_redirects", "hidden": true }
+    ],
+    "links": [
+      { "ns": 10, "title": "Template:R from plural", "exists": true },
+      { "ns": 10, "title": "Template:R from modification", "exists": true },
+      { "ns": 10, "title": "Template:R to singular", "exists": true },
+      { "ns": 4, "title": "Wikipedia:Mainspace", "exists": true },
+      { "ns": 4, "title": "Wikipedia:NOTBROKEN", "exists": true },
+      { "ns": 14, "title": "Category:Redirects from plurals", "exists": true },
+      { "ns": 0, "title": "Report", "exists": true }
+    ],
+    "templates": [
+      { "ns": 10, "title": "Template:R from plural", "exists": true },
+      { "ns": 10, "title": "Template:Redirect template", "exists": true },
+      { "ns": 10, "title": "Template:Code", "exists": true },
+      { "ns": 10, "title": "Template:Em", "exists": true },
+      { "ns": 10, "title": "Template:Tl", "exists": true },
+      { "ns": 10, "title": "Template:Template link", "exists": true },
+      { "ns": 828, "title": "Module:Redirect template", "exists": true },
+      { "ns": 828, "title": "Module:Arguments", "exists": true },
+      { "ns": 828, "title": "Module:Yesno", "exists": true }
+    ],
+    "images": [],
+    "externallinks": [],
+    "sections": [],
+    "showtoc": false,
+    "parsewarnings": [],
+    "displaytitle": "<span class=\"mw-page-title-main\">Reports</span>",
+    "iwlinks": [],
+    "properties": {}
+  }
+}

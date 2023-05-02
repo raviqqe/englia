@@ -1,24 +1,33 @@
 import { it, expect } from "vitest";
-import { GotJsonHttpClient } from "./http";
 import { MemoryCache } from "./memory-cache";
+import { jsonHttpClient } from "./test";
 import {
   type WikipediaPage,
   WikipediaPageFetcher,
 } from "./wikipedia-page-fetcher";
+import appleJson from "@/../test/wikipedia/apple.json";
+import applePenJson from "@/../test/wikipedia/applePen.json";
+import reportsJson from "@/../test/wikipedia/reports.json";
 
 const fetcher = new WikipediaPageFetcher(
-  new GotJsonHttpClient(),
+  jsonHttpClient,
   new MemoryCache<WikipediaPage>()
 );
 
 it("checks an existent page", async () => {
+  jsonHttpClient.get.mockResolvedValue(appleJson);
+
   expect(await fetcher.fetch("apple")).toEqual({ title: "Apple" });
 });
 
 it("returns a correct title", async () => {
+  jsonHttpClient.get.mockResolvedValue(reportsJson);
+
   expect(await fetcher.fetch("reports")).toEqual({ title: "Report" });
 });
 
 it("checks a nonexistent page", async () => {
+  jsonHttpClient.get.mockResolvedValue(applePenJson);
+
   expect(await fetcher.fetch("apple pen")).toBe(null);
 });

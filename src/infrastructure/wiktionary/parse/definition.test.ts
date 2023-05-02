@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import { resolve } from "path";
+import { readFile } from "node:fs/promises";
 import { type Input, many } from "@raviqqe/parsdown";
 import { type ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
@@ -48,10 +47,7 @@ for (const page of [
   it(`parses a page of ${page}`, async () => {
     expect(
       parseDefinition(
-        await readFile(
-          resolve(__dirname, `../../../../test/${page}.html`),
-          "utf-8"
-        )
+        await readFile(`test/wiktionary/definition/${page}.html`, "utf-8")
       )
     ).toMatchSnapshot();
   });

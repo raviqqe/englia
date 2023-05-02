@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import { resolve } from "path";
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import {
   buildCanonicalWordUrl,
@@ -41,13 +40,13 @@ describe(decodeWordSlug.name, () => {
 });
 
 describe(generateWordDefinitionDescription.name, () => {
-  it("decodes a word slug", async () => {
+  it("generates description", async () => {
     const word = "apple";
     expect(
       generateWordDefinitionDescription(
         word,
         parseDefinition(
-          await readFile(resolve(__dirname, `../../test/${word}.html`), "utf-8")
+          await readFile(`test/wiktionary/definition/${word}.html`, "utf-8")
         )
       )
     ).toMatchSnapshot();

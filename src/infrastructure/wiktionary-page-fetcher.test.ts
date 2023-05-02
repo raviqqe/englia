@@ -1,23 +1,20 @@
 import { expect, it } from "vitest";
-import { GotJsonHttpClient } from "./http";
+import { jsonHttpClient } from "./test";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
+import appleJson from "@/../test/wiktionary/definition/json/apple.json";
+import applePenJson from "@/../test/wiktionary/definition/json/applePen.json";
 
-const timeout = 10000;
-const fetcher = new WiktionaryPageFetcher(new GotJsonHttpClient());
+const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
 
-it(
-  "fetches a page",
-  async () => {
-    expect(await fetcher.fetch("apple")).toBeTruthy();
-  },
-  timeout
-);
+it("fetches a page", async () => {
+  jsonHttpClient.get.mockResolvedValue(appleJson);
 
-it(
-  "fetches a nonexistent page",
-  async () => {
-    // spell-checker: disable-next-line
-    expect(await fetcher.fetch("applepen")).toBeNull();
-  },
-  timeout
-);
+  expect(await fetcher.fetch("apple")).toBeTruthy();
+});
+
+it("fetches a nonexistent page", async () => {
+  jsonHttpClient.get.mockResolvedValue(applePenJson);
+
+  // spell-checker: disable-next-line
+  expect(await fetcher.fetch("applepen")).toBeNull();
+});
