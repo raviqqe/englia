@@ -48,6 +48,8 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
+import { SynonymCache } from "@/infrastructure/synonym-cache";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -104,8 +106,9 @@ const openAiChatCompleter = new OpenAiChatCompleter(
   )
 );
 
-export const thesaurusService: ThesaurusService = new OpenAiThesaurusService(
-  openAiChatCompleter
+export const thesaurusService: ThesaurusService = new CachedThesaurusService(
+  new OpenAiThesaurusService(openAiChatCompleter),
+  new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
 
 export const exampleGenerationService: ExampleGenerationService =
