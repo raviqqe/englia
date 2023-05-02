@@ -1,7 +1,7 @@
-import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
-import { type ThesaurusService } from "../thesaurus-service";
-import { Synonym, normalizeText } from "@/domain";
 import { z } from "zod";
+import { type ThesaurusService } from "../thesaurus-service";
+import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
+import { type Synonym, normalizeText } from "@/domain";
 
 const limit = 30;
 const synonymSchema = z.object({ similarity: z.number(), word: z.string() });
@@ -15,7 +15,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     for await (const delta of this.chatCompleter.complete(
       this.buildPrompt(word)
     )) {
-      const [former, latter] = delta.split("\n");
+      const [former = "", latter] = delta.split("\n");
 
       if (typeof latter === "string") {
         yield this.parseJsonLine(line + former);
