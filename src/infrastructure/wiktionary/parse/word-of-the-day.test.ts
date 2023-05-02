@@ -1,15 +1,11 @@
-import { readFile } from "fs/promises";
-import { resolve } from "path";
+import { readFile } from "node:fs/promises";
 import { expect, it } from "vitest";
 import { parseWordsOfTheDay } from "./word-of-the-day";
 
 it("parses words of the day", async () => {
   expect(
     parseWordsOfTheDay(
-      await readFile(
-        resolve(__dirname, "../../../../test/words-of-the-day.xml"),
-        "utf-8"
-      )
+      await readFile("test/wiktionary/words-of-the-day.xml", "utf-8")
     )
   ).toMatchSnapshot();
 });
