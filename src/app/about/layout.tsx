@@ -1,6 +1,5 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { Image } from "./Image";
 import { buildCanonicalUrl } from "../utilities";
 import { ColorText } from "./ColorText";
 import { Description } from "./Description";
@@ -10,6 +9,7 @@ import { Footer } from "./Footer";
 import { GetStarted } from "./GetStarted";
 import { Header } from "./Header";
 import { Headline } from "./Headline";
+import { Image } from "./Image";
 import { Screenshot } from "./Screenshot";
 import { Splash } from "./Splash";
 import styles from "./layout.module.scss";
