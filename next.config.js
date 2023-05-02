@@ -50,6 +50,7 @@ const contentSecurityPolicy = builder({
     frameSrc: [
       "'self'",
       configuration.domain,
+      "vercel.live",
       "googleads.g.doubleclick.net",
       "tpc.googlesyndication.com",
       "www.google.com",
