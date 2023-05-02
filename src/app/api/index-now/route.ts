@@ -1,15 +1,11 @@
 import { got } from "got";
-import { type NextApiRequest, type NextApiResponse } from "next";
 import configuration from "@/configuration.json";
 import { frequentWordFetcher } from "@/main/server";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
-export default async (
-  _: NextApiRequest,
-  response: NextApiResponse
-): Promise<void> => {
+export default async (): Promise<Response> => {
   const words = await frequentWordFetcher.fetch();
   const options = {
     json: {
@@ -31,5 +27,5 @@ export default async (
     domains.map((domain) => got.post(`https://${domain}/indexnow`, options))
   );
 
-  response.status(204).end();
+  return new Response(null, { status: 204 });
 };
