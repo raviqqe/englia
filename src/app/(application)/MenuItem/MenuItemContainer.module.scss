@@ -9,6 +9,11 @@
   position: relative;
   flex-shrink: 0;
 
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   @media (max-width: $tablet-width) {
     align-items: flex-start;
     justify-content: center;

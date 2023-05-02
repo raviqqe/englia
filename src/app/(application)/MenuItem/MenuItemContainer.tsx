@@ -11,6 +11,7 @@ const classes = classNames.bind(styles);
 interface Props {
   name: string;
   longName?: string;
+  disabled?: boolean;
   href: string;
   children: ReactNode;
 }
@@ -18,6 +19,7 @@ interface Props {
 export const MenuItemContainer = ({
   name,
   longName,
+  disabled,
   href,
   children,
 }: Props): JSX.Element => {
@@ -25,8 +27,12 @@ export const MenuItemContainer = ({
 
   return (
     <Link
+      aria-disabled={disabled}
       aria-label={name}
-      className={classes("container", { current: path?.startsWith(href) })}
+      className={classes("container", {
+        current: path?.startsWith(href),
+        disabled,
+      })}
       href={href}
       title={longName ?? name}
     >
