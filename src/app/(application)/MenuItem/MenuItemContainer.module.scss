@@ -9,11 +9,6 @@
   position: relative;
   flex-shrink: 0;
 
-  &.disabled {
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
   @media (max-width: $tablet-width) {
     align-items: flex-start;
     justify-content: center;
@@ -30,4 +25,10 @@
     border: 0.3rem solid var(--inverted-focus-color);
     box-sizing: border-box;
   }
+}
+
+.disabled {
+  composes: tooltip from "@/app/system.module.scss";
+  opacity: 0.5;
+  pointer-events: none;
 }
