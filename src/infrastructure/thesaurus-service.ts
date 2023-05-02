@@ -1,3 +1,3 @@
 export interface ThesaurusService {
-  generate: (word: string) => Promise<string[]>;
+  generate: (word: string) => AsyncIterable<string>;
 }
