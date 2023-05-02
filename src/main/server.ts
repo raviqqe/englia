@@ -19,6 +19,7 @@ import {
   type ThesaurusService,
 } from "@/infrastructure";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { ExampleCache } from "@/infrastructure/example-cache";
 import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
@@ -43,13 +44,12 @@ import {
 } from "@/infrastructure/open-ai";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { SynonymCache } from "@/infrastructure/synonym-cache";
 import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
-import { SynonymCache } from "@/infrastructure/synonym-cache";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
