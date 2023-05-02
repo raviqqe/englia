@@ -5,7 +5,7 @@ import { frequentWordFetcher } from "@/main/server";
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
-export default async (): Promise<Response> => {
+export const GET = async (): Promise<Response> => {
   const words = await frequentWordFetcher.fetch();
   const options = {
     json: {
