@@ -1,11 +1,13 @@
 import { got } from "got";
 import configuration from "@/configuration.json";
-import { frequentWordFetcher } from "@/main/server";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
 export const GET = async (): Promise<Response> => {
+  // TODO Make this a static import.
+  const { frequentWordFetcher } = await import("@/main/server");
+
   const words = await frequentWordFetcher.fetch();
   const options = {
     json: {
