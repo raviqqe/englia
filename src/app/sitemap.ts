@@ -13,7 +13,7 @@ export default (): MetadataRoute.Sitemap =>
     "/list",
     "/flashcard",
     "/profile",
-    ...words.map((word) => `/definition/${word}`),
+    ...words.map((word) => `/definition/${encodeURIComponent(word)}`),
   ].map((path) => ({
     lastModified,
     url: new URL(path, `https://${configuration.domain}`).toString(),
