@@ -1,18 +1,7 @@
 import { type IncomingMessage } from "http";
 import { toIterable } from "@raviqqe/hidash/stream.js";
-import {
-  ChatCompletionRequestMessageRoleEnum,
-  Configuration,
-  OpenAIApi,
-} from "openai";
+import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
-import {
-  type ExampleGenerationService,
-  type ExampleGenerationOptions,
-} from "./example-generation-service";
-import { normalizeText } from "@/domain";
-
-const limit = 3;
 
 const deltaResponseSchema = z.object({
   choices: z.array(
@@ -22,19 +11,10 @@ const deltaResponseSchema = z.object({
   ),
 });
 
-export class OpenAiExampleGenerationService
-  implements ExampleGenerationService
-{
-  private readonly api: OpenAIApi;
+export class OpenAiChatCompleter {
+  constructor(private readonly api: OpenAIApi) {}
 
-  constructor(apiKey: string) {
-    this.api = new OpenAIApi(new Configuration({ apiKey }));
-  }
-
-  public generate(
-    word: string,
-    options: ExampleGenerationOptions
-  ): AsyncIterable<string> {
+  public complete(prompt: string): AsyncIterable<string> {
     return toIterable(
       new ReadableStream({
         start: async (controller) => {
@@ -43,7 +23,7 @@ export class OpenAiExampleGenerationService
             {
               messages: [
                 {
-                  content: this.buildPrompt(word, options),
+                  content: prompt,
                   role: ChatCompletionRequestMessageRoleEnum.User,
                 },
               ],
@@ -80,23 +60,5 @@ export class OpenAiExampleGenerationService
         },
       })
     );
-  }
-
-  private buildPrompt(
-    word: string,
-    { definition, context }: ExampleGenerationOptions
-  ): string {
-    const withDefinition = definition
-      ? ` based on the word's definition of "${definition}"`
-      : "";
-    const inContext = context ? ` in the context of "${context}"` : "";
-
-    return normalizeText(`
-      Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
-      Each sentence must start in a new line.
-      Each sentence must start immediately in each line and end with proper punctuation.
-      You should show only the sentences with no prologue text.
-      If you cannot show any sentence, you must output nothing.
-    `);
   }
 }

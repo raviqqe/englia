@@ -212,3 +212,23 @@ $laptop-width: 1366px;
     display: none;
   }
 }
+
+.tooltip {
+  &::before {
+    position: absolute;
+    content: attr(data-tooltip);
+    color: var(--primary-text-color);
+    background: var(--primary-surface-color);
+    font-size: var(--small-font-size);
+    line-height: initial;
+    padding: 0.5rem;
+    border: var(--weak-border);
+    box-shadow: var(--small-box-shadow);
+    z-index: var(--high-z-index);
+    display: none;
+  }
+
+  &:hover::before {
+    display: initial;
+  }
+}

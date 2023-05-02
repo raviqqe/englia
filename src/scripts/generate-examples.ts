@@ -1,14 +1,17 @@
+import { Configuration, OpenAIApi } from "openai";
 import { z } from "zod";
-import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+} from "@/infrastructure/open-ai";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
-const [, , word, context] = z
-  .tuple([z.string(), z.string(), z.string().min(1), z.string()])
+const [, , word] = z
+  .tuple([z.string(), z.string(), z.string().min(1)])
   .parse(process.argv);
 
-for await (const delta of new OpenAiExampleGenerationService(apiKey).generate(
-  word,
-  { context }
-)) {
+for await (const delta of new OpenAiExampleGenerationService(
+  new OpenAiChatCompleter(new OpenAIApi(new Configuration({ apiKey })))
+).generate(word, {})) {
   process.stdout.write(delta);
 }

@@ -1,0 +1,39 @@
+import {
+  type ExampleGenerationService,
+  type ExampleGenerationOptions,
+} from "../example-generation-service";
+import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
+import { normalizeText } from "@/domain";
+
+const limit = 3;
+
+export class OpenAiExampleGenerationService
+  implements ExampleGenerationService
+{
+  constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
+
+  public generate(
+    word: string,
+    options: ExampleGenerationOptions
+  ): AsyncIterable<string> {
+    return this.chatCompleter.complete(this.buildPrompt(word, options));
+  }
+
+  private buildPrompt(
+    word: string,
+    { definition, context }: ExampleGenerationOptions
+  ): string {
+    const withDefinition = definition
+      ? ` based on the word's definition of "${definition}"`
+      : "";
+    const inContext = context ? ` in the context of "${context}"` : "";
+
+    return normalizeText(`
+      Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
+      Each sentence must start in a new line.
+      Each sentence must start immediately in each line and end with proper punctuation.
+      You should show only the sentences with no prologue text.
+      If you cannot show any sentence, you must output nothing.
+    `);
+  }
+}

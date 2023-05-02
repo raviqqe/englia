@@ -8,15 +8,17 @@ interface Props {
   longName?: string;
   badge?: ReactNode;
   href: string;
+  disabled?: boolean;
 }
 
 export const MenuItem = ({
   icon,
   name,
   badge,
+  disabled,
   ...props
 }: Props): JSX.Element => (
-  <MenuItemContainer {...props} name={name}>
+  <MenuItemContainer {...props} disabled={disabled} name={name}>
     <div className={styles.content}>
       {icon}
       <span className={styles.name}>{name}</span>
