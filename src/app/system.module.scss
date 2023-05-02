@@ -226,7 +226,6 @@ $laptop-width: 1366px;
     box-shadow: var(--small-box-shadow);
     z-index: var(--high-z-index);
     display: none;
-    opacity: 1;
   }
 
   &:hover::before {

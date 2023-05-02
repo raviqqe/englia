@@ -29,5 +29,8 @@
 
 .disabled {
   composes: tooltip from "@/app/system.module.scss";
-  opacity: 0.5;
+
+  > :not(::before, ::after) {
+    opacity: 0.5;
+  }
 }
