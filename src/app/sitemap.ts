@@ -8,6 +8,7 @@ export default (): MetadataRoute.Sitemap =>
   [
     "/about",
     "/definition",
+    "/synonym",
     "/example",
     "/history",
     "/list",
