@@ -34,7 +34,7 @@ export const MenuItemContainer = ({
         disabled,
       })}
       data-tooltip="This feature is still work in progress. Stay tuned!"
-      href={href}
+      href={disabled ? "." : href}
       title={longName ?? name}
     >
       {children}

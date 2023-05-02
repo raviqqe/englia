@@ -30,5 +30,4 @@
 .disabled {
   composes: tooltip from "@/app/system.module.scss";
   opacity: 0.5;
-  pointer-events: none;
 }
