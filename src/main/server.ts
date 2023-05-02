@@ -1,3 +1,4 @@
+import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
@@ -15,8 +16,10 @@ import {
   type ErrorReporter,
   GotTextHttpClient,
   type TextHttpClient,
+  type ThesaurusService,
 } from "@/infrastructure";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
 import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { ExampleCache } from "@/infrastructure/example-cache";
 import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
@@ -34,9 +37,14 @@ import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
-import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai-example-generation-service";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+  OpenAiThesaurusService,
+} from "@/infrastructure/open-ai";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
+import { SynonymCache } from "@/infrastructure/synonym-cache";
 import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
@@ -92,9 +100,20 @@ export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
 const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 
+const openAiChatCompleter = new OpenAiChatCompleter(
+  new OpenAIApi(
+    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" })
+  )
+);
+
+export const thesaurusService: ThesaurusService = new CachedThesaurusService(
+  new OpenAiThesaurusService(openAiChatCompleter),
+  new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
+);
+
 export const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
-    new OpenAiExampleGenerationService(process.env.OPENAI_API_KEY ?? ""),
+    new OpenAiExampleGenerationService(openAiChatCompleter),
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
   );
 
