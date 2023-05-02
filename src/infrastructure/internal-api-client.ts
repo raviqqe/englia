@@ -6,9 +6,9 @@ import {
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
 import ky from "ky";
+import { type Synonym, validateSynonym } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 import type { Router } from "@/pages/api/trpc/router";
-import { Synonym, validateSynonym } from "@/domain";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;

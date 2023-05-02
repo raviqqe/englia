@@ -1,7 +1,7 @@
+import { map } from "@raviqqe/hidash/promise.js";
 import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
 import { defaultRouteHeaders } from "@/app/utilities";
 import { normalizeText } from "@/domain";
-import { map } from "@raviqqe/hidash/promise.js";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
   // TODO Make this a static import.
