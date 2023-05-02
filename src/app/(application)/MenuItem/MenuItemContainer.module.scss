@@ -30,7 +30,7 @@
 .disabled {
   composes: tooltip from "@/app/system.module.scss";
 
-  > :not(::before, ::after) {
+  > * {
     opacity: 0.5;
   }
 }
