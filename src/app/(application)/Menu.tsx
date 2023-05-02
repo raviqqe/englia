@@ -1,14 +1,7 @@
 import classNames from "classnames/bind";
 import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
-import {
-  FaBoxes,
-  FaHistory,
-  FaList,
-  FaProjectDiagram,
-  FaSearch,
-  FaUser,
-} from "react-icons/fa";
+import { FaBoxes, FaHistory, FaList, FaSearch, FaUser } from "react-icons/fa";
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem";
@@ -32,12 +25,6 @@ export const Menu = (): JSX.Element => (
         icon={<FaSearch />}
         longName="Word Definitions"
         name="Definitions"
-      />
-      <MenuItem
-        badge={<AiBadge flexible />}
-        href="/synonym"
-        icon={<FaProjectDiagram />}
-        name="Synonyms"
       />
       <MenuItem
         badge={<AiBadge flexible />}
