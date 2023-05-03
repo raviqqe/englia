@@ -121,22 +121,24 @@ export const exampleGenerationService: ExampleGenerationService =
 
 // Application
 
-export const wordSearcher: WordSearcher = new FallbackWordSearcher(
-  new CachedWordSearcher(
-    new WiktionaryWordSearcher(
-      new WiktionaryPageFetcher(
-        new CachedJsonHttpClient(
-          jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary")
-        )
+const bareWordSearcher = new CachedWordSearcher(
+  new WiktionaryWordSearcher(
+    new WiktionaryPageFetcher(
+      new CachedJsonHttpClient(
+        jsonHttpClient,
+        new FirebaseStorageCache(firebaseApp, "wiktionary")
       )
-    ),
-    new FirestoreCache<WordDefinition>(
-      firebaseApp,
-      "words",
-      configuration.wordDefinitions.version
     )
   ),
+  new FirestoreCache<WordDefinition>(
+    firebaseApp,
+    "words",
+    configuration.wordDefinitions.version
+  )
+);
+
+export const wordSearcher: WordSearcher = new FallbackWordSearcher(
+  bareWordSearcher,
   new FreeDictionaryWordSearcher(jsonHttpClient),
   errorReporter,
   configuration.wiktionary.deletedWords
@@ -173,7 +175,7 @@ export const similarWordFinder = new SimilarWordFinder(
 
 export const wordVariantLister = new WordVariantLister(wordSearcher);
 
-export const wordExistenceChecker = new WordExistenceChecker(wordSearcher);
+export const wordExistenceChecker = new WordExistenceChecker(bareWordSearcher);
 
 export const synonymLister = new SynonymLister(
   thesaurusService,
