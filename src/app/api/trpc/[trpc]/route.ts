@@ -5,7 +5,7 @@ import { defaultRouteHeaders } from "@/app/utilities";
 
 const cacheablePaths = ["getWordVariants", "suggestWords"];
 
-const handle = (request: Request) =>
+const handle = (request: Request): Promise<Response> =>
   fetchRequestHandler({
     createContext,
     endpoint: "/api/trpc",
