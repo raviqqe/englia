@@ -16,8 +16,6 @@ export class WordListWordLister {
       throw new Error("User is not signed in");
     }
 
-    for await (const words of this.wordListRepository.listWords(id)) {
-      yield words;
-    }
+    yield* this.wordListRepository.listWords(id);
   }
 }

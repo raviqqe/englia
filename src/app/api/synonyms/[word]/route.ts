@@ -1,6 +1,6 @@
+import { basename } from "node:path";
 import { defaultRouteHeaders } from "@/app/utilities";
 import { normalizeText, serializeSynonyms } from "@/domain";
-import { basename } from "node:path";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
   // TODO Make this a static import.

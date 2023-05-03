@@ -1,6 +1,6 @@
+import { map } from "@raviqqe/hidash/promise.js";
 import { last } from "lodash-unified";
 import { normalizeText } from "../text";
-import { map } from "@raviqqe/hidash/promise.js";
 
 export const parseJsonLines = async function* (
   iterable: AsyncIterable<string>

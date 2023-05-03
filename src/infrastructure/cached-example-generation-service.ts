@@ -16,10 +16,8 @@ export class CachedExampleGenerationService
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    for await (const value of this.cache.getOrSet(word, options, () =>
+    yield* this.cache.getOrSet(word, options, () =>
       this.service.generate(word, options)
-    )) {
-      yield value;
-    }
+    );
   }
 }

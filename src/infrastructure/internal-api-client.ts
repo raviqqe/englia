@@ -77,9 +77,7 @@ export class InternalApiClient {
       throw new Error("Body is not defined");
     }
 
-    for await (const delta of toIterable(toStringStream(response.body))) {
-      yield delta;
-    }
+    yield* toIterable(toStringStream(response.body));
   }
 
   private async getHeaders(): Promise<Record<string, string>> {

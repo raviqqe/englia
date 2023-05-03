@@ -24,12 +24,10 @@ export class SearchHistoryLister {
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;
 
-    for await (const words of flatSlice(
+    yield* flatSlice(
       repository.list(),
       0,
       (await this.isUserSubscribed()) ? Infinity : this.limit
-    )) {
-      yield words;
-    }
+    );
   }
 }
