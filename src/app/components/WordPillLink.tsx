@@ -19,14 +19,15 @@ export const WordPillLink = memo(
     <li>
       <Link
         className={styles.container}
-        href={
-          type === "synonym" ? buildSynonymUrl(word) : buildDefinitionUrl(word)
-        }
-        title={
-          type === "synonym"
-            ? buildSynonymLinkTitle(word)
-            : buildDefinitionLinkTitle(word)
-        }
+        {...(type === "synonym"
+          ? {
+              href: buildSynonymUrl(word),
+              title: buildSynonymLinkTitle(word),
+            }
+          : {
+              href: buildDefinitionUrl(word),
+              title: buildDefinitionLinkTitle(word),
+            })}
       >
         {word}
         <LinkIcon />
