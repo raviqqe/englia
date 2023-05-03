@@ -13,7 +13,10 @@ interface Props {
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const { signedIn, loading } = useSettings();
-  const iterable = useMemo(() => internalApiClient.listSynonyms(word), [word]);
+  const iterable = useMemo(
+    () => (signedIn ? internalApiClient.listSynonyms(word) : undefined),
+    [word]
+  );
   const { done, value } = useAutomaticAsyncIterable(iterable);
 
   return loading.signedIn ? (
