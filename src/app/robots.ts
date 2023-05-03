@@ -21,12 +21,21 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
+      allow: "/$",
+      userAgent: "*",
+    },
+    {
       allow: "/about",
       userAgent: "*",
     },
     {
       allow: "/definition",
       userAgent: "*",
+    },
+    {
+      disallow: "/$",
+      // spell-checker: disable-next-line
+      userAgent: "Googlebot",
     },
     {
       disallow: "/definition",
