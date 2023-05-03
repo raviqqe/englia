@@ -7,6 +7,7 @@ import {
 import { type Auth } from "firebase/auth";
 import ky from "ky";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
+import { type Synonym, deserializeSynonyms } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
@@ -45,6 +46,22 @@ export class InternalApiClient {
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.trpcClient.updateSubscriptionStatus.mutate();
+  }
+
+  public async *listSynonyms(
+    word: string,
+    options: ExampleGenerationOptions
+  ): AsyncIterable<Synonym> {
+    const response = await ky.get("/api/synonyms", {
+      headers: await this.getHeaders(),
+      searchParams: { ...options, word },
+    });
+
+    if (!response.body) {
+      throw new Error("Body is not defined");
+    }
+
+    yield* deserializeSynonyms(response.body);
   }
 
   public async *generateExamples(

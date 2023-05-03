@@ -1,5 +1,6 @@
 import { last } from "lodash-unified";
 import { normalizeText } from "../text";
+import { map } from "@raviqqe/hidash/promise.js";
 
 export const parseJsonLines = async function* (
   iterable: AsyncIterable<string>
@@ -28,3 +29,7 @@ export const parseJsonLines = async function* (
     yield JSON.parse(line);
   }
 };
+
+export const stringifyJsonLines = (
+  jsons: AsyncIterable<unknown>
+): AsyncIterable<string> => map(jsons, (json) => JSON.stringify(json) + "\n");
