@@ -7,6 +7,7 @@ import {
 } from "@raviqqe/hidash/stream.js";
 import { type StreamCache } from "./stream-cache";
 import { type Synonym, validateSynonym } from "@/domain";
+import { parseJsonLines } from "@/domain/json/json-lines";
 
 export class SynonymCache {
   constructor(private readonly streamCache: StreamCache) {}
@@ -15,16 +16,24 @@ export class SynonymCache {
     word: string,
     getValue: () => AsyncIterable<Synonym>
   ): AsyncIterable<Synonym> {
-    for await (const value of toIterable(
-      toStringStream(
-        await this.streamCache.getOrSet(
-          encodeURIComponent(word),
-          // eslint-disable-next-line @typescript-eslint/require-await
-          async () => toByteStream(toStream(map(getValue(), JSON.stringify)))
+    return map(
+      parseJsonLines(
+        toIterable(
+          toStringStream(
+            await this.streamCache.getOrSet(
+              encodeURIComponent(word),
+              // eslint-disable-next-line @typescript-eslint/require-await
+              async () =>
+                toByteStream(
+                  toStream(
+                    map(getValue(), (synonym) => JSON.stringify(synonym) + "\n")
+                  )
+                )
+            )
+          )
         )
-      )
-    )) {
-      yield validateSynonym(JSON.parse(value));
-    }
+      ),
+      validateSynonym
+    );
   }
 }
