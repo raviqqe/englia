@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
