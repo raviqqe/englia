@@ -1,5 +1,5 @@
-import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
 import { httpRequestAuthorizer } from "@/main/server";
+import { FetchCreateContextFnOptions } from "@trpc/server/adapters/fetch";
 
 export interface Context {
   userId: string | null;
@@ -7,11 +7,11 @@ export interface Context {
 
 export const createContext = async ({
   req,
-}: CreateNextContextOptions): Promise<Context> => {
+}: FetchCreateContextFnOptions): Promise<Context> => {
   try {
     return {
       userId: await httpRequestAuthorizer.authorize(
-        req.headers.authorization ?? null
+        req.headers.get("authorization") ?? null
       ),
     };
   } catch {

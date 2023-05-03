@@ -1,17 +1,23 @@
-import { createNextApiHandler } from "@trpc/server/adapters/next";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { createContext } from "./context";
 import { router } from "./router";
 import { defaultRouteHeaders } from "@/app/utilities";
 
 const cacheablePaths = ["getWordVariants", "suggestWords"];
 
-export default createNextApiHandler({
-  createContext,
-  responseMeta: ({ paths, type, errors }) =>
-    paths?.every((path) => cacheablePaths.includes(path)) &&
-    type === "query" &&
-    !errors.length
-      ? { headers: defaultRouteHeaders }
-      : {},
-  router,
-});
+const handle = (request: Request) =>
+  fetchRequestHandler({
+    createContext,
+    endpoint: "/api/trpc",
+    req: request,
+    responseMeta: ({ paths, type, errors }) =>
+      paths?.every((path) => cacheablePaths.includes(path)) &&
+      type === "query" &&
+      !errors.length
+        ? { headers: defaultRouteHeaders }
+        : {},
+    router,
+  });
+
+export const GET = handle;
+export const POST = handle;
