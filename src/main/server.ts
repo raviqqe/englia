@@ -50,6 +50,7 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+import { SynonymLister } from "@/application/synonym-lister";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -106,7 +107,7 @@ const openAiChatCompleter = new OpenAiChatCompleter(
   )
 );
 
-export const thesaurusService: ThesaurusService = new CachedThesaurusService(
+const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter),
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
@@ -170,3 +171,5 @@ export const similarWordFinder = new SimilarWordFinder(
 );
 
 export const wordVariantLister = new WordVariantLister(wordSearcher);
+
+export const synonymLister = new SynonymLister(thesaurusService);
