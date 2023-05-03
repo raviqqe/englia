@@ -26,7 +26,12 @@ export const GET = async (): Promise<Response> => {
       keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
       urlList: words
         .slice(start, start + limit)
-        .map((word) => `https://${configuration.domain}/definition/${word}`),
+        .map(
+          (word) =>
+            `https://${configuration.domain}/definition/${encodeURIComponent(
+              word
+            )}`
+        ),
     },
   };
 
