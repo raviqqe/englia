@@ -1,9 +1,9 @@
 import { type Metadata } from "next";
+import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { AiBadge, Title } from "@/app/components";
-import { createTitle } from "@/app/utilities";
-import { ReactNode } from "react";
 import { SearchBar } from "@/app/components/client";
+import { createTitle } from "@/app/utilities";
 
 const title = "Synonyms";
 
