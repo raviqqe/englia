@@ -13,6 +13,7 @@ interface AsyncIterableState<T> {
 }
 
 interface AutomaticAsyncIterableState<T> {
+  done: boolean;
   value: T[] | null;
   loading: boolean;
 }
@@ -87,5 +88,5 @@ const useAutomaticAsyncIterableState = <T>({
     }
   }, [loading, done, next]);
 
-  return { loading, value };
+  return { done, loading, value };
 };

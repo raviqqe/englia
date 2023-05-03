@@ -48,13 +48,9 @@ export class InternalApiClient {
     return this.trpcClient.updateSubscriptionStatus.mutate();
   }
 
-  public async *listSynonyms(
-    word: string,
-    options: ExampleGenerationOptions
-  ): AsyncIterable<Synonym> {
-    const response = await ky.get("/api/synonyms", {
+  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
+    const response = await ky.get(`/api/synonyms/${encodeURIComponent(word)}`, {
       headers: await this.getHeaders(),
-      searchParams: { ...options, word },
     });
 
     if (!response.body) {
