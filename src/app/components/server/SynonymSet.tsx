@@ -27,7 +27,6 @@ interface Props {
   word: string;
 }
 
-// TODO Move this to a server component.
 export const SynonymSet = ({ word }: Props): JSX.Element => (
   <WordPillSet>
     <Suspense fallback={<Loading />}>
