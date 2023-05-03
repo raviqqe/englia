@@ -3,6 +3,7 @@ import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
+import { SynonymLister } from "@/application/synonym-lister";
 import { WordSuggester } from "@/application/word-suggester";
 import { WordVariantLister } from "@/application/word-variant-lister";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
@@ -50,7 +51,6 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
-import { SynonymLister } from "@/application/synonym-lister";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

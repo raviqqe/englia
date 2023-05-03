@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { Loading } from "../Loading";
+import { Message } from "../Message";
 import { WordPillLink } from "../WordPillLink";
 import { WordPillSet } from "../WordPillSet";
 import { type Synonym } from "@/domain";
-import { Message } from "../Message";
 import { synonymLister } from "@/main/server";
 
 const SynonymList = async ({

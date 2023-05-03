@@ -1,5 +1,5 @@
-import { Synonym } from "@/domain";
-import { ThesaurusService } from "@/infrastructure";
+import { type Synonym } from "@/domain";
+import { type ThesaurusService } from "@/infrastructure";
 
 export class SynonymLister {
   constructor(private readonly service: ThesaurusService) {}
