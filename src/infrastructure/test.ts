@@ -7,6 +7,7 @@ export * from "./test/local-search-history-repository";
 export * from "./test/purchase-controller";
 export * from "./test/remote-search-history-repository";
 export * from "./test/text-http-client";
+export * from "./test/thesaurus-service";
 export * from "./test/word-list-repository";
 export * from "./test/word-searcher";
 export * from "./test/word-suggester";

@@ -51,6 +51,7 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+import { WordExistenceChecker } from "@/application/word-existence-checker";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -172,4 +173,9 @@ export const similarWordFinder = new SimilarWordFinder(
 
 export const wordVariantLister = new WordVariantLister(wordSearcher);
 
-export const synonymLister = new SynonymLister(thesaurusService);
+export const wordExistenceChecker = new WordExistenceChecker(wordSearcher);
+
+export const synonymLister = new SynonymLister(
+  thesaurusService,
+  wordExistenceChecker
+);
