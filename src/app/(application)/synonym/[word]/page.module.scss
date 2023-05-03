@@ -1,0 +1,4 @@
+.container {
+  composes: container from "../page.module.scss";
+  gap: 2rem;
+}
