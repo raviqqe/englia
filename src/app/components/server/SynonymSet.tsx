@@ -3,8 +3,8 @@ import { Loading } from "../Loading";
 import { WordPillLink } from "../WordPillLink";
 import { WordPillSet } from "../WordPillSet";
 import { type Synonym } from "@/domain";
-import { thesaurusService } from "@/main/server";
 import { Message } from "../Message";
+import { synonymLister } from "@/main/server";
 
 const SynonymList = async ({
   initial,
@@ -40,7 +40,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => (
       {/* @ts-expect-error server component */}
       <SynonymList
         initial
-        iterator={thesaurusService.list(word)[Symbol.asyncIterator]()}
+        iterator={synonymLister.list(word)[Symbol.asyncIterator]()}
         word={word}
       />
     </Suspense>
