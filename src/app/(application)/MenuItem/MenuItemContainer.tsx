@@ -34,7 +34,7 @@ export const MenuItemContainer = ({
         disabled,
       })}
       data-tooltip="This feature will be available soon."
-      href={disabled ? path ?? "/" : href}
+      href={disabled ? path || "/" : href}
       title={longName ?? name}
     >
       {children}
