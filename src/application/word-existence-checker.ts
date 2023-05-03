@@ -1,5 +1,6 @@
 import { type WordSearcher } from "@/infrastructure";
 
+// TODO Cache results.
 export class WordExistenceChecker {
   constructor(private readonly searcher: WordSearcher) {}
 
