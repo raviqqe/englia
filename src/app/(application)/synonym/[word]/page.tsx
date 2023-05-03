@@ -1,5 +1,5 @@
 import styles from "./page.module.scss";
-import { Title } from "@/app/components";
+import { AiBadge, Title } from "@/app/components";
 import { decodeWordSlug } from "@/app/utilities";
 
 export const dynamic = "force-static";
@@ -15,7 +15,7 @@ export default ({ params: { word } }: Props): JSX.Element => {
 
   return (
     <div className={styles.container}>
-      <Title>Synonyms of "{word}"</Title>
+      <Title badge={<AiBadge />}>Synonyms of "{word}"</Title>
     </div>
   );
 };
