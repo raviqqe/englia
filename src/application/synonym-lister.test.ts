@@ -1,8 +1,8 @@
-import { expect, it } from "vitest";
-import { thesaurusService, wordSearcher } from "@/infrastructure/test";
-import { SynonymLister } from "./synonym-lister";
 import { toArray } from "@raviqqe/hidash/promise.js";
+import { expect, it } from "vitest";
+import { SynonymLister } from "./synonym-lister";
 import { WordExistenceChecker } from "./word-existence-checker";
+import { thesaurusService, wordSearcher } from "@/infrastructure/test";
 
 const lister = new SynonymLister(
   thesaurusService,
@@ -10,7 +10,7 @@ const lister = new SynonymLister(
 );
 
 it("lists synonyms", async () => {
-  const synonym = { word: "foo", similarity: 1 };
+  const synonym = { similarity: 1, word: "foo" };
 
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;
@@ -21,7 +21,7 @@ it("lists synonyms", async () => {
 });
 
 it("does not list any nonexistent word", async () => {
-  const synonym = { word: "foo", similarity: 1 };
+  const synonym = { similarity: 1, word: "foo" };
 
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;

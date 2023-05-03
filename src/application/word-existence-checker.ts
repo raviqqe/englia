@@ -1,4 +1,4 @@
-import { WordSearcher } from "@/infrastructure";
+import { type WordSearcher } from "@/infrastructure";
 
 export class WordExistenceChecker {
   constructor(private readonly searcher: WordSearcher) {}

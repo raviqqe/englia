@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { wordSearcher } from "@/infrastructure/test";
 import { WordExistenceChecker } from "./word-existence-checker";
+import { wordSearcher } from "@/infrastructure/test";
 
 const checker = new WordExistenceChecker(wordSearcher);
 
