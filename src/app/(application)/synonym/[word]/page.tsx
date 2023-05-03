@@ -1,6 +1,6 @@
+import styles from "./page.module.scss";
 import { Title } from "@/app/components";
 import { decodeWordSlug } from "@/app/utilities";
-import styles from "./page.module.scss";
 
 export const dynamic = "force-static";
 

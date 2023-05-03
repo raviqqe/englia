@@ -1,5 +1,5 @@
-import { AiBadge, Title } from "@/app/components";
 import styles from "./page.module.scss";
+import { AiBadge, Title } from "@/app/components";
 
 export default (): JSX.Element => (
   <div className={styles.container}>
