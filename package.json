@@ -98,7 +98,7 @@
     "eslint-config-next": "^13.3.4",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "firebase-tools": "^11.29.1",
-    "jsdom": "^21.1.2",
+    "jsdom": "^22.0.0",
     "sass": "^1.62.1",
     "stylelint": "^15.6.1",
     "stylelint-config-css-modules": "^4.2.0",
