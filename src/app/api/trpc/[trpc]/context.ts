@@ -1,4 +1,3 @@
-import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
 import { httpRequestAuthorizer } from "@/main/server";
 
 export interface Context {
@@ -7,11 +6,13 @@ export interface Context {
 
 export const createContext = async ({
   req,
-}: CreateNextContextOptions): Promise<Context> => {
+}: {
+  req: Request;
+}): Promise<Context> => {
   try {
     return {
       userId: await httpRequestAuthorizer.authorize(
-        req.headers.authorization ?? null
+        req.headers.get("authorization") ?? null
       ),
     };
   } catch {

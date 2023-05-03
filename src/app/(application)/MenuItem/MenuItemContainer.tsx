@@ -23,18 +23,19 @@ export const MenuItemContainer = ({
   href,
   children,
 }: Props): JSX.Element => {
-  const path = usePathname();
+  // TODO Remove ||.
+  const path = usePathname() || "/";
 
   return (
     <Link
       aria-disabled={disabled}
       aria-label={name}
       className={classes("container", {
-        current: path?.startsWith(href),
+        current: path.startsWith(href),
         disabled,
       })}
       data-tooltip="This feature will be available soon."
-      href={disabled ? path ?? "/" : href}
+      href={disabled ? path : href}
       title={longName ?? name}
     >
       {children}
