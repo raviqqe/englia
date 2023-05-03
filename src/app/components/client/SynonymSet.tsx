@@ -15,7 +15,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
   const { signedIn, loading } = useSettings();
   const iterable = useMemo(
     () => (signedIn ? internalApiClient.listSynonyms(word) : undefined),
-    [word]
+    [word, signedIn]
   );
   const { done, value } = useAutomaticAsyncIterable(iterable);
 
