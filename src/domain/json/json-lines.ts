@@ -1,3 +1,4 @@
+import { last } from "lodash-unified";
 import { normalizeText } from "../text";
 
 export const parseJsonLines = async function* (
@@ -6,11 +7,16 @@ export const parseJsonLines = async function* (
   let line = "";
 
   for await (const delta of iterable) {
-    const [former = "", latter] = delta.split("\n");
+    const [former = "", ...rest] = delta.split("\n");
 
-    if (typeof latter === "string") {
+    if (typeof last(rest) === "string") {
       yield JSON.parse(line + former);
-      line = latter;
+
+      for (const line of rest.slice(0, -1)) {
+        yield JSON.parse(line);
+      }
+
+      line = last(rest) ?? "";
     } else {
       line += former;
     }

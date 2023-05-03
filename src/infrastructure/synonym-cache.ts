@@ -16,24 +16,23 @@ export class SynonymCache {
     word: string,
     getValue: () => AsyncIterable<Synonym>
   ): AsyncIterable<Synonym> {
-    return map(
-      parseJsonLines(
-        toIterable(
-          toStringStream(
-            await this.streamCache.getOrSet(
-              encodeURIComponent(word),
-              // eslint-disable-next-line @typescript-eslint/require-await
-              async () =>
-                toByteStream(
-                  toStream(
-                    map(getValue(), (synonym) => JSON.stringify(synonym) + "\n")
-                  )
+    for await (const synonym of parseJsonLines(
+      toIterable(
+        toStringStream(
+          await this.streamCache.getOrSet(
+            encodeURIComponent(word),
+            // eslint-disable-next-line @typescript-eslint/require-await
+            async () =>
+              toByteStream(
+                toStream(
+                  map(getValue(), (synonym) => JSON.stringify(synonym) + "\n")
                 )
-            )
+              )
           )
         )
-      ),
-      validateSynonym
-    );
+      )
+    )) {
+      yield validateSynonym(synonym);
+    }
   }
 }
