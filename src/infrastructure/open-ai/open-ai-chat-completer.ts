@@ -27,7 +27,7 @@ export class OpenAiChatCompleter {
                   role: ChatCompletionRequestMessageRoleEnum.User,
                 },
               ],
-              model: "gpt-4",
+              model: "gpt-3.5-turbo",
               stream: true,
             },
             { responseType: "stream" }
