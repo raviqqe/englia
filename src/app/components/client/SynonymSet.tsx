@@ -25,6 +25,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
       {value.map(({ word }) => (
         <WordPillLink key={word} type="synonym" word={word} />
       ))}
+      {!done && <Loading />}
     </WordPillSet>
   ) : done ? (
     <Message>No synonym found for "{word}".</Message>
