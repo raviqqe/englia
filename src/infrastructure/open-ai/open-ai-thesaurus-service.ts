@@ -23,6 +23,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
       Each element in the output must have a type of \`{ word: string, similarity: number }\` in TypeScript.
       You can include up to ${limit} synonyms in the output.
       The elements in the output must be sorted by the values of similarity in the descending order.
+      You must not include the word, "${word}" itself in the list of synonyms.
       You must show only the results but no prologue text.
     `);
   }
