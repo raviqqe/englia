@@ -1,13 +1,12 @@
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
-import { createContext } from "./context";
-import { router } from "./router";
 import { defaultRouteHeaders } from "@/app/utilities";
 
 const cacheablePaths = ["getWordVariants", "suggestWords"];
 
-const handle = (request: Request): Promise<Response> =>
+// TODO Make dynamic imports static.
+const handle = async (request: Request): Promise<Response> =>
   fetchRequestHandler({
-    createContext,
+    createContext: (await import("./context")).createContext,
     endpoint: "/api/trpc",
     req: request,
     responseMeta: ({ paths, type, errors }) =>
@@ -16,7 +15,7 @@ const handle = (request: Request): Promise<Response> =>
       !errors.length
         ? { headers: defaultRouteHeaders }
         : {},
-    router,
+    router: (await import("./router")).router,
   });
 
 export const GET = handle;
