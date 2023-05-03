@@ -13,18 +13,19 @@ export const GET = async (): Promise<Response> => {
   const { frequentWordFetcher } = await import("@/main/server");
 
   const words = await frequentWordFetcher.fetch();
+
+  const start =
+    (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %
+      Math.floor(words.length / limit)) *
+    limit;
+
   const options = {
     json: {
       host: configuration.domain,
       key: configuration.bing.indexNowKey,
       keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
       urlList: words
-        .slice(
-          (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %
-            Math.floor(words.length / limit)) *
-            limit
-        )
-        .slice(0, limit)
+        .slice(start, start + limit)
         .map((word) => `https://${configuration.domain}/definition/${word}`),
     },
   };
