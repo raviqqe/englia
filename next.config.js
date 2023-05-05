@@ -94,7 +94,6 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
-    appDir: true,
     mdxRs: true,
     optimizeCss: true,
     // https://github.com/vercel/next.js/issues/42641
