@@ -75,7 +75,7 @@ const firebaseApp = new FirebaseAdminInitializer(
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
-const textHttpClient: TextHttpClient = new GotTextHttpClient();
+export const textHttpClient: TextHttpClient = new GotTextHttpClient();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
