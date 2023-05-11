@@ -28,6 +28,8 @@ export const WordLink = memo(
         className={styles.link}
         href={buildDefinitionUrl(children)}
         title={buildDefinitionLinkTitle(children)}
+        // TODO Enable prefetch.
+        prefetch={false}
       >
         {children}
       </Link>
