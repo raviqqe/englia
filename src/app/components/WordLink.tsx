@@ -27,9 +27,9 @@ export const WordLink = memo(
       <Link
         className={styles.link}
         href={buildDefinitionUrl(children)}
-        title={buildDefinitionLinkTitle(children)}
         // TODO Enable prefetch.
         prefetch={false}
+        title={buildDefinitionLinkTitle(children)}
       >
         {children}
       </Link>
