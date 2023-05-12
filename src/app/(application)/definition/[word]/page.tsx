@@ -7,7 +7,8 @@ import {
 } from "@/app/utilities";
 import { wordSearcher } from "@/main/server";
 
-export const dynamic = "force-static";
+// TODO Enable SSG.
+// export const dynamic = "force-static";
 
 export interface Props {
   params: {
