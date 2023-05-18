@@ -1,6 +1,6 @@
 import { got } from "got";
 import { headers } from "next/headers";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];

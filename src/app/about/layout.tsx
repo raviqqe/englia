@@ -13,7 +13,7 @@ import { Image } from "./Image.js";
 import { Screenshot } from "./Screenshot.js";
 import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const imageHeight = 250;
 

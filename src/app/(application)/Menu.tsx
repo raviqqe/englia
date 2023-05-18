@@ -13,7 +13,7 @@ import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss.js";
 import { MenuItem } from "./MenuItem.js";
 import { AiBadge, ApplicationName } from "@/app/components.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });

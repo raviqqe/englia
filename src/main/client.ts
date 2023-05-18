@@ -13,7 +13,7 @@ import { WordListLister } from "@/application/word-list-lister.js";
 import { WordListUpdater } from "@/application/word-list-updater.js";
 import { WordListWordCreator } from "@/application/word-list-word-creator.js";
 import { WordListWordLister } from "@/application/word-list-word-lister.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import {
   type DataClearer,
   type ErrorReporter,

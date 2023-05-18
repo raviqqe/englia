@@ -8,7 +8,7 @@ import {
   generateWordDefinitionDescription,
   sanitizeInput,
 } from "./utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { parseDefinition } from "@/infrastructure/wiktionary.js";
 
 describe(createTitle.name, () => {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities.js";
 import styles from "./WordLink.module.scss.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const ignoredWords = new Set([
   ...configuration.commonWords,

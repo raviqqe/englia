@@ -7,7 +7,7 @@ import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss.js";
 import { useWordSuggestion } from "@/app/hooks.js";
 import { sanitizeInput } from "@/app/utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 
 const prefetchDelay = 200;

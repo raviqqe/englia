@@ -8,7 +8,7 @@ import { Headline } from "./Headline.js";
 import styles from "./Splash.module.scss.js";
 import { headlineFont } from "./utilities.js";
 import { ApplicationBadgeSet } from "@/app/components.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 
 const pageCount = 5;
 

@@ -6,7 +6,7 @@ import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components.js"
 import { WordList } from "@/app/components/client.js";
 import { useFake } from "@/app/hooks.js";
 import { emptyName } from "@/app/utilities.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { wordListFinder } from "@/main/client.js";
 
 const fakeList = {

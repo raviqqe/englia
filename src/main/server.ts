@@ -6,7 +6,7 @@ import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder.js";
-import configuration from "@/configuration.json.js";
+import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
 import {
   CachedJsonHttpClient,
