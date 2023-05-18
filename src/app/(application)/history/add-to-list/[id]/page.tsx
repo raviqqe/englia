@@ -4,8 +4,6 @@ import { SearchHistory } from "./SearchHistory";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 
-export const dynamic = "force-static";
-
 interface Props {
   params: {
     id: string;

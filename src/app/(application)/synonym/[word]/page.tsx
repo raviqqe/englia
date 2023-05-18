@@ -3,8 +3,6 @@ import { AiBadge, Title } from "@/app/components";
 import { SynonymSet } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 
-export const dynamic = "force-static";
-
 interface Props {
   params: {
     word: string;
