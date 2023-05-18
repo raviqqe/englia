@@ -4,8 +4,6 @@ import { WordListProvider } from "./hooks/word-list";
 import styles from "./layout.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 
-export const dynamic = "force-static";
-
 interface Props {
   params: { id: string };
   children: ReactNode;
