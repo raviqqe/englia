@@ -14,8 +14,6 @@ export const WordPillLink = memo(
       <Link
         className={styles.container}
         href={buildDefinitionUrl(word)}
-        // TODO Enable prefetch.
-        prefetch={false}
         title={buildDefinitionLinkTitle(word)}
       >
         {word}
