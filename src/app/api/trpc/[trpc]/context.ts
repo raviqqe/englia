@@ -1,4 +1,4 @@
-import { httpRequestAuthorizer } from "@/main/server";
+import { httpRequestAuthorizer } from "@/main/server.js";
 
 export interface Context {
   userId: string | null;

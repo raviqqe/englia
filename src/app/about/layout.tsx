@@ -1,19 +1,19 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { buildCanonicalUrl } from "../utilities";
-import { ColorText } from "./ColorText";
-import { Description } from "./Description";
-import { Feature } from "./Feature";
-import { FeatureList } from "./FeatureList";
-import { Footer } from "./Footer";
-import { GetStarted } from "./GetStarted";
-import { Header } from "./Header";
-import { Headline } from "./Headline";
-import { Image } from "./Image";
-import { Screenshot } from "./Screenshot";
-import { Splash } from "./Splash";
-import styles from "./layout.module.scss";
-import configuration from "@/configuration.json";
+import { buildCanonicalUrl } from "../utilities.js";
+import { ColorText } from "./ColorText.js";
+import { Description } from "./Description.js";
+import { Feature } from "./Feature.js";
+import { FeatureList } from "./FeatureList.js";
+import { Footer } from "./Footer.js";
+import { GetStarted } from "./GetStarted.js";
+import { Header } from "./Header.js";
+import { Headline } from "./Headline.js";
+import { Image } from "./Image.js";
+import { Screenshot } from "./Screenshot.js";
+import { Splash } from "./Splash.js";
+import styles from "./layout.module.scss.js";
+import configuration from "@/configuration.json.js";
 
 const imageHeight = 250;
 

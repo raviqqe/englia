@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import styles from "./Field.module.scss";
-import { InformationButton } from "./InformationButton";
+import styles from "./Field.module.scss.js";
+import { InformationButton } from "./InformationButton.js";
 
 interface Props {
   label: ReactNode;

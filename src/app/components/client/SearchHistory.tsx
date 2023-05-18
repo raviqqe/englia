@@ -3,19 +3,19 @@
 import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { Footer } from "../Footer";
-import { LimitMessage } from "../LimitMessage";
-import { Link } from "../Link";
-import { Loading } from "../Loading";
-import { Message } from "../Message";
-import { WordGroup } from "../WordGroup";
-import { WordPillLink } from "../WordPillLink";
-import styles from "./SearchHistory.module.scss";
-import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks";
-import configuration from "@/configuration.json";
-import { groupSavedWords, type SavedWord } from "@/domain";
-import * as time from "@/domain/time";
-import { searchHistoryLister } from "@/main/client";
+import { Footer } from "../Footer.js";
+import { LimitMessage } from "../LimitMessage.js";
+import { Link } from "../Link.js";
+import { Loading } from "../Loading.js";
+import { Message } from "../Message.js";
+import { WordGroup } from "../WordGroup.js";
+import { WordPillLink } from "../WordPillLink.js";
+import styles from "./SearchHistory.module.scss.js";
+import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
+import configuration from "@/configuration.json.js";
+import { groupSavedWords, type SavedWord } from "@/domain.js";
+import * as time from "@/domain/time.js";
+import { searchHistoryLister } from "@/main/client.js";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

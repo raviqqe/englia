@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { t } from "./trpc";
+import { t } from "./trpc.js";
 
 export const authorizationMiddleware = t.middleware(({ ctx, next }) => {
   if (!ctx.userId) {

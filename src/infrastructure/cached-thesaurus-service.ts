@@ -1,6 +1,6 @@
-import { type SynonymCache } from "./synonym-cache";
-import { type ThesaurusService } from "./thesaurus-service";
-import { type Synonym } from "@/domain";
+import { type SynonymCache } from "./synonym-cache.js";
+import { type ThesaurusService } from "./thesaurus-service.js";
+import { type Synonym } from "@/domain.js";
 
 export class CachedThesaurusService implements ThesaurusService {
   constructor(

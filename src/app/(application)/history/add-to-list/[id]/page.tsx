@@ -1,8 +1,8 @@
-import { DoneButton } from "./DoneButton";
-import { ListName } from "./ListName";
-import { SearchHistory } from "./SearchHistory";
-import styles from "./page.module.scss";
-import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
+import { DoneButton } from "./DoneButton.js";
+import { ListName } from "./ListName.js";
+import { SearchHistory } from "./SearchHistory.js";
+import styles from "./page.module.scss.js";
+import { Breadcrumb, BreadcrumbList, Title } from "@/app/components.js";
 
 export const dynamic = "force-static";
 

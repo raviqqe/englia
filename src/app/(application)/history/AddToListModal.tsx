@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.scss";
+import styles from "./AddToListModal.module.scss.js";
 import {
   CloseIconButton,
   Dialog,
@@ -10,10 +10,10 @@ import {
   NoWordListMessage,
   Title,
   WordListList,
-} from "@/app/components";
-import { WordListLink } from "@/app/components/client";
-import { useFlatAsyncIterable } from "@/app/hooks";
-import { wordListLister } from "@/main/client";
+} from "@/app/components.js";
+import { WordListLink } from "@/app/components/client.js";
+import { useFlatAsyncIterable } from "@/app/hooks.js";
+import { wordListLister } from "@/main/client.js";
 
 interface Props {
   onClose: () => void;

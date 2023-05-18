@@ -1,7 +1,7 @@
-import { NextButton } from "./NextButton";
-import { Flashcard } from "@/app/components";
-import { decodeWordSlug } from "@/app/utilities";
-import { simpleWordDefinitionFinder } from "@/main/server";
+import { NextButton } from "./NextButton.js";
+import { Flashcard } from "@/app/components.js";
+import { decodeWordSlug } from "@/app/utilities.js";
+import { simpleWordDefinitionFinder } from "@/main/server.js";
 
 interface Props {
   params: { word: string };

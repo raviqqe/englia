@@ -2,8 +2,8 @@
 
 import { memo } from "react";
 import { useAsyncRetry } from "react-use";
-import { AddIcon, WordPillButton } from "@/app/components";
-import { wordListRepository } from "@/main/client";
+import { AddIcon, WordPillButton } from "@/app/components.js";
+import { wordListRepository } from "@/main/client.js";
 
 interface Props {
   word: string;

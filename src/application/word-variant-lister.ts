@@ -1,5 +1,5 @@
-import { getWordVariants, normalizeText } from "@/domain";
-import { type WordSearcher } from "@/infrastructure";
+import { getWordVariants, normalizeText } from "@/domain.js";
+import { type WordSearcher } from "@/infrastructure.js";
 
 export class WordVariantLister {
   constructor(private readonly wordSearcher: WordSearcher) {}

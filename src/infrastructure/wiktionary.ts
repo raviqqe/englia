@@ -1,1 +1,1 @@
-export { parseDefinition } from "./wiktionary/parse/definition";
+export { parseDefinition } from "./wiktionary/parse/definition.js";

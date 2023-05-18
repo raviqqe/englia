@@ -1,6 +1,6 @@
 import { got } from "got";
 import { headers } from "next/headers";
-import configuration from "@/configuration.json";
+import configuration from "@/configuration.json.js";
 
 const urls = ["/about", "/definition/apple", "/definition/apple.rsc"];
 

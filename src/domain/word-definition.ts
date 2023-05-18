@@ -1,5 +1,5 @@
-import { type Attribute } from "./attribute";
-import { type Etymology } from "./etymology";
+import { type Attribute } from "./attribute.js";
+import { type Etymology } from "./etymology.js";
 
 export interface WordDefinition {
   etymologies: Etymology[];

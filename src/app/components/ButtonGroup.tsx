@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./ButtonGroup.module.scss";
+import styles from "./ButtonGroup.module.scss.js";
 
 interface Props {
   children: ReactNode;

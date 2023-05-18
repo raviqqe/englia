@@ -4,8 +4,8 @@ import {
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
-} from "@/app/utilities";
-import { wordSearcher } from "@/main/server";
+} from "@/app/utilities.js";
+import { wordSearcher } from "@/main/server.js";
 
 // TODO Enable SSG.
 // export const dynamic = "force-static";

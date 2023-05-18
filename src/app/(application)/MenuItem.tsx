@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import { MenuItemContainer } from "./MenuItem/MenuItemContainer";
-import styles from "./MenuItem.module.scss";
+import { MenuItemContainer } from "./MenuItem/MenuItemContainer.js";
+import styles from "./MenuItem.module.scss.js";
 
 interface Props {
   icon: ReactNode;

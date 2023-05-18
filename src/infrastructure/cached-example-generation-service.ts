@@ -1,8 +1,8 @@
-import { type ExampleCache } from "./example-cache";
+import { type ExampleCache } from "./example-cache.js";
 import {
   type ExampleGenerationOptions,
   type ExampleGenerationService,
-} from "./example-generation-service";
+} from "./example-generation-service.js";
 
 export class CachedExampleGenerationService
   implements ExampleGenerationService

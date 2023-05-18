@@ -1,6 +1,6 @@
 import Link from "next/link";
-import styles from "./AppLink.module.scss";
-import configuration from "@/configuration.json";
+import styles from "./AppLink.module.scss.js";
+import configuration from "@/configuration.json.js";
 
 export const AppLink = (): JSX.Element => (
   <Link

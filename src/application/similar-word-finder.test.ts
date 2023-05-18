@@ -1,7 +1,7 @@
 import { it, expect, beforeEach } from "vitest";
-import { SimilarWordFinder } from "./similar-word-finder";
-import { MemoryCache } from "@/infrastructure/memory-cache";
-import { wordSuggester } from "@/infrastructure/test";
+import { SimilarWordFinder } from "./similar-word-finder.js";
+import { MemoryCache } from "@/infrastructure/memory-cache.js";
+import { wordSuggester } from "@/infrastructure/test.js";
 
 const cache = new MemoryCache<string[]>();
 const finder = new SimilarWordFinder(wordSuggester, cache, 2);

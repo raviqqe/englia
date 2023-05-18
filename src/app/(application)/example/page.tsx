@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
-import { ExampleGeneration } from "./ExampleGeneration";
-import styles from "./page.module.scss";
-import { AiBadge, Title } from "@/app/components";
-import { createTitle } from "@/app/utilities";
+import { ExampleGeneration } from "./ExampleGeneration.js";
+import styles from "./page.module.scss.js";
+import { AiBadge, Title } from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
 
 export const metadata: Metadata = { title: createTitle("Examples") };
 

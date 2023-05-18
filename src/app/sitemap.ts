@@ -1,6 +1,6 @@
 import { type MetadataRoute } from "next";
-import words from "@/../data/words.json";
-import configuration from "@/configuration.json";
+import words from "@/../data/words.json.js";
+import configuration from "@/configuration.json.js";
 
 const lastModified = new Date();
 

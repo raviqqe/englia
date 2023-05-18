@@ -1,19 +1,19 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
-import { type Props as PageProps } from "./page";
+import styles from "./layout.module.scss.js";
+import { type Props as PageProps } from "./page.js";
 import {
   Footer,
   Title,
   WiktionaryNotice,
   WordNotFoundMessage,
-} from "@/app/components";
+} from "@/app/components.js";
 import {
   ReferenceList,
   SimilarWordList,
   WordDefinition,
-} from "@/app/components/server";
-import { decodeWordSlug } from "@/app/utilities";
-import { wordSearcher } from "@/main/server";
+} from "@/app/components/server.js";
+import { decodeWordSlug } from "@/app/utilities.js";
+import { wordSearcher } from "@/main/server.js";
 
 interface Props extends PageProps {
   children: ReactNode;

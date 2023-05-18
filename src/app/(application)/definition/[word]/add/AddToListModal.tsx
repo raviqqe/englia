@@ -2,12 +2,12 @@
 
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.scss";
-import { CloseButton } from "./CloseButton";
-import { WordListCheckBox } from "./WordListCheckBox";
-import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components";
-import { useFlatAsyncIterable } from "@/app/hooks";
-import { wordListLister } from "@/main/client";
+import styles from "./AddToListModal.module.scss.js";
+import { CloseButton } from "./CloseButton.js";
+import { WordListCheckBox } from "./WordListCheckBox.js";
+import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components.js";
+import { useFlatAsyncIterable } from "@/app/hooks.js";
+import { wordListLister } from "@/main/client.js";
 
 interface Props {
   word: string;

@@ -1,8 +1,8 @@
-import { type WordList } from "@/domain";
+import { type WordList } from "@/domain.js";
 import {
   type AuthenticationController,
   type WordListRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class WordListFinder {
   constructor(

@@ -1,5 +1,5 @@
-import { type WordDefinition } from "@/domain";
-import { type WordSearcher, type ErrorReporter } from "@/infrastructure";
+import { type WordDefinition } from "@/domain.js";
+import { type WordSearcher, type ErrorReporter } from "@/infrastructure.js";
 
 export class FallbackWordSearcher implements WordSearcher {
   constructor(

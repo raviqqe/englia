@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
-import { jsonHttpClient } from "./test";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import appleJson from "@/../test/wiktionary/definition/json/apple.json";
-import applePenJson from "@/../test/wiktionary/definition/json/applePen.json";
+import { jsonHttpClient } from "./test.js";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import appleJson from "@/../test/wiktionary/definition/json/apple.json.js";
+import applePenJson from "@/../test/wiktionary/definition/json/applePen.json.js";
 
 const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
 

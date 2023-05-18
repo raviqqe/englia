@@ -1,5 +1,5 @@
-import { Link } from "./Link";
-import { Message } from "./Message";
+import { Link } from "./Link.js";
+import { Message } from "./Message.js";
 
 interface Props {
   feature: string;

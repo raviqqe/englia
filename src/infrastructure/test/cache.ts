@@ -1,5 +1,5 @@
 import { type Mocked, vi } from "vitest";
-import { type Cache } from "../cache";
+import { type Cache } from "../cache.js";
 
 export const buildCache = <T>(): Mocked<Cache<T>> => ({
   get: vi.fn(async (_: string) => null),

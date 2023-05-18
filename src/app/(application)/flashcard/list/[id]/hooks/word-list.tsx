@@ -12,8 +12,8 @@ import {
   useEffect,
 } from "react";
 import { useAsync, useSessionStorage } from "react-use";
-import { type WordList } from "@/domain";
-import { wordListFinder, wordListWordLister } from "@/main/client";
+import { type WordList } from "@/domain.js";
+import { wordListFinder, wordListWordLister } from "@/main/client.js";
 
 interface State {
   list: WordList | null;

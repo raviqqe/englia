@@ -1,8 +1,8 @@
 import { filter } from "@raviqqe/hidash/promise.js";
 import { compact } from "lodash-unified";
-import { type WordListLister } from "./word-list-lister";
-import { type WordList } from "@/domain";
-import { type WordListRepository } from "@/infrastructure";
+import { type WordListLister } from "./word-list-lister.js";
+import { type WordList } from "@/domain.js";
+import { type WordListRepository } from "@/infrastructure.js";
 
 export class FlashcardWordListLister {
   constructor(

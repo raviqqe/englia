@@ -1,6 +1,6 @@
-import { AddIcon } from "../icons";
-import styles from "./CreateListButton.module.scss";
-import { wordListCreator } from "@/main/client";
+import { AddIcon } from "../icons.js";
+import styles from "./CreateListButton.module.scss.js";
+import { wordListCreator } from "@/main/client.js";
 
 const label = "Create a list";
 

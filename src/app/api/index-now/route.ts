@@ -1,6 +1,6 @@
 import { got } from "got";
 import { headers } from "next/headers";
-import configuration from "@/configuration.json";
+import configuration from "@/configuration.json.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -10,7 +10,7 @@ export const GET = async (): Promise<Response> => {
   headers();
 
   // TODO Make this a static import.
-  const { frequentWordFetcher } = await import("@/main/server");
+  const { frequentWordFetcher } = await import("@/main/server.js");
 
   const words = await frequentWordFetcher.fetch();
 

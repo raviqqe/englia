@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { WiktionaryWordsOfTheDayService } from "./wiktionary-words-of-the-day-service";
+import { WiktionaryWordsOfTheDayService } from "./wiktionary-words-of-the-day-service.js";
 
 const service = new WiktionaryWordsOfTheDayService();
 

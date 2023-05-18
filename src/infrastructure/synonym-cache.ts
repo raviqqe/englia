@@ -5,8 +5,8 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream.js";
-import { type StreamCache } from "./stream-cache";
-import { type Synonym, validateSynonym } from "@/domain";
+import { type StreamCache } from "./stream-cache.js";
+import { type Synonym, validateSynonym } from "@/domain.js";
 
 export class SynonymCache {
   constructor(private readonly streamCache: StreamCache) {}

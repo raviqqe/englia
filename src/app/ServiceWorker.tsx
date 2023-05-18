@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsync } from "react-use";
-import configuration from "@/configuration.json";
+import configuration from "@/configuration.json.js";
 
 // TODO Remove this component if service workers' performance bug is fixed.
 export const ServiceWorker = (): null => {

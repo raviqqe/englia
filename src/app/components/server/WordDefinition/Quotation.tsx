@@ -1,6 +1,6 @@
-import { LinkedText } from "../../LinkedText";
-import styles from "./Quotation.module.scss";
-import type * as domain from "@/domain";
+import { LinkedText } from "../../LinkedText.js";
+import styles from "./Quotation.module.scss.js";
+import type * as domain from "@/domain.js";
 
 interface Props {
   words?: string[];

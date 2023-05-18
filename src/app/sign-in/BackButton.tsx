@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { TbArrowBack } from "react-icons/tb";
-import { IconButton } from "@/app/components";
+import { IconButton } from "@/app/components.js";
 
 export const BackButton = (): JSX.Element => {
   const router = useRouter();

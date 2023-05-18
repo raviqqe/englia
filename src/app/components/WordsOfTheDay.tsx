@@ -1,6 +1,6 @@
-import { WordPillLink } from "./WordPillLink";
-import { WordPillSet } from "./WordPillSet";
-import { wordsOfTheDayFinder } from "@/main/server";
+import { WordPillLink } from "./WordPillLink.js";
+import { WordPillSet } from "./WordPillSet.js";
+import { wordsOfTheDayFinder } from "@/main/server.js";
 
 const limit = 10;
 

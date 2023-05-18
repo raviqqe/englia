@@ -1,4 +1,4 @@
-import styles from "./TextInput.module.scss";
+import styles from "./TextInput.module.scss.js";
 
 interface Props {
   id: string;

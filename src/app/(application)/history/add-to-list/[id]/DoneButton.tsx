@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@/app/components";
+import { Button } from "@/app/components.js";
 
 export const DoneButton = (): JSX.Element => {
   const router = useRouter();

@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import styles from "./LoadingEllipsis.module.scss";
+import styles from "./LoadingEllipsis.module.scss.js";
 
 interface Props {
   className?: string;

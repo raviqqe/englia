@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./Highlight.module.scss";
+import styles from "./Highlight.module.scss.js";
 
 interface Props {
   children: ReactNode;

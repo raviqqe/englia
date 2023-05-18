@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
-import { SearchBar } from "@/app/components/client";
+import styles from "./layout.module.scss.js";
+import { SearchBar } from "@/app/components/client.js";
 
 interface Props {
   children: ReactNode;

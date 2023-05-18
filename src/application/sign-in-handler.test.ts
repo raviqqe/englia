@@ -1,8 +1,8 @@
 import { it, expect, beforeEach } from "vitest";
-import { SignInHandler } from "./sign-in-handler";
-import { AuthenticationProvider } from "@/domain";
-import { MemoryCache } from "@/infrastructure/memory-cache";
-import { authenticationController } from "@/infrastructure/test";
+import { SignInHandler } from "./sign-in-handler.js";
+import { AuthenticationProvider } from "@/domain.js";
+import { MemoryCache } from "@/infrastructure/memory-cache.js";
+import { authenticationController } from "@/infrastructure/test.js";
 
 const cache = new MemoryCache<number>();
 const handler = new SignInHandler(authenticationController, [cache]);

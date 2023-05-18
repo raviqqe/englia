@@ -1,10 +1,10 @@
 import { toArray } from "@raviqqe/hidash/promise.js";
 import { it, expect } from "vitest";
-import { WordListWordLister } from "./word-list-word-lister";
+import { WordListWordLister } from "./word-list-word-lister.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test";
+} from "@/infrastructure/test.js";
 
 const lister = new WordListWordLister(
   authenticationController,

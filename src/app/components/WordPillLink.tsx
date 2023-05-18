@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { memo } from "react";
-import styles from "./WordPillLink.module.scss";
-import { LinkIcon } from "./icons/LinkIcon";
-import { buildDefinitionLinkTitle, buildDefinitionUrl } from "@//app/utilities";
+import styles from "./WordPillLink.module.scss.js";
+import { LinkIcon } from "./icons/LinkIcon.js";
+import { buildDefinitionLinkTitle, buildDefinitionUrl } from "@//app/utilities.js";
 
 interface Props {
   word: string;

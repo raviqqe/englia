@@ -1,1 +1,1 @@
-export * from "./test/user";
+export * from "./test/user.js";

@@ -5,11 +5,11 @@ import { Inter, Ubuntu_Mono } from "next/font/google";
 import Script from "next/script";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
-import { Axe } from "./Axe";
-import { GoogleAnalytics } from "./GoogleAnalytics";
-import { ServiceWorker } from "./ServiceWorker";
-import configuration from "@/configuration.json";
-import "./global.scss";
+import { Axe } from "./Axe.js";
+import { GoogleAnalytics } from "./GoogleAnalytics.js";
+import { ServiceWorker } from "./ServiceWorker.js";
+import configuration from "@/configuration.json.js";
+import "./global.scss.js";
 
 export const metadata: Metadata = {
   description: configuration.description,
