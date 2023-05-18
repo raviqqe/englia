@@ -1,15 +1,12 @@
-import { type Metadata } from "next";
+import { SearchPromotion } from "../definition/SearchPromotion";
 import styles from "./page.module.scss";
-import { AiBadge, Loading, Title } from "@/app/components";
-import { createTitle } from "@/app/utilities";
-
-const title = "Synonyms";
-
-export const metadata: Metadata = { title: createTitle(title) };
+import { AiBadge, Title } from "@/app/components";
 
 export default (): JSX.Element => (
-  <main className={styles.container}>
-    <Title badge={<AiBadge />}>{title}</Title>
-    <Loading />
-  </main>
+  <div className={styles.container}>
+    <Title badge={<AiBadge />}>Synonyms</Title>
+    <div className={styles.content}>
+      <SearchPromotion className={styles.promotion} />
+    </div>
+  </div>
 );

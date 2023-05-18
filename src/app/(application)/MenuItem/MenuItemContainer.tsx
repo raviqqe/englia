@@ -23,8 +23,7 @@ export const MenuItemContainer = ({
   href,
   children,
 }: Props): JSX.Element => {
-  // TODO Remove ||.
-  const path = usePathname() || "/";
+  const path = usePathname();
 
   return (
     <Link

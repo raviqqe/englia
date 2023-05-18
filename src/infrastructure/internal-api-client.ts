@@ -7,7 +7,7 @@ import {
 import { type Auth } from "firebase/auth";
 import ky from "ky";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
-import { type Synonym, validateSynonym } from "@/domain";
+import { type Synonym, deserializeSynonyms } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
@@ -48,22 +48,16 @@ export class InternalApiClient {
     return this.trpcClient.updateSubscriptionStatus.mutate();
   }
 
-  public async *listSynonyms(
-    word: string,
-    options: ExampleGenerationOptions
-  ): AsyncIterable<Synonym> {
-    const response = await ky.get("/api/synonyms", {
+  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
+    const response = await ky.get(`/api/synonyms/${encodeURIComponent(word)}`, {
       headers: await this.getHeaders(),
-      searchParams: { ...options, word },
     });
 
     if (!response.body) {
       throw new Error("Body is not defined");
     }
 
-    for await (const json of toIterable(toStringStream(response.body))) {
-      yield validateSynonym(JSON.parse(json));
-    }
+    yield* deserializeSynonyms(response.body);
   }
 
   public async *generateExamples(
@@ -79,9 +73,7 @@ export class InternalApiClient {
       throw new Error("Body is not defined");
     }
 
-    for await (const delta of toIterable(toStringStream(response.body))) {
-      yield delta;
-    }
+    yield* toIterable(toStringStream(response.body));
   }
 
   private async getHeaders(): Promise<Record<string, string>> {

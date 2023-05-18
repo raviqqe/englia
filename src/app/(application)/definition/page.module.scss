@@ -1,5 +1,3 @@
-@import "@/app/system.module";
-
 .container {
   grid-area: main;
   display: flex;
@@ -16,11 +14,11 @@
   flex: 1;
   overflow: hidden;
   gap: 1.5rem;
-  padding: 1rem 0;
+  padding-block: 1rem;
 }
 
 .promotion {
-  padding: 0 1rem;
+  padding-inline: 1rem;
 }
 
 .words {

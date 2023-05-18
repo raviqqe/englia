@@ -57,8 +57,14 @@ export const generateWordDefinitionDescription = (
       ).slice(0, maxDescriptionLength) + "…"
     : `"${word}" is not found in our dictionary.`;
 
+const buildWordLink = (basePath: string, word: string): string =>
+  `${basePath}/${encodeURIComponent(word)}`;
+
 export const buildDefinitionUrl = (word: string): string =>
-  `/definition/${encodeURIComponent(word)}`;
+  buildWordLink("/definition", word);
+
+export const buildSynonymUrl = (word: string): string =>
+  buildWordLink("/synonym", word);
 
 export const buildCanonicalUrl = (path: string): string =>
   `https://${configuration.domain}${path}`;
@@ -75,6 +81,9 @@ export const buildCanonicalWordUrl = (
 
 export const buildDefinitionLinkTitle = (word: string): string =>
   "Definition of " + word;
+
+export const buildSynonymLinkTitle = (word: string): string =>
+  "Synonyms of " + word;
 
 export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;

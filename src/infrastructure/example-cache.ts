@@ -16,7 +16,7 @@ export class ExampleCache {
     options: ExampleGenerationOptions,
     getValue: () => AsyncIterable<string>
   ): AsyncIterable<string> {
-    for await (const value of toIterable(
+    yield* toIterable(
       toStringStream(
         await this.streamCache.getOrSet(
           this.createKey(word, options),
@@ -24,9 +24,7 @@ export class ExampleCache {
           async () => toByteStream(toStream(getValue()))
         )
       )
-    )) {
-      yield value;
-    }
+    );
   }
 
   private createKey(word: string, options: ExampleGenerationOptions): string {

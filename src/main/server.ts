@@ -3,6 +3,8 @@ import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
+import { SynonymLister } from "@/application/synonym-lister";
+import { WordExistenceChecker } from "@/application/word-existence-checker";
 import { WordSuggester } from "@/application/word-suggester";
 import { WordVariantLister } from "@/application/word-variant-lister";
 import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
@@ -106,7 +108,7 @@ const openAiChatCompleter = new OpenAiChatCompleter(
   )
 );
 
-export const thesaurusService: ThesaurusService = new CachedThesaurusService(
+const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter),
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
@@ -119,22 +121,24 @@ export const exampleGenerationService: ExampleGenerationService =
 
 // Application
 
-export const wordSearcher: WordSearcher = new FallbackWordSearcher(
-  new CachedWordSearcher(
-    new WiktionaryWordSearcher(
-      new WiktionaryPageFetcher(
-        new CachedJsonHttpClient(
-          jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary")
-        )
+const bareWordSearcher = new CachedWordSearcher(
+  new WiktionaryWordSearcher(
+    new WiktionaryPageFetcher(
+      new CachedJsonHttpClient(
+        jsonHttpClient,
+        new FirebaseStorageCache(firebaseApp, "wiktionary")
       )
-    ),
-    new FirestoreCache<WordDefinition>(
-      firebaseApp,
-      "words",
-      configuration.wordDefinitions.version
     )
   ),
+  new FirestoreCache<WordDefinition>(
+    firebaseApp,
+    "words",
+    configuration.wordDefinitions.version
+  )
+);
+
+export const wordSearcher: WordSearcher = new FallbackWordSearcher(
+  bareWordSearcher,
   new FreeDictionaryWordSearcher(jsonHttpClient),
   errorReporter,
   configuration.wiktionary.deletedWords
@@ -170,3 +174,10 @@ export const similarWordFinder = new SimilarWordFinder(
 );
 
 export const wordVariantLister = new WordVariantLister(wordSearcher);
+
+export const wordExistenceChecker = new WordExistenceChecker(bareWordSearcher);
+
+export const synonymLister = new SynonymLister(
+  thesaurusService,
+  wordExistenceChecker
+);

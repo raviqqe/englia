@@ -8,11 +8,7 @@ export class CachedThesaurusService implements ThesaurusService {
     private readonly cache: SynonymCache
   ) {}
 
-  public async *list(word: string): AsyncIterable<Synonym> {
-    for await (const synonym of this.cache.getOrSet(word, () =>
-      this.service.list(word)
-    )) {
-      yield synonym;
-    }
+  public list(word: string): AsyncIterable<Synonym> {
+    return this.cache.getOrSet(word, () => this.service.list(word));
   }
 }
