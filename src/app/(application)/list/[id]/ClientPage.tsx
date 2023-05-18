@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsyncRetry } from "react-use";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Loading, Title } from "@/app/components.js";
 import { WordList } from "@/app/components/client.js";
 import { useFake } from "@/app/hooks.js";

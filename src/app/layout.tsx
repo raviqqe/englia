@@ -9,7 +9,7 @@ import { Axe } from "./Axe.js";
 import { GoogleAnalytics } from "./GoogleAnalytics.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";
-import "./global.scss.js";
+import "./global.scss";
 
 export const metadata: Metadata = {
   description: configuration.description,

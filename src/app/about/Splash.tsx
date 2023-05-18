@@ -5,7 +5,7 @@ import { SearchBar } from "../components/client.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
-import styles from "./Splash.module.scss.js";
+import styles from "./Splash.module.scss";
 import { headlineFont } from "./utilities.js";
 import { ApplicationBadgeSet } from "@/app/components.js";
 import configuration from "@/configuration.json";

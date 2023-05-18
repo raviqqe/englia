@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./SynonymList.module.scss.js";
+import styles from "./SynonymList.module.scss";
 import {
   AiLoading,
   Loading,

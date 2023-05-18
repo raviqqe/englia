@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { AiBadge, Loading, Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
 

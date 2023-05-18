@@ -5,7 +5,7 @@ import { AiBadge } from "../../AiBadge.js";
 import { LinkedText } from "../../LinkedText.js";
 import { Loading } from "../../Loading.js";
 import { DefinitionComplement } from "./DefinitionComplement.js";
-import styles from "./ExampleList.module.scss.js";
+import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example.js";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { parseList } from "@/domain.js";

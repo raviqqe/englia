@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { ExampleGeneration } from "./ExampleGeneration.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { AiBadge, Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
 

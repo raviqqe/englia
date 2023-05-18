@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AppLink } from "./AppLink.js";
-import styles from "./Header.module.scss.js";
+import styles from "./Header.module.scss";
 import { ApplicationLogo, ApplicationName } from "@/app/components.js";
 
 const logoSize = 42;

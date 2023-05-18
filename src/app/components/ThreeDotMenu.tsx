@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { BsThreeDots } from "react-icons/bs";
-import styles from "./ThreeDotMenu.module.scss.js";
+import styles from "./ThreeDotMenu.module.scss";
 
 const label = "Open a menu";
 

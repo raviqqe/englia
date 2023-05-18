@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { IoMdInformationCircleOutline } from "react-icons/io";
-import styles from "./InformationButton.module.scss.js";
+import styles from "./InformationButton.module.scss";
 
 interface Props {
   children: ReactNode;

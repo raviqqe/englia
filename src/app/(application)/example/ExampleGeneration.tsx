@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
-import styles from "./ExampleGeneration.module.scss.js";
+import styles from "./ExampleGeneration.module.scss";
 import {
   AiExampleList,
   AiLoading,

@@ -1,7 +1,7 @@
 "use client";
 
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import {
   Loading,
   NoWordListMessage,

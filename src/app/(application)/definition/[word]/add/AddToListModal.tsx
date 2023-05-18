@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.scss.js";
+import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
 import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components.js";

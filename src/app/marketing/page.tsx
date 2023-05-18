@@ -1,5 +1,5 @@
 import { Link } from "../components.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 
 export default (): JSX.Element => (
   <main className={styles.container}>

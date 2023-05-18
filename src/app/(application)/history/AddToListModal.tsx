@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.scss.js";
+import styles from "./AddToListModal.module.scss";
 import {
   CloseIconButton,
   Dialog,

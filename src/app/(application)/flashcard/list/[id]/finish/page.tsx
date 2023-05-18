@@ -1,5 +1,5 @@
 import { RetryButton } from "./RetryButton.js";
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 
 export default (): JSX.Element => (
   <>

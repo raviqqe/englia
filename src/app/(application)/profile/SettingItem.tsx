@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./SettingItem.module.scss.js";
+import styles from "./SettingItem.module.scss";
 
 interface Props {
   title: string;

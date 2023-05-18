@@ -1,5 +1,5 @@
 import { type ComponentType } from "react";
-import styles from "./PartOfSpeechDefinitionList.module.scss.js";
+import styles from "./PartOfSpeechDefinitionList.module.scss";
 import { type PartOfSpeechDefinition } from "@/domain.js";
 
 interface Props {

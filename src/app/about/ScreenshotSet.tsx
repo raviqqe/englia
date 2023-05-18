@@ -1,5 +1,5 @@
 import { Image } from "./Image.js";
-import styles from "./ScreenshotSet.module.scss.js";
+import styles from "./ScreenshotSet.module.scss";
 
 interface Props {
   mobileSrc: string;

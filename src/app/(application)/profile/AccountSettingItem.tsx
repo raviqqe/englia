@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./AccountSettingItem.module.scss.js";
+import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem.js";
 import { SignOutButton } from "./SignOutButton.js";
 import {

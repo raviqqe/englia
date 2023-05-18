@@ -1,4 +1,4 @@
-import styles from "./page.module.scss.js";
+import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { WordDefinition } from "@/app/components/server.js";
 import { buildDefinitionUrl } from "@/app/utilities.js";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMeasure } from "react-use";
-import styles from "./Screenshot.module.scss.js";
+import styles from "./Screenshot.module.scss";
 
 interface Props {
   path: string;

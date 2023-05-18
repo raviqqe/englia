@@ -1,4 +1,4 @@
-import styles from "./PremiumPlanDescription.module.scss.js";
+import styles from "./PremiumPlanDescription.module.scss";
 
 export const PremiumPlanDescription = (): JSX.Element => (
   <div className={styles.container}>

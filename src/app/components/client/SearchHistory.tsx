@@ -10,7 +10,7 @@ import { Loading } from "../Loading.js";
 import { Message } from "../Message.js";
 import { WordGroup } from "../WordGroup.js";
 import { WordPillLink } from "../WordPillLink.js";
-import styles from "./SearchHistory.module.scss.js";
+import styles from "./SearchHistory.module.scss";
 import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { groupSavedWords, type SavedWord } from "@/domain.js";

@@ -1,4 +1,4 @@
-import styles from "./loading.module.scss.js";
+import styles from "./loading.module.scss";
 import { Loading } from "@/app/components.js";
 
 export default (): JSX.Element => (
