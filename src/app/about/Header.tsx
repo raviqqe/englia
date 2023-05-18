@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AppLink } from "./AppLink.js";
+import { AppLink } from "./AppLink.jsx";
 import styles from "./Header.module.scss";
 import { ApplicationLogo, ApplicationName } from "@/app/components.js";
 

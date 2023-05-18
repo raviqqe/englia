@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
-import { SearchPromotion } from "./SearchPromotion.js";
+import { SearchPromotion } from "./SearchPromotion.jsx";
 import styles from "./page.module.scss";
 import { Title } from "@/app/components.js";
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.js";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { createTitle } from "@/app/utilities.js";
 
 export const revalidate = 86400; // 1 day

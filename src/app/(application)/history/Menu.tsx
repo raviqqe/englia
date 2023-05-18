@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AddToListModal } from "./AddToListModal.js";
+import { AddToListModal } from "./AddToListModal.jsx";
 import {
   AddIcon,
   CloseIcon,

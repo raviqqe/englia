@@ -5,9 +5,9 @@ import { Inter, Ubuntu_Mono } from "next/font/google";
 import Script from "next/script";
 import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
-import { Axe } from "./Axe.js";
-import { GoogleAnalytics } from "./GoogleAnalytics.js";
-import { ServiceWorker } from "./ServiceWorker.js";
+import { Axe } from "./Axe.jsx";
+import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
+import { ServiceWorker } from "./ServiceWorker.jsx";
 import configuration from "@/configuration.json";
 import "./global.scss";
 

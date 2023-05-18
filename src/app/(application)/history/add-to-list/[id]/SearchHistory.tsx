@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import { WordPill } from "./WordPill.js";
+import { WordPill } from "./WordPill.jsx";
 import { SearchHistory as GenericSearchHistory } from "@/app/components/client.js";
 
 interface Props {

@@ -1,4 +1,4 @@
-import { SignInRedirect } from "./SignInRedirect.js";
+import { SignInRedirect } from "./SignInRedirect.jsx";
 import styles from "./page.module.scss";
 import {
   AppleSignInButton,

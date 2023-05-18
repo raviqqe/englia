@@ -1,4 +1,4 @@
-import { Page } from "./ClientPage.js";
+import { Page } from "./ClientPage.jsx";
 
 export const dynamic = "force-static";
 

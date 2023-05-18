@@ -1,4 +1,4 @@
-import { Button } from "./Button.js";
+import { Button } from "./Button.jsx";
 import { CloseIcon } from "./icons.js";
 
 interface Props {
