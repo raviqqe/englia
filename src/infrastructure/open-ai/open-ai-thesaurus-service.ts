@@ -19,7 +19,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
           throw new Error("Invalid synonym format");
         }
 
-        return { word, similarity };
+        return { similarity, word };
       }
     );
   }
