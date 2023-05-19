@@ -2,14 +2,14 @@ import { readFile } from "node:fs/promises";
 import { expect, it, vi } from "vitest";
 import { jsonHttpClient } from "./test";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import { WiktionaryWordSearcher } from "./wiktionary-word-searcher";
+import { WiktionaryDictionaryService } from "./wiktionary-dictionary-service";
 
 const appleHtml = await readFile(
   "test/wiktionary/definition/apple.html",
   "utf-8"
 );
 const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
-const searcher = new WiktionaryWordSearcher(fetcher);
+const searcher = new WiktionaryDictionaryService(fetcher);
 const cases = ["apple", "Apple"];
 
 for (const [searchWord, pageWord] of [

@@ -2,11 +2,11 @@ import { toArray } from "@raviqqe/hidash/promise.js";
 import { expect, it } from "vitest";
 import { SynonymLister } from "./synonym-lister";
 import { WordExistenceChecker } from "./word-existence-checker";
-import { thesaurusService, wordSearcher } from "@/infrastructure/test";
+import { thesaurusService, dictionaryService } from "@/infrastructure/test";
 
 const lister = new SynonymLister(
   thesaurusService,
-  new WordExistenceChecker(wordSearcher)
+  new WordExistenceChecker(dictionaryService)
 );
 
 it("lists synonyms", async () => {
@@ -15,7 +15,7 @@ it("lists synonyms", async () => {
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;
   });
-  wordSearcher.search.mockResolvedValue({ etymologies: [] });
+  dictionaryService.search.mockResolvedValue({ etymologies: [] });
 
   expect(await toArray(lister.list("bar"))).toEqual([synonym]);
 });

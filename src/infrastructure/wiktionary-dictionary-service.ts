@@ -1,10 +1,10 @@
 import { capitalizeText } from "@raviqqe/hidash/string.js";
 import * as wiktionary from "./wiktionary";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import { type WordSearcher } from "./word-searcher";
+import { type DictionaryService } from "./dictionary-service";
 import { type WordDefinition } from "@/domain";
 
-export class WiktionaryWordSearcher implements WordSearcher {
+export class WiktionaryDictionaryService implements DictionaryService {
   constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
 
   public async search(word: string): Promise<WordDefinition | null> {

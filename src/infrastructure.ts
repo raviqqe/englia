@@ -9,5 +9,5 @@ export * from "./infrastructure/search-history-repository";
 export * from "./infrastructure/singleton-cache";
 export * from "./infrastructure/thesaurus-service";
 export * from "./infrastructure/word-list-repository";
-export * from "./infrastructure/word-searcher";
+export * from "./infrastructure/dictionary-service";
 export * from "./infrastructure/word-suggester";

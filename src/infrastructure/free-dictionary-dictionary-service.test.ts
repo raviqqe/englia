@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { FreeDictionaryWordSearcher } from "./free-dictionary-word-searcher";
+import { FreeDictionaryDictionaryService } from "./free-dictionary-dictionary-service";
 import { HttpError } from "./http";
 import { jsonHttpClient } from "./test";
 import apple from "@/../test/free-dictionary-api/apple.json";
 
-const searcher = new FreeDictionaryWordSearcher(jsonHttpClient);
+const searcher = new FreeDictionaryDictionaryService(jsonHttpClient);
 
 it("searches a word", async () => {
   jsonHttpClient.get.mockResolvedValue(apple);
