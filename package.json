@@ -75,6 +75,7 @@
   },
   "devDependencies": {
     "@axe-core/react": "^4.7.1",
+    "@builder.io/partytown": "^0.8.0",
     "@ducanh2912/next-pwa": "^8.4.1",
     "@next/bundle-analyzer": "^13.4.2",
     "@prettier/plugin-xml": "^2.2.0",
