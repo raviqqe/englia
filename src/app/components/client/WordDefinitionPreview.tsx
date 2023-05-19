@@ -22,7 +22,11 @@ export const WordDefinitionPreview = ({
 }: Props): JSX.Element => (
   <div
     className={styles.container}
-    style={{ boxShadow: `inset 0 0 ${intensity}rem var(--primary-color)` }}
+    style={
+      intensity
+        ? { boxShadow: `inset 0 0 ${intensity}rem var(--primary-color)` }
+        : {}
+    }
   >
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
