@@ -8,7 +8,4 @@ export const findSimpleWordDefinition = t.procedure
   .use(loggingMiddleware)
   .input(z.string())
   .output(simpleWordDefinitionType)
-  .query(
-    ({ input }): Promise<SimpleWordDefinition> =>
-      simpleWordDefinitionFinder.find(input)
-  );
+  .query(({ input }) => simpleWordDefinitionFinder.find(input));
