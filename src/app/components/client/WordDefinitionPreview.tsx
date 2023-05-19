@@ -1,5 +1,6 @@
 "use client";
 
+import { clamp } from "lodash-unified";
 import { Suspense, use, cache } from "react";
 import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
@@ -24,7 +25,13 @@ export const WordDefinitionPreview = ({
     className={styles.container}
     style={
       intensity
-        ? { boxShadow: `inset 0 0 ${intensity}rem var(--primary-color)` }
+        ? {
+            boxShadow: `inset 0 0 ${clamp(
+              intensity,
+              0,
+              1
+            )}rem var(--primary-color)`,
+          }
         : {}
     }
   >
