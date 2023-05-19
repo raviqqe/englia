@@ -29,7 +29,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
     <WordDefinitionPreviewList>
       {value.map(({ word }) => (
         <li key={word}>
-          <WordDefinitionPreview key={word} word={word} />
+          <WordDefinitionPreview word={word} />
         </li>
       ))}
       {!done && <Loading />}

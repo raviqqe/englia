@@ -6,11 +6,11 @@ import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
 import { internalApiClient } from "@/main/client";
 
-const Definition = ({ word }: { word: string }): JSX.Element => {
-  const { definition } = use(internalApiClient.findSimpleWordDefinition(word));
-
-  return <LinkedText>{definition}</LinkedText>;
-};
+const Definition = ({ word }: { word: string }): JSX.Element => (
+  <LinkedText>
+    {use(internalApiClient.findSimpleWordDefinition(word)).definition}
+  </LinkedText>
+);
 
 interface Props {
   word: string;
