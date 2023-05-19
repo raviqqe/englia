@@ -35,7 +35,8 @@ export class OpenAiThesaurusService implements ThesaurusService {
       You must not include any header row in the output.
       You can include up to ${limit} synonyms in the output.
       You must sort the rows by their values of similarity in the descending order.
-      You must not include the word, "${word}" itself in the list of synonyms.
+      You must not include the word, "${word}" itself in the synonyms.
+      You must not include the same synonyms twice in the output.
       You must show only the results but no prologue text.
     `);
   }
