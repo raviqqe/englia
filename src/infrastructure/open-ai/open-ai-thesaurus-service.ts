@@ -13,6 +13,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     return map(
       parse(this.chatCompleter.complete(this.buildPrompt(word))),
       ([word, similarityString]) => {
+        word = (word ?? "").trim();
         const similarity = Number(similarityString);
 
         if (!word || !similarity) {
