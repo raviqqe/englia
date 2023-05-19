@@ -33,7 +33,7 @@ import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
-import { FreeDictionaryDictionaryService } from "@/infrastructure/free-dictionary-dictionary-service";
+import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
@@ -139,7 +139,7 @@ const bareDictionaryService = new CachedDictionaryService(
 
 export const dictionaryService: DictionaryService = new FallbackDictionaryService(
   bareDictionaryService,
-  new FreeDictionaryDictionaryService(jsonHttpClient),
+  new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
   configuration.wiktionary.deletedWords
 );

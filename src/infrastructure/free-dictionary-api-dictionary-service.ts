@@ -21,7 +21,7 @@ const responseType = z.array(
   })
 );
 
-export class FreeDictionaryDictionaryService implements DictionaryService {
+export class FreeDictionaryApiDictionaryService implements DictionaryService {
   constructor(private readonly client: JsonHttpClient) {}
 
   public async search(word: string): Promise<WordDefinition | null> {
