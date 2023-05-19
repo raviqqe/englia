@@ -4,6 +4,8 @@ import { Suspense, use } from "react";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
 import { internalApiClient } from "@/main/client";
+import { Link } from "../Link";
+import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities";
 
 const Definition = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
@@ -22,6 +24,9 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
         <Definition word={word} />
       </Suspense>
     </div>
-    <div className={styles.links}></div>
+    <div className={styles.links}>
+      <Link href={buildDefinitionUrl(word)}>Definition</Link>
+      <Link href={buildSynonymUrl(word)}>Synonyms</Link>
+    </div>
   </div>
 );
