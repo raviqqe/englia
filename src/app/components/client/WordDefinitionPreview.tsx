@@ -17,7 +17,10 @@ interface Props {
 }
 
 export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div
+    className={styles.container}
+    style={{ boxShadow: `inset var(--primary-color)` }}
+  >
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <Suspense fallback={<LoadingText />}>
