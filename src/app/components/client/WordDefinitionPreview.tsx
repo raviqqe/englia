@@ -25,7 +25,7 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
       </Suspense>
     </div>
     <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)}>Definition</Link>
+      <Link href={buildDefinitionUrl(word)}>Definition</Link>・
       <Link href={buildSynonymUrl(word)}>Synonyms</Link>
     </div>
   </div>
