@@ -1,8 +1,7 @@
 import { map } from "@raviqqe/hidash/promise.js";
 import { type ThesaurusService } from "../thesaurus-service";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
-import { type Synonym, normalizeText, validateSynonym } from "@/domain";
-import { parseJsonLines } from "@/domain/json/json-lines";
+import { type Synonym, normalizeText, parseLines } from "@/domain";
 
 const limit = 30;
 
@@ -11,8 +10,18 @@ export class OpenAiThesaurusService implements ThesaurusService {
 
   public list(word: string): AsyncIterable<Synonym> {
     return map(
-      parseJsonLines(this.chatCompleter.complete(this.buildPrompt(word))),
-      validateSynonym
+      parseLines(this.chatCompleter.complete(this.buildPrompt(word))),
+      (line) => {
+        console.log(line);
+        const [word, similarityString] = line.split(",");
+        const similarity = Number(similarityString);
+
+        if (!word || !similarity) {
+          throw new Error("Invalid synonym format");
+        }
+
+        return { word, similarity };
+      }
     );
   }
 
