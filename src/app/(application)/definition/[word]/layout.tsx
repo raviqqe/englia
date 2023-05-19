@@ -13,7 +13,7 @@ import {
   WordDefinition,
 } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
-import { wordSearcher } from "@/main/server";
+import { dictionaryService } from "@/main/server";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -24,7 +24,7 @@ export default async ({
   children,
 }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word, "");
-  const definition = await wordSearcher.search(word);
+  const definition = await dictionaryService.search(word);
 
   return (
     <>

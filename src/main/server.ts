@@ -14,18 +14,18 @@ import {
   CachedJsonHttpClient,
   GotJsonHttpClient,
   type JsonHttpClient,
-  type WordSearcher,
+  type DictionaryService,
   type ErrorReporter,
   GotTextHttpClient,
   type TextHttpClient,
   type ThesaurusService,
 } from "@/infrastructure";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
-import { CachedWordSearcher } from "@/infrastructure/cached-word-searcher";
 import { ExampleCache } from "@/infrastructure/example-cache";
 import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
-import { FallbackWordSearcher } from "@/infrastructure/fallback-word-searcher";
+import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
 import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache";
@@ -33,7 +33,7 @@ import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
-import { FreeDictionaryWordSearcher } from "@/infrastructure/free-dictionary-word-searcher";
+import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
@@ -49,8 +49,8 @@ import { type SubscriptionRepository } from "@/infrastructure/subscription-repos
 import { SynonymCache } from "@/infrastructure/synonym-cache";
 import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
+import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
-import { WiktionaryWordSearcher } from "@/infrastructure/wiktionary-word-searcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
 
 const googlePlayDeveloperApiKeyName =
@@ -121,8 +121,8 @@ export const exampleGenerationService: ExampleGenerationService =
 
 // Application
 
-const bareWordSearcher = new CachedWordSearcher(
-  new WiktionaryWordSearcher(
+const bareDictionaryService = new CachedDictionaryService(
+  new WiktionaryDictionaryService(
     new WiktionaryPageFetcher(
       new CachedJsonHttpClient(
         jsonHttpClient,
@@ -137,12 +137,13 @@ const bareWordSearcher = new CachedWordSearcher(
   )
 );
 
-export const wordSearcher: WordSearcher = new FallbackWordSearcher(
-  bareWordSearcher,
-  new FreeDictionaryWordSearcher(jsonHttpClient),
-  errorReporter,
-  configuration.wiktionary.deletedWords
-);
+export const dictionaryService: DictionaryService =
+  new FallbackDictionaryService(
+    bareDictionaryService,
+    new FreeDictionaryApiDictionaryService(jsonHttpClient),
+    errorReporter,
+    configuration.wiktionary.deletedWords
+  );
 
 export const wordSuggester = new WordSuggester(
   infrastructureWordSuggester,
@@ -150,7 +151,7 @@ export const wordSuggester = new WordSuggester(
 );
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  wordSearcher
+  dictionaryService
 );
 
 export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
@@ -173,9 +174,11 @@ export const similarWordFinder = new SimilarWordFinder(
   configuration.similarWords.limit
 );
 
-export const wordVariantLister = new WordVariantLister(wordSearcher);
+export const wordVariantLister = new WordVariantLister(dictionaryService);
 
-export const wordExistenceChecker = new WordExistenceChecker(bareWordSearcher);
+export const wordExistenceChecker = new WordExistenceChecker(
+  bareDictionaryService
+);
 
 export const synonymLister = new SynonymLister(
   thesaurusService,

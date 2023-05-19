@@ -5,7 +5,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { wordSearcher } from "@/main/server";
+import { dictionaryService } from "@/main/server";
 
 export interface Props {
   params: {
@@ -17,7 +17,7 @@ export const generateMetadata = async ({
   params: { word },
 }: Props): Promise<Metadata> => {
   word = decodeWordSlug(word, "");
-  const definition = await wordSearcher.search(word);
+  const definition = await dictionaryService.search(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
 
   return {

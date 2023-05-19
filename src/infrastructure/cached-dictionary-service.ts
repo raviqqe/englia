@@ -1,9 +1,9 @@
 import { type WordDefinition } from "@/domain";
-import { type WordSearcher, type Cache } from "@/infrastructure";
+import { type DictionaryService, type Cache } from "@/infrastructure";
 
-export class CachedWordSearcher implements WordSearcher {
+export class CachedDictionaryService implements DictionaryService {
   constructor(
-    private readonly wordSearcher: WordSearcher,
+    private readonly dictionaryService: DictionaryService,
     // Method covariance is broken in TypeScript.
     // Do not make this Cache<WordDefinition | null>.
     private readonly cache: Cache<WordDefinition>
@@ -16,7 +16,7 @@ export class CachedWordSearcher implements WordSearcher {
       return definition;
     }
 
-    definition = await this.wordSearcher.search(word);
+    definition = await this.dictionaryService.search(word);
 
     if (definition) {
       await this.cache.set(word, definition);

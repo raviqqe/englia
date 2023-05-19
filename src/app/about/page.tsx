@@ -2,7 +2,7 @@ import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { buildDefinitionUrl } from "@/app/utilities";
-import { wordSearcher } from "@/main/server";
+import { dictionaryService } from "@/main/server";
 
 interface Props {
   searchParams?: { word?: string };
@@ -11,7 +11,7 @@ interface Props {
 export default async ({
   searchParams: { word = "infinity" } = {},
 }: Props): Promise<JSX.Element> => {
-  const definition = await wordSearcher.search(word);
+  const definition = await dictionaryService.search(word);
 
   return (
     <div className={styles.container}>
