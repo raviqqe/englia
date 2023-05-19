@@ -1,7 +1,7 @@
 import { capitalizeText } from "@raviqqe/hidash/string.js";
+import { type DictionaryService } from "./dictionary-service";
 import * as wiktionary from "./wiktionary";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
-import { type DictionaryService } from "./dictionary-service";
 import { type WordDefinition } from "@/domain";
 
 export class WiktionaryDictionaryService implements DictionaryService {

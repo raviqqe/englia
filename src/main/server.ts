@@ -20,9 +20,9 @@ import {
   type TextHttpClient,
   type ThesaurusService,
 } from "@/infrastructure";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service";
 import { ExampleCache } from "@/infrastructure/example-cache";
 import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
 import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service";
@@ -49,8 +49,8 @@ import { type SubscriptionRepository } from "@/infrastructure/subscription-repos
 import { SynonymCache } from "@/infrastructure/synonym-cache";
 import { type UserRepository } from "@/infrastructure/user-repository";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
 
 const googlePlayDeveloperApiKeyName =
@@ -137,12 +137,13 @@ const bareDictionaryService = new CachedDictionaryService(
   )
 );
 
-export const dictionaryService: DictionaryService = new FallbackDictionaryService(
-  bareDictionaryService,
-  new FreeDictionaryApiDictionaryService(jsonHttpClient),
-  errorReporter,
-  configuration.wiktionary.deletedWords
-);
+export const dictionaryService: DictionaryService =
+  new FallbackDictionaryService(
+    bareDictionaryService,
+    new FreeDictionaryApiDictionaryService(jsonHttpClient),
+    errorReporter,
+    configuration.wiktionary.deletedWords
+  );
 
 export const wordSuggester = new WordSuggester(
   infrastructureWordSuggester,
@@ -175,7 +176,9 @@ export const similarWordFinder = new SimilarWordFinder(
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
 
-export const wordExistenceChecker = new WordExistenceChecker(bareDictionaryService);
+export const wordExistenceChecker = new WordExistenceChecker(
+  bareDictionaryService
+);
 
 export const synonymLister = new SynonymLister(
   thesaurusService,

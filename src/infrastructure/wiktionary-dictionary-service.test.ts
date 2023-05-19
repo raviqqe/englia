@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { expect, it, vi } from "vitest";
 import { jsonHttpClient } from "./test";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 import { WiktionaryDictionaryService } from "./wiktionary-dictionary-service";
+import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher";
 
 const appleHtml = await readFile(
   "test/wiktionary/definition/apple.html",

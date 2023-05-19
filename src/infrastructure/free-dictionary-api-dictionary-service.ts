@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { type JsonHttpClient, HttpError } from "./http";
 import { type DictionaryService } from "./dictionary-service";
+import { type JsonHttpClient, HttpError } from "./http";
 import { type WordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
