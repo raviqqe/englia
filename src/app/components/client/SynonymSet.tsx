@@ -4,10 +4,10 @@ import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
 import { SignInRequiredMessage } from "../SignInRequiredMessage";
-import { WordPillSet } from "../WordPillSet";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { internalApiClient } from "@/main/client";
 import { WordDefinitionPreview } from "./WordDefinitionPreview";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 
 interface Props {
   word: string;
@@ -26,12 +26,14 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
   ) : !signedIn ? (
     <SignInRequiredMessage feature="Synonyms" />
   ) : value?.length ? (
-    <WordPillSet>
+    <WordDefinitionPreviewList>
       {value.map(({ word }) => (
-        <WordDefinitionPreview key={word} word={word} />
+        <li key={word}>
+          <WordDefinitionPreview key={word} word={word} />
+        </li>
       ))}
       {!done && <Loading />}
-    </WordPillSet>
+    </WordDefinitionPreviewList>
   ) : done ? (
     <Message>No synonym found for "{word}".</Message>
   ) : (
