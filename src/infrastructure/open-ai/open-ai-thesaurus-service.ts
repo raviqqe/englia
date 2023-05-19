@@ -1,5 +1,5 @@
-import { map } from "@raviqqe/hidash/promise.js";
 import { parse } from "@raviqqe/hidash/csv.js";
+import { map } from "@raviqqe/hidash/promise.js";
 import { type ThesaurusService } from "../thesaurus-service";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
 import { type Synonym, normalizeText } from "@/domain";
@@ -18,7 +18,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
 
         if (!word || !similarity) {
           throw new Error("Invalid synonym format", {
-            cause: { word, similarity: similarityString },
+            cause: { similarity: similarityString, word },
           });
         }
 
