@@ -7,7 +7,11 @@ import {
 import { type Auth } from "firebase/auth";
 import ky from "ky";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
-import { type Synonym, deserializeSynonyms } from "@/domain";
+import {
+  type Synonym,
+  deserializeSynonyms,
+  SimpleWordDefinition,
+} from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
@@ -22,6 +26,12 @@ export class InternalApiClient {
         }),
       ],
     });
+  }
+
+  public async findSimpleWordDefinition(
+    word: string
+  ): Promise<SimpleWordDefinition> {
+    return this.trpcClient.findSimpleWordDefinition.query(word);
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {

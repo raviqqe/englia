@@ -1,4 +1,5 @@
 import { acknowledgeSubscription } from "./acknowledge-subscription";
+import { findSimpleWordDefinition } from "./find-simple-word-definition";
 import { getWordVariants } from "./get-word-variants";
 import { isPurchaseTokenUsed } from "./is-purchase-token-used";
 import { suggestWords } from "./suggest-words";
@@ -8,6 +9,7 @@ import { verifySubscription } from "./verify-subscription";
 
 export const router = t.router({
   acknowledgeSubscription,
+  findSimpleWordDefinition,
   getWordVariants,
   isPurchaseTokenUsed,
   suggestWords,
