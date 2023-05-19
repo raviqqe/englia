@@ -13,10 +13,10 @@ export interface Synonym {
   similarity: number;
 }
 
-const synonymSchema = z.object({ similarity: z.number(), word: z.string() });
+const synonymType = z.object({ similarity: z.number(), word: z.string() });
 
 export const validateSynonym = (synonym: unknown): Synonym =>
-  synonymSchema.parse(synonym);
+  synonymType.parse(synonym);
 
 export const serializeSynonyms = (
   synonyms: AsyncIterable<Synonym>
