@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { queryRouteHeaders } from "@/app/utilities";
 import { normalizeText, serializeSynonyms } from "@/domain";
 
 export const GET = async ({ url }: Request): Promise<Response> => {
@@ -15,6 +15,6 @@ export const GET = async ({ url }: Request): Promise<Response> => {
   }
 
   return new Response(serializeSynonyms(synonymLister.list(word)), {
-    headers: defaultRouteHeaders,
+    headers: queryRouteHeaders,
   });
 };

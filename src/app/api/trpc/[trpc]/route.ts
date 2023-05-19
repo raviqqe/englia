@@ -1,7 +1,11 @@
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { queryRouteHeaders } from "@/app/utilities";
 
-const cacheablePaths = ["getWordVariants", "suggestWords"];
+const cacheablePaths = [
+  "findSimpleWordDefinition",
+  "getWordVariants",
+  "suggestWords",
+];
 
 // TODO Make dynamic imports static.
 const handle = async (request: Request): Promise<Response> =>
@@ -13,7 +17,7 @@ const handle = async (request: Request): Promise<Response> =>
       paths?.every((path) => cacheablePaths.includes(path)) &&
       type === "query" &&
       !errors.length
-        ? { headers: defaultRouteHeaders }
+        ? { headers: queryRouteHeaders }
         : {},
     router: (await import("./router")).router,
   });
