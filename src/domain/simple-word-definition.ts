@@ -1,5 +1,5 @@
-import { type WordDefinition } from "./word-definition";
 import { z } from "zod";
+import { type WordDefinition } from "./word-definition";
 
 export interface SimpleWordDefinition {
   definition: string;

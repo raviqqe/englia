@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { loggingMiddleware } from "./middleware";
 import { t } from "./trpc";
-import { simpleWordDefinitionType, type SimpleWordDefinition } from "@/domain";
+import { simpleWordDefinitionType } from "@/domain";
 import { simpleWordDefinitionFinder } from "@/main/server";
 
 export const findSimpleWordDefinition = t.procedure
