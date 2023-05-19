@@ -21,7 +21,7 @@ export const parseLines = async function* (
     }
   }
 
-  if (line.trim()) {
+  if (line) {
     yield line;
   }
 };
