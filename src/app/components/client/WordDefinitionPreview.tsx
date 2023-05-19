@@ -11,6 +11,11 @@ const findDefinition = cache((word: string) =>
   internalApiClient.findSimpleWordDefinition(word)
 );
 
+const Definition = ({ word }: { word: string }): JSX.Element => (
+  // eslint-disable-next-line react/jsx-no-useless-fragment
+  <>{use(findDefinition(word)).definition}</>
+);
+
 interface Props {
   word: string;
 }
@@ -20,7 +25,7 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <Suspense fallback={<LoadingText />}>
-        {use(findDefinition(word)).definition}
+        <Definition word={word} />
       </Suspense>
     </div>
     <div className={styles.links}>
