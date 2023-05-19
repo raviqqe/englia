@@ -1,10 +1,10 @@
 import { type WordDefinition } from "@/domain";
-import { type WordSearcher, type ErrorReporter } from "@/infrastructure";
+import { type DictionaryService, type ErrorReporter } from "@/infrastructure";
 
-export class FallbackWordSearcher implements WordSearcher {
+export class FallbackDictionaryService implements DictionaryService {
   constructor(
-    private readonly primarySearcher: WordSearcher,
-    private readonly fallbackSearcher: WordSearcher,
+    private readonly primarySearcher: DictionaryService,
+    private readonly fallbackSearcher: DictionaryService,
     private readonly errorReporter: ErrorReporter,
     private readonly ignoredWords: string[]
   ) {}

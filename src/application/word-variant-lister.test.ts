@@ -1,11 +1,11 @@
 import { expect, it } from "vitest";
 import { WordVariantLister } from "./word-variant-lister";
-import { wordSearcher } from "@/infrastructure/test";
+import { dictionaryService } from "@/infrastructure/test";
 
-const lister = new WordVariantLister(wordSearcher);
+const lister = new WordVariantLister(dictionaryService);
 
 it("lists word variants", async () => {
-  wordSearcher.search.mockResolvedValue({
+  dictionaryService.search.mockResolvedValue({
     etymologies: [
       {
         partsOfSpeech: [

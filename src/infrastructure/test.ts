@@ -9,6 +9,6 @@ export * from "./test/remote-search-history-repository";
 export * from "./test/text-http-client";
 export * from "./test/thesaurus-service";
 export * from "./test/word-list-repository";
-export * from "./test/word-searcher";
+export * from "./test/dictionary-service";
 export * from "./test/word-suggester";
 export * from "./test/words-of-the-day-service";

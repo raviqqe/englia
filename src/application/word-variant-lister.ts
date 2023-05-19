@@ -1,8 +1,8 @@
 import { listWordVariants, normalizeText } from "@/domain";
-import { type WordSearcher } from "@/infrastructure";
+import { type DictionaryService } from "@/infrastructure";
 
 export class WordVariantLister {
-  constructor(private readonly wordSearcher: WordSearcher) {}
+  constructor(private readonly dictionaryService: DictionaryService) {}
 
   public async list(word: string): Promise<string[]> {
     word = normalizeText(word);
@@ -11,7 +11,7 @@ export class WordVariantLister {
       return [];
     }
 
-    const definition = await this.wordSearcher.search(word);
+    const definition = await this.dictionaryService.search(word);
 
     if (!definition) {
       return [];
