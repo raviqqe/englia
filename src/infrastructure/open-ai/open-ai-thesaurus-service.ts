@@ -16,7 +16,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
         const similarity = Number(similarityString);
 
         if (!word || !similarity) {
-          throw new Error("Invalid synonym format");
+          throw new Error("Invalid synonym format", { cause: { line } });
         }
 
         return { similarity, word };
