@@ -10,20 +10,26 @@ export class OpenAiThesaurusService implements ThesaurusService {
   constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
 
   public list(word: string): AsyncIterable<Synonym> {
-    return map(
-      parse(this.chatCompleter.complete(this.buildPrompt(word))),
-      ([word, similarityString]) => {
-        word = (word ?? "").trim();
-        const similarity = Number(similarityString);
+    return filter(
+      map(
+        parse(this.chatCompleter.complete(this.buildPrompt(word))),
+        ([word, similarityString]) => {
+          word = (word ?? "").trim();
+          const similarity = Number(similarityString);
 
-        if (!word || !similarity) {
-          throw new Error("Invalid synonym format", {
-            cause: { similarity: similarityString, word },
-          });
+          if (similarityString?.trim().toLowerCase() === "similarity") {
+            // AI is not smart yet. 😭
+            return null;
+          } else if (!word || !similarity) {
+            throw new Error("Invalid synonym format", {
+              cause: { similarity: similarityString, word },
+            });
+          }
+
+          return { similarity, word };
         }
-
-        return { similarity, word };
-      }
+      ),
+      Boolean
     );
   }
 
@@ -32,7 +38,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
       List up synonyms of the word, "${word}" with their similarities represented as a real number from 0 to 1. 
       You must generate the output in the CSV format.
       You must include both and only columns of a word and its similarity in this order in each line in the output.
-      You must not include any header row in the output.
+      You must strips header row in the output.
       You can include up to ${limit} synonyms in the output.
       You must sort the rows by their values of similarity in the descending order.
       You must not include the word, "${word}" itself in the synonyms.
