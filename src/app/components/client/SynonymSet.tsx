@@ -4,10 +4,10 @@ import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
 import { SignInRequiredMessage } from "../SignInRequiredMessage";
-import { WordPillLink } from "../WordPillLink";
 import { WordPillSet } from "../WordPillSet";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { internalApiClient } from "@/main/client";
+import { WordDefinitionPreview } from "./WordDefinitionPreview";
 
 interface Props {
   word: string;
@@ -28,7 +28,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
   ) : value?.length ? (
     <WordPillSet>
       {value.map(({ word }) => (
-        <WordPillLink key={word} type="synonym" word={word} />
+        <WordDefinitionPreview key={word} word={word} />
       ))}
       {!done && <Loading />}
     </WordPillSet>
