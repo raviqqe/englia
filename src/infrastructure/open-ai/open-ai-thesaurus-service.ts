@@ -29,7 +29,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
           return { similarity, word };
         }
       ),
-      Boolean
+      (synonym): synonym is Synonym => !!synonym
     );
   }
 
