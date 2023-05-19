@@ -1,5 +1,4 @@
 import { last } from "lodash-unified";
-import { normalizeText } from "../text";
 
 export const parseLines = async function* (
   iterable: AsyncIterable<string>
@@ -22,9 +21,7 @@ export const parseLines = async function* (
     }
   }
 
-  line = normalizeText(line);
-
-  if (line) {
+  if (line.trim()) {
     yield line;
   }
 };
