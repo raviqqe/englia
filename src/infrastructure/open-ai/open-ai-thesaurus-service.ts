@@ -26,7 +26,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
 
   private buildPrompt(word: string): string {
     return normalizeText(`
-      List up synonyms of the word, "${word}" with their similarities represented by a real number from 0 to 1. 
+      List up synonyms of the word, "${word}" with their similarities represented as a real number from 0 to 1. 
       You must generate the output in the CSV format.
       You must include both and only a word and its similarity in this order in each line in the output.
       You must not include any header row.
