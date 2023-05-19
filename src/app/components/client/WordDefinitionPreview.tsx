@@ -5,7 +5,6 @@ import { internalApiClient } from "@/main/client";
 import { LinkedText } from "../LinkedText";
 import { Suspense, use } from "react";
 import { LoadingText } from "../LoadingText";
-import { Card } from "../Card";
 
 const Definition = ({ word }: { word: string }): JSX.Element => {
   const { definition } = use(internalApiClient.findSimpleWordDefinition(word));
