@@ -16,7 +16,10 @@ interface Props {
   intensity?: number;
 }
 
-export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
+export const WordDefinitionPreview = ({
+  word,
+  intensity,
+}: Props): JSX.Element => (
   <div
     className={styles.container}
     style={{ boxShadow: `inset 0 0 ${intensity}rem var(--primary-color)` }}
