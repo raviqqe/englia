@@ -19,9 +19,11 @@ interface Props {
 export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
-    <Suspense fallback={<LoadingText />}>
-      <Definition word={word} />
-    </Suspense>
+    <div className={styles.definition}>
+      <Suspense fallback={<LoadingText />}>
+        <Definition word={word} />
+      </Suspense>
+    </div>
     <div className={styles.links}></div>
   </div>
 );
