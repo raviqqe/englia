@@ -13,6 +13,7 @@ const findDefinition = cache((word: string) =>
 
 interface Props {
   word: string;
+  intensity?: number;
 }
 
 export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
