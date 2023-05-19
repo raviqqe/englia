@@ -1,4 +1,4 @@
-import { getWordVariants, normalizeText } from "@/domain";
+import { listWordVariants, normalizeText } from "@/domain";
 import { type WordSearcher } from "@/infrastructure";
 
 export class WordVariantLister {
@@ -17,6 +17,6 @@ export class WordVariantLister {
       return [];
     }
 
-    return getWordVariants(definition);
+    return listWordVariants(definition);
   }
 }

@@ -35,7 +35,6 @@ export const Menu = (): JSX.Element => (
       />
       <MenuItem
         badge={<AiBadge flexible />}
-        disabled
         href="/synonym"
         icon={<FaProjectDiagram />}
         name="Synonyms"

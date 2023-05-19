@@ -27,7 +27,7 @@ export const ExampleGeneration = (): JSX.Element => {
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
   const [context, setContext] = useState("");
   const { value: variants } = useAsync(
-    async () => (signedIn ? internalApiClient.getWordVariants(word) : []),
+    async () => (signedIn ? internalApiClient.listWordVariants(word) : []),
     [signedIn, word]
   );
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();

@@ -1,7 +1,7 @@
 import { uniq } from "lodash-unified";
 import { type WordDefinition } from "./word-definition";
 
-export const getWordVariants = (definition: WordDefinition): string[] =>
+export const listWordVariants = (definition: WordDefinition): string[] =>
   uniq(
     definition.etymologies.flatMap((etymology) =>
       etymology.partsOfSpeech.flatMap(({ attributes }) =>
