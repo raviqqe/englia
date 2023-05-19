@@ -1,14 +1,10 @@
 import { basename } from "node:path";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { queryRouteHeaders } from "@/app/utilities";
 import { normalizeText, serializeSynonyms } from "@/domain";
 
-export const GET = async ({ headers, url }: Request): Promise<Response> => {
+export const GET = async ({ url }: Request): Promise<Response> => {
   // TODO Make this a static import.
-  const { synonymLister, httpRequestAuthorizer } = await import(
-    "@/main/server"
-  );
-
-  await httpRequestAuthorizer.authorize(headers.get("authorization"));
+  const { synonymLister } = await import("@/main/server");
 
   const word = normalizeText(
     decodeURIComponent(basename(new URL(url).pathname))
@@ -19,6 +15,6 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
   }
 
   return new Response(serializeSynonyms(synonymLister.list(word)), {
-    headers: defaultRouteHeaders,
+    headers: queryRouteHeaders,
   });
 };

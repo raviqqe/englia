@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { type WordDefinition } from "./word-definition";
 
 export interface SimpleWordDefinition {
@@ -31,3 +32,8 @@ export const convertToSimpleDefinition = (
     partOfSpeech: partOfSpeech.partOfSpeech,
   };
 };
+
+export const simpleWordDefinitionType = z.object({
+  definition: z.string().min(1),
+  partOfSpeech: z.string().min(1),
+});

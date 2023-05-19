@@ -29,7 +29,7 @@ it("picks the first definition", async () => {
     ],
   });
 
-  expect(await searcher.search("foo")).toEqual({
+  expect(await searcher.find("foo")).toEqual({
     definition: "it is that.",
     partOfSpeech: "noun",
   });

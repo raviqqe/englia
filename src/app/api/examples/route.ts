@@ -1,5 +1,5 @@
 import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
-import { defaultRouteHeaders } from "@/app/utilities";
+import { queryRouteHeaders } from "@/app/utilities";
 
 export const GET = async ({ headers, url }: Request): Promise<Response> => {
   // TODO Make this a static import.
@@ -27,6 +27,6 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
         })
       )
     ),
-    { headers: defaultRouteHeaders }
+    { headers: queryRouteHeaders }
   );
 };

@@ -31,11 +31,12 @@ export class OpenAiThesaurusService implements ThesaurusService {
     return normalizeText(`
       List up synonyms of the word, "${word}" with their similarities represented as a real number from 0 to 1. 
       You must generate the output in the CSV format.
-      You must include both and only a word and its similarity in this order in each line in the output.
+      You must include both and only columns of a word and its similarity in this order in each line in the output.
       You must not include any header row in the output.
       You can include up to ${limit} synonyms in the output.
       You must sort the rows by their values of similarity in the descending order.
-      You must not include the word, "${word}" itself in the list of synonyms.
+      You must not include the word, "${word}" itself in the synonyms.
+      You must not include the same synonyms twice in the output.
       You must show only the results but no prologue text.
     `);
   }

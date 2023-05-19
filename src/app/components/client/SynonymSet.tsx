@@ -3,10 +3,9 @@
 import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
-import { SignInRequiredMessage } from "../SignInRequiredMessage";
-import { WordPillLink } from "../WordPillLink";
-import { WordPillSet } from "../WordPillSet";
-import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
+import { WordDefinitionPreview } from "./WordDefinitionPreview";
+import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { internalApiClient } from "@/main/client";
 
 interface Props {
@@ -14,24 +13,18 @@ interface Props {
 }
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
-  const { signedIn, loading } = useSettings();
-  const iterable = useMemo(
-    () => (signedIn ? internalApiClient.listSynonyms(word) : undefined),
-    [word, signedIn]
-  );
+  const iterable = useMemo(() => internalApiClient.listSynonyms(word), [word]);
   const { done, value } = useAutomaticAsyncIterable(iterable);
 
-  return loading.signedIn ? (
-    <Loading />
-  ) : !signedIn ? (
-    <SignInRequiredMessage feature="Synonyms" />
-  ) : value?.length ? (
-    <WordPillSet>
+  return value?.length ? (
+    <WordDefinitionPreviewList>
       {value.map(({ word }) => (
-        <WordPillLink key={word} type="synonym" word={word} />
+        <li key={word}>
+          <WordDefinitionPreview word={word} />
+        </li>
       ))}
       {!done && <Loading />}
-    </WordPillSet>
+    </WordDefinitionPreviewList>
   ) : done ? (
     <Message>No synonym found for "{word}".</Message>
   ) : (

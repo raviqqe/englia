@@ -4,7 +4,7 @@ import { type WordSearcher } from "@/infrastructure";
 export class SimpleWordDefinitionFinder {
   constructor(private readonly wordSearcher: WordSearcher) {}
 
-  public async search(word: string): Promise<SimpleWordDefinition> {
+  public async find(word: string): Promise<SimpleWordDefinition> {
     const definition = await this.wordSearcher.search(word);
 
     if (!definition) {

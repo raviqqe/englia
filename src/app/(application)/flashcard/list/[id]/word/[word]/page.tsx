@@ -13,10 +13,7 @@ export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   return (
     <>
       <NextButton />
-      <Flashcard
-        {...await simpleWordDefinitionFinder.search(word)}
-        word={word}
-      />
+      <Flashcard {...await simpleWordDefinitionFinder.find(word)} word={word} />
     </>
   );
 };
