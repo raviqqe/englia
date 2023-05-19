@@ -1,15 +1,13 @@
 "use client";
 
 import { Suspense, use } from "react";
-import { LinkedText } from "../LinkedText";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
 import { internalApiClient } from "@/main/client";
 
 const Definition = ({ word }: { word: string }): JSX.Element => (
-  <LinkedText>
-    {use(internalApiClient.findSimpleWordDefinition(word)).definition}
-  </LinkedText>
+  // eslint-disable-next-lnie react/jsx-no-useless-fragment
+  <>{use(internalApiClient.findSimpleWordDefinition(word)).definition}</>
 );
 
 interface Props {
