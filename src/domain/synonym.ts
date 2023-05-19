@@ -1,3 +1,4 @@
+import { parseLines, stringifyLines } from "@raviqqe/hidash/json.js";
 import { map } from "@raviqqe/hidash/promise.js";
 import {
   toByteStream,
@@ -5,7 +6,6 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream.js";
-import { parseLines, stringifyLines } from "@raviqqe/hidash/json.js";
 import { z } from "zod";
 
 export interface Synonym {

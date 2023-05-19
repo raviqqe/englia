@@ -1,8 +1,8 @@
 import { map } from "@raviqqe/hidash/promise.js";
+import { parseLines } from "@raviqqe/hidash/string.js";
 import { type ThesaurusService } from "../thesaurus-service";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
 import { type Synonym, normalizeText } from "@/domain";
-import { parseLines } from "@raviqqe/hidash/string.js";
 
 const limit = 30;
 
