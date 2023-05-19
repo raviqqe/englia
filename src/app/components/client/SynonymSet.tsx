@@ -7,6 +7,7 @@ import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 import { WordDefinitionPreview } from "./WordDefinitionPreview";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { internalApiClient } from "@/main/client";
+import { normalizeSynonymSimilarities } from "@/domain";
 
 interface Props {
   word: string;
@@ -15,10 +16,14 @@ interface Props {
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => internalApiClient.listSynonyms(word), [word]);
   const { done, value } = useAutomaticAsyncIterable(iterable);
+  const synonyms = useMemo(
+    () => value && normalizeSynonymSimilarities(value),
+    [value]
+  );
 
-  return value?.length ? (
+  return synonyms?.length ? (
     <WordDefinitionPreviewList>
-      {value.map(({ word }) => (
+      {synonyms.map(({ word }) => (
         <li key={word}>
           <WordDefinitionPreview word={word} />
         </li>
