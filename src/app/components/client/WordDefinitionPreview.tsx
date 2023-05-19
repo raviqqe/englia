@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Suspense, use, cache } from "react";
 import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
@@ -9,7 +9,12 @@ import { internalApiClient } from "@/main/client";
 
 const Definition = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>{use(internalApiClient.findSimpleWordDefinition(word)).definition}</>
+  <>
+    {
+      use(cache(() => internalApiClient.findSimpleWordDefinition(word))())
+        .definition
+    }
+  </>
 );
 
 interface Props {
