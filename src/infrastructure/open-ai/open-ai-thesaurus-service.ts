@@ -1,5 +1,5 @@
 import { parse } from "@raviqqe/hidash/csv.js";
-import { map } from "@raviqqe/hidash/promise.js";
+import { filter, map } from "@raviqqe/hidash/promise.js";
 import { type ThesaurusService } from "../thesaurus-service";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
 import { type Synonym, normalizeText } from "@/domain";
@@ -10,20 +10,26 @@ export class OpenAiThesaurusService implements ThesaurusService {
   constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
 
   public list(word: string): AsyncIterable<Synonym> {
-    return map(
-      parse(this.chatCompleter.complete(this.buildPrompt(word))),
-      ([word, similarityString]) => {
-        word = (word ?? "").trim();
-        const similarity = Number(similarityString);
+    return filter(
+      map(
+        parse(this.chatCompleter.complete(this.buildPrompt(word))),
+        ([word, similarityString]) => {
+          word = (word ?? "").trim();
+          const similarity = Number(similarityString);
 
-        if (!word || !similarity) {
-          throw new Error("Invalid synonym format", {
-            cause: { similarity: similarityString, word },
-          });
+          if (similarityString?.trim().toLowerCase() === "similarity") {
+            // AI is not smart yet. 😭
+            return null;
+          } else if (!word || !similarity) {
+            throw new Error("Invalid synonym format", {
+              cause: { similarity: similarityString, word },
+            });
+          }
+
+          return { similarity, word };
         }
-
-        return { similarity, word };
-      }
+      ),
+      (synonym): synonym is Synonym => !!synonym
     );
   }
 
