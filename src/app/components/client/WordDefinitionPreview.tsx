@@ -1,11 +1,11 @@
 "use client";
 
 import { Suspense, use } from "react";
+import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
-import { internalApiClient } from "@/main/client";
-import { Link } from "../Link";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities";
+import { internalApiClient } from "@/main/client";
 
 const Definition = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
