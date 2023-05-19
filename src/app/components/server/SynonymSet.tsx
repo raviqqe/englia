@@ -19,7 +19,7 @@ const SynonymList = async ({
 
   return !result.done ? (
     <>
-      <WordPillLink type="synonym" word={result.value.word} />
+      <WordPillLink prefetch={false} type="synonym" word={result.value.word} />
       <Suspense fallback={<Loading />}>
         {/* @ts-expect-error server component */}
         <SynonymList iterator={iterator} word={word} />
