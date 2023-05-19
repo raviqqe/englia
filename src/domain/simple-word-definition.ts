@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition";
 import { type WordDefinition } from "./word-definition";
-import { PartOfSpeechDefinition } from "./part-of-speech-definition";
 
 export interface SimpleWordDefinition {
   definition: string;
@@ -34,18 +34,13 @@ export const convertToSimpleDefinition = (
   };
 };
 
-const findDefinition = (
-  definitions: PartOfSpeechDefinition[]
-): string | null => {
-  return (
-    definitions
-      .map(
-        ({ description, subDefinitions }) =>
-          description || findDefinition(subDefinitions)
-      )
-      .find(Boolean) || null
-  );
-};
+const findDefinition = (definitions: PartOfSpeechDefinition[]): string | null =>
+  definitions
+    .map(
+      ({ description, subDefinitions }) =>
+        description || findDefinition(subDefinitions)
+    )
+    .find(Boolean) || null;
 
 export const simpleWordDefinitionType = z.object({
   definition: z.string().min(1),
