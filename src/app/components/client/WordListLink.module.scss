@@ -7,7 +7,7 @@
 }
 
 .title {
-  margin: 0;
+  composes: title from "./WordList.module.scss";
 }
 
 .words {
