@@ -10,7 +10,7 @@ import type { Router } from "@/app/api/trpc/[trpc]/router";
 import {
   type Synonym,
   deserializeSynonyms,
-  SimpleWordDefinition,
+  type SimpleWordDefinition,
 } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
