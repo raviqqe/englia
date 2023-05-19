@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import { getWordVariants } from "./variant";
+import { listWordVariants } from "./variant";
 
 it("gets a variant", () => {
   expect(
-    getWordVariants({
+    listWordVariants({
       etymologies: [
         {
           partsOfSpeech: [
@@ -33,7 +33,7 @@ it("gets a variant", () => {
 
 it("gets variants", () => {
   expect(
-    getWordVariants({
+    listWordVariants({
       etymologies: [
         {
           partsOfSpeech: [

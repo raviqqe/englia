@@ -3,7 +3,7 @@ import { queryRouteHeaders } from "@/app/utilities";
 
 const cacheablePaths = [
   "findSimpleWordDefinition",
-  "getWordVariants",
+  "listWordVariants",
   "suggestWords",
 ];
 

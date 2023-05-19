@@ -42,8 +42,8 @@ export class InternalApiClient {
     return this.trpcClient.suggestWords.query(input);
   }
 
-  public async getWordVariants(word: string): Promise<string[]> {
-    return this.trpcClient.getWordVariants.query(word);
+  public async listWordVariants(word: string): Promise<string[]> {
+    return this.trpcClient.listWordVariants.query(word);
   }
 
   public async verifySubscription(token: string): Promise<boolean> {

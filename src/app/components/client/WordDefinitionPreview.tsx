@@ -7,14 +7,8 @@ import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities";
 import { internalApiClient } from "@/main/client";
 
-const Definition = ({ word }: { word: string }): JSX.Element => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>
-    {
-      use(cache(() => internalApiClient.findSimpleWordDefinition(word))())
-        .definition
-    }
-  </>
+const findDefinition = cache((word: string) =>
+  internalApiClient.findSimpleWordDefinition(word)
 );
 
 interface Props {
@@ -26,7 +20,7 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <Suspense fallback={<LoadingText />}>
-        <Definition word={word} />
+        {use(findDefinition(word)).definition}
       </Suspense>
     </div>
     <div className={styles.links}>
