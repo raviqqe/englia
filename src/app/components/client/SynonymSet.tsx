@@ -4,10 +4,10 @@ import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
 import { SignInRequiredMessage } from "../SignInRequiredMessage";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
+import { WordDefinitionPreview } from "./WordDefinitionPreview";
 import { useAutomaticAsyncIterable, useSettings } from "@/app/hooks";
 import { internalApiClient } from "@/main/client";
-import { WordDefinitionPreview } from "./WordDefinitionPreview";
-import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 
 interface Props {
   word: string;
