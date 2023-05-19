@@ -7,7 +7,7 @@
   box-shadow: var(--box-shadow);
   border: var(--border);
   border-radius: var(--border-radius);
-  padding: 1rem;
+  padding: 1.5rem;
   box-sizing: border-box;
 }
 
@@ -26,4 +26,5 @@
 .links {
   display: flex;
   gap: 1rem;
+  font-size: var(--small-font-size);
 }
