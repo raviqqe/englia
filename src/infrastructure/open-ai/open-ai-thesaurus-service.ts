@@ -12,7 +12,6 @@ export class OpenAiThesaurusService implements ThesaurusService {
     return map(
       parseLines(this.chatCompleter.complete(this.buildPrompt(word))),
       (line) => {
-        console.log(line);
         const [word, similarityString] = line.split(",");
         const similarity = Number(similarityString);
 
@@ -28,8 +27,9 @@ export class OpenAiThesaurusService implements ThesaurusService {
   private buildPrompt(word: string): string {
     return normalizeText(`
       List up synonyms of the word, "${word}" with their similarities represented by a real number from 0 to 1. 
-      Output must be in the CSV format.
-      Each line in the output must have a word and its similarity in this order.
+      You must generate the output in the CSV format.
+      You must include both and only a word and its similarity in this order in each line in the output.
+      You must not include any header row.
       You can include up to ${limit} synonyms in the output.
       The elements in the output must be sorted by the values of similarity in the descending order.
       You must not include the word, "${word}" itself in the list of synonyms.
