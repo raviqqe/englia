@@ -1,6 +1,6 @@
 import styles from "./page.module.scss";
 import { AiBadge, Title } from "@/app/components";
-import { SynonymSet } from "@/app/components/client";
+import { SynonymSet } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
 
 interface Props {
