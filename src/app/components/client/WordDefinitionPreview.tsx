@@ -6,7 +6,7 @@ import styles from "./WordDefinitionPreview.module.scss";
 import { internalApiClient } from "@/main/client";
 
 const Definition = ({ word }: { word: string }): JSX.Element => (
-  // eslint-disable-next-lnie react/jsx-no-useless-fragment
+  // eslint-disable-next-line react/jsx-no-useless-fragment
   <>{use(internalApiClient.findSimpleWordDefinition(word)).definition}</>
 );
 
