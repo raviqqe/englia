@@ -28,6 +28,8 @@ export const useFlatAsyncIterable = <T>(
   iterable?: AsyncIterable<T[]>
 ): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, identity);
 
+let count = 0;
+
 const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
   preprocess: (value: S) => T[]
@@ -48,6 +50,7 @@ const usePreprocessedAsyncIterable = <T, S>(
   const next = useMemo(
     () =>
       once(async () => {
+        console.log({ count: count++, iterator, loading, done, value });
         if (!iterator) {
           return;
         }
@@ -59,10 +62,10 @@ const usePreprocessedAsyncIterable = <T, S>(
         await sleep(0);
         const result = await iterator.next();
 
-        setValue([
-          ...(value ?? []),
-          ...(result.done ? [] : preprocess(result.value)),
-        ]);
+        if (!result.done) {
+          setValue([...(value ?? []), ...preprocess(result.value)]);
+        }
+
         setDone(result.done ?? false);
 
         setLoading(false);
