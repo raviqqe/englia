@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 // spell-checker: disable-next-line
-const botPatterns = [/SemrushBot/i];
+const botPatterns = [/MJ12bot/i, /SemrushBot/i];
 
 export const middleware = (request: NextRequest): NextResponse => {
   const headers = new Headers(request.headers);
