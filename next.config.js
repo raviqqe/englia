@@ -4,6 +4,7 @@ import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
 import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
+import googleDomains from "./src/google-domains.json5" assert { type: "json" };
 
 const contentSecurityPolicy = builder({
   directives: {
@@ -44,6 +45,7 @@ const contentSecurityPolicy = builder({
       "*.googlesyndication.com",
       "adservice.google.com",
       "partner.googleadservices.com",
+      ...googleDomains,
     ],
     styleSrc: ["'self'", "'unsafe-inline'"],
     frameSrc: [
