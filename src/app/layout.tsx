@@ -3,7 +3,6 @@ import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import Script from "next/script";
-import PlausibleProvider from "next-plausible";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe";
 import { GoogleAnalytics } from "./GoogleAnalytics";
@@ -36,6 +35,11 @@ export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head>
       <Script
+        data-domain={configuration.domain}
+        defer
+        src="https://plausible.io/js/script.js"
+      />
+      <Script
         async
         crossOrigin="anonymous"
         src={configuration.adSense.script}
@@ -50,7 +54,6 @@ export default ({ children }: Props): JSX.Element => (
     </body>
     <ServiceWorker />
     <Axe />
-    <PlausibleProvider domain={configuration.domain} />
     <Analytics />
   </html>
 );
