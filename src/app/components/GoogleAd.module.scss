@@ -8,4 +8,8 @@
 
 .dark {
   display: none;
+
+  @media all and not (prefers-color-scheme: light) {
+    display: block;
+  }
 }
