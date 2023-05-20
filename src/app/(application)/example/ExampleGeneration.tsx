@@ -92,7 +92,7 @@ export const ExampleGeneration = (): JSX.Element => {
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
             {text ? (
-              <AiExampleList list={text} words={[word, ...(variants ?? [])]} />
+              <AiExampleList list={text} words={[word, ...variants]} />
             ) : (
               <AiLoading />
             )}
