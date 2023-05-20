@@ -9,9 +9,9 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
     <Script
       defer
       src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-      strategy="worker"
+      strategy="afterInteractive"
     />
-    <Script id="google-analytics" strategy="worker">
+    <Script id="google-analytics">
       {`
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
