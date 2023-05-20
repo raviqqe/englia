@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useAsync } from "react-use";
+import { cache, use, useEffect, useMemo, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import {
   AiExampleList,
@@ -20,16 +19,17 @@ import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
 
+const listVariants = cache(
+  (word: string): Promise<string[]> => internalApiClient.listWordVariants(word)
+);
+
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
   const { signedIn, loading } = useSettings();
   const [rawWord, setWord] = useState("");
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
   const [context, setContext] = useState("");
-  const { value: variants } = useAsync(
-    async () => (signedIn ? internalApiClient.listWordVariants(word) : []),
-    [signedIn, word]
-  );
+  const variants = signedIn ? use(listVariants(word)) : [];
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
   const text = fake
