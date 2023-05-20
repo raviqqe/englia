@@ -28,6 +28,7 @@ export const WordDefinitionPreview = ({
 }: Props): JSX.Element => (
   <div
     className={styles.container}
+    // eslint-disable-next-line @typescript-eslint/naming-convention
     style={{ "--intensity": clamp(intensity ?? 0, 0, 1) } as CSSProperties}
   >
     <h2 className={styles.title}>{word}</h2>
