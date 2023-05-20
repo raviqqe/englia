@@ -23,13 +23,31 @@ const listVariants = cache(
   (word: string): Promise<string[]> => internalApiClient.listWordVariants(word)
 );
 
+const ExampleList = ({
+  list,
+  word,
+}: {
+  list: string;
+  word: string;
+}): JSX.Element => (
+  <div className={styles.section}>
+    <h2 className={styles.title}>Examples</h2>
+    <div className={styles.output}>
+      {text ? (
+        <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
+      ) : (
+        <AiLoading />
+      )}
+    </div>
+  </div>
+);
+
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
   const { signedIn, loading } = useSettings();
   const [rawWord, setWord] = useState("");
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
   const [context, setContext] = useState("");
-  const variants = signedIn ? use(listVariants(word)) : [];
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
   const text = fake
@@ -87,18 +105,7 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {(iterable || fake) && (
-        <div className={styles.section}>
-          <h2 className={styles.title}>Examples</h2>
-          <div className={styles.output}>
-            {text ? (
-              <AiExampleList list={text} words={[word, ...variants]} />
-            ) : (
-              <AiLoading />
-            )}
-          </div>
-        </div>
-      )}
+      {(iterable || fake) && <ExampleList list={text} word={word} />}
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
