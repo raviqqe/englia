@@ -6,8 +6,8 @@ import { Message } from "../Message";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 import { WordDefinitionPreview } from "./WordDefinitionPreview";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
-import { internalApiClient } from "@/main/client";
 import { normalizeSynonymSimilarities } from "@/domain";
+import { internalApiClient } from "@/main/client";
 
 interface Props {
   word: string;
