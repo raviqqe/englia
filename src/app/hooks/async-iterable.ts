@@ -2,7 +2,7 @@
 
 import { sleep } from "@raviqqe/hidash/promise.js";
 import { identity, once } from "lodash-unified";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 
 interface AsyncIterableState<T> {
@@ -32,6 +32,10 @@ const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
   preprocess: (value: S) => T[]
 ): AsyncIterableState<T> => {
+  const iterator = useMemo(
+    () => iterable?.[Symbol.asyncIterator](),
+    [iterable]
+  );
   const [array, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -40,11 +44,11 @@ const usePreprocessedAsyncIterable = <T, S>(
   useEffect(() => {
     setArray(null);
     setDone(false);
-  }, [iterable]);
+  }, [iterator]);
 
   const next = useCallback(
     once(async () => {
-      if (!iterable || loading || done) {
+      if (!iterator || loading || done) {
         return;
       }
 
@@ -54,7 +58,7 @@ const usePreprocessedAsyncIterable = <T, S>(
       // This probably prevents a loading flag from being set back to false in a synchronous way.
       await sleep(1);
 
-      const result = await iterable[Symbol.asyncIterator]().next();
+      const result = await iterator.next();
 
       setArray((array) => [
         ...(array ?? []),
@@ -88,10 +92,8 @@ const useAutomaticAsyncIterableState = <T>({
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
   useAsync(async () => {
-    if (!loading && !done) {
-      await next();
-    }
-  }, [loading, done, next]);
+    await next();
+  }, [next]);
 
   return { done, loading, value };
 };
