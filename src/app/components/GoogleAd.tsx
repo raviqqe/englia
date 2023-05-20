@@ -22,9 +22,9 @@ export const GoogleAd = ({ className }: Props): JSX.Element => (
     ></ins>
     <ins
       className={classNames("adsbygoogle", styles.dark, className)}
+      data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
-      data-ad-client="ca-pub-3202545350013263"
       data-ad-slot="9481876726"
     ></ins>
     <Script id="google-ad">
