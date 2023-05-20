@@ -58,7 +58,6 @@ const usePreprocessedAsyncIterable = <T, S>(
         // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
         // This probably prevents a loading flag from being set back to false in a synchronous way.
         await sleep(0);
-
         const result = await iterator.next();
 
         setArray((array) => [
