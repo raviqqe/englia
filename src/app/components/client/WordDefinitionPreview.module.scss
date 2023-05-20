@@ -13,7 +13,10 @@
   box-sizing: border-box;
 
   &::after {
-    box-shadow: inset 0 0 0.7rem rgba(var(255, 0, 0, var(--intensity)));
+    content: "";
+    opacity: var(--intensity);
+    box-shadow: inset 0 0 0.7rem var(--accent-color);
+    transition: all 0.2s;
   }
 }
 
