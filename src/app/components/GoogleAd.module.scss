@@ -1,15 +1,5 @@
-.light {
-  display: none;
-
-  @media (prefers-color-scheme: light) {
-    display: block;
-  }
-}
-
-.dark {
-  display: none;
-
-  @media all and not (prefers-color-scheme: light) {
-    display: block;
+.container {
+  @media (prefers-color-scheme: dark) {
+    filter: invert(1) hue-rotate(180deg);
   }
 }
