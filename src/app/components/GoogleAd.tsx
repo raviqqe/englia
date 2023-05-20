@@ -7,21 +7,21 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element => (
-  <>
+  <div className={className}>
     <Script
       crossOrigin="anonymous"
       defer
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3202545350013263"
     />
     <ins
-      className={classNames("adsbygoogle", styles.light, className)}
+      className={classNames("adsbygoogle", styles.light)}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot="2728804108"
     ></ins>
     <ins
-      className={classNames("adsbygoogle", styles.dark, className)}
+      className={classNames("adsbygoogle", styles.dark)}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
@@ -30,5 +30,5 @@ export const GoogleAd = ({ className }: Props): JSX.Element => (
     <Script id="google-ad">
       {"(adsbygoogle = window.adsbygoogle || []).push({});"}
     </Script>
-  </>
+  </div>
 );
