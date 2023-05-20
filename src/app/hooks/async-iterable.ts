@@ -35,6 +35,7 @@ const usePreprocessedAsyncIterable = <T, S>(
   const [array, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     setArray(null);
@@ -61,6 +62,7 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(result.done ?? false);
 
     setLoading(false);
+    setProgress((progress) => progress + 1);
   }, [iterable, preprocess, loading, done]);
 
   return { done, loading, next, value: array };
