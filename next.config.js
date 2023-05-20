@@ -1,7 +1,6 @@
-import { flow, identity } from "lodash-unified";
+import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
-import withPwa from "@ducanh2912/next-pwa";
 import builder from "content-security-policy-builder";
 import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
@@ -167,7 +166,6 @@ const nextConfiguration = {
 };
 
 export default flow(
-  configuration.serviceWorker ? withPwa({ dest: "public" }) : identity,
   withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
 )(nextConfiguration);
