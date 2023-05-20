@@ -59,10 +59,10 @@ const usePreprocessedAsyncIterable = <T, S>(
         await sleep(0);
         const result = await iterator.next();
 
-        setValue([
-          ...(value ?? []),
-          ...(result.done ? [] : preprocess(result.value)),
-        ]);
+        if (!result.done) {
+          setValue([...(value ?? []), ...preprocess(result.value)]);
+        }
+
         setDone(result.done ?? false);
 
         setLoading(false);
