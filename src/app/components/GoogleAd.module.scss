@@ -1,0 +1,11 @@
+.light {
+  display: none;
+
+  @media (prefers-color-scheme: light) {
+    display: block;
+  }
+}
+
+.dark {
+  display: none;
+}
