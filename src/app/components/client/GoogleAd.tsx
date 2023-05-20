@@ -1,20 +1,25 @@
 "use client";
 
 import classNames from "classnames";
-import Script from "next/script";
 import styles from "./GoogleAd.module.scss";
+import { useEffect } from "react";
+
+declare global {
+  interface Window {
+    adsbygoogle?: unknown[];
+  }
+}
 
 interface Props {
   className?: string;
 }
 
-export const GoogleAd = ({ className }: Props): JSX.Element => (
-  <>
-    <Script
-      crossOrigin="anonymous"
-      defer
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3202545350013263"
-    />
+export const GoogleAd = ({ className }: Props): JSX.Element => {
+  useEffect(() => {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  });
+
+  return (
     <ins
       className={classNames(styles.container, "adsbygoogle", className)}
       data-ad-client="ca-pub-3202545350013263"
@@ -22,9 +27,6 @@ export const GoogleAd = ({ className }: Props): JSX.Element => (
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot="2728804108"
       style={{ display: "block" }}
-    ></ins>
-    <Script id="google-ad">
-      {"(adsbygoogle = window.adsbygoogle || []).push({});"}
-    </Script>
-  </>
-);
+    />
+  );
+};
