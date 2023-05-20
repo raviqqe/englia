@@ -13,12 +13,12 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
     />
     <Script id="google-analytics" strategy="worker">
       {`
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
 
-				gtag("config", "${measurementId}");
-			`}
+        gtag("config", "${measurementId}");
+      `}
     </Script>
   </>
 );
