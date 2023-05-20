@@ -7,18 +7,18 @@ import configuration from "@/configuration.json";
 export const ServiceWorker = (): null => {
   useAsync(async () => {
     if (configuration.serviceWorker) {
-      return;
-    }
+      await window.navigator.serviceWorker.register("/service-worker.js");
+    } else {
+      const registrations =
+        await window.navigator.serviceWorker.getRegistrations();
 
-    const registrations =
-      await window.navigator.serviceWorker.getRegistrations();
+      for (const registration of registrations) {
+        await registration.unregister();
+      }
 
-    for (const registration of registrations) {
-      await registration.unregister();
-    }
-
-    if (registrations.length) {
-      window.location.reload();
+      if (registrations.length) {
+        window.location.reload();
+      }
     }
   }, []);
 
