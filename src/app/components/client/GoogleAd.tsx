@@ -1,8 +1,8 @@
 "use client";
 
 import classNames from "classnames";
-import styles from "./GoogleAd.module.scss";
 import { useEffect } from "react";
+import styles from "./GoogleAd.module.scss";
 
 declare global {
   interface Window {
