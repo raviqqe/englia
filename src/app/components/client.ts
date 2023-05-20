@@ -2,6 +2,7 @@
 
 export * from "./client/AddToListButton";
 export * from "./client/CreateListButton";
+export * from "./client/GoogleAd";
 export * from "./client/NetworkStatus";
 export * from "./client/SearchBar";
 export * from "./client/SearchHistory";

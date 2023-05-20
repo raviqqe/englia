@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames";
 import Script from "next/script";
 import styles from "./GoogleAd.module.scss";
