@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition";
 import { type WordDefinition } from "./word-definition";
 
 export interface SimpleWordDefinition {
@@ -21,17 +22,25 @@ export const convertToSimpleDefinition = (
     throw new Error("Part of speech not found");
   }
 
-  const partOfSpeechDefinition = partOfSpeech.definitions[0];
+  const partOfSpeechDefinition = findDefinition(partOfSpeech.definitions);
 
   if (!partOfSpeechDefinition) {
     throw new Error("Part of speech definition not found");
   }
 
   return {
-    definition: partOfSpeechDefinition.description,
+    definition: partOfSpeechDefinition,
     partOfSpeech: partOfSpeech.partOfSpeech,
   };
 };
+
+const findDefinition = (definitions: PartOfSpeechDefinition[]): string | null =>
+  definitions
+    .map(
+      ({ description, subDefinitions }) =>
+        description || findDefinition(subDefinitions)
+    )
+    .find(Boolean) || null;
 
 export const simpleWordDefinitionType = z.object({
   definition: z.string().min(1),

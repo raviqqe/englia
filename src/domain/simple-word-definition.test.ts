@@ -31,3 +31,42 @@ it("coverts a definition to a simple one", () => {
     partOfSpeech: "noun",
   });
 });
+
+it("coverts a definition with an empty definition with sub-definitions", () => {
+  expect(
+    convertToSimpleDefinition({
+      etymologies: [
+        {
+          partsOfSpeech: [
+            {
+              attributes: [],
+              definitions: [
+                {
+                  attributes: [],
+                  description: "",
+                  examples: [],
+                  quotations: [],
+                  subDefinitions: [
+                    {
+                      attributes: [],
+                      description: "it is that.",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                },
+              ],
+              partOfSpeech: "noun",
+            },
+          ],
+          pronunciation: null,
+          word: "foo",
+        },
+      ],
+    })
+  ).toEqual({
+    definition: "it is that.",
+    partOfSpeech: "noun",
+  });
+});

@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { type DictionaryService } from "./dictionary-service";
 import { type JsonHttpClient, HttpError } from "./http";
-import { type WordSearcher } from "./word-searcher";
 import { type WordDefinition } from "@/domain";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
@@ -21,7 +21,7 @@ const responseType = z.array(
   })
 );
 
-export class FreeDictionaryWordSearcher implements WordSearcher {
+export class FreeDictionaryApiDictionaryService implements DictionaryService {
   constructor(private readonly client: JsonHttpClient) {}
 
   public async search(word: string): Promise<WordDefinition | null> {
