@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element => (
-  <>
+  <div>
     <Script
       crossOrigin="anonymous"
       defer
@@ -30,5 +30,5 @@ export const GoogleAd = ({ className }: Props): JSX.Element => (
     <Script id="google-ad">
       {"(adsbygoogle = window.adsbygoogle || []).push({});"}
     </Script>
-  </>
+  </div>
 );
