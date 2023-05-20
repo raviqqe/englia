@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, use, cache } from "react";
+import { clamp } from "lodash-unified";
+import { Suspense, use, cache, type CSSProperties } from "react";
 import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
@@ -18,10 +19,18 @@ const Definition = ({ word }: { word: string }): JSX.Element => (
 
 interface Props {
   word: string;
+  intensity?: number;
 }
 
-export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
-  <div className={styles.container}>
+export const WordDefinitionPreview = ({
+  word,
+  intensity,
+}: Props): JSX.Element => (
+  <div
+    className={styles.container}
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    style={{ "--intensity": clamp(intensity ?? 0, 0, 1) } as CSSProperties}
+  >
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <Suspense fallback={<LoadingText />}>
