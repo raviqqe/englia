@@ -8,8 +8,8 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
   <>
     <Script
       async
-      strategy="worker"
       src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"
+      strategy="worker"
     />
     <Script>
       {`
