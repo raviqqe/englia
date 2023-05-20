@@ -6,7 +6,6 @@
   "author": "Yota Toyama",
   "email": "raviqqe@gmail.com",
   "domain": "code2d.org",
-  "serviceWorker": true,
   "searchHistory": {
     "limit": 20,
     "batchSize": 50
