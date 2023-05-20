@@ -1,7 +1,7 @@
 "use client";
 
 import { clamp } from "lodash-unified";
-import { Suspense, use, cache, CSSProperties } from "react";
+import { Suspense, use, cache, type CSSProperties } from "react";
 import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";

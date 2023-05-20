@@ -1,5 +1,5 @@
-import { normalizeSynonymSimilarities } from "./synonym";
 import { it, describe, expect } from "vitest";
+import { normalizeSynonymSimilarities } from "./synonym";
 
 describe(normalizeSynonymSimilarities.name, () => {
   it("normalizes nothing", () => {
@@ -8,21 +8,21 @@ describe(normalizeSynonymSimilarities.name, () => {
 
   it("normalizes a similarity", () => {
     expect(
-      normalizeSynonymSimilarities([{ word: "", similarity: 0.5 }])
-    ).toEqual([{ word: "", similarity: 0 }]);
+      normalizeSynonymSimilarities([{ similarity: 0.5, word: "" }])
+    ).toEqual([{ similarity: 0, word: "" }]);
   });
 
   it("normalizes similarities", () => {
     expect(
       normalizeSynonymSimilarities([
-        { word: "foo", similarity: 2 },
-        { word: "bar", similarity: 1 },
-        { word: "baz", similarity: 0 },
+        { similarity: 2, word: "foo" },
+        { similarity: 1, word: "bar" },
+        { similarity: 0, word: "baz" },
       ])
     ).toEqual([
-      { word: "foo", similarity: 1 },
-      { word: "bar", similarity: 0.5 },
-      { word: "baz", similarity: 0 },
+      { similarity: 1, word: "foo" },
+      { similarity: 0.5, word: "bar" },
+      { similarity: 0, word: "baz" },
     ]);
   });
 });
