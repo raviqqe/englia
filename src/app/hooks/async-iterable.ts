@@ -44,6 +44,7 @@ const usePreprocessedAsyncIterable = <T, S>(
   useEffect(() => {
     setArray(null);
     setDone(false);
+    setProgress(0);
   }, [iterator]);
 
   const next = useMemo(
