@@ -40,7 +40,7 @@ export default ({ children }: Props): JSX.Element => (
         src="https://plausible.io/js/script.js"
       />
       <Script
-        async
+        defer
         crossOrigin="anonymous"
         src={configuration.adSense.script}
         strategy="worker"
