@@ -61,6 +61,8 @@ const contentSecurityPolicy = builder({
       configuration.domain,
       "*.vercel.app",
     ],
+    objectSrc: ["'none'"],
+    baseUri: ["'none'"],
   },
 });
 

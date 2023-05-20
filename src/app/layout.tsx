@@ -43,7 +43,7 @@ export default ({ children }: Props): JSX.Element => (
         crossOrigin="anonymous"
         defer
         src={configuration.adSense.script}
-        strategy="worker"
+        strategy="afterInteractive"
       />
       <GoogleAnalytics
         measurementId={configuration.googleAnalytics.measurementId}
