@@ -15,8 +15,8 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
       {`
 				window.dataLayer = window.dataLayer || [];
 				window.gtag = () => { dataLayer.push(arguments); };
-				gtag('js', new Date());
-				gtag('config', '${measurementId}');
+				gtag("js", new Date());
+				gtag("config", "${measurementId}");
 			`}
     </Script>
     <Script data-partytown-config>
