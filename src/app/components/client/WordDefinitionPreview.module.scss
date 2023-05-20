@@ -1,3 +1,4 @@
+@import "@/app/colors.module";
 @import "@/app/system.module";
 
 .container {
@@ -16,7 +17,7 @@
   &::after {
     content: "";
     opacity: var(--intensity);
-    box-shadow: inset 0 0 0.7rem var(--accent-color);
+    box-shadow: inset 0 0 0.7rem $light-red-color;
     transition: all 0.2s;
     position: absolute;
     top: 0;
