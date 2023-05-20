@@ -7,7 +7,7 @@ interface Props {
 export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
   <>
     <Script
-      async
+      defer
       src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
       strategy="afterInteractive"
     />
