@@ -1,8 +1,7 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
-import { GoogleAd } from "@/app/components";
-import { SearchBar } from "@/app/components/client";
+import { GoogleAd, SearchBar } from "@/app/components/client";
 import { createTitle } from "@/app/utilities";
 
 export const metadata: Metadata = { title: createTitle("Synonyms") };

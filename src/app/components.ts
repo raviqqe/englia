@@ -24,7 +24,6 @@ export * from "./components/Flashcard";
 export * from "./components/FlatButton";
 export * from "./components/Footer";
 export * from "./components/Form";
-export * from "./components/GoogleAd";
 export * from "./components/GoogleSignInButton";
 export * from "./components/IconButton";
 export * from "./components/icons";
