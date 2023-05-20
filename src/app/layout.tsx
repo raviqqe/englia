@@ -41,6 +41,9 @@ export default ({ children }: Props): JSX.Element => (
         src={configuration.adSense.script}
         strategy="worker"
       />
+      <GoogleAnalytics
+        measurementId={configuration.googleAnalytics.measurementId}
+      />
     </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
       {children}
@@ -48,7 +51,6 @@ export default ({ children }: Props): JSX.Element => (
     <ServiceWorker />
     <Axe />
     <PlausibleProvider domain={configuration.domain} />
-    <GoogleAnalytics />
     <Analytics />
   </html>
 );
