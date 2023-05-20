@@ -89,9 +89,7 @@ const useAutomaticAsyncIterableState = <T>({
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
-  useAsync(async () => {
-    await next();
-  }, [next]);
+  useAsync(next, [next]);
 
   return { done, loading, value };
 };
