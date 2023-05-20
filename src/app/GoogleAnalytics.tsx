@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { Partytown } from "@builder.io/partytown/react";
 
 interface Props {
   measurementId: string;
@@ -6,6 +7,11 @@ interface Props {
 
 export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
   <>
+    <Partytown
+      debug={true}
+      forward={["dataLayer.push"]}
+      lib="/_next/static/~partytown/"
+    />
     <Script
       async
       src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"
@@ -17,14 +23,6 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
 				window.gtag = () => { dataLayer.push(arguments); };
 				gtag("js", new Date());
 				gtag("config", "${measurementId}");
-			`}
-    </Script>
-    <Script data-partytown-config>
-      {`
-				partytown = {
-					lib: "/_next/static/~partytown/",
-					forward: ["gtag"]           
-				};
 			`}
     </Script>
   </>
