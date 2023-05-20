@@ -44,6 +44,7 @@ const contentSecurityPolicy = builder({
       "*.googlesyndication.com",
       "adservice.google.com",
       "partner.googleadservices.com",
+      "https:", // For Google AdSense 😭
     ],
     styleSrc: ["'self'", "'unsafe-inline'"],
     frameSrc: [
