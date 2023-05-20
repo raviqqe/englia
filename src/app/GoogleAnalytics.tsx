@@ -1,11 +1,23 @@
 "use client";
 
-import { GoogleAnalytics as Component } from "nextjs-google-analytics";
 import configuration from "@/configuration.json";
+import Script from "next/script";
 
 export const GoogleAnalytics = (): JSX.Element => (
-  <Component
-    gaMeasurementId={configuration.googleAnalytics.measurementId}
-    trackPageViews
-  />
+  <>
+    <Script
+      async
+      strategy="worker"
+      src="https://www.googletagmanager.com/gtag/js?id=${configuration.googleAnalytics.measurementId}"
+    />
+    <Script>
+      {`
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+
+			gtag('config', '${configuration.googleAnalytics.measurementId}');
+			`}
+    </Script>
+  </>
 );
