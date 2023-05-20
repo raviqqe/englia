@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useState } from "react";
+import { createContext, type ReactNode, use, useState } from "react";
 
 interface ExampleState {
   on: boolean;
@@ -14,7 +14,7 @@ const ExampleContext = createContext<ExampleState>({
   },
 });
 
-export const useExample = (): ExampleState => useContext(ExampleContext);
+export const useExample = (): ExampleState => use(ExampleContext);
 
 interface Props {
   children: ReactNode;

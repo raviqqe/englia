@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   createContext,
   type ReactNode,
-  useContext,
+  use,
   useCallback,
   useMemo,
   useEffect,
@@ -27,7 +27,7 @@ const Context = createContext<State>({
   start: null,
 });
 
-export const useWordList = (): State => useContext(Context);
+export const useWordList = (): State => use(Context);
 
 interface Props {
   id: string;

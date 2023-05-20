@@ -59,14 +59,16 @@ const usePreprocessedAsyncIterable = <T, S>(
         await sleep(0);
         const result = await iterator.next();
 
-        if (!result.done) {
-          setValue([...(value ?? []), ...preprocess(result.value)]);
-        }
-
+        setValue((value) =>
+          result.done
+            ? value ?? []
+            : [...(value ?? []), ...preprocess(result.value)]
+        );
         setDone(result.done ?? false);
 
         setLoading(false);
       }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [preprocess, iterator, value]
   );
 

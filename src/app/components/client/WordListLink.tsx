@@ -3,10 +3,9 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { memo, useMemo } from "react";
-import { useAsync } from "react-use";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordListLink.module.scss";
-import { useFlatAsyncIterable } from "@/app/hooks";
+import { useAutomaticFlatAsyncIterable } from "@/app/hooks";
 import { type WordList } from "@/domain";
 import { wordListRepository } from "@/main/client";
 
@@ -22,13 +21,7 @@ export const WordListLink = memo(
       () => wordListRepository.listWords(list.id),
       [list.id]
     );
-    const { value: words, next } = useFlatAsyncIterable(iterable);
-
-    useAsync(async () => {
-      if (!words) {
-        await next();
-      }
-    }, [words]);
+    const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (
       <Link className={classNames(styles.container, className)} href={href}>
