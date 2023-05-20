@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import { useEffect } from "react";
+import { useEffectOnce } from "react-use";
 import styles from "./GoogleAd.module.scss";
 
 declare global {
@@ -15,7 +15,7 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element => {
-  useEffect(() => {
+  useEffectOnce(() => {
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });
 
