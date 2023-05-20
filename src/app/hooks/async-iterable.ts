@@ -47,27 +47,34 @@ const usePreprocessedAsyncIterable = <T, S>(
 
   const next = useMemo(
     () =>
-      once(async () => {
-        if (!iterator) {
-          return;
-        }
+      done
+        ? async () => {
+            // Do nothing.
+          }
+        : once(async () => {
+            if (!iterator) {
+              return;
+            }
 
-        setLoading(true);
+            setLoading(true);
 
-        // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
-        // This probably prevents a loading flag from being set back to false in a synchronous way.
-        await sleep(0);
-        const result = await iterator.next();
+            // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
+            // This probably prevents a loading flag from being set back to false in a synchronous way.
+            await sleep(0);
+            const result = await iterator.next();
 
-        if (!result.done) {
-          setValue([...(value ?? []), ...preprocess(result.value)]);
-        }
+            if (!result.done) {
+              setValue((value) => [
+                ...(value ?? []),
+                ...preprocess(result.value),
+              ]);
+            }
 
-        setDone(result.done ?? false);
+            setDone(result.done ?? false);
 
-        setLoading(false);
-      }),
-    [preprocess, iterator, value]
+            setLoading(false);
+          }),
+    [preprocess, iterator, value, done]
   );
 
   return { done, loading, next, value };
