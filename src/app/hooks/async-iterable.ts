@@ -1,7 +1,7 @@
 "use client";
 
 import { sleep } from "@raviqqe/hidash/promise.js";
-import { identity } from "lodash-unified";
+import { identity, once } from "lodash-unified";
 import { useCallback, useEffect, useState } from "react";
 import { useAsync } from "react-use";
 
@@ -42,28 +42,31 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(false);
   }, [iterable]);
 
-  const next = useCallback(async () => {
-    if (!iterable || loading || done) {
-      return;
-    }
+  const next = useCallback(
+    once(async () => {
+      if (!iterable || loading || done) {
+        return;
+      }
 
-    setLoading(true);
+      setLoading(true);
 
-    // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
-    // This probably prevents a loading flag from being set back to false in a synchronous way.
-    await sleep(1);
+      // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
+      // This probably prevents a loading flag from being set back to false in a synchronous way.
+      await sleep(1);
 
-    const result = await iterable[Symbol.asyncIterator]().next();
+      const result = await iterable[Symbol.asyncIterator]().next();
 
-    setArray((array) => [
-      ...(array ?? []),
-      ...(result.done ? [] : preprocess(result.value)),
-    ]);
-    setDone(result.done ?? false);
+      setArray((array) => [
+        ...(array ?? []),
+        ...(result.done ? [] : preprocess(result.value)),
+      ]);
+      setDone(result.done ?? false);
 
-    setLoading(false);
-    setProgress((progress) => progress + 1);
-  }, [iterable, preprocess, loading, done]);
+      setLoading(false);
+      setProgress((progress) => progress + 1);
+    }),
+    [iterable, preprocess, loading, done, progress]
+  );
 
   return { done, loading, next, value: array };
 };
