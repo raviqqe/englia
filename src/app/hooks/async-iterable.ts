@@ -36,15 +36,13 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable]
   );
-  const [array, setArray] = useState<T[] | null>(null);
+  const [value, setArray] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     setArray(null);
     setDone(false);
-    setProgress(0);
   }, [iterator]);
 
   const next = useMemo(
@@ -61,22 +59,18 @@ const usePreprocessedAsyncIterable = <T, S>(
         await sleep(0);
         const result = await iterator.next();
 
-        setArray((array) => [
-          ...(array ?? []),
+        setArray([
+          ...(value ?? []),
           ...(result.done ? [] : preprocess(result.value)),
         ]);
         setDone(result.done ?? false);
 
         setLoading(false);
-
-        if (!result.done) {
-          setProgress(progress + 1);
-        }
       }),
-    [preprocess, iterator, progress]
+    [preprocess, iterator, value]
   );
 
-  return { done, loading, next, value: array };
+  return { done, loading, next, value };
 };
 
 export const useAutomaticAsyncIterable = <T>(
