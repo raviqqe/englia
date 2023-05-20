@@ -1,7 +1,7 @@
 "use client";
 
 import { clamp } from "lodash-unified";
-import { Suspense, use, cache } from "react";
+import { Suspense, use, cache, CSSProperties } from "react";
 import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
@@ -28,17 +28,7 @@ export const WordDefinitionPreview = ({
 }: Props): JSX.Element => (
   <div
     className={styles.container}
-    style={
-      intensity
-        ? {
-            boxShadow: `inset 0 0 ${clamp(
-              intensity,
-              0,
-              1
-            )}rem var(--primary-color)`,
-          }
-        : {}
-    }
+    style={{ "--intensity": clamp(intensity ?? 0, 0, 1) } as CSSProperties}
   >
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
