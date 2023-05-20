@@ -37,6 +37,7 @@ const contentSecurityPolicy = builder({
       "'self'",
       "'unsafe-inline'",
       "'unsafe-eval'",
+      "frame-ancestors", // For Google AdSense
       "apis.google.com",
       "www.googletagmanager.com",
       "plausible.io",
