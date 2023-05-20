@@ -1,6 +1,4 @@
 .container {
-  display: block;
-
   @media (prefers-color-scheme: light) {
     filter: invert(1) hue-rotate(180deg);
   }
