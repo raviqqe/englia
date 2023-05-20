@@ -11,7 +11,7 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
       src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"
       strategy="worker"
     />
-    <Script>
+    <Script strategy="worker">
       {`
 				window.dataLayer = window.dataLayer || [];
 				window.gtag = () => { dataLayer.push(arguments); };
