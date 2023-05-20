@@ -1,6 +1,11 @@
+import classNames from "classnames";
 import Script from "next/script";
 
-export const GoogleAd = (): JSX.Element => (
+interface Props {
+  className?: string;
+}
+
+export const GoogleAd = ({ className }: Props): JSX.Element => (
   <>
     <Script
       defer
@@ -8,7 +13,7 @@ export const GoogleAd = (): JSX.Element => (
       crossOrigin="anonymous"
     />
     <ins
-      className="adsbygoogle"
+      className={classNames("adsbygoogle", className)}
       style={{ display: "block" }}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-slot="7296936201"
