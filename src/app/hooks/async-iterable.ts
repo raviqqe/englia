@@ -46,16 +46,13 @@ const usePreprocessedAsyncIterable = <T, S>(
       return;
     }
 
-    console.log("SET LOADING");
     setLoading(true);
 
     // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
     // This probably prevents a loading flag from being set back to false in a synchronous way.
     await sleep(1);
 
-    console.log("START LOADING");
     const result = await iterable[Symbol.asyncIterator]().next();
-    console.log("END LOADING");
 
     setArray((array) => [
       ...(array ?? []),
@@ -63,7 +60,6 @@ const usePreprocessedAsyncIterable = <T, S>(
     ]);
     setDone(result.done ?? false);
 
-    console.log("UNSET LOADING");
     setLoading(false);
   }, [iterable, preprocess, loading, done]);
 
@@ -88,12 +84,9 @@ const useAutomaticAsyncIterableState = <T>({
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
   useAsync(async () => {
     if (!loading && !done) {
-      console.log("NEXT CALL");
       await next();
     }
   }, [loading, done, next]);
-
-  console.log({ loading, done, value });
 
   return { done, loading, value };
 };
