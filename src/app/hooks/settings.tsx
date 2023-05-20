@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useEffect } from "react";
+import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme";
@@ -45,7 +45,7 @@ const initialSettings: Settings = {
 
 const Context = createContext(initialSettings);
 
-export const useSettings = (): Settings => useContext(Context);
+export const useSettings = (): Settings => use(Context);
 
 interface Props {
   children: ReactNode;

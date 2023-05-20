@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useState } from "react";
+import { createContext, type ReactNode, use, useState } from "react";
 
 interface QuotationState {
   on: boolean;
@@ -14,7 +14,7 @@ const QuotationContext = createContext<QuotationState>({
   },
 });
 
-export const useQuotation = (): QuotationState => useContext(QuotationContext);
+export const useQuotation = (): QuotationState => use(QuotationContext);
 
 interface Props {
   children: ReactNode;
