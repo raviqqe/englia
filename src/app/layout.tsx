@@ -38,7 +38,6 @@ export default ({ children }: Props): JSX.Element => (
         data-domain={configuration.domain}
         defer
         src="https://plausible.io/js/script.js"
-        strategy="worker"
       />
       <Script
         crossOrigin="anonymous"
