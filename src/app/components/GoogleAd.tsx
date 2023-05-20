@@ -20,6 +20,8 @@ export const GoogleAd = ({ className }: Props): JSX.Element => (
       data-full-width-responsive="true"
       style={{ display: "block" }}
     ></ins>
-    <Script>{"(adsbygoogle = window.adsbygoogle || []).push({});"}</Script>
+    <Script id="google-ad">
+      {"(adsbygoogle = window.adsbygoogle || []).push({});"}
+    </Script>
   </>
 );
