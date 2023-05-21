@@ -4,6 +4,7 @@ import {
   AppleSignInButton,
   GoogleSignInButton,
   MicrosoftSignInButton,
+  SignInDescription,
 } from "@/app/components";
 
 export default (): JSX.Element => (
@@ -12,9 +13,7 @@ export default (): JSX.Element => (
       <div className={styles.descriptionContainer}>
         <h1 className={styles.title}>Sign In</h1>
         <p className={styles.description}>
-          Account sign-in enables device sync, word lists, flashcards, and even
-          more! If you subscribe to a premium plan later, it will be associated
-          with your account.
+          <SignInDescription />
         </p>
       </div>
       <div className={styles.buttons}>
