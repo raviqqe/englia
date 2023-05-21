@@ -34,7 +34,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
   return enabled ? (
     <ins
       className={classNames(styles.container, "adsbygoogle", className)}
-      data-ad-client="ca-pub-3202545350013263"
+      data-ad-client={configuration.adSense.client}
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot={configuration.adSense.slot[theme ?? "light"]}
