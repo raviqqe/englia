@@ -38,7 +38,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot={
-        configuration.adSense.slot[theme || (light ? "light" : "dark")]
+        configuration.adSense.slot[theme ?? (light ? "light" : "dark")]
       }
       style={{ display: "block" }}
     />
