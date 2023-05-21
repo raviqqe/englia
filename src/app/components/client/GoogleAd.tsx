@@ -3,7 +3,8 @@
 import classNames from "classnames";
 import styles from "./GoogleAd.module.scss";
 import { useSettings } from "@/app/hooks";
-import { useEffect } from "react";
+import { errorReporter } from "@/main/client";
+import { useAsync } from "react-use";
 
 declare global {
   interface Window {
@@ -19,9 +20,13 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
   const { subscribed, loading } = useSettings();
   const enabled = !subscribed && !loading.subscribed;
 
-  useEffect(() => {
+  useAsync(async () => {
     if (enabled) {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (error) {
+        await errorReporter.report(error);
+      }
     }
   }, [enabled]);
 
