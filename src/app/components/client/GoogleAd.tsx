@@ -3,6 +3,7 @@
 import classNames from "classnames";
 import { useEffectOnce } from "react-use";
 import styles from "./GoogleAd.module.scss";
+import { useSettings } from "@/app/hooks";
 
 declare global {
   interface Window {
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element => {
+  const { subscribed, loading } = useSettings();
   useEffectOnce(() => {
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });
@@ -26,7 +28,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element => {
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot="2728804108"
-      style={{ display: "block" }}
+      style={{ display: subscribed || loading.subscribed ? "none" : "block" }}
     />
   );
 };

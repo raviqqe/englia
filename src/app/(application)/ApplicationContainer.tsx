@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames/bind";
-import { CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 import { Toaster } from "@/app/components/client";
 import { useFake, useSettings } from "@/app/hooks";
@@ -13,14 +13,11 @@ interface Props {
 }
 
 export const ApplicationContainer = ({ children }: Props): JSX.Element => {
-  const { loading, subscribed, theme } = useSettings();
+  const { theme } = useSettings();
   const fake = useFake();
 
   return (
-    <div
-      className={classes("container", theme)}
-      style={{ "--ad": !subscribed || loading.subscribed } as CSSProperties}
-    >
+    <div className={classes("container", theme)}>
       <div className={classes("content", { fake })}>{children}</div>
       <Toaster />
     </div>
