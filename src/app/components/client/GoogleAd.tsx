@@ -1,9 +1,9 @@
 "use client";
 
 import classNames from "classnames";
-import { useEffectOnce } from "react-use";
 import styles from "./GoogleAd.module.scss";
 import { useSettings } from "@/app/hooks";
+import { useEffect } from "react";
 
 declare global {
   interface Window {
@@ -15,20 +15,24 @@ interface Props {
   className?: string;
 }
 
-export const GoogleAd = ({ className }: Props): JSX.Element => {
+export const GoogleAd = ({ className }: Props): JSX.Element | null => {
   const { subscribed, loading } = useSettings();
-  useEffectOnce(() => {
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  });
+  const enabled = !subscribed && !loading.subscribed;
 
-  return (
+  useEffect(() => {
+    if (enabled) {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  }, [enabled]);
+
+  return enabled ? (
     <ins
       className={classNames(styles.container, "adsbygoogle", className)}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
       data-ad-slot="2728804108"
-      style={{ display: subscribed || loading.subscribed ? "none" : "block" }}
+      style={{ display: "block" }}
     />
-  );
+  ) : null;
 };
