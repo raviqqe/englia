@@ -30,14 +30,7 @@ const ExampleList = ({
   list: string;
   word: string;
 }): JSX.Element => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>
-    {list ? (
-      <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
-    ) : (
-      <AiLoading />
-    )}
-  </>
+  <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
 );
 
 export const ExampleGeneration = (): JSX.Element => {
@@ -107,9 +100,13 @@ export const ExampleGeneration = (): JSX.Element => {
         <div className={styles.section}>
           <h2 className={styles.title}>Examples</h2>
           <div className={styles.output}>
-            <Suspense fallback={<AiLoading />}>
-              <ExampleList list={text} word={word} />
-            </Suspense>
+            {text ? (
+              <Suspense fallback={<AiLoading />}>
+                <ExampleList list={text} word={word} />
+              </Suspense>
+            ) : (
+              <AiLoading />
+            )}
           </div>
         </div>
       )}
