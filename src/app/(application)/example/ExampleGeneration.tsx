@@ -30,6 +30,7 @@ const ExampleList = ({
   list: string;
   word: string;
 }): JSX.Element => (
+  // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
     {list ? (
       <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
