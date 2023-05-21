@@ -17,7 +17,7 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element | null => {
-  const { subscribed, loading } = useSettings();
+  const { subscribed, theme, loading } = useSettings();
   const enabled = !subscribed && !loading.subscribed;
 
   useAsync(async () => {
