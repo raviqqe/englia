@@ -1,10 +1,10 @@
 "use client";
 
 import classNames from "classnames";
+import { useAsync } from "react-use";
 import styles from "./GoogleAd.module.scss";
 import { useSettings } from "@/app/hooks";
 import { errorReporter } from "@/main/client";
-import { useAsync } from "react-use";
 
 declare global {
   interface Window {
