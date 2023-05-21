@@ -1,11 +1,9 @@
 import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
 import { queryRouteHeaders } from "@/app/utilities";
 
-export const GET = async ({ headers, url }: Request): Promise<Response> => {
+export const GET = async ({ url }: Request): Promise<Response> => {
   // TODO Make this a static import.
-  const { exampleGenerationService, httpRequestAuthorizer } = await import(
-    "@/main/server"
-  );
+  const { exampleGenerationService } = await import("@/main/server");
 
   const { searchParams } = new URL(url);
   const word = searchParams.get("word");
