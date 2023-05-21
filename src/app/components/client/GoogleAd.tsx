@@ -1,9 +1,9 @@
 "use client";
 
 import classNames from "classnames";
-import { useAsync } from "react-use";
-import styles from "./GoogleAd.module.scss";
+import { useAsync, useMedia } from "react-use";
 import { useSettings } from "@/app/hooks";
+import configuration from "@/configuration.json";
 import { errorReporter } from "@/main/client";
 
 declare global {
@@ -17,7 +17,8 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element | null => {
-  const { subscribed, loading } = useSettings();
+  const { subscribed, theme, loading } = useSettings();
+  const light = useMedia("(prefers-color-scheme: light)");
   const enabled = !subscribed && !loading.subscribed;
 
   useAsync(async () => {
@@ -32,11 +33,13 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
 
   return enabled ? (
     <ins
-      className={classNames(styles.container, "adsbygoogle", className)}
-      data-ad-client="ca-pub-3202545350013263"
+      className={classNames("adsbygoogle", className)}
+      data-ad-client={configuration.adSense.client}
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
-      data-ad-slot="2728804108"
+      data-ad-slot={
+        configuration.adSense.slot[theme ?? (light ? "light" : "dark")]
+      }
       style={{ display: "block" }}
     />
   ) : null;

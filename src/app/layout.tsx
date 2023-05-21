@@ -43,7 +43,7 @@ export default ({ children }: Props): JSX.Element => (
       <Script
         crossOrigin="anonymous"
         defer
-        src={configuration.adSense.script}
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
         strategy="afterInteractive"
       />
       <GoogleAnalytics
