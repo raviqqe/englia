@@ -42,7 +42,7 @@ const firebaseAuth = FirebaseAuthenticationController.buildAuth(firebaseApp);
 
 // Infrastructure
 
-const errorReporter: ErrorReporter = new SentryErrorReporter();
+export const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 export const internalApiClient = new InternalApiClient(firebaseAuth);
 
