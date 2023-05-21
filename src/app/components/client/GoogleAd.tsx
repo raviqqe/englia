@@ -5,6 +5,7 @@ import { useAsync } from "react-use";
 import styles from "./GoogleAd.module.scss";
 import { useSettings } from "@/app/hooks";
 import { errorReporter } from "@/main/client";
+import configuration from "@/configuration.json";
 
 declare global {
   interface Window {
@@ -30,14 +31,14 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
     }
   }, [enabled]);
 
-  return enabled ? (
+  return !enabled ? null : (
     <ins
       className={classNames(styles.container, "adsbygoogle", className)}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
-      data-ad-slot="2728804108"
+      data-ad-slot={configuration.googleAdSense.slot[theme]}
       style={{ display: "block" }}
     />
-  ) : null;
+  );
 };
