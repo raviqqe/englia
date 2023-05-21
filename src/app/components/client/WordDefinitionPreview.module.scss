@@ -1,7 +1,3 @@
-@use "sass:color";
-@import "@/app/colors.module";
-@import "@/app/system.module";
-
 .container {
   display: flex;
   flex-direction: column;
@@ -15,19 +11,6 @@
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-
-  &::after {
-    content: "";
-    pointer-events: none;
-    opacity: var(--intensity);
-    box-shadow: inset 0 0 0.7rem $light-red-color;
-    transition: all 0.2s;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
 }
 
 .title {
