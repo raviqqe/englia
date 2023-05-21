@@ -23,7 +23,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
   useAsync(async () => {
     if (enabled) {
       try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        (window.adsbygoogle ??= []).push({});
       } catch (error) {
         await errorReporter.report(error);
       }
