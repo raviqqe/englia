@@ -71,7 +71,10 @@
   },
   "adSense": {
     "client": "ca-pub-3202545350013263",
-    "slot": { "light": "2728804108", "dark": "" }
+    "slot": {
+      "light": "2728804108",
+      "dark": "9481876726"
+    }
   },
   "http": {
     "cacheAge": 60,
