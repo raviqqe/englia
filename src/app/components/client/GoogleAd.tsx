@@ -3,8 +3,8 @@
 import classNames from "classnames";
 import { useAsync, useMedia } from "react-use";
 import { useSettings } from "@/app/hooks";
-import { errorReporter } from "@/main/client";
 import configuration from "@/configuration.json";
+import { errorReporter } from "@/main/client";
 
 declare global {
   interface Window {
