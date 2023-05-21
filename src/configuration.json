@@ -70,7 +70,8 @@
     "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
   },
   "adSense": {
-    "script": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3202545350013263"
+    "client": "ca-pub-3202545350013263",
+    "slot": { "light": "2728804108", "dark": "" }
   },
   "http": {
     "cacheAge": 60,
