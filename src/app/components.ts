@@ -49,6 +49,7 @@ export * from "./components/PillSwitch";
 export * from "./components/PremiumPlanDescription";
 export * from "./components/Section";
 export * from "./components/SectionTitle";
+export * from "./components/SignInDescription";
 export * from "./components/SignInRequiredMessage";
 export * from "./components/TextInput";
 export * from "./components/ThreeDotMenu";

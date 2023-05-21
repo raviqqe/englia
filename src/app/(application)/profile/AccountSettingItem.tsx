@@ -9,6 +9,7 @@ import {
   GoogleSignInButton,
   LoadingPlaceholder,
   MicrosoftSignInButton,
+  SignInDescription,
 } from "@/app/components";
 import { useSettings } from "@/app/hooks";
 
@@ -17,12 +18,7 @@ export const AccountSettingItem = (): JSX.Element => {
 
   return (
     <SettingItem
-      description={
-        <>
-          Sign in to synchronize application data, such as search history and
-          word lists, among multiple devices and web apps.
-        </>
-      }
+      description={<SignInDescription />}
       status={
         !loading.signedIn && (
           <BooleanStatus
