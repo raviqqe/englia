@@ -1,7 +1,7 @@
-export const SignInDescription = () => (
+export const SignInDescription = (): JSX.Element => (
   <>
-    Account sign-in enables device sync, word lists, flashcards, and even more!
-    If you subscribe to a premium plan later, it will be associated with your
-    account.
+    Sign in for full AI-powered features, word lists, flashcards, device sync,
+    and even more! If you subscribe to a premium plan later, the plan will be
+    associated with the signed-in account.
   </>
 );
