@@ -33,7 +33,7 @@ const ExampleList = ({
   <div className={styles.section}>
     <h2 className={styles.title}>Examples</h2>
     <div className={styles.output}>
-      {text ? (
+      {list ? (
         <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
       ) : (
         <AiLoading />
