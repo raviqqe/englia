@@ -1,6 +1,6 @@
 "use client";
 
-import { cache, use, useEffect, useMemo, useState } from "react";
+import { Suspense, cache, use, useEffect, useMemo, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import {
   AiExampleList,
@@ -30,16 +30,7 @@ const ExampleList = ({
   list: string;
   word: string;
 }): JSX.Element => (
-  <div className={styles.section}>
-    <h2 className={styles.title}>Examples</h2>
-    <div className={styles.output}>
-      {list ? (
-        <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
-      ) : (
-        <AiLoading />
-      )}
-    </div>
-  </div>
+  <AiExampleList list={list} words={[word, ...use(listVariants(word))]} />
 );
 
 export const ExampleGeneration = (): JSX.Element => {
@@ -105,7 +96,20 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {(iterable || fake) && <ExampleList list={text} word={word} />}
+      {(iterable || fake) && (
+        <div className={styles.section}>
+          <h2 className={styles.title}>Examples</h2>
+          <div className={styles.output}>
+            {text ? (
+              <Suspense fallback={<AiLoading />}>
+                <ExampleList list={text} word={word} />
+              </Suspense>
+            ) : (
+              <AiLoading />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   ) : (
     <SignInRequiredMessage feature="Examples" />
