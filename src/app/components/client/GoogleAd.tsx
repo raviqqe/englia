@@ -2,7 +2,6 @@
 
 import classNames from "classnames";
 import { useAsync } from "react-use";
-import styles from "./GoogleAd.module.scss";
 import { useSettings } from "@/app/hooks";
 import { errorReporter } from "@/main/client";
 import configuration from "@/configuration.json";
@@ -33,7 +32,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
 
   return enabled ? (
     <ins
-      className={classNames(styles.container, "adsbygoogle", className)}
+      className={classNames("adsbygoogle", className)}
       data-ad-client={configuration.adSense.client}
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
