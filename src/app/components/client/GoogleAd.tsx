@@ -29,16 +29,16 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
         await errorReporter.report(error);
       }
     }
-  }, [enabled]);
+  }, [enabled, theme]);
 
-  return !enabled ? null : (
+  return enabled ? (
     <ins
       className={classNames(styles.container, "adsbygoogle", className)}
       data-ad-client="ca-pub-3202545350013263"
       data-ad-format="fluid"
       data-ad-layout-key="-gw-3+1f-3d+2z"
-      data-ad-slot={configuration.googleAdSense.slot[theme]}
+      data-ad-slot={configuration.adSense.slot[theme ?? "light"]}
       style={{ display: "block" }}
     />
-  );
+  ) : null;
 };
