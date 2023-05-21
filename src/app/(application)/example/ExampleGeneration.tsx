@@ -9,12 +9,10 @@ import {
   Field,
   Form,
   Label,
-  Loading,
-  SignInRequiredMessage,
   TextInput,
 } from "@/app/components";
 import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
+import { useAutomaticAsyncIterable, useFake } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
 import { internalApiClient } from "@/main/client";
@@ -42,7 +40,6 @@ const ExampleList = ({
 
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
-  const { signedIn, loading } = useSettings();
   const [rawWord, setWord] = useState("");
   const word = useMemo(() => normalizeText(rawWord), [rawWord]);
   const [context, setContext] = useState("");
@@ -59,9 +56,7 @@ export const ExampleGeneration = (): JSX.Element => {
     }
   }, [fake]);
 
-  return loading.signedIn ? (
-    <Loading />
-  ) : signedIn || fake ? (
+  return (
     <div className={styles.container}>
       <Form
         buttons={
@@ -114,7 +109,5 @@ export const ExampleGeneration = (): JSX.Element => {
         </div>
       )}
     </div>
-  ) : (
-    <SignInRequiredMessage feature="Examples" />
   );
 };

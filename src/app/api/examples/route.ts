@@ -7,8 +7,6 @@ export const GET = async ({ headers, url }: Request): Promise<Response> => {
     "@/main/server"
   );
 
-  await httpRequestAuthorizer.authorize(headers.get("authorization"));
-
   const { searchParams } = new URL(url);
   const word = searchParams.get("word");
   const definition = searchParams.get("definition");
