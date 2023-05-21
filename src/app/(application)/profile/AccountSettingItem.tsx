@@ -18,7 +18,7 @@ export const AccountSettingItem = (): JSX.Element => {
 
   return (
     <SettingItem
-      description={<SignInDescription[] />}
+      description={<SignInDescription />}
       status={
         !loading.signedIn && (
           <BooleanStatus
