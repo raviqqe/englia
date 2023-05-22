@@ -10,9 +10,9 @@ export const GET = queryStream(
   z.object({}),
   async function* (
     {
-      word,
-      definition,
       context,
+      definition,
+      word,
     }: {
       context?: string;
       definition?: string;
