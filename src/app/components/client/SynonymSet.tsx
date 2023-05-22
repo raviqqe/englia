@@ -16,7 +16,7 @@ interface Props {
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(
-    () => queryStream<typeof synonymsApi.GET>("", word),
+    () => queryStream<typeof synonymsApi.GET>("/api/synonyms", word),
     [word]
   );
   const { done, value } = useAutomaticAsyncIterable(iterable);
