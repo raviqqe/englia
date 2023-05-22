@@ -1,6 +1,7 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain";
+import { queryRouteHeaders } from "@/app/utilities";
 
 export const GET = queryStream(
   z.string(),
@@ -16,5 +17,9 @@ export const GET = queryStream(
     }
 
     yield* synonymLister.list(word);
+  },
+  {
+    path: "/api/synonyms",
+    headers: queryRouteHeaders,
   }
 );

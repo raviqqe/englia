@@ -1,3 +1,4 @@
+import { queryRouteHeaders } from "@/app/utilities";
 import { queryStream } from "onerpc";
 import { z } from "zod";
 
@@ -35,5 +36,9 @@ export const GET = queryStream(
       context: context ?? "",
       definition: definition ?? "",
     });
+  },
+  {
+    path: "/api/examples",
+    headers: queryRouteHeaders,
   }
 );
