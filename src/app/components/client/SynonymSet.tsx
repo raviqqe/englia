@@ -7,14 +7,18 @@ import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 import { WordDefinitionPreview } from "./WordDefinitionPreview";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { normalizeSynonymSimilarities } from "@/domain";
-import { internalApiClient } from "@/main/client";
+import { queryStream } from "onerpc/client";
+import type * as synonymsApi from "@/app/api/synonyms/route";
 
 interface Props {
   word: string;
 }
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
-  const iterable = useMemo(() => internalApiClient.listSynonyms(word), [word]);
+  const iterable = useMemo(
+    () => queryStream<typeof synonymsApi.GET>("", word),
+    [word]
+  );
   const { done, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeSynonymSimilarities(value),
