@@ -1,5 +1,5 @@
 import { Synonym, normalizeText } from "@/domain";
-import {} from "onerpc/server.js";
+import {} from "onerpc/main.js";
 import { query } from "onerpc/client.js";
 import { z } from "zod";
 
