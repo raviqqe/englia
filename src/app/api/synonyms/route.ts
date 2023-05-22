@@ -1,4 +1,4 @@
-import { queryStream } from "onerpc/main.js";
+import { queryStream } from "onerpc";
 import { z } from "zod";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain";
 

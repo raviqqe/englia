@@ -1,6 +1,6 @@
 "use client";
 
-import { queryStream } from "onerpc/client";
+import { queryStream } from "onerpc/client.js";
 import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
