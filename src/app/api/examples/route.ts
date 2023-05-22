@@ -1,32 +1,39 @@
-import { toByteStream, toStream } from "@raviqqe/hidash/stream.js";
-import { queryRouteHeaders } from "@/app/utilities";
+import { queryStream } from "onerpc";
+import { z } from "zod";
 
-export const GET = async ({ headers, url }: Request): Promise<Response> => {
-  // TODO Make this a static import.
-  const { exampleGenerationService, httpRequestAuthorizer } = await import(
-    "@/main/server"
-  );
+export const GET = queryStream(
+  z.object({
+    context: z.optional(z.string()),
+    definition: z.optional(z.string()),
+    word: z.string(),
+  }),
+  z.object({}),
+  async function* (
+    {
+      word,
+      definition,
+      context,
+    }: {
+      context?: string;
+      definition?: string;
+      word: string;
+    },
+    { headers }: Request
+  ): AsyncIterable<string> {
+    // TODO Make this a static import.
+    const { exampleGenerationService, httpRequestAuthorizer } = await import(
+      "@/main/server"
+    );
 
-  await httpRequestAuthorizer.authorize(headers.get("authorization"));
+    await httpRequestAuthorizer.authorize(headers.get("authorization"));
 
-  const { searchParams } = new URL(url);
-  const word = searchParams.get("word");
-  const definition = searchParams.get("definition");
-  const context = searchParams.get("context");
+    if (!word) {
+      throw new Error("Word not defined");
+    }
 
-  if (!word) {
-    throw new Error("Word not defined");
+    yield* exampleGenerationService.generate(word, {
+      context: context ?? "",
+      definition: definition ?? "",
+    });
   }
-
-  return new Response(
-    toByteStream(
-      toStream(
-        exampleGenerationService.generate(word, {
-          context: context ?? "",
-          definition: definition ?? "",
-        })
-      )
-    ),
-    { headers: queryRouteHeaders }
-  );
-};
+);
