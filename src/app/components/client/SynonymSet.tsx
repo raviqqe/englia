@@ -1,14 +1,14 @@
 "use client";
 
+import { queryStream } from "onerpc/client";
 import { useMemo } from "react";
 import { Loading } from "../Loading";
 import { Message } from "../Message";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
 import { WordDefinitionPreview } from "./WordDefinitionPreview";
+import type * as synonymsApi from "@/app/api/synonyms/route";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { normalizeSynonymSimilarities } from "@/domain";
-import { queryStream } from "onerpc/client";
-import type * as synonymsApi from "@/app/api/synonyms/route";
 
 interface Props {
   word: string;
