@@ -1,11 +1,10 @@
-import { Synonym, normalizeText } from "@/domain";
-import {} from "onerpc/main.js";
-import { query } from "onerpc/client.js";
+import { Synonym, normalizeText, validateSynonym } from "@/domain";
+import { queryStream } from "onerpc/main.js";
 import { z } from "zod";
 
-export const GET = query(
+export const GET = queryStream(
   z.string(),
-  z.string(),
+  validateSynonym,
   async function* (word: string): AsyncIterable<Synonym> {
     // TODO Make this a static import.
     const { synonymLister } = await import("@/main/server");
