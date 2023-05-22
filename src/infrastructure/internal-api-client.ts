@@ -1,14 +1,15 @@
-import { toStringStream, toIterable } from "@raviqqe/hidash/stream.js";
 import {
   type CreateTRPCProxyClient,
   createTRPCProxyClient,
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
-import ky from "ky";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
-import { type SimpleWordDefinition } from "@/domain";
+import { Synonym, type SimpleWordDefinition } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
+import type * as synonymsApi from "@/app/api/synonyms/route";
+import type * as examplesApi from "@/app/api/examples/route";
+import { queryStream } from "onerpc/client.js";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;
@@ -54,20 +55,19 @@ export class InternalApiClient {
     return this.trpcClient.updateSubscriptionStatus.mutate();
   }
 
+  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
+    yield* queryStream<typeof synonymsApi.GET>("/api/synonyms", word);
+  }
+
   public async *generateExamples(
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    const response = await ky.get("/api/examples", {
-      headers: await this.getHeaders(),
-      searchParams: { ...options, word },
-    });
-
-    if (!response.body) {
-      throw new Error("Body is not defined");
-    }
-
-    yield* toIterable(toStringStream(response.body));
+    yield* queryStream<typeof examplesApi.GET>(
+      "/api/synonyms",
+      { word, ...options },
+      { headers: await this.getHeaders() }
+    );
   }
 
   private async getHeaders(): Promise<Record<string, string>> {

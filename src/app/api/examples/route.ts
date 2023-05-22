@@ -8,7 +8,7 @@ export const GET = queryStream(
     definition: z.optional(z.string()),
     word: z.string(),
   }),
-  z.object({}),
+  z.string(),
   async function* (
     {
       context,
