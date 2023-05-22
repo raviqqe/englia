@@ -64,7 +64,7 @@ export class InternalApiClient {
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
     yield* queryStream<typeof examplesApi.GET>(
-      "/api/synonyms",
+      "/api/examples",
       { word, ...options },
       { headers: await this.getHeaders() }
     );
