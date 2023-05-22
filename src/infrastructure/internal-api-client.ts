@@ -4,12 +4,12 @@ import {
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
-import type { Router } from "@/app/api/trpc/[trpc]/router";
-import { Synonym, type SimpleWordDefinition } from "@/domain";
-import { type ExampleGenerationOptions } from "@/infrastructure";
-import type * as synonymsApi from "@/app/api/synonyms/route";
-import type * as examplesApi from "@/app/api/examples/route";
 import { queryStream } from "onerpc/client.js";
+import type * as examplesApi from "@/app/api/examples/route";
+import type * as synonymsApi from "@/app/api/synonyms/route";
+import type { Router } from "@/app/api/trpc/[trpc]/router";
+import { type Synonym, type SimpleWordDefinition } from "@/domain";
+import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
   private readonly trpcClient: CreateTRPCProxyClient<Router>;

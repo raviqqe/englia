@@ -1,6 +1,6 @@
-import { queryRouteHeaders } from "@/app/utilities";
 import { queryStream } from "onerpc";
 import { z } from "zod";
+import { queryRouteHeaders } from "@/app/utilities";
 
 export const GET = queryStream(
   z.object({
@@ -38,7 +38,7 @@ export const GET = queryStream(
     });
   },
   {
-    path: "/api/examples",
     headers: queryRouteHeaders,
+    path: "/api/examples",
   }
 );
