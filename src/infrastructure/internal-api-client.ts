@@ -1,35 +1,19 @@
-import {
-  type CreateTRPCProxyClient,
-  createTRPCProxyClient,
-  httpBatchLink,
-} from "@trpc/client";
 import { type Auth } from "firebase/auth";
 import { query, queryStream, mutate } from "onerpc/client.js";
 import type * as exampleApi from "@/app/api/examples/route";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route";
 import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route";
+import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/updates/route";
 import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route";
 import type * as simpleDefinitionApi from "@/app/api/simple-definitions/route";
 import type * as suggestionApi from "@/app/api/suggestions/route";
 import type * as synonymApi from "@/app/api/synonyms/route";
-import type { Router } from "@/app/api/trpc/[trpc]/router";
 import type * as variantsApi from "@/app/api/variants/route";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
-  private readonly trpcClient: CreateTRPCProxyClient<Router>;
-
-  constructor(private readonly auth: Auth) {
-    this.trpcClient = createTRPCProxyClient<Router>({
-      links: [
-        httpBatchLink({
-          headers: () => this.getHeaders(),
-          url: "/api/trpc",
-        }),
-      ],
-    });
-  }
+  constructor(private readonly auth: Auth) {}
 
   public async findSimpleWordDefinition(
     word: string
@@ -77,7 +61,11 @@ export class InternalApiClient {
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
-    return this.trpcClient.updateSubscriptionStatus.mutate();
+    return mutate<typeof subscriptionUpdateApi.POST>(
+      "/api/payments/subscriptions/updates",
+      undefined,
+      { headers: await this.getHeaders() }
+    );
   }
 
   public async *listSynonyms(word: string): AsyncIterable<Synonym> {
