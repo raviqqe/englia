@@ -1,3 +1,3 @@
-import { KyTextHttpClient, TextHttpClient } from "@/infrastructure";
+import { KyTextHttpClient, type TextHttpClient } from "@/infrastructure";
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
