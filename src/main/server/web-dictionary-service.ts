@@ -1,0 +1,5 @@
+import { DictionaryService } from "@/infrastructure";
+import { WebDictionaryService } from "@/infrastructure/web-dictionary-service";
+
+export const dictionaryService: DictionaryService =
+  new WebDictionaryService();
