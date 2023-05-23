@@ -5,6 +5,7 @@ import {
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
 import { query, queryStream } from "onerpc/client.js";
+import type * as variantsApi from "@/app/api/variants/route";
 import type * as examplesApi from "@/app/api/examples/route";
 import type * as synonymsApi from "@/app/api/synonyms/route";
 import type * as suggestionsApi from "@/app/api/suggestions/route";
@@ -45,7 +46,7 @@ export class InternalApiClient {
   }
 
   public async listWordVariants(word: string): Promise<string[]> {
-    return this.trpcClient.listWordVariants.query(word);
+    return query<typeof variantsApi.GET>("/api/variants", word);
   }
 
   public async verifySubscription(token: string): Promise<boolean> {
