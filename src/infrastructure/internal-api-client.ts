@@ -6,6 +6,7 @@ import {
 import { type Auth } from "firebase/auth";
 import { query, queryStream, mutate } from "onerpc/client.js";
 import type * as exampleApi from "@/app/api/examples/route";
+import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route";
 import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments";
 import type * as simpleDefinitionApi from "@/app/api/simple-definitions/route";
 import type * as suggestionApi from "@/app/api/suggestions/route";
@@ -39,7 +40,13 @@ export class InternalApiClient {
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
-    return this.trpcClient.isPurchaseTokenUsed.query({ token });
+    return (
+      await query<typeof purchaseTokenApi.GET>(
+        "/api/payments/purchase-tokens",
+        token,
+        { headers: await this.getHeaders() }
+      )
+    ).used;
   }
 
   public async suggestWords(word: string): Promise<string[]> {
@@ -57,7 +64,8 @@ export class InternalApiClient {
   public async acknowledgeSubscription(token: string): Promise<void> {
     return mutate<typeof subscriptionAcknowledgmentApi.POST>(
       "/api/payments/subscriptions/acknowledgments",
-      token
+      token,
+      { headers: await this.getHeaders() }
     );
   }
 

@@ -1,10 +1,8 @@
-import { isPurchaseTokenUsed } from "./is-purchase-token-used";
 import { t } from "./trpc";
 import { updateSubscriptionStatus } from "./update-subscription-status";
 import { verifySubscription } from "./verify-subscription";
 
 export const router = t.router({
-  isPurchaseTokenUsed,
   updateSubscriptionStatus,
   verifySubscription,
 });
