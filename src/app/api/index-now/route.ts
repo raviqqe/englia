@@ -5,6 +5,8 @@ import configuration from "@/configuration.json";
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
+export const runtime = "edge";
+
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
