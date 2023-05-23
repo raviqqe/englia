@@ -12,5 +12,5 @@ export const POST = mutate(
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
     await googlePlayPurchaseManager.acknowledgeSubscription(token);
   },
-  { path: "/api/payment/subscription/acknowledgement" }
+  { path: "/api/payments/subscriptions/acknowledgments" }
 );
