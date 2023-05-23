@@ -1,6 +1,7 @@
 import { got } from "got";
 import { headers } from "next/headers";
 import configuration from "@/configuration.json";
+import { frequentWordFetcher } from "@/main/server/frequent-word-fetcher";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -10,9 +11,6 @@ export const runtime = "edge";
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
-
-  // TODO Make this a static import.
-  const { frequentWordFetcher } = await import("@/main/server");
 
   const words = await frequentWordFetcher.fetch();
 
