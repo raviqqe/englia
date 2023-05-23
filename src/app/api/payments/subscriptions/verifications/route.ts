@@ -1,18 +1,20 @@
 import { z } from "zod";
-import { authorizationMiddleware, loggingMiddleware } from "./middleware";
-import { t } from "./trpc";
 import {
   googlePlayPurchaseManager,
+  httpRequestAuthorizer,
   subscriptionRepository,
   userRepository,
 } from "@/main/server";
+import { mutate } from "onerpc";
 
-export const verifySubscription = t.procedure
-  .use(loggingMiddleware)
-  .use(authorizationMiddleware)
-  .input(z.object({ token: z.string() }))
-  .output(z.boolean())
-  .mutation(async ({ ctx: { userId }, input: { token } }) => {
+export const POST = mutate(
+  z.string(),
+  z.boolean(),
+  async (token, { headers }) => {
+    const userId = await httpRequestAuthorizer.authorize(
+      headers.get("authorization")
+    );
+
     const subscription = await subscriptionRepository.findByToken(token);
 
     if (subscription && !subscription.cancelled) {
@@ -30,4 +32,6 @@ export const verifySubscription = t.procedure
     }
 
     return verified;
-  });
+  },
+  { path: "/api/payments/subscriptions/verifications" }
+);

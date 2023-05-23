@@ -7,7 +7,8 @@ import { type Auth } from "firebase/auth";
 import { query, queryStream, mutate } from "onerpc/client.js";
 import type * as exampleApi from "@/app/api/examples/route";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route";
-import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments";
+import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route";
+import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route";
 import type * as simpleDefinitionApi from "@/app/api/simple-definitions/route";
 import type * as suggestionApi from "@/app/api/suggestions/route";
 import type * as synonymApi from "@/app/api/synonyms/route";
@@ -58,7 +59,13 @@ export class InternalApiClient {
   }
 
   public async verifySubscription(token: string): Promise<boolean> {
-    return this.trpcClient.verifySubscription.mutate({ token });
+    return mutate<typeof subscriptionVerificationApi.POST>(
+      "/api/payments/subscriptions/verifications",
+      token,
+      {
+        headers: await this.getHeaders(),
+      }
+    );
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
