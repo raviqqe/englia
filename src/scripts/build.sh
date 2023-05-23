@@ -6,6 +6,10 @@ npm run build:svg
 npm run build:words
 npm run build:suggestion-index
 
-yq -iP -o json 'del(.exports["./lite"].node)' node_modules/@firebase/firestore/package.json
+mkdir -p tmp
+
+firestore_package_file=node_modules/@firebase/firestore/package.json
+npx jq 'del(.exports["./lite"].node)' $firestore_package_file >tmp/package.json
+mv tmp/package.json $firestore_package_file
 
 npx next build "$@"
