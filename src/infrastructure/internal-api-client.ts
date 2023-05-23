@@ -46,9 +46,7 @@ export class InternalApiClient {
     return mutate<typeof subscriptionVerificationApi.POST>(
       "/api/payments/subscriptions/verifications",
       token,
-      {
-        headers: await this.getHeaders(),
-      }
+      { headers: await this.getHeaders() }
     );
   }
 
