@@ -83,6 +83,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     }
     return subscriptionChecker.check();
   }, []);
+  console.log("SUBSCRIPTION STATE", subscriptionState);
 
   const reload = () => {
     for (const state of [
