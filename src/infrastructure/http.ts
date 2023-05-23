@@ -1,5 +1,5 @@
 export * from "./http/cached-json-http-client";
-export * from "./http/got-json-http-client";
+export * from "./http/ky-json-http-client";
 export * from "./http/ky-text-http-client";
 export * from "./http/http-error";
 export * from "./http/json-http-client";
