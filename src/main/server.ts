@@ -16,8 +16,6 @@ import {
   type JsonHttpClient,
   type DictionaryService,
   type ErrorReporter,
-  GotTextHttpClient,
-  type TextHttpClient,
   type ThesaurusService,
 } from "@/infrastructure";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service";
@@ -34,7 +32,6 @@ import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cac
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service";
-import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
@@ -77,7 +74,6 @@ const firebaseApp = new FirebaseAdminInitializer(
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
-const textHttpClient: TextHttpClient = new GotTextHttpClient();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
@@ -97,8 +93,6 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   jsonHttpClient,
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
-
-export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
 const infrastructureWordSuggester = new FuseWordSuggester(words, index);
 
