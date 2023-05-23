@@ -1,6 +1,8 @@
 import { type AuthenticationController } from "@/infrastructure";
 import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
 
+/* eslint-disable no-console */
+
 export class SubscriptionChecker {
   constructor(
     private readonly authenticationController: AuthenticationController,
@@ -18,3 +20,5 @@ export class SubscriptionChecker {
     );
   }
 }
+
+/* eslint-enable */

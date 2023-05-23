@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable */
+/* eslint-disable no-console */
 
 import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
@@ -100,7 +100,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     if (focused) {
       reload();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused]);
 
   const [theme, setTheme] = useTheme();
@@ -126,3 +125,5 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     </Context.Provider>
   );
 };
+
+/* eslint-enable */
