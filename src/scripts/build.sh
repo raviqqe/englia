@@ -15,4 +15,6 @@ npm run build:svg
 npm run build:words
 npm run build:suggestion-index
 
+modify_firestore
+
 npx next build "$@"
