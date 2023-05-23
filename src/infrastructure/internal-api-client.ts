@@ -4,9 +4,10 @@ import {
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
-import { queryStream } from "onerpc/client.js";
+import { query, queryStream } from "onerpc/client.js";
 import type * as examplesApi from "@/app/api/examples/route";
 import type * as synonymsApi from "@/app/api/synonyms/route";
+import type * as simpleDefinitionsApi from "@/app/api/simple-definitions/route";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
@@ -28,7 +29,10 @@ export class InternalApiClient {
   public async findSimpleWordDefinition(
     word: string
   ): Promise<SimpleWordDefinition> {
-    return this.trpcClient.findSimpleWordDefinition.query(word);
+    return query<typeof simpleDefinitionsApi.GET>(
+      "/api/simple-definitions",
+      word
+    );
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
