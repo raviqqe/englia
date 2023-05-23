@@ -6,7 +6,8 @@ import { queryRouteHeaders } from "@/app/utilities";
 
 export const GET = query(
   z.string(),
-  z.object({}),
+  // TODO
+  (data) => data as WordDefinition,
   async (word): Promise<WordDefinition | null> =>
     dictionaryService.search(word),
   {
