@@ -1,16 +1,16 @@
-import { got } from "got";
+import ky from "ky";
 import { headers } from "next/headers";
 import configuration from "@/configuration.json";
+import { frequentWordFetcher } from "@/main/server/frequent-word-fetcher";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
+export const runtime = "edge";
+
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
-
-  // TODO Make this a static import.
-  const { frequentWordFetcher } = await import("@/main/server");
 
   const words = await frequentWordFetcher.fetch();
 
@@ -36,7 +36,7 @@ export const GET = async (): Promise<Response> => {
   };
 
   await Promise.all(
-    domains.map((domain) => got.post(`https://${domain}/indexnow`, options))
+    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options))
   );
 
   return new Response(null, { status: 204 });
