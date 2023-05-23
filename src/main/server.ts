@@ -12,7 +12,7 @@ import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
 import {
   CachedJsonHttpClient,
-  GotJsonHttpClient,
+  KyJsonHttpClient,
   type JsonHttpClient,
   type DictionaryService,
   type ErrorReporter,
@@ -73,7 +73,7 @@ const firebaseApp = new FirebaseAdminInitializer(
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
-const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
+const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
