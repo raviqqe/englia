@@ -4,12 +4,12 @@ import {
   httpBatchLink,
 } from "@trpc/client";
 import { type Auth } from "firebase/auth";
-import { query, queryStream } from "onerpc/client.js";
-import type * as examplesApi from "@/app/api/examples/route";
-import type * as subscriptionAcknowledgementApi from "@/app/api/payments/subscriptions/acknowledgements";
-import type * as simpleDefinitionsApi from "@/app/api/simple-definitions/route";
-import type * as suggestionsApi from "@/app/api/suggestions/route";
-import type * as synonymsApi from "@/app/api/synonyms/route";
+import { query, queryStream, mutate } from "onerpc/client.js";
+import type * as exampleApi from "@/app/api/examples/route";
+import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments";
+import type * as simpleDefinitionApi from "@/app/api/simple-definitions/route";
+import type * as suggestionApi from "@/app/api/suggestions/route";
+import type * as synonymApi from "@/app/api/synonyms/route";
 import type { Router } from "@/app/api/trpc/[trpc]/router";
 import type * as variantsApi from "@/app/api/variants/route";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
@@ -32,7 +32,7 @@ export class InternalApiClient {
   public async findSimpleWordDefinition(
     word: string
   ): Promise<SimpleWordDefinition> {
-    return query<typeof simpleDefinitionsApi.GET>(
+    return query<typeof simpleDefinitionApi.GET>(
       "/api/simple-definitions",
       word
     );
@@ -43,7 +43,7 @@ export class InternalApiClient {
   }
 
   public async suggestWords(word: string): Promise<string[]> {
-    return query<typeof suggestionsApi.GET>("/api/suggestions", word);
+    return query<typeof suggestionApi.GET>("/api/suggestions", word);
   }
 
   public async listWordVariants(word: string): Promise<string[]> {
@@ -55,7 +55,10 @@ export class InternalApiClient {
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
-    return mutate<typeof acknowledgementApi.POST>({ token });
+    return mutate<typeof subscriptionAcknowledgmentApi.POST>(
+      "/api/payments/subscriptions/acknowledgments",
+      token
+    );
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
@@ -63,14 +66,14 @@ export class InternalApiClient {
   }
 
   public async *listSynonyms(word: string): AsyncIterable<Synonym> {
-    yield* queryStream<typeof synonymsApi.GET>("/api/synonyms", word);
+    yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
   }
 
   public async *generateExamples(
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    yield* queryStream<typeof examplesApi.GET>(
+    yield* queryStream<typeof exampleApi.GET>(
       "/api/examples",
       { word, ...options },
       { headers: await this.getHeaders() }
