@@ -1,9 +1,9 @@
+import { mutate } from "onerpc";
 import { z } from "zod";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
 } from "@/main/server";
-import { mutate } from "onerpc";
 
 export const POST = mutate(
   z.string(),
