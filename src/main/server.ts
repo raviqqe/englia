@@ -1,4 +1,5 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
+import { textHttpClient } from "./server/text-http-client";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordFinder } from "@/application/similar-word-finder";
@@ -12,7 +13,7 @@ import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
 import {
   CachedJsonHttpClient,
-  GotJsonHttpClient,
+  KyJsonHttpClient,
   type JsonHttpClient,
   type DictionaryService,
   type ErrorReporter,
@@ -73,7 +74,7 @@ const firebaseApp = new FirebaseAdminInitializer(
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
-const jsonHttpClient: JsonHttpClient = new GotJsonHttpClient();
+const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
@@ -149,7 +150,7 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
 );
 
 export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
-  new WiktionaryWordsOfTheDayService(),
+  new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
   ),

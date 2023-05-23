@@ -5,7 +5,7 @@ import { type TextHttpClient } from "./text-http-client";
 export class KyTextHttpClient implements TextHttpClient {
   public async get(url: string): Promise<string> {
     try {
-      return (await ky.get(url)).text();
+      return await (await ky.get(url)).text();
     } catch (error) {
       if (error instanceof HTTPError) {
         throw new HttpError(error, error.response.status);

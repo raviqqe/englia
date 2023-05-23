@@ -1,13 +1,13 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { GotJsonHttpClient } from "@/infrastructure";
+import { KyJsonHttpClient } from "@/infrastructure";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 
 const fixtureDirectory = "test";
 const [word] = z.tuple([z.string().min(1)]).parse(process.argv.slice(2));
 
-const page = await new WiktionaryPageFetcher(new GotJsonHttpClient()).fetch(
+const page = await new WiktionaryPageFetcher(new KyJsonHttpClient()).fetch(
   word
 );
 
