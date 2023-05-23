@@ -1,5 +1,7 @@
 "use client";
 
+// eslint-disable
+
 import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import useWindowFocus from "use-window-focus";
@@ -62,11 +64,23 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   );
   const subscriptionState = useAsyncRetry(async () => {
     const signedIn = await authenticationController.isSignedIn();
+    console.log({ signedIn });
 
     if (signedIn) {
-      await internalApiClient.updateSubscriptionStatus();
+      console.log("UPDATE START");
+      try {
+        await internalApiClient.updateSubscriptionStatus();
+      } catch (error) {
+        console.error("UPDATE ERROR", error);
+      }
+      console.log("UPDATE END");
     }
 
+    try {
+      console.log({ subscribed: await subscriptionChecker.check() });
+    } catch (error) {
+      console.error("CHECK ERROR", error);
+    }
     return subscriptionChecker.check();
   }, []);
 
