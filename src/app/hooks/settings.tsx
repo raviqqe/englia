@@ -1,6 +1,6 @@
 "use client";
 
-// eslint-disable
+/* eslint-disable */
 
 import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
