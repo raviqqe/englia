@@ -1,7 +1,7 @@
-import { z } from "zod";
-import { wordVariantLister } from "@/main/server";
 import { query } from "onerpc";
+import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities";
+import { wordVariantLister } from "@/main/server";
 
 export const GET = query(
   z.string(),

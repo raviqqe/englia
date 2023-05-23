@@ -1,7 +1,7 @@
-import { z } from "zod";
-import { wordSuggester } from "@/main/server";
 import { query } from "onerpc";
+import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities";
+import { wordSuggester } from "@/main/server";
 
 export const GET = query(
   z.string(),
