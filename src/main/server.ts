@@ -49,6 +49,7 @@ import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+import { textHttpClient } from "./server/text-http-client";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -149,7 +150,7 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
 );
 
 export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
-  new WiktionaryWordsOfTheDayService(),
+  new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
   ),
