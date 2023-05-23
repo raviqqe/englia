@@ -5,7 +5,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { dictionaryService } from "@/main/server";
+import { dictionaryService } from "@/main/server/web-dictionary-service";
 
 export interface Props {
   params: {
@@ -26,5 +26,7 @@ export const generateMetadata = async ({
     title: createTitle(word + " - Definition & Meaning"),
   };
 };
+
+export const runtime = "edge";
 
 export default (): null => null;
