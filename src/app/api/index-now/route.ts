@@ -1,4 +1,4 @@
-import { got } from "got";
+import ky from "ky";
 import { headers } from "next/headers";
 import configuration from "@/configuration.json";
 import { frequentWordFetcher } from "@/main/server/frequent-word-fetcher";
@@ -36,7 +36,7 @@ export const GET = async (): Promise<Response> => {
   };
 
   await Promise.all(
-    domains.map((domain) => got.post(`https://${domain}/indexnow`, options))
+    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options))
   );
 
   return new Response(null, { status: 204 });
