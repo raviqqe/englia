@@ -6,7 +6,7 @@ import { queryRouteHeaders } from "@/app/utilities";
 export const GET = query(
   z.string(),
   z.array(z.string()),
-  (word: string) => wordVariantLister.list(word),
+  (word) => wordVariantLister.list(word),
   {
     headers: queryRouteHeaders,
     path: "/api/variants",
