@@ -1,7 +1,7 @@
 import { query } from "onerpc/client.js";
-import { DictionaryService } from "./dictionary-service";
+import { type DictionaryService } from "./dictionary-service";
 import { type GET } from "@/app/api/definitions/route";
-import { WordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain";
 
 export class WebDictionaryService implements DictionaryService {
   public search(word: string): Promise<WordDefinition | null> {
