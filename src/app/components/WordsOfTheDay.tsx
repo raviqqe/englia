@@ -1,6 +1,6 @@
 import { WordPillLink } from "./WordPillLink";
 import { WordPillSet } from "./WordPillSet";
-import { wordsOfTheDayFinder } from "@/main/server";
+import { wordsOfTheDayLister } from "@/main/server";
 
 const limit = 10;
 
@@ -14,7 +14,7 @@ export const WordsOfTheDay = async ({
   prefetch,
 }: Props): Promise<JSX.Element> => (
   <WordPillSet className={className}>
-    {(await wordsOfTheDayFinder.find())
+    {(await wordsOfTheDayLister.find())
       .reverse()
       .slice(0, limit)
       .map((word) => (

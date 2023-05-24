@@ -2,13 +2,13 @@ import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient } from "./server/text-http-client";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
-import { SimilarWordFinder } from "@/application/similar-word-finder";
+import { SimilarWordLister } from "@/application/similar-word-lister";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { SynonymLister } from "@/application/synonym-lister";
 import { WordExistenceChecker } from "@/application/word-existence-checker";
 import { WordSuggester } from "@/application/word-suggester";
 import { WordVariantLister } from "@/application/word-variant-lister";
-import { WordsOfTheDayFinder } from "@/application/words-of-the-day-finder";
+import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
 import {
@@ -149,7 +149,7 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
   dictionaryService
 );
 
-export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
+export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
@@ -157,7 +157,7 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
   errorReporter
 );
 
-export const similarWordFinder = new SimilarWordFinder(
+export const similarWordLister = new SimilarWordLister(
   infrastructureWordSuggester,
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(

@@ -1,10 +1,10 @@
 import { it, expect, beforeEach } from "vitest";
-import { SimilarWordFinder } from "./similar-word-finder";
+import { SimilarWordLister } from "./similar-word-lister";
 import { MemoryCache } from "@/infrastructure/memory-cache";
 import { wordSuggester } from "@/infrastructure/test";
 
 const cache = new MemoryCache<string[]>();
-const finder = new SimilarWordFinder(wordSuggester, cache, 2);
+const finder = new SimilarWordLister(wordSuggester, cache, 2);
 
 beforeEach(async () => {
   await cache.clear();
