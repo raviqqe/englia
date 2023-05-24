@@ -150,6 +150,20 @@ const nextConfiguration = {
       ...configuration.experiments,
       topLevelAwait: true,
     },
+    optimization: {
+      ...configuration.optimization,
+      minimize: true,
+      minimizer: [
+        new TerserPlugin({
+          extractComments: true,
+          parallel: true,
+          terserOptions: {
+            module: true,
+            toplevel: true,
+          },
+        }),
+      ],
+    },
   }),
 };
 
