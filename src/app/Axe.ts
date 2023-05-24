@@ -7,7 +7,7 @@ import { ci, productionBuild } from "@/environment";
 // So we disable it on CI.
 export const Axe =
   ci || productionBuild
-    ? () => null
+    ? (): null => null
     : (): null => {
         useAsync(async () => {
           const axe = await import("@axe-core/react");
