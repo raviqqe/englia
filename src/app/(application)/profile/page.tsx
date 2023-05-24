@@ -13,6 +13,8 @@ import {
 import { createTitle } from "@/app/utilities";
 import configuration from "@/configuration.json";
 
+export const runtime = "edge";
+
 export const metadata = { title: createTitle("Profile") };
 
 export default (): JSX.Element => (

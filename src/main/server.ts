@@ -6,7 +6,6 @@ import { SimilarWordLister } from "@/application/similar-word-lister";
 import { SynonymLister } from "@/application/synonym-lister";
 import { WordExistenceChecker } from "@/application/word-existence-checker";
 import { WordSuggester } from "@/application/word-suggester";
-import { WordVariantLister } from "@/application/word-variant-lister";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
@@ -163,8 +162,6 @@ export const similarWordLister = new SimilarWordLister(
   ),
   configuration.similarWords.limit
 );
-
-export const wordVariantLister = new WordVariantLister(dictionaryService);
 
 export const wordExistenceChecker = new WordExistenceChecker(
   bareDictionaryService

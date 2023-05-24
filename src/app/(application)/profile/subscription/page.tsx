@@ -11,6 +11,8 @@ import {
   Title,
 } from "@/app/components";
 
+export const runtime = "edge";
+
 export default (): JSX.Element => (
   <>
     <Page />

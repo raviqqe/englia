@@ -1,4 +1,5 @@
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
+import { WordVariantLister } from "@/application/word-variant-lister";
 import { type TextHttpClient, type DictionaryService } from "@/infrastructure";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client";
@@ -22,3 +23,5 @@ export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
   dictionaryService
 );
+
+export const wordVariantLister = new WordVariantLister(dictionaryService);
