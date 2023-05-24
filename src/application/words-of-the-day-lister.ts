@@ -3,7 +3,7 @@ import { type Cache, type ErrorReporter } from "@/infrastructure";
 import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
 
 // TODO Use a singleton cache.
-export class WordsOfTheDayFinder {
+export class WordsOfTheDayLister {
   constructor(
     private readonly service: WordsOfTheDayService,
     private readonly cache: Cache<string[]>,
