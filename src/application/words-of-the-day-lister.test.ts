@@ -1,6 +1,6 @@
 import { sleep } from "@raviqqe/hidash/promise.js";
 import { it, expect } from "vitest";
-import { WordsOfTheDayFinder } from "./words-of-the-day-finder";
+import { WordsOfTheDayLister } from "./words-of-the-day-lister";
 import { getToday, getYesterday } from "@/domain/time";
 import {
   buildCache,
@@ -9,7 +9,7 @@ import {
 } from "@/infrastructure/test";
 
 const cache = buildCache<string[]>();
-const finder = new WordsOfTheDayFinder(
+const finder = new WordsOfTheDayLister(
   wordsOfTheDayService,
   cache,
   errorReporter
