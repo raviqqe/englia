@@ -2,7 +2,7 @@ import styles from "./page.module.scss";
 import { Link, WordNotFoundMessage } from "@/app/components";
 import { WordDefinition } from "@/app/components/server";
 import { buildDefinitionUrl } from "@/app/utilities";
-import { dictionaryService } from "@/main/server/web-dictionary-service";
+import { dictionaryService } from "@/main/edge";
 
 export const runtime = "edge";
 

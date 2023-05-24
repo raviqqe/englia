@@ -1,7 +1,7 @@
 import { Card } from "../Card";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
-import { serverApiClient } from "@/main/server/server-api-client";
+import { serverApiClient } from "@/main/edge";
 
 interface Props {
   className?: string;
