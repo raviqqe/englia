@@ -22,6 +22,7 @@ import {
 import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
 import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository";
 import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
+import { ClientApiClient } from "@/infrastructure/client-api-client";
 import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
 import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller";
 import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer";
@@ -29,7 +30,6 @@ import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firest
 import { FirestoreSearchHistoryRepository } from "@/infrastructure/firebase/firestore-search-history-repository";
 import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
 import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
-import { InternalApiClient } from "@/infrastructure/internal-api-client";
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
 import { type PurchaseController } from "@/infrastructure/purchase-controller";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
@@ -44,7 +44,7 @@ const firebaseAuth = FirebaseAuthenticationController.buildAuth(firebaseApp);
 
 export const errorReporter: ErrorReporter = new SentryErrorReporter();
 
-export const internalApiClient = new InternalApiClient(firebaseAuth);
+export const clientApiClient = new ClientApiClient(firebaseAuth);
 
 export const authenticationController = new FirebaseAuthenticationController(
   firebaseAuth
@@ -54,7 +54,7 @@ export const purchaseController: PurchaseController =
   new BrowserPurchaseController(
     configuration.googlePlay.serviceUrl,
     configuration.googlePlay.subscriptionId,
-    internalApiClient,
+    clientApiClient,
     new GooglePlayPurchaseCancellationController(
       configuration.googlePlay.packageName,
       configuration.googlePlay.subscriptionId
