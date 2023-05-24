@@ -5,7 +5,7 @@ export interface WordDefinition {
   etymologies: Etymology[];
 }
 
-const uncommonAttributeNames = ["obsolete", "rare", "sex"];
+const uncommonAttributeNames = ["archaic", "obsolete", "rare", "sex"];
 
 export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   !attributes.some(({ name }) =>
