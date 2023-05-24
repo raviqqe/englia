@@ -17,6 +17,8 @@ import configuration from "@/configuration.json";
 
 const imageHeight = 250;
 
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   alternates: {
     canonical: buildCanonicalUrl("/about"),

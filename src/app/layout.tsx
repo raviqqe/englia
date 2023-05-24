@@ -10,6 +10,8 @@ import { ServiceWorker } from "./ServiceWorker";
 import configuration from "@/configuration.json";
 import "./global.scss";
 
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   description: configuration.description,
   icons: {

@@ -4,6 +4,8 @@ import { WordDefinition } from "@/app/components/server";
 import { buildDefinitionUrl } from "@/app/utilities";
 import { dictionaryService } from "@/main/server";
 
+export const runtime = "edge";
+
 interface Props {
   searchParams?: { word?: string };
 }
