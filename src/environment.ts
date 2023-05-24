@@ -5,4 +5,4 @@ export const baseUrl: string =
     ? `https://${process.env.VERCEL_URL ?? ""}`
     : process.env.VERCEL_ENV === "development"
     ? "http://localhost"
-    : `https://${configuration.domain ?? ""}`;
+    : `https://${configuration.domain}`;
