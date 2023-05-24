@@ -14,7 +14,10 @@ import { baseUrl } from "@/environment";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
-  private readonly client: Client = new Client({ baseUrl });
+  private readonly client: Client = new Client(async () => ({
+    baseUrl,
+    headers: await this.getHeaders(),
+  }));
 
   constructor(private readonly auth: Auth) {}
 
@@ -31,8 +34,7 @@ export class InternalApiClient {
     return (
       await this.client.query<typeof purchaseTokenApi.GET>(
         "/api/payments/purchase-tokens",
-        token,
-        { headers: await this.getHeaders() }
+        token
       )
     ).used;
   }
@@ -51,24 +53,21 @@ export class InternalApiClient {
   public async verifySubscription(token: string): Promise<boolean> {
     return this.client.mutate<typeof subscriptionVerificationApi.POST>(
       "/api/payments/subscriptions/verifications",
-      token,
-      { headers: await this.getHeaders() }
+      token
     );
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
     return this.client.mutate<typeof subscriptionAcknowledgmentApi.POST>(
       "/api/payments/subscriptions/acknowledgments",
-      token,
-      { headers: await this.getHeaders() }
+      token
     );
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.client.mutate<typeof subscriptionUpdateApi.POST>(
       "/api/payments/subscriptions/updates",
-      undefined,
-      { headers: await this.getHeaders() }
+      undefined
     );
   }
 
@@ -83,11 +82,10 @@ export class InternalApiClient {
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    yield* this.client.queryStream<typeof exampleApi.GET>(
-      "/api/examples",
-      { word, ...options },
-      { headers: await this.getHeaders() }
-    );
+    yield* this.client.queryStream<typeof exampleApi.GET>("/api/examples", {
+      word,
+      ...options,
+    });
   }
 
   private async getHeaders(): Promise<Record<string, string>> {
