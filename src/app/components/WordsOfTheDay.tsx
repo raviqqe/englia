@@ -1,6 +1,6 @@
 import { WordPillLink } from "./WordPillLink";
 import { WordPillSet } from "./WordPillSet";
-import { wordsOfTheDayLister } from "@/main/server";
+import { serverApiClient } from "@/main/server/server-api-client";
 
 const limit = 10;
 
@@ -14,7 +14,7 @@ export const WordsOfTheDay = async ({
   prefetch,
 }: Props): Promise<JSX.Element> => (
   <WordPillSet className={className}>
-    {(await wordsOfTheDayLister.find())
+    {(await serverApiClient.listWordsOfTheDay())
       .reverse()
       .slice(0, limit)
       .map((word) => (

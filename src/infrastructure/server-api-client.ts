@@ -3,6 +3,7 @@ import { type WikipediaPage } from "./wikipedia-page-fetcher";
 import type * as definitionApi from "@/app/api/definitions/route";
 import type * as similarWordApi from "@/app/api/similar-words/route";
 import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route";
+import type * as wordsOfTheDayApi from "@/app/api/words-of-the-day/route";
 import { type WordDefinition } from "@/domain";
 import { baseUrl } from "@/environment";
 
@@ -20,6 +21,13 @@ export class ServerApiClient {
     return this.client.query<typeof similarWordApi.GET>(
       "/api/similar-words",
       word
+    );
+  }
+
+  public listWordsOfTheDay(): Promise<string[]> {
+    return this.client.query<typeof wordsOfTheDayApi.GET>(
+      "/api/words-of-the-day",
+      undefined
     );
   }
 
