@@ -1,3 +1,5 @@
+import { Metadata } from "next";
+import { createTitle } from "../utilities";
 import { SignInRedirect } from "./SignInRedirect";
 import styles from "./page.module.scss";
 import {
@@ -6,6 +8,12 @@ import {
   MicrosoftSignInButton,
   SignInDescription,
 } from "@/app/components";
+
+export const runtime = "edge";
+
+export const metadata: Metadata = {
+  title: createTitle("Sign In"),
+};
 
 export default (): JSX.Element => (
   <main className={styles.container}>
