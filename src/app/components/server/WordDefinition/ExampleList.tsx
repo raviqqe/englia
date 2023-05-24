@@ -9,7 +9,7 @@ import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example";
 import { useAutomaticAsyncIterable } from "@/app/hooks";
 import { parseList } from "@/domain";
-import { internalApiClient } from "@/main/client";
+import { clientApiClient } from "@/main/client";
 
 interface Props {
   word: string;
@@ -25,7 +25,7 @@ export const ExampleList = ({
   const { on } = useExample();
   const iterable = useMemo(
     () =>
-      on ? internalApiClient.generateExamples(word, { definition }) : undefined,
+      on ? clientApiClient.generateExamples(word, { definition }) : undefined,
     [on, word, definition]
   );
   const { value } = useAutomaticAsyncIterable(iterable);

@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { type ClientApiClient } from "./client-api-client";
 import { type ErrorReporter } from "./error-reporter";
-import { type InternalApiClient } from "./internal-api-client";
 import { type PurchaseCancellationController } from "./purchase-cancellation-controller";
 import { type Price, type PurchaseController } from "./purchase-controller";
 
@@ -37,7 +37,7 @@ export class BrowserPurchaseController implements PurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
-    private readonly internalApiClient: InternalApiClient,
+    private readonly clientApiClient: ClientApiClient,
     private readonly purchaseCancellationController: PurchaseCancellationController,
     private readonly errorReporter: ErrorReporter
   ) {}
@@ -66,7 +66,7 @@ export class BrowserPurchaseController implements PurchaseController {
 
     try {
       token = responseDetailsType.parse(response.details).purchaseToken;
-      const verified = await this.internalApiClient.verifySubscription(token);
+      const verified = await this.clientApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");
     } catch (error) {
@@ -78,7 +78,7 @@ export class BrowserPurchaseController implements PurchaseController {
       return;
     }
 
-    await this.internalApiClient.acknowledgeSubscription(token);
+    await this.clientApiClient.acknowledgeSubscription(token);
   }
 
   public async cancelSubscription(): Promise<void> {
@@ -96,7 +96,7 @@ export class BrowserPurchaseController implements PurchaseController {
 
     return (
       !!purchase &&
-      this.internalApiClient.isPurchaseTokenUsed(purchase.purchaseToken)
+      this.clientApiClient.isPurchaseTokenUsed(purchase.purchaseToken)
     );
   }
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDebounce } from "react-use";
-import { internalApiClient } from "@/main/client";
+import { clientApiClient } from "@/main/client";
 
 const searchDelay = 200;
 
@@ -12,7 +12,7 @@ export const useWordSuggestion = (word: string): string[] => {
   useDebounce(
     async () => {
       if (word) {
-        setWords(await internalApiClient.suggestWords(word));
+        setWords(await clientApiClient.suggestWords(word));
       }
     },
     searchDelay,

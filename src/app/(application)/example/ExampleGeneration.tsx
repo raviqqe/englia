@@ -17,10 +17,10 @@ import { WordInput } from "@/app/components/client";
 import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain";
-import { internalApiClient } from "@/main/client";
+import { clientApiClient } from "@/main/client";
 
 const listVariants = cache(
-  (word: string): Promise<string[]> => internalApiClient.listWordVariants(word)
+  (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)
 );
 
 const ExampleList = ({
@@ -75,7 +75,7 @@ export const ExampleGeneration = (): JSX.Element => {
         }
         className={styles.form}
         onSubmit={() =>
-          setIterable(internalApiClient.generateExamples(word, { context }))
+          setIterable(clientApiClient.generateExamples(word, { context }))
         }
       >
         <Field

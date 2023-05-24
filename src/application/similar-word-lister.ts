@@ -13,7 +13,7 @@ export class SimilarWordLister {
     private readonly limit: number
   ) {}
 
-  public async find(word: string): Promise<string[]> {
+  public async list(word: string): Promise<string[]> {
     return this.cache.getOrSet(word, () => this.findWithoutCache(word));
   }
 

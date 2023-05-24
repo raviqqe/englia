@@ -10,12 +10,10 @@ import type * as suggestionApi from "@/app/api/suggestions/route";
 import type * as synonymApi from "@/app/api/synonyms/route";
 import type * as variantsApi from "@/app/api/variants/route";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
-import { baseUrl } from "@/environment";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
-export class InternalApiClient {
+export class ClientApiClient {
   private readonly client: Client = new Client(async () => ({
-    baseUrl,
     headers: await this.getHeaders(),
   }));
 
