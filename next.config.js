@@ -95,7 +95,6 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
-    cpus: 1,
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
@@ -107,7 +106,6 @@ const nextConfiguration = {
       ],
     },
     webpackBuildWorker: true,
-    workerThreads: false,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
