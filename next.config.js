@@ -156,6 +156,7 @@ const nextConfiguration = {
       minimizer: [
         new TerserPlugin({
           extractComments: true,
+          parallel: true,
           terserOptions: {
             module: true,
             toplevel: true,
