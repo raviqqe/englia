@@ -5,7 +5,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utilities";
-import { dictionaryService } from "@/main/server/web-dictionary-service";
+import { dictionaryService } from "@/main/edge";
 
 export interface Props {
   params: {

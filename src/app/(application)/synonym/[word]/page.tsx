@@ -3,6 +3,8 @@ import { AiBadge, Title } from "@/app/components";
 import { SynonymSet } from "@/app/components/client";
 import { decodeWordSlug } from "@/app/utilities";
 
+export const runtime = "edge";
+
 interface Props {
   params: {
     word: string;

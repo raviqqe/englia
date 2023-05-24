@@ -18,7 +18,7 @@ const finder = new WordsOfTheDayLister(
 it("finds words of the day from service", async () => {
   wordsOfTheDayService.fetch.mockResolvedValue(["foo"]);
 
-  expect(await finder.find()).toEqual(["foo"]);
+  expect(await finder.list()).toEqual(["foo"]);
 });
 
 it("finds words of the day from cache on today", async () => {
@@ -26,7 +26,7 @@ it("finds words of the day from cache on today", async () => {
     key === getToday().toISOString() ? ["foo"] : null
   );
 
-  expect(await finder.find()).toEqual(["foo"]);
+  expect(await finder.list()).toEqual(["foo"]);
 });
 
 it("finds words of the day from cache on yesterday", async () => {
@@ -34,11 +34,11 @@ it("finds words of the day from cache on yesterday", async () => {
     key === getYesterday().toISOString() ? ["foo"] : null
   );
 
-  expect(await finder.find()).toEqual(["foo"]);
+  expect(await finder.list()).toEqual(["foo"]);
 });
 
 it("updates a cache", async () => {
-  await finder.find();
+  await finder.list();
 
   await sleep(1);
 

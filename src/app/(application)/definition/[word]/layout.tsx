@@ -13,7 +13,7 @@ import {
   WordDefinition,
 } from "@/app/components/server";
 import { decodeWordSlug } from "@/app/utilities";
-import { dictionaryService } from "@/main/server/web-dictionary-service";
+import { dictionaryService } from "@/main/edge";
 
 interface Props extends PageProps {
   children: ReactNode;

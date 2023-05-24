@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import configuration from "@/configuration.json";
-import { textHttpClient } from "@/main/server/text-http-client";
+import { textHttpClient } from "@/main/edge";
 
 const urls = ["/about", "/definition/apple", "/definition/apple.rsc"];
 

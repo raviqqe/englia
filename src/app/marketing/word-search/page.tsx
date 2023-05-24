@@ -2,6 +2,8 @@ import { Headline } from "../Headline";
 import { Highlight } from "../Highlight";
 import { Screenshot } from "../Screenshot";
 
+export const runtime = "edge";
+
 interface Props {
   searchParams?: Record<string, string>;
 }

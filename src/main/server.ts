@@ -1,5 +1,5 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
-import { textHttpClient } from "./server/text-http-client";
+import { textHttpClient } from "./edge";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordLister } from "@/application/similar-word-lister";

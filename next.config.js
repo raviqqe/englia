@@ -2,7 +2,6 @@ import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
-import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = builder({
@@ -98,7 +97,6 @@ const nextConfiguration = {
   experimental: {
     mdxRs: true,
     nextScriptWorkers: true,
-    optimizeCss: true,
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
       "*": [
@@ -150,20 +148,6 @@ const nextConfiguration = {
     experiments: {
       ...configuration.experiments,
       topLevelAwait: true,
-    },
-    optimization: {
-      ...configuration.optimization,
-      minimize: true,
-      minimizer: [
-        new TerserPlugin({
-          extractComments: true,
-          parallel: true,
-          terserOptions: {
-            module: true,
-            toplevel: true,
-          },
-        }),
-      ],
     },
   }),
 };

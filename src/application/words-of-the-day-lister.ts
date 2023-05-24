@@ -10,7 +10,7 @@ export class WordsOfTheDayLister {
     private readonly errorReporter: ErrorReporter
   ) {}
 
-  public async find(): Promise<string[]> {
+  public async list(): Promise<string[]> {
     const today = this.getKey(getToday());
     const value = await this.cache.get(today);
 
