@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 import { createTitle } from "../utilities";
 import { SignInRedirect } from "./SignInRedirect";
 import styles from "./page.module.scss";
