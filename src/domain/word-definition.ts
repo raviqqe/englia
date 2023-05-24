@@ -5,9 +5,18 @@ export interface WordDefinition {
   etymologies: Etymology[];
 }
 
-const uncommonAttributeNames = ["obsolete", "rare", "sex"];
+const uncommonAttributePrefixes = [
+  "archaic",
+  "obsolete",
+  "slang",
+  "rare",
+  "sex",
+];
+const uncommonAttributeSuffixes = ["ology"];
 
 export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
-  !attributes.some(({ name }) =>
-    uncommonAttributeNames.some((attribute) => name.startsWith(attribute))
+  !attributes.some(
+    ({ name }) =>
+      uncommonAttributePrefixes.some((prefix) => name.startsWith(prefix)) ||
+      uncommonAttributeSuffixes.some((suffix) => name.endsWith(suffix))
   );
