@@ -4,5 +4,5 @@ export const baseUrl: string =
   process.env.VERCEL_ENV === "preview"
     ? `https://${process.env.VERCEL_URL ?? ""}`
     : process.env.VERCEL_ENV === "development"
-    ? "http://localhost"
+    ? "http://localhost:3000"
     : `https://${configuration.domain}`;
