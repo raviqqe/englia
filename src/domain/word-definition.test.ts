@@ -13,6 +13,7 @@ const cases: [Attribute[], boolean][] = [
     ],
     false,
   ],
+  [[{ name: "biology", values: [] }], false],
 ];
 
 for (const [attributes, common] of cases) {
