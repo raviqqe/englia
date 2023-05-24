@@ -1,7 +1,7 @@
 import { Card } from "../Card";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
-import { wikipediaPageFetcher } from "@/main/server";
+import { serverApiClient } from "@/main/server/server-api-client";
 
 interface Props {
   className?: string;
@@ -13,7 +13,7 @@ export const ReferenceList = async ({
   word,
 }: Props): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
-  const page = await wikipediaPageFetcher.fetch(word);
+  const page = await serverApiClient.findWikipediaPage(word);
 
   return (
     <Card className={className} title="See more...">
