@@ -3,8 +3,6 @@ import { Flashcard } from "@/app/components";
 import { decodeWordSlug } from "@/app/utilities";
 import { simpleWordDefinitionFinder } from "@/main/server";
 
-export const runtime = "edge";
-
 interface Props {
   params: { word: string };
 }
