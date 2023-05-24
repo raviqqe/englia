@@ -10,6 +10,6 @@ export const GET = query(
   (word: string) => simpleWordDefinitionFinder.find(word),
   {
     headers: queryRouteHeaders,
-    path: "/api/definitins/simple",
+    path: "/api/definitions/simple",
   }
 );
