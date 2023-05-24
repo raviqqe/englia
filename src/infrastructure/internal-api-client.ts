@@ -11,12 +11,13 @@ import type * as synonymApi from "@/app/api/synonyms/route";
 import type * as variantsApi from "@/app/api/variants/route";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
+import { baseUrl } from "@/environment";
 
 export class InternalApiClient {
   private readonly client: Client;
 
   constructor(private readonly auth: Auth) {
-    this.client = new Client();
+    this.client = new Client({ baseUrl });
   }
 
   public async findSimpleWordDefinition(
