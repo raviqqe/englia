@@ -3,6 +3,8 @@ import Page from "./page.mdx";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utilities";
 
+export const runtime = "edge";
+
 export const metadata: Metadata = { title: createTitle("Privacy Policy") };
 
 // https://app.termsfeed.com/wizard/privacy-policy

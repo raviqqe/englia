@@ -5,6 +5,8 @@ import { Title } from "@/app/components";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
 import { createTitle } from "@/app/utilities";
 
+export const runtime = "edge";
+
 export const revalidate = 86400; // 1 day
 
 export const metadata: Metadata = {
