@@ -1,7 +1,7 @@
-import { serverApiClient } from "@/main/server/server-api-client";
 import { Card } from "../Card";
 import { WordPillLink } from "../WordPillLink";
 import { WordPillSet } from "../WordPillSet";
+import { serverApiClient } from "@/main/server/server-api-client";
 
 interface Props {
   className?: string;

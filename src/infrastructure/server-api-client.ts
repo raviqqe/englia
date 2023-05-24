@@ -1,10 +1,10 @@
 import { Client } from "onerpc/client.js";
+import { type WikipediaPage } from "./wikipedia-page-fetcher";
 import type * as definitionApi from "@/app/api/definitions/route";
+import type * as similarWordApi from "@/app/api/similar-words/route";
+import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route";
 import { type WordDefinition } from "@/domain";
 import { baseUrl } from "@/environment";
-import { WikipediaPage } from "./wikipedia-page-fetcher";
-import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route";
-import type * as similarWordApi from "@/app/api/similar-words/route";
 
 export class ServerApiClient {
   private readonly client: Client = new Client({ baseUrl });
