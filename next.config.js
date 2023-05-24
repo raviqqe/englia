@@ -2,7 +2,6 @@ import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
-import TerserPlugin from "terser-webpack-plugin";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 const contentSecurityPolicy = builder({
