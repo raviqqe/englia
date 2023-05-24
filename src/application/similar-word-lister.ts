@@ -6,7 +6,7 @@ import { type WordSuggester, type Cache } from "@/infrastructure";
 const maxDistance = 4;
 const distanceCalculationLimit = 100;
 
-export class SimilarWordFinder {
+export class SimilarWordLister {
   constructor(
     private readonly wordSuggester: WordSuggester,
     private readonly cache: Cache<string[]>,

@@ -2,7 +2,7 @@ import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient } from "./server/text-http-client";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
-import { SimilarWordFinder } from "@/application/similar-word-finder";
+import { SimilarWordLister } from "@/application/similar-word-lister";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { SynonymLister } from "@/application/synonym-lister";
 import { WordExistenceChecker } from "@/application/word-existence-checker";
@@ -157,7 +157,7 @@ export const wordsOfTheDayFinder = new WordsOfTheDayFinder(
   errorReporter
 );
 
-export const similarWordFinder = new SimilarWordFinder(
+export const similarWordLister = new SimilarWordLister(
   infrastructureWordSuggester,
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(
