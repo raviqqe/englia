@@ -5,6 +5,8 @@ import { Title } from "@/app/components";
 import { SearchHistory } from "@/app/components/client";
 import { createTitle } from "@/app/utilities";
 
+export const runtime = "edge";
+
 export const metadata: Metadata = { title: createTitle("Search History") };
 
 export default (): JSX.Element => (
