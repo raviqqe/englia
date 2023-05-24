@@ -1,10 +1,11 @@
-import { query } from "onerpc/client.js";
 import { type DictionaryService } from "./dictionary-service";
-import { type GET } from "@/app/api/definitions/route";
+import { type ServerApiClient } from "./server-api-client";
 import { type WordDefinition } from "@/domain";
 
 export class WebDictionaryService implements DictionaryService {
+  constructor(private readonly client: ServerApiClient) {}
+
   public search(word: string): Promise<WordDefinition | null> {
-    return query<typeof GET>("/api/definitions", word);
+    return this.client.findWordDefinition(word);
   }
 }

@@ -14,11 +14,9 @@ import { baseUrl } from "@/environment";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
 export class InternalApiClient {
-  private readonly client: Client;
+  private readonly client: Client = new Client({ baseUrl });
 
-  constructor(private readonly auth: Auth) {
-    this.client = new Client({ baseUrl });
-  }
+  constructor(private readonly auth: Auth) {}
 
   public async findSimpleWordDefinition(
     word: string
