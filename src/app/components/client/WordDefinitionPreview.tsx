@@ -5,10 +5,10 @@ import { Link } from "../Link";
 import { LoadingText } from "../LoadingText";
 import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities";
-import { internalApiClient } from "@/main/client";
+import { clientApiClient } from "@/main/client";
 
 const findDefinition = cache((word: string) =>
-  internalApiClient.findSimpleWordDefinition(word)
+  clientApiClient.findSimpleWordDefinition(word)
 );
 
 const Definition = ({ word }: { word: string }): JSX.Element => (

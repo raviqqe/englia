@@ -6,7 +6,7 @@ import useWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme";
 import {
   authenticationController,
-  internalApiClient,
+  clientApiClient,
   subscriptionAvailabilityChecker,
   subscriptionChecker,
 } from "@/main/client";
@@ -64,7 +64,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     const signedIn = await authenticationController.isSignedIn();
 
     if (signedIn) {
-      await internalApiClient.updateSubscriptionStatus();
+      await clientApiClient.updateSubscriptionStatus();
     }
 
     return subscriptionChecker.check();

@@ -12,7 +12,7 @@ import type * as variantsApi from "@/app/api/variants/route";
 import { type Synonym, type SimpleWordDefinition } from "@/domain";
 import { type ExampleGenerationOptions } from "@/infrastructure";
 
-export class InternalApiClient {
+export class ClientApiClient {
   private readonly client: Client = new Client(async () => ({
     headers: await this.getHeaders(),
   }));
