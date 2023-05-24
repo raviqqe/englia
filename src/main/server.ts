@@ -3,7 +3,6 @@ import { textHttpClient } from "./edge";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordLister } from "@/application/similar-word-lister";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { SynonymLister } from "@/application/synonym-lister";
 import { WordExistenceChecker } from "@/application/word-existence-checker";
 import { WordSuggester } from "@/application/word-suggester";
@@ -143,10 +142,6 @@ export const dictionaryService: DictionaryService =
 export const wordSuggester = new WordSuggester(
   infrastructureWordSuggester,
   configuration.wordSuggestion.limit
-);
-
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
 );
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(

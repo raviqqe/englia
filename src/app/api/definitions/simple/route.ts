@@ -2,7 +2,7 @@ import { query } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities";
 import { simpleWordDefinitionType } from "@/domain";
-import { simpleWordDefinitionFinder } from "@/main/server";
+import { simpleWordDefinitionFinder } from "@/main/edge";
 
 export const GET = query(
   z.string(),

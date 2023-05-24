@@ -1,3 +1,4 @@
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { type TextHttpClient, type DictionaryService } from "@/infrastructure";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client";
@@ -17,3 +18,7 @@ export const dictionaryService: DictionaryService = new WebDictionaryService(
 // Application
 
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
+
+export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
+  dictionaryService
+);
