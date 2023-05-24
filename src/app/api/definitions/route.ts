@@ -6,7 +6,8 @@ import { dictionaryService } from "@/main/server";
 
 export const GET = query(
   z.string(),
-  // TODO
+  // We skip validation because this object is built from scratch by a Wiktionary
+  // parser and known to be safe.
   (data) => data as WordDefinition | null,
   (word) => dictionaryService.search(word),
   {
