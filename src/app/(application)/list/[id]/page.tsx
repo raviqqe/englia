@@ -1,5 +1,7 @@
 import { Page } from "./ClientPage";
 
+export const runtime = "edge";
+
 interface Props {
   params: { id: string };
 }
