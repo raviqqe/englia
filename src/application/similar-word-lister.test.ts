@@ -13,39 +13,39 @@ beforeEach(async () => {
 it("finds similar words", async () => {
   wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apples", "app"]);
+  expect(await finder.list("apple")).toEqual(["apples", "app"]);
 });
 
 it("does not include words too far", async () => {
   wordSuggester.suggest.mockResolvedValue(["tomato"]);
 
-  expect(await finder.find("apple")).toEqual([]);
+  expect(await finder.list("apple")).toEqual([]);
 });
 
 it("does not include the same word", async () => {
   wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apples"]);
+  expect(await finder.list("apple")).toEqual(["apples"]);
 });
 
 it("does not include the same capitalized word", async () => {
   wordSuggester.suggest.mockResolvedValue(["Apple", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apples"]);
+  expect(await finder.list("apple")).toEqual(["apples"]);
 });
 
 it("normalizes a word", async () => {
   wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
 
-  expect(await finder.find(" apple ")).toEqual(["apples"]);
+  expect(await finder.list(" apple ")).toEqual(["apples"]);
 });
 
 it("caches words", async () => {
   wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
 
-  expect(await finder.find("apple")).toEqual(["apples", "app"]);
+  expect(await finder.list("apple")).toEqual(["apples", "app"]);
 
   wordSuggester.suggest.mockResolvedValue([]);
 
-  expect(await finder.find("apple")).toEqual(["apples", "app"]);
+  expect(await finder.list("apple")).toEqual(["apples", "app"]);
 });

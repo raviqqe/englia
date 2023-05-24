@@ -6,7 +6,7 @@ import { similarWordLister } from "@/main/server";
 export const GET = query(
   z.string(),
   z.array(z.string()),
-  (word) => similarWordLister.find(word),
+  (word) => similarWordLister.list(word),
   {
     headers: queryRouteHeaders,
     path: "/api/similar-words",
