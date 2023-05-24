@@ -97,7 +97,6 @@ const nextConfiguration = {
   experimental: {
     mdxRs: true,
     nextScriptWorkers: true,
-    optimizeCss: true,
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
       "*": [
