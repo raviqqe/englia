@@ -1,8 +1,7 @@
-import { query } from "onerpc/client.js";
 import { Card } from "../Card";
 import { ExternalLink } from "../ExternalLink";
 import styles from "./ReferenceList.module.scss";
-import { type GET } from "@/app/api/wikipedia/pages/route";
+import { serverApiClient } from "@/main/server/server-api-client";
 
 interface Props {
   className?: string;
@@ -14,7 +13,7 @@ export const ReferenceList = async ({
   word,
 }: Props): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
-  const page = await query<typeof GET>("/api/wikipedia/pages", word);
+  const page = await serverApiClient.findWikipediaPage(word);
 
   return (
     <Card className={className} title="See more...">

@@ -2,6 +2,9 @@ import { Client } from "onerpc/client.js";
 import type * as definitionApi from "@/app/api/definitions/route";
 import { type WordDefinition } from "@/domain";
 import { baseUrl } from "@/environment";
+import { WikipediaPage } from "./wikipedia-page-fetcher";
+import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route";
+import type * as similarWordApi from "@/app/api/similar-words/route";
 
 export class ServerApiClient {
   private readonly client: Client = new Client({ baseUrl });
@@ -9,6 +12,20 @@ export class ServerApiClient {
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<typeof definitionApi.GET>(
       "/api/definitions",
+      word
+    );
+  }
+
+  public listSimilarWords(word: string): Promise<string[]> {
+    return this.client.query<typeof similarWordApi.GET>(
+      "/api/similar-words",
+      word
+    );
+  }
+
+  public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
+    return this.client.query<typeof wikipediaPageApi.GET>(
+      "/api/wikipedia/pages",
       word
     );
   }
