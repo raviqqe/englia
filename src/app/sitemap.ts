@@ -4,8 +4,6 @@ import configuration from "@/configuration.json";
 
 const lastModified = new Date();
 
-export const runtime = "edge";
-
 export default (): MetadataRoute.Sitemap =>
   [
     "/about",
