@@ -1,6 +1,7 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
+import { defaultImport } from "default-import";
 import { Roboto_Slab } from "next/font/google";
-import Link from "next/link";
+import defaultLink from "next/link.js";
 import {
   FaBoxes,
   FaHistory,
@@ -11,9 +12,11 @@ import {
 } from "react-icons/fa";
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
-import { MenuItem } from "./MenuItem";
-import { AiBadge, ApplicationName } from "@/app/components";
+import { MenuItem } from "./MenuItem.jsx";
+import { AiBadge, ApplicationName } from "@/app/components.js";
 import configuration from "@/configuration.json";
+
+const Link = defaultImport(defaultLink);
 
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });

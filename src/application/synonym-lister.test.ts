@@ -1,8 +1,8 @@
-import { toArray } from "@raviqqe/hidash/promise.js";
+import { toArray } from "@raviqqe/hidash/promise";
 import { expect, it } from "vitest";
-import { SynonymLister } from "./synonym-lister";
-import { WordExistenceChecker } from "./word-existence-checker";
-import { thesaurusService, dictionaryService } from "@/infrastructure/test";
+import { SynonymLister } from "./synonym-lister.js";
+import { WordExistenceChecker } from "./word-existence-checker.js";
+import { thesaurusService, dictionaryService } from "@/infrastructure/test.js";
 
 const lister = new SynonymLister(
   thesaurusService,

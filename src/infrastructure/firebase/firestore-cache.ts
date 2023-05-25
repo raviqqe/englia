@@ -5,8 +5,8 @@ import {
   type DocumentReference,
   getFirestore,
 } from "firebase-admin/firestore";
-import { Cache } from "../cache";
-import { formatJson } from "@/domain/utilities/server";
+import { Cache } from "../cache.js";
+import { formatJson } from "@/domain/utilities/server.js";
 
 const versionField = "__cacheVersion";
 

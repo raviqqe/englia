@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash/promise.js";
+import { sleep } from "@raviqqe/hidash/promise";
 import { FirebaseError, type FirebaseApp } from "firebase/app";
 import {
   type Auth,
@@ -16,8 +16,8 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS, isSafari } from "react-device-detect";
-import { type AuthenticationController } from "../authentication-controller";
-import { AuthenticationProvider } from "@/domain";
+import { type AuthenticationController } from "../authentication-controller.js";
+import { AuthenticationProvider } from "@/domain.js";
 
 const statusCheckDelay = 10;
 

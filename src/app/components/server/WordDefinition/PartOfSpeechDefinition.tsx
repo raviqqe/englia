@@ -1,14 +1,14 @@
-import { LinkedText } from "../../LinkedText";
-import { DefinitionAttributeList } from "./DefinitionAttributeList";
-import { ExampleList } from "./ExampleList";
-import { ExampleSwitch } from "./ExampleSwitch";
+import { LinkedText } from "../../LinkedText.jsx";
+import { DefinitionAttributeList } from "./DefinitionAttributeList.jsx";
+import { ExampleList } from "./ExampleList.jsx";
+import { ExampleSwitch } from "./ExampleSwitch.jsx";
 import styles from "./PartOfSpeechDefinition.module.scss";
-import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { QuotationList } from "./QuotationList";
-import { QuotationSwitch } from "./QuotationSwitch";
-import { ExampleProvider } from "./hooks/example";
-import { QuotationProvider } from "./hooks/quotation";
-import * as domain from "@/domain";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
+import { QuotationList } from "./QuotationList.jsx";
+import { QuotationSwitch } from "./QuotationSwitch.jsx";
+import { ExampleProvider } from "./hooks/example.jsx";
+import { QuotationProvider } from "./hooks/quotation.jsx";
+import * as domain from "@/domain.js";
 
 const SwitchSpace = () => <>&nbsp;&nbsp;</>;
 

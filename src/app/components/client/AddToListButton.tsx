@@ -1,9 +1,9 @@
 "use client";
 
-import { CircleButton } from "../CircleButton";
-import { StarIcon } from "../icons";
-import { useLinkClick, useSettings } from "@/app/hooks";
-import { buildDefinitionUrl } from "@/app/utilities";
+import { CircleButton } from "../CircleButton.jsx";
+import { StarIcon } from "../icons.js";
+import { useLinkClick, useSettings } from "@/app/hooks.js";
+import { buildDefinitionUrl } from "@/app/utilities.js";
 
 interface Props {
   word: string;

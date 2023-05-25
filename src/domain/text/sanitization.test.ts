@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { sanitizeName } from "./sanitization";
+import { sanitizeName } from "./sanitization.js";
 
 it("normalizes spaces", () => {
   expect(sanitizeName(" a ")).toBe("a");

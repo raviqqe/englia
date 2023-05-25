@@ -1,6 +1,6 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities";
+import { queryRouteHeaders } from "@/app/utilities.js";
 
 export const GET = queryStream(
   z.object({
@@ -23,7 +23,7 @@ export const GET = queryStream(
   ): AsyncIterable<string> {
     // TODO Make this a static import.
     const { exampleGenerationService, httpRequestAuthorizer } = await import(
-      "@/main/server"
+      "@/main/server.js"
     );
 
     await httpRequestAuthorizer.authorize(headers.get("authorization"));

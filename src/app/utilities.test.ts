@@ -7,9 +7,9 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
   sanitizeInput,
-} from "./utilities";
+} from "./utilities.js";
 import configuration from "@/configuration.json";
-import { parseDefinition } from "@/infrastructure/wiktionary";
+import { parseDefinition } from "@/infrastructure/wiktionary.js";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {

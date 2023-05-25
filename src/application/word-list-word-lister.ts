@@ -1,7 +1,7 @@
 import {
   type AuthenticationController,
   type WordListRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class WordListWordLister {
   constructor(

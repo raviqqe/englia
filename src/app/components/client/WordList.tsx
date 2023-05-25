@@ -1,24 +1,27 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { defaultImport } from "default-import";
+import { useRouter } from "next/navigation.js";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
-import useInfiniteScroll from "react-infinite-scroll-hook";
-import { Button } from "../Button";
-import { FlatButton } from "../FlatButton";
-import { Loading } from "../Loading";
-import { MenuBox } from "../MenuBox";
-import { Message } from "../Message";
-import { ThreeDotMenu } from "../ThreeDotMenu";
-import { WordPillButton } from "../WordPillButton";
-import { WordPillLink } from "../WordPillLink";
-import { WordPillSet } from "../WordPillSet";
-import { CloseIcon, DeleteIcon } from "../icons";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import { Button } from "../Button.jsx";
+import { FlatButton } from "../FlatButton.jsx";
+import { Loading } from "../Loading.jsx";
+import { MenuBox } from "../MenuBox.jsx";
+import { Message } from "../Message.jsx";
+import { ThreeDotMenu } from "../ThreeDotMenu.jsx";
+import { WordPillButton } from "../WordPillButton.jsx";
+import { WordPillLink } from "../WordPillLink.jsx";
+import { WordPillSet } from "../WordPillSet.jsx";
+import { CloseIcon, DeleteIcon } from "../icons.js";
 import styles from "./WordList.module.scss";
-import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks";
+import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
-import type * as domain from "@/domain";
-import { wordListRepository, wordListUpdater } from "@/main/client";
+import type * as domain from "@/domain.js";
+import { wordListRepository, wordListUpdater } from "@/main/client.js";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   list: domain.WordList;

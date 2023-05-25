@@ -1,8 +1,8 @@
-import { sanitizeName, type WordListUpdate } from "@/domain";
+import { sanitizeName, type WordListUpdate } from "@/domain.js";
 import {
   type AuthenticationController,
   type WordListRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class WordListUpdater {
   constructor(

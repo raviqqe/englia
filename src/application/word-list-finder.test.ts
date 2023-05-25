@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import { WordListFinder } from "./word-list-finder";
+import { WordListFinder } from "./word-list-finder.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test";
+} from "@/infrastructure/test.js";
 
 const list = { id: "1", name: "foo", time: new Date() };
 const finder = new WordListFinder(authenticationController, wordListRepository);

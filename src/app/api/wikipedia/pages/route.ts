@@ -1,7 +1,7 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities";
-import { wikipediaPageFetcher } from "@/main/server";
+import { queryRouteHeaders } from "@/app/utilities.js";
+import { wikipediaPageFetcher } from "@/main/server.js";
 
 export const GET = query(
   z.string(),

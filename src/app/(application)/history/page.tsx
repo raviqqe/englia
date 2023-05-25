@@ -1,11 +1,11 @@
 import { type Metadata } from "next";
-import { Menu } from "./Menu";
+import { Menu } from "./Menu.jsx";
 import styles from "./page.module.scss";
-import { Title } from "@/app/components";
-import { SearchHistory } from "@/app/components/client";
-import { createTitle } from "@/app/utilities";
+import { SearchHistory } from "@/app/components/client.js";
+import { Title } from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const metadata: Metadata = { title: createTitle("Search History") };
 

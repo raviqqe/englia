@@ -1,9 +1,9 @@
 import { type Metadata } from "next";
 import Page from "./page.mdx";
 import styles from "./page.module.scss";
-import { createTitle } from "@/app/utilities";
+import { createTitle } from "@/app/utilities.js";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const metadata: Metadata = { title: createTitle("Terms of Use") };
 

@@ -1,7 +1,7 @@
-import { type Props } from "../page";
-import { AddToListModal } from "./AddToListModal";
-import { Modal } from "@/app/components";
-import { decodeWordSlug } from "@/app/utilities";
+import { type Props } from "../page.js";
+import { AddToListModal } from "./AddToListModal.jsx";
+import { Modal } from "@/app/components.js";
+import { decodeWordSlug } from "@/app/utilities.js";
 
 const defaultWord = "a";
 

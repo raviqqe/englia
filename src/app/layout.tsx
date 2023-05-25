@@ -1,13 +1,16 @@
 import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
+import { defaultImport } from "default-import";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
-import Script from "next/script";
+import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
-import { GoogleAnalytics } from "./GoogleAnalytics";
-import { ServiceWorker } from "./ServiceWorker";
+import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
+import { ServiceWorker } from "./ServiceWorker.jsx";
 import configuration from "@/configuration.json";
 import "./global.scss";
+
+const Script = defaultImport(defaultScript);
 
 export const metadata: Metadata = {
   description: configuration.description,

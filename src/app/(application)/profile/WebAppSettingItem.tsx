@@ -1,9 +1,9 @@
 "use client";
 
 import { useLocation } from "react-use";
-import { SettingItem } from "./SettingItem";
-import { Button, LinkIcon, ShareIcon } from "@/app/components";
-import { useShare } from "@/app/hooks";
+import { SettingItem } from "./SettingItem.jsx";
+import { Button, LinkIcon, ShareIcon } from "@/app/components.js";
+import { useShare } from "@/app/hooks.js";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();

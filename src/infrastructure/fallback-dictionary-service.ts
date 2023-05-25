@@ -1,5 +1,8 @@
-import { type WordDefinition } from "@/domain";
-import { type DictionaryService, type ErrorReporter } from "@/infrastructure";
+import { type WordDefinition } from "@/domain.js";
+import {
+  type DictionaryService,
+  type ErrorReporter,
+} from "@/infrastructure.js";
 
 export class FallbackDictionaryService implements DictionaryService {
   constructor(

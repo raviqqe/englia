@@ -1,7 +1,7 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities";
-import { wordVariantLister } from "@/main/edge";
+import { queryRouteHeaders } from "@/app/utilities.js";
+import { wordVariantLister } from "@/main/edge.js";
 
 export const runtime = "edge";
 

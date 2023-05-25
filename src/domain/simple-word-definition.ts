@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { type PartOfSpeechDefinition } from "./part-of-speech-definition";
-import { type WordDefinition } from "./word-definition";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
+import { type WordDefinition } from "./word-definition.js";
 
 export interface SimpleWordDefinition {
   definition: string;

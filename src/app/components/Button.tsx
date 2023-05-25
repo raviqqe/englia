@@ -1,4 +1,4 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { type ReactNode, type ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.scss";
 

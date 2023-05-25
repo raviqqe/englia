@@ -1,6 +1,9 @@
-import Link from "next/link";
+import { defaultImport } from "default-import";
+import defaultLink from "next/link.js";
 import styles from "./AppLink.module.scss";
 import configuration from "@/configuration.json";
+
+const Link = defaultImport(defaultLink);
 
 export const AppLink = (): JSX.Element => (
   <Link

@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
-import { Toaster } from "@/app/components/client";
-import { useFake, useSettings } from "@/app/hooks";
+import { Toaster } from "@/app/components/client.js";
+import { useFake, useSettings } from "@/app/hooks.js";
 
 const classes = classNames.bind(styles);
 

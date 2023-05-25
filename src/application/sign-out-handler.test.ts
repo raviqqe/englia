@@ -1,7 +1,7 @@
 import { it, expect, beforeEach } from "vitest";
-import { SignOutHandler } from "./sign-out-handler";
-import { MemoryCache } from "@/infrastructure/memory-cache";
-import { authenticationController } from "@/infrastructure/test";
+import { SignOutHandler } from "./sign-out-handler.js";
+import { MemoryCache } from "@/infrastructure/memory-cache.js";
+import { authenticationController } from "@/infrastructure/test.js";
 
 const cache = new MemoryCache<number>();
 const handler = new SignOutHandler(authenticationController, [cache]);

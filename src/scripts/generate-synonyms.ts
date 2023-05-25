@@ -1,7 +1,7 @@
 import { Configuration, OpenAIApi } from "openai";
 import { z } from "zod";
-import { OpenAiChatCompleter } from "@/infrastructure/open-ai/open-ai-chat-completer";
-import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service";
+import { OpenAiChatCompleter } from "@/infrastructure/open-ai/open-ai-chat-completer.js";
+import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
 const [, , word] = z

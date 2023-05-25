@@ -1,6 +1,6 @@
 import { type Mocked, vi } from "vitest";
-import { type WordListRepository } from "../word-list-repository";
-import { type WordListInput, type WordListUpdate } from "@/domain";
+import { type WordListRepository } from "../word-list-repository.js";
+import { type WordListInput, type WordListUpdate } from "@/domain.js";
 
 export const wordListRepository: Mocked<WordListRepository> = {
   containsWord: vi.fn(async (_id: string, _word: string) => false),

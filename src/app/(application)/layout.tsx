@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
-import { ApplicationContainer } from "./ApplicationContainer";
-import { Menu } from "./Menu";
-import { NetworkStatus } from "@/app/components/client";
-import { SettingsProvider } from "@/app/hooks";
+import { ApplicationContainer } from "./ApplicationContainer.jsx";
+import { Menu } from "./Menu.jsx";
+import { NetworkStatus } from "@/app/components/client.js";
+import { SettingsProvider } from "@/app/hooks.js";
 
 interface Props {
   children: ReactNode;

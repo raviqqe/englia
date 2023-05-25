@@ -3,9 +3,10 @@ import { z } from "zod";
 
 // This script enforces the use of a browser bundle in a package.
 
-const [, , path] = z
+const [, , module] = z
   .tuple([z.unknown(), z.unknown(), z.string().min(1)])
   .parse(process.argv);
+const path = `node_modules/${module}/package.json`;
 
 const json = z
   .object({ exports: z.record(z.union([z.record(z.unknown()), z.string()])) })
