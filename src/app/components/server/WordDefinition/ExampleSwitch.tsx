@@ -1,6 +1,6 @@
 "use client";
 
-import { PillSwitch } from "../../PillSwitch.js";
+import { PillSwitch } from "../../PillSwitch.jsx";
 import { useExample } from "./hooks/example.js";
 import { useSettings } from "@/app/hooks.js";
 

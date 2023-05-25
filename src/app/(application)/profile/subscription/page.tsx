@@ -1,8 +1,8 @@
 import Page from "../page.js";
-import { CancelButton } from "./CancelButton.js";
-import { SubscribeButton } from "./SubscribeButton.js";
-import { SubscriptionGuard } from "./SubscriptionGuard.js";
-import { SubscriptionPrice } from "./SubscriptionPrice.js";
+import { CancelButton } from "./CancelButton.jsx";
+import { SubscribeButton } from "./SubscribeButton.jsx";
+import { SubscriptionGuard } from "./SubscriptionGuard.jsx";
+import { SubscriptionPrice } from "./SubscriptionPrice.jsx";
 import {
   Dialog,
   ButtonGroup,

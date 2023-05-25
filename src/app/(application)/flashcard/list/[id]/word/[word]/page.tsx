@@ -1,4 +1,4 @@
-import { NextButton } from "./NextButton.js";
+import { NextButton } from "./NextButton.jsx";
 import { Flashcard } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utilities.js";
 import { serverApiClient } from "@/main/edge.js";

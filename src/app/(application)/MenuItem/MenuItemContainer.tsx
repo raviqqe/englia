@@ -1,11 +1,11 @@
 "use client";
 
 import classNames from "classnames/bind.js";
+import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { usePathname } from "next/navigation.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
-import { defaultImport } from "default-import";
 
 const Link = defaultImport(defaultLink);
 

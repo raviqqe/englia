@@ -14,11 +14,6 @@ import { WordListUpdater } from "@/application/word-list-updater.js";
 import { WordListWordCreator } from "@/application/word-list-word-creator.js";
 import { WordListWordLister } from "@/application/word-list-word-lister.js";
 import configuration from "@/configuration.json";
-import {
-  type DataClearer,
-  type ErrorReporter,
-  type SearchHistoryRepository,
-} from "@/infrastructure.js";
 import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller.js";
 import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository.js";
 import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository.js";
@@ -33,6 +28,11 @@ import { GooglePlayPurchaseCancellationController } from "@/infrastructure/googl
 import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository.js";
 import { type PurchaseController } from "@/infrastructure/purchase-controller.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
+import {
+  type DataClearer,
+  type ErrorReporter,
+  type SearchHistoryRepository,
+} from "@/infrastructure.js";
 
 const firebaseApp = new FirebaseInitializer(
   configuration.firebase

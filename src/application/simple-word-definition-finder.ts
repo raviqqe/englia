@@ -1,4 +1,7 @@
-import { convertToSimpleDefinition, type SimpleWordDefinition } from "@/domain.js";
+import {
+  convertToSimpleDefinition,
+  type SimpleWordDefinition,
+} from "@/domain.js";
 import { type DictionaryService } from "@/infrastructure.js";
 
 export class SimpleWordDefinitionFinder {

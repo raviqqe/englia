@@ -2,6 +2,7 @@
 
 import { Suspense, cache, use, useEffect, useMemo, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
+import { WordInput } from "@/app/components/client.js";
 import {
   AiExampleList,
   AiLoading,
@@ -13,8 +14,11 @@ import {
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components.js";
-import { WordInput } from "@/app/components/client.js";
-import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks.js";
+import {
+  useAutomaticAsyncIterable,
+  useFake,
+  useSettings,
+} from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";

@@ -1,6 +1,6 @@
-import { Card } from "../Card.js";
-import { WordPillLink } from "../WordPillLink.js";
-import { WordPillSet } from "../WordPillSet.js";
+import { Card } from "../Card.jsx";
+import { WordPillLink } from "../WordPillLink.jsx";
+import { WordPillSet } from "../WordPillSet.jsx";
 import { serverApiClient } from "@/main/edge.js";
 
 interface Props {

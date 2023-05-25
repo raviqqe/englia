@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocation } from "react-use";
-import { SettingItem } from "./SettingItem.js";
+import { SettingItem } from "./SettingItem.jsx";
 import { Button, LinkIcon, ShareIcon } from "@/app/components.js";
 import { useShare } from "@/app/hooks.js";
 

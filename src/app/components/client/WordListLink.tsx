@@ -1,6 +1,7 @@
 "use client";
 
 import classNames from "classnames";
+import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
@@ -8,7 +9,6 @@ import styles from "./WordListLink.module.scss";
 import { useAutomaticFlatAsyncIterable } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client.js";
-import { defaultImport } from "default-import";
 
 const Link = defaultImport(defaultLink);
 

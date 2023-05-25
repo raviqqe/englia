@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import defaultUseWindowFocus from "use-window-focus";
@@ -10,7 +11,6 @@ import {
   subscriptionAvailabilityChecker,
   subscriptionChecker,
 } from "@/main/client.js";
-import { defaultImport } from "default-import";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 

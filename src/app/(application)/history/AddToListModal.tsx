@@ -1,8 +1,10 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
+import { WordListLink } from "@/app/components/client.js";
 import {
   CloseIconButton,
   Dialog,
@@ -11,10 +13,8 @@ import {
   Title,
   WordListList,
 } from "@/app/components.js";
-import { WordListLink } from "@/app/components/client.js";
 import { useFlatAsyncIterable } from "@/app/hooks.js";
 import { wordListLister } from "@/main/client.js";
-import { defaultImport } from "default-import";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

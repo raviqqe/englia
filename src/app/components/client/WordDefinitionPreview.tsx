@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense, use, cache } from "react";
-import { Link } from "../Link.js";
-import { LoadingText } from "../LoadingText.js";
+import { Link } from "../Link.jsx";
+import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities.js";
 import { clientApiClient } from "@/main/client.js";

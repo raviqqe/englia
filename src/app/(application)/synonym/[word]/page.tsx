@@ -1,6 +1,6 @@
 import styles from "./page.module.scss";
-import { AiBadge, Title } from "@/app/components.js";
 import { SynonymSet } from "@/app/components/client.js";
+import { AiBadge, Title } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utilities.js";
 
 export const runtime = "edge";

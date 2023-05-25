@@ -1,6 +1,6 @@
 import styles from "./page.module.scss";
-import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { WordDefinition } from "@/app/components/server.js";
+import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { buildDefinitionUrl } from "@/app/utilities.js";
 import { dictionaryService } from "@/main/edge.js";
 

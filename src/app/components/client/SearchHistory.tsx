@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { zip } from "lodash-unified";
 import { type ReactNode, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -13,10 +14,9 @@ import { WordPillLink } from "../WordPillLink.js";
 import styles from "./SearchHistory.module.scss";
 import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
-import { groupSavedWords, type SavedWord } from "@/domain.js";
 import * as time from "@/domain/time.js";
+import { groupSavedWords, type SavedWord } from "@/domain.js";
 import { searchHistoryLister } from "@/main/client.js";
-import { defaultImport } from "default-import";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

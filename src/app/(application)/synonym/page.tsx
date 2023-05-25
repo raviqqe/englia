@@ -1,4 +1,4 @@
-import { SearchPromotion } from "../definition/SearchPromotion.js";
+import { SearchPromotion } from "../definition/SearchPromotion.jsx";
 import styles from "./page.module.scss";
 import { AiBadge, Title } from "@/app/components.js";
 

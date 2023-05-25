@@ -1,9 +1,9 @@
 import { z } from "zod";
 import configuration from "@/configuration.json";
-import { KyTextHttpClient } from "@/infrastructure.js";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
+import { KyTextHttpClient } from "@/infrastructure.js";
 
 const [, , offset = "0"] = process.argv;
 const httpClient = new KyTextHttpClient();

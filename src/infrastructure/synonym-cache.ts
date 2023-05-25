@@ -1,5 +1,9 @@
 import { type StreamCache } from "./stream-cache.js";
-import { type Synonym, serializeSynonyms, deserializeSynonyms } from "@/domain.js";
+import {
+  type Synonym,
+  serializeSynonyms,
+  deserializeSynonyms,
+} from "@/domain.js";
 
 export class SynonymCache {
   constructor(private readonly streamCache: StreamCache) {}
