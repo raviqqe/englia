@@ -9,7 +9,7 @@ import {
   SignInDescription,
 } from "@/app/components.js";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export const metadata: Metadata = {
   title: createTitle("Sign In"),

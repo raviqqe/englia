@@ -4,7 +4,7 @@ import styles from "./page.module.scss";
 import { AiBadge, Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export const metadata: Metadata = { title: createTitle("Examples") };
 
