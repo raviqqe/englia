@@ -16,7 +16,6 @@ jobs:
       - run: npm install
       - run: npm run build:words
       - run: npm run build:suggestion-index
-      - run: npm run build:tsc
       - run: npm run build
         if: github.actor != 'dependabot[bot]'
         env:
