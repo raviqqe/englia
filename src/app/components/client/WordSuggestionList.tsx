@@ -20,7 +20,7 @@ interface Props {
   word: string;
 }
 
-export const WordSuggestionList = ({ listId, word }: Props) => (
+export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
   <datalist id={listId}>
     <Suspense>
       <Words word={word} />
