@@ -95,6 +95,7 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
+    esmExternals: false,
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
