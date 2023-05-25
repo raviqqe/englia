@@ -4,8 +4,6 @@ import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { buildDefinitionUrl } from "@/app/utilities.js";
 import { dictionaryService } from "@/main/edge.js";
 
-export const runtime = "edge";
-
 interface Props {
   searchParams?: { word?: string };
 }
