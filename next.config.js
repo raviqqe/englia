@@ -155,7 +155,7 @@ const nextConfiguration = {
     module: {
       ...configuration.module,
       rules: [
-        ...config.module.rules,
+        ...configuration.module.rules,
         {
           test: /.*.tsx?/,
           sideEffects: false,
