@@ -1,7 +1,7 @@
 import { writeFile, readFile } from "node:fs/promises";
 import { z } from "zod";
 
-// This script enforces the use of a browser bundle in a package.
+// TODO Remove this hack when the `enhanced-resolve` package is updated in Next.js.
 
 const [, , module] = z
   .tuple([z.unknown(), z.unknown(), z.string().min(1)])
