@@ -7,7 +7,7 @@ const suggestWords = cache((word: string) =>
   clientApiClient.suggestWords(word)
 );
 
-const Suggestions = ({ word }: { word: string }): JSX.Element => (
+const Words = ({ word }: { word: string }): JSX.Element => (
   <>
     {use(suggestWords(word)).map((word) => (
       <option key={word} value={word} />
@@ -23,7 +23,7 @@ interface Props {
 export const WordSuggestionList = ({ listId, word }: Props) => (
   <datalist id={listId}>
     <Suspense>
-      <Suggestions word={word} />
+      <Words word={word} />
     </Suspense>
   </datalist>
 );
