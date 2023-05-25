@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { redirect } from "next/navigation";
+import { redirect } from "next/navigation.js";
 import { buildCanonicalUrl } from "@/app/utilities.js";
 
 export const runtime = "edge";

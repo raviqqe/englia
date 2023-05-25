@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import { TbArrowBack } from "react-icons/tb/index.js";
 import { IconButton } from "@/app/components.js";
 

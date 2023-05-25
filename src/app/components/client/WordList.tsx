@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md/index.js";
 import useInfiniteScroll from "react-infinite-scroll-hook";

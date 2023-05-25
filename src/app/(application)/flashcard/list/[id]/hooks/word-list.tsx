@@ -2,7 +2,7 @@
 
 import { toFlatArray } from "@raviqqe/hidash/promise.js";
 import { shuffle } from "lodash-unified";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import {
   createContext,
   type ReactNode,
