@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { IoMdInformationCircleOutline } from "react-icons/io";
+import { IoMdInformationCircleOutline } from "react-icons/io/index.js";
 import styles from "./InformationButton.module.scss";
 
 interface Props {

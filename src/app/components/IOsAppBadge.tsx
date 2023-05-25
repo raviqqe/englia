@@ -1,4 +1,4 @@
-import { FaApple } from "react-icons/fa";
+import { FaApple } from "react-icons/fa/index.js";
 import { AppBadge } from "./AppBadge.js";
 import configuration from "@/configuration.json";
 
