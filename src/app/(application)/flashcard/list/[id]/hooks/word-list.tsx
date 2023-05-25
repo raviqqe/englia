@@ -36,10 +36,9 @@ interface Props {
 
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
-  const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
-  const { value: allWords } = useAsync(
-    () => toFlatArray(wordListWordLister.list(id)),
-    [id]
+  const list = use(useMemo(() => wordListFinder.find(id), [id]));
+  const allWords = use(
+    useMemo(() => toFlatArray(wordListWordLister.list(id)), [id])
   );
 
   const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
