@@ -40,9 +40,9 @@ var vitest_1 = require("vitest");
 var memory_cache_js_1 = require("./memory-cache.js");
 var test_js_1 = require("./test.js");
 var wikipedia_page_fetcher_js_1 = require("./wikipedia-page-fetcher.js");
-var apple_json_js_1 = require("@/../test/wikipedia/apple.json.js");
-var applePen_json_js_1 = require("@/../test/wikipedia/applePen.json.js");
-var reports_json_js_1 = require("@/../test/wikipedia/reports.json.js");
+var apple_json_js_1 = require("@/../test/wikipedia/apple.json");
+var applePen_json_js_1 = require("@/../test/wikipedia/applePen.json");
+var reports_json_js_1 = require("@/../test/wikipedia/reports.json");
 var fetcher = new wikipedia_page_fetcher_js_1.WikipediaPageFetcher(test_js_1.jsonHttpClient, new memory_cache_js_1.MemoryCache());
 (0, vitest_1.it)("checks an existent page", function () { return __awaiter(void 0, void 0, void 0, function () {
     var _a;

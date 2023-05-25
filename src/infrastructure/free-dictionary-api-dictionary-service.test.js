@@ -40,7 +40,7 @@ var vitest_1 = require("vitest");
 var free_dictionary_api_dictionary_service_js_1 = require("./free-dictionary-api-dictionary-service.js");
 var http_js_1 = require("./http.js");
 var test_js_1 = require("./test.js");
-var apple_json_js_1 = require("@/../test/free-dictionary-api/apple.json.js");
+var apple_json_js_1 = require("@/../test/free-dictionary-api/apple.json");
 var searcher = new free_dictionary_api_dictionary_service_js_1.FreeDictionaryApiDictionaryService(test_js_1.jsonHttpClient);
 (0, vitest_1.it)("searches a word", function () { return __awaiter(void 0, void 0, void 0, function () {
     var _a;

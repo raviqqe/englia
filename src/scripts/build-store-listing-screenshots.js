@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 var promises_1 = require("node:fs/promises");
-var screenshots_json_js_1 = require("@/../screenshots.json.js");
+var screenshots_json_js_1 = require("@/../screenshots.json");
 var configuration_json_1 = require("@/configuration.json");
 var screenshot_capturer_js_1 = require("@/infrastructure/screenshot-capturer.js");
 for (var _i = 0, _a = Object.entries(screenshots_json_js_1.default.storeListing.platforms); _i < _a.length; _i++) {

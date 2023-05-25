@@ -39,8 +39,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var vitest_1 = require("vitest");
 var test_js_1 = require("./test.js");
 var wiktionary_page_fetcher_js_1 = require("./wiktionary-page-fetcher.js");
-var apple_json_js_1 = require("@/../test/wiktionary/definition/json/apple.json.js");
-var applePen_json_js_1 = require("@/../test/wiktionary/definition/json/applePen.json.js");
+var apple_json_js_1 = require("@/../test/wiktionary/definition/json/apple.json");
+var applePen_json_js_1 = require("@/../test/wiktionary/definition/json/applePen.json");
 var fetcher = new wiktionary_page_fetcher_js_1.WiktionaryPageFetcher(test_js_1.jsonHttpClient);
 (0, vitest_1.it)("fetches a page", function () { return __awaiter(void 0, void 0, void 0, function () {
     var _a;

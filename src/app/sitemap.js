@@ -9,7 +9,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-var words_json_js_1 = require("@/../data/words.json.js");
+var words_json_js_1 = require("@/../data/words.json");
 var configuration_json_1 = require("@/configuration.json");
 var lastModified = new Date();
 exports.default = (function () {

@@ -1,7 +1,7 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient } from "./edge.js";
-import index from "@/../data/index.json.js";
-import words from "@/../data/words.json.js";
+import index from "@/../data/index.json";
+import words from "@/../data/words.json";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";

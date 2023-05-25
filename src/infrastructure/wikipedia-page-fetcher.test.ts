@@ -5,9 +5,9 @@ import {
   type WikipediaPage,
   WikipediaPageFetcher,
 } from "./wikipedia-page-fetcher.js";
-import appleJson from "@/../test/wikipedia/apple.json.js";
-import applePenJson from "@/../test/wikipedia/applePen.json.js";
-import reportsJson from "@/../test/wikipedia/reports.json.js";
+import appleJson from "@/../test/wikipedia/apple.json";
+import applePenJson from "@/../test/wikipedia/applePen.json";
+import reportsJson from "@/../test/wikipedia/reports.json";
 
 const fetcher = new WikipediaPageFetcher(
   jsonHttpClient,
