@@ -1,5 +1,3 @@
-// TODO Fix this.
-import Page from "../page.jsx";
 import { CancelButton } from "./CancelButton.jsx";
 import { SubscribeButton } from "./SubscribeButton.jsx";
 import { SubscriptionGuard } from "./SubscriptionGuard.jsx";
@@ -16,7 +14,6 @@ export const runtime = "edge";
 
 export default (): JSX.Element => (
   <>
-    <Page />
     <Modal center>
       <Dialog>
         <Title>Premium plan</Title>
