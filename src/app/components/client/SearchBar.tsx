@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation.js";
 import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
-import { useWordSuggestion } from "@/app/hooks.js";
 import { sanitizeInput } from "@/app/utilities.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
+import { WordSuggestionList } from "./WordSuggestionList.jsx";
 
 const prefetchDelay = 200;
 
@@ -44,7 +44,6 @@ export const SearchBar = ({
     prefetchDelay,
     [word]
   );
-  const words = useWordSuggestion(word);
 
   return (
     <form
@@ -67,11 +66,7 @@ export const SearchBar = ({
         type="text"
         value={word}
       />
-      <datalist id={listId}>
-        {words.map((word) => (
-          <option key={word} value={word} />
-        ))}
-      </datalist>
+      <WordSuggestionList listId={listId} word={word} />
       <button className={styles.button} type="submit">
         Search
       </button>
