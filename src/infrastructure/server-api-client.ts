@@ -1,4 +1,4 @@
-import { Client } from "onerpc/client.js";
+import { Client } from "onerpc/client";
 import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
 import type * as definitionApi from "@/app/api/definitions/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";

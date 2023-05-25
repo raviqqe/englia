@@ -1,5 +1,5 @@
 import { type Auth } from "firebase/auth";
-import { Client } from "onerpc/client.js";
+import { Client } from "onerpc/client";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
