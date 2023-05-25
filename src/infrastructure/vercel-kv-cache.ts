@@ -2,7 +2,10 @@ import { Cache } from "./cache";
 import kv from "@vercel/kv";
 
 export class VercelKvCache<T> extends Cache<T> {
-  constructor(private readonly namespace: string) {
+  constructor(
+    private readonly namespace: string,
+    private readonly expiry: number
+  ) {
     super();
   }
 
@@ -11,7 +14,7 @@ export class VercelKvCache<T> extends Cache<T> {
   }
 
   public async set(key: string, value: T): Promise<void> {
-    await kv.set(this.buildKey(key), value);
+    await kv.set(this.buildKey(key), value, { ex: this.expiry });
   }
 
   private buildKey(key: string): string {
