@@ -3,7 +3,7 @@ import {
   toIterable,
   toStream,
   toStringStream,
-} from "@raviqqe/hidash/stream.js";
+} from "@raviqqe/hidash/stream";
 import { type ExampleGenerationOptions } from "./example-generation-service.js";
 import { type StreamCache } from "./stream-cache.js";
 import { formatJson } from "@/domain/utilities/server.js";

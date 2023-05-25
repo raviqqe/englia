@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash/promise.js";
+import { sleep } from "@raviqqe/hidash/promise";
 import { it, expect } from "vitest";
 import { WordsOfTheDayLister } from "./words-of-the-day-lister.js";
 import { getToday, getYesterday } from "@/domain/time.js";

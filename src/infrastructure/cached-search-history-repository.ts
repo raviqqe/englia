@@ -1,4 +1,4 @@
-import { flatSlice, filter } from "@raviqqe/hidash/promise.js";
+import { flatSlice, filter } from "@raviqqe/hidash/promise";
 import { type DataClearer } from "./data-clearer.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";

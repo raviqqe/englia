@@ -1,5 +1,5 @@
-import { parse } from "@raviqqe/hidash/csv.js";
-import { filter, map } from "@raviqqe/hidash/promise.js";
+import { parse } from "@raviqqe/hidash/csv";
+import { filter, map } from "@raviqqe/hidash/promise";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { type Synonym, normalizeText } from "@/domain.js";

@@ -1,4 +1,4 @@
-import { toArray } from "@raviqqe/hidash/promise.js";
+import { toArray } from "@raviqqe/hidash/promise";
 import { it, expect, beforeEach } from "vitest";
 import { FlashcardWordListLister } from "./flashcard-word-list-lister.js";
 import { WordListLister } from "./word-list-lister.js";

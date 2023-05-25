@@ -1,4 +1,4 @@
-import { isAlphabetic } from "@raviqqe/hidash/string.js";
+import { isAlphabetic } from "@raviqqe/hidash/string";
 import {
   choice,
   many,
