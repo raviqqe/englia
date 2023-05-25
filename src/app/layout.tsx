@@ -4,8 +4,8 @@ import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import Script from "next/script";
 import { type ReactNode } from "react";
-import { GoogleAnalytics } from "./GoogleAnalytics";
-import { ServiceWorker } from "./ServiceWorker";
+import { GoogleAnalytics } from "./GoogleAnalytics.js";
+import { ServiceWorker } from "./ServiceWorker.js";
 import configuration from "@/configuration.json";
 import "./global.scss";
 

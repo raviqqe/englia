@@ -1,5 +1,5 @@
-import { type AuthenticationController } from "@/infrastructure";
-import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
+import { type AuthenticationController } from "@/infrastructure.js";
+import { type CurrentUserRepository } from "@/infrastructure/current-user-repository.js";
 
 export class SubscriptionChecker {
   constructor(

@@ -1,5 +1,5 @@
-import { CancelButton } from "@/app/components";
-import { purchaseController } from "@/main/client";
+import { CancelButton } from "@/app/components.js";
+import { purchaseController } from "@/main/client.js";
 
 export const CancelSubscriptionButton = (): JSX.Element => (
   <CancelButton onClick={() => purchaseController.cancelSubscription()} />

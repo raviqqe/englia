@@ -1,16 +1,16 @@
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem";
-import { AccountSettingItem } from "./AccountSettingItem";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem";
-import { ThemeSettingItem } from "./ThemeSettingItem";
-import { WebAppSettingItem } from "./WebAppSettingItem";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
+import { AccountSettingItem } from "./AccountSettingItem.js";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
+import { ThemeSettingItem } from "./ThemeSettingItem.js";
+import { WebAppSettingItem } from "./WebAppSettingItem.js";
 import styles from "./page.module.scss";
 import {
   ExternalLink,
   Footer,
   Title,
   WiktionaryNotice,
-} from "@/app/components";
-import { createTitle } from "@/app/utilities";
+} from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
 import configuration from "@/configuration.json";
 
 export const runtime = "edge";

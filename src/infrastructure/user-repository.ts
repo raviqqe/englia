@@ -1,4 +1,4 @@
-import { type User } from "@/domain";
+import { type User } from "@/domain.js";
 
 export interface UserRepository {
   find(id: string): Promise<User>;

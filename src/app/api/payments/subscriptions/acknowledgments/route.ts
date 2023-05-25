@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
-} from "@/main/server";
+} from "@/main/server.js";
 
 export const POST = mutate(
   z.string(),

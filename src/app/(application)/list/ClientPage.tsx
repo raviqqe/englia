@@ -8,10 +8,10 @@ import {
   SignInRequiredMessage,
   Title,
   WordListList,
-} from "@/app/components";
-import { CreateListButton, WordListLink } from "@/app/components/client";
-import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks";
-import { wordListLister } from "@/main/client";
+} from "@/app/components.js";
+import { CreateListButton, WordListLink } from "@/app/components/client.js";
+import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks.js";
+import { wordListLister } from "@/main/client.js";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

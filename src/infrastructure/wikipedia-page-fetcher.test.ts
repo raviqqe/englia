@@ -1,13 +1,13 @@
 import { it, expect } from "vitest";
-import { MemoryCache } from "./memory-cache";
-import { jsonHttpClient } from "./test";
+import { MemoryCache } from "./memory-cache.js";
+import { jsonHttpClient } from "./test.js";
 import {
   type WikipediaPage,
   WikipediaPageFetcher,
-} from "./wikipedia-page-fetcher";
-import appleJson from "@/../test/wikipedia/apple.json";
-import applePenJson from "@/../test/wikipedia/applePen.json";
-import reportsJson from "@/../test/wikipedia/reports.json";
+} from "./wikipedia-page-fetcher.js";
+import appleJson from "@/../test/wikipedia/apple.json.js";
+import applePenJson from "@/../test/wikipedia/applePen.json.js";
+import reportsJson from "@/../test/wikipedia/reports.json.js";
 
 const fetcher = new WikipediaPageFetcher(
   jsonHttpClient,

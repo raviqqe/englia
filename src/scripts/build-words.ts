@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { KyTextHttpClient } from "@/infrastructure";
-import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
+import { KyTextHttpClient } from "@/infrastructure.js";
+import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 
 const dataDirectory = "data";
 

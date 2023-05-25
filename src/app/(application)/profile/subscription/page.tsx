@@ -1,15 +1,15 @@
-import Page from "../page";
-import { CancelButton } from "./CancelButton";
-import { SubscribeButton } from "./SubscribeButton";
-import { SubscriptionGuard } from "./SubscriptionGuard";
-import { SubscriptionPrice } from "./SubscriptionPrice";
+import Page from "../page.js";
+import { CancelButton } from "./CancelButton.js";
+import { SubscribeButton } from "./SubscribeButton.js";
+import { SubscriptionGuard } from "./SubscriptionGuard.js";
+import { SubscriptionPrice } from "./SubscriptionPrice.js";
 import {
   Dialog,
   ButtonGroup,
   Modal,
   PremiumPlanDescription,
   Title,
-} from "@/app/components";
+} from "@/app/components.js";
 
 export const runtime = "edge";
 

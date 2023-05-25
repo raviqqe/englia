@@ -1,7 +1,7 @@
 import ky from "ky";
 import { headers } from "next/headers";
 import configuration from "@/configuration.json";
-import { frequentWordFetcher } from "@/main/edge";
+import { frequentWordFetcher } from "@/main/edge.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];

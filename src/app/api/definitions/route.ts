@@ -1,8 +1,8 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities";
-import { type WordDefinition } from "@/domain";
-import { dictionaryService } from "@/main/server";
+import { queryRouteHeaders } from "@/app/utilities.js";
+import { type WordDefinition } from "@/domain.js";
+import { dictionaryService } from "@/main/server.js";
 
 export const GET = query(
   z.string(),

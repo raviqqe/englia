@@ -1,7 +1,7 @@
-import { NextButton } from "./NextButton";
-import { Flashcard } from "@/app/components";
-import { decodeWordSlug } from "@/app/utilities";
-import { serverApiClient } from "@/main/edge";
+import { NextButton } from "./NextButton.js";
+import { Flashcard } from "@/app/components.js";
+import { decodeWordSlug } from "@/app/utilities.js";
+import { serverApiClient } from "@/main/edge.js";
 
 export const runtime = "edge";
 

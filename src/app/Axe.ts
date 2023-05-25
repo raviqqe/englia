@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { productionBuild } from "@/environment";
+import { productionBuild } from "@/environment.js";
 
 // Compiling Axe is so expensive that Vercel kills Next.js builds.
 // So we disable it by default.

@@ -1,6 +1,6 @@
-import { WordPillLink } from "./WordPillLink";
-import { WordPillSet } from "./WordPillSet";
-import { serverApiClient } from "@/main/edge";
+import { WordPillLink } from "./WordPillLink.js";
+import { WordPillSet } from "./WordPillSet.js";
+import { serverApiClient } from "@/main/edge.js";
 
 const limit = 10;
 

@@ -1,10 +1,10 @@
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
-import { WordVariantLister } from "@/application/word-variant-lister";
-import { type TextHttpClient, type DictionaryService } from "@/infrastructure";
-import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher";
-import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client";
-import { ServerApiClient } from "@/infrastructure/server-api-client";
-import { WebDictionaryService } from "@/infrastructure/web-dictionary-service";
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordVariantLister } from "@/application/word-variant-lister.js";
+import { type TextHttpClient, type DictionaryService } from "@/infrastructure.js";
+import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
+import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
+import { ServerApiClient } from "@/infrastructure/server-api-client.js";
+import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 
 // Infrastructure
 

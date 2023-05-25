@@ -3,7 +3,7 @@
 import classNames from "classnames/bind";
 import { type ReactNode } from "react";
 import styles from "./ImageContainer.module.scss";
-import { useVisible } from "@/app/hooks";
+import { useVisible } from "@/app/hooks.js";
 
 const classes = classNames.bind(styles);
 

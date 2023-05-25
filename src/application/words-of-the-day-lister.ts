@@ -1,6 +1,6 @@
-import { getToday, getYesterday } from "@/domain/time";
-import { type Cache, type ErrorReporter } from "@/infrastructure";
-import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service";
+import { getToday, getYesterday } from "@/domain/time.js";
+import { type Cache, type ErrorReporter } from "@/infrastructure.js";
+import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service.js";
 
 // TODO Use a singleton cache.
 export class WordsOfTheDayLister {

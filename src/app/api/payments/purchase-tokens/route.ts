@@ -1,6 +1,6 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { httpRequestAuthorizer, subscriptionRepository } from "@/main/server";
+import { httpRequestAuthorizer, subscriptionRepository } from "@/main/server.js";
 
 export const GET = query(
   z.string(),

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
-import { WordPillLink } from "./WordPillLink";
+import { WordPillLink } from "./WordPillLink.js";
 
 it("renders", () => {
   expect(

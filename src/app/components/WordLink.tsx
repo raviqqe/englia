@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { memo } from "react";
-import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities";
+import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities.js";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
 

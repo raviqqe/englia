@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffectOnce } from "react-use";
-import { toast } from "@/app/utilities/client";
+import { toast } from "@/app/utilities/client.js";
 
 const notify = () => {
   if (!window.navigator.onLine) {

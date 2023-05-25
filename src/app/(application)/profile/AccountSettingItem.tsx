@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./AccountSettingItem.module.scss";
-import { SettingItem } from "./SettingItem";
-import { SignOutButton } from "./SignOutButton";
+import { SettingItem } from "./SettingItem.js";
+import { SignOutButton } from "./SignOutButton.js";
 import {
   AppleSignInButton,
   BooleanStatus,
@@ -10,8 +10,8 @@ import {
   LoadingPlaceholder,
   MicrosoftSignInButton,
   SignInDescription,
-} from "@/app/components";
-import { useSettings } from "@/app/hooks";
+} from "@/app/components.js";
+import { useSettings } from "@/app/hooks.js";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

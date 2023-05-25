@@ -1,8 +1,8 @@
 import { parse } from "@raviqqe/hidash/csv.js";
 import { filter, map } from "@raviqqe/hidash/promise.js";
-import { type ThesaurusService } from "../thesaurus-service";
-import { type OpenAiChatCompleter } from "./open-ai-chat-completer";
-import { type Synonym, normalizeText } from "@/domain";
+import { type ThesaurusService } from "../thesaurus-service.js";
+import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
+import { type Synonym, normalizeText } from "@/domain.js";
 
 const limit = 30;
 

@@ -10,10 +10,10 @@ import {
   SignInRequiredMessage,
   Title,
   WordListList,
-} from "@/app/components";
-import { WordListLink } from "@/app/components/client";
-import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
-import { flashcardWordListLister } from "@/main/client";
+} from "@/app/components.js";
+import { WordListLink } from "@/app/components/client.js";
+import { useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
+import { flashcardWordListLister } from "@/main/client.js";
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

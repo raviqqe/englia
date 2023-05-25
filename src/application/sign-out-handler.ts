@@ -1,7 +1,7 @@
 import {
   type DataClearer,
   type AuthenticationController,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class SignOutHandler {
   constructor(

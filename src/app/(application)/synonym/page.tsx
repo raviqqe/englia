@@ -1,6 +1,6 @@
-import { SearchPromotion } from "../definition/SearchPromotion";
+import { SearchPromotion } from "../definition/SearchPromotion.js";
 import styles from "./page.module.scss";
-import { AiBadge, Title } from "@/app/components";
+import { AiBadge, Title } from "@/app/components.js";
 
 export const runtime = "edge";
 

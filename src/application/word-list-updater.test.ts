@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import { WordListUpdater } from "./word-list-updater";
+import { WordListUpdater } from "./word-list-updater.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test";
+} from "@/infrastructure/test.js";
 
 const updater = new WordListUpdater(
   authenticationController,

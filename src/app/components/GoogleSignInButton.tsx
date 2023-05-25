@@ -1,6 +1,6 @@
 import { FaGoogle } from "react-icons/fa";
-import { SignInButton } from "./client";
-import { AuthenticationProvider } from "@/domain";
+import { SignInButton } from "./client.js";
+import { AuthenticationProvider } from "@/domain.js";
 
 export const GoogleSignInButton = (): JSX.Element => (
   <SignInButton

@@ -1,7 +1,7 @@
 import { it, expect, beforeEach } from "vitest";
-import { CachedWordListRepository } from "./cached-word-list-repository";
-import { wordListRepository } from "./test/word-list-repository";
-import { type WordListRepository } from "./word-list-repository";
+import { CachedWordListRepository } from "./cached-word-list-repository.js";
+import { wordListRepository } from "./test/word-list-repository.js";
+import { type WordListRepository } from "./word-list-repository.js";
 
 const input = { name: "foo", time: new Date() };
 const list = { id: "1", ...input };

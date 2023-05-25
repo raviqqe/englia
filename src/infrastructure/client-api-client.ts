@@ -1,16 +1,16 @@
 import { type Auth } from "firebase/auth";
 import { Client } from "onerpc/client.js";
-import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route";
-import type * as exampleApi from "@/app/api/examples/route";
-import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route";
-import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route";
-import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/updates/route";
-import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route";
-import type * as suggestionApi from "@/app/api/suggestions/route";
-import type * as synonymApi from "@/app/api/synonyms/route";
-import type * as variantsApi from "@/app/api/variants/route";
-import { type Synonym, type SimpleWordDefinition } from "@/domain";
-import { type ExampleGenerationOptions } from "@/infrastructure";
+import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
+import type * as exampleApi from "@/app/api/examples/route.js";
+import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
+import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route.js";
+import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/updates/route.js";
+import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route.js";
+import type * as suggestionApi from "@/app/api/suggestions/route.js";
+import type * as synonymApi from "@/app/api/synonyms/route.js";
+import type * as variantsApi from "@/app/api/variants/route.js";
+import { type Synonym, type SimpleWordDefinition } from "@/domain.js";
+import { type ExampleGenerationOptions } from "@/infrastructure.js";
 
 export class ClientApiClient {
   private readonly client: Client = new Client(async () => ({

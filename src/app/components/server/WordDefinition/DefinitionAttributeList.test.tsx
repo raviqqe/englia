@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
-import { DefinitionAttributeList } from "./DefinitionAttributeList";
+import { DefinitionAttributeList } from "./DefinitionAttributeList.js";
 
 it("renders no attribute", () => {
   expect(

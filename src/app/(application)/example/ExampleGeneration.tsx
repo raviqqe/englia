@@ -12,12 +12,12 @@ import {
   Loading,
   SignInRequiredMessage,
   TextInput,
-} from "@/app/components";
-import { WordInput } from "@/app/components/client";
-import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks";
+} from "@/app/components.js";
+import { WordInput } from "@/app/components/client.js";
+import { useAutomaticAsyncIterable, useFake, useSettings } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
-import { normalizeText } from "@/domain";
-import { clientApiClient } from "@/main/client";
+import { normalizeText } from "@/domain.js";
+import { clientApiClient } from "@/main/client.js";
 
 const listVariants = cache(
   (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)

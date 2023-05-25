@@ -1,9 +1,9 @@
 import { compact } from "lodash-unified";
 import styles from "./PartOfSpeech.module.scss";
-import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition";
-import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList";
-import { WordAttributeList } from "./WordAttributeList";
-import type * as domain from "@/domain";
+import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.js";
+import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
+import { WordAttributeList } from "./WordAttributeList.js";
+import type * as domain from "@/domain.js";
 
 interface Props {
   actionable?: boolean;

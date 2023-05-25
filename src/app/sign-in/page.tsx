@@ -1,13 +1,13 @@
 import { type Metadata } from "next";
-import { createTitle } from "../utilities";
-import { SignInRedirect } from "./SignInRedirect";
+import { createTitle } from "../utilities.js";
+import { SignInRedirect } from "./SignInRedirect.js";
 import styles from "./page.module.scss";
 import {
   AppleSignInButton,
   GoogleSignInButton,
   MicrosoftSignInButton,
   SignInDescription,
-} from "@/app/components";
+} from "@/app/components.js";
 
 export const runtime = "edge";
 

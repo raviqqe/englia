@@ -3,11 +3,11 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { memo, useMemo } from "react";
-import { LoadingText } from "../LoadingText";
+import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.scss";
-import { useAutomaticFlatAsyncIterable } from "@/app/hooks";
-import { type WordList } from "@/domain";
-import { wordListRepository } from "@/main/client";
+import { useAutomaticFlatAsyncIterable } from "@/app/hooks.js";
+import { type WordList } from "@/domain.js";
+import { wordListRepository } from "@/main/client.js";
 
 interface Props {
   className?: string;

@@ -12,8 +12,8 @@ import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType } from "htmlparser2";
-import { removeAnnotations } from "../normalization";
-import { normalizeText } from "@/domain";
+import { removeAnnotations } from "../normalization.js";
+import { normalizeText } from "@/domain.js";
 
 export const element = (
   test: (element: Element) => boolean
