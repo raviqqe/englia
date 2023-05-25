@@ -1,4 +1,3 @@
-import { isIdleCallbackAvailable } from "@/app/utilities.js";
 import { AccountDeleter } from "@/application/account-deleter.js";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister.js";
 import { SearchHistoryLister } from "@/application/search-history-lister.js";
@@ -168,16 +167,3 @@ export const flashcardWordListLister = new FlashcardWordListLister(
   wordListLister,
   wordListRepository
 );
-
-// Jobs
-
-if (isIdleCallbackAvailable()) {
-  window.requestIdleCallback(
-    () =>
-      void (async () => {
-        if (await authenticationController.isSignedIn()) {
-          await firestoreWordListRepository.migrate();
-        }
-      })()
-  );
-}
