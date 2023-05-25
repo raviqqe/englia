@@ -51,7 +51,7 @@ export default ({ children }: Props): JSX.Element => (
       <GoogleAnalytics
         measurementId={configuration.googleAnalytics.measurementId}
       />
-      <Script>
+      <Script defer strategy="afterInteractive">
         {`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
