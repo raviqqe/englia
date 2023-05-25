@@ -1,8 +1,8 @@
 "use client";
 
+import { use, useMemo } from "react";
 import { emptyName } from "@/app/utilities.js";
 import { wordListFinder } from "@/main/client.js";
-import { use, useMemo } from "react";
 
 interface Props {
   id: string;
