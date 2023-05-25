@@ -13,7 +13,7 @@ import {
 import { createTitle } from "@/app/utilities.js";
 import configuration from "@/configuration.json";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const metadata = { title: createTitle("Profile") };
 

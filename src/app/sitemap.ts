@@ -2,6 +2,8 @@ import { type MetadataRoute } from "next";
 import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
 
+export const runtime = "nodejs";
+
 const lastModified = new Date();
 
 export default (): MetadataRoute.Sitemap =>
