@@ -5,7 +5,7 @@ import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export const revalidate = 86400; // 1 day
 
