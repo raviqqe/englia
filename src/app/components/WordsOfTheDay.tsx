@@ -1,6 +1,6 @@
 import { WordPillLink } from "./WordPillLink.jsx";
 import { WordPillSet } from "./WordPillSet.jsx";
-import { wordsOfTheDayLister } from "@/main/server.js";
+import { serverApiClient } from "@/main/edge.js";
 
 const limit = 10;
 
@@ -14,7 +14,7 @@ export const WordsOfTheDay = async ({
   prefetch,
 }: Props): Promise<JSX.Element> => (
   <WordPillSet className={className}>
-    {(await wordsOfTheDayLister.list())
+    {(await serverApiClient.listWordsOfTheDay())
       .reverse()
       .slice(0, limit)
       .map((word) => (
