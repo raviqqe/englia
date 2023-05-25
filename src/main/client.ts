@@ -1,4 +1,3 @@
-import { isIdleCallbackAvailable } from "@/app/utilities.js";
 import { AccountDeleter } from "@/application/account-deleter.js";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister.js";
 import { SearchHistoryLister } from "@/application/search-history-lister.js";
