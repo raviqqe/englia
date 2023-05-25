@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link.js";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon.js";

@@ -1,6 +1,6 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { Roboto_Slab } from "next/font/google";
-import Link from "next/link";
+import Link from "next/link.js";
 import {
   FaBoxes,
   FaHistory,

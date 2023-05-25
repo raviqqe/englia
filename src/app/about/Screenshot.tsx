@@ -1,4 +1,4 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { Image } from "./Image.js";
 import styles from "./Screenshot.module.scss";
 

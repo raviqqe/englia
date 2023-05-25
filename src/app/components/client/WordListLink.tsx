@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import Link from "next/link";
+import Link from "next/link.js";
 import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.scss";

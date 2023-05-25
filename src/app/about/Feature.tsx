@@ -1,4 +1,4 @@
-import classNames from "classnames/bind";
+import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./Feature.module.scss";
 import { ImageContainer } from "./ImageContainer.js";
