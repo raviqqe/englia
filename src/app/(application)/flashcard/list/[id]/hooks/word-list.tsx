@@ -11,7 +11,7 @@ import {
   useMemo,
   useEffect,
 } from "react";
-import { useAsync, useSessionStorage } from "react-use";
+import { useSessionStorage } from "react-use";
 import { type WordList } from "@/domain.js";
 import { wordListFinder, wordListWordLister } from "@/main/client.js";
 
@@ -77,7 +77,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
       value={{
         list: list ?? null,
         next,
-        start: allWords?.length ? start : null,
+        start: allWords.length ? start : null,
       }}
     >
       {children}
