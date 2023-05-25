@@ -4,8 +4,6 @@ import { SearchHistory } from "./SearchHistory";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
 
-export const runtime = "edge";
-
 interface Props {
   params: {
     id: string;
