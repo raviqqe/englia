@@ -9,7 +9,7 @@ const directory = "node_modules/react-icons";
 for (const subDirectory of await readdir(directory)) {
   const path = join(directory, subDirectory, "package.json");
 
-  if (!existsSync(path) && subDirectory !== "lib") {
+  if (!existsSync(path) || subDirectory === "lib") {
     continue;
   }
 
