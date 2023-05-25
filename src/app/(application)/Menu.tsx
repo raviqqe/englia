@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { Roboto_Slab } from "next/font/google";
-import Link from "next/link.js";
+import defaultLink from "next/link.js";
 import {
   FaBoxes,
   FaHistory,
@@ -14,6 +14,9 @@ import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.js";
 import { AiBadge, ApplicationName } from "@/app/components.js";
 import configuration from "@/configuration.json";
+import { defaultImport } from "default-import";
+
+const Link = defaultImport(defaultLink);
 
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
