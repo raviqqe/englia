@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
-import Script from "next/script";
+import Script from "next/script.js";
 import { type ReactNode } from "react";
 import { GoogleAnalytics } from "./GoogleAnalytics.js";
 import { ServiceWorker } from "./ServiceWorker.js";

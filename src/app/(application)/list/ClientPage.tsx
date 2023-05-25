@@ -1,6 +1,6 @@
 "use client";
 
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
 import {
   Loading,
@@ -10,8 +10,15 @@ import {
   WordListList,
 } from "@/app/components.js";
 import { CreateListButton, WordListLink } from "@/app/components/client.js";
-import { useFlatAsyncIterable, useMemoRetry, useSettings } from "@/app/hooks.js";
+import {
+  useFlatAsyncIterable,
+  useMemoRetry,
+  useSettings,
+} from "@/app/hooks.js";
 import { wordListLister } from "@/main/client.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

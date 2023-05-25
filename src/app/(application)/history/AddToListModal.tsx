@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import {
   CloseIconButton,
@@ -14,6 +14,9 @@ import {
 import { WordListLink } from "@/app/components/client.js";
 import { useFlatAsyncIterable } from "@/app/hooks.js";
 import { wordListLister } from "@/main/client.js";
+import { defaultImport } from "default-import";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   onClose: () => void;
