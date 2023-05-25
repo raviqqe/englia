@@ -105,13 +105,6 @@ const nextConfiguration = {
         "node_modules/@swc/core-linux-x64-musl",
       ],
     },
-    resolve: {
-      ...configuration.resolve,
-      extensionAlias: {
-        ".js": [".ts", ".js"],
-        ".jsx": [".tsx", ".jsx"],
-      },
-    },
     turbo: {},
     webpackBuildWorker: true,
   },
@@ -158,6 +151,13 @@ const nextConfiguration = {
     experiments: {
       ...configuration.experiments,
       topLevelAwait: true,
+    },
+    resolve: {
+      ...configuration.resolve,
+      extensionAlias: {
+        ".js": [".ts", ".js"],
+        ".jsx": [".tsx", ".jsx"],
+      },
     },
   }),
 };
