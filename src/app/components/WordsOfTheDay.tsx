@@ -1,6 +1,6 @@
-import { wordsOfTheDayLister } from "@/main/server.js";
 import { WordPillLink } from "./WordPillLink.jsx";
 import { WordPillSet } from "./WordPillSet.jsx";
+import { wordsOfTheDayLister } from "@/main/server.js";
 
 const limit = 10;
 
