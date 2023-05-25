@@ -1,6 +1,6 @@
 "use client";
 
-import { RiHeartAddFill } from "react-icons/ri/index.esm.js";
+import { RiHeartAddFill } from "react-icons/ri";
 import { Button } from "../Button.jsx";
 import { useSettings } from "@/app/hooks.js";
 

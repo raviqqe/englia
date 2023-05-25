@@ -1,4 +1,4 @@
-import { FaWindows } from "react-icons/fa/index.esm.js";
+import { FaWindows } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.jsx";
 import configuration from "@/configuration.json";
 

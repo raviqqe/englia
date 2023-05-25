@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation.js";
 import { useState } from "react";
-import { MdDriveFileRenameOutline } from "react-icons/md/index.esm.js";
+import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Button } from "../Button.jsx";
 import { FlatButton } from "../FlatButton.jsx";

@@ -1,6 +1,6 @@
 "use client";
 
-import { MdLogout } from "react-icons/md/index.esm.js";
+import { MdLogout } from "react-icons/md";
 import { Button } from "@/app/components.js";
 import { useSettings } from "@/app/hooks.js";
 import { signOutHandler } from "@/main/client.js";

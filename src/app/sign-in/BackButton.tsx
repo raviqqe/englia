@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation.js";
-import { TbArrowBack } from "react-icons/tb/index.esm.js";
+import { TbArrowBack } from "react-icons/tb";
 import { IconButton } from "@/app/components.js";
 
 export const BackButton = (): JSX.Element => {

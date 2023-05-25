@@ -1,4 +1,4 @@
-import { FaPlus } from "react-icons/fa/index.esm.js";
+import { FaPlus } from "react-icons/fa";
 
 interface Props {
   className?: string;

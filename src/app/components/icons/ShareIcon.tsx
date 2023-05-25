@@ -1,3 +1,3 @@
-import { TbShare } from "react-icons/tb/index.esm.js";
+import { TbShare } from "react-icons/tb";
 
 export const ShareIcon = (): JSX.Element => <TbShare />;

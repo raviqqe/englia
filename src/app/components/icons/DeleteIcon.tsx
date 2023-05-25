@@ -1,3 +1,3 @@
-import { MdDeleteForever } from "react-icons/md/index.esm.js";
+import { MdDeleteForever } from "react-icons/md";
 
 export const DeleteIcon = (): JSX.Element => <MdDeleteForever />;
