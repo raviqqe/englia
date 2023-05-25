@@ -1,4 +1,7 @@
-import Script from "next/script.js";
+import { defaultImport } from "default-import";
+import defaultScript from "next/script.js";
+
+const Script = defaultImport(defaultScript);
 
 interface Props {
   measurementId: string;

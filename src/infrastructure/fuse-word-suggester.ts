@@ -12,7 +12,7 @@ interface FuseIndex {
 }
 
 export class FuseWordSuggester implements WordSuggester {
-  private readonly fuse: Fuse<string>;
+  private readonly fuse: defaultFuse.default<string>;
 
   constructor(words: string[], index: FuseIndex) {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));

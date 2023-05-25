@@ -13,7 +13,11 @@ export const Axe = (): null => {
 
     const axe = await import("@axe-core/react");
 
-    await axe.default(await import("react"), await import("react-dom"), 1000);
+    await axe.default.default(
+      await import("react"),
+      await import("react-dom"),
+      1000
+    );
   }, []);
 
   return null;

@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { headers } from "next/headers.js";
 import configuration from "@/configuration.json";
 import { textHttpClient } from "@/main/edge.js";
 

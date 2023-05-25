@@ -1,8 +1,11 @@
-import Link from "next/link.js";
+import defaultLink from "next/link.js";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utilities.js";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
+import { defaultImport } from "default-import";
+
+const Link = defaultImport(defaultLink);
 
 const ignoredWords = new Set([
   ...configuration.commonWords,

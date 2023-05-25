@@ -1,5 +1,5 @@
 import ky from "ky";
-import { headers } from "next/headers";
+import { headers } from "next/headers.js";
 import configuration from "@/configuration.json";
 import { frequentWordFetcher } from "@/main/edge.js";
 
