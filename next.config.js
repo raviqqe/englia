@@ -152,16 +152,6 @@ const nextConfiguration = {
       ...configuration.experiments,
       topLevelAwait: true,
     },
-    module: {
-      ...configuration.module,
-      rules: [
-        ...configuration.module.rules,
-        {
-          test: /.*.tsx?/,
-          sideEffects: false,
-        },
-      ],
-    },
     resolve: {
       ...configuration.resolve,
       extensionAlias: {
