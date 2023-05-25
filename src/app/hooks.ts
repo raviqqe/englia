@@ -2,7 +2,7 @@
 
 export * from "./hooks/async-iterable.js";
 export * from "./hooks/fake.js";
-export * from "./hooks/letter-id.jsx";
+export * from "./hooks/letter-id.js";
 export * from "./hooks/link-click.js";
 export * from "./hooks/locale.js";
 export * from "./hooks/memo-retry.js";
