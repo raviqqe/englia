@@ -1,5 +1,3 @@
-"use client";
-
 export * from "./client/AddToListButton.jsx";
 export * from "./client/CreateListButton.jsx";
 export * from "./client/GoogleAd.jsx";

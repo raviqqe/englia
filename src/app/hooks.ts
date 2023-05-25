@@ -1,5 +1,3 @@
-"use client";
-
 export * from "./hooks/async-iterable.js";
 export * from "./hooks/fake.js";
 export * from "./hooks/letter-id.js";

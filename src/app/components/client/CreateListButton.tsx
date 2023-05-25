@@ -1,3 +1,5 @@
+"use client";
+
 import { AddIcon } from "../icons.js";
 import styles from "./CreateListButton.module.scss";
 import { wordListCreator } from "@/main/client.js";
