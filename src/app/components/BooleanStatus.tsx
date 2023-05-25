@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { FaCheckCircle, FaRegTimesCircle } from "react-icons/fa/index.js";
+import { FaCheckCircle, FaRegTimesCircle } from "react-icons/fa/index.esm.js";
 import styles from "./BooleanStatus.module.scss";
 
 const classes = classNames.bind(styles);

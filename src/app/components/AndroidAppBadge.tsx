@@ -1,4 +1,4 @@
-import { FaAndroid } from "react-icons/fa/index.js";
+import { FaAndroid } from "react-icons/fa/index.esm.js";
 import { AppBadge } from "./AppBadge.jsx";
 import configuration from "@/configuration.json";
 

@@ -9,8 +9,8 @@ import {
   FaProjectDiagram,
   FaSearch,
   FaUser,
-} from "react-icons/fa/index.js";
-import { IoMdFlash } from "react-icons/io/index.js";
+} from "react-icons/fa/index.esm.js";
+import { IoMdFlash } from "react-icons/io/index.esm.js";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
 import { AiBadge, ApplicationName } from "@/app/components.js";

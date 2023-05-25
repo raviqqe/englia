@@ -1,4 +1,4 @@
-import { AiFillRobot } from "react-icons/ai/index.js";
+import { AiFillRobot } from "react-icons/ai/index.esm.js";
 
 interface Props {
   className?: string;

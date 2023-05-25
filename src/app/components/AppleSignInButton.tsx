@@ -1,4 +1,4 @@
-import { FaApple } from "react-icons/fa/index.js";
+import { FaApple } from "react-icons/fa/index.esm.js";
 import { SignInButton } from "./client/SignInButton.jsx";
 import { AuthenticationProvider } from "@/domain.js";
 
