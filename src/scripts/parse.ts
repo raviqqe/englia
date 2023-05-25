@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { parseDefinition } from "@/infrastructure/wiktionary";
+import { parseDefinition } from "@/infrastructure/wiktionary.js";
 
 const [, , path] = z
   .tuple([z.string(), z.string(), z.string().min(1)])

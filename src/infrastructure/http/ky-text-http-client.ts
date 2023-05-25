@@ -1,6 +1,6 @@
 import ky, { HTTPError } from "ky";
-import { HttpError } from "./http-error";
-import { type TextHttpClient } from "./text-http-client";
+import { HttpError } from "./http-error.js";
+import { type TextHttpClient } from "./text-http-client.js";
 
 export class KyTextHttpClient implements TextHttpClient {
   public async get(url: string): Promise<string> {

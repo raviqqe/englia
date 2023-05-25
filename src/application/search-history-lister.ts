@@ -1,10 +1,10 @@
-import { flatSlice, defer } from "@raviqqe/hidash/promise.js";
-import { type SubscriptionChecker } from "./subscription-checker";
-import { type SavedWord } from "@/domain";
+import { flatSlice, defer } from "@raviqqe/hidash/promise";
+import { type SubscriptionChecker } from "./subscription-checker.js";
+import { type SavedWord } from "@/domain.js";
 import {
   type AuthenticationController,
   type SearchHistoryRepository,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class SearchHistoryLister {
   private readonly isUserSubscribed = defer(() =>

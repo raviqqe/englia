@@ -1,5 +1,5 @@
-import { DeleteAccountButton } from "./DeleteAccountButton";
-import { SettingItem } from "./SettingItem";
+import { DeleteAccountButton } from "./DeleteAccountButton.jsx";
+import { SettingItem } from "./SettingItem.jsx";
 
 export const AccountDeletionSettingItem = (): JSX.Element => (
   <SettingItem

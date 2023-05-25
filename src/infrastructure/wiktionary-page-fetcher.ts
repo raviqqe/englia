@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type JsonHttpClient } from "./http";
+import { type JsonHttpClient } from "./http.js";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line

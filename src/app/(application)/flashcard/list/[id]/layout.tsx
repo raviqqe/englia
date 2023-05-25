@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
-import { ListName } from "./ListName";
-import { WordListProvider } from "./hooks/word-list";
+import { ListName } from "./ListName.jsx";
+import { WordListProvider } from "./hooks/word-list.jsx";
 import styles from "./layout.module.scss";
-import { Breadcrumb, BreadcrumbList, Title } from "@/app/components";
+import { Breadcrumb, BreadcrumbList, Title } from "@/app/components.js";
 
 interface Props {
   params: { id: string };

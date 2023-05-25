@@ -1,15 +1,18 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
-import useWindowFocus from "use-window-focus";
-import { type Theme, useTheme } from "./theme";
+import defaultUseWindowFocus from "use-window-focus";
+import { type Theme, useTheme } from "./theme.js";
 import {
   authenticationController,
   clientApiClient,
   subscriptionAvailabilityChecker,
   subscriptionChecker,
-} from "@/main/client";
+} from "@/main/client.js";
+
+const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
 interface Settings {
   theme: Theme | null;

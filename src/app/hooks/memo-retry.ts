@@ -1,3 +1,5 @@
+"use client";
+
 import { type DependencyList, useMemo } from "react";
 import { useToggle } from "react-use";
 

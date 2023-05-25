@@ -1,9 +1,9 @@
 "use client";
 
 import { IoMdMegaphone } from "react-icons/io";
-import { CircleButton } from "../../CircleButton";
+import { CircleButton } from "../../CircleButton.jsx";
 import styles from "./Pronunciation.module.scss";
-import { isSsmlAvailable } from "@/app/utilities";
+import { isSsmlAvailable } from "@/app/utilities.js";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `

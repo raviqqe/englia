@@ -1,5 +1,5 @@
 import { type IncomingMessage } from "http";
-import { toIterable } from "@raviqqe/hidash/stream.js";
+import { toIterable } from "@raviqqe/hidash/stream";
 import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
 

@@ -1,5 +1,5 @@
-import { Cache } from "./cache";
-import { type DataClearer } from "./data-clearer";
+import { Cache } from "./cache.js";
+import { type DataClearer } from "./data-clearer.js";
 
 export class MemoryCache<T> extends Cache<T> implements DataClearer {
   private values: Record<string, T> = {};

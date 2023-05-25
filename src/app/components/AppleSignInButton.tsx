@@ -1,6 +1,6 @@
 import { FaApple } from "react-icons/fa";
-import { SignInButton } from "./client/SignInButton";
-import { AuthenticationProvider } from "@/domain";
+import { SignInButton } from "./client/SignInButton.jsx";
+import { AuthenticationProvider } from "@/domain.js";
 
 export const AppleSignInButton = (): JSX.Element => (
   <SignInButton

@@ -1,9 +1,9 @@
 "use client";
 
 import { useLocation } from "react-use";
-import { CircleButton } from "../CircleButton";
-import { ShareIcon } from "../icons";
-import { useShare } from "@/app/hooks";
+import { CircleButton } from "../CircleButton.jsx";
+import { ShareIcon } from "../icons.js";
+import { useShare } from "@/app/hooks.js";
 
 export const ShareButton = (): JSX.Element | null => {
   const location = useLocation();

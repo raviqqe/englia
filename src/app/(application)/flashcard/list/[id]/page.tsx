@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { useWordList } from "./hooks/word-list";
-import { Loading } from "@/app/components";
+import { useWordList } from "./hooks/word-list.jsx";
+import { Loading } from "@/app/components.js";
 
 export const runtime = "edge";
 

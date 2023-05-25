@@ -1,4 +1,4 @@
-import { Message } from "./Message";
+import { Message } from "./Message.jsx";
 
 interface Props {
   word: string;

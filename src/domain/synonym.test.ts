@@ -1,5 +1,5 @@
 import { it, describe, expect } from "vitest";
-import { normalizeSynonymSimilarities } from "./synonym";
+import { normalizeSynonymSimilarities } from "./synonym.js";
 
 describe(normalizeSynonymSimilarities.name, () => {
   it("normalizes nothing", () => {

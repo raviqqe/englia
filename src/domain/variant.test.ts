@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { listWordVariants } from "./variant";
+import { listWordVariants } from "./variant.js";
 
 it("gets a variant", () => {
   expect(

@@ -1,5 +1,5 @@
-import { listWordVariants, normalizeText } from "@/domain";
-import { type DictionaryService } from "@/infrastructure";
+import { listWordVariants, normalizeText } from "@/domain.js";
+import { type DictionaryService } from "@/infrastructure.js";
 
 export class WordVariantLister {
   constructor(private readonly dictionaryService: DictionaryService) {}

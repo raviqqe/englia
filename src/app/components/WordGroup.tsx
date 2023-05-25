@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
-import { Section } from "./Section";
+import { Section } from "./Section.jsx";
 import styles from "./WordGroup.module.scss";
-import { WordPillSet } from "./WordPillSet";
+import { WordPillSet } from "./WordPillSet.jsx";
 
 interface Props {
   title: string;

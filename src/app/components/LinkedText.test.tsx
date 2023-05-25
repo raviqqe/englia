@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
-import { LinkedText } from "./LinkedText";
+import { LinkedText } from "./LinkedText.jsx";
 
 it("renders a word", () => {
   expect(render(<LinkedText>infinity</LinkedText>).container).toMatchSnapshot();

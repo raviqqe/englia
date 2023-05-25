@@ -21,12 +21,12 @@ import {
   where,
 } from "firebase/firestore/lite";
 import { compact, last } from "lodash-unified";
-import { type WordListRepository } from "../word-list-repository";
+import { type WordListRepository } from "../word-list-repository.js";
 import {
   type WordList,
   type WordListInput,
   type WordListUpdate,
-} from "@/domain";
+} from "@/domain.js";
 
 interface WordListDocument {
   name: string;

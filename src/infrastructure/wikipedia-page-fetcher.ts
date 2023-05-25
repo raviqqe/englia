@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { type Cache } from "./cache";
-import { type JsonHttpClient } from "./http";
+import { type Cache } from "./cache.js";
+import { type JsonHttpClient } from "./http.js";
 
 // spell-checker: disable-next-line
 const missingTitleCode = "missingtitle";

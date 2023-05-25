@@ -1,5 +1,5 @@
-import { Cache } from "../cache";
-import { type FirestoreCache } from "./firestore-cache";
+import { Cache } from "../cache.js";
+import { type FirestoreCache } from "./firestore-cache.js";
 
 export class FirestoreJsonCache<
   T extends boolean | number | null | object | string

@@ -10,7 +10,7 @@ import {
   type SubscriptionRepository,
   type SubscriptionInput,
   type SubscriptionUpdate,
-} from "../subscription-repository";
+} from "../subscription-repository.js";
 
 const collectionPath = "subscriptions";
 

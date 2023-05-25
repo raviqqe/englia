@@ -1,8 +1,8 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { emptyName } from "@/app/utilities";
-import { wordListFinder } from "@/main/client";
+import { emptyName } from "@/app/utilities.js";
+import { wordListFinder } from "@/main/client.js";
 
 interface Props {
   id: string;

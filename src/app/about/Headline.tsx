@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import styles from "./Headline.module.scss";
-import { headlineFont } from "./utilities";
+import { headlineFont } from "./utilities.js";
 
 interface Props {
   className?: string;

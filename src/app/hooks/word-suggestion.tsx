@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDebounce } from "react-use";
-import { clientApiClient } from "@/main/client";
+import { clientApiClient } from "@/main/client.js";
 
 const searchDelay = 200;
 
