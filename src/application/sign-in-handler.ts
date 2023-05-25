@@ -1,8 +1,8 @@
-import { type AuthenticationProvider } from "@/domain";
+import { type AuthenticationProvider } from "@/domain.js";
 import {
   type DataClearer,
   type AuthenticationController,
-} from "@/infrastructure";
+} from "@/infrastructure.js";
 
 export class SignInHandler {
   constructor(

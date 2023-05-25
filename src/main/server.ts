@@ -1,14 +1,45 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
-import { textHttpClient } from "./edge";
+import { textHttpClient } from "./edge.js";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
-import { SimilarWordLister } from "@/application/similar-word-lister";
-import { SynonymLister } from "@/application/synonym-lister";
-import { WordExistenceChecker } from "@/application/word-existence-checker";
-import { WordSuggester } from "@/application/word-suggester";
-import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister";
+import { SimilarWordLister } from "@/application/similar-word-lister.js";
+import { SynonymLister } from "@/application/synonym-lister.js";
+import { WordExistenceChecker } from "@/application/word-existence-checker.js";
+import { WordSuggester } from "@/application/word-suggester.js";
+import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain";
+import { type WordDefinition } from "@/domain.js";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
+import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
+import { ExampleCache } from "@/infrastructure/example-cache.js";
+import { type ExampleGenerationService } from "@/infrastructure/example-generation-service.js";
+import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
+import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
+import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache.js";
+import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
+import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
+import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+  OpenAiThesaurusService,
+} from "@/infrastructure/open-ai.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
+import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
+import { SynonymCache } from "@/infrastructure/synonym-cache.js";
+import { type UserRepository } from "@/infrastructure/user-repository.js";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
+import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
   CachedJsonHttpClient,
   KyJsonHttpClient,
@@ -16,38 +47,7 @@ import {
   type DictionaryService,
   type ErrorReporter,
   type ThesaurusService,
-} from "@/infrastructure";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service";
-import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service";
-import { ExampleCache } from "@/infrastructure/example-cache";
-import { type ExampleGenerationService } from "@/infrastructure/example-generation-service";
-import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service";
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer";
-import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache";
-import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache";
-import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache";
-import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache";
-import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository";
-import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository";
-import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
-import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer";
-import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer";
-import {
-  OpenAiChatCompleter,
-  OpenAiExampleGenerationService,
-  OpenAiThesaurusService,
-} from "@/infrastructure/open-ai";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
-import { type SubscriptionRepository } from "@/infrastructure/subscription-repository";
-import { SynonymCache } from "@/infrastructure/synonym-cache";
-import { type UserRepository } from "@/infrastructure/user-repository";
-import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher";
-import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher";
-import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service";
+} from "@/infrastructure.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

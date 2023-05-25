@@ -1,17 +1,18 @@
-import Page from "../page";
-import { CancelButton } from "./CancelButton";
-import { SubscribeButton } from "./SubscribeButton";
-import { SubscriptionGuard } from "./SubscriptionGuard";
-import { SubscriptionPrice } from "./SubscriptionPrice";
+// TODO Fix this.
+import Page from "../page.jsx";
+import { CancelButton } from "./CancelButton.jsx";
+import { SubscribeButton } from "./SubscribeButton.jsx";
+import { SubscriptionGuard } from "./SubscriptionGuard.jsx";
+import { SubscriptionPrice } from "./SubscriptionPrice.jsx";
 import {
   Dialog,
   ButtonGroup,
   Modal,
   PremiumPlanDescription,
   Title,
-} from "@/app/components";
+} from "@/app/components.js";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export default (): JSX.Element => (
   <>

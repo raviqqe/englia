@@ -1,11 +1,11 @@
 import { type Metadata } from "next";
-import { SearchPromotion } from "./SearchPromotion";
+import { SearchPromotion } from "./SearchPromotion.jsx";
 import styles from "./page.module.scss";
-import { Title } from "@/app/components";
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay";
-import { createTitle } from "@/app/utilities";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
+import { Title } from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const revalidate = 86400; // 1 day
 

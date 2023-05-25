@@ -1,4 +1,7 @@
-import Image from "next/image";
+import { defaultImport } from "default-import";
+import defaultImage from "next/image.js";
+
+const Image = defaultImport(defaultImage);
 
 interface Props {
   className?: string;

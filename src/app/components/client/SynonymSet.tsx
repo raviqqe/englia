@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { Loading } from "../Loading";
-import { Message } from "../Message";
-import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList";
-import { WordDefinitionPreview } from "./WordDefinitionPreview";
-import { useAutomaticAsyncIterable } from "@/app/hooks";
-import { normalizeSynonymSimilarities } from "@/domain";
-import { clientApiClient } from "@/main/client";
+import { Loading } from "../Loading.jsx";
+import { Message } from "../Message.jsx";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
+import { useAutomaticAsyncIterable } from "@/app/hooks.js";
+import { normalizeSynonymSimilarities } from "@/domain.js";
+import { clientApiClient } from "@/main/client.js";
 
 interface Props {
   word: string;

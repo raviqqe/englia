@@ -1,4 +1,4 @@
-import { type DictionaryService } from "@/infrastructure";
+import { type DictionaryService } from "@/infrastructure.js";
 
 // TODO Cache results.
 export class WordExistenceChecker {

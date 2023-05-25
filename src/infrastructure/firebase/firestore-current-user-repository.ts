@@ -7,8 +7,8 @@ import {
   getDoc,
   getFirestore,
 } from "firebase/firestore/lite";
-import { type CurrentUserRepository } from "../current-user-repository";
-import { type User } from "@/domain";
+import { type CurrentUserRepository } from "../current-user-repository.js";
+import { type User } from "@/domain.js";
 
 export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;

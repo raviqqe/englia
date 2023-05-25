@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { tokenize } from "./tokenization";
+import { tokenize } from "./tokenization.js";
 
 it("tokenizes a word", () => {
   expect(tokenize("hello")).toEqual([{ isWord: true, value: "hello" }]);

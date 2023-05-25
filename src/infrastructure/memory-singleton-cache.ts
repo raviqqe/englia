@@ -1,5 +1,5 @@
-import { type DataClearer } from "./data-clearer";
-import { SingletonCache } from "./singleton-cache";
+import { type DataClearer } from "./data-clearer.js";
+import { SingletonCache } from "./singleton-cache.js";
 
 export class MemorySingletonCache<T>
   extends SingletonCache<T>

@@ -1,8 +1,10 @@
 "use client";
 
+import { defaultImport } from "default-import";
 import { useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
+import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
+import { WordListLink } from "@/app/components/client.js";
 import {
   Loading,
   NoWordListMessage,
@@ -10,10 +12,11 @@ import {
   SignInRequiredMessage,
   Title,
   WordListList,
-} from "@/app/components";
-import { WordListLink } from "@/app/components/client";
-import { useFlatAsyncIterable, useSettings } from "@/app/hooks";
-import { flashcardWordListLister } from "@/main/client";
+} from "@/app/components.js";
+import { useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
+import { flashcardWordListLister } from "@/main/client.js";
+
+const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();

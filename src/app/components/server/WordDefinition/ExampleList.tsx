@@ -1,15 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
-import { AiBadge } from "../../AiBadge";
-import { LinkedText } from "../../LinkedText";
-import { Loading } from "../../Loading";
-import { DefinitionComplement } from "./DefinitionComplement";
+import { AiBadge } from "../../AiBadge.jsx";
+import { LinkedText } from "../../LinkedText.jsx";
+import { Loading } from "../../Loading.jsx";
+import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import styles from "./ExampleList.module.scss";
-import { useExample } from "./hooks/example";
-import { useAutomaticAsyncIterable } from "@/app/hooks";
-import { parseList } from "@/domain";
-import { clientApiClient } from "@/main/client";
+import { useExample } from "./hooks/example.jsx";
+import { useAutomaticAsyncIterable } from "@/app/hooks.js";
+import { parseList } from "@/domain.js";
+import { clientApiClient } from "@/main/client.js";
 
 interface Props {
   word: string;

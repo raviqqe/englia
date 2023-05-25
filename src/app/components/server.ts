@@ -1,3 +1,3 @@
-export * from "./server/ReferenceList";
-export * from "./server/SimilarWordList";
-export * from "./server/WordDefinition";
+export * from "./server/ReferenceList.jsx";
+export * from "./server/SimilarWordList.jsx";
+export * from "./server/WordDefinition.jsx";

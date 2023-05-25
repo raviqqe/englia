@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Link } from "./Link";
+import { Link } from "./Link.jsx";
 
 interface Props {
   className?: string;

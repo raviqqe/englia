@@ -1,11 +1,11 @@
-import { toArray } from "@raviqqe/hidash/promise.js";
+import { toArray } from "@raviqqe/hidash/promise";
 import { it, expect, beforeEach } from "vitest";
-import { FlashcardWordListLister } from "./flashcard-word-list-lister";
-import { WordListLister } from "./word-list-lister";
+import { FlashcardWordListLister } from "./flashcard-word-list-lister.js";
+import { WordListLister } from "./word-list-lister.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test";
+} from "@/infrastructure/test.js";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 

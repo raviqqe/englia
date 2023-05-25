@@ -1,11 +1,11 @@
 "use client";
 
 import { Suspense, use, cache } from "react";
-import { Link } from "../Link";
-import { LoadingText } from "../LoadingText";
+import { Link } from "../Link.jsx";
+import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
-import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities";
-import { clientApiClient } from "@/main/client";
+import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities.js";
+import { clientApiClient } from "@/main/client.js";
 
 const findDefinition = cache((word: string) =>
   clientApiClient.findSimpleWordDefinition(word)

@@ -1,8 +1,8 @@
 "use client";
 
 import { RiHeartAddFill } from "react-icons/ri";
-import { Button } from "../Button";
-import { useSettings } from "@/app/hooks";
+import { Button } from "../Button.jsx";
+import { useSettings } from "@/app/hooks.js";
 
 interface Props {
   onClick: () => void;

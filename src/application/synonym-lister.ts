@@ -1,6 +1,6 @@
-import { type WordExistenceChecker } from "./word-existence-checker";
-import { type Synonym } from "@/domain";
-import { type ThesaurusService } from "@/infrastructure";
+import { type WordExistenceChecker } from "./word-existence-checker.js";
+import { type Synonym } from "@/domain.js";
+import { type ThesaurusService } from "@/infrastructure.js";
 
 export class SynonymLister {
   constructor(

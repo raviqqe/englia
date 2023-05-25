@@ -1,4 +1,4 @@
-import { type Token, tokenize } from "./tokenization";
+import { type Token, tokenize } from "./tokenization.js";
 
 const separator = /[ -]/;
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { AddIcon, Button } from "@/app/components";
-import { wordListWordCreator } from "@/main/client";
+import { useRouter } from "next/navigation.js";
+import { AddIcon, Button } from "@/app/components.js";
+import { wordListWordCreator } from "@/main/client.js";
 
 interface Props {
   listIds: string[];

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester";
+import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
 
 const dataDirectory = "data";
 

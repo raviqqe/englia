@@ -1,8 +1,8 @@
 "use client";
 
-import { toFlatArray } from "@raviqqe/hidash/promise.js";
+import { toFlatArray } from "@raviqqe/hidash/promise";
 import { shuffle } from "lodash-unified";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation.js";
 import {
   createContext,
   type ReactNode,
@@ -12,8 +12,8 @@ import {
   useEffect,
 } from "react";
 import { useAsync, useSessionStorage } from "react-use";
-import { type WordList } from "@/domain";
-import { wordListFinder, wordListWordLister } from "@/main/client";
+import { type WordList } from "@/domain.js";
+import { wordListFinder, wordListWordLister } from "@/main/client.js";
 
 interface State {
   list: WordList | null;

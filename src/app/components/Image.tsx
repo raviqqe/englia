@@ -1,6 +1,9 @@
 import classNames from "classnames";
-import Component, { type ImageProps } from "next/image";
+import { defaultImport } from "default-import";
+import defaultImage, { type ImageProps } from "next/image.js";
 import styles from "./Image.module.scss";
+
+const Component = defaultImport(defaultImage);
 
 export interface Props
   extends Required<Pick<ImageProps, "alt" | "height" | "src" | "width">>,

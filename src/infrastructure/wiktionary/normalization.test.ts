@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { removeAnnotations, removeCitationLinks } from "./normalization";
+import { removeAnnotations, removeCitationLinks } from "./normalization.js";
 
 describe(removeAnnotations.name, () => {
   for (const [input, output] of [

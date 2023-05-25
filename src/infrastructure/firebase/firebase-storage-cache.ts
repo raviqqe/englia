@@ -1,7 +1,7 @@
 import { join } from "path";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { Cache } from "../cache";
+import { Cache } from "../cache.js";
 
 export class FirebaseStorageCache<T> extends Cache<T> {
   private readonly storage: Storage;

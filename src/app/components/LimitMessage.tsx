@@ -1,4 +1,4 @@
-import { Link } from "./Link";
+import { Link } from "./Link.jsx";
 
 interface Props {
   size: string;

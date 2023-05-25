@@ -1,7 +1,7 @@
 "use client";
 
-import { useWordList } from "../../hooks/word-list";
-import { Button } from "@/app/components";
+import { useWordList } from "../../hooks/word-list.jsx";
+import { Button } from "@/app/components.js";
 
 export const NextButton = (): JSX.Element => {
   const { next } = useWordList();

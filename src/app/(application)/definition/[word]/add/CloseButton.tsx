@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { CloseIconButton } from "@/app/components";
+import { useRouter } from "next/navigation.js";
+import { CloseIconButton } from "@/app/components.js";
 
 export const CloseButton = (): JSX.Element => {
   const router = useRouter();

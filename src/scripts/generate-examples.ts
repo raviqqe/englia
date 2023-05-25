@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
-} from "@/infrastructure/open-ai";
+} from "@/infrastructure/open-ai.js";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
 const [, , word] = z

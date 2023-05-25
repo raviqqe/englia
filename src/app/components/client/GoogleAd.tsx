@@ -2,9 +2,9 @@
 
 import classNames from "classnames";
 import { useAsync, useMedia } from "react-use";
-import { useSettings } from "@/app/hooks";
+import { useSettings } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
-import { errorReporter } from "@/main/client";
+import { errorReporter } from "@/main/client.js";
 
 declare global {
   interface Window {

@@ -1,38 +1,38 @@
-import { isIdleCallbackAvailable } from "@/app/utilities";
-import { AccountDeleter } from "@/application/account-deleter";
-import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister";
-import { SearchHistoryLister } from "@/application/search-history-lister";
-import { SearchHistorySaver } from "@/application/search-history-saver";
-import { SignInHandler } from "@/application/sign-in-handler";
-import { SignOutHandler } from "@/application/sign-out-handler";
-import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker";
-import { SubscriptionChecker } from "@/application/subscription-checker";
-import { WordListCreator } from "@/application/word-list-creator";
-import { WordListFinder } from "@/application/word-list-finder";
-import { WordListLister } from "@/application/word-list-lister";
-import { WordListUpdater } from "@/application/word-list-updater";
-import { WordListWordCreator } from "@/application/word-list-word-creator";
-import { WordListWordLister } from "@/application/word-list-word-lister";
+import { isIdleCallbackAvailable } from "@/app/utilities.js";
+import { AccountDeleter } from "@/application/account-deleter.js";
+import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister.js";
+import { SearchHistoryLister } from "@/application/search-history-lister.js";
+import { SearchHistorySaver } from "@/application/search-history-saver.js";
+import { SignInHandler } from "@/application/sign-in-handler.js";
+import { SignOutHandler } from "@/application/sign-out-handler.js";
+import { SubscriptionAvailabilityChecker } from "@/application/subscription-availability-checker.js";
+import { SubscriptionChecker } from "@/application/subscription-checker.js";
+import { WordListCreator } from "@/application/word-list-creator.js";
+import { WordListFinder } from "@/application/word-list-finder.js";
+import { WordListLister } from "@/application/word-list-lister.js";
+import { WordListUpdater } from "@/application/word-list-updater.js";
+import { WordListWordCreator } from "@/application/word-list-word-creator.js";
+import { WordListWordLister } from "@/application/word-list-word-lister.js";
 import configuration from "@/configuration.json";
+import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller.js";
+import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository.js";
+import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository.js";
+import { ClientApiClient } from "@/infrastructure/client-api-client.js";
+import { type CurrentUserRepository } from "@/infrastructure/current-user-repository.js";
+import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller.js";
+import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer.js";
+import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firestore-current-user-repository.js";
+import { FirestoreSearchHistoryRepository } from "@/infrastructure/firebase/firestore-search-history-repository.js";
+import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository.js";
+import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller.js";
+import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository.js";
+import { type PurchaseController } from "@/infrastructure/purchase-controller.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import {
   type DataClearer,
   type ErrorReporter,
   type SearchHistoryRepository,
-} from "@/infrastructure";
-import { BrowserPurchaseController } from "@/infrastructure/browser-purchase-controller";
-import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository";
-import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repository";
-import { ClientApiClient } from "@/infrastructure/client-api-client";
-import { type CurrentUserRepository } from "@/infrastructure/current-user-repository";
-import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller";
-import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer";
-import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firestore-current-user-repository";
-import { FirestoreSearchHistoryRepository } from "@/infrastructure/firebase/firestore-search-history-repository";
-import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository";
-import { GooglePlayPurchaseCancellationController } from "@/infrastructure/google-play-purchase-cancellation-controller";
-import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository";
-import { type PurchaseController } from "@/infrastructure/purchase-controller";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter";
+} from "@/infrastructure.js";
 
 const firebaseApp = new FirebaseInitializer(
   configuration.firebase
