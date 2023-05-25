@@ -11,6 +11,10 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v3
       - run: npm install
@@ -18,11 +22,7 @@ jobs:
       - run: npm run build:suggestion-index
       - run: npm run build:tsc
       - run: npm run build
-        if: github.actor != 'dependabot[bot]'
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT }}
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      - run: npm run build:replaced-edge
       - run: npm run lint
       - run: npm run test -- --coverage
   spell_check:
