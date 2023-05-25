@@ -3,11 +3,9 @@ import { textHttpClient } from "./edge";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordLister } from "@/application/similar-word-lister";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder";
 import { SynonymLister } from "@/application/synonym-lister";
 import { WordExistenceChecker } from "@/application/word-existence-checker";
 import { WordSuggester } from "@/application/word-suggester";
-import { WordVariantLister } from "@/application/word-variant-lister";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain";
@@ -145,10 +143,6 @@ export const wordSuggester = new WordSuggester(
   configuration.wordSuggestion.limit
 );
 
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
-);
-
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache<string[]>(
@@ -168,8 +162,6 @@ export const similarWordLister = new SimilarWordLister(
   ),
   configuration.similarWords.limit
 );
-
-export const wordVariantLister = new WordVariantLister(dictionaryService);
 
 export const wordExistenceChecker = new WordExistenceChecker(
   bareDictionaryService

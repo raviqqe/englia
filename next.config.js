@@ -95,7 +95,6 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
-    cpus: 1,
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
@@ -106,7 +105,8 @@ const nextConfiguration = {
         "node_modules/@swc/core-linux-x64-musl",
       ],
     },
-    workerThreads: false,
+    turbo: {},
+    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
