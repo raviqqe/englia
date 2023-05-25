@@ -168,16 +168,3 @@ export const flashcardWordListLister = new FlashcardWordListLister(
   wordListLister,
   wordListRepository
 );
-
-// Jobs
-
-if (isIdleCallbackAvailable()) {
-  window.requestIdleCallback(
-    () =>
-      void (async () => {
-        if (await authenticationController.isSignedIn()) {
-          await firestoreWordListRepository.migrate();
-        }
-      })()
-  );
-}
