@@ -3,7 +3,7 @@ import defaultScript from "next/script.js";
 
 const Script = defaultImport(defaultScript);
 
-export const MicrosoftClarity = () => (
+export const MicrosoftClarity = (): JSX.Element => (
   // spell-checker: disable
   <Script defer strategy="afterInteractive">
     {`
