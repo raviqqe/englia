@@ -9,8 +9,8 @@ interface Props {
 }
 
 export const ListName = ({ id }: Props): JSX.Element => {
-  const promise = useMemo(() => wordListFinder.find(id), []);
+  const list = use(useMemo(() => wordListFinder.find(id), [id]));
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  return <>{use(promise)?.name ?? emptyName}</>;
+  return <>{list?.name ?? emptyName}</>;
 };
