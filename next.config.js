@@ -164,8 +164,6 @@ const nextConfiguration = {
 };
 
 export default flow(
-  withMdx(),
-  withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>
     withSentryConfig(
       configuration,
@@ -181,5 +179,7 @@ export default flow(
         // TODO Routes browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers (increases server load)
         // tunnelRoute: "/monitoring",
       }
-    )
+    ),
+  withMdx(),
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
 )(nextConfiguration);
