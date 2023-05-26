@@ -37,13 +37,6 @@ const contentSecurityPolicy = builder({
       "'self'",
       "'unsafe-inline'",
       "'unsafe-eval'",
-      "apis.google.com",
-      "www.googletagmanager.com",
-      "plausible.io",
-      "vercel.live",
-      "*.googlesyndication.com",
-      "adservice.google.com",
-      "partner.googleadservices.com",
       "https:", // For Google AdSense 😭
     ],
     styleSrc: ["'self'", "'unsafe-inline'"],
