@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, cache, use, useEffect, useMemo, useState } from "react";
+import { Suspense, cache, use, useEffect, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import { WordInput } from "@/app/components/client.js";
 import {
