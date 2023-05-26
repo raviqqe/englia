@@ -8,14 +8,15 @@ import { withSentryConfig } from "@sentry/nextjs";
 const contentSecurityPolicy = builder({
   directives: {
     defaultSrc: ["https:"],
+    manifestSrc: ["'self'"],
     imgSrc: ["https:"],
     fontSrc: ["https:"],
+    styleSrc: ["'self'", "'unsafe-inline'"],
     scriptSrc: [
       "'unsafe-inline'",
       "'unsafe-eval'",
       "https:", // For Google AdSense 😭
     ],
-    styleSrc: ["'self'", "'unsafe-inline'"],
     frameSrc: [
       "'self'",
       configuration.domain,
@@ -30,7 +31,6 @@ const contentSecurityPolicy = builder({
       configuration.domain,
       "*.vercel.app",
     ],
-    manifestSrc: ["'self'"],
     mediaSrc: ["'none'"],
     objectSrc: ["'none'"],
     baseUri: ["'none'"],
