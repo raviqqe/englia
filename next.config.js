@@ -3,21 +3,16 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
 import configuration from "./src/configuration.json" assert { type: "json" };
-import { withSentryConfig } from "@sentry/nextjs";
 
 const contentSecurityPolicy = builder({
   directives: {
-    defaultSrc: ["https:"],
+    defaultSrc: ["'self'", "https:"],
     manifestSrc: ["'self'"],
-    imgSrc: ["https:"],
-    fontSrc: ["https:"],
+    imgSrc: ["'self'", "https:"],
+    fontSrc: ["'self'", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'"],
-    scriptSrc: [
-      "'unsafe-inline'",
-      "'unsafe-eval'",
-      "https:", // For Google AdSense 😭
-    ],
-    frameSrc: ["https:"],
+    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
+    frameSrc: ["'self'", "https:"],
     frameAncestors: [
       "'self'",
       "localhost:*",
