@@ -93,7 +93,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
 
-const infrastructureWordSuggester = new FuseWordSuggestionService(words, index);
+const wordSuggestionService = new FuseWordSuggestionService(words, index);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAIApi(
@@ -139,7 +139,7 @@ export const dictionaryService: DictionaryService =
   );
 
 export const wordSuggester = new WordSuggester(
-  infrastructureWordSuggester,
+  wordSuggestionService,
   configuration.wordSuggestion.limit
 );
 
@@ -152,7 +152,7 @@ export const wordsOfTheDayLister = new WordsOfTheDayLister(
 );
 
 export const similarWordLister = new SimilarWordLister(
-  infrastructureWordSuggester,
+  wordSuggestionService,
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(
       firebaseApp,
