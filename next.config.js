@@ -17,14 +17,7 @@ const contentSecurityPolicy = builder({
       "'unsafe-eval'",
       "https:", // For Google AdSense 😭
     ],
-    frameSrc: [
-      "'self'",
-      configuration.domain,
-      "vercel.live",
-      "googleads.g.doubleclick.net",
-      "tpc.googlesyndication.com",
-      "www.google.com",
-    ],
+    frameSrc: ["https:"],
     frameAncestors: [
       "'self'",
       "localhost:*",
