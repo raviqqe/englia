@@ -22,7 +22,7 @@ interface Props {
 
 export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
   <datalist id={listId}>
-    <Suspense>
+    <Suspense fallback={null}>
       <Words word={word} />
     </Suspense>
   </datalist>
