@@ -3,11 +3,8 @@
 }
 
 .content {
-  grid-area: main;
-  display: flex;
-  flex-direction: column;
+  composes: content from "@/app/search.module.scss";
   gap: 1.5rem;
-  padding: 1.5rem 1rem;
 }
 
 .ad {
