@@ -3,7 +3,6 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
 import configuration from "./src/configuration.json" assert { type: "json" };
-import { withSentryConfig } from "@sentry/nextjs";
 
 const contentSecurityPolicy = builder({
   directives: {
