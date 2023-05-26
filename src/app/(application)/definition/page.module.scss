@@ -1,9 +1,5 @@
 .container {
-  grid-area: main;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 1rem;
-  align-self: stretch;
+  composes: content from "@/app/search.module.scss";
 }
 
 .content {

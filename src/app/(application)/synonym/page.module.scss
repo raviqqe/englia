@@ -1,10 +1,6 @@
 .container {
-  grid-area: main;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 1rem;
+  composes: content from "@/app/search.module.scss";
   gap: 2rem;
-  align-self: stretch;
   min-width: 0;
 }
 

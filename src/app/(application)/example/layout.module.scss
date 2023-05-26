@@ -1,0 +1,12 @@
+.container {
+  composes: barLessContainer from "@/app/search.module.scss";
+}
+
+.content {
+  composes: content from "@/app/search.module.scss";
+  gap: 1.5rem;
+}
+
+.ad {
+  grid-area: side;
+}
