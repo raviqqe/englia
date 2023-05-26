@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { TextInput } from "../TextInput.jsx";
-import { useWordSuggestion } from "@/app/hooks.js";
+import { WordSuggestionList } from "./WordSuggestionList.jsx";
 
 interface Props {
   id: string;
@@ -12,7 +12,6 @@ interface Props {
 
 export const WordInput = ({ word, onChange, ...props }: Props): JSX.Element => {
   const listId = useId();
-  const words = useWordSuggestion(word);
 
   return (
     <>
@@ -23,11 +22,7 @@ export const WordInput = ({ word, onChange, ...props }: Props): JSX.Element => {
         placeholder="apple"
         value={word}
       />
-      <datalist id={listId}>
-        {words.map((word) => (
-          <option key={word} value={word} />
-        ))}
-      </datalist>
+      <WordSuggestionList listId={listId} word={word} />
     </>
   );
 };

@@ -1,4 +1,5 @@
 export * from "./hooks/async-iterable.js";
+export * from "./hooks/async-memo.js";
 export * from "./hooks/fake.js";
 export * from "./hooks/letter-id.js";
 export * from "./hooks/link-click.js";
@@ -7,4 +8,3 @@ export * from "./hooks/memo-retry.js";
 export * from "./hooks/settings.jsx";
 export * from "./hooks/share.js";
 export * from "./hooks/visible.js";
-export * from "./hooks/word-suggestion.jsx";

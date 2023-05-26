@@ -41,6 +41,7 @@ export * from "./components/LoadingPlaceholder.jsx";
 export * from "./components/LoadingText.jsx";
 export * from "./components/MenuBox.jsx";
 export * from "./components/Message.jsx";
+export * from "./components/MicrosoftClarity.jsx";
 export * from "./components/MicrosoftSignInButton.jsx";
 export * from "./components/Modal.jsx";
 export * from "./components/Notification.jsx";

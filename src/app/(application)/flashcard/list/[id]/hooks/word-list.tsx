@@ -11,7 +11,8 @@ import {
   useMemo,
   useEffect,
 } from "react";
-import { useAsync, useSessionStorage } from "react-use";
+import { useSessionStorage } from "react-use";
+import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
 import { wordListFinder, wordListWordLister } from "@/main/client.js";
 
@@ -36,8 +37,8 @@ interface Props {
 
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
-  const { value: list } = useAsync(() => wordListFinder.find(id), [id]);
-  const { value: allWords } = useAsync(
+  const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
+  const allWords = useAsyncMemo(
     () => toFlatArray(wordListWordLister.list(id)),
     [id]
   );

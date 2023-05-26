@@ -44,9 +44,16 @@
     "subscriptionId": "subscription"
   },
   "sentry": {
-    "dsn": "https://579c529647e74e0caf89c54fb7b11859@o260574.ingest.sentry.io/4504559868116992",
-    "tracesSampleRate": 0.0001,
-    "ignoreErrors": ["NEXT_REDIRECT"]
+    "sdk": {
+      "dsn": "https://579c529647e74e0caf89c54fb7b11859@o260574.ingest.sentry.io/4504559868116992",
+      "tracesSampleRate": 0.0001,
+      "replaysOnErrorSampleRate": 0,
+      "replaysSessionSampleRate": 0,
+      "ignoreErrors": ["NEXT_REDIRECT", "Dynamic server usage"]
+    },
+    "csp": {
+      "reportUri": "https://o260574.ingest.sentry.io/api/4504559868116992/security/?sentry_key=579c529647e74e0caf89c54fb7b11859"
+    }
   },
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
   "warmUp": {

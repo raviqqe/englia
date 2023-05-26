@@ -38,18 +38,16 @@ export const Page = (): JSX.Element => {
           <Loading />
         ) : settings.signedIn ? (
           <>
-            {!!lists?.length && (
-              <WordListList>
-                <li className={styles.item}>
-                  <CreateListButton onCreate={retry} />
+            <WordListList>
+              <li className={styles.item}>
+                <CreateListButton onCreate={retry} />
+              </li>
+              {(lists ?? []).map((list) => (
+                <li className={styles.item} key={list.id}>
+                  <WordListLink href={`/list/${list.id}`} list={list} />
                 </li>
-                {lists.map((list) => (
-                  <li className={styles.item} key={list.id}>
-                    <WordListLink href={`/list/${list.id}`} list={list} />
-                  </li>
-                ))}
-              </WordListList>
-            )}
+              ))}
+            </WordListList>
             {lists?.length === 0 && <NoWordListMessage />}
             {!done && <Loading ref={ref} />}
           </>
