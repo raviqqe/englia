@@ -1,15 +1,15 @@
 "use client";
 
-import { use, useMemo } from "react";
 import { emptyName } from "@/app/utilities.js";
 import { wordListFinder } from "@/main/client.js";
+import { useAsyncMemo } from "@/app/hooks.js";
 
 interface Props {
   id: string;
 }
 
 export const ListName = ({ id }: Props): JSX.Element => {
-  const list = use(useMemo(() => wordListFinder.find(id), [id]));
+  const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
   return <>{list?.name ?? emptyName}</>;

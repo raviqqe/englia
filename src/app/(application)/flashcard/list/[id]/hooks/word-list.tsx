@@ -14,6 +14,7 @@ import {
 import { useSessionStorage } from "react-use";
 import { type WordList } from "@/domain.js";
 import { wordListFinder, wordListWordLister } from "@/main/client.js";
+import { useAsyncMemo } from "@/app/hooks.js";
 
 interface State {
   list: WordList | null;
@@ -36,10 +37,9 @@ interface Props {
 
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
-  const list = use(useMemo(() => wordListFinder.find(id), [id]));
-  const allWords = use(
-    useMemo(() => toFlatArray(wordListWordLister.list(id)), [id])
-  );
+  const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
+  const allWords =
+    useAsyncMemo(() => toFlatArray(wordListWordLister.list(id)), [id]) ?? [];
 
   const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
     "flashcard-" + id,
