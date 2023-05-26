@@ -48,7 +48,7 @@
     "tracesSampleRate": 0.0001,
     "replaysOnErrorSampleRate": 0,
     "replaysSessionSampleRate": 0,
-    "ignoreErrors": ["NEXT_REDIRECT"]
+    "ignoreErrors": ["NEXT_REDIRECT", "Dynamic server usage"]
   },
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
   "warmUp": {
