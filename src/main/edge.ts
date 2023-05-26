@@ -3,11 +3,19 @@ import { WordVariantLister } from "@/application/word-variant-lister.js";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
+import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
+import configuration from "@/configuration.json";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
   type DictionaryService,
+  WordSuggestionService,
 } from "@/infrastructure.js";
+import index from "@/../data/index.json";
+import words from "@/../data/words.json";
+import { WordSuggester } from "@/application/word-suggester.js";
+import { SimilarWordLister } from "@/application/similar-word-lister.js";
+import { VercelKvCache } from "@/infrastructure/vercel-kv-cache.js";
 
 // Infrastructure
 
@@ -19,6 +27,9 @@ export const dictionaryService: DictionaryService = new WebDictionaryService(
   serverApiClient
 );
 
+const wordSuggestionService: WordSuggestionService =
+  new FuseWordSuggestionService(words, index);
+
 // Application
 
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
@@ -28,3 +39,17 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
 );
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
+
+export const wordSuggester = new WordSuggester(
+  wordSuggestionService,
+  configuration.wordSuggestion.limit
+);
+
+export const similarWordLister = new SimilarWordLister(
+  wordSuggestionService,
+  new VercelKvCache<string[]>(
+    "similar_words",
+    configuration.similarWords.version
+  ),
+  configuration.similarWords.limit
+);
