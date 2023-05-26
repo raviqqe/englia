@@ -56,6 +56,7 @@ const contentSecurityPolicy = builder({
     ],
     objectSrc: ["'none'"],
     baseUri: ["'none'"],
+    reportUri: [configuration.sentry.csp.reportUri],
   },
 });
 
