@@ -1,6 +1,6 @@
-import { GoogleAd } from "@/app/components/client.js";
 import { ExampleGeneration } from "./ExampleGeneration.jsx";
 import styles from "./layout.module.scss";
+import { GoogleAd } from "@/app/components/client.js";
 import { AiBadge, Title } from "@/app/components.js";
 
 export default (): JSX.Element => (
