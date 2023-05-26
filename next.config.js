@@ -66,6 +66,7 @@ const nextConfiguration = {
         "node_modules/@swc/core-linux-x64-musl",
       ],
     },
+    turbo: process.env.CI ? undefined : {},
     webpackBuildWorker: true,
   },
   poweredByHeader: false,
