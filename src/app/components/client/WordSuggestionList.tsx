@@ -23,7 +23,7 @@ interface Props {
 
 export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
   <datalist id={listId}>
-    {/* TODO Remove this when React's Not an Implemented error is fixed. */}
+    {/* TODO Remove this error boundary when React's Not an Implemented error is fixed. */}
     <ErrorBoundary>
       <Suspense>
         <Words word={word} />
