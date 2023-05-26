@@ -95,7 +95,7 @@
     "critters": "^0.0.16",
     "encoding": "^0.1.13",
     "eslint": "^8.41.0",
-    "eslint-config-next": "^13.4.3",
+    "eslint-config-next": "^13.4.4",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "firebase-tools": "^12.2.1",
     "jsdom": "^22.0.0",
