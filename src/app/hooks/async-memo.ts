@@ -1,6 +1,6 @@
 "use client";
 
-import { DependencyList } from "react";
+import { type DependencyList } from "react";
 import { useAsync } from "react-use";
 
 // TODO Replace with `use` and `cache` after the future release of React 18.

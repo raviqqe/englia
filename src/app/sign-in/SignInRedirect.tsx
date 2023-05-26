@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation.js";
 import { useEffect } from "react";
-import { authenticationController } from "@/main/client.js";
 import { useAsyncMemo } from "../hooks.js";
+import { authenticationController } from "@/main/client.js";
 
 export const SignInRedirect = (): null => {
   const router = useRouter();

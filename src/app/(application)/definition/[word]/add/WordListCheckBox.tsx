@@ -2,9 +2,9 @@
 
 import { useEffect, useId, useState } from "react";
 import styles from "./WordListCheckBox.module.scss";
+import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client.js";
-import { useAsyncMemo } from "@/app/hooks.js";
 
 interface Props {
   list: WordList;
