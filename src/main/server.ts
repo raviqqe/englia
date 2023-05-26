@@ -23,7 +23,7 @@ import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cac
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
+import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
@@ -93,7 +93,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
 
-const infrastructureWordSuggester = new FuseWordSuggester(words, index);
+const infrastructureWordSuggester = new FuseWordSuggestionService(words, index);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAIApi(

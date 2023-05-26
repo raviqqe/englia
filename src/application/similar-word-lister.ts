@@ -1,14 +1,14 @@
 import { distance } from "fastest-levenshtein";
 import { sortBy } from "lodash-unified";
 import { normalizeText } from "@/domain.js";
-import { type WordSuggester, type Cache } from "@/infrastructure.js";
+import { type WordSuggestionService, type Cache } from "@/infrastructure.js";
 
 const maxDistance = 4;
 const distanceCalculationLimit = 100;
 
 export class SimilarWordLister {
   constructor(
-    private readonly wordSuggester: WordSuggester,
+    private readonly suggestionService: WordSuggestionService,
     private readonly cache: Cache<string[]>,
     private readonly limit: number
   ) {}
@@ -21,7 +21,7 @@ export class SimilarWordLister {
     word = normalizeText(word);
 
     return sortBy(
-      (await this.wordSuggester.suggest(word))
+      (await this.suggestionService.suggest(word))
         .slice(0, distanceCalculationLimit)
         .filter((other) => word.toLowerCase() !== other.toLowerCase())
         .map((other) => ({ distance: distance(word, other), word: other }))

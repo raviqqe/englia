@@ -10,5 +10,5 @@ export * from "./test/text-http-client.js";
 export * from "./test/thesaurus-service.js";
 export * from "./test/word-list-repository.js";
 export * from "./test/dictionary-service.js";
-export * from "./test/word-suggester.js";
+export * from "./test/word-suggestion-service.js";
 export * from "./test/words-of-the-day-service.js";
