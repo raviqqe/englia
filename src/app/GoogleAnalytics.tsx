@@ -21,6 +21,11 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
         gtag('js', new Date());
 
         gtag("config", "${measurementId}");
+        gtag("consent", "default", {
+          "ad_storage": "denied",
+          "analytics_storage": "denied",
+          "personalization_storage": "denied",
+        })
       `}
     </Script>
   </>
