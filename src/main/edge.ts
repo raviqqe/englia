@@ -1,21 +1,21 @@
+import index from "@/../data/index.json";
+import words from "@/../data/words.json";
+import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
+import configuration from "@/configuration.json";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
+import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
-import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
-import configuration from "@/configuration.json";
+import { VercelKvCache } from "@/infrastructure/vercel-kv-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
   type DictionaryService,
-  WordSuggestionService,
+  type WordSuggestionService,
 } from "@/infrastructure.js";
-import index from "@/../data/index.json";
-import words from "@/../data/words.json";
-import { WordSuggester } from "@/application/word-suggester.js";
-import { SimilarWordLister } from "@/application/similar-word-lister.js";
-import { VercelKvCache } from "@/infrastructure/vercel-kv-cache.js";
 
 // Infrastructure
 
