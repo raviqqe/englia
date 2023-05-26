@@ -1,4 +1,5 @@
 export * from "./hooks/async-iterable.js";
+export * from "./hooks/async-memo.js";
 export * from "./hooks/fake.js";
 export * from "./hooks/letter-id.js";
 export * from "./hooks/link-click.js";
