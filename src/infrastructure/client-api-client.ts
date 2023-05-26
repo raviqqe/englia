@@ -1,5 +1,5 @@
 import { type Auth } from "firebase/auth";
-import { Client } from "onerpc/client";
+import { Client, query } from "onerpc/client";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
@@ -22,7 +22,7 @@ export class ClientApiClient {
   public async findSimpleWordDefinition(
     word: string
   ): Promise<SimpleWordDefinition> {
-    return this.client.query<typeof simpleDefinitionApi.GET>(
+    return query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple",
       word
     );
@@ -38,14 +38,11 @@ export class ClientApiClient {
   }
 
   public async suggestWords(word: string): Promise<string[]> {
-    return this.client.query<typeof suggestionApi.GET>(
-      "/api/suggestions",
-      word
-    );
+    return query<typeof suggestionApi.GET>("/api/suggestions", word);
   }
 
   public async listWordVariants(word: string): Promise<string[]> {
-    return this.client.query<typeof variantsApi.GET>("/api/variants", word);
+    return query<typeof variantsApi.GET>("/api/variants", word);
   }
 
   public async verifySubscription(token: string): Promise<boolean> {
