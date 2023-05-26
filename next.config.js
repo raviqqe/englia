@@ -7,17 +7,18 @@ import { withSentryConfig } from "@sentry/nextjs";
 
 const contentSecurityPolicy = builder({
   directives: {
-    defaultSrc: ["https:"],
+    defaultSrc: ["'self'", "https:"],
     manifestSrc: ["'self'"],
-    imgSrc: ["https:"],
-    fontSrc: ["https:"],
+    imgSrc: ["'self'", "https:"],
+    fontSrc: ["'self'", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'"],
     scriptSrc: [
+      "'self'",
       "'unsafe-inline'",
       "'unsafe-eval'",
       "https:", // For Google AdSense 😭
     ],
-    frameSrc: ["https:"],
+    frameSrc: ["'self'", "https:"],
     frameAncestors: [
       "'self'",
       "localhost:*",
