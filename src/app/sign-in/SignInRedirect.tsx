@@ -1,14 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation.js";
-import { use, useEffect, useMemo } from "react";
+import { useEffect } from "react";
+import { useAsyncMemo } from "../hooks.js";
 import { authenticationController } from "@/main/client.js";
 
 export const SignInRedirect = (): null => {
   const router = useRouter();
-  const signedIn = use(
-    useMemo(() => authenticationController.isSignedIn(), [])
-  );
+  const signedIn = useAsyncMemo(() => authenticationController.isSignedIn());
 
   useEffect(() => {
     if (signedIn) {

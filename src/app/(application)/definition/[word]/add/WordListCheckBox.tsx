@@ -1,7 +1,8 @@
 "use client";
 
-import { use, useId, useMemo, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import styles from "./WordListCheckBox.module.scss";
+import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client.js";
 
@@ -12,18 +13,21 @@ interface Props {
 
 export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
   const id = useId();
-  const defaultChecked = use(
-    useMemo(
-      () => wordListRepository.containsWord(list.id, word),
-      [list.id, word]
-    )
+  const defaultChecked = useAsyncMemo(
+    () => wordListRepository.containsWord(list.id, word),
+    [list.id, word]
   );
-  const [checked, setChecked] = useState(defaultChecked);
+  const [checked, setChecked] = useState(false);
+
+  useEffect(() => {
+    setChecked(!!defaultChecked);
+  }, [defaultChecked]);
 
   return (
     <div className={styles.container}>
       <input
         checked={checked}
+        disabled={defaultChecked === undefined}
         id={id}
         onChange={async ({ target: { checked } }) => {
           setChecked(checked);
