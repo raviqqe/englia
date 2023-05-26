@@ -1,11 +1,7 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient } from "./edge.js";
-import index from "@/../data/index.json";
-import words from "@/../data/words.json";
-import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
-import { WordSuggester } from "@/application/word-suggester.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
@@ -23,7 +19,6 @@ import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cac
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
-import { FuseWordSuggester } from "@/infrastructure/fuse-word-suggester.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
@@ -93,8 +88,6 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wikipedia", 2))
 );
 
-const infrastructureWordSuggester = new FuseWordSuggester(words, index);
-
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAIApi(
     new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" })
@@ -138,29 +131,12 @@ export const dictionaryService: DictionaryService =
     configuration.wiktionary.deletedWords
   );
 
-export const wordSuggester = new WordSuggester(
-  infrastructureWordSuggester,
-  configuration.wordSuggestion.limit
-);
-
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache<string[]>(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
   ),
   errorReporter
-);
-
-export const similarWordLister = new SimilarWordLister(
-  infrastructureWordSuggester,
-  new FirestoreJsonCache<string[]>(
-    new FirestoreCache(
-      firebaseApp,
-      "similarWords",
-      configuration.similarWords.version
-    )
-  ),
-  configuration.similarWords.limit
 );
 
 export const wordExistenceChecker = new WordExistenceChecker(

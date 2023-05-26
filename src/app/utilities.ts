@@ -93,6 +93,6 @@ export const queryRouteHeaders: Record<string, string> = {
   "cache-control": [
     `max-age=${configuration.http.cacheAge}`,
     `s-maxage=${configuration.http.cacheAge}`,
-    `stale-while-revalidate=${configuration.http.revalidationExpiry}`,
+    `stale-while-revalidate=${configuration.http.revalidationAge}`,
   ].join(" "),
 };

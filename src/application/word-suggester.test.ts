@@ -1,24 +1,23 @@
 import { it, expect } from "vitest";
 import { WordSuggester } from "./word-suggester.js";
-import { wordSuggester } from "@/infrastructure/test.js";
+import { wordSuggestionService } from "@/infrastructure/test.js";
 
 it("normalizes input", async () => {
-  await new WordSuggester(wordSuggester, 0).suggest("foo  bar");
+  await new WordSuggester(wordSuggestionService, 0).suggest("foo  bar");
 
-  expect(wordSuggester.suggest).toHaveBeenCalledWith("foo bar");
+  expect(wordSuggestionService.suggest).toHaveBeenCalledWith("foo bar");
 });
 
 it("skips empty input", async () => {
-  await new WordSuggester(wordSuggester, 0).suggest("");
+  await new WordSuggester(wordSuggestionService, 0).suggest("");
 
-  expect(wordSuggester.suggest).not.toHaveBeenCalled();
+  expect(wordSuggestionService.suggest).not.toHaveBeenCalled();
 });
 
 it("limits suggestions", async () => {
-  wordSuggester.suggest.mockResolvedValue(["foo", "bar", "baz"]);
+  wordSuggestionService.suggest.mockResolvedValue(["foo", "bar", "baz"]);
 
-  expect(await new WordSuggester(wordSuggester, 2).suggest("foo")).toEqual([
-    "foo",
-    "bar",
-  ]);
+  expect(
+    await new WordSuggester(wordSuggestionService, 2).suggest("foo")
+  ).toEqual(["foo", "bar"]);
 });

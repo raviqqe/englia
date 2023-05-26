@@ -10,4 +10,4 @@ export * from "./infrastructure/singleton-cache.js";
 export * from "./infrastructure/thesaurus-service.js";
 export * from "./infrastructure/word-list-repository.js";
 export * from "./infrastructure/dictionary-service.js";
-export * from "./infrastructure/word-suggester.js";
+export * from "./infrastructure/word-suggestion-service.js";

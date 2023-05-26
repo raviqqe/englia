@@ -1,51 +1,51 @@
 import { it, expect, beforeEach } from "vitest";
 import { SimilarWordLister } from "./similar-word-lister.js";
 import { MemoryCache } from "@/infrastructure/memory-cache.js";
-import { wordSuggester } from "@/infrastructure/test.js";
+import { wordSuggestionService } from "@/infrastructure/test.js";
 
 const cache = new MemoryCache<string[]>();
-const finder = new SimilarWordLister(wordSuggester, cache, 2);
+const finder = new SimilarWordLister(wordSuggestionService, cache, 2);
 
 beforeEach(async () => {
   await cache.clear();
 });
 
 it("finds similar words", async () => {
-  wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
+  wordSuggestionService.suggest.mockResolvedValue(["app", "apples"]);
 
   expect(await finder.list("apple")).toEqual(["apples", "app"]);
 });
 
 it("does not include words too far", async () => {
-  wordSuggester.suggest.mockResolvedValue(["tomato"]);
+  wordSuggestionService.suggest.mockResolvedValue(["tomato"]);
 
   expect(await finder.list("apple")).toEqual([]);
 });
 
 it("does not include the same word", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+  wordSuggestionService.suggest.mockResolvedValue(["apple", "apples"]);
 
   expect(await finder.list("apple")).toEqual(["apples"]);
 });
 
 it("does not include the same capitalized word", async () => {
-  wordSuggester.suggest.mockResolvedValue(["Apple", "apples"]);
+  wordSuggestionService.suggest.mockResolvedValue(["Apple", "apples"]);
 
   expect(await finder.list("apple")).toEqual(["apples"]);
 });
 
 it("normalizes a word", async () => {
-  wordSuggester.suggest.mockResolvedValue(["apple", "apples"]);
+  wordSuggestionService.suggest.mockResolvedValue(["apple", "apples"]);
 
   expect(await finder.list(" apple ")).toEqual(["apples"]);
 });
 
 it("caches words", async () => {
-  wordSuggester.suggest.mockResolvedValue(["app", "apples"]);
+  wordSuggestionService.suggest.mockResolvedValue(["app", "apples"]);
 
   expect(await finder.list("apple")).toEqual(["apples", "app"]);
 
-  wordSuggester.suggest.mockResolvedValue([]);
+  wordSuggestionService.suggest.mockResolvedValue([]);
 
   expect(await finder.list("apple")).toEqual(["apples", "app"]);
 });

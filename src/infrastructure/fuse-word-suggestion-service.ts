@@ -1,6 +1,6 @@
 import { defaultImport } from "default-import";
 import defaultFuse from "fuse.js";
-import { type WordSuggester } from "./word-suggester.js";
+import { type WordSuggestionService } from "./word-suggestion-service.js";
 
 const Fuse = defaultImport(defaultFuse);
 
@@ -11,7 +11,7 @@ interface FuseIndex {
   records: unknown;
 }
 
-export class FuseWordSuggester implements WordSuggester {
+export class FuseWordSuggestionService implements WordSuggestionService {
   private readonly fuse: defaultFuse.default<string>;
 
   constructor(words: string[], index: FuseIndex) {
