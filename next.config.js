@@ -11,12 +11,7 @@ const contentSecurityPolicy = builder({
     imgSrc: ["'self'", "https:"],
     fontSrc: ["'self'", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'"],
-    scriptSrc: [
-      "'self'",
-      "'unsafe-inline'",
-      "'unsafe-eval'",
-      "https:", // For Google AdSense 😭
-    ],
+    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
     frameSrc: ["'self'", "https:"],
     frameAncestors: [
       "'self'",
