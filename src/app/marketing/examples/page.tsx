@@ -2,7 +2,7 @@ import { Headline } from "../Headline.jsx";
 import { Highlight } from "../Highlight.jsx";
 import { Screenshot } from "../Screenshot.jsx";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 interface Props {
   searchParams?: Record<string, string>;
