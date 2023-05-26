@@ -170,6 +170,7 @@ export default flow(
       {
         disableLogger: true,
         hideSourceMaps: true,
+        widenClientFileUpload: true,
         // TODO Routes browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers (increases server load)
         // tunnelRoute: "/monitoring",
       }
