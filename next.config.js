@@ -25,16 +25,8 @@ const contentSecurityPolicy = builder({
       "*.pusher.com",
       "pagead2.googlesyndication.com",
     ],
-    imgSrc: [
-      "'self'",
-      "play.google.com",
-      "get.microsoft.com",
-      "assets.vercel.com",
-      "www.google-analytics.com",
-      "pagead2.googlesyndication.com",
-    ],
+    imgSrc: ["https:"],
     scriptSrc: [
-      "'self'",
       "'unsafe-inline'",
       "'unsafe-eval'",
       "https:", // For Google AdSense 😭
@@ -55,6 +47,7 @@ const contentSecurityPolicy = builder({
       "*.vercel.app",
     ],
     objectSrc: ["'none'"],
+    manifestSrc: ["'self'"],
     baseUri: ["'none'"],
     reportUri: [configuration.sentry.csp.reportUri],
   },
