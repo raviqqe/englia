@@ -58,6 +58,14 @@
   }
 }
 
+.content {
+  grid-area: main;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
 .searchBar {
   grid-area: bar;
   position: sticky;
