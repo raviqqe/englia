@@ -2,6 +2,7 @@
 
 import { Suspense, cache, use } from "react";
 import { clientApiClient } from "@/main/client.js";
+import { ErrorBoundary } from "@sentry/nextjs";
 
 const suggestWords = cache((word: string) =>
   clientApiClient.suggestWords(word)
@@ -22,8 +23,10 @@ interface Props {
 
 export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
   <datalist id={listId}>
-    <Suspense fallback={null}>
-      <Words word={word} />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense>
+        <Words word={word} />
+      </Suspense>
+    </ErrorBoundary>
   </datalist>
 );
