@@ -1,8 +1,8 @@
 "use client";
 
+import { ErrorBoundary } from "@sentry/nextjs";
 import { Suspense, cache, use } from "react";
 import { clientApiClient } from "@/main/client.js";
-import { ErrorBoundary } from "@sentry/nextjs";
 
 const suggestWords = cache((word: string) =>
   clientApiClient.suggestWords(word)
