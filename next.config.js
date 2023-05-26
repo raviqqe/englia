@@ -26,6 +26,7 @@ const contentSecurityPolicy = builder({
       "pagead2.googlesyndication.com",
     ],
     imgSrc: ["https:"],
+    fontSrc: ["https:"],
     scriptSrc: [
       "'unsafe-inline'",
       "'unsafe-eval'",
