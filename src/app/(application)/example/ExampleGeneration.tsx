@@ -14,7 +14,11 @@ import {
   SignInRequiredMessage,
   TextInput,
 } from "@/app/components.js";
-import { useAutomaticAsyncIterable, useFake } from "@/app/hooks.js";
+import {
+  useAutomaticAsyncIterable,
+  useFake,
+  useSettings,
+} from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
@@ -35,10 +39,7 @@ const ExampleList = ({
 
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
-  const { signedIn, loading } = {
-    loading: { signedIn: false },
-    signedIn: true,
-  };
+  const { signedIn, loading } = useSettings();
   const [input, setInput] = useState("");
   const [word, setWord] = useState("");
   const [context, setContext] = useState("");
