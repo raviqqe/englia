@@ -40,8 +40,8 @@ const ExampleList = ({
 export const ExampleGeneration = (): JSX.Element => {
   const fake = useFake();
   const { signedIn, loading } = useSettings();
-  const [rawWord, setWord] = useState("");
-  const word = useMemo(() => normalizeText(rawWord), [rawWord]);
+  const [input, setInput] = useState("");
+  const [word, setWord] = useState("");
   const [context, setContext] = useState("");
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
@@ -51,7 +51,7 @@ export const ExampleGeneration = (): JSX.Element => {
 
   useEffect(() => {
     if (fake) {
-      setWord(configuration.fake.example.word);
+      setInput(configuration.fake.example.word);
       setContext(configuration.fake.example.context);
     }
   }, [fake]);
@@ -65,28 +65,31 @@ export const ExampleGeneration = (): JSX.Element => {
           <>
             <Button
               onClick={() => {
-                setWord("");
+                setInput("");
                 setContext("");
               }}
               theme="secondary"
             >
               Reset
             </Button>
-            <Button disabled={!word} type="submit">
+            <Button disabled={!input.trim()} type="submit">
               View
             </Button>
           </>
         }
         className={styles.form}
-        onSubmit={() =>
-          setIterable(clientApiClient.generateExamples(word, { context }))
-        }
+        onSubmit={() => {
+          const word = normalizeText(input);
+
+          setWord(word);
+          setIterable(clientApiClient.generateExamples(word, { context }));
+        }}
       >
         <Field
           description="A word or phrase to use in examples"
           label={<Label htmlFor="word">Word</Label>}
         >
-          <WordInput id="word" onChange={setWord} word={rawWord} />
+          <WordInput id="word" onChange={setInput} word={input} />
         </Field>
         <Field
           description="Words or sentences describing context where the word is used. (optional)"
