@@ -1,7 +1,7 @@
 "use client";
 
 import { defaultImport } from "default-import";
-import { useMemo } from "react";
+import { Suspense, SuspenseList, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton.jsx";
@@ -32,9 +32,13 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         <CloseButton />
       </div>
       <div className={styles.lists}>
-        {(lists ?? []).map((list) => (
-          <WordListCheckBox key={list.id} list={list} word={word} />
-        ))}
+        <SuspenseList revealOrder="forwards" tail="collapsed">
+          {(lists ?? []).map((list) => (
+            <Suspense fallback={<Loading />} key={list.id}>
+              <WordListCheckBox list={list} word={word} />
+            </Suspense>
+          ))}
+        </SuspenseList>
         {lists?.length === 0 && <NoWordListMessage />}
         {!done && <Loading ref={ref} />}
       </div>

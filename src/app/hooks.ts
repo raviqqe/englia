@@ -7,4 +7,3 @@ export * from "./hooks/memo-retry.js";
 export * from "./hooks/settings.jsx";
 export * from "./hooks/share.js";
 export * from "./hooks/visible.js";
-export * from "./hooks/word-suggestion.jsx";
