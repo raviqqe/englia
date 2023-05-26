@@ -63,6 +63,9 @@ const contentSecurityPolicy = builder({
     ],
     objectSrc: ["'none'"],
     baseUri: ["'none'"],
+    reportUri: [
+      "https://o260574.ingest.sentry.io/api/1457458/security/?sentry_key=878ba13a7fdd4b4ea5d6c319a0fd8e7b",
+    ],
   },
 });
 
