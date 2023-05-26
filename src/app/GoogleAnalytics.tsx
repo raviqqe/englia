@@ -25,7 +25,7 @@ export const GoogleAnalytics = ({ measurementId }: Props): JSX.Element => (
           "ad_storage": "denied",
           "analytics_storage": "denied",
           "personalization_storage": "denied",
-        })
+        });
       `}
     </Script>
   </>
