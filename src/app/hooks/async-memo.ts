@@ -1,3 +1,5 @@
+"use client";
+
 import { DependencyList } from "react";
 import { useAsync } from "react-use";
 
