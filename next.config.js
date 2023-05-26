@@ -7,24 +7,7 @@ import { withSentryConfig } from "@sentry/nextjs";
 
 const contentSecurityPolicy = builder({
   directives: {
-    defaultSrc: [
-      "'self'",
-      configuration.domain,
-      "dictionary-d4b4f.firebaseapp.com",
-      "*.googleapis.com",
-      "apis.google.com",
-      "play.google.com",
-      "get.microsoft.com",
-      "*.sentry.io",
-      "plausible.io",
-      "www.google-analytics.com",
-      "vercel.com",
-      "assets.vercel.com",
-      "vitals.vercel-insights.com",
-      "vercel.live",
-      "*.pusher.com",
-      "pagead2.googlesyndication.com",
-    ],
+    defaultSrc: ["https:"],
     imgSrc: ["https:"],
     fontSrc: ["https:"],
     scriptSrc: [
