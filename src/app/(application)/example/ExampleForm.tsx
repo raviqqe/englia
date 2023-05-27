@@ -1,4 +1,4 @@
-import { mapValues, omit } from "lodash-unified";
+import { mapValues } from "lodash-unified";
 import { redirect } from "next/navigation.js";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";
 import { WordInput } from "./WordInput.jsx";
@@ -6,26 +6,27 @@ import { ExampleFormProvider } from "./hooks/example.jsx";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 
-const getString = (value: FormDataEntryValue | undefined): string =>
-  typeof value === "string" ? value : "";
+interface Props {
+  className?: string;
+}
 
-export const ExampleForm = (): JSX.Element => (
+export const ExampleForm = ({ className }: Props): JSX.Element => (
   <ExampleFormProvider>
     <Form
       // eslint-disable-next-line @typescript-eslint/require-await
       action={async (formData: FormData) => {
         "use server";
 
-        const data = Object.fromEntries(formData);
-        const parameters = new URLSearchParams(
-          mapValues(omit(data, "word"), getString)
-        ).toString();
-
-        redirect(
-          `/example/${normalizeText(getString(data.word))}?${parameters}`
+        const { word, ...data } = mapValues(
+          Object.fromEntries(formData),
+          (value) => (typeof value === "string" ? value : "")
         );
+        const parameters = new URLSearchParams(data).toString();
+
+        redirect(`/example/${normalizeText(data.word ?? "")}?${parameters}`);
       }}
       buttons={<Button type="submit">View</Button>}
+      className={className}
     >
       <Field
         description="A word or phrase"

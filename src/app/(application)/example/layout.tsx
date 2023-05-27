@@ -15,7 +15,7 @@ export default ({ children, params }: Props): JSX.Element => (
       <Title badge={<AiBadge />}>
         Examples{params?.word ? `of "${params.word}"` : ""}
       </Title>
-      <ExampleForm />
+      <ExampleForm className={styles.form} />
       {children}
     </div>
     <GoogleAd className={styles.ad} />
