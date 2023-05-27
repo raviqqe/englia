@@ -41,17 +41,18 @@ interface Props {
 export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const parameters = useParams();
   const searchParameters = useSearchParams();
-  const [partOfSpeech, setPartOfSpeech] = useState("");
-  const [word, setWord] = useState("");
+  const current = {
+    definition: searchParameters.get("definition") ?? "",
+    partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
+    word: parameters.word ?? "",
+  };
+  const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);
+  const [word, setWord] = useState(current.word);
 
   return (
     <FormContext.Provider
       value={{
-        current: {
-          definition: searchParameters.get("definition") ?? "",
-          partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
-          word: parameters.word ?? "",
-        },
+        current,
         partOfSpeech,
         setPartOfSpeech: (part) => setPartOfSpeech(normalizeText(part)),
         setWord: (word) => setWord(normalizeText(word)),
