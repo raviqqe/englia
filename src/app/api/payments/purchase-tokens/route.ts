@@ -4,9 +4,10 @@ import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
+import { tokenType } from "@/infrastructure/validation.js";
 
 export const GET = query(
-  z.string(),
+  tokenType,
   z.object({ used: z.boolean() }),
   async (token, { headers }) => {
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
