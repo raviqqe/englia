@@ -8,6 +8,7 @@ interface Props {
   children: ReactNode;
   buttons?: ReactNode;
   onSubmit?: () => void;
+  action?: (data: FormData) => void;
 }
 
 export const Form = ({
@@ -16,13 +17,18 @@ export const Form = ({
   children,
   buttons,
   onSubmit,
+  action,
 }: Props): JSX.Element => (
   <form
+    action={action}
     className={classNames(styles.container, className)}
-    onSubmit={(event) => {
-      event.preventDefault();
-      onSubmit?.();
-    }}
+    onSubmit={
+      onSubmit &&
+      ((event) => {
+        event.preventDefault();
+        onSubmit();
+      })
+    }
   >
     {title && <h2 className={styles.title}>{title}</h2>}
     {children}

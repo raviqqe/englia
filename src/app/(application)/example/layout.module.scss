@@ -5,6 +5,7 @@
 .content {
   composes: content from "@/app/search.module.scss";
   gap: 1.5rem;
+  max-width: var(--max-component-width);
 }
 
 .ad {
