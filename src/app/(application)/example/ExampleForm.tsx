@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation.js";
-import styles from "./ExampleGeneration.module.scss";
 import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
@@ -15,7 +14,6 @@ export const ExampleForm = (): JSX.Element => (
       redirect(`/example/${normalizeText(getString(data.get("word")))}`);
     }}
     buttons={<Button type="submit">View</Button>}
-    className={styles.container}
   >
     <Field
       description="A word or phrase to use in examples"
