@@ -3,6 +3,7 @@ import { Client, query } from "onerpc/client";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
+import type * as descriptionApi from "@/app/api/descriptions/route.js";
 import type * as partOfSpeechApi from "@/app/api/parts-of-speech/route.js";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
 import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route.js";
@@ -49,6 +50,16 @@ export class ClientApiClient {
 
   public async listPartsOfSpeechs(word: string): Promise<string[]> {
     return query<typeof partOfSpeechApi.GET>("/api/parts-of-speech", word);
+  }
+
+  public async listDescriptions(
+    word: string,
+    options: { partOfSpeech?: string }
+  ): Promise<string[]> {
+    return query<typeof descriptionApi.GET>("/api/descriptions", {
+      ...options,
+      word,
+    });
   }
 
   public async listWordVariants(word: string): Promise<string[]> {

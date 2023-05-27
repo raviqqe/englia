@@ -18,6 +18,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
+import { WordDescriptionLister } from "@/application/word-description-lister.js";
 
 // Infrastructure
 
@@ -41,6 +42,8 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
+
+export const wordDescriptionLister = new WordDescriptionLister(dictionaryService);
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
 
