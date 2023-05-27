@@ -1,6 +1,5 @@
 import { Client } from "onerpc/client";
 import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
-import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as definitionApi from "@/app/api/definitions/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as similarWordApi from "@/app/api/similar-words/route.js";
@@ -15,13 +14,6 @@ export class ServerApiClient {
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<typeof definitionApi.GET>(
       "/api/definitions",
-      word
-    );
-  }
-
-  public async checkWordDefinitionExistence(word: string): Promise<boolean> {
-    return this.client.query<typeof existenceApi.GET>(
-      "/api/definitions/existence",
       word
     );
   }
