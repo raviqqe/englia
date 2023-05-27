@@ -1,8 +1,8 @@
 import { query } from "onerpc";
+import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
 import { validateWord } from "@/domain/validation.js";
 import { partOfSpeechLister } from "@/main/edge.js";
-import { z } from "zod";
 
 export const runtime = "edge";
 
