@@ -4,16 +4,25 @@ import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { validateSynonym, type Synonym } from "@/domain.js";
 
-const limit = 30;
-
 export class OpenAiThesaurusService implements ThesaurusService {
-  constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
+  constructor(
+    private readonly chatCompleter: OpenAiChatCompleter,
+    private readonly limit: number
+  ) {}
 
   public async *list(word: string): AsyncIterable<Synonym> {
-    yield* map(
+    const words = new Set<string>();
+    for await (const synonym of map(
       parseLines(this.chatCompleter.complete(this.buildPrompt(word))),
       validateSynonym
-    );
+    )) {
+      if (words.has(synonym.word)) {
+        continue;
+      }
+
+      yield synonym;
+      words.add(synonym.word);
+    }
   }
 
   private buildPrompt(word: string): string {
@@ -24,10 +33,10 @@ Follow the following output format:
 
 - JSON Lines
 	- Each line has a type of \`{ similarity: number, word: string }\` in TypeScript.
-	- Maximum number of lines: ${limit}.
+	- Maximum number of lines: ${this.limit}.
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate.
+- Words must not duplicate among lines.
 - The input word, "${word}" itself must not be included.
 - No prologue text should be included.
 `.trim();
