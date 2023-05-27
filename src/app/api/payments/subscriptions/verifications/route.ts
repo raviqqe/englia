@@ -6,9 +6,10 @@ import {
   subscriptionRepository,
   userRepository,
 } from "@/main/server.js";
+import { tokenType } from "@/infrastructure/validation.js";
 
 export const POST = mutate(
-  z.string(),
+  tokenType,
   z.boolean(),
   async (token, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
