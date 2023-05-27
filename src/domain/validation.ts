@@ -3,10 +3,13 @@ import configuration from "@/configuration.json";
 
 const wordType = z.string().max(configuration.limit.wordLength);
 
+const wordArrayType = z.array(wordType);
+
+const tokenType = z.string().max(configuration.limit.tokenLength);
+
 export const validateWord = (word: unknown): string => wordType.parse(word);
 
 export const validateWords = (words: unknown): string[] =>
-  z.array(wordType).parse(words);
+  wordArrayType.parse(words);
 
-export const validateToken = (token: unknown): string =>
-  z.string().max(configuration.limit.tokenLength).parse(token);
+export const validateToken = (token: unknown): string => tokenType.parse(token);
