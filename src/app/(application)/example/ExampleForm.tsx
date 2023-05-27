@@ -17,13 +17,13 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
       action={async (formData: FormData) => {
         "use server";
 
-        const { word, ...data } = mapValues(
+        const { word = "", ...data } = mapValues(
           Object.fromEntries(formData),
           (value) => (typeof value === "string" ? value : "")
         );
         const parameters = new URLSearchParams(data).toString();
 
-        redirect(`/example/${normalizeText(data.word ?? "")}?${parameters}`);
+        redirect(`/example/${normalizeText(word)}?${parameters}`);
       }}
       buttons={<Button type="submit">View</Button>}
       className={className}

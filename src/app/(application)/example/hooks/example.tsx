@@ -1,3 +1,5 @@
+"use client";
+
 import { type ReactNode, createContext, use, useState } from "react";
 
 interface ExampleForm {
