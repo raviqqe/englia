@@ -12,12 +12,16 @@ npm run build:suggestion-index
 npm run build:external
 
 if [ -n "$CI" ]; then
-  log_file=/tmp/next-build.log
+  for file in $(find src -name '*.ts*'); do
+    if echo "$file" | grep -e /about -e /api -e /definition -e /synonym; then
+      continue
+    fi
 
-  while [ ! -r $log_file ] || grep -i sigkill $log_file; do
-    rm -rf .next
-    build 2>&1 | tee $log_file
+    sed 's/\(export const runtime = \)"edge";/\1"nodejs";/' $file >/tmp/file
+    mv /tmp/file $file
   done
+
+  build
 else
   build
 fi
