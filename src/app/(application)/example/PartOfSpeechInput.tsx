@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation.js";
 import { Suspense, cache, use } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
@@ -26,13 +25,12 @@ interface Props {
 }
 
 export const PartOfSpeechInput = (props: Props): JSX.Element => {
-  const parameters = useSearchParams();
-  const { word, setPartOfSpeech } = useExampleForm();
+  const { current, word, setPartOfSpeech } = useExampleForm();
 
   return (
     <Select
       {...props}
-      defaultValue={parameters.get("partOfSpeech") ?? undefined}
+      defaultValue={current.partOfSpeech}
       onChange={setPartOfSpeech}
     >
       <Suspense>
