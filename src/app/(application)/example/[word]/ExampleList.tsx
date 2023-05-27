@@ -10,13 +10,19 @@ const listVariants = cache(
 );
 
 interface Props {
+  definition?: string;
+  partOfSpeech?: string;
   word: string;
 }
 
-export const ExampleList = ({ word }: Props): JSX.Element => {
+export const ExampleList = ({
+  definition,
+  partOfSpeech,
+  word,
+}: Props): JSX.Element => {
   const variants = use(listVariants(word));
   const iterable = useMemo(
-    () => clientApiClient.generateExamples(word, {}),
+    () => clientApiClient.generateExamples(word, { definition, partOfSpeech }),
     [word]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
