@@ -12,12 +12,10 @@ npm run build:suggestion-index
 npm run build:external
 
 if [ -n "$CI" ]; then
-  log_file=/tmp/next-build.log
-
-  while [ ! -r $log_file ] || grep -i sigkill $log_file; do
-    rm -rf .next
-    build 2>&1 | tee $log_file
-  done
+  build || (
+    sed 's/export const runtime = "edge";/export const runtime = "nodejs";/' src/**/*.ts
+    build
+  )
 else
   build
 fi
