@@ -8,7 +8,8 @@ const getString = (value: FormDataEntryValue | null): string =>
 
 export const ExampleForm = (): JSX.Element => (
   <Form
-    action={(data: FormData) => {
+    // eslint-disable-next-line @typescript-eslint/require-await
+    action={async (data: FormData) => {
       "use server";
 
       redirect(`/example/${normalizeText(getString(data.get("word")))}`);
