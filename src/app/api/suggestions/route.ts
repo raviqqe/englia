@@ -3,13 +3,17 @@ import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
 import { wordSuggester } from "@/main/edge.js";
 import configuration from "@/configuration.json";
+import { wordType } from "@/infrastructure/validation.js";
 
 export const runtime = "edge";
 
 export const GET = query(
-  z.string().max(configuration.limit.suggestionWordLength),
-  z.array(z.string()),
-  (word: string) => wordSuggester.suggest(word),
+  wordType,
+  z.array(wordType),
+  (word: string) =>
+    wordSuggester.suggest(
+      word.slice(0, configuration.limit.suggestionWordLength)
+    ),
   {
     headers: queryRouteHeaders,
     path: "/api/suggestions",
