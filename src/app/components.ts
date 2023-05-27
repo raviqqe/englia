@@ -1,4 +1,3 @@
-export * from "./components/Ai.jsx";
 export * from "./components/AiBadge.jsx";
 export * from "./components/AiExampleList.jsx";
 export * from "./components/AiLoading.jsx";
@@ -50,6 +49,7 @@ export * from "./components/PillSwitch.jsx";
 export * from "./components/PremiumPlanDescription.jsx";
 export * from "./components/Section.jsx";
 export * from "./components/SectionTitle.jsx";
+export * from "./components/Select.jsx";
 export * from "./components/SignInDescription.jsx";
 export * from "./components/SignInRequiredMessage.jsx";
 export * from "./components/TextInput.jsx";
