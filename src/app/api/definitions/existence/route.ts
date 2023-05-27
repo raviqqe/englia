@@ -8,7 +8,8 @@ export const runtime = "edge";
 export const GET = query(
   z.string(),
   z.boolean(),
-  async (word: string) => !!(await serverApiClient.findWordDefinition(word)),
+  async (word: string) =>
+    !!(word && (await serverApiClient.findWordDefinition(word))),
   {
     headers: queryRouteHeaders,
     path: "/api/definitions/existence",
