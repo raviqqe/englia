@@ -1,7 +1,7 @@
 "use client";
 
-import { normalizeText } from "@/domain.js";
 import { type ReactNode, createContext, use, useState } from "react";
+import { normalizeText } from "@/domain.js";
 
 interface ExampleForm {
   partOfSpeech: string;
