@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import styles from "./Select.module.scss";
 
 interface Props {
   id: string;
@@ -6,7 +7,7 @@ interface Props {
 }
 
 export const Select = ({ id, children }: Props): JSX.Element => (
-  <select id={id} name={id}>
+  <select className={styles.container} id={id} name={id}>
     {children}
   </select>
 );

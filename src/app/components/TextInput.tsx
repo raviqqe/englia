@@ -11,7 +11,7 @@ interface Props {
 export const TextInput = ({ id, onChange, ...props }: Props): JSX.Element => (
   <input
     {...props}
-    className={styles.input}
+    className={styles.container}
     id={id}
     name={id}
     onChange={onChange && ((event) => onChange(event.currentTarget.value))}
