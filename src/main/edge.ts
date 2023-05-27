@@ -16,6 +16,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
+import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 
 // Infrastructure
 
@@ -53,3 +54,5 @@ export const similarWordLister = new SimilarWordLister(
   ),
   configuration.similarWords.limit
 );
+
+export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);
