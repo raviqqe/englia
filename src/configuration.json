@@ -14,7 +14,7 @@
     "version": 14
   },
   "synonym": {
-    "limit": 30,
+    "limit": 20,
     "words": [
       "good",
       "bad",
