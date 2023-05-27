@@ -1,3 +1,4 @@
+import { uniq } from "lodash-unified";
 import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 
@@ -22,6 +23,8 @@ export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   );
 
 export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
-  definition.etymologies.flatMap(({ partsOfSpeech }) =>
-    partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
-  );
+  uniq(
+    definition.etymologies.flatMap(({ partsOfSpeech }) =>
+      partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
+    )
+  ).sort();

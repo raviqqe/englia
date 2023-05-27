@@ -17,7 +17,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { PartsOfSpeechLister } from "@/application/parts-of-speech-lister.js";
+import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 
 // Infrastructure
 
@@ -40,7 +40,7 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
   dictionaryService
 );
 
-export const partsOfSpeechLister = new PartsOfSpeechLister(dictionaryService);
+export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
 

@@ -1,6 +1,6 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { type Attribute } from "./attribute.js";
-import { isDefinitionCommon } from "./word-definition.js";
+import { getPartsOfSpeech, isDefinitionCommon } from "./word-definition.js";
 
 const cases: [Attribute[], boolean][] = [
   [[], true] as [Attribute[], boolean],
@@ -23,3 +23,80 @@ for (const [attributes, common] of cases) {
     expect(isDefinitionCommon(attributes)).toBe(common);
   });
 }
+
+describe(getPartsOfSpeech.name, () => {
+  it("gets parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "verb",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun", "verb"]);
+  });
+
+  it("sorts parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "verb",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun", "verb"]);
+  });
+
+  it("de-duplicates parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun"]);
+  });
+});
