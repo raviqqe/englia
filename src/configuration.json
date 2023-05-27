@@ -43,6 +43,10 @@
     "limit": 10,
     "version": 2
   },
+  "limit": {
+    "wordLength": 32
+    "suggestionWordLength": 16
+  },
   "subscription": {
     "price": 1
   },
@@ -80,7 +84,6 @@
     "interval": 5000,
     "paths": ["/about", "/definition"]
   },
-  "maxWordLength": 64,
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
   },
