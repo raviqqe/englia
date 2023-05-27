@@ -28,8 +28,8 @@ export class OpenAiChatCompleter {
                 },
               ],
               model: "gpt-3.5-turbo",
-              temperature: 0.1,
               stream: true,
+              temperature: 0.1,
             },
             { responseType: "stream" }
           );

@@ -95,7 +95,7 @@ const openAiChatCompleter = new OpenAiChatCompleter(
 );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(openAiChatCompleter),
+  new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
 
