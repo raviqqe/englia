@@ -3,7 +3,7 @@ import { createTitle } from "@/app/utilities.js";
 
 export const runtime = "edge";
 
-export const metadata = ({
+export const generateMetadata = ({
   params: { word },
 }: {
   params: { word: string };
