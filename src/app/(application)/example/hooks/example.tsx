@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeText } from "@/domain.js";
 import { type ReactNode, createContext, use, useState } from "react";
 
 interface ExampleForm {
@@ -32,7 +33,12 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
 
   return (
     <FormContext.Provider
-      value={{ partOfSpeech, setPartOfSpeech, setWord, word }}
+      value={{
+        partOfSpeech,
+        setPartOfSpeech: (part) => setPartOfSpeech(normalizeText(part)),
+        setWord: (word) => setWord(normalizeText(word)),
+        word,
+      }}
     >
       {children}
     </FormContext.Provider>

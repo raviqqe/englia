@@ -9,7 +9,7 @@ const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
 );
 
-const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
+const Options = ({ word }: { word: string }): JSX.Element => (
   <>
     {use(listPartsOfSpeech(word)).map((part) => (
       <option key={part} value={part}>
@@ -29,7 +29,7 @@ export const PartOfSpeechInput = (props: Props): JSX.Element => {
   return (
     <Select {...props} onChange={setPartOfSpeech}>
       <Suspense>
-        <PartsOfSpeech word={word} />
+        <Options word={word} />
       </Suspense>
     </Select>
   );
