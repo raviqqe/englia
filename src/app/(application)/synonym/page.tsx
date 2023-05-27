@@ -10,7 +10,7 @@ export default (): JSX.Element => (
     <Title badge={<AiBadge />}>Synonyms</Title>
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
-      <WordPillSet className={styles.words}>
+      <WordPillSet>
         {configuration.synonym.words.map((word) => (
           <WordPillLink key={word} type="synonym" word={word} />
         ))}
