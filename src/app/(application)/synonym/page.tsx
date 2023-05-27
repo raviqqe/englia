@@ -12,7 +12,7 @@ export default (): JSX.Element => (
       <SearchPromotion className={styles.promotion} />
       <WordPillSet className={styles.words}>
         {configuration.synonym.words.map((word) => (
-          <WordPillLink key={word} word={word} />
+          <WordPillLink key={word} type="synonym" word={word} />
         ))}
       </WordPillSet>
     </div>
