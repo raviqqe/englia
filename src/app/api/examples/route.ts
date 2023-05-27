@@ -1,13 +1,13 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { validateWord } from "@/domain/validation.js";
+import { wordType } from "@/domain/validation.js";
 
 export const GET = queryStream(
   z.object({
     definition: z.optional(z.string()),
     partOfSpeech: z.optional(z.string()),
-    word: z.custom<string>(validateWord),
+    word: wordType,
   }),
   z.string(),
   async function* ({
