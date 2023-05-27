@@ -1,7 +1,6 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
-import { textHttpClient } from "./edge.js";
+import { textHttpClient, wordExistenceChecker } from "./edge.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
-import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
@@ -95,7 +94,7 @@ const openAiChatCompleter = new OpenAiChatCompleter(
 );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(openAiChatCompleter),
+  new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
 
@@ -107,25 +106,23 @@ export const exampleGenerationService: ExampleGenerationService =
 
 // Application
 
-const bareDictionaryService = new CachedDictionaryService(
-  new WiktionaryDictionaryService(
-    new WiktionaryPageFetcher(
-      new CachedJsonHttpClient(
-        jsonHttpClient,
-        new FirebaseStorageCache(firebaseApp, "wiktionary")
-      )
-    )
-  ),
-  new FirestoreCache<WordDefinition>(
-    firebaseApp,
-    "words",
-    configuration.wordDefinitions.version
-  )
-);
-
 export const dictionaryService: DictionaryService =
   new FallbackDictionaryService(
-    bareDictionaryService,
+    new CachedDictionaryService(
+      new WiktionaryDictionaryService(
+        new WiktionaryPageFetcher(
+          new CachedJsonHttpClient(
+            jsonHttpClient,
+            new FirebaseStorageCache(firebaseApp, "wiktionary")
+          )
+        )
+      ),
+      new FirestoreCache<WordDefinition>(
+        firebaseApp,
+        "words",
+        configuration.wordDefinitions.version
+      )
+    ),
     new FreeDictionaryApiDictionaryService(jsonHttpClient),
     errorReporter,
     configuration.wiktionary.deletedWords
@@ -137,10 +134,6 @@ export const wordsOfTheDayLister = new WordsOfTheDayLister(
     new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
   ),
   errorReporter
-);
-
-export const wordExistenceChecker = new WordExistenceChecker(
-  bareDictionaryService
 );
 
 export const synonymLister = new SynonymLister(
