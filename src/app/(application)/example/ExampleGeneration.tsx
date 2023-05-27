@@ -1,5 +1,6 @@
 "use client";
 
+import { useParams, useRouter } from "next/navigation.js";
 import { Suspense, cache, use, useEffect, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import { WordInput } from "@/app/components/client.js";
@@ -19,7 +20,6 @@ import { useAutomaticAsyncIterable, useFake } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
-import { useParams, useRouter } from "next/navigation.js";
 
 const checkExistence = cache((word: string) =>
   clientApiClient.checkWordDefinitionExistence(word)
