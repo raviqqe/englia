@@ -1,9 +1,7 @@
 import { type Metadata } from "next";
-import { ExampleList } from "./ExampleList.jsx";
-import { WordNotFoundMessage } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
 import { normalizeText } from "@/domain.js";
-import { wordExistenceChecker } from "@/main/edge.js";
+import { ExampleList } from "./ExampleList.jsx";
 
 export const runtime = "edge";
 
@@ -17,12 +15,6 @@ export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
   title: createTitle(`Examples of "${word}"`),
 });
 
-export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
-  word = normalizeText(word);
-
-  return (await wordExistenceChecker.check(word)) ? (
-    <ExampleList word={word} />
-  ) : (
-    <WordNotFoundMessage word={word} />
-  );
+export default ({ params: { word } }: Props): JSX.Element => {
+  return <ExampleList word={normalizeText(word)} />;
 };
