@@ -3,7 +3,7 @@ import { ExampleList } from "./ExampleList.jsx";
 import { createTitle } from "@/app/utilities.js";
 import { normalizeText } from "@/domain.js";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 interface Props {
   params: {
