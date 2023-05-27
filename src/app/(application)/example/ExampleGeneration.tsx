@@ -40,8 +40,8 @@ const ExampleList = ({
 );
 
 export const ExampleGeneration = (): JSX.Element => {
-  const { word = "" } = useParams();
-  const existent = use(checkExistence(word));
+  const { word } = useParams();
+  const existent = word && use(checkExistence(word));
   const router = useRouter();
   const fake = useFake();
   const { signedIn, loading } = {
@@ -112,7 +112,7 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {word && existent ? (
+      {existent ? (
         (iterable || fake) && (
           <div className={styles.section}>
             <h2 className={styles.title}>Examples</h2>
