@@ -1,9 +1,9 @@
+import { use } from "react";
 import styles from "./page.module.scss";
 import { SynonymSet } from "@/app/components/client.js";
 import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utilities.js";
 import { clientApiClient } from "@/main/client.js";
-import { use } from "react";
 
 export const runtime = "edge";
 
