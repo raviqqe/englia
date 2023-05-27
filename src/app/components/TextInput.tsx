@@ -3,6 +3,7 @@ import styles from "./TextInput.module.scss";
 interface Props {
   id: string;
   list?: string;
+  defaultValue?: string;
   value?: string;
   placeholder?: string;
   onChange?: (text: string) => void;

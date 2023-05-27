@@ -6,17 +6,19 @@ import { WordSuggestionList } from "./WordSuggestionList.jsx";
 
 interface Props {
   id: string;
-  word?: string;
+  defaultValue?: string;
+  value?: string;
   onChange?: (word: string) => void;
 }
 
-export const WordInput = ({ id, word, onChange }: Props): JSX.Element => {
+export const WordInput = ({ id, onChange, ...props }: Props): JSX.Element => {
   const listId = useId();
   const [input, setInput] = useState("");
 
   return (
     <>
       <TextInput
+        {...props}
         id={id}
         list={listId}
         onChange={(input) => {
@@ -24,7 +26,6 @@ export const WordInput = ({ id, word, onChange }: Props): JSX.Element => {
           setInput(input);
         }}
         placeholder="apple"
-        value={word}
       />
       <WordSuggestionList listId={listId} word={input} />
     </>
