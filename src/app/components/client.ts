@@ -2,6 +2,7 @@ export * from "./client/AddToListButton.jsx";
 export * from "./client/CreateListButton.jsx";
 export * from "./client/GoogleAd.jsx";
 export * from "./client/NetworkStatus.jsx";
+export * from "./client/PartOfSpeechInput.jsx";
 export * from "./client/SearchBar.jsx";
 export * from "./client/SearchHistory.jsx";
 export * from "./client/ShareButton.jsx";

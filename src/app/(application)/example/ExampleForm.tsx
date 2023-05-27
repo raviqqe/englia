@@ -1,6 +1,6 @@
 import { mapValues, omit } from "lodash-unified";
 import { redirect } from "next/navigation.js";
-import { PartOfSpeechInput } from "@/app/components/client/PartOfSpeechInput.jsx";
+import { PartOfSpeechInput } from "@/app/components/client.js";
 import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
