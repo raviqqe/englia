@@ -1,10 +1,10 @@
 "use client";
 
+import { Suspense, cache, use, useMemo } from "react";
 import styles from "./ExampleList.module.scss";
 import { AiExampleList, AiLoading } from "@/app/components.js";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client.js";
-import { Suspense, cache, use, useMemo } from "react";
 
 const listVariants = cache(
   (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)

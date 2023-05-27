@@ -1,9 +1,9 @@
 import { type Metadata } from "next";
-import { createTitle } from "@/app/utilities.js";
-import { wordExistenceChecker } from "@/main/edge.js";
-import { normalizeText } from "@/domain.js";
-import { WordNotFoundMessage } from "@/app/components.js";
 import { ExampleList } from "./ExampleList.jsx";
+import { WordNotFoundMessage } from "@/app/components.js";
+import { createTitle } from "@/app/utilities.js";
+import { normalizeText } from "@/domain.js";
+import { wordExistenceChecker } from "@/main/edge.js";
 
 export const runtime = "edge";
 

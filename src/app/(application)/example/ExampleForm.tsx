@@ -1,15 +1,15 @@
+import { redirect } from "next/navigation.js";
 import styles from "./ExampleGeneration.module.scss";
 import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
-import { redirect } from "next/navigation.js";
 
 const getString = (value: FormDataEntryValue | null): string =>
   typeof value === "string" ? value : "";
 
 export const ExampleForm = (): JSX.Element => (
   <Form
-    action={async (data: FormData) => {
+    action={(data: FormData) => {
       "use server";
 
       redirect(`/example/${normalizeText(getString(data.get("word")))}`);
