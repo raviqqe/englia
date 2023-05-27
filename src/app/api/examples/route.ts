@@ -1,7 +1,7 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { wordType } from "@/infrastructure/validation.js";
+import { wordType } from "@/domain/validation.js";
 
 export const GET = queryStream(
   z.object({

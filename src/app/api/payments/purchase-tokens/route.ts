@@ -1,6 +1,6 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { tokenType } from "@/infrastructure/validation.js";
+import { tokenType } from "@/domain/validation.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,

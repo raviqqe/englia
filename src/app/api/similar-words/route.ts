@@ -1,7 +1,7 @@
 import { query } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { wordType } from "@/infrastructure/validation.js";
+import { wordType } from "@/domain/validation.js";
 import { similarWordLister } from "@/main/edge.js";
 
 export const runtime = "edge";
