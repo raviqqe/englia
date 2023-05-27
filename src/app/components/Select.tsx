@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./Select.module.scss";
 
 interface Props {
@@ -20,9 +20,7 @@ export const Select = ({
     className={styles.container}
     id={id}
     name={id}
-    onChange={
-      onChange && ((event) => onChange(event?.currentTarget.value ?? ""))
-    }
+    onChange={onChange && ((event) => onChange(event.currentTarget.value))}
   >
     {children}
   </select>

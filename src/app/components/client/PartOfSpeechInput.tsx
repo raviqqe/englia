@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense, cache, use, useState } from "react";
-import { clientApiClient } from "@/main/client.js";
 import { Select } from "../Select.jsx";
+import { clientApiClient } from "@/main/client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
