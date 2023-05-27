@@ -15,6 +15,7 @@ import {
   TextInput,
 } from "@/app/components.js";
 import {
+  useAsyncMemo,
   useAutomaticAsyncIterable,
   useFake,
   useSettings,
@@ -22,6 +23,7 @@ import {
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
+import { useParams, useRouter } from "next/navigation.js";
 
 const listVariants = cache(
   (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)
@@ -38,16 +40,18 @@ const ExampleList = ({
 );
 
 export const ExampleGeneration = (): JSX.Element => {
+  const router = useRouter();
+  const { word = "" } = useParams();
   const fake = useFake();
   const { signedIn, loading } = useSettings();
   const [input, setInput] = useState("");
-  const [word, setWord] = useState("");
   const [context, setContext] = useState("");
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
   const { value } = useAutomaticAsyncIterable(iterable);
   const text = fake
     ? configuration.fake.example.examples.join("\n")
     : value?.join("") ?? "";
+  const exists = useAsyncMemo(() => foo);
 
   useEffect(() => {
     if (fake) {
@@ -81,8 +85,8 @@ export const ExampleGeneration = (): JSX.Element => {
         onSubmit={() => {
           const word = normalizeText(input);
 
-          setWord(word);
           setIterable(clientApiClient.generateExamples(word, { context }));
+          router.push(`/examples/${word}`);
         }}
       >
         <Field
