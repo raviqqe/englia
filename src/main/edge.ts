@@ -2,6 +2,7 @@ import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
@@ -16,7 +17,6 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 
 // Infrastructure
 
