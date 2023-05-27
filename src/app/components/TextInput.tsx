@@ -5,13 +5,13 @@ interface Props {
   list?: string;
   value?: string;
   placeholder?: string;
-  onChange: (text: string) => void;
+  onChange?: (text: string) => void;
 }
 
 export const TextInput = ({ onChange, ...props }: Props): JSX.Element => (
   <input
     {...props}
     className={styles.input}
-    onChange={(event) => onChange(event.currentTarget.value)}
+    onChange={onChange && ((event) => onChange(event.currentTarget.value))}
   />
 );

@@ -99,22 +99,13 @@ export const ExampleGeneration = (): JSX.Element => {
           description="Part of speech of the word as which it is used in examples. (optional)"
           label={<Label htmlFor="part-of-speech">Part Of Speech</Label>}
         >
-          <TextInput
-            id="part-of-speech"
-            onChange={setPartOfSpeech}
-            placeholder="noun, verb..."
-            value={partOfSpeech}
-          />
+          <TextInput id="part-of-speech" placeholder="noun, verb..." />
         </Field>
         <Field
           description="Definition of the word in examples. (optional)"
           label={<Label htmlFor="definition">Definition</Label>}
         >
-          <TextInput
-            id="definition"
-            onChange={setDefinition}
-            value={definition}
-          />
+          <TextInput id="definition" />
         </Field>
       </Form>
       {existent ? (
