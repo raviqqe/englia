@@ -3,6 +3,7 @@ import { redirect } from "next/navigation.js";
 import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
+import { PartOfSpeechInput } from "@/app/components/client/PartOfSpeechInput.jsx";
 
 const getString = (value: FormDataEntryValue | undefined): string =>
   typeof value === "string" ? value : "";
@@ -32,7 +33,7 @@ export const ExampleForm = (): JSX.Element => (
       description="Part of speech of the word as which it is used. (optional)"
       label={<Label htmlFor="partOfSpeech">Part of speech</Label>}
     >
-      <TextInput id="partOfSpeech" placeholder="noun, verb..." />
+      <PartOfSpeechInput id="partOfSpeech" />
     </Field>
     <Field
       description="Definition of the word. (optional)"
