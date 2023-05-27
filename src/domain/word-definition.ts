@@ -1,5 +1,7 @@
+import { uniq } from "lodash-unified";
 import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 
 export interface WordDefinition {
   etymologies: Etymology[];
@@ -20,3 +22,33 @@ export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
       uncommonAttributePrefixes.some((prefix) => name.startsWith(prefix)) ||
       uncommonAttributeSuffixes.some((suffix) => name.endsWith(suffix))
   );
+
+export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
+  uniq(
+    definition.etymologies.flatMap(({ partsOfSpeech }) =>
+      partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
+    )
+  ).sort();
+
+export const getDescriptions = (
+  definition: WordDefinition,
+  partOfSpeech?: string
+): string[] =>
+  definition.etymologies.flatMap(({ partsOfSpeech }) =>
+    partsOfSpeech
+      .filter(
+        (definition) =>
+          !partOfSpeech || definition.partOfSpeech === partOfSpeech
+      )
+      .flatMap(({ definitions }) =>
+        definitions.flatMap(getPartOfSpeechDescriptions)
+      )
+  );
+
+const getPartOfSpeechDescriptions = ({
+  description,
+  subDefinitions,
+}: PartOfSpeechDefinition): string[] => [
+  description,
+  ...subDefinitions.flatMap(getPartOfSpeechDescriptions),
+];

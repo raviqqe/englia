@@ -1,6 +1,10 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { type Attribute } from "./attribute.js";
-import { isDefinitionCommon } from "./word-definition.js";
+import {
+  getDescriptions,
+  getPartsOfSpeech,
+  isDefinitionCommon,
+} from "./word-definition.js";
 
 const cases: [Attribute[], boolean][] = [
   [[], true] as [Attribute[], boolean],
@@ -23,3 +27,197 @@ for (const [attributes, common] of cases) {
     expect(isDefinitionCommon(attributes)).toBe(common);
   });
 }
+
+describe(getPartsOfSpeech.name, () => {
+  it("gets parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "verb",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun", "verb"]);
+  });
+
+  it("sorts parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "verb",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun", "verb"]);
+  });
+
+  it("de-duplicates parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+              {
+                attributes: [],
+                definitions: [],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["noun"]);
+  });
+});
+
+describe(getDescriptions.name, () => {
+  it("gets descriptions", () => {
+    expect(
+      getDescriptions({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    attributes: [],
+                    description: "foo",
+                    examples: [],
+                    quotations: [],
+                    subDefinitions: [],
+                  },
+                  {
+                    attributes: [],
+                    description: "bar",
+                    examples: [],
+                    quotations: [],
+                    subDefinitions: [],
+                  },
+                ],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["foo", "bar"]);
+  });
+
+  it("gets nested descriptions", () => {
+    expect(
+      getDescriptions({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    attributes: [],
+                    description: "foo",
+                    examples: [],
+                    quotations: [],
+                    subDefinitions: [
+                      {
+                        attributes: [],
+                        description: "bar",
+                        examples: [],
+                        quotations: [],
+                        subDefinitions: [],
+                      },
+                    ],
+                  },
+                ],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["foo", "bar"]);
+  });
+
+  it("filters descriptions by a part of speech", () => {
+    expect(
+      getDescriptions(
+        {
+          etymologies: [
+            {
+              partsOfSpeech: [
+                {
+                  attributes: [],
+                  definitions: [
+                    {
+                      attributes: [],
+                      description: "foo",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                  partOfSpeech: "noun",
+                },
+                {
+                  attributes: [],
+                  definitions: [
+                    {
+                      attributes: [],
+                      description: "bar",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                  partOfSpeech: "verb",
+                },
+              ],
+              pronunciation: null,
+              word: "",
+            },
+          ],
+        },
+        "noun"
+      )
+    ).toEqual(["foo"]);
+  });
+});
