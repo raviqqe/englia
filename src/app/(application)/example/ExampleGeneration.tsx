@@ -49,11 +49,9 @@ export const ExampleGeneration = (): JSX.Element => {
     signedIn: true,
   };
   const [input, setInput] = useState("");
-  const [context, setContext] = useState("");
   const iterable = useMemo(
-    () =>
-      word ? clientApiClient.generateExamples(word, { context }) : undefined,
-    [word, context]
+    () => (word ? clientApiClient.generateExamples(word, {}) : undefined),
+    [word]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
   const text = fake
@@ -63,7 +61,6 @@ export const ExampleGeneration = (): JSX.Element => {
   useEffect(() => {
     if (fake) {
       setInput(configuration.fake.example.word);
-      setContext(configuration.fake.example.context);
     }
   }, [fake]);
 
@@ -79,7 +76,6 @@ export const ExampleGeneration = (): JSX.Element => {
             <Button
               onClick={() => {
                 setInput("");
-                setContext("");
               }}
               theme="secondary"
             >
@@ -100,14 +96,24 @@ export const ExampleGeneration = (): JSX.Element => {
           <WordInput id="word" onChange={setInput} word={input} />
         </Field>
         <Field
-          description="Words or sentences describing context where the word is used. (optional)"
-          label={<Label htmlFor="context">Context</Label>}
+          description="Part of speech of the word as which it is used in examples. (optional)"
+          label={<Label htmlFor="part-of-speech">Part Of Speech</Label>}
         >
           <TextInput
-            id="context"
-            onChange={setContext}
-            placeholder="cooking, business..."
-            value={context}
+            id="part-of-speech"
+            onChange={setPartOfSpeech}
+            placeholder="noun, verb..."
+            value={partOfSpeech}
+          />
+        </Field>
+        <Field
+          description="Definition of the word in examples. (optional)"
+          label={<Label htmlFor="definition">Definition</Label>}
+        >
+          <TextInput
+            id="definition"
+            onChange={setDefinition}
+            value={definition}
           />
         </Field>
       </Form>
