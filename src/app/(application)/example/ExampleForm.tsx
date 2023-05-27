@@ -1,9 +1,10 @@
 import { mapValues } from "lodash-unified";
 import { redirect } from "next/navigation.js";
+import { DescriptionInput } from "./DescriptionInput.jsx";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";
 import { WordInput } from "./WordInput.jsx";
 import { ExampleFormProvider } from "./hooks/example.jsx";
-import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
+import { Button, Field, Form, Label } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 
 interface Props {
@@ -44,7 +45,7 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
         description="Definition of the word. (optional)"
         label={<Label htmlFor="definition">Definition</Label>}
       >
-        <TextInput id="definition" />
+        <DescriptionInput id="partOfSpeech" />
       </Field>
     </Form>
   </ExampleFormProvider>
