@@ -1,0 +1,14 @@
+"use client";
+
+import { useExampleForm } from "./hooks/example.jsx";
+import { WordInput as Component } from "@/app/components/client.js";
+
+interface Props {
+  id: string;
+}
+
+export const WordInput = (props: Props): JSX.Element => {
+  const { setWord } = useExampleForm();
+
+  return <Component {...props} onChange={setWord} />;
+};

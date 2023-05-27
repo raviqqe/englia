@@ -54,7 +54,7 @@ export class ClientApiClient {
 
   public async listDescriptions(
     word: string,
-    options: { partOfSpeech?: string }
+    options: { partOfSpeech?: string } = {}
   ): Promise<string[]> {
     return query<typeof descriptionApi.GET>("/api/descriptions", {
       ...options,

@@ -6,7 +6,6 @@ interface Props {
   children: ReactNode;
   value?: string;
   onChange?: (value: string) => void;
-  placeholder?: string;
 }
 
 export const Select = ({

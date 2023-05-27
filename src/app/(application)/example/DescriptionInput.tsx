@@ -1,0 +1,40 @@
+"use client";
+
+import { Suspense, cache, use } from "react";
+import { useExampleForm } from "./hooks/example.jsx";
+import { Select } from "@/app/components.js";
+import { clientApiClient } from "@/main/client.js";
+
+const listDescriptions = cache((word: string, partOfSpeech?: string) =>
+  clientApiClient.listDescriptions(word, { partOfSpeech })
+);
+
+const Options = ({
+  word,
+  partOfSpeech,
+}: {
+  word: string;
+  partOfSpeech?: string;
+}): JSX.Element => (
+  <>
+    {use(listDescriptions(word, partOfSpeech)).map((word) => (
+      <option key={word} value={word} />
+    ))}
+  </>
+);
+
+interface Props {
+  id: string;
+}
+
+export const DescriptionInput = (props: Props): JSX.Element => {
+  const { partOfSpeech, word } = useExampleForm();
+
+  return (
+    <Select {...props}>
+      <Suspense>
+        <Options partOfSpeech={partOfSpeech} word={word} />
+      </Suspense>
+    </Select>
+  );
+};

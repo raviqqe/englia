@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense, cache, use, useState } from "react";
-import { Select } from "../Select.jsx";
+import { Suspense, cache, use } from "react";
+import { useExampleForm } from "./hooks/example.jsx";
+import { Select } from "@/app/components.js";
 import { clientApiClient } from "@/main/client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
@@ -20,13 +21,13 @@ interface Props {
   id: string;
 }
 
-export const PartOfSpeechInput = ({ id }: Props): JSX.Element => {
-  const [input, setInput] = useState("");
+export const PartOfSpeechInput = (props: Props): JSX.Element => {
+  const { word, setPartOfSpeech } = useExampleForm();
 
   return (
-    <Select id={id} onChange={setInput} placeholder="noun" value={input}>
+    <Select {...props} onChange={setPartOfSpeech}>
       <Suspense>
-        <PartsOfSpeech word={input} />
+        <PartsOfSpeech word={word} />
       </Suspense>
     </Select>
   );
