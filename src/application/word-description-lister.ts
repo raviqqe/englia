@@ -1,0 +1,15 @@
+import { getDescriptions } from "@/domain.js";
+import { type DictionaryService } from "@/infrastructure.js";
+
+export class WordDescriptionLister {
+  constructor(private readonly dictionaryService: DictionaryService) {}
+
+  public async list(
+    word: string,
+    { partOfSpeech }: { partOfSpeech?: string } = {}
+  ): Promise<string[]> {
+    const definition = await this.dictionaryService.search(word);
+
+    return definition ? getDescriptions(definition, partOfSpeech) : [];
+  }
+}

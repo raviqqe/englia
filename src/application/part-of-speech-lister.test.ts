@@ -1,0 +1,38 @@
+import { expect, it } from "vitest";
+import { PartOfSpeechLister } from "./part-of-speech-lister.js";
+import { dictionaryService } from "@/infrastructure/test.js";
+
+const lister = new PartOfSpeechLister(dictionaryService);
+
+it("lists parts of speech", async () => {
+  dictionaryService.search.mockResolvedValue({
+    etymologies: [
+      {
+        partsOfSpeech: [
+          {
+            attributes: [],
+            definitions: [],
+            partOfSpeech: "noun",
+          },
+          {
+            attributes: [],
+            definitions: [],
+            partOfSpeech: "verb",
+          },
+        ],
+        pronunciation: null,
+        word: "",
+      },
+    ],
+  });
+
+  expect(await lister.list("foo")).toEqual(["noun", "verb"]);
+});
+
+it("lists nothing for an empty word", async () => {
+  expect(await lister.list(" ")).toEqual([]);
+});
+
+it("lists nothing for a non-existent word", async () => {
+  expect(await lister.list("jabberwock")).toEqual([]);
+});

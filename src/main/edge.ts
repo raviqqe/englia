@@ -1,7 +1,9 @@
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
@@ -36,6 +38,12 @@ const wordSuggestionService: WordSuggestionService =
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
+  dictionaryService
+);
+
+export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
+
+export const wordDescriptionLister = new WordDescriptionLister(
   dictionaryService
 );
 
