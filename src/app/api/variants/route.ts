@@ -1,14 +1,13 @@
 import { query } from "onerpc";
-import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { wordType } from "@/domain/validation.js";
+import { validateWord, validateWords } from "@/domain/validation.js";
 import { wordVariantLister } from "@/main/edge.js";
 
 export const runtime = "edge";
 
 export const GET = query(
-  wordType,
-  z.array(wordType),
+  validateWord,
+  validateWords,
   (word) => wordVariantLister.list(word),
   {
     headers: queryRouteHeaders,

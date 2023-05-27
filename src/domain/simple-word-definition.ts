@@ -42,7 +42,11 @@ const findDefinition = (definitions: PartOfSpeechDefinition[]): string | null =>
     )
     .find(Boolean) || null;
 
-export const simpleWordDefinitionType = z.object({
+const simpleWordDefinitionType = z.object({
   definition: z.string().min(1),
   partOfSpeech: z.string().min(1),
 });
+
+export const validateSimpleWordDefinition = (
+  definition: unknown
+): SimpleWordDefinition => simpleWordDefinitionType.parse(definition);
