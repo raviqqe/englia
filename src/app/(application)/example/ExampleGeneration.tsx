@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation.js";
-import { Suspense, cache, use, useEffect, useState } from "react";
+import { Suspense, cache, use, useEffect, useMemo, useState } from "react";
 import styles from "./ExampleGeneration.module.scss";
 import { WordInput } from "@/app/components/client.js";
 import {
@@ -50,7 +50,11 @@ export const ExampleGeneration = (): JSX.Element => {
   };
   const [input, setInput] = useState("");
   const [context, setContext] = useState("");
-  const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();
+  const iterable = useMemo(
+    () =>
+      word ? clientApiClient.generateExamples(word, { context }) : undefined,
+    [word, context]
+  );
   const { value } = useAutomaticAsyncIterable(iterable);
   const text = fake
     ? configuration.fake.example.examples.join("\n")
@@ -87,12 +91,7 @@ export const ExampleGeneration = (): JSX.Element => {
           </>
         }
         className={styles.form}
-        onSubmit={() => {
-          const word = normalizeText(input);
-
-          setIterable(clientApiClient.generateExamples(word, { context }));
-          router.push(`/example/${word}`);
-        }}
+        onSubmit={() => router.push(`/example/${normalizeText(input)}`)}
       >
         <Field
           description="A word or phrase to use in examples"
