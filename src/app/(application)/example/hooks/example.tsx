@@ -1,8 +1,8 @@
 "use client";
 
+import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
 import { normalizeText } from "@/domain.js";
-import { useParams, useSearchParams } from "next/navigation.js";
 
 interface ExampleForm {
   current: {
