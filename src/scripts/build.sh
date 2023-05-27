@@ -13,7 +13,10 @@ npm run build:external
 
 if [ -n "$CI" ]; then
   build || (
-    sed 's/export const runtime = "edge";/export const runtime = "nodejs";/' src/**/*.ts
+    for file in $(find src -name '*.ts'); do
+      sed 's/export const runtime = "edge";/export const runtime = "nodejs";/' $file
+    done
+
     build
   )
 else
