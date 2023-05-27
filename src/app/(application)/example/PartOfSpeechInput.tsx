@@ -11,8 +11,10 @@ const listPartsOfSpeech = cache((word: string) =>
 
 const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
   <>
-    {use(listPartsOfSpeech(word)).map((word) => (
-      <option key={word} value={word} />
+    {use(listPartsOfSpeech(word)).map((part) => (
+      <option key={part} value={part}>
+        {part}
+      </option>
     ))}
   </>
 );

@@ -17,8 +17,10 @@ const Options = ({
   partOfSpeech?: string;
 }): JSX.Element => (
   <>
-    {use(listDescriptions(word, partOfSpeech)).map((word) => (
-      <option key={word} value={word} />
+    {use(listDescriptions(word, partOfSpeech)).map((description) => (
+      <option key={description} value={description}>
+        {description}
+      </option>
     ))}
   </>
 );
