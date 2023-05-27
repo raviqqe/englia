@@ -1,6 +1,6 @@
 export interface ExampleGenerationOptions {
   definition?: string;
-  context?: string;
+  partOfSpeech?: string;
 }
 
 export interface ExampleGenerationService {

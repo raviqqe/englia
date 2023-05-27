@@ -5,18 +5,18 @@ import { validateWord } from "@/domain/validation.js";
 
 export const GET = queryStream(
   z.object({
-    context: z.optional(z.string()),
     definition: z.optional(z.string()),
+    partOfSpeech: z.optional(z.string()),
     word: z.custom<string>(validateWord),
   }),
   z.string(),
   async function* ({
-    context,
     definition,
+    partOfSpeech,
     word,
   }: {
-    context?: string;
     definition?: string;
+    partOfSpeech?: string;
     word: string;
   }): AsyncIterable<string> {
     // TODO Make this a static import.
@@ -27,8 +27,8 @@ export const GET = queryStream(
     }
 
     yield* exampleGenerationService.generate(word, {
-      context: context ?? "",
-      definition: definition ?? "",
+      definition,
+      partOfSpeech,
     });
   },
   {
