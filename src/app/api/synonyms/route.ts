@@ -1,7 +1,7 @@
 import { queryStream } from "onerpc";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
 import { wordType } from "@/domain/validation.js";
+import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
 
 export const GET = queryStream(
   wordType,
