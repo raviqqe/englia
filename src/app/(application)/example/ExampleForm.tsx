@@ -19,19 +19,19 @@ export const ExampleForm = (): JSX.Element => (
     buttons={<Button type="submit">View</Button>}
   >
     <Field
-      description="A word or phrase to use in examples"
+      description="A word or phrase"
       label={<Label htmlFor="word">Word</Label>}
     >
       <WordInput id="word" />
     </Field>
     <Field
-      description="Part of speech of the word as which it is used in examples. (optional)"
+      description="Part of speech of the word as which it is used. (optional)"
       label={<Label htmlFor="part-of-speech">Part Of Speech</Label>}
     >
       <TextInput id="part-of-speech" placeholder="noun, verb..." />
     </Field>
     <Field
-      description="Definition of the word in examples. (optional)"
+      description="Definition of the word. (optional)"
       label={<Label htmlFor="definition">Definition</Label>}
     >
       <TextInput id="definition" />
