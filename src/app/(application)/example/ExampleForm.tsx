@@ -3,16 +3,18 @@ import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 
-const getString = (value: FormDataEntryValue | null): string =>
+const getString = (value: FormDataEntryValue | undefined): string =>
   typeof value === "string" ? value : "";
 
 export const ExampleForm = (): JSX.Element => (
   <Form
     // eslint-disable-next-line @typescript-eslint/require-await
-    action={async (data: FormData) => {
+    action={async (formData: FormData) => {
       "use server";
 
-      redirect(`/example/${normalizeText(getString(data.get("word")))}`);
+      const data = Object.fromEntries(formData);
+
+      redirect(`/example/${normalizeText(getString(data.word))}`);
     }}
     buttons={<Button type="submit">View</Button>}
   >

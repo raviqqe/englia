@@ -10,14 +10,14 @@ interface Props {
   onChange?: (word: string) => void;
 }
 
-export const WordInput = ({ word, onChange, ...props }: Props): JSX.Element => {
+export const WordInput = ({ id, word, onChange }: Props): JSX.Element => {
   const listId = useId();
   const [input, setInput] = useState("");
 
   return (
     <>
       <TextInput
-        {...props}
+        id={id}
         list={listId}
         onChange={(input) => {
           onChange?.(input);
