@@ -1,5 +1,6 @@
 import { type Auth } from "firebase/auth";
 import { Client, query } from "onerpc/client";
+import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
@@ -26,6 +27,10 @@ export class ClientApiClient {
       "/api/definitions/simple",
       word
     );
+  }
+
+  public async checkWordDefinitionExistence(word: string): Promise<boolean> {
+    return query<typeof existenceApi.GET>("/api/definitions/existence", word);
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
