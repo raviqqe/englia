@@ -2,7 +2,7 @@ import { parse } from "@raviqqe/hidash/csv";
 import { filter, map } from "@raviqqe/hidash/promise";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { type Synonym, normalizeText } from "@/domain.js";
+import { type Synonym } from "@/domain.js";
 
 const limit = 30;
 
@@ -34,16 +34,21 @@ export class OpenAiThesaurusService implements ThesaurusService {
   }
 
   private buildPrompt(word: string): string {
-    return normalizeText(`
-      List up synonyms of the word, "${word}" with their similarities represented as a real number from 0 to 1. 
-      You must generate the output in the CSV format.
-      You must include columns of a word and its similarity in this order in each row in the output.
-      You must not include any header row in the output.
-      You can include up to ${limit} synonyms in the output.
-      You must sort the rows by their values of similarity in the descending order.
-      You must not include the word, "${word}" itself in the synonyms.
-      You must not include the same synonyms twice in the output.
-      You must show only the results but no prologue text.
-    `);
+    return `
+List up synonyms of the word, "${word}" with their similarities. 
+
+Follow the following output format:
+
+- CSV
+  - No headers should be included.
+	- Maximum number of rows: ${limit}.
+- Columns (in this order)
+	- Word (text)
+	- Similarity (real number, 0 to 1)
+- Words must be unique among rows.
+- Rows are sorted by their values of similarity in the descending order.
+- The input word, "${word}" itself must not be included.
+- No prologue text should be included.
+`.trim();
   }
 }
