@@ -13,6 +13,24 @@
   "wordDefinitions": {
     "version": 14
   },
+  "synonym": {
+    "words": [
+      "good",
+      "bad",
+      "big",
+      "small",
+      "tall",
+      "short",
+      "happy",
+      "sad",
+      "go",
+      "find",
+      "talk",
+      "eat",
+      "person",
+      "idea"
+    ]
+  },
   "wordList": {
     "listBatchSize": 10,
     "wordBatchSize": 50
