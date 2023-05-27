@@ -23,7 +23,7 @@ export const ExampleList = ({
   const variants = use(listVariants(word));
   const iterable = useMemo(
     () => clientApiClient.generateExamples(word, { definition, partOfSpeech }),
-    [word]
+    [word, definition, partOfSpeech]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 
