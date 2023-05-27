@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
+import { ExampleList } from "./ExampleList.jsx";
 import { createTitle } from "@/app/utilities.js";
 import { normalizeText } from "@/domain.js";
-import { ExampleList } from "./ExampleList.jsx";
 
 export const runtime = "edge";
 
@@ -15,6 +15,6 @@ export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
   title: createTitle(`Examples of "${word}"`),
 });
 
-export default ({ params: { word } }: Props): JSX.Element => {
-  return <ExampleList word={normalizeText(word)} />;
-};
+export default ({ params: { word } }: Props): JSX.Element => (
+  <ExampleList word={normalizeText(word)} />
+);

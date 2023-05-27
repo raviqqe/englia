@@ -1,8 +1,8 @@
+import { type ReactNode } from "react";
+import styles from "./layout.module.scss";
 import { WordNotFoundMessage } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 import { wordExistenceChecker } from "@/main/edge.js";
-import styles from "./layout.module.scss";
-import { ReactNode } from "react";
 
 interface Props {
   params: {
