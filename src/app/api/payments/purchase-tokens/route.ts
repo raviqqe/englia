@@ -1,12 +1,13 @@
 import { query } from "onerpc";
 import { z } from "zod";
+import { validateToken } from "@/domain/validation.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
 
 export const GET = query(
-  z.string(),
+  validateToken,
   z.object({ used: z.boolean() }),
   async (token, { headers }) => {
     await httpRequestAuthorizer.authorize(headers.get("authorization"));

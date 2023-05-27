@@ -1,10 +1,10 @@
 import { queryStream } from "onerpc";
-import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
+import { validateWord } from "@/domain/validation.js";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
 
 export const GET = queryStream(
-  z.string(),
+  validateWord,
   validateSynonym,
   async function* (word: string): AsyncIterable<Synonym> {
     // TODO Make this a static import.
