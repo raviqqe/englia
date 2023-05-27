@@ -32,8 +32,8 @@ List synonyms of the word, "${word}" with their similarities.
 Follow the following output format:
 
 - JSON Lines
-	- Each line has a type of \`{ similarity: number, word: string }\` in TypeScript.
-	- Maximum number of lines: ${this.limit}
+  - Each line has a type of \`{ similarity: number, word: string }\` in TypeScript.
+  - Maximum number of lines: ${this.limit}
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
 - Words must not duplicate among lines.
