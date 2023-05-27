@@ -6,6 +6,7 @@ export class SentryErrorReporter implements ErrorReporter {
   constructor() {
     init(configuration.sentry.sdk);
   }
+
   // eslint-disable-next-line @typescript-eslint/require-await
   public async report(
     error: unknown,
