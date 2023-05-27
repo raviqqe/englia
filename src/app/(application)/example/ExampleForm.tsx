@@ -30,7 +30,7 @@ export const ExampleForm = (): JSX.Element => (
     </Field>
     <Field
       description="Part of speech of the word as which it is used. (optional)"
-      label={<Label htmlFor="part-of-speech">Part Of Speech</Label>}
+      label={<Label htmlFor="partOfSpeech">Part of speech</Label>}
     >
       <TextInput id="partOfSpeech" placeholder="noun, verb..." />
     </Field>
