@@ -8,6 +8,6 @@ export class WordExistenceChecker {
   public async check(word: string): Promise<boolean> {
     word = normalizeText(word);
 
-    return !!word && !!(await this.searcher.search(word));
+    return !!(word && (await this.searcher.search(word)));
   }
 }
