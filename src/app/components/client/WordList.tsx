@@ -13,7 +13,7 @@ import { Message } from "../Message.jsx";
 import { ThreeDotMenu } from "../ThreeDotMenu.jsx";
 import { WordPillButton } from "../WordPillButton.jsx";
 import { WordPillLink } from "../WordPillLink.jsx";
-import { WordPillSet } from "../WordPillSet.jsx";
+import { WordPillList } from "../WordPillList.jsx";
 import { CloseIcon, DeleteIcon } from "../icons.js";
 import styles from "./WordList.module.scss";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
@@ -111,7 +111,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
         )}
       </div>
       {!words ? null : words.length ? (
-        <WordPillSet>
+        <WordPillList>
           {words.map((word) =>
             deletingWords ? (
               <WordPillButton
@@ -127,7 +127,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
               <WordPillLink key={word} word={word} />
             )
           )}
-        </WordPillSet>
+        </WordPillList>
       ) : (
         <Message>No word is in this list.</Message>
       )}

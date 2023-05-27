@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { Section } from "./Section.jsx";
 import styles from "./WordGroup.module.scss";
-import { WordPillSet } from "./WordPillSet.jsx";
+import { WordPillList } from "./WordPillList.jsx";
 
 interface Props {
   title: string;
@@ -11,7 +11,7 @@ interface Props {
 export const WordGroup = ({ title, children }: Props): JSX.Element => (
   <Section title={title}>
     <div className={styles.words}>
-      <WordPillSet>{children}</WordPillSet>
+      <WordPillList>{children}</WordPillList>
     </div>
   </Section>
 );

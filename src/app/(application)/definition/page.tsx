@@ -19,7 +19,7 @@ export default (): JSX.Element => (
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
       {/* @ts-expect-error server component */}
-      <WordsOfTheDay className={styles.words} prefetch={false} />
+      <WordsOfTheDay prefetch={false} />
     </div>
   </div>
 );
