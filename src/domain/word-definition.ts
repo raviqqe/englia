@@ -20,3 +20,8 @@ export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
       uncommonAttributePrefixes.some((prefix) => name.startsWith(prefix)) ||
       uncommonAttributeSuffixes.some((suffix) => name.endsWith(suffix))
   );
+
+export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
+  definition.etymologies.flatMap(({ partsOfSpeech }) =>
+    partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
+  );
