@@ -2,6 +2,7 @@ import { redirect } from "next/navigation.js";
 import { WordInput } from "@/app/components/client.js";
 import { Button, Field, Form, Label, TextInput } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
+import { mapValues, omit } from "lodash-unified";
 
 const getString = (value: FormDataEntryValue | undefined): string =>
   typeof value === "string" ? value : "";
@@ -13,8 +14,11 @@ export const ExampleForm = (): JSX.Element => (
       "use server";
 
       const data = Object.fromEntries(formData);
+      const parameters = new URLSearchParams(
+        mapValues(omit(data, "word"), getString)
+      ).toString();
 
-      redirect(`/example/${normalizeText(getString(data.word))}`);
+      redirect(`/example/${normalizeText(getString(data.word))}?${parameters}`);
     }}
     buttons={<Button type="submit">View</Button>}
   >
@@ -28,7 +32,7 @@ export const ExampleForm = (): JSX.Element => (
       description="Part of speech of the word as which it is used. (optional)"
       label={<Label htmlFor="part-of-speech">Part Of Speech</Label>}
     >
-      <TextInput id="part-of-speech" placeholder="noun, verb..." />
+      <TextInput id="partOfSpeech" placeholder="noun, verb..." />
     </Field>
     <Field
       description="Definition of the word. (optional)"
