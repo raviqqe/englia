@@ -17,6 +17,7 @@
     "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
+    "build:external": "src/scripts/build_external.sh",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
     "build:add-ts-exports": "tsx src/scripts/add-ts-exports.ts",
     "build:fix-react-icons": "tsx src/scripts/fix-react-icons.ts",
