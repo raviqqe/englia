@@ -59,7 +59,7 @@ export const SearchBar = ({
       <input
         className={styles.input}
         list={listId}
-        maxLength={configuration.maxWordLength}
+        maxLength={configuration.limit.wordLength}
         onChange={(event) => setWord(event.target.value)}
         placeholder="Type in a word"
         size={8}

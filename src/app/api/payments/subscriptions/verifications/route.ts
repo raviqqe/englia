@@ -1,5 +1,6 @@
 import { mutate } from "onerpc";
 import { z } from "zod";
+import { validateToken } from "@/domain/validation.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
@@ -8,7 +9,7 @@ import {
 } from "@/main/server.js";
 
 export const POST = mutate(
-  z.string(),
+  validateToken,
   z.boolean(),
   async (token, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
