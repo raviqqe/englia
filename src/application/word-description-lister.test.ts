@@ -45,6 +45,47 @@ it("lists descriptions", async () => {
   expect(await lister.list("foo")).toEqual(["foo", "bar"]);
 });
 
+it("filters descriptions by a part of speech", async () => {
+  dictionaryService.search.mockResolvedValue({
+    etymologies: [
+      {
+        partsOfSpeech: [
+          {
+            attributes: [],
+            definitions: [
+              {
+                attributes: [],
+                description: "foo",
+                examples: [],
+                quotations: [],
+                subDefinitions: [],
+              },
+            ],
+            partOfSpeech: "noun",
+          },
+          {
+            attributes: [],
+            definitions: [
+              {
+                attributes: [],
+                description: "bar",
+                examples: [],
+                quotations: [],
+                subDefinitions: [],
+              },
+            ],
+            partOfSpeech: "verb",
+          },
+        ],
+        pronunciation: null,
+        word: "",
+      },
+    ],
+  });
+
+  expect(await lister.list("foo", { partOfSpeech: "noun" })).toEqual(["foo"]);
+});
+
 it("lists nothing for an empty word", async () => {
   expect(await lister.list(" ")).toEqual([]);
 });
