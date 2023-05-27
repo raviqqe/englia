@@ -1,6 +1,7 @@
 import { SearchPromotion } from "../definition/SearchPromotion.jsx";
 import styles from "./page.module.scss";
-import { AiBadge, Title } from "@/app/components.js";
+import { AiBadge, Title, WordPillLink, WordPillSet } from "@/app/components.js";
+import configuration from "@/configuration.json";
 
 export const runtime = "edge";
 
@@ -9,6 +10,11 @@ export default (): JSX.Element => (
     <Title badge={<AiBadge />}>Synonyms</Title>
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
+      <WordPillSet className={styles.words}>
+        {configuration.synonym.words.map((word) => (
+          <WordPillLink key={word} type="synonym" word={word} />
+        ))}
+      </WordPillSet>
     </div>
   </div>
 );
