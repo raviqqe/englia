@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { use, useMemo } from "react";
 import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
+import { WordNotFoundMessage } from "../WordNotFoundMessage.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { normalizeSynonymSimilarities } from "@/domain.js";
@@ -21,7 +22,9 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
     [value]
   );
 
-  return synonyms?.length ? (
+  return !use(clientApiClient.checkWordDefinitionExistence(word)) ? (
+    <WordNotFoundMessage word={word} />
+  ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
       {synonyms.map(({ word, similarity }) => (
         <li key={word}>

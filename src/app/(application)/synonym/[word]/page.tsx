@@ -3,7 +3,7 @@ import styles from "./page.module.scss";
 import { SynonymSet } from "@/app/components/client.js";
 import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utilities.js";
-import { clientApiClient } from "@/main/client.js";
+import { serverApiClient } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -19,7 +19,7 @@ export default ({ params: { word } }: Props): JSX.Element => {
   return (
     <div className={styles.container}>
       <Title badge={<AiBadge />}>Synonyms of "{word}"</Title>
-      {use(clientApiClient.checkWordDefinitionExistence(word)) ? (
+      {use(serverApiClient.checkWordDefinitionExistence(word)) ? (
         <SynonymSet word={word} />
       ) : (
         <WordNotFoundMessage word={word} />
