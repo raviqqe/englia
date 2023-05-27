@@ -44,7 +44,7 @@
     "version": 2
   },
   "limit": {
-    "wordLength": 32
+    "wordLength": 32,
     "suggestionWordLength": 16
   },
   "subscription": {
