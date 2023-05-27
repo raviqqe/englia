@@ -41,7 +41,7 @@ const ExampleList = ({
 
 export const ExampleGeneration = (): JSX.Element => {
   const { word = "" } = useParams();
-  const exists = use(checkExistence(word));
+  const existent = use(checkExistence(word));
   const router = useRouter();
   const fake = useFake();
   const { signedIn, loading } = {
@@ -91,7 +91,7 @@ export const ExampleGeneration = (): JSX.Element => {
           const word = normalizeText(input);
 
           setIterable(clientApiClient.generateExamples(word, { context }));
-          router.push(`/examples/${word}`);
+          router.push(`/example/${word}`);
         }}
       >
         <Field
@@ -112,7 +112,7 @@ export const ExampleGeneration = (): JSX.Element => {
           />
         </Field>
       </Form>
-      {exists ? (
+      {word && existent ? (
         (iterable || fake) && (
           <div className={styles.section}>
             <h2 className={styles.title}>Examples</h2>
