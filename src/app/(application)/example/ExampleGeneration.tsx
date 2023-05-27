@@ -127,9 +127,9 @@ export const ExampleGeneration = (): JSX.Element => {
             </div>
           </div>
         )
-      ) : (
+      ) : word ? (
         <WordNotFoundMessage word={word} />
-      )}
+      ) : null}
     </div>
   );
 };
