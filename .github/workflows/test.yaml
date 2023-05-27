@@ -26,8 +26,8 @@ jobs:
       - run: npm run build:suggestion-index
       - run: npm run build:external
       - run: npm run build:tsc
-      - run: npm run lint
       - run: npm test
+      - run: npm run lint
   spell_check:
     runs-on: ubuntu-latest
     steps:
