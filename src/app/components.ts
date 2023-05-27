@@ -63,4 +63,4 @@ export * from "./components/WordListList.jsx";
 export * from "./components/WordNotFoundMessage.jsx";
 export * from "./components/WordPillButton.jsx";
 export * from "./components/WordPillLink.jsx";
-export * from "./components/WordPillSet.jsx";
+export * from "./components/WordPillList.jsx";

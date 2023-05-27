@@ -1,12 +1,12 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./WordPillSet.module.scss";
+import styles from "./WordPillList.module.scss";
 
 interface Props {
   children: ReactNode;
   className?: string;
 }
 
-export const WordPillSet = ({ children, className }: Props): JSX.Element => (
+export const WordPillList = ({ children, className }: Props): JSX.Element => (
   <ul className={classNames(styles.container, className)}>{children}</ul>
 );
