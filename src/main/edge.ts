@@ -3,6 +3,7 @@ import words from "@/../data/words.json";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
@@ -18,7 +19,6 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { WordDescriptionLister } from "@/application/word-description-lister.js";
 
 // Infrastructure
 
@@ -43,7 +43,9 @@ export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
-export const wordDescriptionLister = new WordDescriptionLister(dictionaryService);
+export const wordDescriptionLister = new WordDescriptionLister(
+  dictionaryService
+);
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
 

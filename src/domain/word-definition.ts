@@ -1,7 +1,7 @@
 import { uniq } from "lodash-unified";
 import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
-import { PartOfSpeechDefinition } from "./part-of-speech-definition.js";
+import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 
 export interface WordDefinition {
   etymologies: Etymology[];
