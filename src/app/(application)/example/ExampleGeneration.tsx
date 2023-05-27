@@ -15,11 +15,7 @@ import {
   TextInput,
   WordNotFoundMessage,
 } from "@/app/components.js";
-import {
-  useAutomaticAsyncIterable,
-  useFake,
-  useSettings,
-} from "@/app/hooks.js";
+import { useAutomaticAsyncIterable, useFake } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
@@ -48,7 +44,10 @@ export const ExampleGeneration = (): JSX.Element => {
   const exists = use(checkExistence(word));
   const router = useRouter();
   const fake = useFake();
-  const { signedIn, loading } = useSettings();
+  const { signedIn, loading } = {
+    loading: { signedIn: false },
+    signedIn: true,
+  };
   const [input, setInput] = useState("");
   const [context, setContext] = useState("");
   const [iterable, setIterable] = useState<AsyncIterable<string> | undefined>();

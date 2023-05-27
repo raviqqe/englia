@@ -9,24 +9,17 @@ export const GET = queryStream(
     word: z.string(),
   }),
   z.string(),
-  async function* (
-    {
-      context,
-      definition,
-      word,
-    }: {
-      context?: string;
-      definition?: string;
-      word: string;
-    },
-    { headers }: Request
-  ): AsyncIterable<string> {
+  async function* ({
+    context,
+    definition,
+    word,
+  }: {
+    context?: string;
+    definition?: string;
+    word: string;
+  }): AsyncIterable<string> {
     // TODO Make this a static import.
-    const { exampleGenerationService, httpRequestAuthorizer } = await import(
-      "@/main/server.js"
-    );
-
-    await httpRequestAuthorizer.authorize(headers.get("authorization"));
+    const { exampleGenerationService } = await import("@/main/server.js");
 
     if (!word) {
       throw new Error("Word not defined");
