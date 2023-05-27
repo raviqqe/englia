@@ -8,7 +8,7 @@ const contentSecurityPolicy = builder({
   directives: {
     defaultSrc: ["'self'", "https:"],
     manifestSrc: ["'self'"],
-    imgSrc: ["'self'", "https:"],
+    imgSrc: ["'self'", "data:", "https:"],
     fontSrc: ["'self'", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'"],
     scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],

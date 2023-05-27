@@ -8,7 +8,7 @@ export const runtime = "edge";
 export const GET = query(
   z.string(),
   z.boolean(),
-  (word: string) => wordExistenceChecker.check(word),
+  (word) => wordExistenceChecker.check(word),
   {
     headers: queryRouteHeaders,
     path: "/api/definitions/existence",
