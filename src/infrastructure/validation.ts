@@ -1,5 +1,5 @@
-import configuration from "@/configuration.json";
 import { z } from "zod";
+import configuration from "@/configuration.json";
 
 export const wordType = z.string().max(configuration.limit.wordLength);
 

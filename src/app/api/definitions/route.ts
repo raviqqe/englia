@@ -1,8 +1,8 @@
 import { query } from "onerpc";
 import { queryRouteHeaders } from "@/app/utilities.js";
 import { type WordDefinition } from "@/domain.js";
-import { dictionaryService } from "@/main/server.js";
 import { wordType } from "@/infrastructure/validation.js";
+import { dictionaryService } from "@/main/server.js";
 
 export const GET = query(
   wordType,

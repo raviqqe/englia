@@ -1,10 +1,10 @@
 import { query } from "onerpc";
 import { z } from "zod";
+import { tokenType } from "@/infrastructure/validation.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
-import { tokenType } from "@/infrastructure/validation.js";
 
 export const GET = query(
   tokenType,

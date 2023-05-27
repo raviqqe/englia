@@ -1,8 +1,8 @@
 import { query } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { wordExistenceChecker } from "@/main/edge.js";
 import { wordType } from "@/infrastructure/validation.js";
+import { wordExistenceChecker } from "@/main/edge.js";
 
 export const runtime = "edge";
 

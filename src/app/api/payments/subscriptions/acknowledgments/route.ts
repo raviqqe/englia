@@ -1,10 +1,10 @@
 import { mutate } from "onerpc";
 import { z } from "zod";
+import { tokenType } from "@/infrastructure/validation.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
 } from "@/main/server.js";
-import { tokenType } from "@/infrastructure/validation.js";
 
 export const POST = mutate(
   tokenType,
