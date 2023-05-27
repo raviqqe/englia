@@ -10,7 +10,7 @@ export const runtime = "edge";
 export const GET = query(
   wordType,
   z.array(wordType),
-  (word: string) =>
+  (word) =>
     wordSuggester.suggest(
       word.slice(0, configuration.limit.suggestionWordLength)
     ),
