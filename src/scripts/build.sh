@@ -13,7 +13,7 @@ npm run build:external
 
 if [ -n "$CI" ]; then
   for file in $(find src -name '*.ts*'); do
-    if echo "$file" | grep /api/; then
+    if echo "$file" | grep -e /about -e /api -e /definition -e /synonym; then
       continue
     fi
 
