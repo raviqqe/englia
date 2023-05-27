@@ -15,15 +15,16 @@ const Options = ({
 }: {
   word: string;
   partOfSpeech?: string;
-}): JSX.Element => (
-  <>
-    {use(listDescriptions(word, partOfSpeech)).map((description) => (
-      <option key={description} value={description}>
-        {description}
-      </option>
-    ))}
-  </>
-);
+}): JSX.Element | null =>
+  word && partOfSpeech ? (
+    <>
+      {use(listDescriptions(word, partOfSpeech)).map((description) => (
+        <option key={description} value={description}>
+          {description}
+        </option>
+      ))}
+    </>
+  ) : null;
 
 interface Props {
   id: string;

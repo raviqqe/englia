@@ -9,15 +9,16 @@ const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
 );
 
-const Options = ({ word }: { word: string }): JSX.Element => (
-  <>
-    {use(listPartsOfSpeech(word)).map((part) => (
-      <option key={part} value={part}>
-        {part}
-      </option>
-    ))}
-  </>
-);
+const Options = ({ word }: { word: string }): JSX.Element | null =>
+  word ? (
+    <>
+      {use(listPartsOfSpeech(word)).map((part) => (
+        <option key={part} value={part}>
+          {part}
+        </option>
+      ))}
+    </>
+  ) : null;
 
 interface Props {
   id: string;
