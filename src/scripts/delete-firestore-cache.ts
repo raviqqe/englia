@@ -7,5 +7,6 @@ const firestore = getFirestore(firebaseApp);
 for (const document of await firestore
   .collection(collectionName)
   .listDocuments()) {
+  console.log({ id: document.id });
   await document.delete();
 }
