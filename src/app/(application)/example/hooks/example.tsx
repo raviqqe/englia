@@ -2,7 +2,6 @@
 
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
-import { normalizeText } from "@/domain.js";
 
 interface ExampleForm {
   current: {
@@ -51,13 +50,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
 
   return (
     <FormContext.Provider
-      value={{
-        current,
-        partOfSpeech,
-        setPartOfSpeech: (part) => setPartOfSpeech(normalizeText(part)),
-        setWord: (word) => setWord(normalizeText(word)),
-        word,
-      }}
+      value={{ current, partOfSpeech, setPartOfSpeech, setWord, word }}
     >
       {children}
     </FormContext.Provider>
