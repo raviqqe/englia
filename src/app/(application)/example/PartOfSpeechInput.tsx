@@ -42,12 +42,13 @@ interface Props {
 }
 
 export const PartOfSpeechInput = (props: Props): JSX.Element => {
-  const { current, word, setPartOfSpeech } = useExampleForm();
+  const { current, word, partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   return (
     <Select
       {...props}
       defaultValue={current.partOfSpeech}
+      value={partOfSpeech}
       onChange={setPartOfSpeech}
     >
       <Suspense>
