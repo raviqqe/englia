@@ -9,8 +9,10 @@ interface ExampleForm {
     partOfSpeech: string;
     word: string;
   };
+  definition: string;
   partOfSpeech: string;
   word: string;
+  setDefinition: (definition: string) => void;
   setPartOfSpeech: (partOfSpeech: string) => void;
   setWord: (word: string) => void;
 }
@@ -21,7 +23,11 @@ const FormContext = createContext<ExampleForm>({
     partOfSpeech: "",
     word: "",
   },
+  definition: "",
   partOfSpeech: "",
+  setDefinition: () => {
+    // Do nothing.
+  },
   setPartOfSpeech: () => {
     // Do nothing.
   },
@@ -45,12 +51,21 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
     partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
     word: parameters.word ?? "",
   };
+  const [definition, setDefinition] = useState(current.definition);
   const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);
   const [word, setWord] = useState(current.word);
 
   return (
     <FormContext.Provider
-      value={{ current, partOfSpeech, setPartOfSpeech, setWord, word }}
+      value={{
+        current,
+        definition,
+        partOfSpeech,
+        setDefinition,
+        setPartOfSpeech,
+        setWord,
+        word,
+      }}
     >
       {children}
     </FormContext.Provider>
