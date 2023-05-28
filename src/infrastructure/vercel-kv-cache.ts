@@ -18,6 +18,6 @@ export class VercelKvCache<T> extends Cache<T> {
   }
 
   private buildKey(key: string): string {
-    return `${this.namespace}:${key}`;
+    return `${this.namespace}:${key}`.replace(/\s/g, "_");
   }
 }
