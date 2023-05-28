@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { ExampleList } from "./ExampleList.jsx";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
 
 export const runtime = "edge";

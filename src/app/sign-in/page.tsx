@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { createTitle } from "../utilities.js";
+import { createTitle } from "../utility.js";
 import { SignInRedirect } from "./SignInRedirect.jsx";
 import styles from "./page.module.scss";
 import {

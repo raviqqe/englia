@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utility.js";
 
 export const runtime = "edge";
 

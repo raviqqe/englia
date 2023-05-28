@@ -3,7 +3,7 @@
 import { Toaster as HotToaster } from "react-hot-toast";
 import { useEffectOnce } from "react-use";
 import { Toast } from "./Toast.jsx";
-import { toast } from "@/app/utilities/client.js";
+import { toast } from "@/app/utility/client.js";
 
 const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
   toast((event.reason as Error).message);

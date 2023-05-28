@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { buildDefinitionUrl } from "../utilities.js";
+import { buildDefinitionUrl } from "../utility.js";
 import styles from "./Flashcard.module.scss";
 import { Link } from "./Link.jsx";
 

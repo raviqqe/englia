@@ -3,7 +3,7 @@
 import { IoMdMegaphone } from "react-icons/io";
 import { CircleButton } from "../../CircleButton.jsx";
 import styles from "./Pronunciation.module.scss";
-import { isSsmlAvailable } from "@/app/utilities.js";
+import { isSsmlAvailable } from "@/app/utility.js";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `

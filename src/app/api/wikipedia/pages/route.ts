@@ -1,6 +1,6 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { wikipediaPageFetcher } from "@/main/server.js";
 

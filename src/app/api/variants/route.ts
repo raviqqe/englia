@@ -1,5 +1,5 @@
 import { query } from "onerpc";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord, validateWords } from "@/domain/validation.js";
 import { wordVariantLister } from "@/main/edge.js";
 

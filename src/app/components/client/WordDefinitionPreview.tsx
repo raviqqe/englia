@@ -4,7 +4,7 @@ import { Suspense, use, cache } from "react";
 import { Link } from "../Link.jsx";
 import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
-import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utilities.js";
+import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
 import { clientApiClient } from "@/main/client.js";
 
 const findDefinition = cache((word: string) =>

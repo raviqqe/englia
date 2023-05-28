@@ -31,7 +31,7 @@ import {
   isElement,
   nodeInput,
   skipTo,
-} from "./utilities.js";
+} from "./utility.js";
 import {
   type Attribute,
   type Etymology,

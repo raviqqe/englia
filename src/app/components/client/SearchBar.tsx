@@ -6,7 +6,7 @@ import { useCallback, useId, useState } from "react";
 import { useDebounce } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
-import { sanitizeInput } from "@/app/utilities.js";
+import { sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 

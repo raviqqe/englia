@@ -3,7 +3,7 @@ import { Menu } from "./Menu.jsx";
 import styles from "./page.module.scss";
 import { SearchHistory } from "@/app/components/client.js";
 import { Title } from "@/app/components.js";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utility.js";
 
 export const runtime = "edge";
 

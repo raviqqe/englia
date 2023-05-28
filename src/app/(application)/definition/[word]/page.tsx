@@ -4,7 +4,7 @@ import {
   createTitle,
   decodeWordSlug,
   generateWordDefinitionDescription,
-} from "@/app/utilities.js";
+} from "@/app/utility.js";
 import { dictionaryService } from "@/main/edge.js";
 
 export interface Props {

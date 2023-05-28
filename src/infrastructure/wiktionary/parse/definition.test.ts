@@ -14,7 +14,7 @@ import {
   wordAttributeAttributes,
   quotation,
 } from "./definition.js";
-import { nodeInput } from "./utilities.js";
+import { nodeInput } from "./utility.js";
 
 const createInput = (html: string): Input<ChildNode> =>
   nodeInput(parseDocument(html).firstChild);

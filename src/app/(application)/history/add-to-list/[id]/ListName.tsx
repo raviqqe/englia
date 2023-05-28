@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsyncMemo } from "@/app/hooks.js";
-import { emptyName } from "@/app/utilities.js";
+import { emptyName } from "@/app/utility.js";
 import { wordListFinder } from "@/main/client.js";
 
 interface Props {

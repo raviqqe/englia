@@ -6,7 +6,7 @@ import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Headline } from "./Headline.jsx";
 import styles from "./Splash.module.scss";
-import { headlineFont } from "./utilities.js";
+import { headlineFont } from "./utility.js";
 import { ApplicationBadgeSet } from "@/app/components.js";
 import configuration from "@/configuration.json";
 

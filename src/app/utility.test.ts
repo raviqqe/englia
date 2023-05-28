@@ -7,7 +7,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
   sanitizeInput,
-} from "./utilities.js";
+} from "./utility.js";
 import configuration from "@/configuration.json";
 import { parseDefinition } from "@/infrastructure/wiktionary.js";
 

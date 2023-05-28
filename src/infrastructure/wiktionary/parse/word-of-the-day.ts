@@ -10,7 +10,7 @@ import {
   isElement,
   nodeInput,
   skipTo,
-} from "./utilities.js";
+} from "./utility.js";
 
 export const parseWordsOfTheDay = (xml: string): string[] => {
   const node = parseDocument(xml).firstChild;
