@@ -3,8 +3,6 @@ import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 
-export * from "./word-definition/simple.js";
-
 export interface WordDefinition {
   etymologies: Etymology[];
 }
@@ -57,6 +55,3 @@ const getPartOfSpeechDescriptions = ({
   isDefinitionCommon(attributes)
     ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
     : [];
-
-export const formatDescription = (description: string): string =>
-  description.replace(/:$/, ".");
