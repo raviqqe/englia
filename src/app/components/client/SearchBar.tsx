@@ -37,9 +37,7 @@ export const SearchBar = ({
 
   useDebounce(
     () => {
-      if (word) {
-        router.push(createLink(word));
-      }
+      router.push(word.trim() ? createLink(word) : basePath);
     },
     prefetchDelay,
     [word]
