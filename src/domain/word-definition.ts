@@ -34,16 +34,18 @@ export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string
 ): string[] =>
-  definition.etymologies.flatMap(({ partsOfSpeech }) =>
-    partsOfSpeech
-      .filter(
-        (definition) =>
-          !partOfSpeech || definition.partOfSpeech === partOfSpeech
-      )
-      .flatMap(({ definitions }) =>
-        definitions.flatMap(getPartOfSpeechDescriptions)
-      )
-  );
+  definition.etymologies
+    .flatMap(({ partsOfSpeech }) =>
+      partsOfSpeech
+        .filter(
+          (definition) =>
+            !partOfSpeech || definition.partOfSpeech === partOfSpeech
+        )
+        .flatMap(({ definitions }) =>
+          definitions.flatMap(getPartOfSpeechDescriptions)
+        )
+    )
+    .map(formatDescription);
 
 const getPartOfSpeechDescriptions = ({
   attributes,
@@ -53,3 +55,6 @@ const getPartOfSpeechDescriptions = ({
   isDefinitionCommon(attributes)
     ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
     : [];
+
+export const formatDescription = (description: string): string =>
+  description.replace(/:$/, ".");

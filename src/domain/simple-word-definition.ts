@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
-import { type WordDefinition } from "./word-definition.js";
+import { formatDescription, type WordDefinition } from "./word-definition.js";
 
 export interface SimpleWordDefinition {
   definition: string;
@@ -29,7 +29,7 @@ export const convertToSimpleDefinition = (
   }
 
   return {
-    definition: partOfSpeechDefinition,
+    definition: formatDescription(partOfSpeechDefinition),
     partOfSpeech: partOfSpeech.partOfSpeech,
   };
 };
