@@ -1,14 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { SelectHTMLAttributes, useId, useState } from "react";
 import { TextInput } from "../TextInput.jsx";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import configuration from "@/configuration.json";
 
-interface Props {
+interface Props
+  extends Pick<
+    SelectHTMLAttributes<HTMLSelectElement>,
+    "defaultValue" | "id" | "required" | "value"
+  > {
   id: string;
-  defaultValue?: string;
-  value?: string;
   onChange?: (word: string) => void;
 }
 
