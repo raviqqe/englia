@@ -34,7 +34,7 @@ export const DescriptionInput = (props: Props): JSX.Element => {
   const { current, partOfSpeech, word } = useExampleForm();
 
   return (
-    <Select {...props} defaultValue={current.partOfSpeech}>
+    <Select {...props} defaultValue={current.definition}>
       <Suspense>
         <Options partOfSpeech={partOfSpeech} word={word} />
       </Suspense>
