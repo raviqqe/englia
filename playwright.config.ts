@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   expect: {
-    timeout: 100000,
+    timeout: 30000,
   },
   use: {
     trace: "on-first-retry",
