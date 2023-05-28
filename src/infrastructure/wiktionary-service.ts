@@ -19,7 +19,7 @@ const responseType = z.union([
   }),
 ]);
 
-export class WiktionaryPageFetcher {
+export class WiktionaryService {
   constructor(private readonly client: JsonHttpClient) {}
 
   public async fetch(word: string): Promise<string | null> {

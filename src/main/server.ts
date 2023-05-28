@@ -32,7 +32,7 @@ import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { WiktionaryService } from "@/infrastructure/wiktionary-service.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
   CachedJsonHttpClient,
@@ -110,7 +110,7 @@ export const dictionaryService: DictionaryService =
   new FallbackDictionaryService(
     new CachedDictionaryService(
       new WiktionaryDictionaryService(
-        new WiktionaryPageFetcher(
+        new WiktionaryService(
           new CachedJsonHttpClient(
             jsonHttpClient,
             new FirebaseStorageCache(firebaseApp, "wiktionary")

@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import { expect, it, vi } from "vitest";
 import { jsonHttpClient } from "./test.js";
 import { WiktionaryDictionaryService } from "./wiktionary-dictionary-service.js";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import { WiktionaryService } from "./wiktionary-service.js";
 
 const appleHtml = await readFile(
   "test/wiktionary/definition/apple.html",
   "utf-8"
 );
-const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
+const fetcher = new WiktionaryService(jsonHttpClient);
 const searcher = new WiktionaryDictionaryService(fetcher);
 const cases = ["apple", "Apple"];
 
