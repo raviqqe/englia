@@ -15,7 +15,7 @@
     "batchSize": 50
   },
   "wordDefinitions": {
-    "version": 14
+    "version": 15
   },
   "synonym": {
     "limit": 30,
