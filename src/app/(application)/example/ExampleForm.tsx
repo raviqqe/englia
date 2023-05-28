@@ -36,13 +36,13 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
         <WordInput id="word" />
       </Field>
       <Field
-        description="Part of speech of the word as which it is used. (optional)"
+        description="Part of speech of the word as which it is used."
         label={<Label htmlFor="partOfSpeech">Part of speech</Label>}
       >
         <PartOfSpeechInput id="partOfSpeech" />
       </Field>
       <Field
-        description="Definition of the word. (optional)"
+        description="Definition of the word."
         label={<Label htmlFor="definition">Definition</Label>}
       >
         <DescriptionInput id="definition" />
