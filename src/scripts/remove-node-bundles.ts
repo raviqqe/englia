@@ -25,4 +25,4 @@ for (const value of Object.values(json.exports)) {
   }
 }
 
-await writeFile(path, JSON.stringify(json, null, 2));
+await writeFile(path, JSON.stringify({ type: "module", ...json }, null, 2));
