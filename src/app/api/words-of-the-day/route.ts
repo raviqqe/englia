@@ -10,7 +10,7 @@ export const GET = query(
   validateWords,
   () => wordsOfTheDayLister.list(),
   {
-    headers: getQueryRouteHeaders(configuration.wordsOfTheDay.revalidationAge),
+    headers: getQueryRouteHeaders(configuration.wordsOfTheDay.age),
     path: "/api/words-of-the-day",
   }
 );
