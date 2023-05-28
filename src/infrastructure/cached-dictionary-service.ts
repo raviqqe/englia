@@ -12,7 +12,7 @@ export class CachedDictionaryService implements DictionaryService {
   public async search(word: string): Promise<WordDefinition | null> {
     let definition = await this.cache.get(word);
 
-    if (definition !== undefined) {
+    if (definition) {
       return definition;
     }
 
