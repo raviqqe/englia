@@ -1,7 +1,6 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { getQueryRouteHeaders } from "@/app/utilities.js";
-import configuration from "@/configuration.json";
+import { queryRouteHeaders } from "@/app/utilities.js";
 import { validateWords } from "@/domain/validation.js";
 import { wordsOfTheDayLister } from "@/main/server.js";
 
@@ -10,7 +9,7 @@ export const GET = query(
   validateWords,
   () => wordsOfTheDayLister.list(),
   {
-    headers: getQueryRouteHeaders(configuration.wordsOfTheDay.revalidationAge),
+    headers: queryRouteHeaders,
     path: "/api/words-of-the-day",
   }
 );
