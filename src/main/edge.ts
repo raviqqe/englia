@@ -56,10 +56,7 @@ export const wordSuggester = new WordSuggester(
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
-  new VercelKvCache<string[]>(
-    "similar_words",
-    configuration.similarWords.version
-  ),
+  new VercelKvCache<string[]>("similar_words", configuration.cache.age),
   configuration.similarWords.limit
 );
 
