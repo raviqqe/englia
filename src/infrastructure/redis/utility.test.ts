@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildKey } from "./redis.js";
+import { buildKey } from "./utility.js";
 
 describe(buildKey.name, () => {
   it("builds a key with no namespace", () => {

@@ -1,6 +1,6 @@
 import { kv } from "@vercel/kv";
-import { Cache } from "./cache.js";
-import { buildKey } from "./redis.js";
+import { Cache } from "../cache.js";
+import { buildKey } from "./utility.js";
 
 export class VercelKvCache<T> extends Cache<T> {
   constructor(
