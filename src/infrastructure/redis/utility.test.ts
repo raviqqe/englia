@@ -9,4 +9,8 @@ describe(buildKey.name, () => {
   it("builds a key with namespaces", () => {
     expect(buildKey(["a", "b"], "c")).toBe("a:b:c");
   });
+
+  it("replaces spaces", () => {
+    expect(buildKey([], "a b c")).toBe("a_b_c");
+  });
 });
