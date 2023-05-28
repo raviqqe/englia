@@ -120,6 +120,11 @@
   "wiktionary": {
     "deletedWords": ["dwell on"]
   },
+  "wikipedia": {
+    "page": {
+      "version": 3
+    }
+  },
   "fake": {
     "listName": "Favorite words",
     "example": {
