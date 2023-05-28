@@ -8,7 +8,7 @@ import configuration from "@/configuration.json";
 
 export const runtime = "edge";
 
-export const revalidate = configuration.wordsOfTheDay.revalidationAge;
+export const revalidate = configuration.wordsOfTheDay.age;
 
 export const metadata: Metadata = {
   title: createTitle("Word Definitions"),

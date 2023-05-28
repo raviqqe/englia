@@ -88,17 +88,15 @@ export const buildSynonymLinkTitle = (word: string): string =>
 export const isIdleCallbackAvailable = (): boolean =>
   typeof window === "object" && "requestIdleCallback" in window && !isSafari;
 
-export const getQueryRouteHeaders = (
-  revalidationAge: number
-): Record<string, string> => ({
+export const getQueryRouteHeaders = (age: number): Record<string, string> => ({
   // eslint-disable-next-line @typescript-eslint/naming-convention
   "cache-control": [
-    `max-age=${configuration.http.cacheAge}`,
-    `s-maxage=${configuration.http.cacheAge}`,
-    `stale-while-revalidate=${revalidationAge}`,
+    `max-age=${age}`,
+    `s-maxage=${age}`,
+    `stale-while-revalidate=${configuration.http.revalidationAge}`,
   ].join(" "),
 });
 
 export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
-  configuration.http.revalidationAge
+  configuration.http.cacheAge
 );
