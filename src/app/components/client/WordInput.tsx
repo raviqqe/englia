@@ -30,7 +30,7 @@ export const WordInput = ({ id, onChange, ...props }: Props): JSX.Element => {
           onChange?.(input);
           setInput(input);
         }}
-        placeholder="apple"
+        placeholder="Type in a word or phrase..."
         required={true}
       />
       <WordSuggestionList listId={listId} word={input} />
