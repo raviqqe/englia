@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import configuration from "../../src/configuration.json" assert { type: "json" };
 
-const url = `https://${configuration.domain}`;
+const url = `https://${configuration.domain}/about`;
 
 test("has a title", async ({ page }) => {
   await page.goto(url);
