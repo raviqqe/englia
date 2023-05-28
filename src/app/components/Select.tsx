@@ -4,6 +4,7 @@ import styles from "./Select.module.scss";
 interface Props {
   id: string;
   children: ReactNode;
+  defaultValue?: string;
   value?: string;
   onChange?: (value: string) => void;
 }
