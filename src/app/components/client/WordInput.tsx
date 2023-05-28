@@ -1,6 +1,6 @@
 "use client";
 
-import { SelectHTMLAttributes, useId, useState } from "react";
+import { type SelectHTMLAttributes, useId, useState } from "react";
 import { TextInput } from "../TextInput.jsx";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import configuration from "@/configuration.json";
@@ -31,7 +31,7 @@ export const WordInput = ({ id, onChange, ...props }: Props): JSX.Element => {
           setInput(input);
         }}
         placeholder="Type in a word or phrase..."
-        required={true}
+        required
       />
       <WordSuggestionList listId={listId} word={input} />
     </>
