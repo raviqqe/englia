@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { convertToSimpleDefinition } from "./simple-word-definition.js";
+import { convertToSimpleDefinition } from "./simple.js";
 
 it("coverts a definition to a simple one", () => {
   expect(
