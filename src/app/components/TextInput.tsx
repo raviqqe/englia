@@ -6,6 +6,7 @@ interface Props {
   defaultValue?: string;
   value?: string;
   placeholder?: string;
+  required?: boolean;
   onChange?: (text: string) => void;
 }
 
