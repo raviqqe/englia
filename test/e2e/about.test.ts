@@ -12,7 +12,7 @@ test("has a title", async ({ page }) => {
 test("gets a started link", async ({ page }) => {
   await page.goto(url);
 
-  await page.getByRole("link", { name: "Get Started" }).click();
+  await page.getByText("Get Started").click();
 
   await expect(page).toHaveURL(/definition/);
 });
