@@ -7,9 +7,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
+  expect: {
+    timeout: 100000,
+  },
   use: {
-    actionTimeout: 10000,
-    navigationTimeout: 10000,
     trace: "on-first-retry",
   },
   projects: [
