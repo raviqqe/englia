@@ -110,7 +110,7 @@
     }
   },
   "http": {
-    "cacheAge": 60,
+    "cacheAge": 86400,
     "revalidationAge": 604800
   },
   "cache": {
