@@ -8,6 +8,8 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   use: {
+    actionTimeout: 10000,
+    navigationTimeout: 10000,
     trace: "on-first-retry",
   },
   projects: [
