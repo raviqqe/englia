@@ -25,5 +25,6 @@ export const TextInput = ({ id, onChange, ...props }: Props): JSX.Element => (
     id={id}
     name={id}
     onChange={onChange && ((event) => onChange(event.currentTarget.value))}
+    spellCheck={true}
   />
 );
