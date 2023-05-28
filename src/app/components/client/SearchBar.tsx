@@ -64,6 +64,7 @@ export const SearchBar = ({
         placeholder="Type in a word..."
         required
         size={8}
+        spellCheck
         type="search"
         value={word}
       />
