@@ -6,6 +6,7 @@
   "author": "Yota Toyama",
   "email": "raviqqe@gmail.com",
   "domain": "dictionary.code2d.org",
+  "inputPrefetchDelay": 100,
   "wordsOfTheDay": {
     "age": 86400
   },
