@@ -24,8 +24,7 @@ export const ExampleList = ({
 }: Props): JSX.Element | null => {
   const { on } = useExample();
   const iterable = useMemo(
-    () =>
-      on ? clientApiClient.generateExamples(word, { definition }) : undefined,
+    () => (on ? clientApiClient.listExamples(word, { definition }) : undefined),
     [on, word, definition]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
