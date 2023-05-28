@@ -282,4 +282,42 @@ describe(getDescriptions.name, () => {
       )
     ).toEqual(["foo."]);
   });
+
+  it("de-duplicates descriptions", () => {
+    expect(
+      getDescriptions(
+        {
+          etymologies: [
+            {
+              partsOfSpeech: [
+                {
+                  attributes: [],
+                  definitions: [
+                    {
+                      attributes: [],
+                      description: "foo",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                    {
+                      attributes: [],
+                      description: "foo",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                  partOfSpeech: "noun",
+                },
+              ],
+              pronunciation: null,
+              word: "",
+            },
+          ],
+        },
+        "noun"
+      )
+    ).toEqual(["foo"]);
+  });
 });

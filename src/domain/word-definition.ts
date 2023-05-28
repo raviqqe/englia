@@ -35,18 +35,20 @@ export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string
 ): string[] =>
-  definition.etymologies
-    .flatMap(({ partsOfSpeech }) =>
-      partsOfSpeech
-        .filter(
-          (definition) =>
-            !partOfSpeech || definition.partOfSpeech === partOfSpeech
-        )
-        .flatMap(({ definitions }) =>
-          definitions.flatMap(getPartOfSpeechDescriptions)
-        )
-    )
-    .map(formatDescription);
+  uniq(
+    definition.etymologies
+      .flatMap(({ partsOfSpeech }) =>
+        partsOfSpeech
+          .filter(
+            (definition) =>
+              !partOfSpeech || definition.partOfSpeech === partOfSpeech
+          )
+          .flatMap(({ definitions }) =>
+            definitions.flatMap(getPartOfSpeechDescriptions)
+          )
+      )
+      .map(formatDescription)
+  );
 
 const getPartOfSpeechDescriptions = ({
   attributes,
