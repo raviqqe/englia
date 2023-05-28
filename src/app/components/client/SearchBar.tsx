@@ -1,9 +1,9 @@
 "use client";
 
 import classNames from "classnames";
-import { useRouter } from "next/navigation.js";
+import { useParams, useRouter } from "next/navigation.js";
 import { useCallback, useId, useState } from "react";
-import { useDebounce } from "react-use";
+import { useDebounce, usePrevious } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { sanitizeInput } from "@/app/utility.js";
@@ -23,7 +23,9 @@ export const SearchBar = ({
 }: Props): JSX.Element => {
   const listId = useId();
   const router = useRouter();
-  const [word, setWord] = useState("");
+  const { word: defaultWord = "" } = useParams();
+  const [word, setWord] = useState(defaultWord);
+  const previousWord = usePrevious(word);
 
   const createLink = useCallback(
     (word: string): string =>
@@ -35,10 +37,12 @@ export const SearchBar = ({
 
   useDebounce(
     () => {
-      router.push(word.trim() ? createLink(word) : basePath);
+      if (word !== previousWord) {
+        router.push(word.trim() ? createLink(word) : basePath);
+      }
     },
     configuration.inputPrefetchDelay,
-    [word]
+    [word, previousWord]
   );
 
   return (
