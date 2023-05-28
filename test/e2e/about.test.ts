@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
+import configuration from "../../src/configuration.json" assert { type: "json" };
 
-test("has title", async ({ page }) => {
-  await page.goto("https://playwright.dev/");
+test("has a title", async ({ page }) => {
+  await page.goto(`https://${configuration.domain}`);
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+  await expect(page).toHaveTitle(new RegExp(configuration.name));
 });
 
 test("get started link", async ({ page }) => {
