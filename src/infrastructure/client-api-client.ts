@@ -1,5 +1,5 @@
 import { type Auth } from "firebase/auth";
-import { Client, query } from "onerpc/client";
+import { Client, query, queryStream } from "onerpc/client";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
@@ -35,15 +35,6 @@ export class ClientApiClient {
     return query<typeof existenceApi.GET>("/api/definitions/existence", word);
   }
 
-  public async isPurchaseTokenUsed(token: string): Promise<boolean> {
-    return (
-      await this.client.query<typeof purchaseTokenApi.GET>(
-        "/api/payments/purchase-tokens",
-        token
-      )
-    ).used;
-  }
-
   public async suggestWords(word: string): Promise<string[]> {
     return query<typeof suggestionApi.GET>("/api/suggestions", word);
   }
@@ -66,6 +57,29 @@ export class ClientApiClient {
     return query<typeof variantApi.GET>("/api/variants", word);
   }
 
+  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
+    yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
+  }
+
+  public async *listExamples(
+    word: string,
+    options: ExampleGenerationOptions
+  ): AsyncIterable<string> {
+    yield* queryStream<typeof exampleApi.GET>("/api/examples", {
+      word,
+      ...options,
+    });
+  }
+
+  public async isPurchaseTokenUsed(token: string): Promise<boolean> {
+    return (
+      await this.client.query<typeof purchaseTokenApi.GET>(
+        "/api/payments/purchase-tokens",
+        token
+      )
+    ).used;
+  }
+
   public async verifySubscription(token: string): Promise<boolean> {
     return this.client.mutate<typeof subscriptionVerificationApi.POST>(
       "/api/payments/subscriptions/verifications",
@@ -85,23 +99,6 @@ export class ClientApiClient {
       "/api/payments/subscriptions/updates",
       undefined
     );
-  }
-
-  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
-    yield* this.client.queryStream<typeof synonymApi.GET>(
-      "/api/synonyms",
-      word
-    );
-  }
-
-  public async *generateExamples(
-    word: string,
-    options: ExampleGenerationOptions
-  ): AsyncIterable<string> {
-    yield* this.client.queryStream<typeof exampleApi.GET>("/api/examples", {
-      word,
-      ...options,
-    });
   }
 
   private async getHeaders(): Promise<Record<string, string>> {

@@ -22,7 +22,7 @@ export const ExampleList = ({
 }: Props): JSX.Element => {
   const variants = use(listVariants(word));
   const iterable = useMemo(
-    () => clientApiClient.generateExamples(word, { definition, partOfSpeech }),
+    () => clientApiClient.listExamples(word, { definition, partOfSpeech }),
     [word, definition, partOfSpeech]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
