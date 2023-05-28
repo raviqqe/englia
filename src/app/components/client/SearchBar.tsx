@@ -61,9 +61,10 @@ export const SearchBar = ({
         list={listId}
         maxLength={configuration.limit.wordLength}
         onChange={(event) => setWord(event.target.value)}
-        placeholder="Type in a word"
+        placeholder="Type in a word..."
+        required
         size={8}
-        type="text"
+        type="search"
         value={word}
       />
       <WordSuggestionList listId={listId} word={word} />

@@ -1,11 +1,19 @@
+import { type InputHTMLAttributes } from "react";
 import styles from "./TextInput.module.scss";
 
-interface Props {
+interface Props
+  extends Pick<
+    InputHTMLAttributes<HTMLInputElement>,
+    | "defaultValue"
+    | "id"
+    | "list"
+    | "maxLength"
+    | "minLength"
+    | "placeholder"
+    | "required"
+    | "value"
+  > {
   id: string;
-  list?: string;
-  defaultValue?: string;
-  value?: string;
-  placeholder?: string;
   onChange?: (text: string) => void;
 }
 
