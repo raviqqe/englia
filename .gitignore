@@ -9,6 +9,7 @@ build
 data/*
 node_modules
 out
+playwright-report
 public/**/*.map
 public/**/*.svg
 public/**/*.xml
