@@ -117,7 +117,7 @@ export const dictionaryService: DictionaryService =
           )
         )
       ),
-      new FirestoreCache<WordDefinition>(
+      new FirestoreCache<{ definition: WordDefinition | null }>(
         firebaseApp,
         "words",
         configuration.wordDefinitions.version
