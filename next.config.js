@@ -56,6 +56,7 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
+    serverComponentsExternalPackages: ["react-icons"],
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
