@@ -14,7 +14,7 @@ const Options = ({
   onLoad,
 }: {
   word: string;
-  onLoad: (part: string) => void;
+  onLoad?: (part: string) => void;
 }): JSX.Element | null => {
   const parts = use(listPartsOfSpeech(word));
 
@@ -22,7 +22,7 @@ const Options = ({
     const [part] = parts;
 
     if (part) {
-      onLoad(part);
+      onLoad?.(part);
     }
   }, [parts, onLoad]);
 
@@ -51,7 +51,10 @@ export const PartOfSpeechInput = (props: Props): JSX.Element => {
       onChange={setPartOfSpeech}
     >
       <Suspense>
-        <Options onLoad={setPartOfSpeech} word={word} />
+        <Options
+          onLoad={current.partOfSpeech ? undefined : setPartOfSpeech}
+          word={word}
+        />
       </Suspense>
     </Select>
   );
