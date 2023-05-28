@@ -3,6 +3,8 @@ import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 
+export * from "./word-definition/simple.js";
+
 export interface WordDefinition {
   etymologies: Etymology[];
 }
