@@ -29,7 +29,7 @@ export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
     definition.etymologies.flatMap(({ partsOfSpeech }) =>
       partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
     )
-  ).sort();
+  );
 
 export const getDescriptions = (
   definition: WordDefinition,
