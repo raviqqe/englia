@@ -1,41 +1,34 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utilities.js";
-import { validateWord } from "@/domain/validation.js";
+import { wordType } from "@/domain/validation.js";
 
 export const GET = queryStream(
   z.object({
-    context: z.optional(z.string()),
     definition: z.optional(z.string()),
-    word: z.custom<string>(validateWord),
+    partOfSpeech: z.optional(z.string()),
+    word: wordType,
   }),
   z.string(),
-  async function* (
-    {
-      context,
-      definition,
-      word,
-    }: {
-      context?: string;
-      definition?: string;
-      word: string;
-    },
-    { headers }: Request
-  ): AsyncIterable<string> {
+  async function* ({
+    definition,
+    partOfSpeech,
+    word,
+  }: {
+    definition?: string;
+    partOfSpeech?: string;
+    word: string;
+  }): AsyncIterable<string> {
     // TODO Make this a static import.
-    const { exampleGenerationService, httpRequestAuthorizer } = await import(
-      "@/main/server.js"
-    );
-
-    await httpRequestAuthorizer.authorize(headers.get("authorization"));
+    const { exampleGenerationService } = await import("@/main/server.js");
 
     if (!word) {
       throw new Error("Word not defined");
     }
 
     yield* exampleGenerationService.generate(word, {
-      context: context ?? "",
-      definition: definition ?? "",
+      definition,
+      partOfSpeech,
     });
   },
   {

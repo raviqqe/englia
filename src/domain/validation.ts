@@ -1,7 +1,7 @@
 import { z } from "zod";
 import configuration from "@/configuration.json";
 
-const wordType = z.string().max(configuration.limit.wordLength);
+export const wordType = z.string().max(configuration.limit.wordLength);
 
 const wordArrayType = z.array(wordType);
 

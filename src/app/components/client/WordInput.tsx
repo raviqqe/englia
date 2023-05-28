@@ -1,28 +1,33 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { TextInput } from "../TextInput.jsx";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 
 interface Props {
   id: string;
-  word: string;
-  onChange: (word: string) => void;
+  defaultValue?: string;
+  value?: string;
+  onChange?: (word: string) => void;
 }
 
-export const WordInput = ({ word, onChange, ...props }: Props): JSX.Element => {
+export const WordInput = ({ id, onChange, ...props }: Props): JSX.Element => {
   const listId = useId();
+  const [input, setInput] = useState("");
 
   return (
     <>
       <TextInput
         {...props}
+        id={id}
         list={listId}
-        onChange={onChange}
+        onChange={(input) => {
+          onChange?.(input);
+          setInput(input);
+        }}
         placeholder="apple"
-        value={word}
       />
-      <WordSuggestionList listId={listId} word={word} />
+      <WordSuggestionList listId={listId} word={input} />
     </>
   );
 };

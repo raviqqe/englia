@@ -5,6 +5,11 @@
 .content {
   composes: content from "@/app/search.module.scss";
   gap: 1.5rem;
+  max-width: var(--max-component-width);
+}
+
+.form {
+  padding: 1.5rem;
 }
 
 .ad {

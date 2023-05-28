@@ -21,15 +21,15 @@ export class OpenAiExampleGenerationService
 
   private buildPrompt(
     word: string,
-    { definition, context }: ExampleGenerationOptions
+    { definition, partOfSpeech }: ExampleGenerationOptions
   ): string {
     const withDefinition = definition
       ? ` based on the word's definition of "${definition}"`
       : "";
-    const inContext = context ? ` in the context of "${context}"` : "";
+    const asPartOfSpeech = partOfSpeech ? ` as a ${partOfSpeech}` : "";
 
     return normalizeText(`
-      Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${inContext}. 
+      Generate ${limit} sentences of example usage of the word "${word}"${withDefinition}${asPartOfSpeech}. 
       Each sentence must start in a new line.
       Each sentence must start immediately in each line and end with proper punctuation.
       You should show only the sentences with no prologue text.
