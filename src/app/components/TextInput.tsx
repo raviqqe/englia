@@ -20,6 +20,7 @@ interface Props
 export const TextInput = ({ id, onChange, ...props }: Props): JSX.Element => (
   <input
     {...props}
+    autoCapitalize="none"
     className={styles.container}
     id={id}
     name={id}
