@@ -70,3 +70,34 @@ it("coverts a definition with an empty definition with sub-definitions", () => {
     partOfSpeech: "noun",
   });
 });
+
+it("coverts a definition with a formatted description", () => {
+  expect(
+    convertToSimpleDefinition({
+      etymologies: [
+        {
+          partsOfSpeech: [
+            {
+              attributes: [],
+              definitions: [
+                {
+                  attributes: [],
+                  description: "foo:",
+                  examples: [],
+                  quotations: [],
+                  subDefinitions: [],
+                },
+              ],
+              partOfSpeech: "noun",
+            },
+          ],
+          pronunciation: null,
+          word: "foo",
+        },
+      ],
+    })
+  ).toEqual({
+    definition: "foo.",
+    partOfSpeech: "noun",
+  });
+});
