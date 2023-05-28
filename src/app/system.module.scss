@@ -233,15 +233,3 @@ $laptop-width: 1366px;
     display: initial;
   }
 }
-
-.input {
-  color: var(--primary-text-color);
-  background: var(--primary-surface-color);
-  min-width: 0;
-
-  &::placeholder {
-    color: var(--tertiary-text-color);
-    font-family: var(--monospace-font);
-    opacity: 1;
-  }
-}
