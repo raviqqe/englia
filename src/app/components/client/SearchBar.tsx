@@ -10,7 +10,7 @@ import { sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 
-const prefetchDelay = 200;
+const prefetchDelay = 100;
 
 interface Props {
   className?: string;
@@ -37,9 +37,7 @@ export const SearchBar = ({
 
   useDebounce(
     () => {
-      if (word) {
-        router.prefetch(createLink(word));
-      }
+      router.push(word.trim() ? createLink(word) : basePath);
     },
     prefetchDelay,
     [word]
