@@ -220,4 +220,35 @@ describe(getDescriptions.name, () => {
       )
     ).toEqual(["foo"]);
   });
+
+  it("filters uncommon descriptions", () => {
+    expect(
+      getDescriptions(
+        {
+          etymologies: [
+            {
+              partsOfSpeech: [
+                {
+                  attributes: [],
+                  definitions: [
+                    {
+                      attributes: [{ name: "rare", values: [] }],
+                      description: "foo",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                  partOfSpeech: "noun",
+                },
+              ],
+              pronunciation: null,
+              word: "",
+            },
+          ],
+        },
+        "noun"
+      )
+    ).toEqual([]);
+  });
 });

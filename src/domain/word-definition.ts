@@ -46,9 +46,10 @@ export const getDescriptions = (
   );
 
 const getPartOfSpeechDescriptions = ({
+  attributes,
   description,
   subDefinitions,
-}: PartOfSpeechDefinition): string[] => [
-  description,
-  ...subDefinitions.flatMap(getPartOfSpeechDescriptions),
-];
+}: PartOfSpeechDefinition): string[] =>
+  isDefinitionCommon(attributes)
+    ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
+    : [];
