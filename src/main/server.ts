@@ -57,7 +57,7 @@ const firebaseKeyPath = await serviceAccountInitializer.initialize(
 
 const errorReporter: ErrorReporter = new SentryErrorReporter();
 
-const firebaseApp = new FirebaseAdminInitializer(
+export const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.storageBucket,
   firebaseKeyPath
 ).initialize();
