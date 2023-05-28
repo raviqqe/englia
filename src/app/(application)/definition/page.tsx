@@ -3,12 +3,12 @@ import { SearchPromotion } from "./SearchPromotion.jsx";
 import styles from "./page.module.scss";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { Title } from "@/app/components.js";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 
 export const runtime = "edge";
 
-export const revalidate = configuration.wordsOfTheDay.revalidationAge;
+export const revalidate = configuration.wordsOfTheDay.age;
 
 export const metadata: Metadata = {
   title: createTitle("Word Definitions"),

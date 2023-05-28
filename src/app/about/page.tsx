@@ -1,7 +1,7 @@
 import styles from "./page.module.scss";
 import { WordDefinition } from "@/app/components/server.js";
 import { Link, WordNotFoundMessage } from "@/app/components.js";
-import { buildDefinitionUrl } from "@/app/utilities.js";
+import { buildDefinitionUrl } from "@/app/utility.js";
 import { dictionaryService } from "@/main/edge.js";
 
 export const runtime = "edge";

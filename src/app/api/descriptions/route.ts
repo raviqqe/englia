@@ -1,6 +1,6 @@
 import { query } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
 import { wordDescriptionLister } from "@/main/edge.js";
 

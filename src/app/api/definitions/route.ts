@@ -1,5 +1,5 @@
 import { query } from "onerpc";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type WordDefinition } from "@/domain.js";
 import { dictionaryService } from "@/main/server.js";

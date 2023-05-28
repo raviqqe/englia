@@ -1,6 +1,6 @@
 import { queryStream } from "onerpc";
 import { z } from "zod";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
 
 export const GET = queryStream(

@@ -8,7 +8,7 @@ import {
   buildDefinitionUrl,
   buildSynonymLinkTitle,
   buildSynonymUrl,
-} from "@//app/utilities.js";
+} from "@//app/utility.js";
 
 const Link = defaultImport(defaultLink);
 

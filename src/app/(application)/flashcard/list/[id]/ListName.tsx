@@ -2,7 +2,7 @@
 
 import { useWordList } from "./hooks/word-list.jsx";
 import { useFake } from "@/app/hooks.js";
-import { emptyName } from "@/app/utilities.js";
+import { emptyName } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 
 export const ListName = (): JSX.Element => {

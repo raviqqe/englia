@@ -12,7 +12,7 @@ import {
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components.js";
-import { decodeWordSlug } from "@/app/utilities.js";
+import { decodeWordSlug } from "@/app/utility.js";
 import { dictionaryService } from "@/main/edge.js";
 
 interface Props extends PageProps {

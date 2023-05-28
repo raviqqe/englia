@@ -10,7 +10,7 @@ import {
   Title,
 } from "@/app/components.js";
 import { useFake } from "@/app/hooks.js";
-import { emptyName } from "@/app/utilities.js";
+import { emptyName } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { wordListFinder } from "@/main/client.js";
 

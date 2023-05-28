@@ -1,5 +1,5 @@
 import { queryStream } from "onerpc";
-import { queryRouteHeaders } from "@/app/utilities.js";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
 

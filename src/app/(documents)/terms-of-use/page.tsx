@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import Page from "./page.mdx";
 import styles from "./page.module.scss";
-import { createTitle } from "@/app/utilities.js";
+import { createTitle } from "@/app/utility.js";
 
 export const runtime = "edge";
 

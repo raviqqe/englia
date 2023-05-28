@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { buildCanonicalUrl } from "../utilities.js";
+import { buildCanonicalUrl } from "../utility.js";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Feature } from "./Feature.jsx";
