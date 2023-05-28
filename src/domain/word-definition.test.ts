@@ -76,7 +76,7 @@ describe(getPartsOfSpeech.name, () => {
           },
         ],
       })
-    ).toEqual(["noun", "verb"]);
+    ).toEqual(["verb", "noun"]);
   });
 
   it("de-duplicates parts of speech", () => {
