@@ -1,18 +1,18 @@
 import { test, expect } from "@playwright/test";
 import configuration from "../../src/configuration.json" assert { type: "json" };
 
+const url = `https://${configuration.domain}`;
+
 test("has a title", async ({ page }) => {
-  await page.goto(`https://${configuration.domain}`);
+  await page.goto(url);
 
   await expect(page).toHaveTitle(new RegExp(configuration.name));
 });
 
-test("get started link", async ({ page }) => {
-  await page.goto("https://playwright.dev/");
+test("gets a started link", async ({ page }) => {
+  await page.goto(url);
 
-  // Click the get started link.
-  await page.getByRole("link", { name: "Get started" }).click();
+  await page.getByRole("link", { name: "Get Started" }).click();
 
-  // Expects the URL to contain intro.
-  await expect(page).toHaveURL(/.*intro/);
+  await expect(page).toHaveURL(/definition/);
 });
