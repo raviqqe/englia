@@ -11,8 +11,8 @@ import configuration from "@/configuration.json";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
+import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
-import { VercelKvCache } from "@/infrastructure/vercel-kv-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,

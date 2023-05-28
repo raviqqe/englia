@@ -1,5 +1,6 @@
 import { kv } from "@vercel/kv";
-import { Cache } from "./cache.js";
+import { Cache } from "../cache.js";
+import { buildKey } from "./utility.js";
 
 export class VercelKvCache<T> extends Cache<T> {
   constructor(
@@ -18,6 +19,6 @@ export class VercelKvCache<T> extends Cache<T> {
   }
 
   private buildKey(key: string): string {
-    return `${this.namespace}:${key}`;
+    return buildKey([this.namespace], key);
   }
 }
