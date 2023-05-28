@@ -251,4 +251,35 @@ describe(getDescriptions.name, () => {
       )
     ).toEqual([]);
   });
+
+  it("formats a description", () => {
+    expect(
+      getDescriptions(
+        {
+          etymologies: [
+            {
+              partsOfSpeech: [
+                {
+                  attributes: [],
+                  definitions: [
+                    {
+                      attributes: [],
+                      description: "foo:",
+                      examples: [],
+                      quotations: [],
+                      subDefinitions: [],
+                    },
+                  ],
+                  partOfSpeech: "noun",
+                },
+              ],
+              pronunciation: null,
+              word: "",
+            },
+          ],
+        },
+        "noun"
+      )
+    ).toEqual(["foo."]);
+  });
 });

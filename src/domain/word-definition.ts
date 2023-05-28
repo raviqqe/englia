@@ -2,6 +2,7 @@ import { uniq } from "lodash-unified";
 import { type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
+import { formatDescription } from "./word-definition/utility.js";
 
 export interface WordDefinition {
   etymologies: Etymology[];
@@ -34,16 +35,18 @@ export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string
 ): string[] =>
-  definition.etymologies.flatMap(({ partsOfSpeech }) =>
-    partsOfSpeech
-      .filter(
-        (definition) =>
-          !partOfSpeech || definition.partOfSpeech === partOfSpeech
-      )
-      .flatMap(({ definitions }) =>
-        definitions.flatMap(getPartOfSpeechDescriptions)
-      )
-  );
+  definition.etymologies
+    .flatMap(({ partsOfSpeech }) =>
+      partsOfSpeech
+        .filter(
+          (definition) =>
+            !partOfSpeech || definition.partOfSpeech === partOfSpeech
+        )
+        .flatMap(({ definitions }) =>
+          definitions.flatMap(getPartOfSpeechDescriptions)
+        )
+    )
+    .map(formatDescription);
 
 const getPartOfSpeechDescriptions = ({
   attributes,
