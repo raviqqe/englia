@@ -48,8 +48,8 @@ export const PartOfSpeechInput = (props: Props): JSX.Element => {
     <Select
       {...props}
       defaultValue={current.partOfSpeech}
-      value={partOfSpeech}
       onChange={setPartOfSpeech}
+      value={partOfSpeech}
     >
       <Suspense>
         <Options

@@ -37,9 +37,9 @@ export const DescriptionInput = ({ id }: Props): JSX.Element => {
   return (
     <Select
       defaultValue={current.definition}
-      value={definition}
       id={id}
       onChange={setDefinition}
+      value={definition}
     >
       <Suspense>
         <Options partOfSpeech={partOfSpeech} word={word} />
