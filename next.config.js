@@ -68,6 +68,7 @@ const nextConfiguration = {
     },
     serverActions: true,
     serverComponentsExternalPackages: ["react-icons"],
+    transpileModules: ["react-icons"],
     turbo: process.env.CI ? undefined : {},
     webpackBuildWorker: true,
   },
