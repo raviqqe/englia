@@ -96,3 +96,14 @@ export const queryRouteHeaders: Record<string, string> = {
     `stale-while-revalidate=${configuration.http.revalidationAge}`,
   ].join(" "),
 };
+
+export const getQueryRouteHeaders = (
+  revalidationAge: number
+): Record<string, string> => ({
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  "cache-control": [
+    `max-age=${configuration.http.cacheAge}`,
+    `s-maxage=${configuration.http.cacheAge}`,
+    `stale-while-revalidate=${revalidationAge}`,
+  ].join(" "),
+});
