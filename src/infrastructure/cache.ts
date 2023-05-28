@@ -2,7 +2,7 @@ export abstract class Cache<T> {
   public async getOrSet(key: string, getValue: () => Promise<T>): Promise<T> {
     const cached = await this.get(key);
 
-    if (cached !== null) {
+    if (cached !== undefined) {
       return cached;
     }
 
@@ -13,6 +13,6 @@ export abstract class Cache<T> {
     return value;
   }
 
-  public abstract get(key: string): Promise<T | null>;
+  public abstract get(key: string): Promise<T | undefined>;
   public abstract set(key: string, value: T): Promise<void>;
 }
