@@ -1,5 +1,5 @@
 import { type Auth } from "firebase/auth";
-import { Client, query } from "onerpc/client";
+import { Client, query, queryStream } from "onerpc/client";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
@@ -98,7 +98,7 @@ export class ClientApiClient {
     word: string,
     options: ExampleGenerationOptions
   ): AsyncIterable<string> {
-    yield* this.client.queryStream<typeof exampleApi.GET>("/api/examples", {
+    yield* queryStream<typeof exampleApi.GET>("/api/examples", {
       word,
       ...options,
     });
