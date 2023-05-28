@@ -6,6 +6,9 @@
   "author": "Yota Toyama",
   "email": "raviqqe@gmail.com",
   "domain": "dictionary.code2d.org",
+  "wordsOfTheDay": {
+    "revalidationAge": 86400
+  },
   "searchHistory": {
     "limit": 20,
     "batchSize": 50

@@ -4,10 +4,11 @@ import styles from "./page.module.scss";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { Title } from "@/app/components.js";
 import { createTitle } from "@/app/utilities.js";
+import configuration from "@/configuration.json";
 
 export const runtime = "edge";
 
-export const revalidate = 86400; // 1 day
+export const revalidate = configuration.wordsOfTheDay.revalidationAge;
 
 export const metadata: Metadata = {
   title: createTitle("Word Definitions"),
