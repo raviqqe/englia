@@ -19,6 +19,8 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
+import { Server } from "onerpc";
+import { etag } from "onerpc/middleware";
 
 // Infrastructure
 
@@ -32,6 +34,8 @@ export const dictionaryService: DictionaryService = new WebDictionaryService(
 
 const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
+
+export const rpcServer = new Server({ middlewares: [etag()] });
 
 // Application
 
