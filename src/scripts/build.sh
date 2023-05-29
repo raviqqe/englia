@@ -7,8 +7,7 @@ build() {
 }
 
 npm run build:svg
-npm run build:words
-npm run build:suggestion-index
+npm run build:data
 npm run build:external
 
 if [ -n "$CI" ]; then

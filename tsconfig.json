@@ -6,6 +6,6 @@
     "paths": { "@/*": ["./src/*"] },
     "plugins": [{ "name": "next" }]
   },
-  "include": [".next/types/**/*.ts", "next-env.d.ts", "src"],
+  "include": [".next/types/**/*.ts", "next-env.d.ts", "src", "test"],
   "exclude": ["node_modules"]
 }

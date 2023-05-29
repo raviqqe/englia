@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   test: {
     environment: "jsdom",
+    include: ["src/**/*.test.ts{,x}"],
     setupFiles: "src/test.ts",
   },
 });
