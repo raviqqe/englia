@@ -64,7 +64,7 @@ const getPartOfSpeechDescriptions = ({
 const filterCommonDefinitions = ({
   etymologies,
 }: WordDefinition): WordDefinition | null => {
-  const etymologies = etymologies
+  etymologies = etymologies
     .map(({ partsOfSpeech, ...rest }) => {
       return {
         ...rest,
