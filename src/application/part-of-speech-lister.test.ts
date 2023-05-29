@@ -4,6 +4,14 @@ import { dictionaryService } from "@/infrastructure/test.js";
 
 const lister = new PartOfSpeechLister(dictionaryService);
 
+const partOfSpeechDefinition = {
+  attributes: [],
+  description: "",
+  examples: [],
+  quotations: [],
+  subDefinitions: [],
+};
+
 it("lists parts of speech", async () => {
   dictionaryService.search.mockResolvedValue({
     etymologies: [
@@ -11,12 +19,12 @@ it("lists parts of speech", async () => {
         partsOfSpeech: [
           {
             attributes: [],
-            definitions: [],
+            definitions: [partOfSpeechDefinition],
             partOfSpeech: "noun",
           },
           {
             attributes: [],
-            definitions: [],
+            definitions: [partOfSpeechDefinition],
             partOfSpeech: "verb",
           },
         ],
