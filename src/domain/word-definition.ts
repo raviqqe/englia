@@ -60,3 +60,12 @@ const getPartOfSpeechDescriptions = ({
   isDefinitionCommon(attributes)
     ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
     : [];
+
+const filterCommonDefinitions = ({
+  etymologies,
+}: WordDefinition): WordDefinition | null => ({
+  etymologies: etymologies.map(({ partsOfSpeech, ...rest }) => ({
+    ...rest,
+    partsOfSpeech: partsOfSpeech.map(({ ...foo }) => foo),
+  })),
+});
