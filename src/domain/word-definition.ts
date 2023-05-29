@@ -69,7 +69,10 @@ const filterCommonDefinitions = ({
       return {
         ...rest,
         partsOfSpeech: partsOfSpeech
-          .map(({ ...foo }) => foo)
+          .map(({ definitions, ...rest }) => ({
+            ...rest,
+            definitions: definitions.map(filterPartOfSpeechDefinition),
+          }))
           .filter(({ definitions }) => definitions.length),
       };
     })
@@ -77,3 +80,13 @@ const filterCommonDefinitions = ({
 
   return etymologies.length ? { etymologies } : null;
 };
+
+const filterPartOfSpeechDefinition = (
+  definitions: PartOfSpeechDefinition[]
+): PartOfSpeechDefinition[] =>
+  definitions
+    .map(({ subDefinitions, ...rest }) => ({
+      ...rest,
+      subDefinitions: subDefinitions.map(filterPartOfSpeechDefinition),
+    }))
+    .filter(({ attributes }) => isDefinitionCommon(attributes));
