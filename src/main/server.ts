@@ -83,7 +83,10 @@ export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
 );
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
-  jsonHttpClient,
+  new CachedJsonHttpClient(
+    jsonHttpClient,
+    new FirebaseStorageCache(firebaseApp, "wikipedia")
+  ),
   new FirestoreCache(
     firebaseApp,
     "wikipedia",
