@@ -1,12 +1,12 @@
-import { query } from "onerpc";
 import { z } from "zod";
 import { validateToken } from "@/domain/validation.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
+import { server } from "../../server.js";
 
-export const GET = query(
+export const GET = server.query(
   validateToken,
   z.object({ used: z.boolean() }),
   async (token, { headers }) => {

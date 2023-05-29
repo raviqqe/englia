@@ -1,4 +1,3 @@
-import { mutate } from "onerpc";
 import { z } from "zod";
 import { validateToken } from "@/domain/validation.js";
 import {
@@ -7,8 +6,9 @@ import {
   subscriptionRepository,
   userRepository,
 } from "@/main/server.js";
+import { server } from "@/app/api/server.js";
 
-export const POST = mutate(
+export const POST = server.mutate(
   validateToken,
   z.boolean(),
   async (token, { headers }) => {

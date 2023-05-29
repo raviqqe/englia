@@ -1,12 +1,12 @@
-import { mutate } from "onerpc";
 import { z } from "zod";
 import { validateToken } from "@/domain/validation.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
 } from "@/main/server.js";
+import { server } from "@/app/api/server.js";
 
-export const POST = mutate(
+export const POST = server.mutate(
   validateToken,
   z.void(),
   async (token, { headers }) => {

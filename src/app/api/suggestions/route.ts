@@ -1,12 +1,12 @@
-import { query } from "onerpc";
 import { queryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { validateWord, validateWords } from "@/domain/validation.js";
 import { wordSuggester } from "@/main/edge.js";
+import { server } from "../server.js";
 
 export const runtime = "edge";
 
-export const GET = query(
+export const GET = server.query(
   validateWord,
   validateWords,
   (word) =>
