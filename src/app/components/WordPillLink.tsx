@@ -15,15 +15,13 @@ const Link = defaultImport(defaultLink);
 interface Props {
   word: string;
   type?: "definition" | "synonym";
-  prefetch?: boolean;
 }
 
 export const WordPillLink = memo(
-  ({ word, type, prefetch }: Props): JSX.Element => (
+  ({ word, type }: Props): JSX.Element => (
     <li>
       <Link
         className={styles.container}
-        prefetch={prefetch}
         {...(type === "synonym"
           ? {
               href: buildSynonymUrl(word),
