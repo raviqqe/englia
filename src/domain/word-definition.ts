@@ -64,16 +64,16 @@ const getPartOfSpeechDescriptions = ({
 const filterCommonDefinitions = ({
   etymologies,
 }: WordDefinition): WordDefinition | null => {
-  return {
-    etymologies: etymologies
-      .map(({ partsOfSpeech, ...rest }) => {
-        return {
-          ...rest,
-          partsOfSpeech: partsOfSpeech
-            .map(({ ...foo }) => foo)
-            .filter(({ definitions }) => definitions.length),
-        };
-      })
-      .filter(({ partsOfSpeech }) => partsOfSpeech.length),
-  };
+  const etymologies = etymologies
+    .map(({ partsOfSpeech, ...rest }) => {
+      return {
+        ...rest,
+        partsOfSpeech: partsOfSpeech
+          .map(({ ...foo }) => foo)
+          .filter(({ definitions }) => definitions.length),
+      };
+    })
+    .filter(({ partsOfSpeech }) => partsOfSpeech.length);
+
+  return etymologies.length ? { etymologies } : null;
 };
