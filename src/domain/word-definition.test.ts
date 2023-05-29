@@ -29,6 +29,14 @@ for (const [attributes, common] of cases) {
 }
 
 describe(getPartsOfSpeech.name, () => {
+  const partOfSpeechDefinition = {
+    attributes: [],
+    description: "",
+    examples: [],
+    quotations: [],
+    subDefinitions: [],
+  };
+
   it("gets parts of speech", () => {
     expect(
       getPartsOfSpeech({
@@ -37,12 +45,12 @@ describe(getPartsOfSpeech.name, () => {
             partsOfSpeech: [
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "noun",
               },
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "verb",
               },
             ],
@@ -62,12 +70,12 @@ describe(getPartsOfSpeech.name, () => {
             partsOfSpeech: [
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "verb",
               },
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "noun",
               },
             ],
@@ -87,12 +95,12 @@ describe(getPartsOfSpeech.name, () => {
             partsOfSpeech: [
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "noun",
               },
               {
                 attributes: [],
-                definitions: [],
+                definitions: [partOfSpeechDefinition],
                 partOfSpeech: "noun",
               },
             ],

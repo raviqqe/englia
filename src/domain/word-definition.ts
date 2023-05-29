@@ -28,8 +28,9 @@ export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
 
 export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
   uniq(
-    definition.etymologies.flatMap(({ partsOfSpeech }) =>
-      partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
+    (filterCommonDefinitions(definition)?.etymologies ?? []).flatMap(
+      ({ partsOfSpeech }) =>
+        partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
     )
   );
 
@@ -38,7 +39,7 @@ export const getDescriptions = (
   partOfSpeech?: string
 ): string[] =>
   uniq(
-    definition.etymologies
+    (filterCommonDefinitions(definition)?.etymologies ?? [])
       .flatMap(({ partsOfSpeech }) =>
         partsOfSpeech
           .filter(
@@ -65,17 +66,15 @@ const filterCommonDefinitions = ({
   etymologies,
 }: WordDefinition): WordDefinition | null => {
   etymologies = etymologies
-    .map(({ partsOfSpeech, ...rest }) => {
-      return {
-        ...rest,
-        partsOfSpeech: partsOfSpeech
-          .map(({ definitions, ...rest }) => ({
-            ...rest,
-            definitions: filterPartOfSpeechDefinition(definitions),
-          }))
-          .filter(({ definitions }) => definitions.length),
-      };
-    })
+    .map(({ partsOfSpeech, ...rest }) => ({
+      ...rest,
+      partsOfSpeech: partsOfSpeech
+        .map(({ definitions, ...rest }) => ({
+          ...rest,
+          definitions: filterPartOfSpeechDefinition(definitions),
+        }))
+        .filter(({ definitions }) => definitions.length),
+    }))
     .filter(({ partsOfSpeech }) => partsOfSpeech.length);
 
   return etymologies.length ? { etymologies } : null;
