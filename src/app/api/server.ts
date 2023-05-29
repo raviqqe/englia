@@ -1,4 +1,4 @@
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
 
-export const server = new Server({ middlewares: [etag()] });
+export const rpcServer = new Server({ middlewares: [etag()] });

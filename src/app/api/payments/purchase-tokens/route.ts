@@ -4,9 +4,9 @@ import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
-import { server } from "../../server.js";
+import { rpcServer } from "../../server.js";
 
-export const GET = server.query(
+export const GET = rpcServer.query(
   validateToken,
   z.object({ used: z.boolean() }),
   async (token, { headers }) => {

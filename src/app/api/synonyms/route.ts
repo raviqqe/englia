@@ -1,9 +1,9 @@
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
-import { server } from "../server.js";
+import { rpcServer } from "../server.js";
 
-export const GET = server.queryStream(
+export const GET = rpcServer.queryStream(
   validateWord,
   validateSynonym,
   async function* (word: string): AsyncIterable<Synonym> {

@@ -2,9 +2,9 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type WordDefinition } from "@/domain.js";
 import { dictionaryService } from "@/main/server.js";
-import { server } from "../server.js";
+import { rpcServer } from "../server.js";
 
-export const GET = server.query(
+export const GET = rpcServer.query(
   validateWord,
   // We skip validation because this object is built from scratch by a Wiktionary
   // parser and known to be safe.

@@ -6,9 +6,9 @@ import {
   subscriptionRepository,
   userRepository,
 } from "@/main/server.js";
-import { server } from "@/app/api/server.js";
+import { rpcServer } from "@/app/api/server.js";
 
-export const POST = server.mutate(
+export const POST = rpcServer.mutate(
   validateToken,
   z.boolean(),
   async (token, { headers }) => {
