@@ -111,6 +111,31 @@ describe(getPartsOfSpeech.name, () => {
       })
     ).toEqual(["noun"]);
   });
+
+  it("filters out uncommon parts of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    ...partOfSpeechDefinition,
+                    attributes: [{ name: "obsolete", values: [] }],
+                  },
+                ],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual([]);
+  });
 });
 
 describe(getDescriptions.name, () => {
