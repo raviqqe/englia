@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { validateToken } from "@/domain/validation.js";
+import { rpcServer } from "@/main/edge.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
 } from "@/main/server.js";
-import { rpcServer } from "@/main/edge.js"
 
 export const POST = rpcServer.mutate(
   validateToken,

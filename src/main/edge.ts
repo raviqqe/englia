@@ -1,3 +1,5 @@
+import { Server } from "onerpc";
+import { etag } from "onerpc/middleware";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
@@ -19,8 +21,6 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { Server } from "onerpc";
-import { etag } from "onerpc/middleware";
 
 // Infrastructure
 
