@@ -71,7 +71,7 @@ const filterCommonDefinitions = ({
         partsOfSpeech: partsOfSpeech
           .map(({ definitions, ...rest }) => ({
             ...rest,
-            definitions: definitions.map(filterPartOfSpeechDefinition),
+            definitions: filterPartOfSpeechDefinition(definitions),
           }))
           .filter(({ definitions }) => definitions.length),
       };
