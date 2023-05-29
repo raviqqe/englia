@@ -1,5 +1,5 @@
-import { mutate } from "onerpc";
 import { z } from "zod";
+import { rpcServer } from "@/main/edge.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
@@ -7,7 +7,7 @@ import {
   userRepository,
 } from "@/main/server.js";
 
-export const POST = mutate(
+export const POST = rpcServer.mutate(
   z.void(),
   z.void(),
   async (_, { headers }) => {

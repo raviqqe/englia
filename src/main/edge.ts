@@ -1,3 +1,5 @@
+import { Server } from "onerpc";
+import { etag } from "onerpc/middleware";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
@@ -32,6 +34,8 @@ export const dictionaryService: DictionaryService = new WebDictionaryService(
 
 const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
+
+export const rpcServer = new Server({ middlewares: [etag()] });
 
 // Application
 

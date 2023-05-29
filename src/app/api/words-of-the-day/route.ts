@@ -1,11 +1,11 @@
-import { query } from "onerpc";
 import { z } from "zod";
 import { getQueryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { validateWords } from "@/domain/validation.js";
+import { rpcServer } from "@/main/edge.js";
 import { wordsOfTheDayLister } from "@/main/server.js";
 
-export const GET = query(
+export const GET = rpcServer.query(
   z.void(),
   validateWords,
   () => wordsOfTheDayLister.list(),

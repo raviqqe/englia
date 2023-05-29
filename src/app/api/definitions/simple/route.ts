@@ -1,12 +1,11 @@
-import { query } from "onerpc";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { validateSimpleWordDefinition } from "@/domain.js";
-import { simpleWordDefinitionFinder } from "@/main/edge.js";
+import { simpleWordDefinitionFinder, rpcServer } from "@/main/edge.js";
 
 export const runtime = "edge";
 
-export const GET = query(
+export const GET = rpcServer.query(
   validateWord,
   validateSimpleWordDefinition,
   (word: string) => simpleWordDefinitionFinder.find(word),

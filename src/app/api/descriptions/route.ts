@@ -1,12 +1,11 @@
-import { query } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
-import { wordDescriptionLister } from "@/main/edge.js";
+import { wordDescriptionLister, rpcServer } from "@/main/edge.js";
 
 export const runtime = "edge";
 
-export const GET = query(
+export const GET = rpcServer.query(
   z.object({
     partOfSpeech: z.optional(wordType),
     word: wordType,

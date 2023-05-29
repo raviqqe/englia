@@ -1,9 +1,9 @@
-import { queryStream } from "onerpc";
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
+import { rpcServer } from "@/main/edge.js";
 
-export const GET = queryStream(
+export const GET = rpcServer.queryStream(
   z.object({
     definition: z.optional(z.string()),
     partOfSpeech: z.optional(z.string()),

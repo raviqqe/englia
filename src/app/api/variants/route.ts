@@ -1,11 +1,10 @@
-import { query } from "onerpc";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord, validateWords } from "@/domain/validation.js";
-import { wordVariantLister } from "@/main/edge.js";
+import { wordVariantLister, rpcServer } from "@/main/edge.js";
 
 export const runtime = "edge";
 
-export const GET = query(
+export const GET = rpcServer.query(
   validateWord,
   validateWords,
   (word) => wordVariantLister.list(word),

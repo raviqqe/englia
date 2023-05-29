@@ -1,12 +1,12 @@
-import { query } from "onerpc";
 import { z } from "zod";
 import { validateToken } from "@/domain/validation.js";
+import { rpcServer } from "@/main/edge.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
 
-export const GET = query(
+export const GET = rpcServer.query(
   validateToken,
   z.object({ used: z.boolean() }),
   async (token, { headers }) => {
