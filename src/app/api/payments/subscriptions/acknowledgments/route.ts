@@ -4,7 +4,7 @@ import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
 } from "@/main/server.js";
-import { rpcServer } from "@/app/api/server.js";
+import { rpcServer } from "@/main/edge.js"
 
 export const POST = rpcServer.mutate(
   validateToken,

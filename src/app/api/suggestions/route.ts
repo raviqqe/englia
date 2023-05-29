@@ -2,7 +2,7 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { validateWord, validateWords } from "@/domain/validation.js";
 import { wordSuggester } from "@/main/edge.js";
-import { rpcServer } from "../server.js";
+import { rpcServer } from "@/main/edge.js"
 
 export const runtime = "edge";
 

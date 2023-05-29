@@ -4,7 +4,7 @@ import {
   httpRequestAuthorizer,
   subscriptionRepository,
 } from "@/main/server.js";
-import { rpcServer } from "../../server.js";
+import { rpcServer } from "@/main/edge.js"
 
 export const GET = rpcServer.query(
   validateToken,

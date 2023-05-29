@@ -2,7 +2,7 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { validateSimpleWordDefinition } from "@/domain.js";
 import { simpleWordDefinitionFinder } from "@/main/edge.js";
-import { rpcServer } from "../../server.js";
+import { rpcServer } from "@/main/edge.js"
 
 export const runtime = "edge";
 
