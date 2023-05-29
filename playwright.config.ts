@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: "html",
   projects: [
     {
-      name: "chromium",
+      name: "chrome",
       use: { ...devices["Desktop Chrome"] },
     },
 
@@ -17,7 +17,7 @@ export default defineConfig({
     },
 
     {
-      name: "webkit",
+      name: "safari",
       use: { ...devices["Desktop Safari"] },
     },
   ],
