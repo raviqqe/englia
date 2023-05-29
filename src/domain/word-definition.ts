@@ -66,6 +66,8 @@ const filterCommonDefinitions = ({
 }: WordDefinition): WordDefinition | null => ({
   etymologies: etymologies.map(({ partsOfSpeech, ...rest }) => ({
     ...rest,
-    partsOfSpeech: partsOfSpeech.map(({ ...foo }) => foo),
+    partsOfSpeech: partsOfSpeech
+      .map(({ ...foo }) => foo)
+      .filter(({ definitions }) => definitions.length),
   })),
 });
