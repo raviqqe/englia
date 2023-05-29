@@ -40,7 +40,7 @@ jobs:
       - run: npm run build:data
       - run: npm run build:external
       - run: npm run build:tsc
-      - run: npm test:e2e
+      - run: npm run test:e2e
   spell_check:
     runs-on: ubuntu-latest
     steps:
