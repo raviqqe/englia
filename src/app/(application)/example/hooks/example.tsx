@@ -49,7 +49,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const current = {
     definition: searchParameters.get("definition") ?? "",
     partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
-    word: parameters.word ?? "",
+    word: decodeURIComponent(parameters.word ?? ""),
   };
   const [definition, setDefinition] = useState(current.definition);
   const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);

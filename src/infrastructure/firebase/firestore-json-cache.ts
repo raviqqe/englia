@@ -2,7 +2,7 @@ import { Cache } from "../cache.js";
 import { type FirestoreCache } from "./firestore-cache.js";
 
 export class FirestoreJsonCache<
-  T extends boolean | number | null | object | string
+  T extends boolean | number | null | object | string | unknown[]
 > extends Cache<T> {
   constructor(private readonly cache: FirestoreCache<{ value: T }>) {
     super();

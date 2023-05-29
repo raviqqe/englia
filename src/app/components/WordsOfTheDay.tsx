@@ -4,19 +4,13 @@ import { serverApiClient } from "@/main/edge.js";
 
 const limit = 10;
 
-interface Props {
-  prefetch?: boolean;
-}
-
-export const WordsOfTheDay = async ({
-  prefetch,
-}: Props): Promise<JSX.Element> => (
+export const WordsOfTheDay = async (): Promise<JSX.Element> => (
   <WordPillSet>
     {(await serverApiClient.listWordsOfTheDay())
       .reverse()
       .slice(0, limit)
       .map((word) => (
-        <WordPillLink key={word} prefetch={prefetch} word={word} />
+        <WordPillLink key={word} word={word} />
       ))}
   </WordPillSet>
 );
