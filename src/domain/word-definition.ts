@@ -85,8 +85,8 @@ const filterPartOfSpeechDefinition = (
   definitions: PartOfSpeechDefinition[]
 ): PartOfSpeechDefinition[] =>
   definitions
+    .filter(({ attributes }) => isDefinitionCommon(attributes))
     .map(({ subDefinitions, ...rest }) => ({
       ...rest,
-      subDefinitions: subDefinitions.map(filterPartOfSpeechDefinition),
-    }))
-    .filter(({ attributes }) => isDefinitionCommon(attributes));
+      subDefinitions: filterPartOfSpeechDefinition(subDefinitions),
+    }));
