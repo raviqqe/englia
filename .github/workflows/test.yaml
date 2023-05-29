@@ -28,6 +28,17 @@ jobs:
       - run: npm run build:tsc
       - run: npm test
       - run: npm run lint
+  e2e_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:tsc
+      - run: npm test:e2e
   spell_check:
     runs-on: ubuntu-latest
     steps:
