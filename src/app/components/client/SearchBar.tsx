@@ -24,7 +24,7 @@ export const SearchBar = ({
   const listId = useId();
   const router = useRouter();
   const { word: defaultWord = "" } = useParams();
-  const [word, setWord] = useState(defaultWord);
+  const [word, setWord] = useState(decodeURIComponent(defaultWord));
   const previousWord = usePrevious(word);
 
   const createLink = useCallback(
