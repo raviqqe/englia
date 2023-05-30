@@ -33,7 +33,8 @@ Englia caters to students, language learners, and word enthusiasts alike, offeri
 
 # Features
 
-- Lightning-fast search
+- Lightning-fast defnition search
+- Synonym search
 - Real-life usage examples
 - Automatic search history
 - Word lists
