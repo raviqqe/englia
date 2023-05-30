@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
-  word = decodeWordSlug(word, "");
+  word = decodeWordSlug(word);
 
   return (
     <>

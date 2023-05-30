@@ -16,7 +16,7 @@ export interface Props {
 export const generateMetadata = async ({
   params: { word },
 }: Props): Promise<Metadata> => {
-  word = decodeWordSlug(word, "");
+  word = decodeWordSlug(word);
   const definition = await dictionaryService.search(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
 

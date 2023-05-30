@@ -23,7 +23,7 @@ export default async ({
   params: { word },
   children,
 }: Props): Promise<JSX.Element> => {
-  word = decodeWordSlug(word, "");
+  word = decodeWordSlug(word);
   const definition = await dictionaryService.search(word);
 
   return (
