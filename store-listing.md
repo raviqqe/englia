@@ -34,7 +34,7 @@ Englia caters to students, language learners, and word enthusiasts alike, offeri
 
 # Features
 
-- Lightning-fast defnition search
+- Lightning-fast definition search
 - Synonym search
 - Real-life usage examples
 - Automatic search history
