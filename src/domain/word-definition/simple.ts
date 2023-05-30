@@ -4,6 +4,7 @@ import { type WordDefinition } from "../word-definition.js";
 import { formatDescription } from "./utility.js";
 
 export interface SimpleWordDefinition {
+  // TODO Rename this description.
   definition: string;
   partOfSpeech: string;
 }
