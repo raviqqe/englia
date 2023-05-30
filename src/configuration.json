@@ -59,7 +59,6 @@
     "authProxyDomain": "dictionary-d4b4f.firebaseapp.com",
     "sdk": {
       "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
-
       "projectId": "dictionary-d4b4f",
       "storageBucket": "dictionary-d4b4f.appspot.com",
       "messagingSenderId": "10219855167",
