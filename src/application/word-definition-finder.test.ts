@@ -24,3 +24,13 @@ it("tracks a definition search event", async () => {
 
   expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
 });
+
+it("tracks a definition search event in a canonical form", async () => {
+  dictionaryService.search.mockResolvedValue({
+    etymologies: [{ partsOfSpeech: [], pronunciation: null, word: "foo" }],
+  });
+
+  await finder.find("FOO");
+
+  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
+});
