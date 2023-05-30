@@ -27,6 +27,7 @@ export const generateMetadata = async ({
   };
 };
 
+// To enable SSG, we do not use the `edge` runtime.
 export const runtime = "nodejs";
 
 export default (): null => null;
