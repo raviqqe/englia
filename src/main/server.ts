@@ -42,6 +42,8 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
+import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -111,29 +113,33 @@ export const exampleGenerationService: ExampleGenerationService =
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
   );
 
-// Application
-
-export const dictionaryService: DictionaryService =
-  new FallbackDictionaryService(
-    new CachedDictionaryService(
-      new WiktionaryDictionaryService(
-        new WiktionaryPageFetcher(
-          new CachedJsonHttpClient(
-            jsonHttpClient,
-            new FirebaseStorageCache(firebaseApp, "wiktionary")
-          )
+const dictionaryService: DictionaryService = new FallbackDictionaryService(
+  new CachedDictionaryService(
+    new WiktionaryDictionaryService(
+      new WiktionaryPageFetcher(
+        new CachedJsonHttpClient(
+          jsonHttpClient,
+          new FirebaseStorageCache(firebaseApp, "wiktionary")
         )
-      ),
-      new FirestoreCache<{ definition: WordDefinition | null }>(
-        firebaseApp,
-        "words",
-        configuration.wordDefinitions.version
       )
     ),
-    new FreeDictionaryApiDictionaryService(jsonHttpClient),
-    errorReporter,
-    configuration.wiktionary.deletedWords
-  );
+    new FirestoreCache<{ definition: WordDefinition | null }>(
+      firebaseApp,
+      "words",
+      configuration.wordDefinitions.version
+    )
+  ),
+  new FreeDictionaryApiDictionaryService(jsonHttpClient),
+  errorReporter,
+  configuration.wiktionary.deletedWords
+);
+
+// Application
+
+export const wordDefinitionFinder = new WordDefinitionFinder(
+  dictionaryService,
+  new FirestoreWordEventRepository(firebaseApp, "events/definitions")
+);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
