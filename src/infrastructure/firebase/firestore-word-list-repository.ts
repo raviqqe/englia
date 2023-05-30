@@ -87,12 +87,9 @@ export class FirestoreWordListRepository implements WordListRepository {
 
   public async update(
     id: string,
-    { time, ...update }: Partial<WordListUpdate>
+    update: Partial<WordListUpdate>
   ): Promise<void> {
-    await updateDoc(doc(this.collection(), id), {
-      ...update,
-      ...(time ? { time: Timestamp.fromDate(time) } : {}),
-    });
+    await updateDoc(doc(this.collection(), id), update);
   }
 
   public async delete(id: string): Promise<void> {
