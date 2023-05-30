@@ -8,7 +8,7 @@ import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordListLink.module.scss";
 import { useAutomaticFlatAsyncIterable } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
-import { wordListRepository } from "@/main/client.js";
+import { wordListWordLister } from "@/main/client.js";
 
 const Link = defaultImport(defaultLink);
 
@@ -20,10 +20,7 @@ interface Props {
 
 export const WordListLink = memo(
   ({ className, list, href }: Props): JSX.Element => {
-    const iterable = useMemo(
-      () => wordListRepository.listWords(list.id),
-      [list.id]
-    );
+    const iterable = useMemo(() => wordListWordLister.list(list.id), [list.id]);
     const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (

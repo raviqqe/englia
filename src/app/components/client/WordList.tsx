@@ -19,7 +19,7 @@ import styles from "./WordList.module.scss";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";
-import { wordListRepository, wordListUpdater } from "@/main/client.js";
+import { wordListUpdater, wordListWordLister } from "@/main/client.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
@@ -30,7 +30,7 @@ interface Props {
 
 export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const [iterable, retry] = useMemoRetry(
-    () => wordListRepository.listWords(list.id),
+    () => wordListWordLister.list(list.id),
     [list.id]
   );
   const { value, done, next, loading } = useFlatAsyncIterable(iterable);

@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import styles from "./WordListCheckBox.module.scss";
 import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
-import { wordListRepository } from "@/main/client.js";
+import { wordListRepository, wordListWordCreator } from "@/main/client.js";
 
 interface Props {
   list: WordList;
@@ -33,7 +33,7 @@ export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
           setChecked(checked);
 
           if (checked) {
-            await wordListRepository.createWord(list.id, word);
+            await wordListWordCreator.create(list.id, word);
           } else {
             await wordListRepository.deleteWord(list.id, word);
           }
