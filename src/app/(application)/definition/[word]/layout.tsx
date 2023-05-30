@@ -14,7 +14,7 @@ import {
   WordNotFoundMessage,
 } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utility.js";
-import { dictionaryService } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -25,7 +25,7 @@ export default async ({
   children,
 }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word);
-  const definition = await dictionaryService.search(word);
+  const definition = await wordDefinitionFinder.find(word);
 
   return (
     <>

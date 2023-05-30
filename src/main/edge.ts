@@ -5,6 +5,7 @@ import words from "@/../data/words.json";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
@@ -28,7 +29,7 @@ export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const serverApiClient = new ServerApiClient();
 
-export const dictionaryService: DictionaryService = new WebDictionaryService(
+const dictionaryService: DictionaryService = new WebDictionaryService(
   serverApiClient
 );
 
@@ -41,8 +42,11 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
+// TODO Should we use this in more places instead of `DictionaryService`?
+export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
+
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
+  wordDefinitionFinder
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
