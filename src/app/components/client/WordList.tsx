@@ -19,7 +19,11 @@ import styles from "./WordList.module.scss";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";
-import { wordListUpdater, wordListWordLister } from "@/main/client.js";
+import {
+  wordListRepository,
+  wordListUpdater,
+  wordListWordLister,
+} from "@/main/client.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
