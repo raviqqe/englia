@@ -1,8 +1,8 @@
+import { type WordDefinitionFinder } from "./word-definition-finder.js";
 import {
   convertToSimpleDefinition,
   type SimpleWordDefinition,
 } from "@/domain.js";
-import { WordDefinitionFinder } from "./word-definition-finder.js";
 
 export class SimpleWordDefinitionFinder {
   constructor(private readonly definitionFinder: WordDefinitionFinder) {}
