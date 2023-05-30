@@ -42,6 +42,7 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
+// TODO Should we use this in more places instead of `DictionaryService`?
 export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
