@@ -18,5 +18,5 @@ it("tracks a definition search event", async () => {
 
   await finder.find("foo");
 
-  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, [["foo"]]);
+  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
 });
