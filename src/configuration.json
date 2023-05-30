@@ -56,14 +56,16 @@
     "price": 1
   },
   "firebase": {
-    "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
-    "authDomain": "dictionary.code2d.org",
     "authProxyDomain": "dictionary-d4b4f.firebaseapp.com",
-    "projectId": "dictionary-d4b4f",
-    "storageBucket": "dictionary-d4b4f.appspot.com",
-    "messagingSenderId": "10219855167",
-    "appId": "1:10219855167:web:932c301eda6480f2ee078a",
-    "measurementId": "G-R09FGQNEEK"
+    "sdk": {
+      "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
+
+      "projectId": "dictionary-d4b4f",
+      "storageBucket": "dictionary-d4b4f.appspot.com",
+      "messagingSenderId": "10219855167",
+      "appId": "1:10219855167:web:932c301eda6480f2ee078a",
+      "measurementId": "G-R09FGQNEEK"
+    }
   },
   "googlePlay": {
     "projectId": "pc-api-6212867447094961227-547",
