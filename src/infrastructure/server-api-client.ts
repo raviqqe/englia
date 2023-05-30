@@ -1,7 +1,7 @@
 import { Client } from "onerpc/client";
 import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
 import type * as definitionApi from "@/app/api/definitions/route.js";
-import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
+import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
 import type * as similarWordApi from "@/app/api/similar-words/route.js";
 import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route.js";
 import type * as wordsOfTheDayApi from "@/app/api/words-of-the-day/route.js";
@@ -22,7 +22,7 @@ export class ServerApiClient {
     word: string
   ): Promise<SimpleWordDefinition> {
     return this.client.query<typeof simpleDefinitionApi.GET>(
-      "/api/definitions/simple",
+      "/api/definitions/simple/v2",
       word
     );
   }
