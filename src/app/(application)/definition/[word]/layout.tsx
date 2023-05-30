@@ -42,10 +42,10 @@ export default async ({
         <SimilarWordList word={word} />
         {/* @ts-expect-error server component */}
         {definition && <ReferenceList word={word} />}
-        <GoogleAd />
         <Footer className={styles.footer}>
           <WiktionaryNotice />
         </Footer>
+        <GoogleAd />
       </aside>
       {children}
     </>
