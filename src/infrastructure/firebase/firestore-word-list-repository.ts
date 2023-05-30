@@ -129,18 +129,6 @@ export class FirestoreWordListRepository implements WordListRepository {
     ).empty;
   }
 
-  public async migrate(): Promise<void> {
-    for (const snapshot of (await getDocs(query(this.collection()))).docs) {
-      const data = snapshot.data();
-
-      if (!data.time) {
-        await updateDoc(doc(this.collection(), snapshot.id), {
-          time: new Date(),
-        });
-      }
-    }
-  }
-
   private convertSnapshot(
     snapshot: DocumentSnapshot<WordListDocument>
   ): WordList | null {
