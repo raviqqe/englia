@@ -43,9 +43,9 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
       </Field>
       <Field
         description="Definition of the word."
-        label={<Label htmlFor="definition">Definition</Label>}
+        label={<Label htmlFor="description">Definition</Label>}
       >
-        <DescriptionInput id="definition" />
+        <DescriptionInput id="description" />
       </Field>
     </Form>
   </ExampleFormProvider>
