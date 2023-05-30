@@ -3,6 +3,7 @@
   "short_name": "Englia",
   "description": "The AI-powered English dictionary with examples, search history, word lists, flashcards, etc. Available on any devices.",
   "display": "standalone",
+  "display_override": ["window-controls-overlay"],
   "orientation": "portrait",
   "lang": "en",
   "start_url": "/",
