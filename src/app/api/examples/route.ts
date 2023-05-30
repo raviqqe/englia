@@ -5,17 +5,17 @@ import { rpcServer } from "@/main/edge.js";
 
 export const GET = rpcServer.queryStream(
   z.object({
-    definition: z.optional(z.string()),
+    description: z.optional(z.string()),
     partOfSpeech: z.optional(z.string()),
     word: wordType,
   }),
   z.string(),
   async function* ({
-    definition,
+    description,
     partOfSpeech,
     word,
   }: {
-    definition?: string;
+    description?: string;
     partOfSpeech?: string;
     word: string;
   }): AsyncIterable<string> {
@@ -27,7 +27,7 @@ export const GET = rpcServer.queryStream(
     }
 
     yield* exampleGenerationService.generate(word, {
-      definition,
+      description,
       partOfSpeech,
     });
   },

@@ -13,19 +13,20 @@ import { clientApiClient } from "@/main/client.js";
 
 interface Props {
   word: string;
-  definition: string;
+  description: string;
   variants: string[];
 }
 
 export const ExampleList = ({
   word,
-  definition,
+  description,
   variants,
 }: Props): JSX.Element | null => {
   const { on } = useExample();
   const iterable = useMemo(
-    () => (on ? clientApiClient.listExamples(word, { definition }) : undefined),
-    [on, word, definition]
+    () =>
+      on ? clientApiClient.listExamples(word, { description }) : undefined,
+    [on, word, description]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 

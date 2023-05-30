@@ -50,7 +50,11 @@ export const PartOfSpeechDefinition = ({
               </>
             )}
         </p>
-        <ExampleList definition={description} variants={variants} word={word} />
+        <ExampleList
+          description={description}
+          variants={variants}
+          word={word}
+        />
         <QuotationList
           quotations={quotations}
           variants={variants}

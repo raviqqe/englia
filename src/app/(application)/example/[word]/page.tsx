@@ -10,7 +10,7 @@ interface Props {
     word: string;
   };
   searchParams?: {
-    definition?: string;
+    description?: string;
     partOfSpeech?: string;
   };
 }
@@ -21,7 +21,7 @@ export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
 
 export default ({ params: { word }, searchParams }: Props): JSX.Element => (
   <ExampleList
-    definition={searchParams?.definition}
+    description={searchParams?.description}
     partOfSpeech={searchParams?.partOfSpeech}
     word={normalizeText(decodeWordSlug(word))}
   />
