@@ -35,7 +35,7 @@ describe(decodeWordSlug.name, () => {
   });
 
   it("decodes a default word slug", () => {
-    expect(decodeWordSlug(encodeURIComponent("[word]"), "bar")).toBe("bar");
+    expect(decodeWordSlug(encodeURIComponent("[word]"))).toBe("");
   });
 });
 
