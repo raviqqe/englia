@@ -1,5 +1,5 @@
 export interface ExampleGenerationOptions {
-  definition?: string;
+  description?: string;
   partOfSpeech?: string;
 }
 
