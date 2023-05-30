@@ -20,7 +20,10 @@ export const createTitle = (title: string): string =>
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");
 
-export const decodeWordSlug = (word: string, defaultWord: string): string => {
+export const decodeWordSlug = (
+  word: string,
+  defaultWord: string = ""
+): string => {
   word = decodeURIComponent(word);
 
   // On SSG, Next.js passes a slug of `[word]`.
