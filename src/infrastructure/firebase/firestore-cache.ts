@@ -24,6 +24,10 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   }
 
   public async get(key: string): Promise<T | null> {
+    if (!key) {
+      return null;
+    }
+
     const document = await this.getDocument(key).get();
     const data = document.data();
 
@@ -33,6 +37,10 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   }
 
   public async set(key: string, value: T): Promise<void> {
+    if (!key) {
+      return;
+    }
+
     const document = this.getDocument(key);
     const version = (await document.get()).data()?.[versionField];
 
