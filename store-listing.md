@@ -20,7 +20,8 @@ Discover the ultimate AI-powered dictionary! Quick search, real-life examples, w
 
 Introducing Englia, the innovative AI-powered English dictionary app that provides comprehensive word definitions and usage examples in a flash. Explore our distinctive features:
 
-- Lightning-fast search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Lightning-fast definition search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Synonym search: Search synonyms with both semantic and grammatical similarities.
 - Real-life usage examples: Our expansive database of sentences, powered by AI, illustrates how words are used in actual contexts, enriching your vocabulary and language proficiency.
 - Automatic search history: Effortlessly track words you've looked up with our auto search history feature, and revisit definitions or examples whenever needed.
 - Word lists: Conveniently organize words you're learning or wish to review later using our user-friendly word lists, which can be categorized by topic, difficulty, or any custom criteria.
