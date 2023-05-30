@@ -5,8 +5,8 @@ import {
   getFirestore,
   Timestamp,
 } from "firebase-admin/firestore";
+import { type WordEventRepository } from "../word-event-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
-import { WordEventRepository } from "../word-event-repository.js";
 
 interface WordEventDocument extends Omit<SavedWord, "time"> {
   time: Timestamp;
@@ -20,9 +20,9 @@ export class FirestoreWordEventRepository implements WordEventRepository {
   }
 
   public async list(): Promise<string[]> {
-    return (await this.collection().select().orderBy("time").get()).docs.map(
-      (doc) => doc.data().word
-    );
+    return (
+      await this.collection().select().orderBy("time", "desc").get()
+    ).docs.map((document) => document.data().word);
   }
 
   public async create(word: string): Promise<void> {
