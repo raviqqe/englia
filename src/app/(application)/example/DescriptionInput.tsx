@@ -31,14 +31,14 @@ interface Props {
 }
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => {
-  const { current, description, partOfSpeech, word, setDefinition } =
+  const { current, description, partOfSpeech, word, setDescription } =
     useExampleForm();
 
   return (
     <Select
       defaultValue={current.description}
       id={id}
-      onChange={setDefinition}
+      onChange={setDescription}
       value={description}
     >
       <Suspense>
