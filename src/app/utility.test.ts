@@ -31,7 +31,7 @@ describe(decodeWordSlug.name, () => {
   });
 
   it("decodes é", () => {
-    expect(decodeWordSlug("%C3%A9", "")).toBe("é");
+    expect(decodeWordSlug("%C3%A9")).toBe("é");
   });
 
   it("decodes a default word slug", () => {

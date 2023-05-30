@@ -23,6 +23,6 @@ export default ({ params: { word }, searchParams }: Props): JSX.Element => (
   <ExampleList
     definition={searchParams?.definition}
     partOfSpeech={searchParams?.partOfSpeech}
-    word={normalizeText(decodeWordSlug(word, ""))}
+    word={normalizeText(decodeWordSlug(word))}
   />
 );
