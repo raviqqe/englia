@@ -23,8 +23,12 @@ export class FirestoreCache<T extends object> extends Cache<T> {
     this.firestore = getFirestore(app);
   }
 
-  public async get(id: string): Promise<T | null> {
-    const document = await this.getDocument(id).get();
+  public async get(key: string): Promise<T | null> {
+    if (!key) {
+      return null;
+    }
+
+    const document = await this.getDocument(key).get();
     const data = document.data();
 
     return data && data[versionField] === this.version
@@ -32,26 +36,30 @@ export class FirestoreCache<T extends object> extends Cache<T> {
       : null;
   }
 
-  public async set(id: string, data: T): Promise<void> {
-    const document = this.getDocument(id);
+  public async set(key: string, value: T): Promise<void> {
+    if (!key) {
+      return;
+    }
+
+    const document = this.getDocument(key);
     const version = (await document.get()).data()?.[versionField];
 
     if (version && version > this.version) {
       return;
     }
 
-    await document.set({ ...data, [versionField]: this.version });
+    await document.set({ ...value, [versionField]: this.version });
   }
 
   private getDocument(
-    id: string
+    key: string
   ): DocumentReference<T & { [versionField]: number }> {
     return this.firestore.doc(
-      join(this.collectionPath, this.convertId(id))
+      join(this.collectionPath, this.convertId(key))
     ) as DocumentReference<T & { [versionField]: number }>;
   }
 
-  private convertId(id: string): string {
-    return id.replaceAll("/", "_");
+  private convertId(key: string): string {
+    return key.replaceAll("/", "_");
   }
 }
