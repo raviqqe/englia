@@ -21,6 +21,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
+import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 
 // Infrastructure
 
@@ -28,7 +29,7 @@ export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const serverApiClient = new ServerApiClient();
 
-export const dictionaryService: DictionaryService = new WebDictionaryService(
+const dictionaryService: DictionaryService = new WebDictionaryService(
   serverApiClient
 );
 
@@ -41,8 +42,10 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 
 export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
 
+export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
+
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
+  wordDefinitionFinder
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);

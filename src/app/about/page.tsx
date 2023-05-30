@@ -2,7 +2,7 @@ import styles from "./page.module.scss";
 import { WordDefinition } from "@/app/components/server.js";
 import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { buildDefinitionUrl } from "@/app/utility.js";
-import { dictionaryService } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -13,7 +13,7 @@ interface Props {
 export default async ({
   searchParams: { word = "infinity" } = {},
 }: Props): Promise<JSX.Element> => {
-  const definition = await dictionaryService.search(word);
+  const definition = await wordDefinitionFinder.find(word);
 
   return (
     <div className={styles.container}>
