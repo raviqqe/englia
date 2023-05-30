@@ -1,8 +1,8 @@
 import classNames from "classnames";
-import { Teko } from "next/font/google";
+import { Dancing_Script } from "next/font/google";
 import configuration from "@/configuration.json";
 
-const font = Teko({ subsets: ["latin"], weight: "300" });
+const font = Dancing_Script({ subsets: ["latin"] });
 
 interface Props {
   className?: string;
