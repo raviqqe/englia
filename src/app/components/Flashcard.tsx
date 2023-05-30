@@ -8,13 +8,13 @@ const classes = classNames.bind(styles);
 interface Props {
   word: string;
   partOfSpeech: string;
-  definition: string;
+  description: string;
 }
 
 export const Flashcard = ({
   word,
   partOfSpeech,
-  definition,
+  description,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={classes("card", "front")}>
@@ -24,7 +24,7 @@ export const Flashcard = ({
       <div className={styles.definition}>
         <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
         <div className={styles.descriptionContainer}>
-          <p className={styles.description}>{definition}</p>
+          <p className={styles.description}>{description}</p>
           <Link className={styles.link} href={buildDefinitionUrl(word)}>
             See more...
           </Link>

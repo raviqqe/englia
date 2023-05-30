@@ -4,8 +4,7 @@ import { type WordDefinition } from "../word-definition.js";
 import { formatDescription } from "./utility.js";
 
 export interface SimpleWordDefinition {
-  // TODO Rename this description.
-  definition: string;
+  description: string;
   partOfSpeech: string;
 }
 
@@ -31,7 +30,7 @@ export const convertToSimpleDefinition = (
   }
 
   return {
-    definition: formatDescription(partOfSpeechDefinition),
+    description: formatDescription(partOfSpeechDefinition),
     partOfSpeech: partOfSpeech.partOfSpeech,
   };
 };
@@ -45,7 +44,7 @@ const findDefinition = (definitions: PartOfSpeechDefinition[]): string | null =>
     .find(Boolean) || null;
 
 const simpleWordDefinitionType = z.object({
-  definition: z.string().min(1),
+  description: z.string().min(1),
   partOfSpeech: z.string().min(1),
 });
 
