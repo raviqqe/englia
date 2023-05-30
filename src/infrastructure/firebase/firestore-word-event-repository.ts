@@ -20,9 +20,9 @@ export class FirestoreWordEventRepository implements WordEventRepository {
   }
 
   public async list(): Promise<string[]> {
-    return (
-      await this.collection().select().orderBy("time", "desc").get()
-    ).docs.map((document) => document.data().word);
+    return (await this.collection().orderBy("time", "desc").get()).docs.map(
+      (document) => document.data().word
+    );
   }
 
   public async create(word: string): Promise<void> {
