@@ -56,7 +56,7 @@
     "price": 1
   },
   "firebase": {
-    "authProxyDomain": "dictionary-d4b4f.firebaseapp.com",
+    "proxyAuthDomain": "dictionary-d4b4f.firebaseapp.com",
     "app": {
       "apiKey": "AIzaSyCKhOpdVD6CfKAn5-xvuoVr7WQXeDhzzbE",
       "projectId": "dictionary-d4b4f",
