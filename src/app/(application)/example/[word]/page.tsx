@@ -16,7 +16,7 @@ interface Props {
 }
 
 export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
-  title: createTitle(`Examples of "${decodeWordSlug(word, "")}"`),
+  title: createTitle(`Examples of "${decodeWordSlug(word)}"`),
 });
 
 export default ({ params: { word }, searchParams }: Props): JSX.Element => (
