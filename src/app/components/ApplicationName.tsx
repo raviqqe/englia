@@ -1,8 +1,8 @@
 import classNames from "classnames";
-import { Dancing_Script } from "next/font/google";
+import { Noto_Serif } from "next/font/google";
 import configuration from "@/configuration.json";
 
-const font = Dancing_Script({ subsets: ["latin"] });
+const font = Noto_Serif({ weight: "400" });
 
 interface Props {
   className?: string;
