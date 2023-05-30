@@ -2,7 +2,7 @@
 
 ## App name (up to 30 characters)
 
-InfiniDict: AI English Dictionary
+Englia: AI English Dictionary
 
 ## Subtitle (up to 30 characters)
 
@@ -18,9 +18,10 @@ Discover the ultimate AI-powered dictionary! Quick search, real-life examples, w
 
 ## Description (up to 4000 characters)
 
-Introducing InfiniDict, the innovative AI-powered English dictionary app that provides comprehensive word definitions and usage examples in a flash. Explore our distinctive features:
+Introducing Englia, the innovative AI-powered English dictionary app that provides comprehensive word definitions and usage examples in a flash. Explore our distinctive features:
 
-- Lightning-fast search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Lightning-fast definition search: Get instant results for any word, complete with detailed definitions, example sentences, variations, and audio pronunciations.
+- Synonym search: Search synonyms with both semantic and grammatical similarities in our AI-powered thesaurus.
 - Real-life usage examples: Our expansive database of sentences, powered by AI, illustrates how words are used in actual contexts, enriching your vocabulary and language proficiency.
 - Automatic search history: Effortlessly track words you've looked up with our auto search history feature, and revisit definitions or examples whenever needed.
 - Word lists: Conveniently organize words you're learning or wish to review later using our user-friendly word lists, which can be categorized by topic, difficulty, or any custom criteria.
@@ -29,11 +30,12 @@ Introducing InfiniDict, the innovative AI-powered English dictionary app that pr
 - Infinite storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
 - Ad-free premium plan: Opt for our premium plan to enjoy an uninterrupted, ad-free experience while expanding your vocabulary.
 
-InfiniDict caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
+Englia caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
 
 # Features
 
-- Lightning-fast search
+- Lightning-fast definition search
+- Semantic synonym search
 - Real-life usage examples
 - Automatic search history
 - Word lists
