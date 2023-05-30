@@ -25,7 +25,7 @@ English dictionary for English learners.
 - [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fabout)
 - [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2F)
 - Searching "apple"
-  - [InfiniDict](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
+  - [Englia](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.code2d.org%2Fdefinition%2Fapple)
   - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
   - [Vocabulary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fapple)
@@ -68,7 +68,7 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
 
 #### XCode
 
-Configure the following options in `InfiniDict.xcodeproj` -> TARGETS -> InfiniDict.
+Configure the following options in `Englia.xcodeproj` -> TARGETS -> Englia.
 
 - General
   - Identity
