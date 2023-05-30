@@ -1,6 +1,7 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient, wordExistenceChecker } from "./edge.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
+import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
@@ -17,6 +18,7 @@ import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
+import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
@@ -42,8 +44,6 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
-import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
