@@ -104,7 +104,7 @@ const nextConfiguration = {
     fallback: [
       {
         source: "/__/auth/:path*",
-        destination: `https://${configuration.firebase.authProxyDomain}/__/auth/:path*`,
+        destination: `https://${configuration.firebase.proxyAuthDomain}/__/auth/:path*`,
       },
     ],
   }),
