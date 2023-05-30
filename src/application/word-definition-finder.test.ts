@@ -16,5 +16,7 @@ it("finds a definition", async () => {
 it("tracks a definition search event", async () => {
   dictionaryService.search.mockResolvedValue({ etymologies: [] });
 
-  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, ["foo"]);
+  await finder.find("foo");
+
+  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, [["foo"]]);
 });
