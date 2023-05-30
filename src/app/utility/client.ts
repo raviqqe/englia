@@ -6,6 +6,6 @@ export const toast = (
 ): void => {
   hotToast(message, {
     id: message,
-    ...(options.permanent ? { duration: 0 } : {}),
+    ...(options.permanent ? { duration: Infinity } : {}),
   });
 };
