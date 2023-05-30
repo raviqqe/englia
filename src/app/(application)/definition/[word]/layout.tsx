@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
+import { GoogleAd } from "@/app/components/client.js";
 import {
   ReferenceList,
   SimilarWordList,
@@ -44,6 +45,7 @@ export default async ({
         <Footer className={styles.footer}>
           <WiktionaryNotice />
         </Footer>
+        <GoogleAd />
       </aside>
       {children}
     </>
