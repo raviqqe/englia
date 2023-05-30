@@ -34,7 +34,7 @@ import {
 } from "@/infrastructure.js";
 
 const firebaseApp = new FirebaseInitializer(
-  configuration.firebase
+  configuration.firebase.app
 ).initialize();
 
 const firebaseAuth = FirebaseAuthenticationController.buildAuth(firebaseApp);
