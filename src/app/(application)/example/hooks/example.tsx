@@ -5,27 +5,27 @@ import { type ReactNode, createContext, use, useState } from "react";
 
 interface ExampleForm {
   current: {
-    definition: string;
+    description: string;
     partOfSpeech: string;
     word: string;
   };
-  definition: string;
+  description: string;
   partOfSpeech: string;
   word: string;
-  setDefinition: (definition: string) => void;
+  setDescription: (description: string) => void;
   setPartOfSpeech: (partOfSpeech: string) => void;
   setWord: (word: string) => void;
 }
 
 const FormContext = createContext<ExampleForm>({
   current: {
-    definition: "",
+    description: "",
     partOfSpeech: "",
     word: "",
   },
-  definition: "",
+  description: "",
   partOfSpeech: "",
-  setDefinition: () => {
+  setDescription: () => {
     // Do nothing.
   },
   setPartOfSpeech: () => {
@@ -47,11 +47,11 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const parameters = useParams();
   const searchParameters = useSearchParams();
   const current = {
-    definition: searchParameters.get("definition") ?? "",
+    description: searchParameters.get("description") ?? "",
     partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
     word: decodeURIComponent(parameters.word ?? ""),
   };
-  const [definition, setDefinition] = useState(current.definition);
+  const [description, setDescription] = useState(current.description);
   const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);
   const [word, setWord] = useState(current.word);
 
@@ -59,9 +59,9 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
     <FormContext.Provider
       value={{
         current,
-        definition,
+        description,
         partOfSpeech,
-        setDefinition,
+        setDescription,
         setPartOfSpeech,
         setWord,
         word,
