@@ -59,7 +59,7 @@ const firebaseKeyPath = await serviceAccountInitializer.initialize(
 const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
-  configuration.firebase.storageBucket,
+  configuration.firebase.app.storageBucket,
   firebaseKeyPath
 ).initialize();
 
