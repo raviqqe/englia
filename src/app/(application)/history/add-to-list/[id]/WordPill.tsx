@@ -3,7 +3,7 @@
 import { memo } from "react";
 import { useAsyncRetry } from "react-use";
 import { AddIcon, WordPillButton } from "@/app/components.js";
-import { wordListRepository } from "@/main/client.js";
+import { wordListRepository, wordListWordCreator } from "@/main/client.js";
 
 interface Props {
   word: string;
@@ -20,7 +20,7 @@ export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
       disabled={added ?? true}
       icon={<AddIcon />}
       onClick={async () => {
-        await wordListRepository.createWord(listId, word);
+        await wordListWordCreator.create(listId, word);
         retry();
       }}
       word={word}
