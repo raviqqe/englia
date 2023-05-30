@@ -14,6 +14,7 @@ import {
 } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utility.js";
 import { dictionaryService } from "@/main/edge.js";
+import { GoogleAd } from "@/app/components/client.js";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -41,6 +42,7 @@ export default async ({
         <SimilarWordList word={word} />
         {/* @ts-expect-error server component */}
         {definition && <ReferenceList word={word} />}
+        <GoogleAd />
         <Footer className={styles.footer}>
           <WiktionaryNotice />
         </Footer>
