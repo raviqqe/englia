@@ -21,7 +21,7 @@ export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
 
 export default ({ params: { word }, searchParams }: Props): JSX.Element => (
   <ExampleList
-    definition={searchParams?.description}
+    description={searchParams?.description}
     partOfSpeech={searchParams?.partOfSpeech}
     word={normalizeText(decodeWordSlug(word))}
   />
