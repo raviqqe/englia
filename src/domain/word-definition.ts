@@ -26,6 +26,16 @@ export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
       uncommonAttributeSuffixes.some((suffix) => name.endsWith(suffix))
   );
 
+export const getCanonicalForm = (definition: WordDefinition): string => {
+  const word = definition.etymologies[0]?.word;
+
+  if (!word) {
+    throw new Error("Canonical form not defined");
+  }
+
+  return word;
+};
+
 export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
   uniq(
     (filterCommonDefinitions(definition)?.etymologies ?? []).flatMap(
