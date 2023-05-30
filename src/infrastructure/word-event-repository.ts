@@ -1,4 +1,4 @@
 export interface WordEventRepository {
-  list(): AsyncIterable<string[]>;
+  list(limit: number): Promise<string[]>;
   create(word: string): Promise<void>;
 }
