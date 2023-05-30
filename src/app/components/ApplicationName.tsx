@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { Noto_Serif } from "next/font/google";
 import configuration from "@/configuration.json";
 
-const font = Noto_Serif({ weight: "400" });
+const font = Noto_Serif({ subsets: ["latin"], weight: "400" });
 
 interface Props {
   className?: string;
