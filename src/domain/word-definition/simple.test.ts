@@ -27,7 +27,7 @@ it("coverts a definition to a simple one", () => {
       ],
     })
   ).toEqual({
-    definition: "it is that.",
+    description: "it is that.",
     partOfSpeech: "noun",
   });
 });
@@ -66,7 +66,7 @@ it("coverts a definition with an empty definition with sub-definitions", () => {
       ],
     })
   ).toEqual({
-    definition: "it is that.",
+    description: "it is that.",
     partOfSpeech: "noun",
   });
 });
@@ -97,7 +97,7 @@ it("coverts a definition with a formatted description", () => {
       ],
     })
   ).toEqual({
-    definition: "foo.",
+    description: "foo.",
     partOfSpeech: "noun",
   });
 });
