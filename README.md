@@ -22,10 +22,10 @@ English dictionary for English learners.
 
 ### Performance
 
-- [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.org%2Fabout)
-- [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.org%2F)
+- [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2Fabout)
+- [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2F)
 - Searching "apple"
-  - [Englia](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.org%2Fdefinition%2Fapple)
+  - [Englia](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2Fdefinition%2Fapple)
   - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
   - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
   - [Vocabulary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fapple)
@@ -37,7 +37,7 @@ English dictionary for English learners.
 
 ## Channels
 
-- [Google Search](https://search.google.com/search-console?resource_id=https://englia.org/)
+- [Google Search](https://search.google.com/search-console?resource_id=https://englia.app/)
 - [AlternativesTo](https://alternativeto.net/software/infinidict/about/)
 - [Product Hunt](https://www.producthunt.com/posts/infinidict)
 
