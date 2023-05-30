@@ -4,7 +4,6 @@ import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain.js";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
@@ -123,7 +122,7 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
         )
       )
     ),
-    new FirestoreCache<{ definition: WordDefinition | null }>(
+    new FirestoreCache(
       firebaseApp,
       "words",
       configuration.wordDefinitions.version
@@ -138,14 +137,12 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
 
 export const wordDefinitionFinder = new WordDefinitionFinder(
   dictionaryService,
-  new FirestoreWordEventRepository(firebaseApp, "events/definitions")
+  new FirestoreWordEventRepository(firebaseApp, "definitionEvents")
 );
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
-  new FirestoreJsonCache<string[]>(
-    new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
-  ),
+  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
   errorReporter
 );
 
