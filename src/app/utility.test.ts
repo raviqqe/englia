@@ -27,7 +27,7 @@ describe(sanitizeInput.name, () => {
 
 describe(decodeWordSlug.name, () => {
   it("decodes a word slug", () => {
-    expect(decodeWordSlug("foo%3D", "bar")).toBe("foo=");
+    expect(decodeWordSlug("foo%3D")).toBe("foo=");
   });
 
   it("decodes é", () => {
