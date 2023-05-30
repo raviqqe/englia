@@ -87,9 +87,12 @@ export class FirestoreWordListRepository implements WordListRepository {
 
   public async update(
     id: string,
-    update: Partial<WordListUpdate>
+    { time, ...update }: Partial<WordListUpdate>
   ): Promise<void> {
-    await updateDoc(doc(this.collection(), id), update);
+    await updateDoc(doc(this.collection(), id), {
+      ...update,
+      ...(time ? { time: Timestamp.fromDate(time) } : {}),
+    });
   }
 
   public async delete(id: string): Promise<void> {
@@ -127,18 +130,6 @@ export class FirestoreWordListRepository implements WordListRepository {
     return !(
       await getDocs(query(this.wordCollection(id), where("word", "==", word)))
     ).empty;
-  }
-
-  public async migrate(): Promise<void> {
-    for (const snapshot of (await getDocs(query(this.collection()))).docs) {
-      const data = snapshot.data();
-
-      if (!data.time) {
-        await updateDoc(doc(this.collection(), snapshot.id), {
-          time: new Date(),
-        });
-      }
-    }
   }
 
   private convertSnapshot(

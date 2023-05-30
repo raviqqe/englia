@@ -27,6 +27,8 @@ export const generateMetadata = async ({
   };
 };
 
+export const dynamic = "force-static";
+
 // To enable SSG, we do not use the `edge` runtime.
 export const runtime = "nodejs";
 
