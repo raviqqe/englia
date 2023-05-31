@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import configuration from "./src/configuration.json";
+import configuration from "./src/configuration.json" assert { type: "json" };
 
 export default defineConfig({
   testDir: "./test/e2e",
