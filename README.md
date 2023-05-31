@@ -45,6 +45,10 @@ English dictionary for English learners.
 
 1. Go to [PWABuilder][pwa-builder].
 1. Set a URL.
+1. Download a package for a specific platform.
+
+### Android
+
 1. Set package ID.
 1. Set a version.
 1. Set a version code.
