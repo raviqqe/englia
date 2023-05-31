@@ -1,6 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
+
 <svg
+<<<<<<< Updated upstream
   width="21.916668mm"
   height="26.452124mm"
   viewBox="0 0 21.916668 26.452124"
@@ -80,6 +82,63 @@
           id="path8338"
         />
       </g>
+=======
+   width="179.625mm"
+   height="202.40607mm"
+   viewBox="0 0 179.625 202.40607"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="drawing-1.svg"
+   inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.60297746"
+     inkscape:cx="171.64821"
+     inkscape:cy="388.07421"
+     inkscape:window-width="1470"
+     inkscape:window-height="920"
+     inkscape:window-x="0"
+     inkscape:window-y="36"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid132"
+       originx="-21.166671"
+       originy="-9.5998522" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-21.166667,-9.5998525)">
+    <g
+       id="g4226"
+       transform="matrix(1,0.18717761,0,1,0,-20.772814)">
+      <path
+         id="rect236"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-linejoin:bevel;stroke-miterlimit:0;stroke-dasharray:none"
+         d="M 21.166667,52.916667 V 201.08333 H 169.33333 V 52.916667 Z M 54.654545,155.27424 a 12.321259,12.32126 0 0 1 12.321212,12.32121 12.321259,12.32126 0 0 1 -12.321212,12.32122 12.321259,12.32126 0 0 1 -12.321212,-12.32122 12.321259,12.32126 0 0 1 12.321212,-12.32121 z m 81.190905,0 a 12.321259,12.32126 0 0 1 12.32122,12.32121 12.321259,12.32126 0 0 1 -12.32122,12.32122 12.321259,12.32126 0 0 1 -12.32121,-12.32122 12.321259,12.32126 0 0 1 12.32121,-12.32121 z" />
+      <path
+         style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:10;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:100000;stroke-dasharray:none;stroke-opacity:1"
+         d="M 47.624999,26.458333 H 195.79166 V 174.625 v 0 0"
+         id="path4060" />
+>>>>>>> Stashed changes
     </g>
   </g>
 </svg>
