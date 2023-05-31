@@ -5,8 +5,8 @@ test("searches examples", async ({ baseURL, page }) => {
 
   await page.getByPlaceholder(/type in.*/i).type("apple");
 
-  await expect(page.locator("#partOfSpeech")).toHaveValue("noun");
-  await expect(page.locator("#description")).toHaveValue(/fruit/);
+  await expect(page.getByLabel(/part of speech/i)).toHaveValue("noun");
+  await expect(page.getByLabel(/description/i)).toHaveValue(/fruit/);
 
   await page.getByText("View", { exact: true }).click();
 
