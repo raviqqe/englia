@@ -27,5 +27,5 @@ test("searches a word", async ({ page }) => {
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
-  await expect(page).toHaveURL("/about?word=apple");
+  await expect(page).toHaveURL(/\/about\?word=apple/);
 });
