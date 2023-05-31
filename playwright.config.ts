@@ -21,10 +21,9 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
     },
   ],
-  // TODO Run local tests.
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://127.0.0.1:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  webServer: {
+    command: "npm run start",
+    url: "http://localhost:3000",
+    reuseExistingServer: !process.env.CI,
+  },
 });
