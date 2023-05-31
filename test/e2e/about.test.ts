@@ -13,8 +13,8 @@ test("has a title", async ({ page }) => {
 
 test("gets a started link", async ({ page }) => {
   await page.goto(url);
-
   await sleep(interactionDelay);
+
   await page.getByText("Get Started", { exact: true }).click();
 
   await expect(page).toHaveURL(/definition/);
@@ -22,8 +22,8 @@ test("gets a started link", async ({ page }) => {
 
 test("searches a word", async ({ page }) => {
   await page.goto(url);
-
   await sleep(interactionDelay);
+
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
@@ -32,8 +32,8 @@ test("searches a word", async ({ page }) => {
 
 test("views a searched word in an app", async ({ page }) => {
   await page.goto(url);
-
   await sleep(interactionDelay);
+
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
