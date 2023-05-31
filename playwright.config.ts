@@ -6,6 +6,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "html",
+  use: {
+    baseURL: `https://${configuration.domain}`,
+  },
   projects: [
     {
       name: "chrome",
@@ -22,7 +25,4 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
     },
   ],
-  use: {
-    baseURL: `https://${configuration.domain}`,
-  },
 });

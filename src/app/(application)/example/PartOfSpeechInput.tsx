@@ -11,20 +11,24 @@ const listPartsOfSpeech = cache((word: string) =>
 
 const Options = ({
   word,
-  onLoad,
 }: {
   word: string;
   onLoad?: (part: string) => void;
 }): JSX.Element | null => {
   const parts = use(listPartsOfSpeech(word));
+  const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   useEffect(() => {
+    if (parts.includes(partOfSpeech)) {
+      return;
+    }
+
     const [part] = parts;
 
     if (part) {
-      onLoad?.(part);
+      setPartOfSpeech(part);
     }
-  }, [parts, onLoad]);
+  }, [parts, partOfSpeech, setPartOfSpeech]);
 
   return word ? (
     <>
@@ -52,10 +56,7 @@ export const PartOfSpeechInput = (props: Props): JSX.Element => {
       value={partOfSpeech}
     >
       <Suspense>
-        <Options
-          onLoad={current.partOfSpeech ? undefined : setPartOfSpeech}
-          word={word}
-        />
+        <Options word={word} />
       </Suspense>
     </Select>
   );
