@@ -16,12 +16,12 @@ const Options = ({
   onLoad?: (part: string) => void;
 }): JSX.Element | null => {
   const parts = use(listPartsOfSpeech(word));
-  const { current, setPartOfSpeech } = useExampleForm();
+  const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   useEffect(() => {
     const [part] = parts;
 
-    if (part && !parts.includes(current.partOfSpeech)) {
+    if (part && !parts.includes(partOfSpeech)) {
       setPartOfSpeech(part);
     }
   }, [parts]);

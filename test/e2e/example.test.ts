@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("searches examples", async ({ baseURL, page }) => {
+test("searches examples", async ({ baseURL = "", page }) => {
   await page.goto(`${baseURL}/example`);
 
   await page.getByPlaceholder(/type in.*/i).type("apple");
