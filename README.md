@@ -49,7 +49,10 @@ English dictionary for English learners.
 
 ### Windows
 
-1. Set a
+1. Set a package ID.
+1. Set a publisher display name.
+1. Set a publisher ID.
+   - These information is available in a "Package Identity" page found at "Home -> Apps and games -> InfiniDict" in Microsoft Partner Center.
 1. Click a "Download Package" button.
 
 ### Android
