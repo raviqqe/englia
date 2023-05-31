@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import configuration from "../../src/configuration.json" assert { type: "json" };
 import { sleep } from "@raviqqe/hidash/promise";
 
-const clickDelay = 1000;
+const interactionDelay = 1000;
 const url = `https://${configuration.domain}/about`;
 
 test("has a title", async ({ page }) => {
@@ -14,8 +14,18 @@ test("has a title", async ({ page }) => {
 test("gets a started link", async ({ page }) => {
   await page.goto(url);
 
-  await sleep(clickDelay);
+  await sleep(interactionDelay);
   await page.getByText("Get Started", { exact: true }).click();
 
   await expect(page).toHaveURL(/definition/);
+});
+
+test("views a definition page of a searched word", async ({ page }) => {
+  await page.goto(url);
+
+  await sleep(interactionDelay);
+  await page.getByRole("textbox").type("apple");
+  await page.getByText("Search", { exact: true }).click();
+
+  await expect(page).toHaveURL("/definition/apple");
 });
