@@ -98,7 +98,7 @@
     "@vitest/coverage-c8": "^0.31.1",
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
-    "critters": "^0.0.16",
+    "critters": "^0.0.18",
     "encoding": "^0.1.13",
     "eslint": "^8.41.0",
     "eslint-config-next": "^13.4.4",
