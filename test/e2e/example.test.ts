@@ -22,13 +22,22 @@ test("searches examples with non-default word and refresh a page", async ({
   await page.getByPlaceholder(/type in.*/i).type("go");
 
   await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
-  await expect(page.getByLabel(/^definition$/i)).toHaveValue("To move.");
+  await expect(page.getByLabel("Definition", { exact: true })).toHaveValue(
+    "To move."
+  );
 
   await page.getByLabel(/part of speech/i).selectOption("noun");
 
-  await expect(page.getByLabel(/^definition$/i)).toHaveValue(
+  await expect(page.getByLabel("Definition", { exact: true })).toHaveValue(
     "The act of going."
   );
 
   await page.getByText("View", { exact: true }).click();
+  await page.reload();
+
+  await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
+  await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
+  await expect(page.getByLabel("Definition", { exact: true })).toHaveValue(
+    "To move."
+  );
 });
