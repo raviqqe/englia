@@ -2,93 +2,12 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-<<<<<<< Updated upstream
-  width="21.916668mm"
-  height="26.452124mm"
-  viewBox="0 0 21.916668 26.452124"
-  version="1.1"
-  id="svg5"
-  inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
-  sodipodi:docname="drawing.svg"
-  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-  xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
->
-  <sodipodi:namedview
-    id="namedview7"
-    pagecolor="#505050"
-    bordercolor="#eeeeee"
-    borderopacity="1"
-    inkscape:showpageshadow="0"
-    inkscape:pageopacity="0"
-    inkscape:pagecheckerboard="0"
-    inkscape:deskcolor="#505050"
-    inkscape:document-units="mm"
-    showgrid="true"
-    inkscape:zoom="4.1194013"
-    inkscape:cx="41.268133"
-    inkscape:cy="37.50545"
-    inkscape:window-width="1470"
-    inkscape:window-height="891"
-    inkscape:window-x="0"
-    inkscape:window-y="37"
-    inkscape:window-maximized="0"
-    inkscape:current-layer="g10547"
-  >
-    <inkscape:grid
-      type="xygrid"
-      id="grid132"
-      originx="-42.906259"
-      originy="-57.099179"
-    />
-  </sodipodi:namedview>
-  <defs id="defs2" />
-  <g
-    inkscape:label="Layer 1"
-    inkscape:groupmode="layer"
-    id="layer1"
-    transform="translate(-42.906249,-57.099179)"
-  >
-    <g id="g10547" transform="matrix(1,-0.12211517,0,1,0,6.592947)">
-      <g id="g14193" transform="matrix(1,-0.12072245,0,1,0,6.5026642)">
-        <rect
-          style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
-          id="rect236"
-          width="17.197916"
-          height="5.2916665"
-          x="47.625"
-          y="63.5"
-        />
-        <rect
-          style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:5;stroke-dasharray:none;stroke-opacity:1"
-          id="rect236-3"
-          width="17.197916"
-          height="5.2916617"
-          x="47.625"
-          y="76.729172"
-        />
-        <rect
-          style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:5;stroke-dasharray:none;stroke-opacity:1"
-          id="rect236-3-8"
-          width="10.583333"
-          height="5.2916641"
-          x="47.625"
-          y="70.114586"
-        />
-        <path
-          style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:1.5;stroke-dasharray:none;stroke-opacity:1"
-          d="M 43.656249,78.052082 V 59.531249 h 17.197917 v 0 0 0 0"
-          id="path8338"
-        />
-      </g>
-=======
-   width="179.625mm"
-   height="202.40607mm"
-   viewBox="0 0 179.625 202.40607"
+   width="192.70833mm"
+   height="205.94432mm"
+   viewBox="0 0 192.70833 205.94432"
    version="1.1"
    id="svg5"
-   sodipodi:docname="drawing-1.svg"
+   sodipodi:docname="monochrome-icon.svg"
    inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -105,20 +24,20 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="0.60297746"
-     inkscape:cx="171.64821"
-     inkscape:cy="388.07421"
+     inkscape:zoom="0.39101086"
+     inkscape:cx="680.28801"
+     inkscape:cy="437.32801"
      inkscape:window-width="1470"
-     inkscape:window-height="920"
+     inkscape:window-height="806"
      inkscape:window-x="0"
-     inkscape:window-y="36"
+     inkscape:window-y="37"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer1">
     <inkscape:grid
        type="xygrid"
        id="grid132"
-       originx="-21.166671"
-       originy="-9.5998522" />
+       originx="11.687512"
+       originy="18.305497" />
   </sodipodi:namedview>
   <defs
      id="defs2" />
@@ -126,19 +45,18 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(-21.166667,-9.5998525)">
+     transform="translate(11.687515,18.305494)">
     <g
-       id="g4226"
-       transform="matrix(1,0.18717761,0,1,0,-20.772814)">
+       id="g10126"
+       transform="matrix(1,0.11910896,0,1,-27.562518,-38.27501)">
       <path
          id="rect236"
          style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-linejoin:bevel;stroke-miterlimit:0;stroke-dasharray:none"
-         d="M 21.166667,52.916667 V 201.08333 H 169.33333 V 52.916667 Z M 54.654545,155.27424 a 12.321259,12.32126 0 0 1 12.321212,12.32121 12.321259,12.32126 0 0 1 -12.321212,12.32122 12.321259,12.32126 0 0 1 -12.321212,-12.32122 12.321259,12.32126 0 0 1 12.321212,-12.32121 z m 81.190905,0 a 12.321259,12.32126 0 0 1 12.32122,12.32121 12.321259,12.32126 0 0 1 -12.32122,12.32122 12.321259,12.32126 0 0 1 -12.32121,-12.32122 12.321259,12.32126 0 0 1 12.32121,-12.32121 z" />
+         d="M 15.875003,58.208334 V 206.375 H 164.04167 V 58.208334 Z M 49.362881,160.56591 a 12.321259,12.32126 0 0 1 12.321212,12.32121 12.321259,12.32126 0 0 1 -12.321212,12.32122 12.321259,12.32126 0 0 1 -12.321212,-12.32122 12.321259,12.32126 0 0 1 12.321212,-12.32121 z m 81.190909,0 a 12.321259,12.32126 0 0 1 12.32122,12.32121 12.321259,12.32126 0 0 1 -12.32122,12.32122 12.321259,12.32126 0 0 1 -12.32121,-12.32122 12.321259,12.32126 0 0 1 12.32121,-12.32121 z" />
       <path
-         style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:10;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:100000;stroke-dasharray:none;stroke-opacity:1"
-         d="M 47.624999,26.458333 H 195.79166 V 174.625 v 0 0"
+         style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:100000;stroke-dasharray:none;stroke-opacity:1"
+         d="M 52.916664,21.166667 H 201.08333 v 148.166673 0 0"
          id="path4060" />
->>>>>>> Stashed changes
     </g>
   </g>
 </svg>
