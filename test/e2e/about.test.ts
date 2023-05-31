@@ -1,8 +1,6 @@
 import { test, expect } from "@playwright/test";
 import configuration from "../../src/configuration.json" assert { type: "json" };
-import { sleep } from "@raviqqe/hidash/promise";
-
-const interactionDelay = 1000;
+import { waitForInteraction } from "./utility.js";
 
 test("has a title", async ({ baseURL, page }) => {
   await page.goto(`${baseURL}/about`);
@@ -12,7 +10,7 @@ test("has a title", async ({ baseURL, page }) => {
 
 test("gets a started link", async ({ baseURL, page }) => {
   await page.goto(`${baseURL}/about`);
-  await sleep(interactionDelay);
+  await waitForInteraction();
 
   await page.getByText("Get Started", { exact: true }).click();
 
@@ -21,7 +19,7 @@ test("gets a started link", async ({ baseURL, page }) => {
 
 test("searches a word", async ({ baseURL, page }) => {
   await page.goto(`${baseURL}/about`);
-  await sleep(interactionDelay);
+  await waitForInteraction();
 
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
@@ -31,7 +29,7 @@ test("searches a word", async ({ baseURL, page }) => {
 
 test("views a searched word in an app", async ({ baseURL, page }) => {
   await page.goto(`${baseURL}/about`);
-  await sleep(interactionDelay);
+  await waitForInteraction();
 
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
