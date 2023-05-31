@@ -1,5 +1,5 @@
 import { sleep } from "@raviqqe/hidash/promise";
 
-const interactionDelay = 1000;
+const interactionDelay = 2000;
 
 export const waitForInteraction = (): Promise<void> => sleep(interactionDelay);

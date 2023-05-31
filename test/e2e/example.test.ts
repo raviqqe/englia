@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { waitForInteraction } from "./utility.js";
 
 test("searches examples", async ({ baseURL, page }) => {
   await page.goto(`${baseURL}/example`);
+  await waitForInteraction();
 
   await page.getByPlaceholder(/type in.*/i).type("apple");
 
