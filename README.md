@@ -78,6 +78,7 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
    - `appleid.apple.com`
    - `login.live.com`
    - `login.microsoftonline.com`
+1. Click a "Download Package" button.
 
 #### XCode
 
