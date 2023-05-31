@@ -19,9 +19,13 @@ const Options = ({
   const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   useEffect(() => {
+    if (parts.includes(partOfSpeech)) {
+      return;
+    }
+
     const [part] = parts;
 
-    if (part && !parts.includes(partOfSpeech)) {
+    if (part) {
       setPartOfSpeech(part);
     }
   }, [parts, partOfSpeech]);
