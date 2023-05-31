@@ -55,7 +55,7 @@
     "domutils": "^3.1.0",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^9.22.1",
-    "firebase-admin": "^11.8.0",
+    "firebase-admin": "^11.9.0",
     "fuse.js": "^6.6.2",
     "googleapis": "^118.0.0",
     "htmlparser2": "^9.0.0",
@@ -95,10 +95,10 @@
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
     "@vitejs/plugin-react": "^4.0.0",
-    "@vitest/coverage-c8": "^0.31.1",
+    "@vitest/coverage-c8": "^0.31.2",
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
-    "critters": "^0.0.16",
+    "critters": "^0.0.18",
     "encoding": "^0.1.13",
     "eslint": "^8.41.0",
     "eslint-config-next": "^13.4.4",
@@ -113,6 +113,6 @@
     "tsx": "^3.12.7",
     "typescript": "^5.0.4",
     "vite-tsconfig-paths": "^4.2.0",
-    "vitest": "^0.31.1"
+    "vitest": "^0.31.2"
   }
 }
