@@ -47,9 +47,14 @@ English dictionary for English learners.
 1. Set a URL.
 1. Download a package for a specific platform.
 
+### Windows
+
+1. Set a
+1. Click a "Download Package" button.
+
 ### Android
 
-1. Set package ID.
+1. Set package ID to `org.code2d.dictionary`.
 1. Set a version.
 1. Set a version code.
 1. Enable Google Play billing.
