@@ -35,9 +35,9 @@ test("searches examples with non-default word and refresh a page", async ({
   await page.getByText("View", { exact: true }).click();
   await page.reload();
 
-  await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
-  await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
+  await expect(page.getByLabel(/word/i)).toHaveValue("go");
+  await expect(page.getByLabel(/part of speech/i)).toHaveValue("noun");
   await expect(page.getByLabel("Definition", { exact: true })).toHaveValue(
-    "To move."
+    "The act of going."
   );
 });
