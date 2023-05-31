@@ -39,7 +39,7 @@ export const SearchBar = ({
       router.push(word.trim() ? createLink(word) : basePath);
     },
     configuration.inputPrefetchDelay,
-    [word]
+    [basePath, word]
   );
 
   return (
