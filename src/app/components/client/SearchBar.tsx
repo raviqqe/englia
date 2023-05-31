@@ -1,9 +1,10 @@
 "use client";
 
+import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { useParams, useRouter } from "next/navigation.js";
 import { useCallback, useId, useState } from "react";
-import { useDebounce, usePrevious } from "react-use";
+import { usePrevious } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { sanitizeInput } from "@/app/utility.js";
