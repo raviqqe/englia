@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import configuration from "./src/configuration.json" assert { type: "json" };
 
 export default defineConfig({
   testDir: "./test/e2e",
@@ -21,10 +22,7 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
     },
   ],
-  // TODO Run local tests.
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://127.0.0.1:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  use: {
+    baseURL: `https://${configuration.domain}`,
+  },
 });
