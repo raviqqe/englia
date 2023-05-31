@@ -10,8 +10,6 @@ export interface WordDefinition {
 
 const uncommonAttributePrefixes = [
   "archaic",
-  "history",
-  "historical",
   "obsolete",
   "slang",
   "rare",
