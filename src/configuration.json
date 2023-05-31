@@ -5,7 +5,7 @@
   "description": "Search, learn, and memorize English words with AI! The AI-powered English dictionary with examples, search history, word lists, flashcards, etc.",
   "author": "Yota Toyama",
   "email": "raviqqe@gmail.com",
-  "domain": "dictionary.code2d.org",
+  "domain": "englia.app",
   "inputPrefetchDelay": 100,
   "wordsOfTheDay": {
     "age": 86400

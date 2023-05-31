@@ -1,4 +1,4 @@
-import { type WordDefinition } from "@/domain.js";
+import { getCanonicalForm, type WordDefinition } from "@/domain.js";
 import {
   type DictionaryService,
   type WordEventRepository,
@@ -14,7 +14,7 @@ export class WordDefinitionFinder {
     const definition = await this.dictionaryService.search(word);
 
     if (definition) {
-      await this.wordEventRepository?.create(word);
+      await this.wordEventRepository?.create(getCanonicalForm(definition));
     }
 
     return definition;
