@@ -53,7 +53,11 @@ export const PartOfSpeechInput = (props: Props): JSX.Element => {
     >
       <Suspense>
         <Options
-          onLoad={current.partOfSpeech ? undefined : setPartOfSpeech}
+          onLoad={(part) => {
+            if (current.partOfSpeech !== part) {
+              setPartOfSpeech(part);
+            }
+          }}
           word={word}
         />
       </Suspense>
