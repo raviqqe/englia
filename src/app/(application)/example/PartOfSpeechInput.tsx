@@ -28,7 +28,7 @@ const Options = ({
     if (part) {
       setPartOfSpeech(part);
     }
-  }, [parts, partOfSpeech]);
+  }, [parts, partOfSpeech, setPartOfSpeech]);
 
   return word ? (
     <>
