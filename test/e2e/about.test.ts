@@ -20,12 +20,12 @@ test("gets a started link", async ({ page }) => {
   await expect(page).toHaveURL(/definition/);
 });
 
-test("views a definition page of a searched word", async ({ page }) => {
+test("searches a word", async ({ page }) => {
   await page.goto(url);
 
   await sleep(interactionDelay);
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
-  await expect(page).toHaveURL("/definition/apple");
+  await expect(page).toHaveURL("/about?word=apple");
 });
