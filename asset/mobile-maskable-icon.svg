@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 <svg
-  width="158.75mm"
-  height="158.75mm"
-  viewBox="0 0 158.75 158.75"
+  width="317.5mm"
+  height="317.5mm"
+  viewBox="0 0 317.50001 317.50001"
   version="1.1"
   id="svg5"
   sodipodi:docname="mobile-maskable-icon.svg"
@@ -20,14 +20,13 @@
     borderopacity="1"
     inkscape:showpageshadow="0"
     inkscape:pageopacity="0"
-    inkscape:pagecheckerboard="true"
+    inkscape:pagecheckerboard="0"
     inkscape:deskcolor="#505050"
     inkscape:document-units="mm"
     showgrid="true"
-    showguides="true"
-    inkscape:zoom="0.64558079"
-    inkscape:cx="-58.861727"
-    inkscape:cy="339.22942"
+    inkscape:zoom="0.39101086"
+    inkscape:cx="604.84254"
+    inkscape:cy="567.75917"
     inkscape:window-width="1470"
     inkscape:window-height="806"
     inkscape:window-x="0"
@@ -37,79 +36,37 @@
   >
     <inkscape:grid
       type="xygrid"
-      id="grid9"
-      originx="10.583339"
-      originy="-23.812495"
+      id="grid132"
+      originx="95.250008"
+      originy="52.916688"
     />
   </sodipodi:namedview>
-  <defs id="defs2">
-    <filter
-      style="color-interpolation-filters:sRGB"
-      inkscape:label="Drop Shadow"
-      id="filter39637"
-      x="-0.29798268"
-      y="-0.13243675"
-      width="1.6432095"
-      height="1.2858717"
-    >
-      <feFlood
-        flood-opacity="0.498039"
-        flood-color="rgb(78,78,78)"
-        result="flood"
-        id="feFlood39627"
-      />
-      <feComposite
-        in="flood"
-        in2="SourceGraphic"
-        operator="in"
-        result="composite1"
-        id="feComposite39629"
-      />
-      <feGaussianBlur
-        in="composite1"
-        stdDeviation="2.5"
-        result="blur"
-        id="feGaussianBlur39631"
-      />
-      <feOffset dx="2" dy="2" result="offset" id="feOffset39633" />
-      <feComposite
-        in="SourceGraphic"
-        in2="offset"
-        operator="over"
-        result="composite2"
-        id="feComposite39635"
-      />
-    </filter>
-  </defs>
+  <defs id="defs2" />
   <g
     inkscape:label="Layer 1"
     inkscape:groupmode="layer"
     id="layer1"
-    transform="translate(10.583339,-23.812494)"
+    transform="translate(95.250008,52.916683)"
   >
     <rect
-      style="fill:#5f9ea0;fill-opacity:1;stroke-width:20"
-      id="rect350"
-      width="158.75"
-      height="158.75"
-      x="-10.583339"
-      y="23.812494"
+      style="fill:#4c7e80;fill-rule:evenodd;stroke-width:14.0625;stroke-miterlimit:100000"
+      id="rect376"
+      width="317.5"
+      height="317.5"
+      x="-95.250008"
+      y="-52.916683"
     />
-    <path
-      style="fill:none;fill-opacity:1;stroke:#424242;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
-      d="M 29.104167,79.374999 V 127 L 108.47917,79.374999 V 127 Z"
-      id="path115"
-    />
-    <path
-      style="fill:none;stroke:#eeeeee;stroke-width:13.2292;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter39637)"
-      d="m 47.625,58.208333 v 95.249997 c 0,0 42.333332,0 42.333332,-42.33333 l 10e-7,-52.916667 z"
-      id="path956"
-      sodipodi:nodetypes="ccscc"
-    />
-    <path
-      style="fill:none;fill-opacity:1;stroke:#424242;stroke-width:7.9375;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
-      d="M 29.104166,79.374998 108.47917,127 v 0 0 0"
-      id="path7026"
-    />
+    <g id="g10126" transform="matrix(1,0.11910896,0,1,-48.729174,-17.108357)">
+      <path
+        id="rect236"
+        style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-linejoin:bevel;stroke-miterlimit:0;stroke-dasharray:none"
+        d="M 15.875003,58.208334 V 206.375 H 164.04167 V 58.208334 Z M 49.362881,160.56591 a 12.321259,12.32126 0 0 1 12.321212,12.32121 12.321259,12.32126 0 0 1 -12.321212,12.32122 12.321259,12.32126 0 0 1 -12.321212,-12.32122 12.321259,12.32126 0 0 1 12.321212,-12.32121 z m 81.190909,0 a 12.321259,12.32126 0 0 1 12.32122,12.32121 12.321259,12.32126 0 0 1 -12.32122,12.32122 12.321259,12.32126 0 0 1 -12.32121,-12.32122 12.321259,12.32126 0 0 1 12.32121,-12.32121 z"
+      />
+      <path
+        style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:100000;stroke-dasharray:none;stroke-opacity:1"
+        d="M 52.916664,21.166667 H 201.08333 v 148.166673 0 0"
+        id="path4060"
+      />
+    </g>
   </g>
 </svg>
