@@ -29,3 +29,17 @@ test("searches a word", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/about\?word=apple/);
 });
+
+test("views a searched word in an app", async ({ page }) => {
+  await page.goto(url);
+
+  await sleep(interactionDelay);
+  await page.getByPlaceholder(/Type/).type("apple");
+  await page.getByText("Search", { exact: true }).click();
+
+  await expect(page).toHaveURL(/\/about\?word=apple/);
+
+  await page.getByText(/^view in .*$/i).click();
+
+  await expect(page).toHaveURL(/\/definition\/apple/);
+});
