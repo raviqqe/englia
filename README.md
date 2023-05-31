@@ -45,7 +45,19 @@ English dictionary for English learners.
 
 1. Go to [PWABuilder][pwa-builder].
 1. Set a URL.
-1. Set package ID.
+1. Download a package for a specific platform.
+
+### Windows
+
+1. Set a package ID.
+1. Set a publisher display name.
+1. Set a publisher ID.
+   - These information is available in a "Package Identity" page found at "Home -> Apps and games -> InfiniDict" in Microsoft Partner Center.
+1. Click a "Download Package" button.
+
+### Android
+
+1. Set package ID to `org.code2d.dictionary`.
 1. Set a version.
 1. Set a version code.
 1. Enable Google Play billing.
@@ -58,33 +70,38 @@ English dictionary for English learners.
 
 Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.com/#/builder/app-store).
 
-- Set "Image URL" to a maskable icon.
-- Set "Permitted URLs" to the ones listed below.
-  - `accounts.google.com`
-  - `accounts.youtube.com`
-  - `appleid.apple.com`
-  - `login.live.com `
-  - `login.microsoftonline.com`
+1. Set a bundle ID to `org.code2d.dictionary`.
+1. Set "Image URL" to a maskable icon.
+1. Set "Permitted URLs" to the ones listed below.
+   - `accounts.google.com`
+   - `accounts.youtube.com`
+   - `appleid.apple.com`
+   - `login.live.com`
+   - `login.microsoftonline.com`
+1. Click a "Download Package" button.
 
 #### XCode
 
-Configure the following options in `Englia.xcodeproj` -> TARGETS -> Englia.
-
-- General
-  - Identity
-    - Category
-    - Display name
-    - Version
-    - Build (optional)
-  - Deployment Info
-    - Status bar style
-  - App Icons and Launch Screen
-    - App Icons Source (Enable "Include all app icon assets.")
-- Signing & Capabilities
-  - Signing
-    - Team
-  - App Sandbox
-    - Remove unnecessary capabilities.
+1. Unzip a downloaded `Englia.zip` file.
+1. Run `pod install` in a `src` directory.
+1. Open a `Englia.xcworkspace` directory.
+1. Configure the following options in `Englia.xcodeproj` -> TARGETS -> Englia.
+   - General
+     - Identity
+       - Category: `Education`
+       - Display name: `Englia`
+       - Version
+       - Build (optional)
+     - Deployment Info
+       - Status bar style: `Default`
+     - App Icons and Launch Screen
+       - App Icons Source
+         - Enable "Include all app icon assets."
+   - Signing & Capabilities
+     - Signing
+       - Team
+     - App Sandbox
+       - Remove unnecessary capabilities.
 
 ## Technical notes
 
