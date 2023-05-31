@@ -4,7 +4,6 @@ import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { useParams, useRouter } from "next/navigation.js";
 import { useCallback, useId, useState } from "react";
-import { usePrevious } from "react-use";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { sanitizeInput } from "@/app/utility.js";
@@ -26,7 +25,6 @@ export const SearchBar = ({
   const router = useRouter();
   const { word: defaultWord = "" } = useParams();
   const [word, setWord] = useState(decodeURIComponent(defaultWord));
-  const previousWord = usePrevious(word);
 
   const createLink = useCallback(
     (word: string): string =>
@@ -38,12 +36,10 @@ export const SearchBar = ({
 
   useDebounce(
     () => {
-      if (word !== previousWord) {
-        router.push(word.trim() ? createLink(word) : basePath);
-      }
+      router.push(word.trim() ? createLink(word) : basePath);
     },
     configuration.inputPrefetchDelay,
-    [word, previousWord]
+    [basePath, word]
   );
 
   return (
