@@ -94,7 +94,8 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
      - Deployment Info
        - Status bar style: `Default`
      - App Icons and Launch Screen
-       - App Icons Source (Enable "Include all app icon assets.")
+       - App Icons Source
+         - Enable "Include all app icon assets."
    - Signing & Capabilities
      - Signing
        - Team
