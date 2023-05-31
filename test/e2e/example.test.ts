@@ -26,5 +26,5 @@ test("searches examples with non-default word and refresh a page", async ({
 
   await page.getByText("View", { exact: true }).click();
 
-  await expect(page).toHaveTitle(/go/);
+  await expect(page).toHaveTitle(/description=To+move./);
 });
