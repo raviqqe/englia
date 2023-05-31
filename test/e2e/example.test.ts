@@ -23,7 +23,12 @@ test("searches examples with non-default word and refresh a page", async ({
 
   await expect(page.getByLabel(/part of speech/i)).toHaveValue("verb");
   await expect(page.getByLabel(/^definition$/i)).toHaveValue("To move.");
+
   await page.getByLabel(/part of speech/i).selectOption("noun");
+
+  await expect(page.getByLabel(/^definition$/i)).toHaveValue(
+    "The act of going."
+  );
 
   await page.getByText("View", { exact: true }).click();
 });
