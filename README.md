@@ -81,7 +81,9 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
 
 #### XCode
 
-1. Open `Englia.xcworkspace` in a downloaded `Englia.zip` file.
+1. Unzip a downloaded `Englia.zip` file.
+1. Run `pod install` in a `src` directory.
+1. Open a `Englia.xcworkspace` directory.
 1. Configure the following options in `Englia.xcodeproj` -> TARGETS -> Englia.
    - General
      - Identity
