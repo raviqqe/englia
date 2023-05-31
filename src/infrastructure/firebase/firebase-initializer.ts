@@ -3,7 +3,6 @@ import {
   type FirebaseOptions,
   initializeApp,
 } from "firebase/app";
-import configuration from "@/configuration.json";
 
 interface FirebaseConfiguration
   extends Required<Pick<FirebaseOptions, "apiKey" | "projectId">> {}
@@ -15,10 +14,9 @@ export class FirebaseInitializer {
     // TODO Enable Firestore persistence when its lite version supports it.
     return initializeApp({
       ...this.configuration,
-      authDomain:
-        typeof window === "object"
-          ? window.location.hostname
-          : configuration.domain,
+      ...(typeof window === "object"
+        ? { authDomain: window.location.hostname }
+        : {}),
     });
   }
 }
