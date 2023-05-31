@@ -16,6 +16,7 @@
     "gptapi",
     "gtag",
     "hidash",
+    "infini",
     "jabberwock",
     "jsons",
     "localforage",
@@ -35,6 +36,7 @@
     "translingual",
     "trpc",
     "xcodeproj",
+    "xcworkspace",
     "yota"
   ]
 }
