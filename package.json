@@ -26,7 +26,7 @@
     "init:cache": "tsx src/scripts/initialize-cache.ts",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
-    "lint:js": "eslint --cache 'src/**/*.ts{,x}'",
+    "lint:js": "eslint --cache '{src,test}/**/*.ts{,x}'",
     "lint:css": "stylelint 'src/**/*.{,s}css'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
     "format": "prettier --write '{asset,src,test}/**/*.{json,html,scss,svg,ts,tsx}'",
