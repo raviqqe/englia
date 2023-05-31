@@ -24,7 +24,7 @@ test("views a definition page of a searched word", async ({ page }) => {
   await page.goto(url);
 
   await sleep(interactionDelay);
-  await page.getByRole("textbox").type("apple");
+  await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
   await expect(page).toHaveURL("/definition/apple");
