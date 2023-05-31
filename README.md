@@ -87,12 +87,12 @@ Follow instructions in [the PWABuilder documentation](https://docs.pwabuilder.co
 1. Configure the following options in `Englia.xcodeproj` -> TARGETS -> Englia.
    - General
      - Identity
-       - Category
-       - Display name
+       - Category: `Education`
+       - Display name: `Englia`
        - Version
        - Build (optional)
      - Deployment Info
-       - Status bar style
+       - Status bar style: `Default`
      - App Icons and Launch Screen
        - App Icons Source (Enable "Include all app icon assets.")
    - Signing & Capabilities
