@@ -77,3 +77,9 @@
     }
   }
 }
+
+.separator {
+  @media (max-width: $tablet-width) {
+    display: none;
+  }
+}

@@ -1,7 +1,12 @@
 import styles from "./HorizontalSeparator.module.scss";
 
-export const HorizontalSeparator = (): JSX.Element => (
-  <hr className={styles.line}>
+interface Props {
+  className?: string;
+}
+
+export const HorizontalSeparator = ({ className }: Props): JSX.Element => (
+  <div className={className}>
+    <hr className={styles.line} />
     <div className={styles.line} />
-  </hr>
+  </div>
 );
