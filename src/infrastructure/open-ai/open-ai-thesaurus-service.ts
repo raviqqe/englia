@@ -29,7 +29,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     return `
 List synonyms of the word, "${word}" with their similarities. 
 
-Follow the following output format:
+# Output format
 
 - JSON Lines
   - Each line has a type of \`{ similarity: number, word: string }\` in TypeScript.
@@ -39,6 +39,22 @@ Follow the following output format:
 - Words must not duplicate among lines.
 - The input word, "${word}" itself must not be included.
 - No prologue text should be included.
-`.trim();
+- If you cannot find any synonyms or think the input is wrong, you must output nothing.
+
+## Example 1
+
+{"similarity":0.93,"word":"great"}
+{"similarity":0.85,"word":"nice"}
+{"similarity":0.71,"word":"happy"}
+
+## Example 2
+
+{"similarity":0.88,"word":"bad"}
+{"similarity":0.82,"word":"terrible"}
+{"similarity":0.75,"word":"awful"}
+
+## Example 3
+
+`.trimStart();
   }
 }
