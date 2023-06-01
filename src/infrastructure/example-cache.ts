@@ -5,8 +5,8 @@ import {
   toStringStream,
 } from "@raviqqe/hidash/stream";
 import { type StreamCache } from "./stream-cache.js";
+import { type ExampleOptions } from "@/application/example-lister.js";
 import { formatJson } from "@/domain/utility/server.js";
-import { ExampleOptions } from "@/application/example-lister.js";
 
 export class ExampleCache {
   constructor(private readonly streamCache: StreamCache) {}

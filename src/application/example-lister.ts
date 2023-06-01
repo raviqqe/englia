@@ -1,7 +1,7 @@
 import { type CanonicalFormFinder } from "./canonical-form-finder.js";
 import {
   type WordEventRepository,
-  ExampleGenerationService,
+  type ExampleGenerationService,
 } from "@/infrastructure.js";
 
 export interface ExampleOptions {

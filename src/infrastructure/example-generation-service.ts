@@ -1,4 +1,4 @@
-import { ExampleOptions } from "@/application/example-lister.js";
+import { type ExampleOptions } from "@/application/example-lister.js";
 
 export interface ExampleGenerationService {
   generate: (word: string, options: ExampleOptions) => AsyncIterable<string>;
