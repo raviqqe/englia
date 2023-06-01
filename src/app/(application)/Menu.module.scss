@@ -58,8 +58,8 @@
     padding: 0.8rem 2.5rem;
     box-sizing: border-box;
 
-    &:nth-child(n + #{$main-item-count + $user-item-count + 1}) {
-      grid-row-start: $main-item-count + $user-item-count + 2;
+    &:nth-child(n + #{$main-item-count + $user-item-count + 2}) {
+      grid-row-start: $main-item-count + $user-item-count + 3;
 
       @media (max-width: $tablet-width) {
         grid-row-start: initial;
