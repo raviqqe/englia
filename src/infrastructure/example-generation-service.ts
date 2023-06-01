@@ -1,11 +1,5 @@
-export interface ExampleGenerationOptions {
-  description?: string;
-  partOfSpeech?: string;
-}
+import { ExampleOptions } from "@/application/example-lister.js";
 
 export interface ExampleGenerationService {
-  generate: (
-    word: string,
-    options: ExampleGenerationOptions
-  ) => AsyncIterable<string>;
+  generate: (word: string, options: ExampleOptions) => AsyncIterable<string>;
 }
