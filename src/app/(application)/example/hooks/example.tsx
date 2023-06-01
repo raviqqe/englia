@@ -2,7 +2,7 @@
 
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
-import { decodeWordSlug } from "@/app/utility.js";
+import { decodeParameters } from "@/app/utility.js";
 
 interface ExampleForm {
   description: string;
@@ -35,7 +35,7 @@ interface Props {
 }
 
 export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
-  const parameters = useParams();
+  const parameters = decodeParameters(useParams());
   const searchParameters = useSearchParams();
   const [description, setDescription] = useState(
     searchParameters.get("description") ?? ""
@@ -43,7 +43,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const [partOfSpeech, setPartOfSpeech] = useState(
     searchParameters.get("partOfSpeech") ?? ""
   );
-  const [word, setWord] = useState(decodeWordSlug(parameters.word ?? ""));
+  const [word, setWord] = useState(parameters.word ?? "");
 
   return (
     <FormContext.Provider

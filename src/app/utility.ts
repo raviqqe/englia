@@ -1,3 +1,4 @@
+import { mapValues } from "lodash-unified";
 import {
   isAndroid,
   isChrome,
@@ -20,6 +21,7 @@ export const createTitle = (title: string): string =>
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");
 
+// TODO Migrate to decodeParameters.
 export const decodeWordSlug = (word: string): string => {
   word = decodeURIComponent(word);
 
@@ -104,3 +106,7 @@ export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
   configuration.http.cacheAge,
   configuration.http.revalidationAge
 );
+
+export const decodeParameters = (
+  parameters: Record<string, string>
+): Record<string, string> => mapValues(parameters, decodeURIComponent);
