@@ -2,13 +2,9 @@
 
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
+import { decodeParameters } from "@/app/utility.js";
 
 interface ExampleForm {
-  current: {
-    description: string;
-    partOfSpeech: string;
-    word: string;
-  };
   description: string;
   partOfSpeech: string;
   word: string;
@@ -18,11 +14,6 @@ interface ExampleForm {
 }
 
 const FormContext = createContext<ExampleForm>({
-  current: {
-    description: "",
-    partOfSpeech: "",
-    word: "",
-  },
   description: "",
   partOfSpeech: "",
   setDescription: () => {
@@ -44,21 +35,19 @@ interface Props {
 }
 
 export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
-  const parameters = useParams();
+  const parameters = decodeParameters(useParams());
   const searchParameters = useSearchParams();
-  const current = {
-    description: searchParameters.get("description") ?? "",
-    partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
-    word: decodeURIComponent(parameters.word ?? ""),
-  };
-  const [description, setDescription] = useState(current.description);
-  const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);
-  const [word, setWord] = useState(current.word);
+  const [description, setDescription] = useState(
+    searchParameters.get("description") ?? ""
+  );
+  const [partOfSpeech, setPartOfSpeech] = useState(
+    searchParameters.get("partOfSpeech") ?? ""
+  );
+  const [word, setWord] = useState(parameters.word ?? "");
 
   return (
     <FormContext.Provider
       value={{
-        current,
         description,
         partOfSpeech,
         setDescription,

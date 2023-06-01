@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, cache, use } from "react";
+import { Suspense, cache, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
 import { clientApiClient } from "@/main/client.js";
@@ -9,41 +9,33 @@ const listDescriptions = cache((word: string, partOfSpeech?: string) =>
   clientApiClient.listDescriptions(word, { partOfSpeech })
 );
 
-const Options = ({
-  word,
-  partOfSpeech,
-}: {
-  word: string;
-  partOfSpeech?: string;
-}): JSX.Element | null =>
-  word && partOfSpeech ? (
-    <>
-      {use(listDescriptions(word, partOfSpeech)).map((description) => (
+const Input = ({ id }: { id: string }): JSX.Element => {
+  const { description, partOfSpeech, word, setDescription } = useExampleForm();
+  const descriptions = use(listDescriptions(word, partOfSpeech));
+
+  useEffect(() => {
+    if (!descriptions.includes(description) && descriptions[0]) {
+      setDescription(descriptions[0]);
+    }
+  }, [descriptions, description, setDescription]);
+
+  return (
+    <Select id={id} onChange={setDescription} value={description}>
+      {descriptions.map((description) => (
         <option key={description} value={description}>
           {description}
         </option>
       ))}
-    </>
-  ) : null;
+    </Select>
+  );
+};
 
 interface Props {
   id: string;
 }
 
-export const DescriptionInput = ({ id }: Props): JSX.Element => {
-  const { current, description, partOfSpeech, word, setDescription } =
-    useExampleForm();
-
-  return (
-    <Select
-      defaultValue={current.description}
-      id={id}
-      onChange={setDescription}
-      value={description}
-    >
-      <Suspense>
-        <Options partOfSpeech={partOfSpeech} word={word} />
-      </Suspense>
-    </Select>
-  );
-};
+export const DescriptionInput = ({ id }: Props): JSX.Element => (
+  <Suspense fallback={<Select disabled id={id} />}>
+    <Input id={id} />
+  </Suspense>
+);

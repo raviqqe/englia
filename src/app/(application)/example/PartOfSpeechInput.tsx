@@ -9,55 +9,33 @@ const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
 );
 
-const Options = ({
-  word,
-}: {
-  word: string;
-  onLoad?: (part: string) => void;
-}): JSX.Element | null => {
-  const parts = use(listPartsOfSpeech(word));
-  const { partOfSpeech, setPartOfSpeech } = useExampleForm();
+const Input = ({ id }: { id: string }): JSX.Element | null => {
+  const { partOfSpeech, setPartOfSpeech, word } = useExampleForm();
+  const partsOfSpeech = use(listPartsOfSpeech(word));
 
   useEffect(() => {
-    if (parts.includes(partOfSpeech)) {
-      return;
+    if (!partsOfSpeech.includes(partOfSpeech) && partsOfSpeech[0]) {
+      setPartOfSpeech(partsOfSpeech[0]);
     }
+  }, [partsOfSpeech, partOfSpeech, setPartOfSpeech]);
 
-    const [part] = parts;
-
-    if (part) {
-      setPartOfSpeech(part);
-    }
-  }, [parts, partOfSpeech, setPartOfSpeech]);
-
-  return word ? (
-    <>
-      {parts.map((part) => (
+  return (
+    <Select id={id} onChange={setPartOfSpeech} value={partOfSpeech}>
+      {partsOfSpeech.map((part) => (
         <option key={part} value={part}>
           {part}
         </option>
       ))}
-    </>
-  ) : null;
+    </Select>
+  );
 };
 
 interface Props {
   id: string;
 }
 
-export const PartOfSpeechInput = (props: Props): JSX.Element => {
-  const { current, word, partOfSpeech, setPartOfSpeech } = useExampleForm();
-
-  return (
-    <Select
-      {...props}
-      defaultValue={current.partOfSpeech}
-      onChange={setPartOfSpeech}
-      value={partOfSpeech}
-    >
-      <Suspense>
-        <Options word={word} />
-      </Suspense>
-    </Select>
-  );
-};
+export const PartOfSpeechInput = ({ id }: Props): JSX.Element => (
+  <Suspense fallback={<Select disabled id={id} />}>
+    <Input id={id} />
+  </Suspense>
+);
