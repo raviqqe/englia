@@ -1,0 +1,12 @@
+import { getCanonicalForm } from "@/domain.js";
+import { DictionaryService } from "@/infrastructure.js";
+
+export class CanonicalFormFinder {
+  constructor(private readonly dictionaryService: DictionaryService) {}
+
+  public async find(word: string): Promise<string | null> {
+    const definition = await this.dictionaryService.search(word);
+
+    return definition ? getCanonicalForm(definition) : null;
+  }
+}
