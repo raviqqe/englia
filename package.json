@@ -30,7 +30,7 @@
     "lint:css": "stylelint 'src/**/*.{,s}css'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
     "format": "prettier --write '{asset,src,test}/**/*.{json,html,scss,svg,ts,tsx}'",
-    "test": "vitest",
+    "test": "jest",
     "test:e2e": "playwright test",
     "test:parse": "tsx src/scripts/parse.ts",
     "test:examples": "tsx src/scripts/generate-examples.ts",
