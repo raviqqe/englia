@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useLocalStorage } from "react-use";
 import { toast } from "@/app/utility/client.js";
+import configuration from "@/configuration.json";
 
 export const CookieConsent = (): null => {
   const [displayed, setDisplayed] = useLocalStorage(
@@ -12,7 +13,7 @@ export const CookieConsent = (): null => {
 
   useEffect(() => {
     if (!displayed) {
-      toast("This website uses cookies to improve user experience.", {
+      toast(`${configuration.name} uses cookies to improve user experience.`, {
         permanent: true,
       });
       setDisplayed(true);
