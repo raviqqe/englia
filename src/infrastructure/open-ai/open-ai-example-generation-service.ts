@@ -1,8 +1,6 @@
-import {
-  type ExampleGenerationService,
-  type ExampleGenerationOptions,
-} from "../example-generation-service.js";
+import { type ExampleGenerationService } from "../example-generation-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
+import { type ExampleOptions } from "@/application/example-lister.js";
 import { normalizeText } from "@/domain.js";
 
 const limit = 3;
@@ -14,14 +12,14 @@ export class OpenAiExampleGenerationService
 
   public generate(
     word: string,
-    options: ExampleGenerationOptions
+    options: ExampleOptions
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(this.buildPrompt(word, options));
   }
 
   private buildPrompt(
     word: string,
-    { description, partOfSpeech }: ExampleGenerationOptions
+    { description, partOfSpeech }: ExampleOptions
   ): string {
     const withDescription = description
       ? ` based on the word's definition of "${description}"`

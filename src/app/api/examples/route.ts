@@ -20,13 +20,13 @@ export const GET = rpcServer.queryStream(
     word: string;
   }): AsyncIterable<string> {
     // TODO Make this a static import.
-    const { exampleGenerationService } = await import("@/main/server.js");
+    const { exampleLister } = await import("@/main/server.js");
 
     if (!word) {
       throw new Error("Word not defined");
     }
 
-    yield* exampleGenerationService.generate(word, {
+    yield* exampleLister.list(word, {
       description,
       partOfSpeech,
     });

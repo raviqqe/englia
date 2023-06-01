@@ -4,8 +4,8 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream";
-import { type ExampleGenerationOptions } from "./example-generation-service.js";
 import { type StreamCache } from "./stream-cache.js";
+import { type ExampleOptions } from "@/application/example-lister.js";
 import { formatJson } from "@/domain/utility/server.js";
 
 export class ExampleCache {
@@ -13,7 +13,7 @@ export class ExampleCache {
 
   public async *getOrSet(
     word: string,
-    options: ExampleGenerationOptions,
+    options: ExampleOptions,
     getValue: () => AsyncIterable<string>
   ): AsyncIterable<string> {
     yield* toIterable(
@@ -27,7 +27,7 @@ export class ExampleCache {
     );
   }
 
-  private createKey(word: string, options: ExampleGenerationOptions): string {
+  private createKey(word: string, options: ExampleOptions): string {
     return new URLSearchParams(formatJson({ word, ...options })).toString();
   }
 }
