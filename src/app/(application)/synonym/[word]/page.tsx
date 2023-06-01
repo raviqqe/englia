@@ -3,7 +3,8 @@ import styles from "./page.module.scss";
 import { SynonymSet } from "@/app/components/client.js";
 import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
 import { createTitle, decodeWordSlug } from "@/app/utility.js";
-import { wordExistenceChecker } from "@/main/edge.js";
+import { canonicalFormFinder, wordExistenceChecker } from "@/main/edge.js";
+import { redirect } from "next/navigation.js";
 
 export const runtime = "edge";
 
@@ -19,6 +20,11 @@ export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
 
 export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word);
+  const canonicalForm = await canonicalFormFinder.find(word);
+
+  if (word !== canonicalForm) {
+    redirect(`/synonym/${canonicalForm}`);
+  }
 
   return (
     <div className={styles.container}>
