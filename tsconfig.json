@@ -7,6 +7,6 @@
     "plugins": [{ "name": "next" }],
     "sourceMap": false
   },
-  "include": [".next/types/**/*.ts", "next-env.d.ts", "src", "test"],
+  "include": [".next/types/**/*.ts", "next-env.d.ts", "src", "test", "cypress"],
   "exclude": ["node_modules"]
 }

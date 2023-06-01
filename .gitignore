@@ -1,5 +1,4 @@
 *.bin
-*.mp4
 *.tsbuildinfo
 .next
 .sentryclirc
@@ -7,6 +6,8 @@
 .vscode
 asset/screenshots
 build
+cypress/screenshots
+cypress/videos
 data/*
 node_modules
 out
