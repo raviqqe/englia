@@ -9,12 +9,7 @@ const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
 );
 
-const Options = ({
-  word,
-}: {
-  word: string;
-  onLoad?: (part: string) => void;
-}): JSX.Element | null => {
+const Options = ({ word }: { word: string }): JSX.Element | null => {
   const parts = use(listPartsOfSpeech(word));
   const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
