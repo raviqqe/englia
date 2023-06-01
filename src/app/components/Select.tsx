@@ -1,11 +1,12 @@
-import { type ReactNode } from "react";
+import { SelectHTMLAttributes } from "react";
 import styles from "./Select.module.scss";
 
-interface Props {
+interface Props
+  extends Pick<
+    SelectHTMLAttributes<HTMLSelectElement>,
+    "children" | "defaultValue" | "disabled" | "value"
+  > {
   id: string;
-  children: ReactNode;
-  defaultValue?: string;
-  value?: string;
   onChange?: (value: string) => void;
 }
 
