@@ -47,6 +47,7 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { ExampleLister } from "@/application/example-lister.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -110,7 +111,7 @@ const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
 
-export const exampleGenerationService: ExampleGenerationService =
+const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
     new OpenAiExampleGenerationService(openAiChatCompleter),
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
@@ -155,4 +156,10 @@ export const synonymLister = new SynonymLister(
   wordExistenceChecker,
   canonicalFormFinder,
   new FirestoreWordEventRepository(firebaseApp, "synonymEvents")
+);
+
+export const exampleLister = new ExampleLister(
+  exampleGenerationService,
+  canonicalFormFinder,
+  new FirestoreWordEventRepository(firebaseApp, "exampleEvents")
 );
