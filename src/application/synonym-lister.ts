@@ -1,10 +1,10 @@
+import { type CanonicalFormFinder } from "./canonical-form-finder.js";
 import { type WordExistenceChecker } from "./word-existence-checker.js";
 import { type Synonym } from "@/domain.js";
 import {
-  WordEventRepository,
+  type WordEventRepository,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { CanonicalFormFinder } from "./canonical-form-finder.js";
 
 export class SynonymLister {
   constructor(
