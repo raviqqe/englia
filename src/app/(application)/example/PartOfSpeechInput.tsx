@@ -11,16 +11,20 @@ const listPartsOfSpeech = cache((word: string) =>
 
 const Options = ({ word }: { word: string }): JSX.Element | null => {
   const parts = use(listPartsOfSpeech(word));
+  console.log("USE", { parts });
   const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   useEffect(() => {
+    console.log("EFFECT", { partOfSpeech, parts });
     if (parts.includes(partOfSpeech)) {
       return;
     }
 
     const [part] = parts;
 
+    console.log("BEFORE SET", { partOfSpeech, part, parts });
     if (part) {
+      console.log("SET", { partOfSpeech, part, parts });
       setPartOfSpeech(part);
     }
   }, [parts, partOfSpeech, setPartOfSpeech]);
