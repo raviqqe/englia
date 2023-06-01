@@ -4,6 +4,7 @@ import {
   textHttpClient,
   wordExistenceChecker,
 } from "./edge.js";
+import { ExampleLister } from "@/application/example-lister.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -110,7 +111,7 @@ const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
 );
 
-export const exampleGenerationService: ExampleGenerationService =
+const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
     new OpenAiExampleGenerationService(openAiChatCompleter),
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
@@ -155,4 +156,10 @@ export const synonymLister = new SynonymLister(
   wordExistenceChecker,
   canonicalFormFinder,
   new FirestoreWordEventRepository(firebaseApp, "synonymEvents")
+);
+
+export const exampleLister = new ExampleLister(
+  exampleGenerationService,
+  canonicalFormFinder,
+  new FirestoreWordEventRepository(firebaseApp, "exampleEvents")
 );
