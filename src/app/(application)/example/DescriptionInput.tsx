@@ -20,7 +20,12 @@ const Input = ({ id }: { id: string }): JSX.Element => {
   }, [descriptions, description, setDescription]);
 
   return (
-    <Select id={id} onChange={setDescription} value={description}>
+    <Select
+      disabled={!descriptions.length}
+      id={id}
+      onChange={setDescription}
+      value={description}
+    >
       {descriptions.map((description) => (
         <option key={description} value={description}>
           {description}

@@ -20,7 +20,12 @@ const Input = ({ id }: { id: string }): JSX.Element | null => {
   }, [partsOfSpeech, partOfSpeech, setPartOfSpeech]);
 
   return (
-    <Select id={id} onChange={setPartOfSpeech} value={partOfSpeech}>
+    <Select
+      disabled={!partsOfSpeech.length}
+      id={id}
+      onChange={setPartOfSpeech}
+      value={partOfSpeech}
+    >
       {partsOfSpeech.map((part) => (
         <option key={part} value={part}>
           {part}
