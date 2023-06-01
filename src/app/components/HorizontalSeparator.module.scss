@@ -1,8 +1,12 @@
 .line {
   border: none;
-  border-top: solid 1px var(--inverted-text-color);
+  border-top: solid 0.2rem var(--inverted-text-color);
   width: 80%;
 }
 
 .box {
+  border: solid 0.2rem var(--inverted-text-color);
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: rotate(45deg);
 }
