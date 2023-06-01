@@ -39,6 +39,7 @@ Follow the following output format:
 - Words must not duplicate among lines.
 - The input word, "${word}" itself must not be included.
 - No prologue text should be included.
+- If you cannot find any synonyms, you must output nothing.
 `.trim();
   }
 }
