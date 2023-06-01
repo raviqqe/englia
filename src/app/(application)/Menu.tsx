@@ -13,7 +13,11 @@ import {
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
-import { AiBadge, ApplicationName } from "@/app/components.js";
+import {
+  AiBadge,
+  ApplicationName,
+  HorizontalSeparator,
+} from "@/app/components.js";
 import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
@@ -48,6 +52,7 @@ export const Menu = (): JSX.Element => (
         icon={<FaBoxes />}
         name="Examples"
       />
+      <HorizontalSeparator className={styles.separator} />
       <MenuItem
         href="/history"
         icon={<FaHistory />}

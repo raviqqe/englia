@@ -24,6 +24,7 @@ export * from "./components/FlatButton.jsx";
 export * from "./components/Footer.jsx";
 export * from "./components/Form.jsx";
 export * from "./components/GoogleSignInButton.jsx";
+export * from "./components/HorizontalSeparator.jsx";
 export * from "./components/IconButton.jsx";
 export * from "./components/icons.js";
 export * from "./components/Image.jsx";
