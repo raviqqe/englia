@@ -1,4 +1,5 @@
 export * from "./client/AddToListButton.jsx";
+export * from "./client/CookieConsent.jsx";
 export * from "./client/CreateListButton.jsx";
 export * from "./client/GoogleAd.jsx";
 export * from "./client/NetworkStatus.jsx";
