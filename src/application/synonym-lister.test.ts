@@ -36,3 +36,13 @@ it("does not list any nonexistent word", async () => {
 
   expect(await toArray(lister.list("bar"))).toEqual([]);
 });
+
+it("tracks an event", async () => {
+  dictionaryService.search.mockResolvedValue({
+    etymologies: [{ partsOfSpeech: [], pronunciation: null, word: "foo" }],
+  });
+
+  await toArray(lister.list("bar"));
+
+  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
+});
