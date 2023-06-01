@@ -43,22 +43,20 @@ Follow the following output format:
 
 # Example 1
 
-- Input: "good"
-- Output:
+For the input word "good",
 
-	\`\`\`jsonl
-	{"similarity":0.9, "word":"great"}
-	{"similarity":0.8, "word":"nice"}
-	{"similarity":0.7, "word":"happy"}
-	\`\`\`
+\`\`\`jsonl
+{"similarity":0.9, "word":"great"}
+{"similarity":0.8, "word":"nice"}
+{"similarity":0.7, "word":"happy"}
+\`\`\`
 
 # Example 2
 
-- Input: "hahaha nonexistent random phrase"
-- Output:
+For a random non-exitent word,
 
-	\`\`\`jsonl
-	\`\`\`
+\`\`\`jsonl
+\`\`\`
 `.trim();
   }
 }
