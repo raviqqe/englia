@@ -43,8 +43,6 @@ Follow the following output format:
 
 # Example 1
 
-For the input word "good",
-
 \`\`\`jsonl
 {"similarity":0.9, "word":"great"}
 {"similarity":0.8, "word":"nice"}
@@ -53,7 +51,13 @@ For the input word "good",
 
 # Example 2
 
-For a random non-exitent word,
+\`\`\`jsonl
+{"similarity":0.9, "word":"bad"}
+{"similarity":0.8, "word":"terrible"}
+{"similarity":0.7, "word":"awful"}
+\`\`\`
+
+# Example 3
 
 \`\`\`jsonl
 \`\`\`
