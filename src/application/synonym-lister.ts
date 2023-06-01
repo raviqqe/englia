@@ -17,9 +17,11 @@ export class SynonymLister {
   public async *list(word: string): AsyncIterable<Synonym> {
     const canonicalForm = await this.canonicalFormFinder.find(word);
 
-    if (canonicalForm) {
-      await this.eventRepository.create(canonicalForm);
+    if (!canonicalForm) {
+      return;
     }
+
+    await this.eventRepository.create(canonicalForm);
 
     for await (const synonym of this.service.list(word)) {
       if (await this.existenceChecker.check(synonym.word)) {

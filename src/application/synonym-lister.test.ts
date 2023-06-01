@@ -1,5 +1,5 @@
 import { toArray } from "@raviqqe/hidash/promise";
-import { expect, it } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 import { SynonymLister } from "./synonym-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
 import {
@@ -28,7 +28,6 @@ it("lists synonyms", async () => {
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;
   });
-  dictionaryService.search.mockResolvedValue({ etymologies: [] });
 
   expect(await toArray(lister.list("bar"))).toEqual([synonym]);
 });
@@ -39,6 +38,7 @@ it("does not list any nonexistent word", async () => {
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;
   });
+  dictionaryService.search.mockResolvedValue(null);
 
   expect(await toArray(lister.list("bar"))).toEqual([]);
 });
