@@ -12,12 +12,12 @@ export const CookieConsent = (): null => {
 
   useEffect(() => {
     if (!displayed) {
-      toast("This website uses essential cookies to improve user experience.", {
+      toast("This website uses cookies to improve user experience.", {
         permanent: true,
       });
       setDisplayed(true);
     }
-  }, [displayed]);
+  }, [displayed, setDisplayed]);
 
   return null;
 };
