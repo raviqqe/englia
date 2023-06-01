@@ -26,12 +26,36 @@ export class OpenAiExampleGenerationService
       : "";
     const asPartOfSpeech = partOfSpeech ? ` as a ${partOfSpeech}` : "";
 
-    return normalizeText(`
-      Generate ${limit} sentences of example usage of the word "${word}"${withDescription}${asPartOfSpeech}. 
-      Each sentence must start in a new line.
-      Each sentence must start immediately in each line and end with proper punctuation.
-      You should show only the sentences with no prologue text.
-      If you cannot show any sentence, you must output nothing.
-    `);
+    return `
+Generate ${limit} sentences of example usage of the word "${word}"${withDescription}${asPartOfSpeech}. 
+
+# Output format
+
+- Each sentence must start in a new line.
+- Each sentence must start immediately in each line and end with proper punctuation.
+- You should show only the sentences with no prologue text.
+- If you cannot generate any sentence for any reason, you must output nothing.
+
+## Example 1
+
+\`\`\`text
+I love to eat apples for a healthy snack.
+The apple pie my grandmother makes is the best.
+The teacher gave each student an apple as a reward.
+\`\`\`
+
+## Example 2
+
+\`\`\`text
+I discovered a new restaurant in town that serves amazing sushi.
+After years of searching, the archaeologist finally discovered the lost city.
+She was surprised to discover that her favorite author was actually her neighbor.
+\`\`\`
+
+## Example 3
+
+\`\`\`text
+\`\`\`
+`.trim();
   }
 }
