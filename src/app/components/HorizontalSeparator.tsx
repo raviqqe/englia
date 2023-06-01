@@ -7,6 +7,6 @@ interface Props {
 export const HorizontalSeparator = ({ className }: Props): JSX.Element => (
   <div className={className}>
     <hr className={styles.line} />
-    <div className={styles.line} />
+    <div className={styles.box} />
   </div>
 );
