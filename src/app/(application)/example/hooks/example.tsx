@@ -1,8 +1,8 @@
 "use client";
 
-import { decodeWordSlug } from "@/app/utility.js";
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
+import { decodeWordSlug } from "@/app/utility.js";
 
 interface ExampleForm {
   description: string;
