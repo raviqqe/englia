@@ -18,7 +18,7 @@ export class ExampleLister {
 
   public async *list(
     word: string,
-    options: ExampleOptions
+    options: ExampleOptions = {}
   ): AsyncIterable<string> {
     const canonicalForm = await this.canonicalFormFinder.find(word);
 

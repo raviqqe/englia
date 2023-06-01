@@ -3,6 +3,7 @@ export * from "./test/cache.js";
 export * from "./test/current-user-repository.js";
 export * from "./test/dictionary-service.js";
 export * from "./test/error-reporter.js";
+export * from "./test/example-generation-service.js";
 export * from "./test/json-http-client.js";
 export * from "./test/local-search-history-repository.js";
 export * from "./test/purchase-controller.js";
