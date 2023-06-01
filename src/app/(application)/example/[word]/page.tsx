@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
+import { redirect } from "next/navigation.js";
 import { ExampleList } from "./ExampleList.jsx";
 import { createTitle, decodeWordSlug } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
-import { redirect } from "next/navigation.js";
 import { canonicalFormFinder } from "@/main/edge.js";
 
 export const runtime = "edge";
@@ -28,7 +28,7 @@ export default async ({
   word = decodeWordSlug(word);
   const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (word !== canonicalForm) {
+  if (canonicalForm && word !== canonicalForm) {
     redirect(`/example/${canonicalForm}?${searchParams?.toString() ?? ""}`);
   }
 
