@@ -1,18 +1,23 @@
 .container {
-  position: relative;
+  --color: rgba(255 255 255 / 0.8);
+  display: flex;
+  align-items: center;
 }
 
 .line {
-  border: none;
-  border-top: solid 0.2rem var(--inverted-text-color);
+  border: solid 0.08rem var(--color);
+  flex: 1;
+}
+
+.boxContainer {
+  padding-inline: 0.4rem;
 }
 
 .box {
-  border: solid 0.2rem var(--inverted-text-color);
-  width: 0.5rem;
-  height: 0.5rem;
+  --size: 0.5rem;
+  border: solid 0.15rem var(--color);
+  width: var(--size);
+  height: var(--size);
   transform: rotate(45deg);
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  box-sizing: border-box;
 }
