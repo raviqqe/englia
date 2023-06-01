@@ -25,7 +25,7 @@ export default async ({
   params: { word },
   searchParams,
 }: Props): Promise<JSX.Element> => {
-  word = decodeWordSlug(word);
+  word = normalizeText(decodeWordSlug(word));
   const canonicalForm = await canonicalFormFinder.find(word);
 
   if (canonicalForm && word !== canonicalForm) {
@@ -36,7 +36,7 @@ export default async ({
     <ExampleList
       description={searchParams?.description}
       partOfSpeech={searchParams?.partOfSpeech}
-      word={normalizeText(word)}
+      word={word}
     />
   );
 };
