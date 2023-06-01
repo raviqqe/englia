@@ -29,7 +29,11 @@ export default async ({
   const canonicalForm = await canonicalFormFinder.find(word);
 
   if (canonicalForm && word !== canonicalForm) {
-    redirect(`/example/${canonicalForm}?${searchParams?.toString() ?? ""}`);
+    redirect(
+      `/example/${canonicalForm}?${new URLSearchParams(
+        searchParams
+      ).toString()}`
+    );
   }
 
   return (
