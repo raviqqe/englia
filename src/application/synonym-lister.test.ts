@@ -16,6 +16,12 @@ const lister = new SynonymLister(
   wordEventRepository
 );
 
+beforeEach(() => {
+  dictionaryService.search.mockResolvedValue({
+    etymologies: [{ partsOfSpeech: [], pronunciation: null, word: "foo" }],
+  });
+});
+
 it("lists synonyms", async () => {
   const synonym = { similarity: 1, word: "foo" };
 
@@ -38,10 +44,6 @@ it("does not list any nonexistent word", async () => {
 });
 
 it("tracks an event", async () => {
-  dictionaryService.search.mockResolvedValue({
-    etymologies: [{ partsOfSpeech: [], pronunciation: null, word: "foo" }],
-  });
-
   await toArray(lister.list("bar"));
 
   expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
