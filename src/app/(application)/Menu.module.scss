@@ -82,6 +82,6 @@
 
 .separator {
   @media (max-width: $tablet-width) {
-    display: none;
+    display: none !important;
   }
 }
