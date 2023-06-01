@@ -1,5 +1,9 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
-import { textHttpClient, wordExistenceChecker } from "./edge.js";
+import {
+  canonicalFormFinder,
+  textHttpClient,
+  wordExistenceChecker,
+} from "./edge.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -148,5 +152,7 @@ export const wordsOfTheDayLister = new WordsOfTheDayLister(
 
 export const synonymLister = new SynonymLister(
   thesaurusService,
-  wordExistenceChecker
+  wordExistenceChecker,
+  canonicalFormFinder,
+  new FirestoreWordEventRepository(firebaseApp, "synonymEvents")
 );
