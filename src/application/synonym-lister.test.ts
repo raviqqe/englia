@@ -2,11 +2,18 @@ import { toArray } from "@raviqqe/hidash/promise";
 import { expect, it } from "vitest";
 import { SynonymLister } from "./synonym-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
-import { thesaurusService, dictionaryService } from "@/infrastructure/test.js";
+import {
+  thesaurusService,
+  dictionaryService,
+  wordEventRepository,
+} from "@/infrastructure/test.js";
+import { CanonicalFormFinder } from "./canonical-form-finder.js";
 
 const lister = new SynonymLister(
   thesaurusService,
-  new WordExistenceChecker(dictionaryService)
+  new WordExistenceChecker(dictionaryService),
+  new CanonicalFormFinder(dictionaryService),
+  wordEventRepository
 );
 
 it("lists synonyms", async () => {
