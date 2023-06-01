@@ -35,7 +35,7 @@ interface Props {
 }
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => (
-  <Suspense fallback={<Select disabled={true} id={id} />}>
+  <Suspense fallback={<Select disabled id={id} />}>
     <Input id={id} />
   </Suspense>
 );

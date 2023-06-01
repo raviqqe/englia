@@ -34,10 +34,8 @@ interface Props {
   id: string;
 }
 
-export const PartOfSpeechInput = ({ id }: Props): JSX.Element => {
-  return (
-    <Suspense fallback={<Select disabled={true} id={id} />}>
-      <Input id={id} />
-    </Suspense>
-  );
-};
+export const PartOfSpeechInput = ({ id }: Props): JSX.Element => (
+  <Suspense fallback={<Select disabled id={id} />}>
+    <Input id={id} />
+  </Suspense>
+);
