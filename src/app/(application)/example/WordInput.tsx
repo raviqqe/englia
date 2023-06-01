@@ -8,9 +8,7 @@ interface Props {
 }
 
 export const WordInput = (props: Props): JSX.Element => {
-  const { current, setWord } = useExampleForm();
+  const { word, setWord } = useExampleForm();
 
-  return (
-    <Component {...props} defaultValue={current.word} onChange={setWord} />
-  );
+  return <Component {...props} onChange={setWord} value={word} />;
 };

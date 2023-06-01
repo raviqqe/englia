@@ -31,16 +31,10 @@ interface Props {
 }
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => {
-  const { current, description, partOfSpeech, word, setDescription } =
-    useExampleForm();
+  const { description, partOfSpeech, word, setDescription } = useExampleForm();
 
   return (
-    <Select
-      defaultValue={current.description}
-      id={id}
-      onChange={setDescription}
-      value={description}
-    >
+    <Select id={id} onChange={setDescription} value={description}>
       <Suspense>
         <Options partOfSpeech={partOfSpeech} word={word} />
       </Suspense>
