@@ -1,4 +1,5 @@
 *.bin
+*.mp4
 *.tsbuildinfo
 .next
 .sentryclirc
