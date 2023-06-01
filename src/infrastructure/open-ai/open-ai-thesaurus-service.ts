@@ -43,24 +43,18 @@ List synonyms of the word, "${word}" with their similarities.
 
 ## Example 1
 
-\`\`\`jsonl
 {"similarity":0.93,"word":"great"}
 {"similarity":0.85,"word":"nice"}
 {"similarity":0.71,"word":"happy"}
-\`\`\`
 
 ## Example 2
 
-\`\`\`jsonl
 {"similarity":0.88,"word":"bad"}
 {"similarity":0.82,"word":"terrible"}
 {"similarity":0.75,"word":"awful"}
-\`\`\`
 
 ## Example 3
 
-\`\`\`jsonl
-\`\`\`
-`.trim();
+`.trimStart();
   }
 }
