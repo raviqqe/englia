@@ -4,6 +4,7 @@ import {
   textHttpClient,
   wordExistenceChecker,
 } from "./edge.js";
+import { ExampleLister } from "@/application/example-lister.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -47,7 +48,6 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { ExampleLister } from "@/application/example-lister.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
