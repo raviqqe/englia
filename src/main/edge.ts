@@ -2,6 +2,7 @@ import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
+import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
@@ -69,3 +70,5 @@ export const similarWordLister = new SimilarWordLister(
 );
 
 export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);
+
+export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);

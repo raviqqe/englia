@@ -1,5 +1,5 @@
 import { getCanonicalForm } from "@/domain.js";
-import { DictionaryService } from "@/infrastructure.js";
+import { type DictionaryService } from "@/infrastructure.js";
 
 export class CanonicalFormFinder {
   constructor(private readonly dictionaryService: DictionaryService) {}
