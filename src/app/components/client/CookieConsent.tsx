@@ -1,8 +1,8 @@
 "use client";
 
-import { toast } from "@/app/utility/client.js";
 import { useEffect } from "react";
 import { useLocalStorage } from "react-use";
+import { toast } from "@/app/utility/client.js";
 
 export const CookieConsent = (): null => {
   const [displayed, setDisplayed] = useLocalStorage(
