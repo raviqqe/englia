@@ -9,19 +9,19 @@ const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
 );
 
-const Options = ({ word }: { word: string }): JSX.Element | null => {
+const Options = (): JSX.Element | null => {
+  const { partOfSpeech, setPartOfSpeech, word } = useExampleForm();
   const parts = use(listPartsOfSpeech(word));
-  const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   useEffect(() => {
     if (parts.includes(partOfSpeech)) {
+      // Reset to the same value after options loaded.
+      setPartOfSpeech(partOfSpeech);
       return;
     }
 
-    const [part] = parts;
-
-    if (part) {
-      setPartOfSpeech(part);
+    if (parts[0]) {
+      setPartOfSpeech(parts[0]);
     }
   }, [parts, partOfSpeech, setPartOfSpeech]);
 
@@ -41,12 +41,12 @@ interface Props {
 }
 
 export const PartOfSpeechInput = (props: Props): JSX.Element => {
-  const { word, partOfSpeech, setPartOfSpeech } = useExampleForm();
+  const { partOfSpeech, setPartOfSpeech } = useExampleForm();
 
   return (
     <Select {...props} onChange={setPartOfSpeech} value={partOfSpeech}>
       <Suspense>
-        <Options word={word} />
+        <Options />
       </Suspense>
     </Select>
   );
