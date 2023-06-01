@@ -42,13 +42,15 @@
 }
 
 .items {
-  $main-item-count: 6;
+  $main-item-count: 3;
+  $user-item-count: 3;
   $sub-item-count: 1;
   --min-item-width: 6rem;
 
   display: grid;
   grid-template-rows:
-    repeat($main-item-count, min-content) 1fr
+    repeat($main-item-count, min-content) min-content
+    repeat($user-item-count, min-content) 1fr
     repeat($sub-item-count, min-content);
   flex: 1 0;
 
@@ -56,8 +58,8 @@
     padding: 0.8rem 2.5rem;
     box-sizing: border-box;
 
-    &:nth-child(n + #{$main-item-count + 1}) {
-      grid-row-start: $main-item-count + 2;
+    &:nth-child(n + #{$main-item-count + $user-item-count + 2}) {
+      grid-row-start: $main-item-count + $user-item-count + 3;
 
       @media (max-width: $tablet-width) {
         grid-row-start: initial;
@@ -75,5 +77,11 @@
       padding: 1rem;
       font-size: 1.2rem;
     }
+  }
+}
+
+.separator {
+  @media (max-width: $tablet-width) {
+    display: none !important;
   }
 }
