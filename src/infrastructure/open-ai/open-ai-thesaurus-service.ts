@@ -39,7 +39,26 @@ Follow the following output format:
 - Words must not duplicate among lines.
 - The input word, "${word}" itself must not be included.
 - No prologue text should be included.
-- If you cannot find any synonyms, you must output nothing.
+- If you cannot find any synonyms or think the input is wrong, you must output nothing.
+
+# Example 1
+
+- Input: "good"
+- Output:
+
+	\`\`\`jsonl
+	{"similarity":0.9, "word":"great"}
+	{"similarity":0.8, "word":"nice"}
+	{"similarity":0.7, "word":"happy"}
+	\`\`\`
+
+# Example 2
+
+- Input: "hahaha nonexistent random phrase"
+- Output:
+
+	\`\`\`jsonl
+	\`\`\`
 `.trim();
   }
 }
