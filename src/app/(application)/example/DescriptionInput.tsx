@@ -41,7 +41,7 @@ interface Props {
 }
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => {
-  const { current, description, setDescription } = useExampleForm();
+  const { description, setDescription } = useExampleForm();
 
   return (
     <Select id={id} onChange={setDescription} value={description}>
