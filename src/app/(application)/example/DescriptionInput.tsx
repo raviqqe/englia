@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, cache, use, useEffect } from "react";
+import { Suspense, cache, use, useEffect, useState } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
 import { clientApiClient } from "@/main/client.js";
@@ -9,21 +9,17 @@ const listDescriptions = cache((word: string, partOfSpeech?: string) =>
   clientApiClient.listDescriptions(word, { partOfSpeech })
 );
 
-const Options = (): JSX.Element | null => {
-  const { description, partOfSpeech, word, setDescription } = useExampleForm();
+const Options = ({ onLoad }: { onLoad: () => void }): JSX.Element | null => {
+  const { partOfSpeech, word, setDescription } = useExampleForm();
   const descriptions = use(listDescriptions(word, partOfSpeech));
 
   useEffect(() => {
-    if (descriptions.includes(description)) {
-      // Reset to the same value after options loaded.
-      setDescription(description);
-      return;
-    }
+    onLoad();
 
     if (descriptions[0]) {
       setDescription(descriptions[0]);
     }
-  }, [descriptions, description, setDescription]);
+  }, [descriptions, setDescription, onLoad]);
 
   return word && partOfSpeech ? (
     <>
@@ -42,11 +38,12 @@ interface Props {
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => {
   const { description, setDescription } = useExampleForm();
+  const [key, setKey] = useState(0);
 
   return (
     <Select id={id} onChange={setDescription} value={description}>
       <Suspense>
-        <Options />
+        <Options onLoad={() => setKey(key + 1)} />
       </Suspense>
     </Select>
   );
