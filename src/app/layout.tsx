@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/extensions
 import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { defaultImport } from "default-import";

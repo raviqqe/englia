@@ -5,7 +5,7 @@ import {
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
-import { dictionaryService } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
 
 export interface Props {
   params: {
@@ -17,7 +17,7 @@ export const generateMetadata = async ({
   params: { word },
 }: Props): Promise<Metadata> => {
   word = decodeWordSlug(word);
-  const definition = await dictionaryService.search(word);
+  const definition = await wordDefinitionFinder.find(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
 
   return {

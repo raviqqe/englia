@@ -1,7 +1,7 @@
 import { type Auth } from "firebase/auth";
 import { Client, query, queryStream } from "onerpc/client";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
-import type * as simpleDefinitionApi from "@/app/api/definitions/simple/route.js";
+import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
 import type * as partOfSpeechApi from "@/app/api/parts-of-speech/route.js";
@@ -26,7 +26,7 @@ export class ClientApiClient {
     word: string
   ): Promise<SimpleWordDefinition> {
     return query<typeof simpleDefinitionApi.GET>(
-      "/api/definitions/simple",
+      "/api/definitions/simple/v2",
       word
     );
   }

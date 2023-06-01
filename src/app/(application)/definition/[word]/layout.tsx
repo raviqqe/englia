@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
+import { GoogleAd } from "@/app/components/client.js";
 import {
   ReferenceList,
   SimilarWordList,
@@ -13,7 +14,7 @@ import {
   WordNotFoundMessage,
 } from "@/app/components.js";
 import { decodeWordSlug } from "@/app/utility.js";
-import { dictionaryService } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -24,7 +25,7 @@ export default async ({
   children,
 }: Props): Promise<JSX.Element> => {
   word = decodeWordSlug(word);
-  const definition = await dictionaryService.search(word);
+  const definition = await wordDefinitionFinder.find(word);
 
   return (
     <>
@@ -44,6 +45,7 @@ export default async ({
         <Footer className={styles.footer}>
           <WiktionaryNotice />
         </Footer>
+        <GoogleAd />
       </aside>
       {children}
     </>

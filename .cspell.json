@@ -11,6 +11,7 @@
     "destabilise",
     "domhandler",
     "domutils",
+    "englia",
     "firestore",
     "gptapi",
     "gtag",
@@ -35,6 +36,7 @@
     "translingual",
     "trpc",
     "xcodeproj",
+    "xcworkspace",
     "yota"
   ]
 }

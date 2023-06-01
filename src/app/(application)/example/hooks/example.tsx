@@ -2,30 +2,21 @@
 
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
+import { decodeParameters } from "@/app/utility.js";
 
 interface ExampleForm {
-  current: {
-    definition: string;
-    partOfSpeech: string;
-    word: string;
-  };
-  definition: string;
+  description: string;
   partOfSpeech: string;
   word: string;
-  setDefinition: (definition: string) => void;
+  setDescription: (description: string) => void;
   setPartOfSpeech: (partOfSpeech: string) => void;
   setWord: (word: string) => void;
 }
 
 const FormContext = createContext<ExampleForm>({
-  current: {
-    definition: "",
-    partOfSpeech: "",
-    word: "",
-  },
-  definition: "",
+  description: "",
   partOfSpeech: "",
-  setDefinition: () => {
+  setDescription: () => {
     // Do nothing.
   },
   setPartOfSpeech: () => {
@@ -44,24 +35,22 @@ interface Props {
 }
 
 export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
-  const parameters = useParams();
+  const parameters = decodeParameters(useParams());
   const searchParameters = useSearchParams();
-  const current = {
-    definition: searchParameters.get("definition") ?? "",
-    partOfSpeech: searchParameters.get("partOfSpeech") ?? "",
-    word: decodeURIComponent(parameters.word ?? ""),
-  };
-  const [definition, setDefinition] = useState(current.definition);
-  const [partOfSpeech, setPartOfSpeech] = useState(current.partOfSpeech);
-  const [word, setWord] = useState(current.word);
+  const [description, setDescription] = useState(
+    searchParameters.get("description") ?? ""
+  );
+  const [partOfSpeech, setPartOfSpeech] = useState(
+    searchParameters.get("partOfSpeech") ?? ""
+  );
+  const [word, setWord] = useState(parameters.word ?? "");
 
   return (
     <FormContext.Provider
       value={{
-        current,
-        definition,
+        description,
         partOfSpeech,
-        setDefinition,
+        setDescription,
         setPartOfSpeech,
         setWord,
         word,

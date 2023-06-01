@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type Attribute } from "./attribute.js";
 import {
+  getCanonicalForm,
   getDescriptions,
   getPartsOfSpeech,
   isDefinitionCommon,
@@ -27,6 +28,28 @@ for (const [attributes, common] of cases) {
     expect(isDefinitionCommon(attributes)).toBe(common);
   });
 }
+
+describe(getCanonicalForm.name, () => {
+  it("gets a canonical form", () => {
+    expect(
+      getCanonicalForm({
+        etymologies: [
+          {
+            partsOfSpeech: [],
+            pronunciation: null,
+            word: "foo",
+          },
+        ],
+      })
+    ).toBe("foo");
+  });
+
+  it("fails to get a canonical form", () => {
+    expect(() => getCanonicalForm({ etymologies: [] })).toThrowError(
+      "Canonical form not defined"
+    );
+  });
+});
 
 describe(getPartsOfSpeech.name, () => {
   const partOfSpeechDefinition = {

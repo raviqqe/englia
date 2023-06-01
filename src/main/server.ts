@@ -1,9 +1,9 @@
 import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import { textHttpClient, wordExistenceChecker } from "./edge.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
+import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain.js";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
@@ -17,6 +17,7 @@ import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
+import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
@@ -58,7 +59,7 @@ const firebaseKeyPath = await serviceAccountInitializer.initialize(
 const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
-  configuration.firebase.storageBucket,
+  configuration.firebase.app.storageBucket,
   firebaseKeyPath
 ).initialize();
 
@@ -111,35 +112,37 @@ export const exampleGenerationService: ExampleGenerationService =
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
   );
 
-// Application
-
-export const dictionaryService: DictionaryService =
-  new FallbackDictionaryService(
-    new CachedDictionaryService(
-      new WiktionaryDictionaryService(
-        new WiktionaryPageFetcher(
-          new CachedJsonHttpClient(
-            jsonHttpClient,
-            new FirebaseStorageCache(firebaseApp, "wiktionary")
-          )
+const dictionaryService: DictionaryService = new FallbackDictionaryService(
+  new CachedDictionaryService(
+    new WiktionaryDictionaryService(
+      new WiktionaryPageFetcher(
+        new CachedJsonHttpClient(
+          jsonHttpClient,
+          new FirebaseStorageCache(firebaseApp, "wiktionary")
         )
-      ),
-      new FirestoreCache<{ definition: WordDefinition | null }>(
-        firebaseApp,
-        "words",
-        configuration.wordDefinitions.version
       )
     ),
-    new FreeDictionaryApiDictionaryService(jsonHttpClient),
-    errorReporter,
-    configuration.wiktionary.deletedWords
-  );
+    new FirestoreCache(
+      firebaseApp,
+      "words",
+      configuration.wordDefinitions.version
+    )
+  ),
+  new FreeDictionaryApiDictionaryService(jsonHttpClient),
+  errorReporter,
+  configuration.wiktionary.deletedWords
+);
+
+// Application
+
+export const wordDefinitionFinder = new WordDefinitionFinder(
+  dictionaryService,
+  new FirestoreWordEventRepository(firebaseApp, "definitionEvents")
+);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
-  new FirestoreJsonCache<string[]>(
-    new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)
-  ),
+  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
   errorReporter
 );
 

@@ -1,0 +1,10 @@
+import { test, expect } from "@playwright/test";
+
+test("searches synonyms", async ({ baseURL, page }) => {
+  await page.goto(`${baseURL ?? ""}/synonym`);
+
+  await page.getByPlaceholder(/type in.*/i).type("find");
+  await page.getByText("Search", { exact: true }).click();
+
+  await expect(page).toHaveTitle(/find/);
+});
