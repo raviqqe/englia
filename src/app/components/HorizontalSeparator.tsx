@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import styles from "./HorizontalSeparator.module.scss";
 
 interface Props {
@@ -5,7 +6,7 @@ interface Props {
 }
 
 export const HorizontalSeparator = ({ className }: Props): JSX.Element => (
-  <div className={className}>
+  <div className={classNames(styles.container, className)}>
     <hr className={styles.line} />
     <div className={styles.box} />
   </div>
