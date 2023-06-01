@@ -14,6 +14,7 @@ vi.mock("react", async (importOriginal: () => Promise<{}>) => ({
 
 vi.mock("next/navigation.js", async (importOriginal: () => Promise<{}>) => ({
   ...(await importOriginal()),
+  useParams: () => ({}),
   useSearchParams: () => new URLSearchParams(),
 }));
 
