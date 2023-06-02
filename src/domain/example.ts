@@ -9,4 +9,4 @@ export const areExamplesValid = (text: string, words: string[]): boolean => {
 };
 
 const isExampleValid = (text: string, words: string[]): boolean =>
-  tokenize(text).some((token) => words.includes(token.value));
+  tokenize(text).some((token) => words.includes(token.value.toLowerCase()));
