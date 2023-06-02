@@ -1,6 +1,6 @@
 import { type SynonymCache } from "./synonym-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
-import { type Synonym } from "@/domain.js";
+import { areSynonymsValid, type Synonym } from "@/domain.js";
 
 export class CachedThesaurusService implements ThesaurusService {
   constructor(
@@ -8,7 +8,18 @@ export class CachedThesaurusService implements ThesaurusService {
     private readonly cache: SynonymCache
   ) {}
 
-  public list(word: string): AsyncIterable<Synonym> {
-    return this.cache.getOrSet(word, () => this.service.list(word));
+  public async *list(word: string): AsyncIterable<Synonym> {
+    const synonyms = [];
+
+    for await (const synonym of this.cache.getOrSet(word, () =>
+      this.service.list(word)
+    )) {
+      synonyms.push(synonym);
+      yield synonym;
+    }
+
+    if (!areSynonymsValid(word, synonyms)) {
+      await this.cache.delete(word);
+    }
   }
 }

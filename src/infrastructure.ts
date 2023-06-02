@@ -1,5 +1,6 @@
 export * from "./infrastructure/authentication-controller.js";
 export * from "./infrastructure/cache.js";
+export * from "./infrastructure/deletable-cache.js";
 export * from "./infrastructure/data-clearer.js";
 export * from "./infrastructure/dictionary-service.js";
 export * from "./infrastructure/error-reporter.js";

@@ -1,0 +1,12 @@
+import { type Mocked, vi } from "vitest";
+import { type DeletableCache } from "../deletable-cache.js";
+import { type ByteStream, type StreamCache } from "../stream-cache.js";
+
+export const streamCache: Mocked<StreamCache & DeletableCache> = {
+  delete: vi.fn(async (_: string) => {}),
+  get: vi.fn(async (_: string) => null),
+  getOrSet: vi.fn(async (_key: string, callback: () => Promise<ByteStream>) =>
+    callback()
+  ),
+  set: vi.fn((_key: string, _value: ReadableStream) => {}),
+};

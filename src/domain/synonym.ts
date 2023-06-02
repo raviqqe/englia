@@ -6,7 +6,9 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream";
+import { isLowerCase, isUpperCase } from "@raviqqe/hidash/string";
 import { z } from "zod";
+import { normalizeText } from "./text.js";
 
 export interface Synonym {
   word: string;
@@ -44,3 +46,17 @@ export const deserializeSynonyms = (
   stream: ReadableStream<Uint8Array>
 ): AsyncIterable<Synonym> =>
   map(parseLines(toIterable(toStringStream(stream))), validateSynonym);
+
+export const areSynonymsValid = (
+  word: string,
+  synonyms: Synonym[]
+): boolean => {
+  word = normalizeText(word);
+
+  return (
+    !synonyms.length ||
+    !word[0] ||
+    isUpperCase(word[0]) ||
+    synonyms.some(({ word }) => isLowerCase(word[0] ?? ""))
+  );
+};
