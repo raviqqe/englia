@@ -2,12 +2,12 @@ import { join } from "path";
 import { Readable, Writable } from "stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import { type ClearableCache } from "../clearable-cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
 
 export class FirebaseStorageStreamCache
   extends StreamCache
-  implements ClearableCache
+  implements DeletableCache
 {
   private readonly storage: Storage;
 
@@ -31,7 +31,7 @@ export class FirebaseStorageStreamCache
     await value.pipeTo(Writable.toWeb(this.getFile(key).createWriteStream()));
   }
 
-  public async clear(key: string): Promise<void> {
+  public async delete(key: string): Promise<void> {
     await this.getFile(key).delete();
   }
 

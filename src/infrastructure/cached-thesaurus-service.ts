@@ -19,7 +19,7 @@ export class CachedThesaurusService implements ThesaurusService {
     }
 
     if (!areSynonymsValid(word, synonyms)) {
-      await this.cache.clear(word);
+      await this.cache.delete(word);
     }
   }
 }

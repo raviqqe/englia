@@ -1,4 +1,4 @@
-import { type ClearableCache } from "./clearable-cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import {
   type Synonym,
@@ -6,8 +6,8 @@ import {
   deserializeSynonyms,
 } from "@/domain.js";
 
-export class SynonymCache implements ClearableCache {
-  constructor(private readonly cache: StreamCache & ClearableCache) {}
+export class SynonymCache implements DeletableCache {
+  constructor(private readonly cache: StreamCache & DeletableCache) {}
 
   public async *getOrSet(
     word: string,
@@ -22,7 +22,7 @@ export class SynonymCache implements ClearableCache {
     );
   }
 
-  public async clear(key: string): Promise<void> {
-    await this.cache.clear(key);
+  public async delete(key: string): Promise<void> {
+    await this.cache.delete(key);
   }
 }
