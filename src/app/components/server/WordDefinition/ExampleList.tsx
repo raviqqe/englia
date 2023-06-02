@@ -30,7 +30,7 @@ export const ExampleList = ({
       on
         ? clientApiClient.listExamples(word, { description, partOfSpeech })
         : undefined,
-    [on, word, description]
+    [on, word, partOfSpeech, description]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 

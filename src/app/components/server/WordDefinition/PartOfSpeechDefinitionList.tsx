@@ -34,9 +34,9 @@ export const PartOfSpeechDefinitionList = ({
           <Component
             actionable={actionable}
             definition={definition}
+            partOfSpeech={partOfSpeech}
             variants={variants}
             word={word}
-            partOfSpeech={partOfSpeech}
           />
         </li>
       ))}
