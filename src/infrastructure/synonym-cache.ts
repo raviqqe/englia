@@ -1,4 +1,4 @@
-import { ClearableCache } from "./clearable-cache.js";
+import { type ClearableCache } from "./clearable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import {
   type Synonym,
