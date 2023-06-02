@@ -11,7 +11,8 @@ const listDescriptions = cache((word: string, partOfSpeech?: string) =>
 
 const Input = ({ id }: { id: string }): JSX.Element => {
   const { description, partOfSpeech, word, setDescription } = useExampleForm();
-  const descriptions = use(listDescriptions(word, partOfSpeech));
+  const descriptions =
+    word && partOfSpeech ? use(listDescriptions(word, partOfSpeech)) : [];
 
   useEffect(() => {
     if (!descriptions.includes(description) && descriptions[0]) {

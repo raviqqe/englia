@@ -11,7 +11,7 @@ const listPartsOfSpeech = cache((word: string) =>
 
 const Input = ({ id }: { id: string }): JSX.Element | null => {
   const { partOfSpeech, setPartOfSpeech, word } = useExampleForm();
-  const partsOfSpeech = use(listPartsOfSpeech(word));
+  const partsOfSpeech = word ? use(listPartsOfSpeech(word)) : [];
 
   useEffect(() => {
     if (!partsOfSpeech.includes(partOfSpeech) && partsOfSpeech[0]) {
