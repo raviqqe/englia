@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, cache, use, useEffect } from "react";
+import { Suspense, cache, use, useEffect, useMemo } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
 import { clientApiClient } from "@/main/client.js";
@@ -11,8 +11,11 @@ const listDescriptions = cache((word: string, partOfSpeech?: string) =>
 
 const Input = ({ id }: { id: string }): JSX.Element => {
   const { description, partOfSpeech, word, setDescription } = useExampleForm();
-  const descriptions =
-    word && partOfSpeech ? use(listDescriptions(word, partOfSpeech)) : [];
+  let descriptions = use(listDescriptions(word, partOfSpeech));
+  descriptions = useMemo(
+    () => (partOfSpeech ? descriptions : []),
+    [partOfSpeech]
+  );
 
   useEffect(() => {
     if (!descriptions.includes(description) && descriptions[0]) {
