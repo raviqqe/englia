@@ -21,14 +21,6 @@ export const createTitle = (title: string): string =>
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");
 
-// TODO Migrate to decodeParameters.
-export const decodeWordSlug = (word: string): string => {
-  word = decodeURIComponent(word);
-
-  // On SSG, Next.js passes a slug of `[word]`.
-  return word === "[word]" ? "" : word;
-};
-
 export const isSsmlAvailable = (): boolean =>
   (isChrome && (isAndroid || isIOS || isMacOs || isWindows)) || isEdge;
 
@@ -107,6 +99,10 @@ export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
   configuration.http.revalidationAge
 );
 
+// On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
   parameters: Record<string, string>
-): Record<string, string> => mapValues(parameters, decodeURIComponent);
+): Record<string, string> =>
+  mapValues(parameters, (slug) =>
+    slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug)
+  );

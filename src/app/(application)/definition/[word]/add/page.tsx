@@ -1,10 +1,10 @@
 import { type Props } from "../page.js";
 import { AddToListModal } from "./AddToListModal.jsx";
 import { Modal } from "@/app/components.js";
-import { decodeWordSlug } from "@/app/utility.js";
+import { decodeParameters } from "@/app/utility.js";
 
-export default ({ params: { word } }: Props): JSX.Element => (
+export default ({ params }: Props): JSX.Element => (
   <Modal>
-    <AddToListModal word={decodeWordSlug(word)} />
+    <AddToListModal word={decodeParameters(params).word ?? ""} />
   </Modal>
 );

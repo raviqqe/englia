@@ -4,7 +4,7 @@ import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
   createTitle,
-  decodeWordSlug,
+  decodeParameters,
   generateWordDefinitionDescription,
   sanitizeInput,
 } from "./utility.js";
@@ -22,20 +22,6 @@ describe(sanitizeInput.name, () => {
     expect(sanitizeInput("foo/bar")).toBe("foobar");
     expect(sanitizeInput("foo[bar")).toBe("foobar");
     expect(sanitizeInput("foo]bar")).toBe("foobar");
-  });
-});
-
-describe(decodeWordSlug.name, () => {
-  it("decodes a word slug", () => {
-    expect(decodeWordSlug("foo%3D")).toBe("foo=");
-  });
-
-  it("decodes é", () => {
-    expect(decodeWordSlug("%C3%A9")).toBe("é");
-  });
-
-  it("decodes a default word slug", () => {
-    expect(decodeWordSlug(encodeURIComponent("[word]"))).toBe("");
   });
 });
 
@@ -89,5 +75,19 @@ describe(buildCanonicalWordUrl.name, () => {
         ],
       })
     ).toBe(`https://${configuration.domain}/definition/Foo`);
+  });
+});
+
+describe(decodeParameters.name, () => {
+  it("decodes spaces", () => {
+    expect(decodeParameters({ foo: "bar%20baz" })).toEqual({ foo: "bar baz" });
+  });
+
+  it("decodes nothing", () => {
+    expect(decodeParameters({ foo: "" })).toEqual({ foo: "" });
+  });
+
+  it("decodes a placeholder", () => {
+    expect(decodeParameters({ foo: "[foo]" })).toEqual({ foo: "" });
   });
 });

@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import { redirect } from "next/navigation.js";
 import { ExampleList } from "./ExampleList.jsx";
-import { createTitle, decodeWordSlug } from "@/app/utility.js";
+import { createTitle, decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
 import { canonicalFormFinder } from "@/main/edge.js";
 
@@ -17,15 +17,15 @@ interface Props {
   };
 }
 
-export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
-  title: createTitle(`Examples of "${decodeWordSlug(word)}"`),
+export const generateMetadata = ({ params }: Props): Metadata => ({
+  title: createTitle(`Examples of "${decodeParameters(params).word ?? ""}"`),
 });
 
 export default async ({
-  params: { word },
+  params,
   searchParams,
 }: Props): Promise<JSX.Element> => {
-  word = normalizeText(decodeWordSlug(word));
+  const word = normalizeText(decodeParameters(params).word ?? "");
   const canonicalForm = await canonicalFormFinder.find(word);
 
   if (canonicalForm && word !== canonicalForm) {
