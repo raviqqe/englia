@@ -38,6 +38,12 @@ describe(validateSynonyms.name, () => {
     );
   });
 
+  it("validates a synonym for a capitalized word", () => {
+    expect(validateSynonyms("Foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
+      true
+    );
+  });
+
   it("validates a capitalized synonym", () => {
     expect(validateSynonyms("foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
       false
