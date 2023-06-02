@@ -25,7 +25,7 @@ it("generates valid examples", async () => {
   expect(streamCache.delete).not.toHaveBeenCalled();
 });
 
-it("deletes cache if examples are invalid", async () => {
+it("deletes cache", async () => {
   const example = "bar";
 
   streamCache.getOrSet.mockImplementation(async () =>
@@ -43,4 +43,31 @@ it("deletes cache if examples are invalid", async () => {
   expect(await toArray(service.generate("foo", [], {}))).toEqual([example]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(1, "word=foo");
+});
+
+it("deletes cache with part of speech and description", async () => {
+  const example = "bar";
+
+  streamCache.getOrSet.mockImplementation(async () =>
+    toStream(
+      (async function* () {
+        yield new TextEncoder().encode(example);
+      })()
+    )
+  );
+  const service = new CachedExampleGenerationService(
+    exampleGenerationService,
+    new ExampleCache(streamCache)
+  );
+
+  expect(
+    await toArray(
+      service.generate("foo", [], { description: "baz", partOfSpeech: "noun" })
+    )
+  ).toEqual([example]);
+
+  expect(streamCache.delete).toHaveBeenNthCalledWith(
+    1,
+    "description=baz&partOfSpeech=noun&word=foo"
+  );
 });
