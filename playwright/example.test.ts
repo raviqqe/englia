@@ -10,5 +10,5 @@ test("searches examples", async ({ baseURL, page }) => {
 
   await page.getByText("View", { exact: true }).click();
 
-  await expect(page).toHaveURL(/apple/);
+  await expect(page.locator("h1")).toHaveText(/apple/);
 });
