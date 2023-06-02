@@ -1,5 +1,5 @@
 import { it, describe, expect } from "vitest";
-import { normalizeSynonymSimilarities, validateSynonyms } from "./synonym.js";
+import { normalizeSynonymSimilarities, areSynonymsValid } from "./synonym.js";
 
 describe(normalizeSynonymSimilarities.name, () => {
   it("normalizes nothing", () => {
@@ -27,25 +27,25 @@ describe(normalizeSynonymSimilarities.name, () => {
   });
 });
 
-describe(validateSynonyms.name, () => {
+describe(areSynonymsValid.name, () => {
   it("validates nothing", () => {
-    expect(validateSynonyms("foo", [])).toBe(true);
+    expect(areSynonymsValid("foo", [])).toBe(true);
   });
 
   it("validates a synonym", () => {
-    expect(validateSynonyms("foo", [{ similarity: 0.5, word: "bar" }])).toBe(
+    expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "bar" }])).toBe(
       true
     );
   });
 
   it("validates a synonym for a capitalized word", () => {
-    expect(validateSynonyms("Foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
+    expect(areSynonymsValid("Foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
       true
     );
   });
 
   it("validates a capitalized synonym", () => {
-    expect(validateSynonyms("foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
+    expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
       false
     );
   });

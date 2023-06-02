@@ -5,7 +5,7 @@ import {
   deserializeSynonyms,
 } from "@/domain.js";
 
-export class SynonymCache {
+export class SynonymCache implements ClearableCache {
   constructor(private readonly streamCache: StreamCache) {}
 
   public async *getOrSet(

@@ -47,7 +47,7 @@ export const deserializeSynonyms = (
 ): AsyncIterable<Synonym> =>
   map(parseLines(toIterable(toStringStream(stream))), validateSynonym);
 
-export const validateSynonyms = (
+export const areSynonymsValid = (
   word: string,
   synonyms: Synonym[]
 ): boolean => {
