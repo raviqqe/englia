@@ -5,7 +5,6 @@ import {
   buildDefinitionUrl,
   createTitle,
   decodeParameters,
-  decodeWordSlug,
   generateWordDefinitionDescription,
   sanitizeInput,
 } from "./utility.js";
@@ -23,20 +22,6 @@ describe(sanitizeInput.name, () => {
     expect(sanitizeInput("foo/bar")).toBe("foobar");
     expect(sanitizeInput("foo[bar")).toBe("foobar");
     expect(sanitizeInput("foo]bar")).toBe("foobar");
-  });
-});
-
-describe(decodeWordSlug.name, () => {
-  it("decodes a word slug", () => {
-    expect(decodeWordSlug("foo%3D")).toBe("foo=");
-  });
-
-  it("decodes é", () => {
-    expect(decodeWordSlug("%C3%A9")).toBe("é");
-  });
-
-  it("decodes a default word slug", () => {
-    expect(decodeWordSlug(encodeURIComponent("[word]"))).toBe("");
   });
 });
 
