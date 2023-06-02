@@ -6,5 +6,5 @@ test("searches a definition", async ({ baseURL, page }) => {
   await page.getByPlaceholder(/type in.*/i).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
-  await expect(page).toHaveTitle(/apple/);
+  await expect(page.locator("h1")).toHaveText(/apple/);
 });
