@@ -49,4 +49,19 @@ describe(areSynonymsValid.name, () => {
       false
     );
   });
+
+  it("validates a synonym for the same word", () => {
+    expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "foo" }])).toBe(
+      false
+    );
+  });
+
+  it("validates duplicate synonyms", () => {
+    expect(
+      areSynonymsValid("foo", [
+        { similarity: 0.5, word: "bar" },
+        { similarity: 0.5, word: "bar" },
+      ])
+    ).toBe(false);
+  });
 });
