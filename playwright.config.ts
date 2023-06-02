@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import configuration from "./src/configuration.json" assert { type: "json" };
 
 export default defineConfig({
-  testDir: "./test/e2e",
+  testDir: "./playwright",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "html",
