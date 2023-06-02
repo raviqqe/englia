@@ -36,7 +36,7 @@ Generate ${limit} sentences of example usage of the word "${word}"${withDescript
 
 - Each sentence must start in a new line.
 - Each sentence must start immediately in each line and end with proper punctuation.
-- Each sentence must include the word, "${word}" or their variants.
+- Each sentence must include the word, "${word}" or one of their variants.
   - Variants: ${variants.map((variant) => `"${variant}"`).join(", ")}
 - You should show only the sentences with no prologue text.
 - If you cannot generate any sentence for any reason, you must output nothing.
