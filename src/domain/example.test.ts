@@ -22,6 +22,10 @@ describe(areExamplesValid.name, () => {
     expect(areExamplesValid("foo bar\nbaz foo", ["foo"])).toBe(true);
   });
 
+  it("validates examples with a blank line", () => {
+    expect(areExamplesValid("foo bar\n\nbaz foo", ["foo"])).toBe(true);
+  });
+
   it("validates invalid examples", () => {
     expect(areExamplesValid("foo bar\nbaz qux", ["foo"])).toBe(false);
   });
