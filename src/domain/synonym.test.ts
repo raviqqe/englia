@@ -38,6 +38,15 @@ describe(areSynonymsValid.name, () => {
     );
   });
 
+  it("validates synonyms", () => {
+    expect(
+      areSynonymsValid("foo", [
+        { similarity: 0.5, word: "bar" },
+        { similarity: 0.5, word: "baz" },
+      ])
+    ).toBe(true);
+  });
+
   it("validates a synonym for a capitalized word", () => {
     expect(areSynonymsValid("Foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
       true
@@ -48,5 +57,20 @@ describe(areSynonymsValid.name, () => {
     expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
       false
     );
+  });
+
+  it("validates a synonym for the same word", () => {
+    expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "foo" }])).toBe(
+      false
+    );
+  });
+
+  it("validates duplicate synonyms", () => {
+    expect(
+      areSynonymsValid("foo", [
+        { similarity: 0.5, word: "bar" },
+        { similarity: 0.5, word: "bar" },
+      ])
+    ).toBe(false);
   });
 });

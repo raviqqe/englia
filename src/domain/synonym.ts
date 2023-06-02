@@ -56,7 +56,9 @@ export const areSynonymsValid = (
   return (
     !synonyms.length ||
     !word[0] ||
-    isUpperCase(word[0]) ||
-    synonyms.some(({ word }) => isLowerCase(word[0] ?? ""))
+    ((isUpperCase(word[0]) ||
+      synonyms.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
+      new Set([word, ...synonyms.map(({ word }) => word)]).size ===
+        synonyms.length + 1)
   );
 };
