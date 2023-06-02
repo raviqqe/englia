@@ -38,7 +38,7 @@ interface Props {
 export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head>
-      <meta http-equiv="content-language" content="en-us" />
+      <meta content="en" httpEquiv="content-language" />
       <Script
         data-domain={configuration.domain}
         defer
