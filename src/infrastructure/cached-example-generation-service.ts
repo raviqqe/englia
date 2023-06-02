@@ -1,6 +1,6 @@
+import { ExampleOptions } from "@/application/example-lister.js";
 import { type ExampleCache } from "./example-cache.js";
 import { type ExampleGenerationService } from "./example-generation-service.js";
-import { type ExampleOptions } from "@/application/example-lister.js";
 
 export class CachedExampleGenerationService
   implements ExampleGenerationService
@@ -12,10 +12,11 @@ export class CachedExampleGenerationService
 
   public async *generate(
     word: string,
-    options: ExampleOptions & { variants?: string[] }
+    variants: string[],
+    options: ExampleOptions
   ): AsyncIterable<string> {
-    yield* this.cache.getOrSet(word, {}, () =>
-      this.service.generate(word, options)
+    yield* this.cache.getOrSet(word, options, () =>
+      this.service.generate(word, variants, options)
     );
   }
 }

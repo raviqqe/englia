@@ -11,6 +11,7 @@ export class OpenAiExampleGenerationService
 
   public generate(
     word: string,
+    _variants: string[],
     options: ExampleOptions
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(this.buildPrompt(word, options));

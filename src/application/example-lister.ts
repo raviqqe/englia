@@ -31,6 +31,6 @@ export class ExampleLister {
 
     await this.eventRepository.create(canonicalForm);
 
-    yield* this.service.generate(word, { ...options, variants });
+    yield* this.service.generate(word, variants, options);
   }
 }

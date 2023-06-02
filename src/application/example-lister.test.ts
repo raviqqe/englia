@@ -7,9 +7,11 @@ import {
   wordEventRepository,
   exampleGenerationService,
 } from "@/infrastructure/test.js";
+import { WordVariantLister } from "./word-variant-lister.js";
 
 const lister = new ExampleLister(
   exampleGenerationService,
+  new WordVariantLister(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
   wordEventRepository
 );
