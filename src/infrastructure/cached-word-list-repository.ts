@@ -1,6 +1,6 @@
 import { defer, filter } from "@raviqqe/hidash/promise";
 import { sortBy } from "lodash-unified";
-import { type DataClearer } from "./data-clearer.js";
+import { type CachedRepository } from "./data-clearer.js";
 import { type WordListRepository } from "./word-list-repository.js";
 import {
   type WordList,
@@ -9,7 +9,7 @@ import {
 } from "@/domain.js";
 
 export class CachedWordListRepository
-  implements WordListRepository, DataClearer
+  implements WordListRepository, CachedRepository
 {
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id)

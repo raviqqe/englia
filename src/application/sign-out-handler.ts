@@ -1,12 +1,12 @@
 import {
-  type DataClearer,
+  type CachedRepository,
   type AuthenticationController,
 } from "@/infrastructure.js";
 
 export class SignOutHandler {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly caches: DataClearer[]
+    private readonly caches: CachedRepository[]
   ) {}
 
   public async signOut(): Promise<void> {

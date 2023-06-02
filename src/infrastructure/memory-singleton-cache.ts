@@ -1,9 +1,9 @@
-import { type DataClearer } from "./data-clearer.js";
+import { type CachedRepository } from "./data-clearer.js";
 import { SingletonCache } from "./singleton-cache.js";
 
 export class MemorySingletonCache<T>
   extends SingletonCache<T>
-  implements DataClearer
+  implements CachedRepository
 {
   private value: T | null = null;
 

@@ -1,3 +1,3 @@
-export interface DataClearer {
+export interface CachedRepository {
   clear(): Promise<void>;
 }
