@@ -4,6 +4,7 @@ import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
   createTitle,
+  decodeParameters,
   decodeWordSlug,
   generateWordDefinitionDescription,
   sanitizeInput,
@@ -89,5 +90,11 @@ describe(buildCanonicalWordUrl.name, () => {
         ],
       })
     ).toBe(`https://${configuration.domain}/definition/Foo`);
+  });
+});
+
+describe(decodeParameters.name, () => {
+  it("decodes spaces", () => {
+    expect(decodeParameters({ foo: "bar%20baz" })).toEqual({ foo: "bar baz" });
   });
 });
