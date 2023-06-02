@@ -2,5 +2,5 @@ import { type Mocked, vi } from "vitest";
 import { type CachedRepository } from "../cached-repository.js";
 
 export const cachedRepository: Mocked<CachedRepository> = {
-  clear: vi.fn(async () => {}),
+  clearCache: vi.fn(async () => {}),
 };

@@ -11,7 +11,7 @@ export class SignInHandler {
   ) {}
 
   public async signIn(provider: AuthenticationProvider): Promise<void> {
-    await Promise.all(this.caches.map((cache) => cache.clear()));
+    await Promise.all(this.caches.map((cache) => cache.clearCache()));
 
     await this.authenticationController.signIn(provider);
   }

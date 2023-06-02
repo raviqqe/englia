@@ -12,5 +12,5 @@ const handler = new SignOutHandler(authenticationController, [
 it("clears caches", async () => {
   await handler.signOut();
 
-  expect(cachedRepository.clear).toHaveBeenCalled();
+  expect(cachedRepository.clearCache).toHaveBeenCalled();
 });

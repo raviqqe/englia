@@ -11,5 +11,5 @@ const handler = new SignInHandler(authenticationController, [cachedRepository]);
 it("clears caches", async () => {
   await handler.signIn(AuthenticationProvider.Apple);
 
-  expect(cachedRepository.clear).toHaveBeenCalled();
+  expect(cachedRepository.clearCache).toHaveBeenCalled();
 });

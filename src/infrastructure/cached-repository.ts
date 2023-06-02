@@ -1,3 +1,3 @@
 export interface CachedRepository {
-  clear(): Promise<void>;
+  clearCache(): Promise<void>;
 }

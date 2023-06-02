@@ -12,6 +12,6 @@ export class SignOutHandler {
   public async signOut(): Promise<void> {
     await this.authenticationController.signOut();
 
-    await Promise.all(this.caches.map((cache) => cache.clear()));
+    await Promise.all(this.caches.map((cache) => cache.clearCache()));
   }
 }

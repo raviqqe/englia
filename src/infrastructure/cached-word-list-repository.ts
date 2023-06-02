@@ -85,7 +85,7 @@ export class CachedWordListRepository
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
-  public async clear(): Promise<void> {
+  public async clearCache(): Promise<void> {
     this.lists = {};
     this.words = {};
   }
