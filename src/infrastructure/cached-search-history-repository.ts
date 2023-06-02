@@ -1,10 +1,10 @@
 import { flatSlice, filter } from "@raviqqe/hidash/promise";
-import { type DataClearer } from "./data-clearer.js";
+import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 
 export class CachedSearchHistoryRepository
-  implements SearchHistoryRepository, DataClearer
+  implements SearchHistoryRepository, CachedRepository
 {
   private words: SavedWord[] = [];
 
@@ -30,7 +30,7 @@ export class CachedSearchHistoryRepository
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
-  public async clear(): Promise<void> {
+  public async clearCache(): Promise<void> {
     this.words = [];
   }
 
