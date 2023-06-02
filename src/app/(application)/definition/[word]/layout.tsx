@@ -13,18 +13,15 @@ import {
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components.js";
-import { decodeWordSlug } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge.js";
+import { decodeParameters } from "@/app/utility.js";
 
 interface Props extends PageProps {
   children: ReactNode;
 }
 
-export default async ({
-  params: { word },
-  children,
-}: Props): Promise<JSX.Element> => {
-  word = decodeWordSlug(word);
+export default async ({ params, children }: Props): Promise<JSX.Element> => {
+  const word = decodeParameters(params).word ?? "";
   const definition = await wordDefinitionFinder.find(word);
 
   return (

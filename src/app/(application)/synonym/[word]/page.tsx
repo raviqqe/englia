@@ -3,7 +3,7 @@ import { redirect } from "next/navigation.js";
 import styles from "./page.module.scss";
 import { SynonymSet } from "@/app/components/client.js";
 import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
-import { createTitle, decodeWordSlug } from "@/app/utility.js";
+import { createTitle, decodeParameters } from "@/app/utility.js";
 import { canonicalFormFinder, wordExistenceChecker } from "@/main/edge.js";
 
 export const runtime = "edge";
@@ -14,12 +14,12 @@ interface Props {
   };
 }
 
-export const generateMetadata = ({ params: { word } }: Props): Metadata => ({
-  title: createTitle(`Synonyms of "${decodeWordSlug(word)}"`),
+export const generateMetadata = ({ params }: Props): Metadata => ({
+  title: createTitle(`Synonyms of "${decodeParameters(params).word ?? ""}"`),
 });
 
-export default async ({ params: { word } }: Props): Promise<JSX.Element> => {
-  word = decodeWordSlug(word);
+export default async ({ params }: Props): Promise<JSX.Element> => {
+  const word = decodeParameters(params).word ?? "";
   const canonicalForm = await canonicalFormFinder.find(word);
 
   if (canonicalForm && word !== canonicalForm) {
