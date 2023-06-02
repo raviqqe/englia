@@ -3,6 +3,7 @@ import {
   canonicalFormFinder,
   textHttpClient,
   wordExistenceChecker,
+  wordVariantLister,
 } from "./edge.js";
 import { ExampleLister } from "@/application/example-lister.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
@@ -160,6 +161,7 @@ export const synonymLister = new SynonymLister(
 
 export const exampleLister = new ExampleLister(
   exampleGenerationService,
+  wordVariantLister,
   canonicalFormFinder,
   new FirestoreWordEventRepository(firebaseApp, "exampleEvents")
 );

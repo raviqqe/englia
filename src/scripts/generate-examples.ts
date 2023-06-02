@@ -12,6 +12,6 @@ const [, , word] = z
 
 for await (const delta of new OpenAiExampleGenerationService(
   new OpenAiChatCompleter(new OpenAIApi(new Configuration({ apiKey })))
-).generate(word, {})) {
+).generate(word, [], {})) {
   process.stdout.write(delta);
 }

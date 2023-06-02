@@ -1,6 +1,7 @@
 export * from "./domain/attribute.js";
 export * from "./domain/authentication-provider.js";
 export * from "./domain/etymology.js";
+export * from "./domain/example.js";
 export * from "./domain/part-of-speech-definition.js";
 export * from "./domain/part-of-speech.js";
 export * from "./domain/quotation.js";
