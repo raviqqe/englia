@@ -28,7 +28,7 @@ import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-hist
 import { type PurchaseController } from "@/infrastructure/purchase-controller.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import {
-  type DataClearer,
+  type CachedRepository,
   type ErrorReporter,
   type SearchHistoryRepository,
 } from "@/infrastructure.js";
@@ -67,14 +67,14 @@ const currentUserRepository: CurrentUserRepository =
 const localSearchHistoryRepository: SearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
 
-const remoteSearchHistoryRepository: SearchHistoryRepository & DataClearer =
-  new CachedSearchHistoryRepository(
-    new FirestoreSearchHistoryRepository(
-      firebaseApp,
-      firebaseAuth,
-      configuration.searchHistory.batchSize
-    )
-  );
+const remoteSearchHistoryRepository: SearchHistoryRepository &
+  CachedRepository = new CachedSearchHistoryRepository(
+  new FirestoreSearchHistoryRepository(
+    firebaseApp,
+    firebaseAuth,
+    configuration.searchHistory.batchSize
+  )
+);
 
 const firestoreWordListRepository = new FirestoreWordListRepository(
   firebaseApp,
@@ -107,16 +107,16 @@ export const accountDeleter = new AccountDeleter(
   remoteSearchHistoryRepository
 );
 
-const dataClearers = [remoteSearchHistoryRepository, wordListRepository];
+const cachedRepositories = [remoteSearchHistoryRepository, wordListRepository];
 
 export const signInHandler = new SignInHandler(
   authenticationController,
-  dataClearers
+  cachedRepositories
 );
 
 export const signOutHandler = new SignOutHandler(
   authenticationController,
-  dataClearers
+  cachedRepositories
 );
 
 export const searchHistoryLister = new SearchHistoryLister(
