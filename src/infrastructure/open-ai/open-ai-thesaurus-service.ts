@@ -105,9 +105,6 @@ List synonyms of the word, "${word}" with their similarities.
 {"similarity":0.39,"word":"peewee"}
 {"similarity":0.36,"word":"narrow"}
 {"similarity":0.34,"word":"short"}
-
-## Example 3
-
-`.trimStart();
+`.trim();
   }
 }
