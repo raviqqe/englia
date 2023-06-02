@@ -11,7 +11,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
   ) {}
 
   public async *list(word: string): AsyncIterable<Synonym> {
-    const words = new Set<string>([word]);
+    const words = new Set([word]);
 
     for await (const synonym of map(
       parseLines(this.chatCompleter.complete(this.buildPrompt(word))),
