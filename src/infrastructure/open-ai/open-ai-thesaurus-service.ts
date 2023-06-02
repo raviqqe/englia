@@ -34,6 +34,9 @@ List synonyms of the word, "${word}" with their similarities.
 - JSON Lines
   - Each line has a type of \`{ similarity: number, word: string }\` in TypeScript.
   - Maximum number of lines: ${this.limit}
+- Words must be in lower case unless if they are necessary to be capitalized.
+  - Examples: good, bad, go, find
+  - Exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
 - Words must not duplicate among lines.
