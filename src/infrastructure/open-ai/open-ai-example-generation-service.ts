@@ -11,14 +11,17 @@ export class OpenAiExampleGenerationService
 
   public generate(
     word: string,
-    _variants: string[],
+    variants: string[],
     options: ExampleOptions
   ): AsyncIterable<string> {
-    return this.chatCompleter.complete(this.buildPrompt(word, options));
+    return this.chatCompleter.complete(
+      this.buildPrompt(word, variants, options)
+    );
   }
 
   private buildPrompt(
     word: string,
+    variants: string[],
     { description, partOfSpeech }: ExampleOptions
   ): string {
     const withDescription = description
@@ -33,6 +36,8 @@ Generate ${limit} sentences of example usage of the word "${word}"${withDescript
 
 - Each sentence must start in a new line.
 - Each sentence must start immediately in each line and end with proper punctuation.
+- Each sentence must include the word, "${word}" or their variants.
+  - Variants: ${variants.map((variant) => `"${variant}"`).join(", ")}
 - You should show only the sentences with no prologue text.
 - If you cannot generate any sentence for any reason, you must output nothing.
 
