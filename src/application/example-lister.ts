@@ -3,6 +3,7 @@ import {
   type WordEventRepository,
   type ExampleGenerationService,
 } from "@/infrastructure.js";
+import { WordVariantLister } from "./word-variant-lister.js";
 
 export interface ExampleOptions {
   description?: string;
@@ -12,6 +13,7 @@ export interface ExampleOptions {
 export class ExampleLister {
   constructor(
     private readonly service: ExampleGenerationService,
+    private readonly wordVariantLister: WordVariantLister,
     private readonly canonicalFormFinder: CanonicalFormFinder,
     private readonly eventRepository: WordEventRepository
   ) {}
@@ -20,6 +22,7 @@ export class ExampleLister {
     word: string,
     options: ExampleOptions = {}
   ): AsyncIterable<string> {
+    const variants = await this.wordVariantLister.list(word);
     const canonicalForm = await this.canonicalFormFinder.find(word);
 
     if (!canonicalForm) {
@@ -28,6 +31,6 @@ export class ExampleLister {
 
     await this.eventRepository.create(canonicalForm);
 
-    yield* this.service.generate(word, options);
+    yield* this.service.generate(word, { ...options, variants });
   }
 }

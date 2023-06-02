@@ -12,9 +12,9 @@ export class CachedExampleGenerationService
 
   public async *generate(
     word: string,
-    options: ExampleOptions
+    options: ExampleOptions & { variants?: string[] }
   ): AsyncIterable<string> {
-    yield* this.cache.getOrSet(word, options, () =>
+    yield* this.cache.getOrSet(word, {}, () =>
       this.service.generate(word, options)
     );
   }
