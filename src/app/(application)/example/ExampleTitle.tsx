@@ -8,6 +8,6 @@ export const ExampleTitle = (): JSX.Element => {
   const { word } = decodeParameters(useParams());
 
   return (
-    <Title badge={<AiBadge />}>Examples{word ? `of "${word}"` : ""}</Title>
+    <Title badge={<AiBadge />}>Examples{word ? ` of "${word}"` : ""}</Title>
   );
 };
