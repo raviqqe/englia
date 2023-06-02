@@ -97,4 +97,12 @@ describe(decodeParameters.name, () => {
   it("decodes spaces", () => {
     expect(decodeParameters({ foo: "bar%20baz" })).toEqual({ foo: "bar baz" });
   });
+
+  it("decodes nothing", () => {
+    expect(decodeParameters({ foo: "" })).toEqual({ foo: "" });
+  });
+
+  it("decodes a placeholder", () => {
+    expect(decodeParameters({ foo: "[foo]" })).toEqual({ foo: "" });
+  });
 });

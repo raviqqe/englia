@@ -109,4 +109,7 @@ export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
 
 export const decodeParameters = (
   parameters: Record<string, string>
-): Record<string, string> => mapValues(parameters, decodeURIComponent);
+): Record<string, string> =>
+  mapValues(parameters, (slug) =>
+    slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug)
+  );
