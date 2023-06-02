@@ -1,6 +1,6 @@
 import { defer, filter } from "@raviqqe/hidash/promise";
 import { sortBy } from "lodash-unified";
-import { type CachedRepository } from "./data-clearer.js";
+import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";
 import {
   type WordList,

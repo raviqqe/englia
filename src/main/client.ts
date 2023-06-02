@@ -107,16 +107,16 @@ export const accountDeleter = new AccountDeleter(
   remoteSearchHistoryRepository
 );
 
-const dataClearers = [remoteSearchHistoryRepository, wordListRepository];
+const cachedRepositories = [remoteSearchHistoryRepository, wordListRepository];
 
 export const signInHandler = new SignInHandler(
   authenticationController,
-  dataClearers
+  cachedRepositories
 );
 
 export const signOutHandler = new SignOutHandler(
   authenticationController,
-  dataClearers
+  cachedRepositories
 );
 
 export const searchHistoryLister = new SearchHistoryLister(

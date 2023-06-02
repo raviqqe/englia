@@ -1,5 +1,5 @@
 import { Cache } from "./cache.js";
-import { type CachedRepository } from "./data-clearer.js";
+import { type CachedRepository } from "./cached-repository.js";
 
 export class MemoryCache<T> extends Cache<T> implements CachedRepository {
   private values: Record<string, T> = {};

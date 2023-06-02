@@ -1,4 +1,4 @@
-import { type CachedRepository } from "./data-clearer.js";
+import { type CachedRepository } from "./cached-repository.js";
 import { SingletonCache } from "./singleton-cache.js";
 
 export class MemorySingletonCache<T>
