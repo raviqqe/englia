@@ -2,6 +2,7 @@ import { type Metadata } from "next";
 import {
   buildCanonicalWordUrl,
   createTitle,
+  decodeParameters,
   decodeWordSlug,
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
@@ -14,9 +15,9 @@ export interface Props {
 }
 
 export const generateMetadata = async ({
-  params: { word },
+  params,
 }: Props): Promise<Metadata> => {
-  word = decodeWordSlug(word);
+  const word = decodeParameters(params);
   const definition = await wordDefinitionFinder.find(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
 
