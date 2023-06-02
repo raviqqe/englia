@@ -4,10 +4,10 @@ import {
   toStream,
   toStringStream,
 } from "@raviqqe/hidash/stream";
+import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
 import { formatJson } from "@/domain/utility/server.js";
-import { DeletableCache } from "./deletable-cache.js";
 
 export class ExampleCache implements DeletableCache {
   constructor(private readonly cache: StreamCache & DeletableCache) {}

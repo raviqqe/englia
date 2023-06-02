@@ -1,6 +1,6 @@
-import { ExampleOptions } from "@/application/example-lister.js";
 import { type ExampleCache } from "./example-cache.js";
 import { type ExampleGenerationService } from "./example-generation-service.js";
+import { type ExampleOptions } from "@/application/example-lister.js";
 import { areExamplesValid } from "@/domain.js";
 
 export class CachedExampleGenerationService
