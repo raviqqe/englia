@@ -7,9 +7,10 @@ import {
 import { type StreamCache } from "./stream-cache.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
 import { formatJson } from "@/domain/utility/server.js";
+import { DeletableCache } from "./deletable-cache.js";
 
-export class ExampleCache {
-  constructor(private readonly streamCache: StreamCache) {}
+export class ExampleCache implements DeletableCache {
+  constructor(private readonly cache: StreamCache & DeletableCache) {}
 
   public async *getOrSet(
     word: string,
@@ -18,13 +19,20 @@ export class ExampleCache {
   ): AsyncIterable<string> {
     yield* toIterable(
       toStringStream(
-        await this.streamCache.getOrSet(
+        await this.cache.getOrSet(
           this.createKey(word, options),
           // eslint-disable-next-line @typescript-eslint/require-await
           async () => toByteStream(toStream(getValue()))
         )
       )
     );
+  }
+
+  public async delete(
+    word: string,
+    options: ExampleOptions = {}
+  ): Promise<void> {
+    await this.cache.delete(this.createKey(word, options));
   }
 
   private createKey(word: string, options: ExampleOptions): string {
