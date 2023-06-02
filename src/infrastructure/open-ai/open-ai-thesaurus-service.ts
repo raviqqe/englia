@@ -103,7 +103,6 @@ List synonyms of the word, "${word}" with their similarities.
 {"similarity":0.41,"word":"microscopic"}
 {"similarity":0.4,"word":"snug"}
 {"similarity":0.39,"word":"peewee"}
-{"similarity":0.37,"word":"funsize"}
 {"similarity":0.36,"word":"narrow"}
 {"similarity":0.34,"word":"short"}
 
