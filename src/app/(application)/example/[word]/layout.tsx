@@ -3,6 +3,7 @@ import styles from "./layout.module.scss";
 import { WordNotFoundMessage } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 import { wordExistenceChecker } from "@/main/edge.js";
+import { decodeParameters } from "@/app/utility.js";
 
 interface Props {
   params: {
@@ -11,11 +12,8 @@ interface Props {
   children?: ReactNode;
 }
 
-export default async ({
-  params: { word },
-  children,
-}: Props): Promise<JSX.Element> => {
-  word = normalizeText(word);
+export default async ({ params, children }: Props): Promise<JSX.Element> => {
+  const word = normalizeText(decodeParameters(params).word ?? "");
 
   return (await wordExistenceChecker.check(word)) ? (
     <div className={styles.container}>
