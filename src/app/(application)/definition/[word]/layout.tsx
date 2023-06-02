@@ -13,8 +13,8 @@ import {
   WiktionaryNotice,
   WordNotFoundMessage,
 } from "@/app/components.js";
-import { wordDefinitionFinder } from "@/main/edge.js";
 import { decodeParameters } from "@/app/utility.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
 
 interface Props extends PageProps {
   children: ReactNode;
