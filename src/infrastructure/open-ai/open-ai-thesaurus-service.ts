@@ -36,7 +36,7 @@ List synonyms of the word, "${word}" with their similarities.
   - Maximum number of lines: ${this.limit}
 - Words must be in lower case unless if they are necessary to be capitalized.
   - Examples: good, bad, go, find
-	- Examples of exceptions: English, USA
+  - Examples of exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
 - Words must not duplicate among lines.
