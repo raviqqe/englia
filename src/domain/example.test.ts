@@ -6,6 +6,10 @@ describe(areExamplesValid.name, () => {
     expect(areExamplesValid("", [])).toBe(false);
   });
 
+  it("validates a blank line", () => {
+    expect(areExamplesValid("\n", [])).toBe(false);
+  });
+
   it("validates an example with no word", () => {
     expect(areExamplesValid("foo", [])).toBe(false);
   });
