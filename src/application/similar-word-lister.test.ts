@@ -3,11 +3,14 @@ import { SimilarWordLister } from "./similar-word-lister.js";
 import { MemoryCache } from "@/infrastructure/memory-cache.js";
 import { wordSuggestionService } from "@/infrastructure/test.js";
 
-const cache = new MemoryCache<string[]>();
-const finder = new SimilarWordLister(wordSuggestionService, cache, 2);
+let finder: SimilarWordLister;
 
 beforeEach(async () => {
-  await cache.clear();
+  finder = new SimilarWordLister(
+    wordSuggestionService,
+    new MemoryCache<string[]>(),
+    2
+  );
 });
 
 it("finds similar words", async () => {
