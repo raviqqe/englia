@@ -10,9 +10,11 @@ interface Props {
     definition: PartOfSpeechDefinition;
     variants: string[];
     word: string;
+    partOfSpeech: string;
   }>;
   variants: string[];
   word: string;
+  partOfSpeech: string;
 }
 
 export const PartOfSpeechDefinitionList = ({
@@ -21,6 +23,7 @@ export const PartOfSpeechDefinitionList = ({
   component,
   variants,
   word,
+  partOfSpeech,
 }: Props): JSX.Element | null => {
   const Component = component;
 
@@ -31,6 +34,7 @@ export const PartOfSpeechDefinitionList = ({
           <Component
             actionable={actionable}
             definition={definition}
+            partOfSpeech={partOfSpeech}
             variants={variants}
             word={word}
           />
