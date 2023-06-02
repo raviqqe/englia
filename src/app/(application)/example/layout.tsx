@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
 import { ExampleForm } from "./ExampleForm.jsx";
+import { ExampleTitle } from "./ExampleTitle.jsx";
 import styles from "./layout.module.scss";
 import { GoogleAd } from "@/app/components/client.js";
-import { ExampleTitle } from "./ExampleTitle.jsx";
 
 interface Props {
   children?: ReactNode;
