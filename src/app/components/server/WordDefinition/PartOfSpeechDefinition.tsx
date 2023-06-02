@@ -17,12 +17,14 @@ interface Props {
   definition: domain.PartOfSpeechDefinition;
   variants: string[];
   word: string;
+  partOfSpeech: string;
 }
 
 export const PartOfSpeechDefinition = ({
   actionable,
   definition: { attributes, description, quotations, subDefinitions },
   word,
+  partOfSpeech,
   variants,
 }: Props): JSX.Element => (
   <ExampleProvider>
@@ -64,6 +66,7 @@ export const PartOfSpeechDefinition = ({
           actionable={actionable}
           component={PartOfSpeechDefinition}
           definitions={subDefinitions}
+          partOfSpeech={partOfSpeech}
           variants={variants}
           word={word}
         />
