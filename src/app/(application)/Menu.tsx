@@ -17,6 +17,7 @@ import {
   AiBadge,
   ApplicationName,
   HorizontalSeparator,
+  Image,
 } from "@/app/components.js";
 import configuration from "@/configuration.json";
 
@@ -29,6 +30,7 @@ export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
     <div className={classes("titleContainer", subtitleFont.className)}>
       <Link className={styles.title} href="/about" prefetch={false}>
+        <Image alt="Logo" src="/monochrome-icon.svg" width={42} height={42} />
         <ApplicationName />
       </Link>
       <p className={styles.subtitle}>{configuration.subtitle}</p>
