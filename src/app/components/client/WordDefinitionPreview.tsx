@@ -24,11 +24,7 @@ const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
           {part}
         </span>
       )),
-      (index) => (
-        <span className={styles.separator} key={index}>
-          {" / "}
-        </span>
-      )
+      " / "
     )}
   </>
 );
@@ -47,7 +43,7 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
-      <div>
+      <div className={styles.partsOfSpeech}>
         <Suspense fallback={<LoadingText />}>
           <PartOfSpeechList word={word} />
         </Suspense>

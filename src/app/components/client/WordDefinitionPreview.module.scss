@@ -24,17 +24,16 @@
   gap: 0.8rem;
 }
 
+.partsOfSpeech {
+  color: var(--secondary-text-color);
+}
+
 .partOfSpeech {
-  color: var(--primary-text-color);
   font-weight: 500;
 }
 
-.separator {
-  color: var(--secondary-text-color);
-}
-
 .description {
-  color: var(--secondary-text-color);
+  color: var(--primary-text-color);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
