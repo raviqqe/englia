@@ -21,7 +21,9 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
     [value]
   );
 
-  return synonyms?.length ? (
+  return error ? (
+    <ErrorMessage error={error} />
+  ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
       {synonyms.map(({ word, similarity }) => (
         <li key={word}>
