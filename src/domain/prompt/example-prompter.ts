@@ -55,8 +55,7 @@ She was surprised to discover that her favorite author was actually her neighbor
     options: ExampleOptions
   ): string {
     return (
-      this.engine.buildPrompt(this.buildInput(word, variants, options)) +
-      "\nBOT:"
+      this.engine.buildPrompt(this.buildInput(word, variants, options)) + "BOT:"
     );
   }
 
