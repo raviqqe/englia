@@ -19,7 +19,6 @@ export default (): JSX.Element => (
     <Title>Word Definitions</Title>
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
-      {/* @ts-expect-error server component */}
       <WordsOfTheDay prefetch={false} />
     </div>
   </div>

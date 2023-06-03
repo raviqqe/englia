@@ -16,6 +16,7 @@ interface AutomaticAsyncIterableState<T> {
   done: boolean;
   value: T[] | null;
   loading: boolean;
+  error: unknown;
 }
 
 const chunk = <T>(value: T) => [value];
@@ -91,7 +92,7 @@ const useAutomaticAsyncIterableState = <T>({
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
-  useAsync(next, [next]);
+  const { error } = useAsync(next, [next]);
 
-  return { done, loading, value };
+  return { done, error, loading, value };
 };
