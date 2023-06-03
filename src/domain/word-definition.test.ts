@@ -392,6 +392,10 @@ describe(getDescriptions.name, () => {
                         name: "bar",
                         values: [{ attributes: [], value: "baz" }],
                       },
+                      {
+                        name: "qux",
+                        values: [],
+                      },
                     ],
                     description: "foo",
                     examples: [],
@@ -407,6 +411,6 @@ describe(getDescriptions.name, () => {
           },
         ],
       })
-    ).toEqual(["(bar baz) foo"]);
+    ).toEqual(["(bar: baz, qux) foo"]);
   });
 });
