@@ -1,3 +1,4 @@
+import { isLowerCase } from "@raviqqe/hidash/string";
 import { range } from "lodash-unified";
 import { type TextHttpClient } from "./http.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
@@ -24,7 +25,7 @@ export class FrequentWordFetcher {
     }
 
     return [...words]
-      .filter((word) => word === word.toLocaleLowerCase() && !/-$/.test(word))
+      .filter((word) => isLowerCase(word) && !/-$/.test(word))
       .sort();
   }
 }
