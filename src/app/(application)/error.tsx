@@ -1,9 +1,9 @@
 "use client";
 
-import { errorReporter } from "@/main/client.js";
-import { useEffect } from "react";
+import { useAsync } from "react-use";
 import { Button, ErrorMessage } from "../components.js";
 import styles from "./error.module.scss";
+import { errorReporter } from "@/main/client.js";
 
 interface Props {
   error: Error;
@@ -11,8 +11,8 @@ interface Props {
 }
 
 export default ({ error, reset }: Props) => {
-  useEffect(() => {
-    errorReporter.report(error);
+  useAsync(async () => {
+    await errorReporter.report(error);
   }, [error]);
 
   return (
