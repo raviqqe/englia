@@ -10,11 +10,10 @@ export const redirectToCanonicalForm = async (
   const canonicalForm = await canonicalFormFinder.find(word);
 
   if (canonicalForm && word !== canonicalForm) {
-    redirect(
-      `${basePath}/${canonicalForm}` +
-        (size(searchParameters)
-          ? "?" + new URLSearchParams(searchParameters).toString()
-          : "")
-    );
+    const searchString = size(searchParameters)
+      ? "?" + new URLSearchParams(searchParameters).toString()
+      : "";
+
+    redirect(`${basePath}/${canonicalForm}${searchString}`);
   }
 };
