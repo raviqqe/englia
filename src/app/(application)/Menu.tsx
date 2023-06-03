@@ -23,7 +23,7 @@ import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
 
-const iconHeight = 42;
+const iconHeight = 30;
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
 
