@@ -61,14 +61,17 @@ She was surprised to discover that her favorite author was actually her neighbor
     variants: string[],
     { partOfSpeech, description }: ExampleOptions
   ): string {
-    return [
-      `Word: ${word}`,
-      variants.length ? `Variants: ${variants.join(", ")}` : null,
-      partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
-      description ? `Description: ${description}` : null,
-    ]
-      .filter(Boolean)
-      .map((line) => `- ${line}`)
-      .join("\n");
+    return (
+      "\n" +
+      [
+        `Word: ${word}`,
+        variants.length ? `Variants: ${variants.join(", ")}` : null,
+        partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
+        description ? `Description: ${description}` : null,
+      ]
+        .filter(Boolean)
+        .map((line) => `- ${line}`)
+        .join("\n")
+    );
   }
 }
