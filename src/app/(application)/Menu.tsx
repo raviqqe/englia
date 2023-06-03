@@ -17,11 +17,13 @@ import {
   AiBadge,
   ApplicationName,
   HorizontalSeparator,
+  Image,
 } from "@/app/components.js";
 import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
 
+const iconHeight = 30;
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
 
@@ -29,6 +31,12 @@ export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
     <div className={classes("titleContainer", subtitleFont.className)}>
       <Link className={styles.title} href="/about" prefetch={false}>
+        <Image
+          alt="Logo"
+          height={iconHeight}
+          src="/monochrome-icon.svg"
+          width={iconHeight * 0.94}
+        />
         <ApplicationName />
       </Link>
       <p className={styles.subtitle}>{configuration.subtitle}</p>
