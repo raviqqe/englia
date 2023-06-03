@@ -7,8 +7,21 @@ import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
 import { clientApiClient } from "@/main/client.js";
 
+const listPartsOfSpeech = cache((word: string) =>
+  clientApiClient.listPartsOfSpeech(word)
+);
+
 const findDefinition = cache((word: string) =>
   clientApiClient.findSimpleWordDefinition(word)
+);
+
+const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
+  // eslint-disable-next-line react/jsx-no-useless-fragment
+  <>
+    {use(listPartsOfSpeech(word))
+      .map((part) => <span className={styles.partOfSpeech}>{part}</span>)
+      .join(" / ")}
+  </>
 );
 
 const Description = ({ word }: { word: string }): JSX.Element => (
@@ -25,6 +38,9 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
+      <Suspense fallback={<LoadingText />}>
+        <PartOfSpeechList word={word} />
+      </Suspense>
       <Suspense fallback={<LoadingText />}>
         <Description word={word} />
       </Suspense>
