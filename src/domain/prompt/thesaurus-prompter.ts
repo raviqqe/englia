@@ -58,6 +58,37 @@ export class ThesaurusPrompter {
             {"similarity":0.42,"word":"acceptable"}
           `,
         },
+        {
+          input: "small",
+          response: `
+            {"similarity":0.87,"word":"miniature"}
+            {"similarity":0.85,"word":"tiny"}
+            {"similarity":0.78,"word":"little"}
+            {"similarity":0.75,"word":"petite"}
+            {"similarity":0.73,"word":"diminutive"}
+            {"similarity":0.72,"word":"minute"}
+            {"similarity":0.71,"word":"wee"}
+            {"similarity":0.68,"word":"compact"}
+            {"similarity":0.66,"word":"undersized"}
+            {"similarity":0.65,"word":"dinky"}
+            {"similarity":0.64,"word":"mini"}
+            {"similarity":0.63,"word":"midget"}
+            {"similarity":0.6,"word":"pint-sized"}
+            {"similarity":0.59,"word":"pocket-sized"}
+            {"similarity":0.58,"word":"bantam"}
+            {"similarity":0.57,"word":"fun-size"}
+            {"similarity":0.54,"word":"toy"}
+            {"similarity":0.53,"word":"shrimpy"}
+            {"similarity":0.5,"word":"fun-sized"}
+            {"similarity":0.44,"word":"minuscular"}
+            {"similarity":0.43,"word":"slender"}
+            {"similarity":0.41,"word":"microscopic"}
+            {"similarity":0.4,"word":"snug"}
+            {"similarity":0.39,"word":"peewee"}
+            {"similarity":0.36,"word":"narrow"}
+            {"similarity":0.34,"word":"short"}
+          `,
+        },
       ],
       "",
       { modelConfig: { maxTokens: 2048 } }
