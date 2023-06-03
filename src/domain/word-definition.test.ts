@@ -376,4 +376,41 @@ describe(getDescriptions.name, () => {
       )
     ).toEqual(["foo"]);
   });
+
+  it("gets descriptions with attributes", () => {
+    expect(
+      getDescriptions({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    attributes: [
+                      {
+                        name: "bar",
+                        values: [{ attributes: [], value: "baz" }],
+                      },
+                      {
+                        name: "qux",
+                        values: [],
+                      },
+                    ],
+                    description: "foo",
+                    examples: [],
+                    quotations: [],
+                    subDefinitions: [],
+                  },
+                ],
+                partOfSpeech: "noun",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      })
+    ).toEqual(["(bar: baz; qux) foo"]);
+  });
 });

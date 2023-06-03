@@ -53,6 +53,7 @@ export const PartOfSpeechDefinition = ({
             )}
         </p>
         <ExampleList
+          attributes={attributes}
           description={description}
           partOfSpeech={partOfSpeech}
           variants={variants}
