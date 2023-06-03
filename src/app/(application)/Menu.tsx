@@ -33,9 +33,9 @@ export const Menu = (): JSX.Element => (
       <Link className={styles.title} href="/about" prefetch={false}>
         <Image
           alt="Logo"
+          height={iconHeight}
           src="/monochrome-icon.svg"
           width={iconHeight * 0.94}
-          height={iconHeight}
         />
         <ApplicationName />
       </Link>
