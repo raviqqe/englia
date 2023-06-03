@@ -3,7 +3,7 @@
   "overrides": [
     {
       "files": [
-        "src/app/**/{head,layout,loading,page,robots,sitemap}.ts{,x}",
+        "src/app/**/{error,head,layout,loading,page,robots,sitemap}.ts{,x}",
         "src/pages/api/**/*.ts"
       ],
       "rules": {
