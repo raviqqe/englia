@@ -1,7 +1,7 @@
-import { ExamplePrompter } from "@/domain.js";
 import { type ExampleGenerationService } from "../example-generation-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
+import { ExamplePrompter } from "@/domain.js";
 
 const limit = 3;
 
