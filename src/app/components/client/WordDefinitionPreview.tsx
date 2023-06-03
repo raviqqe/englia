@@ -18,9 +18,12 @@ const findDefinition = cache((word: string) =>
 const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
-    {use(listPartsOfSpeech(word))
-      .map((part) => <span className={styles.partOfSpeech}>{part}</span>)
-      .join(" / ")}
+    {interleave(
+      use(listPartsOfSpeech(word)).map((part) => (
+        <span className={styles.partOfSpeech}>{part}</span>
+      )),
+      " / "
+    )}
   </>
 );
 
