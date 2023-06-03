@@ -6,7 +6,7 @@ import { frequentWordFetcher } from "@/main/edge.js";
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
