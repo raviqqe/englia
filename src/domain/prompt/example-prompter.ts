@@ -1,28 +1,21 @@
-import { CodeEngine } from "prompt-engine";
+import { ChatEngine } from "prompt-engine";
 
 export class ExamplePrompter {
-  private readonly engine: CodeEngine;
+  private readonly engine: ChatEngine;
 
   constructor(limit: number) {
-    this.engine = new CodeEngine(
+    this.engine = new ChatEngine(
       `
-List synonyms of a given word with their similarities. 
+Show ${limit} sentences of example usage of a given word. 
 
 # Output format
 
-- CSV
-	- Each line has cells of a similarity and word in this order.
-	- Maximum number of rows: ${limit}
-- Words must be in lower case unless if they are necessary to be capitalized.
-	- Examples: good, bad, go, find
-	- Exceptions: English, USA
-- Similarity must be a real number in the range from 0 to 1.
-- Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
-- The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
-      `.trim(),
+- Each sentence must start in a new line.
+- Each sentence must start immediately in each line and end with proper punctuation.
+- Each sentence must include the word or one of their variants.
+- You should show only the sentences with no prologue text.
+- If you cannot show any sentence for any reason, you must output nothing.
+`.trim(),
       [
         {
           input: "good",
