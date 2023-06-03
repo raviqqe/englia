@@ -17,7 +17,6 @@ const findDefinition = cache((word: string) =>
 );
 
 const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
     {interleave(
       use(listPartsOfSpeech(word)).map((part) => (
@@ -44,12 +43,16 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
-      <Suspense fallback={<LoadingText />}>
-        <PartOfSpeechList word={word} />
-      </Suspense>
-      <Suspense fallback={<LoadingText />}>
-        <Description word={word} />
-      </Suspense>
+      <div>
+        <Suspense fallback={<LoadingText />}>
+          <PartOfSpeechList word={word} />
+        </Suspense>
+      </div>
+      <div className={styles.description}>
+        <Suspense fallback={<LoadingText />}>
+          <Description word={word} />
+        </Suspense>
+      </div>
     </div>
     <div className={styles.links}>
       <Link href={buildDefinitionUrl(word)}>Definition</Link>・
