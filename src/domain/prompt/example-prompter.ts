@@ -11,8 +11,9 @@ export class ExamplePrompter {
   constructor(limit: number) {
     this.engine = new ChatEngine(
       `
-Show ${limit} sentences of example usage of a given word according to its part of speech and description if any is given. 
+Show ${limit} sentences of example usage of a given word according to its part of speech and description. 
 You can also use the word's variants instead of the word itself if any is given.
+Variants, parts of speech, and descriptions may or may not be provided.
 
 # Output format
 
@@ -53,7 +54,10 @@ She was surprised to discover that her favorite author was actually her neighbor
     variants: string[],
     options: ExampleOptions
   ): string {
-    return this.engine.buildPrompt(this.buildInput(word, variants, options));
+    return (
+      this.engine.buildPrompt(this.buildInput(word, variants, options)) +
+      "\nBOT:"
+    );
   }
 
   private buildInput(
@@ -61,17 +65,13 @@ She was surprised to discover that her favorite author was actually her neighbor
     variants: string[],
     { partOfSpeech, description }: ExampleOptions
   ): string {
-    return (
-      "\n" +
-      [
-        `Word: ${word}`,
-        variants.length ? `Variants: ${variants.join(", ")}` : null,
-        partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
-        description ? `Description: ${description}` : null,
-      ]
-        .filter(Boolean)
-        .map((line) => `- ${line}`)
-        .join("\n")
-    );
+    return [
+      `Word: ${word}`,
+      variants.length ? `Variants: ${variants.join(", ")}` : null,
+      partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
+      description ? `Description: ${description}` : null,
+    ]
+      .filter(Boolean)
+      .join("; ");
   }
 }
