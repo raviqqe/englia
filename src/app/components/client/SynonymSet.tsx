@@ -15,13 +15,18 @@ interface Props {
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => clientApiClient.listSynonyms(word), [word]);
-  const { done, value } = useAutomaticAsyncIterable(iterable);
+  const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeSynonymSimilarities(value),
     [value]
   );
 
-  return synonyms?.length ? (
+  return error ? (
+    <Message>
+      We couldn't find any synonyms for "{word}" because our AI is not
+      intelligent enough... yet.
+    </Message>
+  ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
       {synonyms.map(({ word, similarity }) => (
         <li key={word}>

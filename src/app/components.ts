@@ -17,6 +17,7 @@ export * from "./components/CircleButton.jsx";
 export * from "./components/CloseButton.jsx";
 export * from "./components/CloseIconButton.jsx";
 export * from "./components/Dialog.jsx";
+export * from "./components/ErrorMessage.jsx";
 export * from "./components/ExternalLink.jsx";
 export * from "./components/Field.jsx";
 export * from "./components/Flashcard.jsx";
