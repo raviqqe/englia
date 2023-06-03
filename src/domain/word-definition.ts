@@ -73,7 +73,7 @@ const getPartOfSpeechDescriptions = ({
     ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
     : [];
 
-const filterCommonDefinitions = ({
+export const filterCommonDefinitions = ({
   etymologies,
 }: WordDefinition): WordDefinition | null => {
   etymologies = etymologies
