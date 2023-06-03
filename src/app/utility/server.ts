@@ -1,4 +1,5 @@
 import { size } from "lodash-unified";
+import { redirect } from "next/navigation.js";
 import { canonicalFormFinder } from "@/main/edge.js";
 
 export const redirectToCanonicalForm = async (
@@ -13,9 +14,6 @@ export const redirectToCanonicalForm = async (
       ? "?" + new URLSearchParams(searchParameters).toString()
       : "";
 
-    // TODO Enable redirects.
-    // eslint-disable-next-line no-console
-    console.log("REDIRECT:", `${basePath}/${canonicalForm}${searchString}`);
-    // redirect(`${basePath}/${canonicalForm}${searchString}`);
+    redirect(`${basePath}/${canonicalForm}${searchString}`);
   }
 };
