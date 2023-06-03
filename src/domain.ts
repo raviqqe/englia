@@ -4,6 +4,7 @@ export * from "./domain/etymology.js";
 export * from "./domain/example.js";
 export * from "./domain/part-of-speech-definition.js";
 export * from "./domain/part-of-speech.js";
+export * from "./domain/prompt.js";
 export * from "./domain/quotation.js";
 export * from "./domain/saved-word.js";
 export * from "./domain/synonym.js";

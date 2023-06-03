@@ -60,7 +60,7 @@ export class ThesaurusPrompter {
         },
       ],
       "",
-      {}
+      { modelConfig: { maxTokens: 2048 } }
     );
   }
 
