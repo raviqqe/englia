@@ -20,7 +20,7 @@ export class OpenAiExampleGenerationService
     options: ExampleOptions
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(
-      this.prompter.buildPrompt(word, variants, options)
+      this.prompter.build(word, variants, options)
     );
   }
 }

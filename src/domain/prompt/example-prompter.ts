@@ -46,7 +46,7 @@ She was surprised to discover that her favorite author was actually her neighbor
     );
   }
 
-  public buildPrompt(
+  public build(
     word: string,
     variants: string[],
     {
