@@ -5,8 +5,8 @@ import {
   decodeParameters,
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
-import { canonicalFormFinder, wordDefinitionFinder } from "@/main/edge.js";
-import { redirect } from "next/navigation.js";
+import { wordDefinitionFinder } from "@/main/edge.js";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 
 export interface Props {
   params: {
@@ -32,11 +32,8 @@ export const runtime = "edge";
 
 export default async ({ params }: Props): Promise<null> => {
   const word = decodeParameters(params).word ?? "";
-  const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (canonicalForm && word !== canonicalForm) {
-    redirect(`/synonym/${canonicalForm}`);
-  }
+  await redirectToCanonicalForm("/definition", word);
 
   return null;
 };
