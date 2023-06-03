@@ -50,7 +50,7 @@ for (const [attributes, text] of [
     "(foo: (baz: qux) bar)",
   ],
 ] satisfies [Attribute[], string | null][]) {
-  it(`stringify attributes of ${text}`, () => {
+  it(`stringify attributes of ${JSON.stringify(text)}`, () => {
     expect(stringifyAttributes(attributes)).toBe(text);
   });
 }
