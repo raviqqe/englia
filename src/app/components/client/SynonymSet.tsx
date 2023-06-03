@@ -21,7 +21,12 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
     [value]
   );
 
-  return synonyms?.length ? (
+  return error ? (
+    <Message>
+      We couln't find any synonyms for "${word}" because our AI is not
+      intelligent enough... yet.
+    </Message>
+  ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
       {synonyms.map(({ word, similarity }) => (
         <li key={word}>
@@ -30,7 +35,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
       ))}
       {!done && <Loading />}
     </WordDefinitionPreviewList>
-  ) : done || error ? (
+  ) : done ? (
     <Message>No synonym found for "{word}".</Message>
   ) : (
     <Loading />
