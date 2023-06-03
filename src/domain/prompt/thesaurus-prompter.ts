@@ -95,7 +95,7 @@ List synonyms of a given word with their similarities.
     );
   }
 
-  public buildPrompt(word: string): string {
+  public build(word: string): string {
     return this.engine.buildPrompt(word);
   }
 }
