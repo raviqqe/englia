@@ -1,5 +1,5 @@
 import { uniq } from "lodash-unified";
-import { type Attribute } from "./attribute.js";
+import { stringifyAttributes, type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 import { formatDescription } from "./word-definition/utility.js";
@@ -68,10 +68,16 @@ const getPartOfSpeechDescriptions = ({
   attributes,
   description,
   subDefinitions,
-}: PartOfSpeechDefinition): string[] =>
-  isDefinitionCommon(attributes)
-    ? [description, ...subDefinitions.flatMap(getPartOfSpeechDescriptions)]
+}: PartOfSpeechDefinition): string[] => {
+  const attributesString = stringifyAttributes(attributes);
+
+  return isDefinitionCommon(attributes)
+    ? [
+        (attributesString ? attributesString + " " : "") + description,
+        ...subDefinitions.flatMap(getPartOfSpeechDescriptions),
+      ]
     : [];
+};
 
 export const filterCommonDefinitions = ({
   etymologies,
