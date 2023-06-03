@@ -9,21 +9,22 @@ export default defineConfig({
   use: {
     baseURL: `https://${configuration.domain}`,
   },
-  expect: { timeout: 30 * 1000 },
   projects: [
     {
       name: "chrome",
       use: { ...devices["Desktop Chrome"] },
     },
-
     {
       name: "firefox",
       use: { ...devices["Desktop Firefox"] },
     },
-
-    {
-      name: "safari",
-      use: { ...devices["Desktop Safari"] },
-    },
+    ...(process.env.CI
+      ? []
+      : [
+          {
+            name: "safari",
+            use: { ...devices["Desktop Safari"] },
+          },
+        ]),
   ],
 });
