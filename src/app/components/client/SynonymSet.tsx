@@ -8,6 +8,7 @@ import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { normalizeSynonymSimilarities } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
+import { ErrorMessage } from "../ErrorMessage.jsx";
 
 interface Props {
   word: string;
