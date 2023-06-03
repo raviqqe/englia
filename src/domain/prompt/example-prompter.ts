@@ -6,7 +6,7 @@ export class ExamplePrompter {
   constructor(limit: number) {
     this.engine = new ChatEngine(
       `
-Show ${limit} sentences of example usage of a given word. 
+Show ${limit} sentences of example usage of a given word according to its part of speech and description if any is given.
 
 # Output format
 
