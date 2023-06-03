@@ -10,7 +10,7 @@ interface Props {
   reset: () => void;
 }
 
-export default ({ error, reset }: Props) => {
+export default ({ error, reset }: Props): JSX.Element => {
   useAsync(async () => {
     await errorReporter.report(error);
   }, [error]);
