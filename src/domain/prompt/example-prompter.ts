@@ -57,7 +57,7 @@ She was surprised to discover that her favorite author was actually her neighbor
     return this.engine.buildPrompt(
       [
         `Word: ${word}`,
-        `${variants ? `Variants: ${variants.join(", ")}` : ""}`,
+        `${variants.length ? `Variants: ${variants.join(", ")}` : ""}`,
         `${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}`,
         `${description ? `Description: ${description}` : ""}}`,
       ].join("\n")
