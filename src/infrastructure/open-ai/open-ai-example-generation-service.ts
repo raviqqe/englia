@@ -1,3 +1,4 @@
+import { ExamplePrompter } from "@/domain.js";
 import { type ExampleGenerationService } from "../example-generation-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
@@ -19,7 +20,7 @@ export class OpenAiExampleGenerationService
     options: ExampleOptions
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(
-      this.buildPrompt(word, variants, options)
+      this.prompter.buildPrompt(word, variants, options)
     );
   }
 }
