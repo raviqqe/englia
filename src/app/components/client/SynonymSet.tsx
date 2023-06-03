@@ -15,7 +15,7 @@ interface Props {
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => clientApiClient.listSynonyms(word), [word]);
-  const { done, value } = useAutomaticAsyncIterable(iterable);
+  const { done, value, error } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeSynonymSimilarities(value),
     [value]
