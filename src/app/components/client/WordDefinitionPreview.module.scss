@@ -26,7 +26,11 @@
 
 .partOfSpeech {
   color: var(--primary-text-color);
-  font-weight: bold;
+  font-weight: 500;
+}
+
+.separator {
+  color: var(--secondary-text-color);
 }
 
 .description {

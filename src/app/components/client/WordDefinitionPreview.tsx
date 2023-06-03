@@ -24,7 +24,11 @@ const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
           {part}
         </span>
       )),
-      " / "
+      (index) => (
+        <span className={styles.separator} key={index}>
+          {" / "}
+        </span>
+      )
     )}
   </>
 );
