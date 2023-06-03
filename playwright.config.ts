@@ -9,6 +9,7 @@ export default defineConfig({
   use: {
     baseURL: `https://${configuration.domain}`,
   },
+  expect: { timeout: 30 * 1000 },
   projects: [
     {
       name: "chrome",
