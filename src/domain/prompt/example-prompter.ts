@@ -54,10 +54,13 @@ She was surprised to discover that her favorite author was actually her neighbor
       description,
     }: { partOfSpeech?: string; description?: string }
   ): string {
-    return this.engine.buildPrompt(`
-Word: ${word}
-${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}
-${description ? `Description: ${description}` : ""}
-`);
+    return this.engine.buildPrompt(
+      [
+        `Word: ${word}`,
+        `${variants ? `Variants: ${variants.join(", ")}` : ""}`,
+        `${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}`,
+        `${description ? `Description: ${description}` : ""}}`,
+      ].join("\n")
+    );
   }
 }
