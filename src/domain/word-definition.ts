@@ -69,14 +69,21 @@ const getPartOfSpeechDescriptions = ({
   description,
   subDefinitions,
 }: PartOfSpeechDefinition): string[] => {
-  const attributesString = stringifyAttributes(attributes);
-
   return isDefinitionCommon(attributes)
     ? [
-        (attributesString ? attributesString + " " : "") + description,
+        getAttributedDescription(attributes, description),
         ...subDefinitions.flatMap(getPartOfSpeechDescriptions),
       ]
     : [];
+};
+
+export const getAttributedDescription = (
+  attributes: Attribute[],
+  description: string
+): string => {
+  const attributesString = stringifyAttributes(attributes);
+
+  return (attributesString ? attributesString + " " : "") + description;
 };
 
 export const filterCommonDefinitions = ({
