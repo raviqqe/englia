@@ -25,7 +25,7 @@ List synonyms of a given word with their similarities.
       `.trim(),
       [
         {
-          input: `good`,
+          input: "good",
           response: `
 0.89,great
 0.81,excellent

@@ -1,5 +1,5 @@
-import { ThesaurusPrompter } from "./thesaurus-prompter.js";
 import { expect, it } from "vitest";
+import { ThesaurusPrompter } from "./thesaurus-prompter.js";
 
 const prompter = new ThesaurusPrompter(42);
 
