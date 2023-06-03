@@ -32,7 +32,10 @@ The teacher gave each student an apple as a reward.
 `.trim(),
         },
         {
-          input: this.buildInput("discover", ["discovers", "discovered"], {}),
+          input: this.buildInput("discover", ["discovers", "discovered"], {
+            description: "To find something for the first time.",
+            partOfSpeech: "verb",
+          }),
           response: `
 I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
@@ -62,7 +65,7 @@ She was surprised to discover that her favorite author was actually her neighbor
       `Word: ${word}`,
       `${variants.length ? `Variants: ${variants.join(", ")}` : ""}`,
       `${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}`,
-      `${description ? `Description: ${description}` : ""}}`,
+      `${description ? `Description: ${description}` : ""}`,
     ].join("\n");
   }
 }

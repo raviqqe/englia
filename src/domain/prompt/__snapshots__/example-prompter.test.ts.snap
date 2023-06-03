@@ -15,15 +15,15 @@ You can also use the word's variants instead of the word itself if any is given.
 USER: Word: apple
 
 
-}
+
 BOT: I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
 The teacher gave each student an apple as a reward.
 
 USER: Word: discover
 Variants: discovers, discovered
-
-}
+Part of speech: verb
+Description: To find something for the first time.
 BOT: I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
 She was surprised to discover that her favorite author was actually her neighbor.
@@ -31,6 +31,6 @@ She was surprised to discover that her favorite author was actually her neighbor
 USER: Word: find
 
 
-}
+
 "
 `;
