@@ -7,7 +7,11 @@ const limit = 3;
 export class OpenAiExampleGenerationService
   implements ExampleGenerationService
 {
-  constructor(private readonly chatCompleter: OpenAiChatCompleter) {}
+  private readonly prompter: ExamplePrompter;
+
+  constructor(private readonly chatCompleter: OpenAiChatCompleter) {
+    this.prompter = new ExamplePrompter(limit);
+  }
 
   public generate(
     word: string,
