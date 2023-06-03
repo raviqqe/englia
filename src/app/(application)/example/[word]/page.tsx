@@ -26,7 +26,7 @@ export default async ({
 }: Props): Promise<JSX.Element> => {
   const word = normalizeText(decodeParameters(params).word ?? "");
 
-  await redirectToCanonicalForm("/synonym", word, searchParams);
+  await redirectToCanonicalForm("/example", word, searchParams);
 
   return (
     <ExampleList
