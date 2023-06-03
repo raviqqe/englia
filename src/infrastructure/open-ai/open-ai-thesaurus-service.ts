@@ -1,8 +1,11 @@
-import { parseLines } from "@raviqqe/hidash/json";
+import { parse } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/hidash/promise";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { validateSynonym, type Synonym, ThesaurusPrompter } from "@/domain.js";
+import { type Synonym, ThesaurusPrompter } from "@/domain.js";
+import { z } from "zod";
+
+const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
 export class OpenAiThesaurusService implements ThesaurusService {
   private readonly prompter: ThesaurusPrompter;
@@ -14,16 +17,18 @@ export class OpenAiThesaurusService implements ThesaurusService {
     this.prompter = new ThesaurusPrompter(limit);
   }
 
-  public async *list(word: string): AsyncIterable<Synonym> {
-    const words = new Set([word]);
+  public async *list(input: string): AsyncIterable<Synonym> {
+    const words = new Set([input]);
 
-    for await (const synonym of map(
-      parseLines(this.chatCompleter.complete(this.prompter.buildPrompt(word))),
-      validateSynonym
+    for await (const [similarity, word] of map(
+      parse(this.chatCompleter.complete(this.prompter.buildPrompt(input))),
+      (row) => rowType.parse(row)
     )) {
-      if (words.has(synonym.word)) {
+      if (words.has(word)) {
         continue;
       }
+
+      const synonym = { similarity: Number(similarity), word };
 
       yield synonym;
       words.add(synonym.word);
