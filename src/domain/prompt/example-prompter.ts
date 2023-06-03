@@ -1,5 +1,10 @@
 import { ChatEngine } from "prompt-engine";
 
+interface ExampleOptions {
+  partOfSpeech?: string;
+  description?: string;
+}
+
 export class ExamplePrompter {
   private readonly engine: ChatEngine;
 
@@ -19,9 +24,7 @@ You can also use the word's variants instead of the word itself if any is given.
 `.trim(),
       [
         {
-          input: `
-Word: apple
-`.trim(),
+          input: this.buildInput("apple", [], {}),
           response: `
 I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
@@ -29,11 +32,7 @@ The teacher gave each student an apple as a reward.
 `.trim(),
         },
         {
-          input: `
-Word: 
-Part of speech:
-Description:
-`.trim(),
+          input: this.buildInput("discover", ["discovers", "discovered"], {}),
           response: `
 I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
@@ -49,18 +48,21 @@ She was surprised to discover that her favorite author was actually her neighbor
   public build(
     word: string,
     variants: string[],
-    {
-      partOfSpeech,
-      description,
-    }: { partOfSpeech?: string; description?: string }
+    options: ExampleOptions
   ): string {
-    return this.engine.buildPrompt(
-      [
-        `Word: ${word}`,
-        `${variants.length ? `Variants: ${variants.join(", ")}` : ""}`,
-        `${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}`,
-        `${description ? `Description: ${description}` : ""}}`,
-      ].join("\n")
-    );
+    return this.engine.buildPrompt(this.buildInput(word, variants, options));
+  }
+
+  private buildInput(
+    word: string,
+    variants: string[],
+    { partOfSpeech, description }: ExampleOptions
+  ): string {
+    return [
+      `Word: ${word}`,
+      `${variants.length ? `Variants: ${variants.join(", ")}` : ""}`,
+      `${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}`,
+      `${description ? `Description: ${description}` : ""}}`,
+    ].join("\n");
   }
 }
