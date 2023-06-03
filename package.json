@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@next/mdx": "^13.4.4",
-    "@raviqqe/hidash": "^1.8.0",
+    "@raviqqe/hidash": "^1.8.1",
     "@raviqqe/parsdown": "^1.3.7",
     "@raviqqe/react-hooks": "^0.1.0",
     "@sentry/nextjs": "^7.54.0",
