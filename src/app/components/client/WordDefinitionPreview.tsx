@@ -1,5 +1,6 @@
 "use client";
 
+import { interleave } from "@raviqqe/hidash/array";
 import { Suspense, use, cache } from "react";
 import { Link } from "../Link.jsx";
 import { LoadingText } from "../LoadingText.jsx";
@@ -20,7 +21,9 @@ const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
   <>
     {interleave(
       use(listPartsOfSpeech(word)).map((part) => (
-        <span className={styles.partOfSpeech}>{part}</span>
+        <span className={styles.partOfSpeech} key={part}>
+          {part}
+        </span>
       )),
       " / "
     )}
