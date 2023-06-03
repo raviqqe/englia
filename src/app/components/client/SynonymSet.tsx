@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { ErrorMessage } from "../ErrorMessage.jsx";
 import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
@@ -8,7 +9,6 @@ import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { normalizeSynonymSimilarities } from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
-import { ErrorMessage } from "../ErrorMessage.jsx";
 
 interface Props {
   word: string;
