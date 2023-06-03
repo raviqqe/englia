@@ -23,8 +23,8 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
 
   return error ? (
     <Message>
-      We couldn't find any synonyms for "{word}" because our AI is not
-      intelligent enough... yet.
+      Sorry, we couldn't find any synonyms for "{word}". Our AI is trying to be
+      more intelligent...
     </Message>
   ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
@@ -36,7 +36,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
       {!done && <Loading />}
     </WordDefinitionPreviewList>
   ) : done ? (
-    <Message>No synonym found for "{word}".</Message>
+    <Message>No synonym is found for "{word}".</Message>
   ) : (
     <Loading />
   );
