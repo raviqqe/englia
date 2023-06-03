@@ -13,7 +13,7 @@ export const redirectToCanonicalForm = async (
     redirect(
       `${basePath}/${canonicalForm}` +
         (size(searchParameters)
-          ? new URLSearchParams(searchParameters).toString()
+          ? "?" + new URLSearchParams(searchParameters).toString()
           : "")
     );
   }
