@@ -411,6 +411,6 @@ describe(getDescriptions.name, () => {
           },
         ],
       })
-    ).toEqual(["(bar: baz, qux) foo"]);
+    ).toEqual(["(bar: baz; qux) foo"]);
   });
 });
