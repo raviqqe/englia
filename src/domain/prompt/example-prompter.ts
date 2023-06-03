@@ -6,7 +6,7 @@ export class ExamplePrompter {
   constructor(limit: number) {
     this.engine = new ChatEngine(
       `
-Show ${limit} sentences of example usage of a given word according to its part of speech and description if any is given.
+Show ${limit} sentences of example usage of a given word according to its part of speech and description if any is given. You can also use the word's variants instead of the word itself if any is given.
 
 # Output format
 
@@ -47,6 +47,7 @@ She was surprised to discover that her favorite author was actually her neighbor
 
   public buildPrompt(
     word: string,
+    variants: string[],
     {
       partOfSpeech,
       description,
