@@ -35,9 +35,7 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
         )}
       </div>
       <aside className={styles.sideBar}>
-        {/* @ts-expect-error server component */}
         <SimilarWordList word={word} />
-        {/* @ts-expect-error server component */}
         {definition && <ReferenceList word={word} />}
         <Footer className={styles.footer}>
           <WiktionaryNotice />

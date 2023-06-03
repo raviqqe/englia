@@ -1,9 +1,8 @@
 import { type Metadata } from "next";
-import { redirect } from "next/navigation.js";
 import { ExampleList } from "./ExampleList.jsx";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
-import { canonicalFormFinder } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -26,15 +25,8 @@ export default async ({
   searchParams,
 }: Props): Promise<JSX.Element> => {
   const word = normalizeText(decodeParameters(params).word ?? "");
-  const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (canonicalForm && word !== canonicalForm) {
-    redirect(
-      `/example/${canonicalForm}?${new URLSearchParams(
-        searchParams
-      ).toString()}`
-    );
-  }
+  await redirectToCanonicalForm("/example", word, searchParams);
 
   return (
     <ExampleList
