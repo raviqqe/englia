@@ -43,15 +43,9 @@ Generate ${limit} sentences of example usage of the word "${word}"${withDescript
 
 ## Example 1
 
-I love to eat apples for a healthy snack.
-The apple pie my grandmother makes is the best.
-The teacher gave each student an apple as a reward.
 
 ## Example 2
 
-I discovered a new restaurant in town that serves amazing sushi.
-After years of searching, the archaeologist finally discovered the lost city.
-She was surprised to discover that her favorite author was actually her neighbor.
 
 ## Example 3
 
