@@ -45,7 +45,17 @@ She was surprised to discover that her favorite author was actually her neighbor
     );
   }
 
-  public buildPrompt(word: string, options: ExampleOptions): string {
-    return this.engine.buildPrompt(word);
+  public buildPrompt(
+    word: string,
+    {
+      partOfSpeech,
+      description,
+    }: { partOfSpeech?: string; description?: string }
+  ): string {
+    return this.engine.buildPrompt(`
+Word: ${word}
+${partOfSpeech ? `Part of speech: ${partOfSpeech}` : ""}
+${description ? `Description: ${description}` : ""}
+`);
   }
 }
