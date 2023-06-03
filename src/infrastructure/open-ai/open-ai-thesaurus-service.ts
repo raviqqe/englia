@@ -21,7 +21,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     const words = new Set([input]);
 
     for await (const [similarity, word] of map(
-      parse(this.chatCompleter.complete(this.prompter.buildPrompt(input))),
+      parse(this.chatCompleter.complete(this.prompter.build(input))),
       (row) => rowType.parse(row)
     )) {
       if (words.has(word)) {
