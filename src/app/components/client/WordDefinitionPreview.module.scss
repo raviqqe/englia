@@ -19,6 +19,11 @@
 }
 
 .definition {
+  color: var(--primary-text-color);
+  font-weight: bold;
+}
+
+.definition {
   color: var(--secondary-text-color);
   white-space: nowrap;
   overflow: hidden;
