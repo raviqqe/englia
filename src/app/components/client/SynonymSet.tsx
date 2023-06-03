@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { ErrorMessage } from "../ErrorMessage.jsx";
 import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
@@ -16,15 +15,13 @@ interface Props {
 
 export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => clientApiClient.listSynonyms(word), [word]);
-  const { done, value, error } = useAutomaticAsyncIterable(iterable);
+  const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeSynonymSimilarities(value),
     [value]
   );
 
-  return error ? (
-    <ErrorMessage error={error} />
-  ) : synonyms?.length ? (
+  return synonyms?.length ? (
     <WordDefinitionPreviewList>
       {synonyms.map(({ word, similarity }) => (
         <li key={word}>
@@ -33,7 +30,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
       ))}
       {!done && <Loading />}
     </WordDefinitionPreviewList>
-  ) : done ? (
+  ) : done || error ? (
     <Message>No synonym found for "{word}".</Message>
   ) : (
     <Loading />
