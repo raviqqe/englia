@@ -1,7 +1,7 @@
-import { redirect } from "next/navigation.js";
-import { canonicalFormFinder } from "@/main/edge.js";
 import { join } from "node:path";
 import { size } from "lodash-unified";
+import { redirect } from "next/navigation.js";
+import { canonicalFormFinder } from "@/main/edge.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,
@@ -13,7 +13,9 @@ export const redirectToCanonicalForm = async (
   if (canonicalForm && word !== canonicalForm) {
     redirect(
       join(basePath, canonicalForm) +
-        (size(searchParameters) ? new URLSearchParams(searchParameters) : "")
+        (size(searchParameters)
+          ? new URLSearchParams(searchParameters).toString()
+          : "")
     );
   }
 };

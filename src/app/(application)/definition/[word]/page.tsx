@@ -1,4 +1,5 @@
 import { type Metadata } from "next";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   createTitle,
@@ -6,7 +7,6 @@ import {
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge.js";
-import { redirectToCanonicalForm } from "@/app/utility/server.js";
 
 export interface Props {
   params: {

@@ -2,9 +2,9 @@ import { type Metadata } from "next";
 import styles from "./page.module.scss";
 import { SynonymSet } from "@/app/components/client.js";
 import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { wordExistenceChecker } from "@/main/edge.js";
-import { redirectToCanonicalForm } from "@/app/utility/server.js";
 
 export const runtime = "edge";
 

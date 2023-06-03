@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
 import { ExampleList } from "./ExampleList.jsx";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
-import { redirectToCanonicalForm } from "@/app/utility/server.js";
 
 export const runtime = "edge";
 
