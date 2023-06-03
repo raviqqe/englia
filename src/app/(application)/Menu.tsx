@@ -23,6 +23,7 @@ import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
 
+const iconHeight = 42;
 const classes = classNames.bind(styles);
 const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
 
@@ -30,7 +31,12 @@ export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
     <div className={classes("titleContainer", subtitleFont.className)}>
       <Link className={styles.title} href="/about" prefetch={false}>
-        <Image alt="Logo" src="/monochrome-icon.svg" width={42} height={42} />
+        <Image
+          alt="Logo"
+          src="/monochrome-icon.svg"
+          width={iconHeight * 0.94}
+          height={iconHeight}
+        />
         <ApplicationName />
       </Link>
       <p className={styles.subtitle}>{configuration.subtitle}</p>
