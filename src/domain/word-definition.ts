@@ -12,6 +12,7 @@ const uncommonAttributePrefixes = [
   "archaic",
   "history",
   "historical",
+  "nonstandard",
   "obsolete",
   "slang",
   "rare",
