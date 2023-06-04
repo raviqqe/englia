@@ -104,7 +104,8 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAIApi(
     new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" })
-  )
+  ),
+  configuration.ai.temperature
 );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
@@ -114,7 +115,10 @@ const thesaurusService: ThesaurusService = new CachedThesaurusService(
 
 const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
-    new OpenAiExampleGenerationService(openAiChatCompleter),
+    new OpenAiExampleGenerationService(
+      openAiChatCompleter,
+      configuration.ai.example.temperature
+    ),
     new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
   );
 
