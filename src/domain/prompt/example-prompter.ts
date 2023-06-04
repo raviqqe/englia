@@ -22,7 +22,7 @@ Variants, parts of speech, and descriptions may or may not be provided.
 - Each sentence must include the word or one of their variants.
 - You should show only the sentences with no prologue text.
 - You cannot modify the given word or its varaints.
-  - For example, you cannot use the word "pricing" instead of "price" or "prices".
+  - For example, you cannot use the word "discovery" instead of "discover", "discovers", or "discovered".
 - If you cannot show any sentence for any reason, you must output nothing.
 `.trim(),
       [
