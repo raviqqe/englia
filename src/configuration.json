@@ -7,6 +7,10 @@
   "email": "raviqqe@gmail.com",
   "domain": "englia.app",
   "inputPrefetchDelay": 100,
+  "ai": {
+    "temperature": 0.05,
+    "example": { "temperature": 0.1 }
+  },
   "wordsOfTheDay": {
     "age": 86400
   },

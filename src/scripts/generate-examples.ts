@@ -4,6 +4,7 @@ import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
 } from "@/infrastructure/open-ai.js";
+import configuration from "@/configuration.json";
 
 const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
 const [, , word] = z
@@ -11,7 +12,10 @@ const [, , word] = z
   .parse(process.argv);
 
 for await (const delta of new OpenAiExampleGenerationService(
-  new OpenAiChatCompleter(new OpenAIApi(new Configuration({ apiKey })))
+  new OpenAiChatCompleter(
+    new OpenAIApi(new Configuration({ apiKey })),
+    configuration.ai.example.temperature
+  )
 ).generate(word, [], {})) {
   process.stdout.write(delta);
 }
