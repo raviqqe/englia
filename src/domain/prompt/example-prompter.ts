@@ -23,7 +23,7 @@ Variants, parts of speech, and descriptions may or may not be provided.
 - You should show only the sentences with no prologue text.
 - You must respect given part of speech and description of the word.
   - You cannot use the word as different parts of speech or with different descriptions.
-- You cannot modify the given word or its varaints.
+- You cannot modify the given word or its variants.
   - For example, you cannot use the word "discovery" if a given word is "discover" and given variants are "discovers" and "discovered".
 - If you cannot show any sentence for any reason, you must output nothing.
 `.trim(),
