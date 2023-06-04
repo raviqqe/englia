@@ -1,14 +1,22 @@
 "use client";
 
-import { useAsync } from "react-use";
+import { useDebounce } from "react-use";
 import { searchHistorySaver } from "@/main/client.js";
+
+const delay = 1000;
 
 interface Props {
   word: string;
 }
 
 export const SaveSearchHistory = ({ word }: Props): null => {
-  useAsync(async () => searchHistorySaver.save(word), []);
+  useDebounce(
+    async () => {
+      await searchHistorySaver.save(word);
+    },
+    delay,
+    [word]
+  );
 
   return null;
 };
