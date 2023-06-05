@@ -10,7 +10,10 @@ export class OpenAiExampleGenerationService
 {
   private readonly prompter: ExamplePrompter;
 
-  constructor(private readonly chatCompleter: OpenAiChatCompleter) {
+  constructor(
+    private readonly chatCompleter: OpenAiChatCompleter,
+    private readonly temperature?: number
+  ) {
     this.prompter = new ExamplePrompter(limit);
   }
 
@@ -20,7 +23,8 @@ export class OpenAiExampleGenerationService
     options: ExampleOptions
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(
-      this.prompter.build(word, variants, options)
+      this.prompter.build(word, variants, options),
+      this.temperature
     );
   }
 }
