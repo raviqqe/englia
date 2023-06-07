@@ -96,7 +96,7 @@
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
     "@vitejs/plugin-react": "^4.0.0",
-    "@vitest/coverage-c8": "^0.31.4",
+    "@vitest/coverage-c8": "^0.32.0",
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
     "critters": "^0.0.18",
