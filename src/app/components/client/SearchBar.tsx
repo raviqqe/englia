@@ -30,7 +30,7 @@ export const SearchBar = ({
     (word: string): string =>
       basePath +
       (searchParameter ? "?word=" : "/") +
-      normalizeText(sanitizeInput(word)),
+      normalizeText(sanitizeInput(word)).toLocaleLowerCase(),
     [basePath, searchParameter]
   );
 
