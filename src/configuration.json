@@ -117,10 +117,10 @@
   },
   "http": {
     "cacheAge": 86400,
-    "revalidationAge": 604800
+    "revalidationAge": 2592000
   },
   "cache": {
-    "age": 604800
+    "age": 2592000
   },
   "wiktionary": {
     "deletedWords": ["dwell on"]
