@@ -39,7 +39,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
-    "@next/mdx": "^13.4.4",
+    "@next/mdx": "^13.4.5",
     "@raviqqe/hidash": "^1.8.2",
     "@raviqqe/parsdown": "^1.3.7",
     "@raviqqe/react-hooks": "^0.1.0",
