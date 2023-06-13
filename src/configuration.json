@@ -117,10 +117,10 @@
   },
   "http": {
     "cacheAge": 86400,
-    "revalidationAge": 604800
+    "revalidationAge": 2592000
   },
   "cache": {
-    "age": 604800
+    "age": 2592000
   },
   "wiktionary": {
     "deletedWords": ["dwell on"]
@@ -218,10 +218,12 @@
     "because",
     "before",
     "being",
+    "between",
     "but",
     "by",
     "can",
     "cannot",
+    "could",
     "did",
     "do",
     "does",
@@ -270,6 +272,7 @@
     "only",
     "or",
     "other",
+    "part",
     "she",
     "should",
     "so",
@@ -303,9 +306,11 @@
     "where",
     "which",
     "who",
+    "whom",
     "whose",
     "will",
     "with",
+    "within",
     "yet"
   ]
 }
