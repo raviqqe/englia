@@ -8,10 +8,15 @@ import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
-import { parseList } from "@/domain.js";
+import {
+  type Attribute,
+  getAttributedDescription,
+  parseList,
+} from "@/domain.js";
 import { clientApiClient } from "@/main/client.js";
 
 interface Props {
+  attributes: Attribute[];
   word: string;
   partOfSpeech: string;
   description: string;
@@ -19,6 +24,7 @@ interface Props {
 }
 
 export const ExampleList = ({
+  attributes,
   word,
   partOfSpeech,
   description,
@@ -28,9 +34,12 @@ export const ExampleList = ({
   const iterable = useMemo(
     () =>
       on
-        ? clientApiClient.listExamples(word, { description, partOfSpeech })
+        ? clientApiClient.listExamples(word, {
+            description: getAttributedDescription(attributes, description),
+            partOfSpeech,
+          })
         : undefined,
-    [on, word, partOfSpeech, description]
+    [on, word, partOfSpeech, attributes, description]
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 

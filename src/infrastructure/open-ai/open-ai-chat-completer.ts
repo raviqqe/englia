@@ -3,6 +3,8 @@ import { toIterable } from "@raviqqe/hidash/stream";
 import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
 
+const defaultTemperature = 0.05;
+
 const deltaResponseSchema = z.object({
   choices: z.array(
     z.object({
@@ -12,9 +14,15 @@ const deltaResponseSchema = z.object({
 });
 
 export class OpenAiChatCompleter {
-  constructor(private readonly api: OpenAIApi) {}
+  constructor(
+    private readonly api: OpenAIApi,
+    private readonly temperature: number = defaultTemperature
+  ) {}
 
-  public complete(prompt: string): AsyncIterable<string> {
+  public complete(
+    prompt: string,
+    temperature: number = this.temperature
+  ): AsyncIterable<string> {
     return toIterable(
       new ReadableStream({
         start: async (controller) => {
@@ -29,7 +37,7 @@ export class OpenAiChatCompleter {
               ],
               model: "gpt-3.5-turbo",
               stream: true,
-              temperature: 0.05,
+              temperature,
             },
             { responseType: "stream" }
           );
