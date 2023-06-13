@@ -49,7 +49,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   );
   const href = useMemo(
     () =>
-      `flashcard/list/${id}/` +
+      `/flashcard/list/${id}/` +
       (word ? `word/${encodeURIComponent(word)}` : "finish"),
     [id, word]
   );
