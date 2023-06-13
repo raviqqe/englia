@@ -16,7 +16,8 @@
   },
   "searchHistory": {
     "limit": 20,
-    "batchSize": 50
+    "batchSize": 50,
+    "saveDelay": 5000
   },
   "wordDefinitions": {
     "version": 15

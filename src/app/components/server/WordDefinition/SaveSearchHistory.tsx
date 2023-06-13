@@ -2,8 +2,7 @@
 
 import { useDebounce } from "react-use";
 import { searchHistorySaver } from "@/main/client.js";
-
-const delay = 1000;
+import configuration from "@/configuration.json";
 
 interface Props {
   word: string;
@@ -14,7 +13,7 @@ export const SaveSearchHistory = ({ word }: Props): null => {
     async () => {
       await searchHistorySaver.save(word);
     },
-    delay,
+    configuration.searchHistory.saveDelay,
     [word]
   );
 
