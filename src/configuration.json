@@ -123,7 +123,21 @@
     "age": 2592000
   },
   "wiktionary": {
-    "deletedWords": ["dwell on"]
+    "deletedWords": ["dwell on"],
+    "attributes": {
+      "uncommon": [
+        "archaic",
+        "history",
+        "historical",
+        "neologism",
+        "nonstandard",
+        "obsolete",
+        "ology",
+        "slang",
+        "rare",
+        "sex"
+      ]
+    }
   },
   "wikipedia": {
     "page": {
