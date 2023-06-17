@@ -71,7 +71,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     }
 
     setWords(restWords);
-    router.push(`flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+    router.push(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
   }, [router, id, allWords, setWords]);
 
   return (
