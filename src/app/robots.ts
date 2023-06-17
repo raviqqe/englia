@@ -1,8 +1,38 @@
 import { type MetadataRoute } from "next";
 import configuration from "@/configuration.json";
 
-// TODO Enable entries.
 export default (): MetadataRoute.Robots => ({
-  rules: [],
+  rules: [
+    {
+      disallow: "/",
+      userAgent: "*",
+    },
+    {
+      allow: "/sitemap*.xml",
+      userAgent: "*",
+    },
+    {
+      allow: "/ads.txt",
+      userAgent: "*",
+    },
+    {
+      // spell-checker: disable-next-line
+      allow: "/seobilityverify_*.html",
+      userAgent: "*",
+    },
+    {
+      allow: "/about",
+      userAgent: "*",
+    },
+    {
+      allow: "/definition",
+      userAgent: "*",
+    },
+    {
+      disallow: "/definition",
+      // spell-checker: disable-next-line
+      userAgent: "Googlebot",
+    },
+  ],
   sitemap: `https://${configuration.domain}/sitemap.xml`,
 });
