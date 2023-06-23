@@ -111,6 +111,12 @@ export class FirestoreWordListRepository implements WordListRepository {
     }
   }
 
+  public async listAllWords(id: string): Promise<string[]> {
+    return (
+      await getDocs(query(this.wordCollection(id), orderBy("word")))
+    ).docs.map((snapshot) => snapshot.data().word);
+  }
+
   public async countWords(id: string): Promise<number> {
     return (await getCount(query(this.wordCollection(id)))).data().count;
   }
