@@ -17,6 +17,7 @@ export const WelcomeMessage = ({
 }: Props): JSX.Element => (
   <Card
     className={className}
+    highlighted
     title={`Welcome to ${configuration.name} ${title}! ${emoji}`}
   >
     <p className={styles.description}>{children}</p>
