@@ -1,6 +1,6 @@
 import { Card } from "./Card.jsx";
-import configuration from "@/configuration.json";
 import styles from "./WelcomeMessage.module.scss";
+import configuration from "@/configuration.json";
 
 interface Props {
   className?: string;
