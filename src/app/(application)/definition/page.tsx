@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { SearchPromotion } from "./SearchPromotion.jsx";
 import styles from "./page.module.scss";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
-import { Title } from "@/app/components.js";
+import { Title, WelcomeMessage } from "@/app/components.js";
 import { createTitle } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 
@@ -19,6 +19,12 @@ export default (): JSX.Element => (
     <Title>Word Definitions</Title>
     <div className={styles.content}>
       <SearchPromotion className={styles.promotion} />
+      <WelcomeMessage title="Definitions">
+        Experience the power of our AI-driven English dictionary. Uncover word
+        meanings instantly with our fast search. Dive into practical examples
+        that illuminate word usage in context. Enhance your language skills with
+        accurate audio pronunciations. Start your vocabulary journey today!
+      </WelcomeMessage>
       <WordsOfTheDay prefetch={false} />
     </div>
   </div>
