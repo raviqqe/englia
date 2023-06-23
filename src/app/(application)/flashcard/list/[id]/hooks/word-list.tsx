@@ -1,6 +1,5 @@
 "use client";
 
-import { toFlatArray } from "@raviqqe/hidash/promise";
 import { shuffle } from "lodash-unified";
 import { useRouter } from "next/navigation.js";
 import {
@@ -14,7 +13,7 @@ import {
 import { useSessionStorage } from "react-use";
 import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
-import { wordListFinder, wordListWordLister } from "@/main/client.js";
+import { wordListFinder, wordListRepository } from "@/main/client.js";
 
 interface State {
   list: WordList | null;
@@ -39,7 +38,7 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const router = useRouter();
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
   const allWords = useAsyncMemo(
-    () => toFlatArray(wordListWordLister.list(id)),
+    () => wordListRepository.listAllWords(id),
     [id]
   );
 
