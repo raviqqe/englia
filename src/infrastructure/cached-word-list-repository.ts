@@ -68,6 +68,23 @@ export class CachedWordListRepository
     return filter(this.listRawWords(id), (words) => !!words.length);
   }
 
+  public async listAllWords(id: string): Promise<string[]> {
+    const count = await this.countWords(id);
+    const set = this.words[id];
+
+    if (set && set.size >= count) {
+      return [...set].sort();
+    }
+
+    const words = await this.repository.listAllWords(id);
+
+    for (const word of words) {
+      (this.words[id] ??= new Set()).add(word);
+    }
+
+    return words.sort();
+  }
+
   public async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
 

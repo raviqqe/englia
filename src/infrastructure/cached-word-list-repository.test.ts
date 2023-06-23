@@ -233,3 +233,26 @@ it("does not list duplicate words", async () => {
   expect((await iterator.next()).value).toEqual(["foo"]);
   expect((await iterator.next()).done).toEqual(true);
 });
+
+it("lists all words", async () => {
+  wordListRepository.listAllWords.mockImplementation(async () => [
+    "foo",
+    "bar",
+  ]);
+
+  expect(await repository.listAllWords(list.id)).toEqual(["bar", "foo"]);
+});
+
+it("lists all words from cache", async () => {
+  wordListRepository.listAllWords.mockImplementationOnce(async () => [
+    "foo",
+    "bar",
+    "baz",
+  ]);
+
+  await repository.listAllWords(list.id);
+
+  wordListRepository.listAllWords.mockImplementation(async () => []);
+
+  expect(await repository.listAllWords(list.id)).toEqual(["bar", "baz", "foo"]);
+});
