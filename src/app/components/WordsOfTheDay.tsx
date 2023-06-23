@@ -1,4 +1,4 @@
-import { FlatCard } from "./FlatCard.jsx";
+import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./client.js";
 import { serverApiClient } from "@/main/edge.js";
@@ -12,7 +12,7 @@ interface Props {
 export const WordsOfTheDay = async ({
   prefetch,
 }: Props): Promise<JSX.Element> => (
-  <FlatCard title="Words of the day">
+  <Section title="Words of the day">
     <WordDefinitionPreviewList>
       {(await serverApiClient.listWordsOfTheDay())
         .reverse()
@@ -23,5 +23,5 @@ export const WordsOfTheDay = async ({
           </li>
         ))}
     </WordDefinitionPreviewList>
-  </FlatCard>
+  </Section>
 );
