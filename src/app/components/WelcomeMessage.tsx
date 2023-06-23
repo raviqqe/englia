@@ -14,7 +14,7 @@ export const WelcomeMessage = ({
 }: Props): JSX.Element => (
   <Card
     className={className}
-    title={`Welcome to ${configuration.name} ${title}`}
+    title={`Welcome to ${configuration.name} ${title}!`}
   >
     {description}
   </Card>
