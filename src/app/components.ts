@@ -49,7 +49,6 @@ export * from "./components/Notification.jsx";
 export * from "./components/NoWordListMessage.jsx";
 export * from "./components/PillSwitch.jsx";
 export * from "./components/PremiumPlanDescription.jsx";
-export * from "./components/FlatCard.jsx";
 export * from "./components/Section.jsx";
 export * from "./components/SectionTitle.jsx";
 export * from "./components/Select.jsx";
