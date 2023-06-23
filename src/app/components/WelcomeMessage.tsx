@@ -11,13 +11,11 @@ export const WelcomeMessage = ({
   className,
   title,
   description,
-}: Props): JSX.Element => {
-  return (
-    <Card
-      className={className}
-      title={`Welcome to ${configuration.name} ${title}`}
-    >
-      {description}
-    </Card>
-  );
-};
+}: Props): JSX.Element => (
+  <Card
+    className={className}
+    title={`Welcome to ${configuration.name} ${title}`}
+  >
+    {description}
+  </Card>
+);
