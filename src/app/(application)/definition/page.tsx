@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import { SearchPromotion } from "./SearchPromotion.jsx";
 import styles from "./page.module.scss";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { Title, WelcomeMessage } from "@/app/components.js";
