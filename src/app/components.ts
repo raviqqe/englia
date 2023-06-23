@@ -58,6 +58,7 @@ export * from "./components/TextInput.jsx";
 export * from "./components/ThreeDotMenu.jsx";
 export * from "./components/Title.jsx";
 export * from "./components/WebAppBadge.jsx";
+export * from "./components/WelcomeMessage.jsx";
 export * from "./components/WiktionaryNotice.jsx";
 export * from "./components/WindowsAppBadge.jsx";
 export * from "./components/WordGroup.jsx";
