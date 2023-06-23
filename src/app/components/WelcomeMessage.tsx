@@ -1,11 +1,11 @@
-import { type ReactNode } from "react";
 import { Card } from "./Card.jsx";
 import configuration from "@/configuration.json";
+import styles from "./WelcomeMessage.module.scss";
 
 interface Props {
   className?: string;
   title: string;
-  children: ReactNode;
+  children: string;
 }
 
 export const WelcomeMessage = ({
@@ -17,6 +17,6 @@ export const WelcomeMessage = ({
     className={className}
     title={`Welcome to ${configuration.name} ${title}!`}
   >
-    {children}
+    <p className={styles.description}>{children}</p>
   </Card>
 );
