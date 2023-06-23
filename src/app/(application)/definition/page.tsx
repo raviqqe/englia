@@ -18,10 +18,8 @@ export default (): JSX.Element => (
     <Title>Word Definitions</Title>
     <div className={styles.content}>
       <WelcomeMessage emoji="📚" title="Definitions">
-        Experience the power of our AI-driven English dictionary. Uncover word
-        meanings instantly with our fast search. Dive into practical examples
-        that illuminate word usage in context. Enhance your language skills with
-        accurate audio pronunciations. Start your vocabulary journey today!
+        Uncover word meanings instantly with Englia Definitions. Explore the
+        power of our AI-driven English dictionary. Start now!
       </WelcomeMessage>
       <WordsOfTheDay prefetch={false} />
     </div>
