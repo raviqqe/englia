@@ -7,11 +7,11 @@ interface Props {
   description: string;
 }
 
-export const WelcomeMessage = async ({
+export const WelcomeMessage = ({
   className,
   title,
   description,
-}: Props): Promise<JSX.Element> => {
+}: Props): JSX.Element => {
   return (
     <Card
       className={className}
