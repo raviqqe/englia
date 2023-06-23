@@ -23,6 +23,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 
 // Infrastructure
 
@@ -30,8 +31,9 @@ export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const serverApiClient = new ServerApiClient();
 
-const dictionaryService: DictionaryService = new WebDictionaryService(
-  serverApiClient
+const dictionaryService: DictionaryService = new CachedDictionaryService(
+  new WebDictionaryService(serverApiClient),
+  new VercelKvCache("definitions", configuration.cache.age)
 );
 
 const wordSuggestionService: WordSuggestionService =
@@ -65,7 +67,7 @@ export const wordSuggester = new WordSuggester(
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
-  new VercelKvCache<string[]>("similar_words", configuration.cache.age),
+  new VercelKvCache("similar_words", configuration.cache.age),
   configuration.similarWords.limit
 );
 
