@@ -12,6 +12,7 @@ export interface WordListRepository {
   delete(id: string): Promise<void>;
   count(): Promise<number>;
   listWords(id: string): AsyncIterable<string[]>;
+  listAllWords(): AsyncIterable<string[]>;
   countWords(id: string): Promise<number>;
   createWord(id: string, word: string): Promise<void>;
   deleteWord(id: string, word: string): Promise<void>;
