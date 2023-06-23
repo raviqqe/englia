@@ -12,6 +12,7 @@ import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
@@ -23,7 +24,6 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 
 // Infrastructure
 
