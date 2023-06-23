@@ -11,10 +11,9 @@ export default (): JSX.Element => (
     <Title badge={<AiBadge />}>Synonyms</Title>
     <div className={styles.content}>
       <WelcomeMessage emoji="🫶" title="Synonyms">
-        Expand your language horizons with our AI-powered synonym search.
-        Discover a rich array of alternative words to enhance your writing and
-        communication. Unlock creativity and precision in your language choices.
-        Explore Englia Synonyms and elevate your linguistic skills today!
+        Enhance your language choices with Englia Synonyms. Discover a wealth of
+        alternative words to elevate your writing and communication. Explore
+        now!
       </WelcomeMessage>
       <Section title="Let's look up synonyms of...">
         <WordDefinitionPreviewList>
