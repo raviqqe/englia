@@ -18,7 +18,6 @@ export default (): JSX.Element => (
   <div className={styles.container}>
     <Title>Word Definitions</Title>
     <div className={styles.content}>
-      <SearchPromotion className={styles.promotion} />
       <WelcomeMessage title="Definitions">
         Experience the power of our AI-driven English dictionary. Uncover word
         meanings instantly with our fast search. Dive into practical examples
