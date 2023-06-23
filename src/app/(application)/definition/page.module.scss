@@ -1,5 +1,6 @@
 .container {
   composes: content from "@/app/search.module.scss";
+  gap: 2rem;
 }
 
 .content {
@@ -8,7 +9,6 @@
   align-items: center;
   flex: 1;
   gap: 2rem;
-  padding-block: 2rem;
 
   > * {
     max-width: 100%;
