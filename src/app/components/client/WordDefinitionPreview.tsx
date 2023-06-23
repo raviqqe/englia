@@ -41,9 +41,13 @@ const Description = ({ word }: { word: string }): JSX.Element => (
 interface Props {
   word: string;
   intensity?: number;
+  prefetch?: boolean;
 }
 
-export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
+export const WordDefinitionPreview = ({
+  word,
+  prefetch,
+}: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
@@ -59,8 +63,13 @@ export const WordDefinitionPreview = ({ word }: Props): JSX.Element => (
       </div>
     </div>
     <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)}>Definition</Link>・
-      <Link href={buildSynonymUrl(word)}>Synonyms</Link>
+      <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>
+        Definition
+      </Link>
+      ・
+      <Link href={buildSynonymUrl(word)} prefetch={prefetch}>
+        Synonyms
+      </Link>
     </div>
   </div>
 );

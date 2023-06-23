@@ -1,5 +1,6 @@
-import { WordPillLink } from "./WordPillLink.jsx";
-import { WordPillSet } from "./WordPillSet.jsx";
+import { FlatCard } from "./FlatCard.jsx";
+import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
+import { WordDefinitionPreview } from "./client.js";
 import { serverApiClient } from "@/main/edge.js";
 
 const limit = 10;
@@ -11,12 +12,16 @@ interface Props {
 export const WordsOfTheDay = async ({
   prefetch,
 }: Props): Promise<JSX.Element> => (
-  <WordPillSet>
-    {(await serverApiClient.listWordsOfTheDay())
-      .reverse()
-      .slice(0, limit)
-      .map((word) => (
-        <WordPillLink key={word} prefetch={prefetch} word={word} />
-      ))}
-  </WordPillSet>
+  <FlatCard title="Words of the day">
+    <WordDefinitionPreviewList>
+      {(await serverApiClient.listWordsOfTheDay())
+        .reverse()
+        .slice(0, limit)
+        .map((word) => (
+          <li key={word}>
+            <WordDefinitionPreview prefetch={prefetch} word={word} />
+          </li>
+        ))}
+    </WordDefinitionPreviewList>
+  </FlatCard>
 );
