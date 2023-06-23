@@ -1,6 +1,8 @@
-import classNames from "classnames";
+import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./Card.module.scss";
+
+const classes = classNames.bind(styles);
 
 interface Props {
   className?: string;
@@ -15,7 +17,7 @@ export const Card = ({
   children,
   highlighted,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, { highlighted }, className)}>
+  <div className={classes(styles.container, { highlighted }, className)}>
     <h2 className={styles.title}>{title}</h2>
     {children}
   </div>
