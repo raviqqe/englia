@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Card } from "./Card.jsx";
 import configuration from "@/configuration.json";
 
