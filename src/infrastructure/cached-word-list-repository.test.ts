@@ -240,5 +240,19 @@ it("lists all words", async () => {
     "bar",
   ]);
 
-  expect(await repository.listAllWords(list.id)).toEqual(["foo", "bar"]);
+  expect(await repository.listAllWords(list.id)).toEqual(["bar", "foo"]);
+});
+
+it("lists all words from cache", async () => {
+  wordListRepository.listAllWords.mockImplementationOnce(async () => [
+    "foo",
+    "bar",
+    "baz",
+  ]);
+
+  await repository.listAllWords(list.id);
+
+  wordListRepository.listAllWords.mockImplementation(async () => []);
+
+  expect(await repository.listAllWords(list.id)).toEqual(["bar", "baz", "foo"]);
 });
