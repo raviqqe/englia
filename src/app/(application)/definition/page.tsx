@@ -17,7 +17,7 @@ export default (): JSX.Element => (
   <div className={styles.container}>
     <Title>Word Definitions</Title>
     <div className={styles.content}>
-      <WelcomeMessage title="Definitions">
+      <WelcomeMessage emoji="📚" title="Definitions">
         Experience the power of our AI-driven English dictionary. Uncover word
         meanings instantly with our fast search. Dive into practical examples
         that illuminate word usage in context. Enhance your language skills with

@@ -14,7 +14,7 @@ export default (): JSX.Element => (
   <div className={styles.container}>
     <Title badge={<AiBadge />}>Synonyms</Title>
     <div className={styles.content}>
-      <WelcomeMessage title="Synonyms">
+      <WelcomeMessage emoji="🫶" title="Synonyms">
         Expand your language horizons with our AI-powered synonym search.
         Discover a rich array of alternative words to enhance your writing and
         communication. Unlock creativity and precision in your language choices.
