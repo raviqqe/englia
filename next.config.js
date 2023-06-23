@@ -69,7 +69,6 @@ const nextConfiguration = {
     },
     serverActions: true,
     turbo: process.env.CI ? undefined : {},
-    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
