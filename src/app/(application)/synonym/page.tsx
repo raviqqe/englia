@@ -1,11 +1,7 @@
 import styles from "./page.module.scss";
-import {
-  AiBadge,
-  Title,
-  WelcomeMessage,
-  WordPillLink,
-  WordPillSet,
-} from "@/app/components.js";
+import { AiBadge, Section, Title, WelcomeMessage } from "@/app/components.js";
+import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
+import { WordDefinitionPreview } from "@/app/components/client.js";
 import configuration from "@/configuration.json";
 
 export const runtime = "edge";
@@ -20,11 +16,15 @@ export default (): JSX.Element => (
         communication. Unlock creativity and precision in your language choices.
         Explore Englia Synonyms and elevate your linguistic skills today!
       </WelcomeMessage>
-      <WordPillSet>
-        {configuration.synonym.words.map((word) => (
-          <WordPillLink key={word} type="synonym" word={word} />
-        ))}
-      </WordPillSet>
+      <Section title="Let's look up synonyms of...">
+        <WordDefinitionPreviewList>
+          {configuration.synonym.words.map((word) => (
+            <li key={word}>
+              <WordDefinitionPreview word={word} />
+            </li>
+          ))}
+        </WordDefinitionPreviewList>
+      </Section>
     </div>
   </div>
 );
