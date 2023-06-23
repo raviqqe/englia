@@ -12,6 +12,7 @@ import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
@@ -30,8 +31,9 @@ export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const serverApiClient = new ServerApiClient();
 
-const dictionaryService: DictionaryService = new WebDictionaryService(
-  serverApiClient
+const dictionaryService: DictionaryService = new CachedDictionaryService(
+  new WebDictionaryService(serverApiClient),
+  new VercelKvCache("definitions", configuration.cache.age)
 );
 
 const wordSuggestionService: WordSuggestionService =
@@ -65,7 +67,7 @@ export const wordSuggester = new WordSuggester(
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
-  new VercelKvCache<string[]>("similar_words", configuration.cache.age),
+  new VercelKvCache("similar_words", configuration.cache.age),
   configuration.similarWords.limit
 );
 
