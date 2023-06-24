@@ -1,4 +1,6 @@
-const buildPrologue = (limit: number): string =>
+import { buildPrompt as build, type Example } from "@raviqqe/prompt-engine";
+
+const buildDescription = (limit: number): string =>
   `
 List synonyms of a given word with their similarities.
 
@@ -12,13 +14,12 @@ List synonyms of a given word with their similarities.
 	- Exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
+- Words must be unique among rows.
 - The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
+- You must generate only the output but no prologue text.
 `.trim();
 
-const examples: { input: string; output: string }[] = [
+const examples: [Example, ...Example[]] = [
   {
     input: "good",
     output: `
@@ -86,34 +87,5 @@ const examples: { input: string; output: string }[] = [
   },
 ];
 
-export class ThesaurusPrompter {
-  private readonly prologue: string;
-
-  constructor(limit: number) {
-    this.prologue = buildPrologue(limit);
-  }
-
-  public build(word: string): string {
-    return [
-      this.prologue,
-      examples
-        .map(({ input, output }) =>
-          `
-"""USER
-${input}
-"""
-
-"""BOT
-${output}
-"""
-`.trim()
-        )
-        .join("\n\n"),
-      `
-"""USER
-${word}
-"""
-`.trim(),
-    ].join("\n\n");
-  }
-}
+export const buildSynonymPrompt = (input: string, limit: number): string =>
+  build(buildDescription(limit), examples, input);

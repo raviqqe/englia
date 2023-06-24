@@ -3,25 +3,21 @@ import { map } from "@raviqqe/hidash/promise";
 import { z } from "zod";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { type Synonym, ThesaurusPrompter } from "@/domain.js";
+import { buildSynonymPrompt, type Synonym } from "@/domain.js";
 
 const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
 export class OpenAiThesaurusService implements ThesaurusService {
-  private readonly prompter: ThesaurusPrompter;
-
   constructor(
     private readonly chatCompleter: OpenAiChatCompleter,
-    limit: number
-  ) {
-    this.prompter = new ThesaurusPrompter(limit);
-  }
+    private readonly limit: number
+  ) {}
 
   public async *list(input: string): AsyncIterable<Synonym> {
     const words = new Set([input]);
 
     for await (const [similarity, word] of map(
-      parse(this.chatCompleter.complete(this.prompter.build(input))),
+      parse(this.chatCompleter.complete(buildSynonymPrompt(input, this.limit))),
       (row) => rowType.parse(row)
     )) {
       if (words.has(word)) {
