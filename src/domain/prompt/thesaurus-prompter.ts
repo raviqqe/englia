@@ -6,7 +6,7 @@ export class ThesaurusPrompter {
   constructor(limit: number) {
     this.engine = new CodeEngine(
       `
-List synonyms of a given word with their similarities. 
+List synonyms of a given word with their similarities.
 
 # Output format
 
