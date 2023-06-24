@@ -9,8 +9,8 @@ it("builds a prompt with options", () => {
   expect(
     buildExamplePrompt("find", ["finds", "found"], {
       description: "To find something for the first time.",
-      partOfSpeech: "verb",
       limit: 42,
+      partOfSpeech: "verb",
     })
   ).toMatchSnapshot();
 });

@@ -23,8 +23,8 @@ const buildInput = (
   word: string,
   variants: string[],
   { partOfSpeech, description }: ExampleOptions
-): string => {
-  return [
+): string =>
+  [
     `Word: ${word}`,
     variants.length ? `Variants: ${variants.join(", ")}` : null,
     partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
@@ -32,7 +32,6 @@ const buildInput = (
   ]
     .filter(Boolean)
     .join("\n");
-};
 
 const examples: [Example, ...Example[]] = [
   {
@@ -66,10 +65,9 @@ export const buildExamplePrompt = (
   word: string,
   variants: string[],
   options: ExampleOptions
-): string => {
-  return buildPrompt(
+): string =>
+  buildPrompt(
     buildDescription(options.limit ?? 1),
     examples,
     buildInput(word, variants, options)
   );
-};
