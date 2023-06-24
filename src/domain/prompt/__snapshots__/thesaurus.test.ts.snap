@@ -1,12 +1,13 @@
-const buildPrologue = (limit: number): string =>
-  `
-List synonyms of a given word with their similarities.
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds a prompt 1`] = `
+"List synonyms of a given word with their similarities.
 
 # Output format
 
 - CSV
 	- Each line has cells of a similarity and word in this order.
-	- Maximum number of rows: ${limit}
+	- Maximum number of rows: 42
 - Words must be in lower case unless if they are necessary to be capitalized.
 	- Examples: good, bad, go, find
 	- Exceptions: English, USA
@@ -16,12 +17,12 @@ List synonyms of a given word with their similarities.
 - The input word itself must not be included.
 - No prologue text should be included.
 - If you cannot find any synonyms or think the input is wrong, you must output nothing.
-`.trim();
 
-const examples: { input: string; output: string }[] = [
-  {
-    input: "good",
-    output: `
+\\"\\"\\"USER
+good
+\\"\\"\\"
+
+\\"\\"\\"BOT
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -51,11 +52,13 @@ const examples: { input: string; output: string }[] = [
 0.44,lovely
 0.43,superior
 0.42,acceptable
-`.trim(),
-  },
-  {
-    input: "small",
-    output: `
+\\"\\"\\"
+
+\\"\\"\\"USER
+small
+\\"\\"\\"
+
+\\"\\"\\"BOT
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -82,8 +85,9 @@ const examples: { input: string; output: string }[] = [
 0.39,peewee
 0.36,narrow
 0.34,short
-`.trim(),
-  },
-];
+\\"\\"\\"
 
-export const buildPrompt = () => buildPrompt();
+\\"\\"\\"USER
+find
+\\"\\"\\""
+`;

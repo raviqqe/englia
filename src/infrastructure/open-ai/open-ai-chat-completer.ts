@@ -2,7 +2,7 @@ import { type IncomingMessage } from "http";
 import { toIterable } from "@raviqqe/hidash/stream";
 import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
-import { parseOutput } from "@/domain/prompt/utility.js";
+import { parseOutputStream } from "@raviqqe/prompt-engine";
 
 const defaultTemperature = 0.05;
 
@@ -24,7 +24,7 @@ export class OpenAiChatCompleter {
     prompt: string,
     temperature: number = this.temperature
   ): AsyncIterable<string> {
-    return parseOutput(
+    return parseOutputStream(
       toIterable(
         new ReadableStream({
           start: async (controller) => {
