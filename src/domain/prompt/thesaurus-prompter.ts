@@ -1,4 +1,4 @@
-const base = (limit: number): string =>
+const buildBase = (limit: number): string =>
   `
 List synonyms of a given word with their similarities.
 
@@ -90,24 +90,7 @@ export class ThesaurusPrompter {
   private readonly basePrompt: string;
 
   constructor(private readonly limit: number) {
-    this.basePrompt = `
-List synonyms of a given word with their similarities.
-
-# Output format
-
-- CSV
-	- Each line has cells of a similarity and word in this order.
-	- Maximum number of rows: ${limit}
-- Words must be in lower case unless if they are necessary to be capitalized.
-	- Examples: good, bad, go, find
-	- Exceptions: English, USA
-- Similarity must be a real number in the range from 0 to 1.
-- Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
-- The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
-`.trim();
+    this.basePrompt = buildBase(limit);
   }
 
   public build(word: string): string {
