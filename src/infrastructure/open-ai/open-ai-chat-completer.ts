@@ -2,6 +2,7 @@ import { type IncomingMessage } from "http";
 import { toIterable } from "@raviqqe/hidash/stream";
 import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
 import { z } from "zod";
+import { parseOutput } from "@/domain/prompt/utility.js";
 
 const defaultTemperature = 0.05;
 
@@ -23,51 +24,53 @@ export class OpenAiChatCompleter {
     prompt: string,
     temperature: number = this.temperature
   ): AsyncIterable<string> {
-    return toIterable(
-      new ReadableStream({
-        start: async (controller) => {
-          const decoder = new TextDecoder();
-          const response = await this.api.createChatCompletion(
-            {
-              messages: [
-                {
-                  content: prompt,
-                  role: ChatCompletionRequestMessageRoleEnum.User,
-                },
-              ],
-              model: "gpt-3.5-turbo",
-              stream: true,
-              temperature,
-            },
-            { responseType: "stream" }
-          );
+    return parseOutput(
+      toIterable(
+        new ReadableStream({
+          start: async (controller) => {
+            const decoder = new TextDecoder();
+            const response = await this.api.createChatCompletion(
+              {
+                messages: [
+                  {
+                    content: prompt,
+                    role: ChatCompletionRequestMessageRoleEnum.User,
+                  },
+                ],
+                model: "gpt-3.5-turbo",
+                stream: true,
+                temperature,
+              },
+              { responseType: "stream" }
+            );
 
-          const message = response.data as unknown as IncomingMessage;
+            const message = response.data as unknown as IncomingMessage;
 
-          message.on("data", (data: Buffer) => {
-            for (const rawResponse of decoder
-              .decode(data)
-              .split("\n")
-              .map((text) => text.replace(/^data: /, "").trim())
-              .filter(Boolean)) {
-              if (rawResponse === "[DONE]") {
-                controller.close();
-                break;
-              }
+            message.on("data", (data: Buffer) => {
+              for (const rawResponse of decoder
+                .decode(data)
+                .split("\n")
+                .map((text) => text.replace(/^data: /, "").trim())
+                .filter(Boolean)) {
+                if (rawResponse === "[DONE]") {
+                  controller.close();
+                  break;
+                }
 
-              const response = deltaResponseSchema.parse(
-                JSON.parse(rawResponse)
-              );
+                const response = deltaResponseSchema.parse(
+                  JSON.parse(rawResponse)
+                );
 
-              for (const choice of response.choices) {
-                if (choice.delta.content) {
-                  controller.enqueue(choice.delta.content);
+                for (const choice of response.choices) {
+                  if (choice.delta.content) {
+                    controller.enqueue(choice.delta.content);
+                  }
                 }
               }
-            }
-          });
-        },
-      })
+            });
+          },
+        })
+      )
     );
   }
 }
