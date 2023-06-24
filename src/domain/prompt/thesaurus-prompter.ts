@@ -1,11 +1,5 @@
-import { CodeEngine } from "prompt-engine";
-
-export class ThesaurusPrompter {
-  private readonly engine: CodeEngine;
-
-  constructor(limit: number) {
-    this.engine = new CodeEngine(
-      `
+const buildPrologue = (limit: number): string =>
+  `
 List synonyms of a given word with their similarities.
 
 # Output format
@@ -22,11 +16,12 @@ List synonyms of a given word with their similarities.
 - The input word itself must not be included.
 - No prologue text should be included.
 - If you cannot find any synonyms or think the input is wrong, you must output nothing.
-      `.trim(),
-      [
-        {
-          input: "good",
-          response: `
+`.trim();
+
+const examples: { input: string; output: string }[] = [
+  {
+    input: "good",
+    output: `
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -56,11 +51,11 @@ List synonyms of a given word with their similarities.
 0.44,lovely
 0.43,superior
 0.42,acceptable
-          `.trim(),
-        },
-        {
-          input: "small",
-          response: `
+`.trim(),
+  },
+  {
+    input: "small",
+    output: `
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -87,15 +82,38 @@ List synonyms of a given word with their similarities.
 0.39,peewee
 0.36,narrow
 0.34,short
-          `.trim(),
-        },
-      ],
-      "",
-      { modelConfig: { maxTokens: 2048 } }
-    );
+`.trim(),
+  },
+];
+
+export class ThesaurusPrompter {
+  private readonly prologue: string;
+
+  constructor(limit: number) {
+    this.prologue = buildPrologue(limit);
   }
 
   public build(word: string): string {
-    return this.engine.buildPrompt(word);
+    return [
+      this.prologue,
+      examples
+        .map(({ input, output }) =>
+          `
+"""USER
+${input}
+"""
+
+"""BOT
+${output}
+"""
+`.trim()
+        )
+        .join("\n\n"),
+      `
+"""USER
+${word}
+"""
+`.trim(),
+    ].join("\n\n");
   }
 }

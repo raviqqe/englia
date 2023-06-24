@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`builds a prompt 1`] = `
-"/* List synonyms of a given word with their similarities.
+"List synonyms of a given word with their similarities.
 
 # Output format
 
@@ -16,9 +16,13 @@ exports[`builds a prompt 1`] = `
 - Words must not duplicate among rows.
 - The input word itself must not be included.
 - No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing. */
+- If you cannot find any synonyms or think the input is wrong, you must output nothing.
 
-/* good */
+\\"\\"\\"USER
+good
+\\"\\"\\"
+
+\\"\\"\\"BOT
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -48,8 +52,13 @@ exports[`builds a prompt 1`] = `
 0.44,lovely
 0.43,superior
 0.42,acceptable
+\\"\\"\\"
 
-/* small */
+\\"\\"\\"USER
+small
+\\"\\"\\"
+
+\\"\\"\\"BOT
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -76,7 +85,9 @@ exports[`builds a prompt 1`] = `
 0.39,peewee
 0.36,narrow
 0.34,short
+\\"\\"\\"
 
-/* find */
-"
+\\"\\"\\"USER
+find
+\\"\\"\\""
 `;
