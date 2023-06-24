@@ -11,7 +11,7 @@ export class ExamplePrompter {
   constructor(limit: number) {
     this.engine = new ChatEngine(
       `
-Show ${limit} sentences of example usage of a given word according to its part of speech and description. 
+Show ${limit} sentences of example usage of a given word according to its part of speech and description.
 You can also use the word's variants instead of the word itself if any is given.
 Variants, parts of speech, and descriptions may or may not be provided.
 
