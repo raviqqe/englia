@@ -13,14 +13,12 @@ exports[`builds a prompt 1`] = `
 	- Exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
+- Words must be unique among rows.
 - The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
+- You must generate only the output but no prologue text.
 
 \\"\\"\\"USER
 good
-\\"\\"\\"
 
 \\"\\"\\"BOT
 0.89,great
@@ -52,11 +50,9 @@ good
 0.44,lovely
 0.43,superior
 0.42,acceptable
-\\"\\"\\"
 
 \\"\\"\\"USER
 small
-\\"\\"\\"
 
 \\"\\"\\"BOT
 0.87,miniature
@@ -85,9 +81,10 @@ small
 0.39,peewee
 0.36,narrow
 0.34,short
-\\"\\"\\"
 
 \\"\\"\\"USER
 find
-\\"\\"\\""
+
+\\"\\"\\"BOT
+"
 `;
