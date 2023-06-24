@@ -1,6 +1,6 @@
 import { CodeEngine } from "prompt-engine";
 
-const examples = [
+const examples: { input: string; output: string }[] = [
   {
     input: "good",
     response: `
