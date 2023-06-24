@@ -1,17 +1,16 @@
 import { expect, it } from "vitest";
-import { ExamplePrompter } from "./example-prompter.js";
-
-const prompter = new ExamplePrompter(42);
+import { buildExamplePrompt } from "./example.js";
 
 it("builds a prompt", () => {
-  expect(prompter.build("find", [], {})).toMatchSnapshot();
+  expect(buildExamplePrompt("find", [], {})).toMatchSnapshot();
 });
 
 it("builds a prompt with options", () => {
   expect(
-    prompter.build("find", ["finds", "found"], {
+    buildExamplePrompt("find", ["finds", "found"], {
       description: "To find something for the first time.",
       partOfSpeech: "verb",
+      limit: 42,
     })
   ).toMatchSnapshot();
 });

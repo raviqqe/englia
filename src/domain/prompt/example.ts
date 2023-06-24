@@ -62,7 +62,7 @@ interface ExampleOptions {
   limit?: number;
 }
 
-export const bulidExamplePrompt = (
+export const buildExamplePrompt = (
   word: string,
   variants: string[],
   options: ExampleOptions
