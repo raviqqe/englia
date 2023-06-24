@@ -3,7 +3,7 @@ import { CodeEngine } from "prompt-engine";
 const examples: { input: string; output: string }[] = [
   {
     input: "good",
-    response: `
+    output: `
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -37,7 +37,7 @@ const examples: { input: string; output: string }[] = [
   },
   {
     input: "small",
-    response: `
+    output: `
 0.87,miniature
 0.85,tiny
 0.78,little
