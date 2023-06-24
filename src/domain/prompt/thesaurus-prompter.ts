@@ -1,4 +1,4 @@
-const buildBase = (limit: number): string =>
+const buildPrologue = (limit: number): string =>
   `
 List synonyms of a given word with their similarities.
 
@@ -87,10 +87,10 @@ const examples: { input: string; output: string }[] = [
 ];
 
 export class ThesaurusPrompter {
-  private readonly basePrompt: string;
+  private readonly prologue: string;
 
-  constructor(private readonly limit: number) {
-    this.basePrompt = buildBase(limit);
+  constructor(limit: number) {
+    this.prologue = buildPrologue(limit);
   }
 
   public build(word: string): string {
