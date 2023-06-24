@@ -17,7 +17,6 @@ List synonyms of a given word with their similarities.
 - Words must not duplicate among rows.
 - The input word itself must not be included.
 - No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
 `.trim();
 
 const examples: [Example, ...Example[]] = [
