@@ -2,18 +2,19 @@ import { type Example, buildPrompt } from "@raviqqe/prompt-engine";
 
 const buildDescription = (limit: number): string =>
   `
-Show ${limit} sentences of example usage of a given word according to its part of speech and description.
+Show ${limit} sentences of example usage of a given word according to its part of speech and definition.
 You can also use the word's variants instead of the word itself if any is given.
-Variants, parts of speech, and descriptions may or may not be provided.
+Variants, parts of speech, and definitions may or may not be provided.
 
 # Output format
 
 - Each sentence must start in a new line.
 - Each sentence must start immediately in each line and end with proper punctuation.
-- Each sentence must include the word or one of their variants.
+- Each sentence must include the word or one of its variants.
 - You should show only the sentences with no prologue text.
-- You must respect given part of speech and description of the word.
-  - You cannot use the word as different parts of speech or with different descriptions.
+- You must respect given part of speech and definition of the word.
+  - If no part of speech is given, you should use the most common part of speech of the word.
+  - If no definition is given, you should use the most common definition of the word.
 - You cannot modify the given word or its variants.
   - For example, you cannot use the word "discovery" if a given word is "discover" and given variants are "discovers" and "discovered".
 - If you cannot show any sentence for any reason, you must output nothing.
@@ -28,7 +29,7 @@ const buildInput = (
     `Word: ${word}`,
     variants.length ? `Variants: ${variants.join(", ")}` : null,
     partOfSpeech ? `Part of speech: ${partOfSpeech}` : null,
-    description ? `Description: ${description}` : null,
+    description ? `Definition: ${description}` : null,
   ]
     .filter(Boolean)
     .join("\n");
