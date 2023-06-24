@@ -1,11 +1,12 @@
 "use client";
 
 import { ErrorBoundary } from "@sentry/nextjs";
-import { Suspense, use } from "react";
+import { Suspense, cache, use } from "react";
 import { clientApiClient } from "@/main/client.js";
 
-// TODO Use the `cache` function.
-const suggestWords = (word: string) => clientApiClient.suggestWords(word);
+const suggestWords = cache((word: string) =>
+  clientApiClient.suggestWords(word)
+);
 
 const Words = ({ word }: { word: string }): JSX.Element => (
   <>
