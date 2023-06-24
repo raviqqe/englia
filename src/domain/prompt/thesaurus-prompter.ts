@@ -104,7 +104,7 @@ BOT: ${output}
 `.trim()
         )
         .join("\n\n"),
-      "USER: ${word}",
+      `USER: ${word}`,
     ].join("\n\n");
   }
 }
