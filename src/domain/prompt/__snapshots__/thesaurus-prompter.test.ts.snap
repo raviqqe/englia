@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`builds a prompt 1`] = `
-"/* List synonyms of a given word with their similarities. 
+"/* List synonyms of a given word with their similarities.
 
 # Output format
 
