@@ -1,7 +1,7 @@
 "use client";
 
 import { ErrorBoundary } from "@sentry/nextjs";
-import { Suspense, cache, use, useState } from "react";
+import { Suspense, cache, use } from "react";
 import { clientApiClient } from "@/main/client.js";
 
 const suggestWords = cache((word: string) =>
@@ -21,17 +21,13 @@ interface Props {
   word: string;
 }
 
-export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => {
-  useState(null);
-
-  return (
-    <datalist id={listId}>
-      {/* TODO Remove this error boundary when React's Not an Implemented error is fixed. */}
-      <ErrorBoundary>
-        <Suspense>
-          <Words word={word} />
-        </Suspense>
-      </ErrorBoundary>
-    </datalist>
-  );
-};
+export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
+  <datalist id={listId}>
+    {/* TODO Remove this error boundary when React's Not an Implemented error is fixed. */}
+    <ErrorBoundary>
+      <Suspense>
+        <Words word={word} />
+      </Suspense>
+    </ErrorBoundary>
+  </datalist>
+);
