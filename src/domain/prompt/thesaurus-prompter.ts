@@ -1,5 +1,3 @@
-import { CodeEngine } from "prompt-engine";
-
 const examples: { input: string; output: string }[] = [
   {
     input: "good",
