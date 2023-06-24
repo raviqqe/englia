@@ -16,7 +16,7 @@ List synonyms of a given word with their similarities.
 - Rows are sorted by their values of similarity in the descending order.
 - Words must not duplicate among rows.
 - The input word itself must not be included.
-- No prologue text should be included.
+- You must generate only the output but no prologue text.
 `.trim();
 
 const examples: [Example, ...Example[]] = [
