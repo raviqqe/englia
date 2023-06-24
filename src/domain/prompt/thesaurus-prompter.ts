@@ -86,34 +86,4 @@ const examples: { input: string; output: string }[] = [
   },
 ];
 
-export class ThesaurusPrompter {
-  private readonly prologue: string;
-
-  constructor(limit: number) {
-    this.prologue = buildPrologue(limit);
-  }
-
-  public build(word: string): string {
-    return [
-      this.prologue,
-      examples
-        .map(({ input, output }) =>
-          `
-"""USER
-${input}
-"""
-
-"""BOT
-${output}
-"""
-`.trim()
-        )
-        .join("\n\n"),
-      `
-"""USER
-${word}
-"""
-`.trim(),
-    ].join("\n\n");
-  }
-}
+export const buildPrompt = () => buildPrompt();

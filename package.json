@@ -42,6 +42,7 @@
     "@next/mdx": "^13.4.6",
     "@raviqqe/hidash": "^1.8.2",
     "@raviqqe/parsdown": "^1.3.7",
+    "@raviqqe/prompt-engine": "^0.1.0",
     "@raviqqe/react-hooks": "^0.1.0",
     "@sentry/nextjs": "^7.56.0",
     "@vercel/analytics": "^1.0.1",
