@@ -4,7 +4,7 @@ import { z } from "zod";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { type Synonym } from "@/domain.js";
-import { buildPrompt } from "@/domain/prompt/thesaurus.js";
+import { buildSynonymPrompt } from "@/domain/prompt/thesaurus.js";
 
 const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
@@ -18,7 +18,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     const words = new Set([input]);
 
     for await (const [similarity, word] of map(
-      parse(this.chatCompleter.complete(buildPrompt(input, this.limit))),
+      parse(this.chatCompleter.complete(buildSynonymPrompt(input, this.limit))),
       (row) => rowType.parse(row)
     )) {
       if (words.has(word)) {

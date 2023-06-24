@@ -87,5 +87,5 @@ const examples: [Example, ...Example[]] = [
   },
 ];
 
-export const buildPrompt = (input: string, limit: number): string =>
+export const buildSynonymPrompt = (input: string, limit: number): string =>
   build(buildDescription(limit), examples, input);
