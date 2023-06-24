@@ -18,8 +18,12 @@ exports[`builds a prompt 1`] = `
 - No prologue text should be included.
 - If you cannot find any synonyms or think the input is wrong, you must output nothing.
 
-USER: good
-BOT: 0.89,great
+\\"\\"\\"USER
+good
+\\"\\"\\"
+
+\\"\\"\\"BOT
+0.89,great
 0.81,excellent
 0.76,fantastic
 0.74,wonderful
@@ -48,9 +52,14 @@ BOT: 0.89,great
 0.44,lovely
 0.43,superior
 0.42,acceptable
+\\"\\"\\"
 
-USER: small
-BOT: 0.87,miniature
+\\"\\"\\"USER
+small
+\\"\\"\\"
+
+\\"\\"\\"BOT
+0.87,miniature
 0.85,tiny
 0.78,little
 0.75,petite
@@ -76,6 +85,9 @@ BOT: 0.87,miniature
 0.39,peewee
 0.36,narrow
 0.34,short
+\\"\\"\\"
 
-USER: \${word}"
+\\"\\"\\"USER
+find
+\\"\\"\\""
 `;

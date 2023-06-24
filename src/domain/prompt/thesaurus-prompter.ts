@@ -99,12 +99,21 @@ export class ThesaurusPrompter {
       examples
         .map(({ input, output }) =>
           `
-USER: ${input}
-BOT: ${output}
+"""USER
+${input}
+"""
+
+"""BOT
+${output}
+"""
 `.trim()
         )
         .join("\n\n"),
-      `USER: ${word}`,
+      `
+"""USER
+${word}
+"""
+`.trim(),
     ].join("\n\n");
   }
 }
