@@ -14,7 +14,7 @@ List synonyms of a given word with their similarities.
 	- Exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
+- Words must be unique among rows.
 - The input word itself must not be included.
 - You must generate only the output but no prologue text.
 `.trim();
