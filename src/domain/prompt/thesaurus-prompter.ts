@@ -94,6 +94,6 @@ export class ThesaurusPrompter {
   }
 
   public build(word: string): string {
-    return this.engine.buildPrompt(word);
+    return [this.prologue, examples.map().join("\n\n")].join("\n\n");
   }
 }
