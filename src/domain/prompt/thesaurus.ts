@@ -1,4 +1,4 @@
-import { buildPrompt as build, type Example } from "@raviqqe/prompt-engine";
+import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
 const buildDescription = (limit: number): string =>
   `
@@ -88,4 +88,4 @@ const examples: [Example, ...Example[]] = [
 ];
 
 export const buildSynonymPrompt = (input: string, limit: number): string =>
-  build(buildDescription(limit), examples, input);
+  buildPrompt(buildDescription(limit), examples, input);
