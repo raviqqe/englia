@@ -16,7 +16,6 @@ Variants, parts of speech, and definitions may or may not be provided.
   - If no definition is given, you should use the most common definition of the word.
 - You must keep the form of the given word and its variants.
   - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
-- If you cannot show any sentence for any reason, you must output empty text.
 
 \\"\\"\\"USER
 Word: apple
@@ -60,7 +59,6 @@ Variants, parts of speech, and definitions may or may not be provided.
   - If no definition is given, you should use the most common definition of the word.
 - You must keep the form of the given word and its variants.
   - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
-- If you cannot show any sentence for any reason, you must output empty text.
 
 \\"\\"\\"USER
 Word: apple
