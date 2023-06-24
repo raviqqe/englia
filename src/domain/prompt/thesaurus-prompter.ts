@@ -1,32 +1,9 @@
 import { CodeEngine } from "prompt-engine";
 
-export class ThesaurusPrompter {
-  private readonly engine: CodeEngine;
-
-  constructor(limit: number) {
-    this.engine = new CodeEngine(
-      `
-List synonyms of a given word with their similarities.
-
-# Output format
-
-- CSV
-	- Each line has cells of a similarity and word in this order.
-	- Maximum number of rows: ${limit}
-- Words must be in lower case unless if they are necessary to be capitalized.
-	- Examples: good, bad, go, find
-	- Exceptions: English, USA
-- Similarity must be a real number in the range from 0 to 1.
-- Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
-- The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
-      `.trim(),
-      [
-        {
-          input: "good",
-          response: `
+const examples = [
+  {
+    input: "good",
+    response: `
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -56,11 +33,11 @@ List synonyms of a given word with their similarities.
 0.44,lovely
 0.43,superior
 0.42,acceptable
-          `.trim(),
-        },
-        {
-          input: "small",
-          response: `
+`.trim(),
+  },
+  {
+    input: "small",
+    response: `
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -87,12 +64,32 @@ List synonyms of a given word with their similarities.
 0.39,peewee
 0.36,narrow
 0.34,short
-          `.trim(),
-        },
-      ],
-      "",
-      { modelConfig: { maxTokens: 2048 } }
-    );
+`.trim(),
+  },
+];
+
+export class ThesaurusPrompter {
+  private readonly basePrompt: string;
+
+  constructor(limit: number) {
+    this.basePrompt = `
+List synonyms of a given word with their similarities.
+
+# Output format
+
+- CSV
+	- Each line has cells of a similarity and word in this order.
+	- Maximum number of rows: ${limit}
+- Words must be in lower case unless if they are necessary to be capitalized.
+	- Examples: good, bad, go, find
+	- Exceptions: English, USA
+- Similarity must be a real number in the range from 0 to 1.
+- Rows are sorted by their values of similarity in the descending order.
+- Words must not duplicate among rows.
+- The input word itself must not be included.
+- No prologue text should be included.
+- If you cannot find any synonyms or think the input is wrong, you must output nothing.
+`.trim();
   }
 
   public build(word: string): string {
