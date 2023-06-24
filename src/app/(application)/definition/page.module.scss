@@ -1,6 +1,7 @@
 .container {
   composes: content from "@/app/search.module.scss";
   gap: 2rem;
+  min-width: 0;
 }
 
 .content {
