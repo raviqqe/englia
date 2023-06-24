@@ -94,6 +94,17 @@ export class ThesaurusPrompter {
   }
 
   public build(word: string): string {
-    return [this.prologue, examples.map().join("\n\n")].join("\n\n");
+    return [
+      this.prologue,
+      examples
+        .map(({ input, output }) =>
+          `
+USER: ${input}
+BOT: ${output}
+`.trim()
+        )
+        .join("\n\n"),
+      "USER: ${word}",
+    ].join("\n\n");
   }
 }
