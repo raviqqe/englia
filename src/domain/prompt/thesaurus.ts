@@ -1,4 +1,4 @@
-import { buildPrompt as build, Example } from "@raviqqe/prompt-engine";
+import { buildPrompt as build, type Example } from "@raviqqe/prompt-engine";
 
 const buildDescription = (limit: number): string =>
   `

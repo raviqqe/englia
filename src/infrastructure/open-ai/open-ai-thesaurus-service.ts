@@ -3,8 +3,7 @@ import { map } from "@raviqqe/hidash/promise";
 import { z } from "zod";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { type Synonym } from "@/domain.js";
-import { buildSynonymPrompt } from "@/domain/prompt/thesaurus.js";
+import { buildSynonymPrompt, type Synonym } from "@/domain.js";
 
 const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
