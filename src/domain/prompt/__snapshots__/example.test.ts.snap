@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`builds a prompt 1`] = `
-"Show 42 sentences of example usage of a given word according to its part of speech and description.
+"Show 1 sentences of example usage of a given word according to its part of speech and description.
 You can also use the word's variants instead of the word itself if any is given.
 Variants, parts of speech, and descriptions may or may not be provided.
 
@@ -17,18 +17,30 @@ Variants, parts of speech, and descriptions may or may not be provided.
   - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
 - If you cannot show any sentence for any reason, you must output nothing.
 
-USER: Word: apple
-BOT: I love to eat apples for a healthy snack.
+\\"\\"\\"USER
+Word: apple
+
+\\"\\"\\"BOT
+I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
 The teacher gave each student an apple as a reward.
 
-USER: Word: discover; Variants: discovers, discovered; Part of speech: verb; Description: To find something for the first time.
-BOT: I discovered a new restaurant in town that serves amazing sushi.
+\\"\\"\\"USER
+Word: discover
+Variants: discovers, discovered
+Part of speech: verb
+Description: To find something for the first time.
+
+\\"\\"\\"BOT
+I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
 She was surprised to discover that her favorite author was actually her neighbor.
 
-USER: Word: find
-BOT:"
+\\"\\"\\"USER
+Word: find
+
+\\"\\"\\"BOT
+"
 `;
 
 exports[`builds a prompt with options 1`] = `
@@ -48,16 +60,31 @@ Variants, parts of speech, and descriptions may or may not be provided.
   - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
 - If you cannot show any sentence for any reason, you must output nothing.
 
-USER: Word: apple
-BOT: I love to eat apples for a healthy snack.
+\\"\\"\\"USER
+Word: apple
+
+\\"\\"\\"BOT
+I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
 The teacher gave each student an apple as a reward.
 
-USER: Word: discover; Variants: discovers, discovered; Part of speech: verb; Description: To find something for the first time.
-BOT: I discovered a new restaurant in town that serves amazing sushi.
+\\"\\"\\"USER
+Word: discover
+Variants: discovers, discovered
+Part of speech: verb
+Description: To find something for the first time.
+
+\\"\\"\\"BOT
+I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
 She was surprised to discover that her favorite author was actually her neighbor.
 
-USER: Word: find; Variants: finds, found; Part of speech: verb; Description: To find something for the first time.
-BOT:"
+\\"\\"\\"USER
+Word: find
+Variants: finds, found
+Part of speech: verb
+Description: To find something for the first time.
+
+\\"\\"\\"BOT
+"
 `;
