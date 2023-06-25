@@ -1,7 +1,12 @@
-import { type Firestore } from "firebase-admin/firestore";
+import { getFirestore, type Firestore } from "firebase-admin/firestore";
+import { App } from "firebase-admin/app";
 
 export class ValidWordLister {
-  constructor(private readonly firestore: Firestore) {}
+  private readonly firestore: Firestore;
+
+  constructor(app: App) {
+    this.firestore = getFirestore(app);
+  }
 
   public async list(): Promise<string[]> {
     return (

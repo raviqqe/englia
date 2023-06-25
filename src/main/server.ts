@@ -49,6 +49,7 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -142,6 +143,8 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
   errorReporter,
   configuration.wiktionary.deletedWords
 );
+
+export const validWordLister = new ValidWordLister(firebaseApp);
 
 // Application
 
