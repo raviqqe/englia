@@ -8,7 +8,7 @@ const url =
 const step = 10000;
 const count = 157000;
 
-export class FrequentWordFetcher {
+export class FrequentWordLister {
   constructor(private readonly client: TextHttpClient) {}
 
   public async list(): Promise<string[]> {
