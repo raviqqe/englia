@@ -1,5 +1,5 @@
+import { type App } from "firebase-admin/app";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
-import { App } from "firebase-admin/app";
 
 export class ValidWordLister {
   private readonly firestore: Firestore;
