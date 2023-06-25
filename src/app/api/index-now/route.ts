@@ -1,7 +1,7 @@
 import ky from "ky";
 import { headers } from "next/headers.js";
-import configuration from "@/configuration.json";
 import words from "@/../data/words.json";
+import configuration from "@/configuration.json";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
