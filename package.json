@@ -12,7 +12,6 @@
     "build:watch": "watchexec next build",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
-    "build:data": "npm run build:words && npm run build:suggestion-index",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
