@@ -144,8 +144,6 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
   configuration.wiktionary.deletedWords
 );
 
-export const validWordLister = new ValidWordLister(firebaseApp);
-
 // Application
 
 export const wordDefinitionFinder = new WordDefinitionFinder(
