@@ -37,7 +37,6 @@ import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
-import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";

@@ -1,9 +1,9 @@
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
-import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import configuration from "@/configuration.json";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 
 const dataDirectory = "data";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
