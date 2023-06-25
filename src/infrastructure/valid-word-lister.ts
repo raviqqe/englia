@@ -1,4 +1,4 @@
-import { Firestore } from "firebase-admin/firestore";
+import { type Firestore } from "firebase-admin/firestore";
 
 export class ValidWordLister {
   constructor(private readonly firestore: Firestore) {}
