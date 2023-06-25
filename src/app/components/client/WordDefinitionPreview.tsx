@@ -1,20 +1,18 @@
 "use client";
 
 import { interleave } from "@raviqqe/hidash/array";
-import { Suspense, use, cache } from "react";
+import { Suspense, use } from "react";
 import { Link } from "../Link.jsx";
 import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
 import { clientApiClient } from "@/main/client.js";
 
-const listPartsOfSpeech = cache((word: string) =>
-  clientApiClient.listPartsOfSpeech(word)
-);
+const listPartsOfSpeech = (word: string) =>
+  clientApiClient.listPartsOfSpeech(word);
 
-const findDefinition = cache((word: string) =>
-  clientApiClient.findSimpleWordDefinition(word)
-);
+const findDefinition = (word: string) =>
+  clientApiClient.findSimpleWordDefinition(word);
 
 const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
   <>

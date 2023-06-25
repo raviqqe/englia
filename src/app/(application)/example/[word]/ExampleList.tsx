@@ -1,13 +1,12 @@
 "use client";
 
-import { cache, use, useMemo } from "react";
+import { use, useMemo } from "react";
 import { AiExampleList } from "@/app/components.js";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client.js";
 
-const listVariants = cache(
-  (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)
-);
+const listVariants = (word: string): Promise<string[]> =>
+  clientApiClient.listWordVariants(word);
 
 interface Props {
   description?: string;

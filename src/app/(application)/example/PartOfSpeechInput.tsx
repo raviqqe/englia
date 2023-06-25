@@ -1,14 +1,12 @@
 "use client";
 
-import { Suspense, cache, use, useEffect } from "react";
+import { Suspense, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
 import { clientApiClient } from "@/main/client.js";
 
-const listPartsOfSpeech = cache(
-  async (word: string): Promise<string[]> =>
-    word ? clientApiClient.listPartsOfSpeech(word) : []
-);
+const listPartsOfSpeech = async (word: string): Promise<string[]> =>
+  word ? clientApiClient.listPartsOfSpeech(word) : [];
 
 const Input = ({ id }: { id: string }): JSX.Element | null => {
   const { partOfSpeech, setPartOfSpeech, word } = useExampleForm();
