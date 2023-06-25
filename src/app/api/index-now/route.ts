@@ -12,7 +12,7 @@ export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
 
-  const words = await frequentWordFetcher.fetch();
+  const words = await frequentWordFetcher.list();
 
   const start =
     (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %

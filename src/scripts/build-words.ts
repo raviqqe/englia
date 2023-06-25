@@ -5,7 +5,7 @@ import { KyTextHttpClient } from "@/infrastructure.js";
 
 const dataDirectory = "data";
 
-const words = await new FrequentWordFetcher(new KyTextHttpClient()).fetch();
+const words = await new FrequentWordFetcher(new KyTextHttpClient()).list();
 
 await mkdir(dataDirectory, { recursive: true });
 await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));

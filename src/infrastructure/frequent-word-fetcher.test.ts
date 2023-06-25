@@ -11,6 +11,6 @@ for (const count of [10000, 20000]) {
       await readFile(`test/wiktionary/frequency-list/${count}.html`, "utf-8")
     );
 
-    expect(await fetcher.fetch()).toMatchSnapshot();
+    expect(await fetcher.list()).toMatchSnapshot();
   });
 }

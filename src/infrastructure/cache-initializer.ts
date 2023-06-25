@@ -13,7 +13,7 @@ export class CacheInitializer {
   ) {}
 
   public async initialize(offset = 0): Promise<void> {
-    const words = await this.frequentWordFetcher.fetch();
+    const words = await this.frequentWordFetcher.list();
 
     for await (const index of asyncPool(
       this.concurrency,
