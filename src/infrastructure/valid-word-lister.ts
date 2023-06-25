@@ -6,6 +6,6 @@ export class ValidWordLister {
   public async list(): Promise<string[]> {
     return (
       await this.firestore.collection("definitionEvents").listDocuments()
-    ).map((document) => document.id);
+    ).map(({ id }) => id);
   }
 }
