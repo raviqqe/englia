@@ -9,8 +9,8 @@ export class ValidWordLister {
   }
 
   public async list(): Promise<string[]> {
-    return (
-      await this.firestore.collection("definitionEvents").listDocuments()
-    ).map(({ id }) => id);
+    return (await this.firestore.collection("definitionEvents").listDocuments())
+      .map(({ id }) => id)
+      .filter((word) => word.toLowerCase() === word);
   }
 }
