@@ -5,8 +5,6 @@ import { Title, WelcomeMessage } from "@/app/components.js";
 import { createTitle } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 
-export const runtime = "edge";
-
 export const revalidate = configuration.wordsOfTheDay.age;
 
 export const metadata: Metadata = {
