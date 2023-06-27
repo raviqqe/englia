@@ -19,8 +19,8 @@ for (const subDirectory of await readdir(directory)) {
       {
         ...JSON.parse(await readFile(path, "utf-8")),
         main: "./index.esm.js",
-        type: "module",
         types: "./index.d.ts",
+        type: "module",
       },
       null,
       2
