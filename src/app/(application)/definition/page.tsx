@@ -1,7 +1,6 @@
 import { type Metadata } from "next";
 import styles from "./page.module.scss";
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
-import { Title, WelcomeMessage } from "@/app/components.js";
+import { Title, WelcomeMessage, WordsOfTheDay } from "@/app/components.js";
 import { createTitle } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 
