@@ -1,10 +1,10 @@
 "use client";
 
 import { use, cache, Suspense } from "react";
-import { clientApiClient } from "@/main/client.js";
-import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.js";
 import { LoadingText } from "../LoadingText.jsx";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
+import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.jsx";
+import { clientApiClient } from "@/main/client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
@@ -36,16 +36,16 @@ export const WordDefinitionPreview = ({
 }: Props): JSX.Element => (
   <Preview
     {...props}
-    word={word}
-    partsOfSpeech={
-      <Suspense fallback={<LoadingText />}>
-        <PartsOfSpeech word={word} />
-      </Suspense>
-    }
     description={
       <Suspense fallback={<LoadingText />}>
         <Description word={word} />
       </Suspense>
     }
+    partsOfSpeech={
+      <Suspense fallback={<LoadingText />}>
+        <PartsOfSpeech word={word} />
+      </Suspense>
+    }
+    word={word}
   />
 );

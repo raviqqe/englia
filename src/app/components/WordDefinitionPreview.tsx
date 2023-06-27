@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { Link } from "./Link.js";
+import { type ReactNode } from "react";
+import { Link } from "./Link.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
 

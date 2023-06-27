@@ -1,4 +1,4 @@
-import { interleave } from "@raviqqe/hidash/array.js";
+import { interleave } from "@raviqqe/hidash/array";
 import styles from "./PartOfSpeechList.module.scss";
 
 interface Props {
