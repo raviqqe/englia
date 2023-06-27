@@ -1,7 +1,10 @@
 import styles from "./page.module.scss";
+import { AiBadge } from "@/app/components/AiBadge.jsx";
+import { Section } from "@/app/components/Section.jsx";
+import { Title } from "@/app/components/Title.jsx";
+import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
-import { WordDefinitionPreview } from "@/app/components/client.js";
-import { AiBadge, Section, Title, WelcomeMessage } from "@/app/components.js";
+import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
 import configuration from "@/configuration.json";
 
 export const runtime = "edge";
