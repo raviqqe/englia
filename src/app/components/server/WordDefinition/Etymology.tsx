@@ -1,8 +1,9 @@
 import { isNumber } from "lodash-unified";
-import { AddToListButton, ShareButton } from "../../client.js";
 import styles from "./Etymology.module.scss";
 import { PartOfSpeech } from "./PartOfSpeech.jsx";
 import { Pronunciation } from "./Pronunciation.jsx";
+import { AddToListButton } from "@/app/components/client/AddToListButton.jsx";
+import { ShareButton } from "@/app/components/client/ShareButton.jsx";
 import type * as domain from "@/domain.js";
 
 interface Props {
