@@ -13,7 +13,7 @@ import {
   getAttributedDescription,
   parseList,
 } from "@/domain.js";
-import { clientApiClient } from "@/main/client.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {
   attributes: Attribute[];

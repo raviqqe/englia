@@ -1,3 +1,5 @@
+import { firebaseApp } from "./client/firebase-app.js";
+import { firebaseAuth } from "./client/firebase-auth.js";
 import { AccountDeleter } from "@/application/account-deleter.js";
 import { FlashcardWordListLister } from "@/application/flashcard-word-list-lister.js";
 import { SearchHistoryLister } from "@/application/search-history-lister.js";
@@ -19,7 +21,6 @@ import { CachedWordListRepository } from "@/infrastructure/cached-word-list-repo
 import { ClientApiClient } from "@/infrastructure/client-api-client.js";
 import { type CurrentUserRepository } from "@/infrastructure/current-user-repository.js";
 import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller.js";
-import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer.js";
 import { FirestoreCurrentUserRepository } from "@/infrastructure/firebase/firestore-current-user-repository.js";
 import { FirestoreSearchHistoryRepository } from "@/infrastructure/firebase/firestore-search-history-repository.js";
 import { FirestoreWordListRepository } from "@/infrastructure/firebase/firestore-word-list-repository.js";
@@ -32,12 +33,6 @@ import {
   type ErrorReporter,
   type SearchHistoryRepository,
 } from "@/infrastructure.js";
-
-const firebaseApp = new FirebaseInitializer(
-  configuration.firebase.app
-).initialize();
-
-const firebaseAuth = FirebaseAuthenticationController.buildAuth(firebaseApp);
 
 // Infrastructure
 
