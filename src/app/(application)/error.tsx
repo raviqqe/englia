@@ -3,7 +3,7 @@
 import { useAsync } from "react-use";
 import { Button, ErrorMessage } from "../components.js";
 import styles from "./error.module.scss";
-import { errorReporter } from "@/main/client.js";
+import { errorReporter } from "@/main/client/error-reporter.js";
 
 interface Props {
   error: Error;

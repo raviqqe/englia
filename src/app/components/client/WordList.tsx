@@ -14,16 +14,14 @@ import { ThreeDotMenu } from "../ThreeDotMenu.jsx";
 import { WordPillButton } from "../WordPillButton.jsx";
 import { WordPillLink } from "../WordPillLink.jsx";
 import { WordPillList } from "../WordPillList.jsx";
-import { CloseIcon, DeleteIcon } from "../icons.js";
+import { CloseIcon } from "../icons/CloseIcon.jsx";
+import { DeleteIcon } from "../icons/DeleteIcon.jsx";
 import styles from "./WordList.module.scss";
 import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";
-import {
-  wordListRepository,
-  wordListUpdater,
-  wordListWordLister,
-} from "@/main/client.js";
+import { wordListRepository } from "@/main/client/word-list-repository.js";
+import { wordListUpdater, wordListWordLister } from "@/main/client.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

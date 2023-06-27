@@ -2,7 +2,7 @@
 
 import { useDebounce } from "react-use";
 import configuration from "@/configuration.json";
-import { searchHistorySaver } from "@/main/client.js";
+import { searchHistorySaver } from "@/main/client/search-history-saver.js";
 
 interface Props {
   word: string;
