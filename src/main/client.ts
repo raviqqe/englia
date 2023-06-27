@@ -14,8 +14,6 @@ import { WordListWordCreator } from "@/application/word-list-word-creator.js";
 import { WordListWordLister } from "@/application/word-list-word-lister.js";
 import configuration from "@/configuration.json";
 
-// Application
-
 export const accountDeleter = new AccountDeleter(
   authenticationController,
   localSearchHistoryRepository,
