@@ -1,5 +1,5 @@
 import { type Auth } from "firebase/auth";
-import { Client, query, queryStream } from "onerpc/client";
+import { Client } from "onerpc/client";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
@@ -14,9 +14,13 @@ import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
 import { type Synonym, type SimpleWordDefinition } from "@/domain.js";
+import { baseUrl } from "@/environment.js";
 
 export class ClientApiClient {
-  private readonly client: Client = new Client(async () => ({
+  private readonly publicClient: Client = new Client(async () => ({
+    baseUrl,
+  }));
+  private readonly authorizedClient: Client = new Client(async () => ({
     headers: await this.getHeaders(),
   }));
 
@@ -25,55 +29,76 @@ export class ClientApiClient {
   public async findSimpleWordDefinition(
     word: string
   ): Promise<SimpleWordDefinition> {
-    return query<typeof simpleDefinitionApi.GET>(
+    return this.publicClient.query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple/v2",
       word
     );
   }
 
   public async checkWordDefinitionExistence(word: string): Promise<boolean> {
-    return query<typeof existenceApi.GET>("/api/definitions/existence", word);
+    return this.publicClient.query<typeof existenceApi.GET>(
+      "/api/definitions/existence",
+      word
+    );
   }
 
   public async suggestWords(word: string): Promise<string[]> {
-    return query<typeof suggestionApi.GET>("/api/suggestions", word);
+    return this.publicClient.query<typeof suggestionApi.GET>(
+      "/api/suggestions",
+      word
+    );
   }
 
   public async listPartsOfSpeech(word: string): Promise<string[]> {
-    return query<typeof partOfSpeechApi.GET>("/api/parts-of-speech", word);
+    return this.publicClient.query<typeof partOfSpeechApi.GET>(
+      "/api/parts-of-speech",
+      word
+    );
   }
 
   public async listDescriptions(
     word: string,
     options: { partOfSpeech?: string } = {}
   ): Promise<string[]> {
-    return query<typeof descriptionApi.GET>("/api/descriptions", {
-      ...options,
-      word,
-    });
+    return this.publicClient.query<typeof descriptionApi.GET>(
+      "/api/descriptions",
+      {
+        ...options,
+        word,
+      }
+    );
   }
 
   public async listWordVariants(word: string): Promise<string[]> {
-    return query<typeof variantApi.GET>("/api/variants", word);
+    return this.publicClient.query<typeof variantApi.GET>(
+      "/api/variants",
+      word
+    );
   }
 
   public async *listSynonyms(word: string): AsyncIterable<Synonym> {
-    yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
+    yield* this.publicClient.queryStream<typeof synonymApi.GET>(
+      "/api/synonyms",
+      word
+    );
   }
 
   public async *listExamples(
     word: string,
     options: ExampleOptions
   ): AsyncIterable<string> {
-    yield* queryStream<typeof exampleApi.GET>("/api/examples", {
-      word,
-      ...options,
-    });
+    yield* this.publicClient.queryStream<typeof exampleApi.GET>(
+      "/api/examples",
+      {
+        word,
+        ...options,
+      }
+    );
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
     return (
-      await this.client.query<typeof purchaseTokenApi.GET>(
+      await this.authorizedClient.query<typeof purchaseTokenApi.GET>(
         "/api/payments/purchase-tokens",
         token
       )
@@ -81,21 +106,19 @@ export class ClientApiClient {
   }
 
   public async verifySubscription(token: string): Promise<boolean> {
-    return this.client.mutate<typeof subscriptionVerificationApi.POST>(
-      "/api/payments/subscriptions/verifications",
-      token
-    );
+    return this.authorizedClient.mutate<
+      typeof subscriptionVerificationApi.POST
+    >("/api/payments/subscriptions/verifications", token);
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
-    return this.client.mutate<typeof subscriptionAcknowledgmentApi.POST>(
-      "/api/payments/subscriptions/acknowledgments",
-      token
-    );
+    return this.authorizedClient.mutate<
+      typeof subscriptionAcknowledgmentApi.POST
+    >("/api/payments/subscriptions/acknowledgments", token);
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
-    return this.client.mutate<typeof subscriptionUpdateApi.POST>(
+    return this.authorizedClient.mutate<typeof subscriptionUpdateApi.POST>(
       "/api/payments/subscriptions/updates",
       undefined
     );
