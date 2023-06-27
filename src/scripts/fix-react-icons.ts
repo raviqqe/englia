@@ -1,7 +1,7 @@
-import { glob } from "glob";
 import { existsSync } from "node:fs";
 import { writeFile, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { glob } from "glob";
 
 // TODO Remove this hack when the `react-icons` package is fixed.
 
@@ -32,7 +32,7 @@ for (const subDirectory of await readdir(directory)) {
 for (const path of await glob(directory + "/**/*.js")) {
   await writeFile(
     path,
-    (await readFile(path, "utf-8")).replace(`'../lib'`, `'../lib/esm/index.js'`)
+    (await readFile(path, "utf-8")).replace("'../lib'", "'../lib/esm/index.js'")
   );
 }
 
