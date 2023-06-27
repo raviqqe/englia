@@ -1,8 +1,9 @@
-import { wordsOfTheDayLister } from "@/main/server.js";
 import { Section } from "./Section.jsx";
-import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
+import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
+import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import {
+  wordsOfTheDayLister,
   partOfSpeechLister,
   simpleWordDefinitionFinder,
 } from "@/main/server.js";
@@ -27,7 +28,11 @@ export const WordsOfTheDay = async ({
               description={
                 (await simpleWordDefinitionFinder.find(word)).description
               }
-              partsOfSpeech={await partOfSpeechLister.list(word)}
+              partsOfSpeech={
+                <PartOfSpeechList
+                  partsOfSpeech={await partOfSpeechLister.list(word)}
+                />
+              }
               prefetch={prefetch}
               synonymLinkDisabled
               word={word}
