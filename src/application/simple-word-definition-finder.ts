@@ -5,6 +5,7 @@ import {
 } from "@/domain.js";
 
 export class SimpleWordDefinitionFinder {
+  // TODO Accept a dictionary service directly.
   constructor(private readonly definitionFinder: WordDefinitionFinder) {}
 
   public async find(word: string): Promise<SimpleWordDefinition> {

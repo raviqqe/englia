@@ -40,7 +40,6 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 
 // Application
 
-// TODO Should we use this in more places instead of `DictionaryService`?
 export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(

@@ -29,5 +29,7 @@ export const generateMetadata = async ({
 
 export const runtime = "edge";
 
+export const dynamic = "force-static";
+
 // TODO Enable redirects to canonical forms.
 export default (): null => null;

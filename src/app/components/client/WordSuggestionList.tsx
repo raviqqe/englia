@@ -1,7 +1,8 @@
 "use client";
 
 import { ErrorBoundary } from "@sentry/nextjs";
-import { Suspense, cache, use } from "react";
+import { Suspense, cache } from "react";
+import { useAsyncMemo } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client.js";
 
 const suggestWords = cache((word: string) =>
@@ -10,7 +11,7 @@ const suggestWords = cache((word: string) =>
 
 const Words = ({ word }: { word: string }): JSX.Element => (
   <>
-    {use(suggestWords(word)).map((word) => (
+    {(useAsyncMemo(() => suggestWords(word), [word]) ?? []).map((word) => (
       <option key={word} value={word} />
     ))}
   </>
