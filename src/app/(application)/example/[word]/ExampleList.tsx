@@ -3,7 +3,7 @@
 import { cache, use, useMemo } from "react";
 import { AiExampleList } from "@/app/components.js";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
-import { clientApiClient } from "@/main/client.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listVariants = cache(
   (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)

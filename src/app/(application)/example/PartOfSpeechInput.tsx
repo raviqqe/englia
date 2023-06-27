@@ -3,7 +3,7 @@
 import { Suspense, cache, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
 import { Select } from "@/app/components.js";
-import { clientApiClient } from "@/main/client.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache(
   async (word: string): Promise<string[]> =>

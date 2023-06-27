@@ -4,7 +4,7 @@ import { use, cache, Suspense } from "react";
 import { LoadingText } from "../LoadingText.jsx";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.jsx";
-import { clientApiClient } from "@/main/client.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)

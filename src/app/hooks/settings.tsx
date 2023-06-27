@@ -5,9 +5,9 @@ import { createContext, type ReactNode, use, useEffect } from "react";
 import { useAsyncRetry } from "react-use";
 import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
+import { authenticationController } from "@/main/client/authentication-controller.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 import {
-  authenticationController,
-  clientApiClient,
   subscriptionAvailabilityChecker,
   subscriptionChecker,
 } from "@/main/client.js";
