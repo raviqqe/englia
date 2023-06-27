@@ -22,7 +22,7 @@ export default (): JSX.Element => (
         Uncover word meanings instantly with Englia Definitions. Explore the
         power of our AI-driven English dictionary. Start now!
       </WelcomeMessage>
-      <WordsOfTheDay prefetch={true} />
+      <WordsOfTheDay prefetch />
     </div>
   </div>
 );

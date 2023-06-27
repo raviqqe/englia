@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation.js";
-import { Button } from "@/app/components.js";
 import { AddIcon } from "@/app/components/icons/AddIcon.jsx";
+import { Button } from "@/app/components.js";
 import { wordListWordCreator } from "@/main/client.js";
 
 interface Props {
