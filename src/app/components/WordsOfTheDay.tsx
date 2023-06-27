@@ -1,7 +1,8 @@
+import { wordsOfTheDayLister } from "@/main/server.js";
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
-import { WordDefinitionPreview } from "./client.js";
-import { serverApiClient } from "@/main/edge.js";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
+import { partOfSpeechLister, simpleWordDefinitionFinder } from "@/main/edge.js";
 
 const limit = 10;
 
@@ -14,12 +15,16 @@ export const WordsOfTheDay = async ({
 }: Props): Promise<JSX.Element> => (
   <Section title="Words of the day">
     <WordDefinitionPreviewList>
-      {(await serverApiClient.listWordsOfTheDay())
+      {(await wordsOfTheDayLister.list())
         .reverse()
         .slice(0, limit)
-        .map((word) => (
+        .map(async (word) => (
           <li key={word}>
             <WordDefinitionPreview
+              description={
+                (await simpleWordDefinitionFinder.find(word)).description
+              }
+              partsOfSpeech={await partOfSpeechLister.list(word)}
               prefetch={prefetch}
               synonymLinkDisabled
               word={word}
