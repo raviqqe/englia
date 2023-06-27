@@ -25,7 +25,11 @@ export const WordsOfTheDay = async ({
                 (await serverApiClient.findSimpleWordDefinition(word))
                   .description
               }
-              partsOfSpeech={<PartOfSpeechList partsOfSpeech={[]} />}
+              partsOfSpeech={
+                <PartOfSpeechList
+                  partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
+                />
+              }
               prefetch={prefetch}
               synonymLinkDisabled
               word={word}
