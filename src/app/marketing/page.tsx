@@ -1,7 +1,7 @@
 import { Link } from "../components.js";
 import styles from "./page.module.scss";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export default (): JSX.Element => (
   <main className={styles.container}>
