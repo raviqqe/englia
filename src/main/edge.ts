@@ -43,7 +43,7 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  wordDefinitionFinder
+  dictionaryService
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);

@@ -10,7 +10,7 @@ import {
   Title,
 } from "@/app/components.js";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export default (): JSX.Element => (
   <>
