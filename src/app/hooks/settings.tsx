@@ -7,10 +7,8 @@ import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "@/main/client/authentication-controller.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
-import {
-  subscriptionAvailabilityChecker,
-  subscriptionChecker,
-} from "@/main/client.js";
+import { subscriptionAvailabilityChecker } from "@/main/client/subscription-availability-checker.js";
+import { subscriptionChecker } from "@/main/client/subscription-checker.js";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
