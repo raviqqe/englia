@@ -1,3 +1,4 @@
+import { glob } from "glob";
 import { existsSync } from "node:fs";
 import { writeFile, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -9,7 +10,7 @@ const directory = "node_modules/react-icons";
 for (const subDirectory of await readdir(directory)) {
   const path = join(directory, subDirectory, "package.json");
 
-  if (!existsSync(path) || subDirectory === "lib") {
+  if (!existsSync(path)) {
     continue;
   }
 
@@ -18,12 +19,28 @@ for (const subDirectory of await readdir(directory)) {
     JSON.stringify(
       {
         ...JSON.parse(await readFile(path, "utf-8")),
-        main: "./index.esm.js",
+        main: subDirectory === "lib" ? "./esm/index.js" : "./index.esm.js",
         type: "module",
         types: "./index.d.ts",
       },
       null,
       2
     )
+  );
+}
+
+for (const path of await glob(directory + "/**/*.js")) {
+  await writeFile(
+    path,
+    (await readFile(path, "utf-8")).replace(`'../lib'`, `'../lib/esm/index.js'`)
+  );
+}
+
+for (const path of await glob(directory + "/lib/**/*.js")) {
+  await writeFile(
+    path,
+    (await readFile(path, "utf-8"))
+      .replace(/from ['"](\.\/.+)['"]/g, "from '$1.js'")
+      .replaceAll(".js.js", ".js")
   );
 }
