@@ -1,3 +1,3 @@
-import { Loading } from "@/app/components/Loading.jsx";
+import { Loading } from "@/app/components.js";
 
 export default (): JSX.Element => <Loading />;

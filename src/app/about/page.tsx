@@ -1,7 +1,6 @@
 import styles from "./page.module.scss";
-import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
-import { Link } from "@/app/components/Link.jsx";
-import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
+import { WordDefinition } from "@/app/components/server.js";
+import { Link, WordNotFoundMessage } from "@/app/components.js";
 import { buildDefinitionUrl } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge.js";
 
