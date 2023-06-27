@@ -1,12 +1,10 @@
 "use client";
 
-import { interleave } from "@raviqqe/hidash/array";
-import { Suspense, use, cache } from "react";
-import { Link } from "../Link.jsx";
-import { LoadingText } from "../LoadingText.jsx";
-import styles from "./WordDefinitionPreview.module.scss";
-import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
+import { use, cache, Suspense } from "react";
 import { clientApiClient } from "@/main/client.js";
+import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.js";
+import { LoadingText } from "../LoadingText.jsx";
+import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word)
@@ -16,21 +14,8 @@ const findDefinition = cache((word: string) =>
   clientApiClient.findSimpleWordDefinition(word)
 );
 
-const PartOfSpeechList = ({ word }: { word: string }): JSX.Element => (
-  <>
-    {interleave(
-      use(listPartsOfSpeech(word)).map((part) => (
-        <span className={styles.partOfSpeech} key={part}>
-          {part}
-        </span>
-      )),
-      (index) => (
-        <span className={styles.separator} key={index}>
-          {" / "}
-        </span>
-      )
-    )}
-  </>
+const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
+  <PartOfSpeechList partsOfSpeech={use(listPartsOfSpeech(word))} />
 );
 
 const Description = ({ word }: { word: string }): JSX.Element => (
@@ -47,35 +32,20 @@ interface Props {
 
 export const WordDefinitionPreview = ({
   word,
-  prefetch,
-  synonymLinkDisabled,
+  ...props
 }: Props): JSX.Element => (
-  <div className={styles.container}>
-    <h2 className={styles.title}>{word}</h2>
-    <div className={styles.definition}>
-      <div>
-        <Suspense fallback={<LoadingText />}>
-          <PartOfSpeechList word={word} />
-        </Suspense>
-      </div>
-      <div className={styles.description}>
-        <Suspense fallback={<LoadingText />}>
-          <Description word={word} />
-        </Suspense>
-      </div>
-    </div>
-    <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>
-        Definition
-      </Link>
-      {!synonymLinkDisabled && (
-        <>
-          ・
-          <Link href={buildSynonymUrl(word)} prefetch={prefetch}>
-            Synonyms
-          </Link>
-        </>
-      )}
-    </div>
-  </div>
+  <Preview
+    {...props}
+    word={word}
+    partsOfSpeech={
+      <Suspense fallback={<LoadingText />}>
+        <PartsOfSpeech word={word} />
+      </Suspense>
+    }
+    description={
+      <Suspense fallback={<LoadingText />}>
+        <Description word={word} />
+      </Suspense>
+    }
+  />
 );
