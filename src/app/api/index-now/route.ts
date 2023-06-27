@@ -1,7 +1,7 @@
 import ky from "ky";
 import { headers } from "next/headers.js";
+import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
-import { frequentWordFetcher } from "@/main/edge.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -11,8 +11,6 @@ export const runtime = "nodejs";
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
-
-  const words = await frequentWordFetcher.fetch();
 
   const start =
     (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %

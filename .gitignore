@@ -9,6 +9,7 @@ build
 cypress/screenshots
 cypress/videos
 data/*
+!data/words.json
 node_modules
 out
 playwright-report

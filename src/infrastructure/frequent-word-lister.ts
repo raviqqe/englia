@@ -8,10 +8,10 @@ const url =
 const step = 10000;
 const count = 157000;
 
-export class FrequentWordFetcher {
+export class FrequentWordLister {
   constructor(private readonly client: TextHttpClient) {}
 
-  public async fetch(): Promise<string[]> {
+  public async list(): Promise<string[]> {
     const words = new Set(parseFrequencyList(await this.client.get(url)));
 
     for (const index of range(step, count, step)) {
