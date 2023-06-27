@@ -3,6 +3,8 @@ import { AddToListModal } from "./AddToListModal.jsx";
 import { Modal } from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
 
+export const dynamic = "force-static";
+
 export default ({ params }: Props): JSX.Element => (
   <Modal>
     <AddToListModal word={decodeParameters(params).word ?? ""} />
