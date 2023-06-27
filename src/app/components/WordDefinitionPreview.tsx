@@ -1,9 +1,7 @@
-"use client";
-
 import { interleave } from "@raviqqe/hidash/array";
 import { Suspense, use, cache } from "react";
-import { Link } from "../Link.jsx";
-import { LoadingText } from "../LoadingText.jsx";
+import { Link } from "./Link.js";
+import { LoadingText } from "./LoadingText.js";
 import styles from "./WordDefinitionPreview.module.scss";
 import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
 import { clientApiClient } from "@/main/client.js";
