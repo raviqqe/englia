@@ -61,6 +61,7 @@ export * from "./components/WebAppBadge.jsx";
 export * from "./components/WelcomeMessage.jsx";
 export * from "./components/WiktionaryNotice.jsx";
 export * from "./components/WindowsAppBadge.jsx";
+export * from "./components/WordDefinitionPreview.jsx";
 export * from "./components/WordGroup.jsx";
 export * from "./components/WordListList.jsx";
 export * from "./components/WordNotFoundMessage.jsx";
