@@ -49,6 +49,8 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -149,6 +151,12 @@ export const wordDefinitionFinder = new WordDefinitionFinder(
   dictionaryService,
   new FirestoreWordEventRepository(firebaseApp, "definitionEvents")
 );
+
+export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
+  wordDefinitionFinder
+);
+
+export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
