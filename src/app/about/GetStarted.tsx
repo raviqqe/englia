@@ -1,4 +1,4 @@
-import { ApplicationBadgeSet } from "../components.js";
+import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
 import { Description } from "./Description.jsx";
 import styles from "./GetStarted.module.scss";
 import { Headline } from "./Headline.jsx";
