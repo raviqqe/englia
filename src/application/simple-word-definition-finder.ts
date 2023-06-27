@@ -1,15 +1,14 @@
-import { type WordDefinitionFinder } from "./word-definition-finder.js";
+import { type DictionaryService } from "@/infrastructure.js";
 import {
   convertToSimpleDefinition,
   type SimpleWordDefinition,
 } from "@/domain.js";
 
 export class SimpleWordDefinitionFinder {
-  // TODO Accept a dictionary service directly.
-  constructor(private readonly definitionFinder: WordDefinitionFinder) {}
+  constructor(private readonly dictionaryService: DictionaryService) {}
 
   public async find(word: string): Promise<SimpleWordDefinition> {
-    const definition = await this.definitionFinder.find(word);
+    const definition = await this.dictionaryService.search(word);
 
     if (!definition) {
       throw new Error("Word definition not found");
