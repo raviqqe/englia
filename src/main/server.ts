@@ -153,7 +153,7 @@ export const wordDefinitionFinder = new WordDefinitionFinder(
 );
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  wordDefinitionFinder
+  dictionaryService
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
