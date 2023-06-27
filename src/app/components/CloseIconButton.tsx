@@ -1,5 +1,5 @@
 import { IconButton } from "./IconButton.jsx";
-import { CloseIcon } from "./icons.js";
+import { CloseIcon } from "./icons/CloseIcon.jsx";
 
 interface Props {
   onClick: () => void;
