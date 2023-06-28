@@ -2,9 +2,9 @@
 
 import { type ReactNode } from "react";
 import { Button } from "../Button.jsx";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 import { type AuthenticationProvider } from "@/domain.js";
-import { signInHandler } from "@/main/client.js";
+import { signInHandler } from "@/main/client/sign-in-handler.js";
 
 interface Props {
   icon: ReactNode;

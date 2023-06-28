@@ -6,6 +6,8 @@ import {
   wordVariantLister,
 } from "./edge.js";
 import { ExampleLister } from "@/application/example-lister.js";
+import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
+import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -149,6 +151,12 @@ export const wordDefinitionFinder = new WordDefinitionFinder(
   dictionaryService,
   new FirestoreWordEventRepository(firebaseApp, "definitionEvents")
 );
+
+export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
+  dictionaryService
+);
+
+export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),

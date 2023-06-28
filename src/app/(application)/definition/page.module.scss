@@ -1,17 +1,15 @@
 .container {
   composes: content from "@/app/search.module.scss";
+  gap: 2rem;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   flex: 1;
-  gap: 1.5rem;
-  padding-block: 1rem;
-}
+  gap: 2rem;
 
-.promotion {
-  padding-inline: 1rem;
+  > * {
+    max-width: 100%;
+  }
 }

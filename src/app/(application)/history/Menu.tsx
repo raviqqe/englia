@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import { AddToListModal } from "./AddToListModal.jsx";
-import {
-  AddIcon,
-  CloseIcon,
-  FlatButton,
-  MenuBox,
-  Modal,
-  ThreeDotMenu,
-} from "@/app/components.js";
+import { AddIcon } from "@/app/components/icons/AddIcon.jsx";
+import { CloseIcon } from "@/app/components/icons/CloseIcon.jsx";
+import { FlatButton, MenuBox, Modal, ThreeDotMenu } from "@/app/components.js";
 import { useSettings } from "@/app/hooks.js";
 
 export const Menu = (): JSX.Element => {

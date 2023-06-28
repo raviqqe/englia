@@ -1,7 +1,9 @@
 import { type Metadata } from "next";
 import styles from "./page.module.scss";
-import { SynonymSet } from "@/app/components/client.js";
-import { AiBadge, Title, WordNotFoundMessage } from "@/app/components.js";
+import { AiBadge } from "@/app/components/AiBadge.jsx";
+import { Title } from "@/app/components/Title.jsx";
+import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
+import { SynonymSet } from "@/app/components/client/SynonymSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { wordExistenceChecker } from "@/main/edge.js";

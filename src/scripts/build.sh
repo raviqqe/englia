@@ -7,12 +7,16 @@ build() {
 }
 
 npm run build:svg
-npm run build:data
+npm run build:suggestion-index
 npm run build:external
 
 if [ -n "$CI" ]; then
+  for file in app/components/icons; do
+    rm src/$file.ts
+  done
+
   for file in $(find src -name '*.ts*'); do
-    if echo "$file" | grep -e /about -e /api -e /definition -e /synonym; then
+    if echo "$file" | grep -e /about -e /api -e '/\(definition\|synonym\)/\[word\]'; then
       continue
     fi
 

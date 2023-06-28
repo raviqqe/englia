@@ -1,11 +1,11 @@
 import asyncPool from "tiny-async-pool";
-import { type FrequentWordFetcher } from "./frequent-word-fetcher.js";
+import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type TextHttpClient } from "./http.js";
 import { type Logger } from "./logger.js";
 
 export class CacheInitializer {
   constructor(
-    private readonly frequentWordFetcher: FrequentWordFetcher,
+    private readonly frequentWordLister: FrequentWordLister,
     private readonly client: TextHttpClient,
     private readonly logger: Logger,
     private readonly domain: string,
@@ -13,7 +13,7 @@ export class CacheInitializer {
   ) {}
 
   public async initialize(offset = 0): Promise<void> {
-    const words = await this.frequentWordFetcher.fetch();
+    const words = await this.frequentWordLister.list();
 
     for await (const index of asyncPool(
       this.concurrency,

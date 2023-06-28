@@ -1,12 +1,8 @@
-import { CodeEngine } from "prompt-engine";
+import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
-export class ThesaurusPrompter {
-  private readonly engine: CodeEngine;
-
-  constructor(limit: number) {
-    this.engine = new CodeEngine(
-      `
-List synonyms of a given word with their similarities. 
+const buildDescription = (limit: number): string =>
+  `
+List synonyms of a given word with their similarities.
 
 # Output format
 
@@ -18,15 +14,15 @@ List synonyms of a given word with their similarities.
 	- Exceptions: English, USA
 - Similarity must be a real number in the range from 0 to 1.
 - Rows are sorted by their values of similarity in the descending order.
-- Words must not duplicate among rows.
+- Words must be unique among rows.
 - The input word itself must not be included.
-- No prologue text should be included.
-- If you cannot find any synonyms or think the input is wrong, you must output nothing.
-      `.trim(),
-      [
-        {
-          input: "good",
-          response: `
+- You must generate only the output but no prologue text.
+`.trim();
+
+const examples: [Example, ...Example[]] = [
+  {
+    input: "good",
+    output: `
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -56,11 +52,11 @@ List synonyms of a given word with their similarities.
 0.44,lovely
 0.43,superior
 0.42,acceptable
-          `.trim(),
-        },
-        {
-          input: "small",
-          response: `
+`.trim(),
+  },
+  {
+    input: "small",
+    output: `
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -87,15 +83,9 @@ List synonyms of a given word with their similarities.
 0.39,peewee
 0.36,narrow
 0.34,short
-          `.trim(),
-        },
-      ],
-      "",
-      { modelConfig: { maxTokens: 2048 } }
-    );
-  }
+`.trim(),
+  },
+];
 
-  public build(word: string): string {
-    return this.engine.buildPrompt(word);
-  }
-}
+export const buildSynonymPrompt = (input: string, limit: number): string =>
+  buildPrompt(buildDescription(limit), examples, input);

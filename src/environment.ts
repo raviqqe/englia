@@ -2,9 +2,6 @@ import configuration from "./configuration.json";
 
 export const productionBuild: boolean = process.env.NODE_ENV === "production";
 
-export const baseUrl: string =
-  !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "development"
-    ? "http://localhost:3000"
-    : process.env.VERCEL_ENV === "preview"
-    ? `https://${process.env.VERCEL_URL ?? ""}`
-    : `https://${configuration.domain}`;
+// TODO Set different base URLs depending on `NODE_ENV` and `VERCEL_ENV` environment variables
+// when server-to-server fetch calls on SSG are fixed in Next.js.
+export const baseUrl = `https://${configuration.domain}`;

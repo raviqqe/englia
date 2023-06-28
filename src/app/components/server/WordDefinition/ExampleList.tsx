@@ -7,13 +7,13 @@ import { Loading } from "../../Loading.jsx";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example.jsx";
-import { useAutomaticAsyncIterable } from "@/app/hooks.js";
+import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import {
   type Attribute,
   getAttributedDescription,
   parseList,
 } from "@/domain.js";
-import { clientApiClient } from "@/main/client.js";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {
   attributes: Attribute[];

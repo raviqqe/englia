@@ -22,7 +22,7 @@ jobs:
           key: eslint
       - run: npm ci
       - run: npm run build:svg
-      - run: npm run build:data
+      - run: npm run build:suggestion-index
       - run: npm run build:external
       - run: npm run build:tsc
       - run: npm test
@@ -37,7 +37,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps
-      - run: npm run build:data
+      - run: npm run build:suggestion-index
       - run: npm run build:external
       - run: npm run build:tsc
       - run: npm run test:e2e

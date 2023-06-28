@@ -12,7 +12,6 @@ import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
-import { FrequentWordFetcher } from "@/infrastructure/frequent-word-fetcher.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
@@ -41,13 +40,10 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 
 // Application
 
-export const frequentWordFetcher = new FrequentWordFetcher(textHttpClient);
-
-// TODO Should we use this in more places instead of `DictionaryService`?
 export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  wordDefinitionFinder
+  dictionaryService
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
@@ -65,7 +61,7 @@ export const wordSuggester = new WordSuggester(
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
-  new VercelKvCache<string[]>("similar_words", configuration.cache.age),
+  new VercelKvCache("similar_words", configuration.cache.age),
   configuration.similarWords.limit
 );
 
