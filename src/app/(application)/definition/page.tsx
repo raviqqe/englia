@@ -4,11 +4,10 @@ import { Title } from "@/app/components/Title.jsx";
 import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { createTitle } from "@/app/utility.js";
-import configuration from "@/configuration.json";
 
 export const runtime = "edge";
 
-export const revalidate = configuration.wordsOfTheDay.age;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: createTitle("Word Definitions"),
