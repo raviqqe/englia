@@ -128,15 +128,16 @@
     "attributes": {
       "uncommon": [
         "archaic",
-        "history",
         "historical",
+        "history",
+        "military",
         "neologism",
         "nonstandard",
         "obsolete",
         "ology",
-        "slang",
         "rare",
-        "sex"
+        "sex",
+        "slang"
       ]
     }
   },
