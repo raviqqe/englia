@@ -54,7 +54,7 @@
   },
   "limit": {
     "tokenLength": 2048,
-    "wordLength": 32,
+    "wordLength": 64,
     "suggestionWordLength": 16
   },
   "subscription": {
