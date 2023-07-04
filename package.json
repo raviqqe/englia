@@ -100,7 +100,7 @@
     "content-security-policy-builder": "^2.1.1",
     "critters": "^0.0.19",
     "encoding": "^0.1.13",
-    "eslint": "^8.43.0",
+    "eslint": "^8.44.0",
     "eslint-config-next": "^13.4.7",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "firebase-tools": "^12.4.0",
