@@ -41,8 +41,8 @@ export class ServerApiClient {
     );
   }
 
-  public async listWordsOfTheDay(): Promise<string[]> {
-    return ["infinity", "dictionary"];
+  public listWordsOfTheDay(): Promise<string[]> {
+    return Promise.resolve(["infinity", "dictionary"]);
   }
 
   public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
