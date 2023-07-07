@@ -35,7 +35,7 @@ export class OpenAiChatCompleter {
                   role: ChatCompletionRequestMessageRoleEnum.User,
                 },
               ],
-              model: "gpt-3.5-turbo",
+              model: "gpt-4",
               stream: true,
               temperature,
             },
