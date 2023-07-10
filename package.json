@@ -94,7 +94,7 @@
     "@types/react-dom": "^18.2.6",
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
-    "@vitejs/plugin-react": "^4.0.1",
+    "@vitejs/plugin-react": "^4.0.3",
     "@vitest/coverage-c8": "^0.33.0",
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
