@@ -1,3 +1,1 @@
-export const GET = async (): Promise<Response> => {
-  return new Response(null, { status: 204 });
-};
+export const GET = (): Response => new Response(null, { status: 204 });

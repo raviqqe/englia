@@ -1,8 +1,8 @@
+import { sleep } from "@raviqqe/hidash/promise";
+import { range } from "lodash-unified";
 import { headers } from "next/headers.js";
 import configuration from "@/configuration.json";
 import { textHttpClient } from "@/main/edge.js";
-import { sleep } from "@raviqqe/hidash/promise";
-import { range } from "lodash-unified";
 
 const SECONDS_PER_MINUTE = 60;
 
