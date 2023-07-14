@@ -4,8 +4,6 @@ import { textHttpClient } from "@/main/edge.js";
 
 const urls = ["/about", "/definition/apple", "/definition/apple.rsc"];
 
-export const runtime = "edge";
-
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
