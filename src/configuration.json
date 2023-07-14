@@ -92,8 +92,7 @@
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
   "warmUp": {
     "duration": 60000,
-    "interval": 5000,
-    "paths": ["/about", "/definition"]
+    "interval": 1000
   },
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]

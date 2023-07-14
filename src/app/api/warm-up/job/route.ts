@@ -4,13 +4,13 @@ import { headers } from "next/headers.js";
 import configuration from "@/configuration.json";
 import { textHttpClient } from "@/main/edge.js";
 
-const SECONDS_PER_MINUTE = 60;
-
 export const GET = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
 
-  for (const _ of range(SECONDS_PER_MINUTE)) {
+  for (const _ of range(
+    configuration.warmUp.duration / configuration.warmUp.interval
+  )) {
     await textHttpClient.get(
       new URL(`https://${configuration.domain}/api/warm-up`).toString()
     );
