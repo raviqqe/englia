@@ -12,7 +12,7 @@ export const GET = async (): Promise<Response> => {
 
   for (const _ of range(SECONDS_PER_MINUTE)) {
     await textHttpClient.get(
-      new URL(`https://${configuration.domain}/api/warm-up/child`).toString()
+      new URL(`https://${configuration.domain}/api/warm-up`).toString()
     );
 
     await sleep(1000);
