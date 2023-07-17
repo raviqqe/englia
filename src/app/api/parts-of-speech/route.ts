@@ -12,5 +12,5 @@ export const GET = rpcServer.query(
   {
     headers: queryRouteHeaders,
     path: "/api/parts-of-speech",
-  }
+  },
 );

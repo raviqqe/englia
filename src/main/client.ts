@@ -17,7 +17,7 @@ import configuration from "@/configuration.json";
 export const accountDeleter = new AccountDeleter(
   authenticationController,
   localSearchHistoryRepository,
-  remoteSearchHistoryRepository
+  remoteSearchHistoryRepository,
 );
 
 export const searchHistoryLister = new SearchHistoryLister(
@@ -25,40 +25,40 @@ export const searchHistoryLister = new SearchHistoryLister(
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
-  configuration.searchHistory.limit
+  configuration.searchHistory.limit,
 );
 
 export const wordListCreator = new WordListCreator(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const wordListFinder = new WordListFinder(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const wordListLister = new WordListLister(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const wordListUpdater = new WordListUpdater(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const wordListWordCreator = new WordListWordCreator(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const wordListWordLister = new WordListWordLister(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 export const flashcardWordListLister = new FlashcardWordListLister(
   wordListLister,
-  wordListRepository
+  wordListRepository,
 );

@@ -5,7 +5,7 @@ import { useToggle } from "react-use";
 
 export const useMemoRetry = <T>(
   callback: () => T,
-  dependencies: DependencyList
+  dependencies: DependencyList,
 ): [T, () => void] => {
   const [on, toggle] = useToggle(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps

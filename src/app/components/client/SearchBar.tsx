@@ -6,7 +6,7 @@ import { useParams, useRouter } from "next/navigation.js";
 import { startTransition, useCallback, useId, useState } from "react";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
-import { sanitizeInput } from "@/app/utility.js";
+import { decodeParameters, sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";
 
@@ -23,7 +23,7 @@ export const SearchBar = ({
 }: Props): JSX.Element => {
   const listId = useId();
   const router = useRouter();
-  const { word: defaultWord = "" } = useParams();
+  const { word: defaultWord = "" } = decodeParameters(useParams());
   const [word, setWord] = useState(decodeURIComponent(defaultWord));
 
   const createLink = useCallback(
@@ -31,7 +31,7 @@ export const SearchBar = ({
       basePath +
       (searchParameter ? "?word=" : "/") +
       normalizeText(sanitizeInput(word)).toLocaleLowerCase(),
-    [basePath, searchParameter]
+    [basePath, searchParameter],
   );
 
   useDebounce(
@@ -41,7 +41,7 @@ export const SearchBar = ({
       });
     },
     configuration.inputPrefetchDelay,
-    [basePath, word]
+    [basePath, word],
   );
 
   return (

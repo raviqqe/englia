@@ -7,7 +7,7 @@ import {
 export class WordListLister {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository
+    private readonly wordListRepository: WordListRepository,
   ) {}
 
   public async *list(): AsyncIterable<WordList[]> {

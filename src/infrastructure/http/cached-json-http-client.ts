@@ -4,7 +4,7 @@ import { type Cache } from "@/infrastructure/cache.js";
 export class CachedJsonHttpClient implements JsonHttpClient {
   constructor(
     private readonly client: JsonHttpClient,
-    private readonly cache: Cache<unknown>
+    private readonly cache: Cache<unknown>,
   ) {}
 
   public async get(url: string): Promise<unknown> {

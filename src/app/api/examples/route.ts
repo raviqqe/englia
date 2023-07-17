@@ -34,5 +34,5 @@ export const GET = rpcServer.queryStream(
   {
     headers: queryRouteHeaders,
     path: "/api/examples",
-  }
+  },
 );

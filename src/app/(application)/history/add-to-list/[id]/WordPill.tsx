@@ -14,7 +14,7 @@ interface Props {
 
 export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
   const { value: added, retry } = useAsyncRetry(() =>
-    wordListRepository.containsWord(listId, word)
+    wordListRepository.containsWord(listId, word),
   );
 
   return (

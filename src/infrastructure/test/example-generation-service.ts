@@ -6,6 +6,6 @@ export const exampleGenerationService: Mocked<ExampleGenerationService> = {
   generate: vi.fn(async function* (
     _word: string,
     _variants: string[],
-    _options: ExampleOptions
+    _options: ExampleOptions,
   ) {}),
 };

@@ -9,19 +9,19 @@ const deltaResponseSchema = z.object({
   choices: z.array(
     z.object({
       delta: z.object({ content: z.optional(z.string()) }),
-    })
+    }),
   ),
 });
 
 export class OpenAiChatCompleter {
   constructor(
     private readonly api: OpenAIApi,
-    private readonly temperature: number = defaultTemperature
+    private readonly temperature: number = defaultTemperature,
   ) {}
 
   public complete(
     prompt: string,
-    temperature: number = this.temperature
+    temperature: number = this.temperature,
   ): AsyncIterable<string> {
     return toIterable(
       new ReadableStream({
@@ -39,7 +39,7 @@ export class OpenAiChatCompleter {
               stream: true,
               temperature,
             },
-            { responseType: "stream" }
+            { responseType: "stream" },
           );
 
           const message = response.data as unknown as IncomingMessage;
@@ -56,7 +56,7 @@ export class OpenAiChatCompleter {
               }
 
               const response = deltaResponseSchema.parse(
-                JSON.parse(rawResponse)
+                JSON.parse(rawResponse),
               );
 
               for (const choice of response.choices) {
@@ -67,7 +67,7 @@ export class OpenAiChatCompleter {
             }
           });
         },
-      })
+      }),
     );
   }
 }

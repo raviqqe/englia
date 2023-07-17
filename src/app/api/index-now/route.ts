@@ -27,14 +27,14 @@ export const GET = async (): Promise<Response> => {
         .map(
           (word) =>
             `https://${configuration.domain}/definition/${encodeURIComponent(
-              word
-            )}`
+              word,
+            )}`,
         ),
     },
   };
 
   await Promise.all(
-    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options))
+    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options)),
   );
 
   return new Response(null, { status: 204 });

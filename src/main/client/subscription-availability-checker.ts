@@ -7,5 +7,5 @@ export const subscriptionAvailabilityChecker =
   new SubscriptionAvailabilityChecker(
     authenticationController,
     currentUserRepository,
-    purchaseController
+    purchaseController,
   );

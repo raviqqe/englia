@@ -7,7 +7,7 @@ export class WordsOfTheDayLister {
   constructor(
     private readonly service: WordsOfTheDayService,
     private readonly cache: Cache<string[]>,
-    private readonly errorReporter: ErrorReporter
+    private readonly errorReporter: ErrorReporter,
   ) {}
 
   public async list(): Promise<string[]> {

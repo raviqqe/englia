@@ -7,7 +7,7 @@ import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache(
   async (word: string): Promise<string[]> =>
-    word ? clientApiClient.listPartsOfSpeech(word) : []
+    word ? clientApiClient.listPartsOfSpeech(word) : [],
 );
 
 const Input = ({ id }: { id: string }): JSX.Element | null => {

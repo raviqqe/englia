@@ -60,7 +60,7 @@ export const parseDefinition = (html: string): WordDefinition | null => {
 
   const languages = page()(nodeInput(node.firstChild));
   const [language] = compact(
-    languageIds.map((id) => languages.find((language) => language.id === id))
+    languageIds.map((id) => languages.find((language) => language.id === id)),
   );
 
   return language ? { etymologies: language.etymologies } : null;
@@ -78,42 +78,42 @@ const language = (): Parser<ChildNode, Language> =>
           map(
             sequence<ChildNode, [string | null, Etymology[]]>(
               option(pronunciation()),
-              many1(etymology())
+              many1(etymology()),
             ),
             ([defaultPronunciation, etymologies]) =>
               etymologies.map((etymology) => ({
                 ...etymology,
                 pronunciation: etymology.pronunciation ?? defaultPronunciation,
-              }))
+              })),
           ),
-          map(unwrappedEtymology(), (etymology) => [etymology])
-        )
-      )
+          map(unwrappedEtymology(), (etymology) => [etymology]),
+        ),
+      ),
     ),
-    ([id, etymologies]) => ({ etymologies, id })
+    ([id, etymologies]) => ({ etymologies, id }),
   );
 
 const languageHead = () =>
   inner(
     element((node: ChildNode) => hasTag(node, "h2")),
-    skipTo(languageId())
+    skipTo(languageId()),
   );
 
 const languageId = () =>
   map(
     element(
-      (element) => hasTag(element, "span") && domutils.hasAttrib(element, "id")
+      (element) => hasTag(element, "span") && domutils.hasAttrib(element, "id"),
     ),
-    (element) => domutils.getAttributeValue(element, "id") ?? ""
+    (element) => domutils.getAttributeValue(element, "id") ?? "",
   );
 
 export const etymology = (): Parser<ChildNode, Etymology> =>
   map(
     prefix(
       many(not(etymologyHead())),
-      section(etymologyHead(), unwrappedEtymology())
+      section(etymologyHead(), unwrappedEtymology()),
     ),
-    ([, etymology]) => etymology
+    ([, etymology]) => etymology,
   );
 
 const unwrappedEtymology = (): Parser<ChildNode, Etymology> =>
@@ -123,13 +123,14 @@ const unwrappedEtymology = (): Parser<ChildNode, Etymology> =>
       partsOfSpeech: partsOfSpeech.map(({ partOfSpeech }) => partOfSpeech),
       pronunciation,
       word: partsOfSpeech[0]?.word ?? "",
-    })
+    }),
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
   token(
     (node: ChildNode) =>
-      hasTag(node, "h3") && !!cssSelect.selectOne('span[id^="Etymology"]', node)
+      hasTag(node, "h3") &&
+      !!cssSelect.selectOne('span[id^="Etymology"]', node),
   );
 
 export const word = (): Parser<
@@ -142,8 +143,8 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !hasAnyTag(node, [...range(1, 7).map((level) => `h${level}`), "p"])
-        )
+            !hasAnyTag(node, [...range(1, 7).map((level) => `h${level}`), "p"]),
+        ),
       ),
       inner(
         element((element) => hasTag(element, "p")),
@@ -155,46 +156,46 @@ export const word = (): Parser<
                   (hasTag(element, "strong") &&
                     hasClass(element, "headword")) ||
                   // spell-checker: disable-next-line
-                  (hasTag(element, "span") && hasClass(element, "infl-inline"))
-              )
+                  (hasTag(element, "span") && hasClass(element, "infl-inline")),
+              ),
             ),
             choice<ChildNode, [ChildNode[], [ChildNode]]>(
               many1(
-                token((node) => domutils.isText(node) || hasTag(node, "a"))
+                token((node) => domutils.isText(node) || hasTag(node, "a")),
               ),
-              sequence(any())
-            )
+              sequence(any()),
+            ),
           ),
-          option(skipTo(wordAttributes()))
-        )
-      )
+          option(skipTo(wordAttributes())),
+        ),
+      ),
     ),
     ([element, attributes]) => ({
       attributes: attributes ?? [],
       word: normalizeText(domutils.textContent(element)),
-    })
+    }),
   );
 
 export const wordAttributes = (): Parser<ChildNode, Attribute[]> =>
   surrounded(
     leftParenthesis(),
     separatedBy(wordAttribute(), comma()),
-    rightParenthesis()
+    rightParenthesis(),
   );
 
 export const wordAttribute = (): Parser<ChildNode, Attribute> =>
   map(
     sequence(
       wordAttributeName(),
-      separatedBy(wordAttributeValue(), prefix(many(blank()), text("or")))
+      separatedBy(wordAttributeValue(), prefix(many(blank()), text("or"))),
     ),
-    ([name, values]) => ({ name, values })
+    ([name, values]) => ({ name, values }),
   );
 
 const wordAttributeName = (): Parser<ChildNode, string> =>
   map(
     token((node: ChildNode) => hasTag(node, "i")),
-    (name) => normalizeText(domutils.textContent(name))
+    (name) => normalizeText(domutils.textContent(name)),
   );
 
 const wordAttributeValue = (): Parser<ChildNode, AttributeValue> =>
@@ -205,14 +206,14 @@ const wordAttributeValue = (): Parser<ChildNode, AttributeValue> =>
         option(wordAttributeAttributes()),
         prefix(
           many(blank()),
-          token((node: ChildNode) => hasTag(node, "b"))
-        )
-      )
+          token((node: ChildNode) => hasTag(node, "b")),
+        ),
+      ),
     ),
     ([attributes, value]) => ({
       attributes: attributes ?? [],
       value: normalizeText(domutils.textContent(value)),
-    })
+    }),
   );
 
 export const wordAttributeAttributes = (): Parser<ChildNode, Attribute[]> =>
@@ -228,10 +229,10 @@ export const wordAttributeAttributes = (): Parser<ChildNode, Attribute[]> =>
           .map((name) => ({
             name: normalizeText(name),
             values: [],
-          }))
+          })),
       ),
-      rightParenthesis()
-    )
+      rightParenthesis(),
+    ),
   );
 
 const pronunciation = (): Parser<ChildNode, string | null> =>
@@ -240,22 +241,22 @@ const pronunciation = (): Parser<ChildNode, string | null> =>
       many(not(choice(pronunciationHead(), etymologyHead()))),
       section(
         pronunciationHead(),
-        skipTo(choice(pronunciationList(), pronunciationParagraph()))
-      )
+        skipTo(choice(pronunciationList(), pronunciationParagraph())),
+      ),
     ),
-    ([, pronunciation]) => pronunciation
+    ([, pronunciation]) => pronunciation,
   );
 
 const pronunciationList = (): Parser<ChildNode, string | null> =>
   map(
     token((node: ChildNode) => hasTag(node, "ul")),
-    findIpaPronunciation
+    findIpaPronunciation,
   );
 
 const pronunciationParagraph = (): Parser<ChildNode, string | null> =>
   map(
     token((node: ChildNode) => hasTag(node, "p")),
-    findIpaPronunciation
+    findIpaPronunciation,
   );
 
 const findIpaPronunciation = (node: ChildNode): string | null =>
@@ -268,7 +269,7 @@ const pronunciationHead = () =>
   token(
     (node: ChildNode) =>
       hasAnyTag(node, ["h3", "h4"]) &&
-      !!cssSelect.selectOne('span[id^="Pronunciation"]', node)
+      !!cssSelect.selectOne('span[id^="Pronunciation"]', node),
   );
 
 export const partOfSpeech = (): Parser<
@@ -278,7 +279,7 @@ export const partOfSpeech = (): Parser<
   map(
     prefix(
       many(not(sequence(partOfSpeechHead(), word()))),
-      section(partOfSpeechHead(), sequence(word(), definitions()))
+      section(partOfSpeechHead(), sequence(word(), definitions())),
     ),
     ([partOfSpeech, [{ word, attributes }, definitions]]) => ({
       partOfSpeech: {
@@ -287,7 +288,7 @@ export const partOfSpeech = (): Parser<
         partOfSpeech,
       },
       word,
-    })
+    }),
   );
 
 const partOfSpeechHead = (): Parser<ChildNode, string> =>
@@ -297,23 +298,25 @@ const partOfSpeechHead = (): Parser<ChildNode, string> =>
       skipTo(
         element(
           (element) =>
-            hasTag(element, "span") && hasClass(element, "mw-headline")
-        )
-      )
+            hasTag(element, "span") && hasClass(element, "mw-headline"),
+        ),
+      ),
     ),
-    (element) => domutils.textContent(element).toLowerCase()
+    (element) => domutils.textContent(element).toLowerCase(),
   );
 
 const definitions = (): Parser<ChildNode, PartOfSpeechDefinition[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ol"))),
-    many(definition())
+    many(definition()),
   );
 
 const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
   inner(
     skipTo(
-      element((element) => hasTag(element, "li") && element.children.length > 0)
+      element(
+        (element) => hasTag(element, "li") && element.children.length > 0,
+      ),
     ),
     map(
       sequence(
@@ -321,7 +324,7 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
         option(definitionAttributes()),
         textLike(),
         option(quotations()),
-        lazy(() => option(definitions()))
+        lazy(() => option(definitions())),
       ),
       ([, attributes, description, quotations, subDefinitions]) => ({
         attributes: attributes ?? [],
@@ -331,8 +334,8 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
         examples: [],
         quotations: quotations ?? [],
         subDefinitions: subDefinitions ?? [],
-      })
-    )
+      }),
+    ),
   );
 
 const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
@@ -342,10 +345,10 @@ const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
       leftParenthesis(),
       inner(
         element((element) => hasClass(element, "ib-content")),
-        separatedBy(definitionAttribute(), comma())
+        separatedBy(definitionAttribute(), comma()),
       ),
-      rightParenthesis()
-    )
+      rightParenthesis(),
+    ),
   );
 
 const definitionAttribute = (): Parser<ChildNode, Attribute> =>
@@ -357,7 +360,7 @@ const definitionAttribute = (): Parser<ChildNode, Attribute> =>
 const quotations = (): Parser<ChildNode, Quotation[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ul"))),
-    map(many(quotation()), compact)
+    map(many(quotation()), compact),
   );
 
 export const quotation = (): Parser<ChildNode, Quotation | null> =>
@@ -366,9 +369,9 @@ export const quotation = (): Parser<ChildNode, Quotation | null> =>
     option(
       choice(
         unwrappedQuotation(),
-        inner(skipTo(citationWhole()), unwrappedQuotation())
-      )
-    )
+        inner(skipTo(citationWhole()), unwrappedQuotation()),
+      ),
+    ),
   );
 
 const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
@@ -379,9 +382,9 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
         skipTo(
           inner(
             element((element) => hasTag(element, "dl")),
-            many1(skipTo(quotationLine()))
-          )
-        )
+            many1(skipTo(quotationLine())),
+          ),
+        ),
       ),
       ([material, lines]) =>
         material && lines.length
@@ -389,22 +392,22 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
               material,
               quotation: normalizeText(compact(lines).join(multiLineSeparator)),
             }
-          : null
-    )
+          : null,
+    ),
   );
 
 const quotationMaterial = () =>
   map(
     choice<ChildNode, [string, string]>(
       skipTo(extractText(citationWhole())),
-      textLike()
+      textLike(),
     ),
-    (text) => normalizeText(removeCitationLinks(text.replace(/:$/, "")))
+    (text) => normalizeText(removeCitationLinks(text.replace(/:$/, ""))),
   );
 
 const citationWhole = () =>
   element(
-    (element) => hasTag(element, "div") && hasClass(element, "citation-whole")
+    (element) => hasTag(element, "div") && hasClass(element, "citation-whole"),
   );
 
 const quotationLine = (): Parser<ChildNode, string> =>
@@ -417,12 +420,12 @@ export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
       many(
         choice(
           lazy(() => parentheses()),
-          not(rightParenthesis())
-        )
+          not(rightParenthesis()),
+        ),
       ),
-      rightParenthesis()
+      rightParenthesis(),
     ),
-    flattenDeep
+    flattenDeep,
   );
 
 const leftParenthesis = () => text("(");
@@ -436,7 +439,7 @@ const textLike = (): Parser<ChildNode, string> =>
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
   map(parser, (nodes) =>
-    convertNodesToText(Array.isArray(nodes) ? nodes : [nodes])
+    convertNodesToText(Array.isArray(nodes) ? nodes : [nodes]),
   );
 
 const block = () =>
@@ -445,7 +448,7 @@ const block = () =>
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
     text(""),
-    token((node: ChildNode) => hasTag(node, "div"))
+    token((node: ChildNode) => hasTag(node, "div")),
   );
 
 const text = (text: string): Parser<ChildNode, ChildNode> =>

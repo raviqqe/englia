@@ -33,7 +33,7 @@ interface Props {
 export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const [iterable, retry] = useMemoRetry(
     () => wordListWordLister.list(list.id),
-    [list.id]
+    [list.id],
   );
   const { value, done, next, loading } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
@@ -127,7 +127,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
               />
             ) : (
               <WordPillLink key={word} word={word} />
-            )
+            ),
           )}
         </WordPillList>
       ) : (

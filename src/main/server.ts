@@ -61,14 +61,14 @@ const serviceAccountInitializer = new GoogleServiceAccountInitializer();
 const googlePlayDeveloperApiKeyPath =
   await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
 const firebaseKeyPath = await serviceAccountInitializer.initialize(
-  firebaseKeyName
+  firebaseKeyName,
 );
 
 const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.app.storageBucket,
-  firebaseKeyPath
+  firebaseKeyPath,
 ).initialize();
 
 // Infrastructure
@@ -81,47 +81,47 @@ export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
 
 export const userRepository: UserRepository = new FirestoreUserRepository(
-  firebaseApp
+  firebaseApp,
 );
 
 export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
   errorReporter,
   configuration.googlePlay.packageName,
   configuration.googlePlay.subscriptionId,
-  googlePlayDeveloperApiKeyPath
+  googlePlayDeveloperApiKeyPath,
 );
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(
     jsonHttpClient,
-    new FirebaseStorageCache(firebaseApp, "wikipedia")
+    new FirebaseStorageCache(firebaseApp, "wikipedia"),
   ),
   new FirestoreCache(
     firebaseApp,
     "wikipedia",
-    configuration.wikipedia.page.version
-  )
+    configuration.wikipedia.page.version,
+  ),
 );
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAIApi(
-    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" })
+    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
   ),
-  configuration.ai.temperature
+  configuration.ai.temperature,
 );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
-  new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms"))
+  new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms")),
 );
 
 const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
     new OpenAiExampleGenerationService(
       openAiChatCompleter,
-      configuration.ai.example.temperature
+      configuration.ai.example.temperature,
     ),
-    new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples"))
+    new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples")),
   );
 
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
@@ -130,30 +130,30 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary")
-        )
-      )
+          new FirebaseStorageCache(firebaseApp, "wiktionary"),
+        ),
+      ),
     ),
     new FirestoreCache(
       firebaseApp,
       "words",
-      configuration.wordDefinitions.version
-    )
+      configuration.wordDefinitions.version,
+    ),
   ),
   new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
-  configuration.wiktionary.deletedWords
+  configuration.wiktionary.deletedWords,
 );
 
 // Application
 
 export const wordDefinitionFinder = new WordDefinitionFinder(
   dictionaryService,
-  new FirestoreWordEventRepository(firebaseApp, "definitionEvents")
+  new FirestoreWordEventRepository(firebaseApp, "definitionEvents"),
 );
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
+  dictionaryService,
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
@@ -161,19 +161,19 @@ export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
-  errorReporter
+  errorReporter,
 );
 
 export const synonymLister = new SynonymLister(
   thesaurusService,
   wordExistenceChecker,
   canonicalFormFinder,
-  new FirestoreWordEventRepository(firebaseApp, "synonymEvents")
+  new FirestoreWordEventRepository(firebaseApp, "synonymEvents"),
 );
 
 export const exampleLister = new ExampleLister(
   exampleGenerationService,
   wordVariantLister,
   canonicalFormFinder,
-  new FirestoreWordEventRepository(firebaseApp, "exampleEvents")
+  new FirestoreWordEventRepository(firebaseApp, "exampleEvents"),
 );

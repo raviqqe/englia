@@ -31,7 +31,7 @@ export class FirestoreSearchHistoryRepository
   constructor(
     app: FirebaseApp,
     private readonly auth: Auth,
-    private readonly batchSize: number
+    private readonly batchSize: number,
   ) {
     this.firestore = getFirestore(app);
   }
@@ -40,7 +40,7 @@ export class FirestoreSearchHistoryRepository
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
-      limit(this.batchSize)
+      limit(this.batchSize),
     );
     let result = await getDocs(listQuery);
 
@@ -79,7 +79,7 @@ export class FirestoreSearchHistoryRepository
 
     return collection(
       this.firestore,
-      `/users/${user.uid}/words`
+      `/users/${user.uid}/words`,
     ) as CollectionReference<SavedWordDocument>;
   }
 }

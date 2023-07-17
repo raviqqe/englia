@@ -24,15 +24,18 @@ for (const subDirectory of await readdir(directory)) {
         types: "./index.d.ts",
       },
       null,
-      2
-    )
+      2,
+    ),
   );
 }
 
 for (const path of await glob(directory + "/**/*.js")) {
   await writeFile(
     path,
-    (await readFile(path, "utf-8")).replace("'../lib'", "'../lib/esm/index.js'")
+    (await readFile(path, "utf-8")).replace(
+      "'../lib'",
+      "'../lib/esm/index.js'",
+    ),
   );
 }
 
@@ -41,6 +44,6 @@ for (const path of await glob(directory + "/lib/**/*.js")) {
     path,
     (await readFile(path, "utf-8"))
       .replace(/from ['"](\.\/.+)['"]/g, "from '$1.js'")
-      .replaceAll(".js.js", ".js")
+      .replaceAll(".js.js", ".js"),
   );
 }

@@ -10,7 +10,7 @@ const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 export class OpenAiThesaurusService implements ThesaurusService {
   constructor(
     private readonly chatCompleter: OpenAiChatCompleter,
-    private readonly limit: number
+    private readonly limit: number,
   ) {}
 
   public async *list(input: string): AsyncIterable<Synonym> {
@@ -18,7 +18,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
 
     for await (const [similarity, word] of map(
       parse(this.chatCompleter.complete(buildSynonymPrompt(input, this.limit))),
-      (row) => rowType.parse(row)
+      (row) => rowType.parse(row),
     )) {
       if (words.has(word)) {
         continue;

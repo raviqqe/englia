@@ -9,7 +9,7 @@ const listDescriptions = cache(
   async (word: string, partOfSpeech: string): Promise<string[]> =>
     word && partOfSpeech
       ? clientApiClient.listDescriptions(word, { partOfSpeech })
-      : []
+      : [],
 );
 
 const Input = ({ id }: { id: string }): JSX.Element => {

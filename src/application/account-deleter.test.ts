@@ -10,7 +10,7 @@ it("deletes local data", async () => {
   await new AccountDeleter(
     authenticationController,
     localSearchHistoryRepository,
-    remoteSearchHistoryRepository
+    remoteSearchHistoryRepository,
   ).delete();
 
   expect(localSearchHistoryRepository.delete).toHaveBeenCalledOnce();
@@ -23,7 +23,7 @@ it("deletes remote data", async () => {
   await new AccountDeleter(
     authenticationController,
     localSearchHistoryRepository,
-    remoteSearchHistoryRepository
+    remoteSearchHistoryRepository,
   ).delete();
 
   expect(authenticationController.deleteAccount).toHaveBeenCalledOnce();

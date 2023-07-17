@@ -8,18 +8,18 @@ export class CachedExampleGenerationService
 {
   constructor(
     private readonly service: ExampleGenerationService,
-    private readonly cache: ExampleCache
+    private readonly cache: ExampleCache,
   ) {}
 
   public async *generate(
     word: string,
     variants: string[],
-    options: ExampleOptions
+    options: ExampleOptions,
   ): AsyncIterable<string> {
     let text = "";
 
     for await (const delta of this.cache.getOrSet(word, options, () =>
-      this.service.generate(word, variants, options)
+      this.service.generate(word, variants, options),
     )) {
       text += delta;
       yield delta;

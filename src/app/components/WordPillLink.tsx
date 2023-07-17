@@ -38,6 +38,6 @@ export const WordPillLink = memo(
         <LinkIcon />
       </Link>
     </li>
-  )
+  ),
 );
 WordPillLink.displayName = "WordPillLink";

@@ -7,7 +7,7 @@ import { type WordListRepository } from "@/infrastructure.js";
 export class FlashcardWordListLister {
   constructor(
     private readonly wordListLister: WordListLister,
-    private readonly wordListRepository: WordListRepository
+    private readonly wordListRepository: WordListRepository,
   ) {}
 
   public list(): AsyncIterable<WordList[]> {
@@ -23,12 +23,12 @@ export class FlashcardWordListLister {
               async (list): Promise<[WordList, number]> => [
                 list,
                 await this.wordListRepository.countWords(list.id),
-              ]
-            )
+              ],
+            ),
           )
         )
           .filter(([, count]) => count)
-          .map(([list]) => list)
+          .map(([list]) => list),
       );
     }
   }

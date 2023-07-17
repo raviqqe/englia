@@ -16,7 +16,7 @@ export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
   const id = useId();
   const defaultChecked = useAsyncMemo(
     () => wordListRepository.containsWord(list.id, word),
-    [list.id, word]
+    [list.id, word],
   );
   const [checked, setChecked] = useState(false);
 

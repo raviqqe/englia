@@ -26,7 +26,7 @@ export const isSsmlAvailable = (): boolean =>
 
 export const generateWordDefinitionDescription = (
   word: string,
-  definition: WordDefinition | null
+  definition: WordDefinition | null,
 ): string =>
   definition
     ? (
@@ -41,11 +41,12 @@ export const generateWordDefinitionDescription = (
                   " " +
                   definitions
                     .map(
-                      ({ description }, index) => `${index + 1}. ${description}`
+                      ({ description }, index) =>
+                        `${index + 1}. ${description}`,
                     )
-                    .join(" ")
+                    .join(" "),
               )
-              .join(" ")
+              .join(" "),
           )
           .join(" ")
       ).slice(0, maxDescriptionLength) + "…"
@@ -64,7 +65,7 @@ export const buildCanonicalUrl = (path: string): string =>
   `https://${configuration.domain}${path}`;
 
 export const buildCanonicalWordUrl = (
-  definition: WordDefinition | null
+  definition: WordDefinition | null,
 ): string | null => {
   const definitionWord = definition?.etymologies[0]?.word;
 
@@ -84,7 +85,7 @@ export const isIdleCallbackAvailable = (): boolean =>
 
 export const getQueryRouteHeaders = (
   cacheAge: number,
-  revalidationAge: number
+  revalidationAge: number,
 ): Record<string, string> => ({
   // eslint-disable-next-line @typescript-eslint/naming-convention
   "cache-control": [
@@ -96,13 +97,16 @@ export const getQueryRouteHeaders = (
 
 export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
   configuration.http.cacheAge,
-  configuration.http.revalidationAge
+  configuration.http.revalidationAge,
 );
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
-  parameters: Record<string, string>
+  parameters: Record<string, string | string[]>,
 ): Record<string, string> =>
   mapValues(parameters, (slug) =>
-    slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug)
+    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug),
   );
+
+const decodeSlug = (slug: string): string =>
+  slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);

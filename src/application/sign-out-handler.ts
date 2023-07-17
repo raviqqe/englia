@@ -6,7 +6,7 @@ import {
 export class SignOutHandler {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly caches: CachedRepository[]
+    private readonly caches: CachedRepository[],
   ) {}
 
   public async signOut(): Promise<void> {

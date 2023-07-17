@@ -13,6 +13,6 @@ export const remoteSearchHistoryRepository: SearchHistoryRepository &
   new FirestoreSearchHistoryRepository(
     firebaseApp,
     firebaseAuth,
-    configuration.searchHistory.batchSize
-  )
+    configuration.searchHistory.batchSize,
+  ),
 );

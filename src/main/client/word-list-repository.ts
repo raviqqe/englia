@@ -14,6 +14,6 @@ export const wordListRepository: WordListRepository & CachedRepository =
       firebaseApp,
       firebaseAuth,
       configuration.wordList.listBatchSize,
-      configuration.wordList.wordBatchSize
-    )
+      configuration.wordList.wordBatchSize,
+    ),
   );

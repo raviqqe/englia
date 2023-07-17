@@ -6,7 +6,7 @@ export class WordDescriptionLister {
 
   public async list(
     word: string,
-    { partOfSpeech }: { partOfSpeech?: string } = {}
+    { partOfSpeech }: { partOfSpeech?: string } = {},
   ): Promise<string[]> {
     const definition = await this.dictionaryService.search(word);
 

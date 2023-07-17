@@ -15,5 +15,5 @@ export const GET = rpcServer.query(
     const subscription = await subscriptionRepository.findByToken(token);
     return { used: !!subscription && !subscription.cancelled };
   },
-  { path: "/api/payments/purchase-tokens" }
+  { path: "/api/payments/purchase-tokens" },
 );

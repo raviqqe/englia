@@ -7,7 +7,7 @@ import {
 export class WordDefinitionFinder {
   constructor(
     private readonly dictionaryService: DictionaryService,
-    private readonly eventRepository?: WordEventRepository
+    private readonly eventRepository?: WordEventRepository,
   ) {}
 
   public async find(word: string): Promise<WordDefinition | null> {

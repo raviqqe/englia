@@ -30,7 +30,7 @@ it("parses a list with multiple items", () => {
     parseList(`
       - foo
       - bar
-    `)
+    `),
   ).toEqual(["foo", "bar"]);
 });
 
@@ -41,6 +41,6 @@ it("parses a list with multiple items separated by double newlines", () => {
 
 
       - bar
-    `)
+    `),
   ).toEqual(["foo", "bar"]);
 });

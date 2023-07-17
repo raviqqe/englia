@@ -15,7 +15,7 @@ export const ThemeInput = (): JSX.Element => {
         setTheme(
           z
             .union([z.literal("light"), z.literal("dark"), z.literal("")])
-            .parse(event.currentTarget.value) || null
+            .parse(event.currentTarget.value) || null,
         )
       }
       value={theme ?? ""}

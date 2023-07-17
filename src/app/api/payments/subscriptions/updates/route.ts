@@ -12,7 +12,7 @@ export const POST = rpcServer.mutate(
   z.void(),
   async (_, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
-      headers.get("authorization")
+      headers.get("authorization"),
     );
 
     const subscription = await subscriptionRepository.findByUserId(userId);
@@ -22,7 +22,7 @@ export const POST = rpcServer.mutate(
     }
 
     const subscribed = await googlePlayPurchaseManager.getSubscriptionStatus(
-      subscription.token
+      subscription.token,
     );
 
     await subscriptionRepository.update(subscription.token, {
@@ -30,5 +30,5 @@ export const POST = rpcServer.mutate(
     });
     await userRepository.update(userId, { subscribed });
   },
-  { path: "/api/payments/subscriptions/updates" }
+  { path: "/api/payments/subscriptions/updates" },
 );

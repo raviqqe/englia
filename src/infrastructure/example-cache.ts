@@ -15,22 +15,22 @@ export class ExampleCache implements DeletableCache {
   public async *getOrSet(
     word: string,
     options: ExampleOptions,
-    getValue: () => AsyncIterable<string>
+    getValue: () => AsyncIterable<string>,
   ): AsyncIterable<string> {
     yield* toIterable(
       toStringStream(
         await this.cache.getOrSet(
           this.createKey(word, options),
           // eslint-disable-next-line @typescript-eslint/require-await
-          async () => toByteStream(toStream(getValue()))
-        )
-      )
+          async () => toByteStream(toStream(getValue())),
+        ),
+      ),
     );
   }
 
   public async delete(
     word: string,
-    options: ExampleOptions = {}
+    options: ExampleOptions = {},
   ): Promise<void> {
     await this.cache.delete(this.createKey(word, options));
   }

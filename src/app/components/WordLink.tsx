@@ -34,6 +34,6 @@ export const WordLink = memo(
       >
         {children}
       </Link>
-    )
+    ),
 );
 WordLink.displayName = "WordLink";

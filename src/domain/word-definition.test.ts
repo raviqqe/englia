@@ -23,7 +23,7 @@ const cases: [Attribute[], boolean][] = [
 
 for (const [attributes, common] of cases) {
   it(`checks if a definition is common for attributes of ${JSON.stringify(
-    attributes
+    attributes,
   )}`, () => {
     expect(isDefinitionCommon(attributes)).toBe(common);
   });
@@ -40,13 +40,13 @@ describe(getCanonicalForm.name, () => {
             word: "foo",
           },
         ],
-      })
+      }),
     ).toBe("foo");
   });
 
   it("fails to get a canonical form", () => {
     expect(() => getCanonicalForm({ etymologies: [] })).toThrowError(
-      "Canonical form not defined"
+      "Canonical form not defined",
     );
   });
 });
@@ -81,7 +81,7 @@ describe(getPartsOfSpeech.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["noun", "verb"]);
   });
 
@@ -106,7 +106,7 @@ describe(getPartsOfSpeech.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["verb", "noun"]);
   });
 
@@ -131,7 +131,7 @@ describe(getPartsOfSpeech.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["noun"]);
   });
 
@@ -156,7 +156,7 @@ describe(getPartsOfSpeech.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual([]);
   });
 });
@@ -193,7 +193,7 @@ describe(getDescriptions.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["foo", "bar"]);
   });
 
@@ -229,7 +229,7 @@ describe(getDescriptions.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["foo", "bar"]);
   });
 
@@ -272,8 +272,8 @@ describe(getDescriptions.name, () => {
             },
           ],
         },
-        "noun"
-      )
+        "noun",
+      ),
     ).toEqual(["foo"]);
   });
 
@@ -303,8 +303,8 @@ describe(getDescriptions.name, () => {
             },
           ],
         },
-        "noun"
-      )
+        "noun",
+      ),
     ).toEqual([]);
   });
 
@@ -334,8 +334,8 @@ describe(getDescriptions.name, () => {
             },
           ],
         },
-        "noun"
-      )
+        "noun",
+      ),
     ).toEqual(["foo."]);
   });
 
@@ -372,8 +372,8 @@ describe(getDescriptions.name, () => {
             },
           ],
         },
-        "noun"
-      )
+        "noun",
+      ),
     ).toEqual(["foo"]);
   });
 
@@ -410,7 +410,7 @@ describe(getDescriptions.name, () => {
             word: "",
           },
         ],
-      })
+      }),
     ).toEqual(["(bar: baz; qux) foo"]);
   });
 });

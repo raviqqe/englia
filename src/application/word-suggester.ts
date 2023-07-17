@@ -4,7 +4,7 @@ import { type WordSuggestionService } from "@/infrastructure.js";
 export class WordSuggester {
   constructor(
     private readonly suggestionService: WordSuggestionService,
-    private readonly limit: number
+    private readonly limit: number,
   ) {}
 
   public async suggest(input: string): Promise<string[]> {

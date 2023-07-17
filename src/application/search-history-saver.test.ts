@@ -12,7 +12,7 @@ it("saves a word into a local repository", async () => {
   await new SearchHistorySaver(
     authenticationController,
     localSearchHistoryRepository,
-    remoteSearchHistoryRepository
+    remoteSearchHistoryRepository,
   ).save(word);
 
   expect(localSearchHistoryRepository.create).toHaveBeenCalledWith(word);
@@ -25,7 +25,7 @@ it("saves a word into a remote repository", async () => {
   await new SearchHistorySaver(
     authenticationController,
     localSearchHistoryRepository,
-    remoteSearchHistoryRepository
+    remoteSearchHistoryRepository,
   ).save(word);
 
   expect(remoteSearchHistoryRepository.create).toHaveBeenCalledWith(word);

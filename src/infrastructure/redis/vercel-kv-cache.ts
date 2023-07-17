@@ -5,7 +5,7 @@ import { buildKey } from "./utility.js";
 export class VercelKvCache<T> extends Cache<T> {
   constructor(
     private readonly namespace: string,
-    private readonly expiry: number
+    private readonly expiry: number,
   ) {
     super();
   }

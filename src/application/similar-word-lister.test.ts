@@ -9,7 +9,7 @@ beforeEach(async () => {
   finder = new SimilarWordLister(
     wordSuggestionService,
     new MemoryCache<string[]>(),
-    2
+    2,
   );
 });
 

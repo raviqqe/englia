@@ -18,7 +18,7 @@ it("creates a list", async () => {
   await repository.create(input);
 
   expect(await repository.find(list.id)).toEqual(
-    expect.objectContaining(input)
+    expect.objectContaining(input),
   );
 });
 
@@ -30,7 +30,7 @@ it("updates a list", async () => {
   await repository.update(list.id, { name: "bar" });
 
   expect(await repository.find(list.id)).toEqual(
-    expect.objectContaining({ name: "bar" })
+    expect.objectContaining({ name: "bar" }),
   );
 });
 

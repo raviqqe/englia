@@ -12,13 +12,16 @@ interface ScreenshotConfiguration {
 export class ScreenshotCapturer {
   private readonly baseUrl: string;
 
-  constructor(domain: string, private readonly directory: string) {
+  constructor(
+    domain: string,
+    private readonly directory: string,
+  ) {
     this.baseUrl = `https://${domain}`;
   }
 
   public async capture(
     path: string,
-    { width, height, scale }: ScreenshotConfiguration
+    { width, height, scale }: ScreenshotConfiguration,
   ): Promise<void> {
     const url = new URL(path, this.baseUrl);
     const file = join(this.directory, basename(url.pathname) + ".png");

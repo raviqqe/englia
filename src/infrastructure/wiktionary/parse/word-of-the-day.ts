@@ -54,6 +54,6 @@ const word = (): Parser<ChildNode, string> =>
         }
 
         return word;
-      })
-    )
+      }),
+    ),
   );

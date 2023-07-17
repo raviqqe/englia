@@ -16,7 +16,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   constructor(
     app: App,
     private readonly collectionPath: string,
-    private readonly version: number
+    private readonly version: number,
   ) {
     super();
 
@@ -52,10 +52,10 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   }
 
   private getDocument(
-    key: string
+    key: string,
   ): DocumentReference<T & { [versionField]: number }> {
     return this.firestore.doc(
-      join(this.collectionPath, this.convertId(key))
+      join(this.collectionPath, this.convertId(key)),
     ) as DocumentReference<T & { [versionField]: number }>;
   }
 

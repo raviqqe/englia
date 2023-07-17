@@ -39,7 +39,7 @@ export class BrowserPurchaseController implements PurchaseController {
     private readonly itemId: string,
     private readonly clientApiClient: ClientApiClient,
     private readonly purchaseCancellationController: PurchaseCancellationController,
-    private readonly errorReporter: ErrorReporter
+    private readonly errorReporter: ErrorReporter,
   ) {}
 
   public async purchaseSubscription(): Promise<void> {
@@ -55,7 +55,7 @@ export class BrowserPurchaseController implements PurchaseController {
             supportedMethods: this.serviceUrl,
           },
         ],
-        undefined as unknown as PaymentDetailsInit
+        undefined as unknown as PaymentDetailsInit,
       ).show();
     } catch (error) {
       await this.errorReporter.report(error);
@@ -127,7 +127,7 @@ export class BrowserPurchaseController implements PurchaseController {
   }
 
   private async getItem(
-    service: DigitalGoodsService
+    service: DigitalGoodsService,
   ): Promise<DigitalGoodsItem> {
     const [item] = await service.getDetails([this.itemId]);
 

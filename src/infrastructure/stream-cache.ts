@@ -3,7 +3,7 @@ export type ByteStream = ReadableStream<Uint8Array>;
 export abstract class StreamCache {
   public async getOrSet(
     key: string,
-    getValue: () => Promise<ByteStream>
+    getValue: () => Promise<ByteStream>,
   ): Promise<ByteStream> {
     const cached = await this.get(key);
 

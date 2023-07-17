@@ -13,8 +13,10 @@ await writeFile(
       z
         .array(z.string())
         .parse(
-          JSON.parse(await readFile(join(dataDirectory, "words.json"), "utf-8"))
-        )
-    )
-  )
+          JSON.parse(
+            await readFile(join(dataDirectory, "words.json"), "utf-8"),
+          ),
+        ),
+    ),
+  ),
 );

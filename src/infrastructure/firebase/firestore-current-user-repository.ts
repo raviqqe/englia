@@ -13,7 +13,10 @@ import { type User } from "@/domain.js";
 export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;
 
-  constructor(app: FirebaseApp, private readonly auth: Auth) {
+  constructor(
+    app: FirebaseApp,
+    private readonly auth: Auth,
+  ) {
     this.firestore = getFirestore(app);
   }
 

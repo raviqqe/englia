@@ -12,7 +12,7 @@ const cache = buildCache<string[]>();
 const finder = new WordsOfTheDayLister(
   wordsOfTheDayService,
   cache,
-  errorReporter
+  errorReporter,
 );
 
 it("finds words of the day from service", async () => {
@@ -23,7 +23,7 @@ it("finds words of the day from service", async () => {
 
 it("finds words of the day from cache on today", async () => {
   cache.get.mockImplementation(async (key) =>
-    key === getToday().toISOString() ? ["foo"] : null
+    key === getToday().toISOString() ? ["foo"] : null,
   );
 
   expect(await finder.list()).toEqual(["foo"]);
@@ -31,7 +31,7 @@ it("finds words of the day from cache on today", async () => {
 
 it("finds words of the day from cache on yesterday", async () => {
   cache.get.mockImplementation(async (key) =>
-    key === getYesterday().toISOString() ? ["foo"] : null
+    key === getYesterday().toISOString() ? ["foo"] : null,
   );
 
   expect(await finder.list()).toEqual(["foo"]);
