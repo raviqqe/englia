@@ -29,7 +29,7 @@ for (const testCase of [
   },
 ]) {
   it(`checks if subscription is enabled: ${JSON.stringify(
-    testCase
+    testCase,
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
     currentUserRepository.find.mockResolvedValue({
@@ -40,8 +40,8 @@ for (const testCase of [
     expect(
       await new SubscriptionChecker(
         authenticationController,
-        currentUserRepository
-      ).check()
+        currentUserRepository,
+      ).check(),
     ).toEqual(testCase.subscribed);
   });
 }

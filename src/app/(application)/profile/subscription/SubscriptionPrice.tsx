@@ -17,7 +17,7 @@ export const SubscriptionPrice = (): JSX.Element => {
   const locale = useLocale();
   const { value: price = defaultPrice, loading } = useAsync(
     async () => purchaseController.getPrice(),
-    []
+    [],
   );
 
   return (

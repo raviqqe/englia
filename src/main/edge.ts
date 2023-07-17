@@ -30,7 +30,7 @@ export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 export const serverApiClient = new ServerApiClient();
 
 const dictionaryService: DictionaryService = new WebDictionaryService(
-  serverApiClient
+  serverApiClient,
 );
 
 const wordSuggestionService: WordSuggestionService =
@@ -43,26 +43,26 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService
+  dictionaryService,
 );
 
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordDescriptionLister = new WordDescriptionLister(
-  dictionaryService
+  dictionaryService,
 );
 
 export const wordVariantLister = new WordVariantLister(dictionaryService);
 
 export const wordSuggester = new WordSuggester(
   wordSuggestionService,
-  configuration.wordSuggestion.limit
+  configuration.wordSuggestion.limit,
 );
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
   new VercelKvCache("similar_words", configuration.cache.age),
-  configuration.similarWords.limit
+  configuration.similarWords.limit,
 );
 
 export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);

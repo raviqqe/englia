@@ -11,14 +11,14 @@ const responseType = z.array(
         definitions: z.array(
           z.object({
             definition: z.string(),
-          })
+          }),
         ),
         partOfSpeech: z.string(),
-      })
+      }),
     ),
     phonetic: z.optional(z.string()),
     word: z.string(),
-  })
+  }),
 );
 
 export class FreeDictionaryApiDictionaryService implements DictionaryService {
@@ -29,7 +29,7 @@ export class FreeDictionaryApiDictionaryService implements DictionaryService {
 
     try {
       json = await this.client.get(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`,
       );
     } catch (error) {
       if (error instanceof HttpError && error.statusCode === 404) {

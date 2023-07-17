@@ -9,7 +9,6 @@ export const useShare = (): ShareFunction | null => {
   const [share, setShare] = useState<ShareFunction | null>(null);
 
   useEffectOnce(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!window.navigator.share) {
       return;
     }

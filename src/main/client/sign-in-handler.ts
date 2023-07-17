@@ -4,5 +4,5 @@ import { SignInHandler } from "@/application/sign-in-handler.js";
 
 export const signInHandler = new SignInHandler(
   authenticationController,
-  cachedRepositories
+  cachedRepositories,
 );

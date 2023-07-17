@@ -31,7 +31,7 @@ export const SearchBar = ({
       basePath +
       (searchParameter ? "?word=" : "/") +
       normalizeText(sanitizeInput(word)).toLocaleLowerCase(),
-    [basePath, searchParameter]
+    [basePath, searchParameter],
   );
 
   useDebounce(
@@ -41,7 +41,7 @@ export const SearchBar = ({
       });
     },
     configuration.inputPrefetchDelay,
-    [basePath, word]
+    [basePath, word],
   );
 
   return (

@@ -36,8 +36,8 @@ export const Pronunciation = ({
         onClick={() =>
           window.speechSynthesis.speak(
             new SpeechSynthesisUtterance(
-              isSsmlAvailable() ? buildSsml(word, pronunciation) : word
-            )
+              isSsmlAvailable() ? buildSsml(word, pronunciation) : word,
+            ),
           )
         }
       >

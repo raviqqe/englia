@@ -16,7 +16,7 @@ export const LinkedText = ({ words = [], children }: Props): JSX.Element => (
           </WordLink>
         ) : (
           value
-        )
+        ),
     )}
   </>
 );

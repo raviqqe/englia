@@ -27,7 +27,7 @@ export class FirestoreSubscriptionRepository implements SubscriptionRepository {
 
   private get collection(): CollectionReference<SubscriptionDocument> {
     return this.firestore.collection(
-      collectionPath
+      collectionPath,
     ) as CollectionReference<SubscriptionDocument>;
   }
 
@@ -41,7 +41,7 @@ export class FirestoreSubscriptionRepository implements SubscriptionRepository {
 
   public async update(
     token: string,
-    data: Partial<SubscriptionUpdate>
+    data: Partial<SubscriptionUpdate>,
   ): Promise<void> {
     await this.collection.doc(token).update(data);
   }

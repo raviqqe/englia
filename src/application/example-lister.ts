@@ -15,12 +15,12 @@ export class ExampleLister {
     private readonly service: ExampleGenerationService,
     private readonly wordVariantLister: WordVariantLister,
     private readonly canonicalFormFinder: CanonicalFormFinder,
-    private readonly eventRepository: WordEventRepository
+    private readonly eventRepository: WordEventRepository,
   ) {}
 
   public async *list(
     word: string,
-    options: ExampleOptions = {}
+    options: ExampleOptions = {},
   ): AsyncIterable<string> {
     const variants = await this.wordVariantLister.list(word);
     const canonicalForm = await this.canonicalFormFinder.find(word);

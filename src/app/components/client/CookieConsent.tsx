@@ -8,7 +8,7 @@ import configuration from "@/configuration.json";
 export const CookieConsent = (): null => {
   const [displayed, setDisplayed] = useLocalStorage(
     "cookie-consent-displayed",
-    false
+    false,
   );
 
   useEffect(() => {

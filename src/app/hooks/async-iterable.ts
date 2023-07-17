@@ -22,20 +22,20 @@ interface AutomaticAsyncIterableState<T> {
 const chunk = <T>(value: T) => [value];
 
 export const useAsyncIterable = <T>(
-  iterable?: AsyncIterable<T>
+  iterable?: AsyncIterable<T>,
 ): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, chunk);
 
 export const useFlatAsyncIterable = <T>(
-  iterable?: AsyncIterable<T[]>
+  iterable?: AsyncIterable<T[]>,
 ): AsyncIterableState<T> => usePreprocessedAsyncIterable(iterable, identity);
 
 const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
-  preprocess: (value: S) => T[]
+  preprocess: (value: S) => T[],
 ): AsyncIterableState<T> => {
   const iterator = useMemo(
     () => iterable?.[Symbol.asyncIterator](),
-    [iterable]
+    [iterable],
   );
   const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
@@ -63,26 +63,26 @@ const usePreprocessedAsyncIterable = <T, S>(
         setValue((value) =>
           result.done
             ? value ?? []
-            : [...(value ?? []), ...preprocess(result.value)]
+            : [...(value ?? []), ...preprocess(result.value)],
         );
         setDone(result.done ?? false);
 
         setLoading(false);
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [preprocess, iterator, value]
+    [preprocess, iterator, value],
   );
 
   return { done, loading, next, value };
 };
 
 export const useAutomaticAsyncIterable = <T>(
-  iterable?: AsyncIterable<T>
+  iterable?: AsyncIterable<T>,
 ): AutomaticAsyncIterableState<T> =>
   useAutomaticAsyncIterableState(useAsyncIterable(iterable));
 
 export const useAutomaticFlatAsyncIterable = <T>(
-  iterable?: AsyncIterable<T[]>
+  iterable?: AsyncIterable<T[]>,
 ): AutomaticAsyncIterableState<T> =>
   useAutomaticAsyncIterableState(useFlatAsyncIterable(iterable));
 

@@ -11,7 +11,7 @@ const [, , word] = z
 
 for await (const synonym of new OpenAiThesaurusService(
   new OpenAiChatCompleter(new OpenAIApi(new Configuration({ apiKey }))),
-  configuration.synonym.limit
+  configuration.synonym.limit,
 ).list(word)) {
   process.stdout.write(JSON.stringify(synonym) + "\n");
 }

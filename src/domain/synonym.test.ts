@@ -8,7 +8,7 @@ describe(normalizeSynonymSimilarities.name, () => {
 
   it("normalizes a similarity", () => {
     expect(
-      normalizeSynonymSimilarities([{ similarity: 0.5, word: "" }])
+      normalizeSynonymSimilarities([{ similarity: 0.5, word: "" }]),
     ).toEqual([{ similarity: 0, word: "" }]);
   });
 
@@ -18,7 +18,7 @@ describe(normalizeSynonymSimilarities.name, () => {
         { similarity: 2, word: "foo" },
         { similarity: 1, word: "bar" },
         { similarity: 0, word: "baz" },
-      ])
+      ]),
     ).toEqual([
       { similarity: 1, word: "foo" },
       { similarity: 0.5, word: "bar" },
@@ -34,7 +34,7 @@ describe(areSynonymsValid.name, () => {
 
   it("validates a synonym", () => {
     expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "bar" }])).toBe(
-      true
+      true,
     );
   });
 
@@ -43,25 +43,25 @@ describe(areSynonymsValid.name, () => {
       areSynonymsValid("foo", [
         { similarity: 0.5, word: "bar" },
         { similarity: 0.5, word: "baz" },
-      ])
+      ]),
     ).toBe(true);
   });
 
   it("validates a synonym for a capitalized word", () => {
     expect(areSynonymsValid("Foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
-      true
+      true,
     );
   });
 
   it("validates a capitalized synonym", () => {
     expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "Bar" }])).toBe(
-      false
+      false,
     );
   });
 
   it("validates a synonym for the same word", () => {
     expect(areSynonymsValid("foo", [{ similarity: 0.5, word: "foo" }])).toBe(
-      false
+      false,
     );
   });
 
@@ -70,7 +70,7 @@ describe(areSynonymsValid.name, () => {
       areSynonymsValid("foo", [
         { similarity: 0.5, word: "bar" },
         { similarity: 0.5, word: "bar" },
-      ])
+      ]),
     ).toBe(false);
   });
 });

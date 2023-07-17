@@ -40,18 +40,18 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
   const allWords = useAsyncMemo(
     () => wordListRepository.listAllWords(id),
-    [id]
+    [id],
   );
 
   const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
     "flashcard-" + id,
-    []
+    [],
   );
   const href = useMemo(
     () =>
       `/flashcard/list/${id}/` +
       (word ? `word/${encodeURIComponent(word)}` : "finish"),
-    [id, word]
+    [id, word],
   );
 
   useEffect(() => {

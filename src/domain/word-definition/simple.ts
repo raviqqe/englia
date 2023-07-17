@@ -12,7 +12,7 @@ export interface SimpleWordDefinition {
 }
 
 export const convertToSimpleDefinition = (
-  definition: WordDefinition
+  definition: WordDefinition,
 ): SimpleWordDefinition => {
   const commonDefinition = filterCommonDefinitions(definition);
   const simpleDefinition =
@@ -27,7 +27,7 @@ export const convertToSimpleDefinition = (
 };
 
 const convertDefinition = (
-  definition: WordDefinition
+  definition: WordDefinition,
 ): SimpleWordDefinition | null => {
   const partOfSpeech = definition.etymologies[0]?.partsOfSpeech[0];
 
@@ -36,7 +36,7 @@ const convertDefinition = (
   }
 
   const partOfSpeechDefinition = findPartOfSpeechDefinition(
-    partOfSpeech.definitions
+    partOfSpeech.definitions,
   );
 
   return partOfSpeechDefinition
@@ -48,14 +48,14 @@ const convertDefinition = (
 };
 
 const findPartOfSpeechDefinition = (
-  definitions: PartOfSpeechDefinition[]
+  definitions: PartOfSpeechDefinition[],
 ): string | null =>
   definitions
     .map(
       ({ description, subDefinitions }) =>
-        description || findPartOfSpeechDefinition(subDefinitions)
+        description || findPartOfSpeechDefinition(subDefinitions),
     )
-    .find(Boolean) || null;
+    .find(Boolean) ?? null;
 
 const simpleWordDefinitionType = z.object({
   description: z.string().min(1),
@@ -63,5 +63,5 @@ const simpleWordDefinitionType = z.object({
 });
 
 export const validateSimpleWordDefinition = (
-  definition: unknown
+  definition: unknown,
 ): SimpleWordDefinition => simpleWordDefinitionType.parse(definition);

@@ -12,5 +12,8 @@
         "react/display-name": "off"
       }
     }
-  ]
+  ],
+  "rules": {
+    "@typescript-eslint/no-unnecessary-condition": "off"
+  }
 }

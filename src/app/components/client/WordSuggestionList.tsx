@@ -6,7 +6,7 @@ import { useAsyncMemo } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const suggestWords = cache((word: string) =>
-  clientApiClient.suggestWords(word)
+  clientApiClient.suggestWords(word),
 );
 
 const Words = ({ word }: { word: string }): JSX.Element => (

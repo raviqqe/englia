@@ -6,7 +6,7 @@ import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listVariants = cache(
-  (word: string): Promise<string[]> => clientApiClient.listWordVariants(word)
+  (word: string): Promise<string[]> => clientApiClient.listWordVariants(word),
 );
 
 interface Props {
@@ -23,7 +23,7 @@ export const ExampleList = ({
   const variants = use(listVariants(word));
   const iterable = useMemo(
     () => clientApiClient.listExamples(word, { description, partOfSpeech }),
-    [word, partOfSpeech, description]
+    [word, partOfSpeech, description],
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 

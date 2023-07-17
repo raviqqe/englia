@@ -61,23 +61,23 @@ for (const testCase of [
   },
 ]) {
   it(`checks if subscription is available: ${JSON.stringify(
-    testCase
+    testCase,
   )}`, async () => {
     authenticationController.isSignedIn.mockResolvedValue(testCase.signedIn);
     currentUserRepository.find.mockResolvedValue(testCase.user);
     purchaseController.isAvailable.mockResolvedValue(
-      testCase.subscriptionAvailable
+      testCase.subscriptionAvailable,
     );
     purchaseController.isSubscriptionPurchased.mockResolvedValue(
-      testCase.subscriptionPurchased
+      testCase.subscriptionPurchased,
     );
 
     expect(
       await new SubscriptionAvailabilityChecker(
         authenticationController,
         currentUserRepository,
-        purchaseController
-      ).check()
+        purchaseController,
+      ).check(),
     ).toEqual(testCase.available);
   });
 }

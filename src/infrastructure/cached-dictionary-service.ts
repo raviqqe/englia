@@ -6,7 +6,7 @@ export class CachedDictionaryService implements DictionaryService {
     private readonly dictionaryService: DictionaryService,
     // Method covariance is broken in TypeScript.
     // Do not make this Cache<WordDefinition | null>.
-    private readonly cache: Cache<{ definition: WordDefinition | null }>
+    private readonly cache: Cache<{ definition: WordDefinition | null }>,
   ) {}
 
   public async search(word: string): Promise<WordDefinition | null> {

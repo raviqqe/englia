@@ -15,7 +15,7 @@ const buildLister = (limit: number) =>
     authenticationController,
     localSearchHistoryRepository,
     remoteSearchHistoryRepository,
-    limit
+    limit,
   );
 
 it("lists a word from a local repository", async () => {

@@ -11,7 +11,7 @@ export class SynonymLister {
     private readonly service: ThesaurusService,
     private readonly existenceChecker: WordExistenceChecker,
     private readonly canonicalFormFinder: CanonicalFormFinder,
-    private readonly eventRepository: WordEventRepository
+    private readonly eventRepository: WordEventRepository,
   ) {}
 
   public async *list(word: string): AsyncIterable<Synonym> {

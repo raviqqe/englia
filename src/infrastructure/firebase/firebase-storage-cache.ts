@@ -6,7 +6,10 @@ import { Cache } from "../cache.js";
 export class FirebaseStorageCache<T> extends Cache<T> {
   private readonly storage: Storage;
 
-  constructor(app: App, private readonly directoryName: string) {
+  constructor(
+    app: App,
+    private readonly directoryName: string,
+  ) {
     super();
 
     this.storage = getStorage(app);

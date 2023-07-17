@@ -15,44 +15,44 @@ export class ServerApiClient {
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<typeof definitionApi.GET>(
       "/api/definitions",
-      word
+      word,
     );
   }
 
   public async findSimpleWordDefinition(
-    word: string
+    word: string,
   ): Promise<SimpleWordDefinition> {
     return this.client.query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple/v2",
-      word
+      word,
     );
   }
 
   public async listPartsOfSpeech(word: string): Promise<string[]> {
     return this.client.query<typeof partOfSpeechApi.GET>(
       "/api/parts-of-speech",
-      word
+      word,
     );
   }
 
   public listSimilarWords(word: string): Promise<string[]> {
     return this.client.query<typeof similarWordApi.GET>(
       "/api/similar-words",
-      word
+      word,
     );
   }
 
   public listWordsOfTheDay(): Promise<string[]> {
     return this.client.query<typeof wordsOfTheDayApi.GET>(
       "/api/words-of-the-day",
-      undefined
+      undefined,
     );
   }
 
   public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
     return this.client.query<typeof wikipediaPageApi.GET>(
       "/api/wikipedia/pages",
-      word
+      word,
     );
   }
 }

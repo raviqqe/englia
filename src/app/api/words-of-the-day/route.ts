@@ -12,8 +12,8 @@ export const GET = rpcServer.query(
   {
     headers: getQueryRouteHeaders(
       configuration.wordsOfTheDay.age,
-      configuration.wordsOfTheDay.age
+      configuration.wordsOfTheDay.age,
     ),
     path: "/api/words-of-the-day",
-  }
+  },
 );

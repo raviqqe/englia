@@ -12,7 +12,7 @@ export const purchaseController: PurchaseController =
     clientApiClient,
     new GooglePlayPurchaseCancellationController(
       configuration.googlePlay.packageName,
-      configuration.googlePlay.subscriptionId
+      configuration.googlePlay.subscriptionId,
     ),
-    errorReporter
+    errorReporter,
   );

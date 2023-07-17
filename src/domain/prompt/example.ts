@@ -22,7 +22,7 @@ Variants, parts of speech, and definitions may or may not be provided.
 const buildInput = (
   word: string,
   variants: string[],
-  { partOfSpeech, description }: ExampleOptions
+  { partOfSpeech, description }: ExampleOptions,
 ): string =>
   [
     `Word: ${word}`,
@@ -64,10 +64,10 @@ interface ExampleOptions {
 export const buildExamplePrompt = (
   word: string,
   variants: string[],
-  options: ExampleOptions
+  options: ExampleOptions,
 ): string =>
   buildPrompt(
     buildDescription(options.limit ?? 1),
     examples,
-    buildInput(word, variants, options)
+    buildInput(word, variants, options),
   );

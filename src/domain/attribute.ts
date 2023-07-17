@@ -19,7 +19,7 @@ const stringifyAttribute = (attribute: Attribute): string =>
     ? ": " +
       attribute.values
         .map(({ attributes, value }) =>
-          [stringifyAttributes(attributes), value].filter(Boolean).join(" ")
+          [stringifyAttributes(attributes), value].filter(Boolean).join(" "),
         )
         .join(", ")
     : "");

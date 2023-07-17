@@ -9,11 +9,11 @@ const dataDirectory = "data";
 const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
 
 const firebaseKeyPath = await new GoogleServiceAccountInitializer().initialize(
-  firebaseKeyName
+  firebaseKeyName,
 );
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.app.storageBucket,
-  firebaseKeyPath
+  firebaseKeyPath,
 ).initialize();
 
 export const validWordLister = new ValidWordLister(firebaseApp);
@@ -21,5 +21,5 @@ export const validWordLister = new ValidWordLister(firebaseApp);
 await mkdir(dataDirectory, { recursive: true });
 await writeFile(
   join(dataDirectory, "words.json"),
-  JSON.stringify(await validWordLister.list())
+  JSON.stringify(await validWordLister.list()),
 );

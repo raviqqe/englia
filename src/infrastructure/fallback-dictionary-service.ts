@@ -9,7 +9,7 @@ export class FallbackDictionaryService implements DictionaryService {
     private readonly primaryService: DictionaryService,
     private readonly fallbackService: DictionaryService,
     private readonly errorReporter: ErrorReporter,
-    private readonly ignoredWords: string[]
+    private readonly ignoredWords: string[],
   ) {}
 
   public async search(word: string): Promise<WordDefinition | null> {

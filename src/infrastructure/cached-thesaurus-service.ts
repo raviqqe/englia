@@ -5,14 +5,14 @@ import { areSynonymsValid, type Synonym } from "@/domain.js";
 export class CachedThesaurusService implements ThesaurusService {
   constructor(
     private readonly service: ThesaurusService,
-    private readonly cache: SynonymCache
+    private readonly cache: SynonymCache,
   ) {}
 
   public async *list(word: string): AsyncIterable<Synonym> {
     const synonyms = [];
 
     for await (const synonym of this.cache.getOrSet(word, () =>
-      this.service.list(word)
+      this.service.list(word),
     )) {
       synonyms.push(synonym);
       yield synonym;

@@ -11,6 +11,6 @@ it("builds a prompt with options", () => {
       description: "To find something for the first time.",
       limit: 42,
       partOfSpeech: "verb",
-    })
+    }),
   ).toMatchSnapshot();
 });

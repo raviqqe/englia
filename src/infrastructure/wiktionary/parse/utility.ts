@@ -16,7 +16,7 @@ import { removeAnnotations } from "../normalization.js";
 import { normalizeText } from "@/domain.js";
 
 export const element = (
-  test: (element: Element) => boolean
+  test: (element: Element) => boolean,
 ): Parser<ChildNode, Element> =>
   map(
     token((node: ChildNode) => isElement(node)),
@@ -28,12 +28,12 @@ export const element = (
       }
 
       return node;
-    }
+    },
   );
 
 export const inner = <V>(
   parent: Parser<ChildNode, Element>,
-  child: Parser<ChildNode, V>
+  child: Parser<ChildNode, V>,
 ): Parser<ChildNode, V> =>
   map(parent, (element) => child(nodeInput(element.firstChild)));
 
@@ -70,8 +70,8 @@ export const convertNodesToText = (nodes: ChildNode[]): string =>
 
           return domutils.textContent(node);
         })
-        .join("")
-    )
+        .join(""),
+    ),
   );
 
 export const nodeInput = (node: ChildNode | null): Input<ChildNode> =>

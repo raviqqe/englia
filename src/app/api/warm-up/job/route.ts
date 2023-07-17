@@ -9,10 +9,10 @@ export const GET = async (): Promise<Response> => {
   headers();
 
   for (const _ of range(
-    configuration.warmUp.duration / configuration.warmUp.interval - 1
+    configuration.warmUp.duration / configuration.warmUp.interval - 1,
   )) {
     await textHttpClient.get(
-      new URL(`https://${configuration.domain}/api/warm-up`).toString()
+      new URL(`https://${configuration.domain}/api/warm-up`).toString(),
     );
 
     await sleep(1000);

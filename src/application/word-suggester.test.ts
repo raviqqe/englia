@@ -18,6 +18,6 @@ it("limits suggestions", async () => {
   wordSuggestionService.suggest.mockResolvedValue(["foo", "bar", "baz"]);
 
   expect(
-    await new WordSuggester(wordSuggestionService, 2).suggest("foo")
+    await new WordSuggester(wordSuggestionService, 2).suggest("foo"),
   ).toEqual(["foo", "bar"]);
 });

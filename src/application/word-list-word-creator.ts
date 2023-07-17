@@ -6,7 +6,7 @@ import {
 export class WordListWordCreator {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository
+    private readonly wordListRepository: WordListRepository,
   ) {}
 
   public async create(id: string, word: string): Promise<void> {

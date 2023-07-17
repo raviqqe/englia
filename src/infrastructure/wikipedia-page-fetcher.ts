@@ -6,7 +6,7 @@ import { type JsonHttpClient } from "./http.js";
 const missingTitleCode = "missingtitle";
 const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(
-    word
+    word,
   )}`;
 const successType = z.object({
   parse: z.object({
@@ -15,7 +15,7 @@ const successType = z.object({
         exists: z.boolean(),
         ns: z.number(),
         title: z.string(),
-      })
+      }),
     ),
     title: z.string(),
   }),
@@ -32,7 +32,7 @@ export interface WikipediaPage {
 export class WikipediaPageFetcher {
   constructor(
     private readonly httpClient: JsonHttpClient,
-    private readonly cache: Cache<{ page: WikipediaPage | null }>
+    private readonly cache: Cache<{ page: WikipediaPage | null }>,
   ) {}
 
   public async fetch(word: string): Promise<WikipediaPage | null> {
@@ -53,7 +53,7 @@ export class WikipediaPageFetcher {
     }
 
     const links = result.parse.links.filter(
-      (link) => link.exists && link.ns === 0
+      (link) => link.exists && link.ns === 0,
     );
 
     return {

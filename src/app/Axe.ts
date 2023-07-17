@@ -16,7 +16,7 @@ export const Axe = (): null => {
     await axe.default.default(
       await import("react"),
       await import("react-dom"),
-      1000
+      1000,
     );
   }, []);
 

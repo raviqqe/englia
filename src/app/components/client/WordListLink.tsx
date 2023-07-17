@@ -37,6 +37,6 @@ export const WordListLink = memo(
         </div>
       </Link>
     );
-  }
+  },
 );
 WordListLink.displayName = "WordListLink";

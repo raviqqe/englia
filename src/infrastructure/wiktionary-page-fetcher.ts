@@ -39,8 +39,8 @@ export class WiktionaryPageFetcher {
             // spell-checker: disable-next-line
             formatversion: "2",
             page: word,
-          }).toString()
-      )
+          }).toString(),
+      ),
     );
 
     if ("error" in json && json.error.code === notFoundErrorCode) {

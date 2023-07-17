@@ -7,7 +7,7 @@ import {
 export class WordListFinder {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository
+    private readonly wordListRepository: WordListRepository,
   ) {}
 
   public async find(id: string): Promise<WordList | null> {

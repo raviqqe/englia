@@ -38,10 +38,10 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const parameters = decodeParameters(useParams());
   const searchParameters = useSearchParams();
   const [description, setDescription] = useState(
-    searchParameters.get("description") ?? ""
+    searchParameters.get("description") ?? "",
   );
   const [partOfSpeech, setPartOfSpeech] = useState(
-    searchParameters.get("partOfSpeech") ?? ""
+    searchParameters.get("partOfSpeech") ?? "",
   );
   const [word, setWord] = useState(parameters.word ?? "");
 

@@ -4,7 +4,7 @@ import configuration from "@/configuration.json";
 import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer.js";
 
 for (const [platform, { sizes }] of Object.entries(
-  screenshotConfiguration.storeListing.platforms
+  screenshotConfiguration.storeListing.platforms,
 )) {
   for (const options of sizes) {
     const directory = `asset/screenshots/${platform}/${options.width}x${options.height}`;
@@ -21,7 +21,7 @@ for (const [platform, { sizes }] of Object.entries(
           new URLSearchParams({
             width: options.device.width.toString(),
           }).toString(),
-        options
+        options,
       );
     }
   }

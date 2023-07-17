@@ -13,7 +13,7 @@ const lister = new ExampleLister(
   exampleGenerationService,
   new WordVariantLister(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
-  wordEventRepository
+  wordEventRepository,
 );
 
 beforeEach(() => {

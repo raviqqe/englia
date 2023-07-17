@@ -27,7 +27,7 @@ interface Props {
 export const Page = ({ params: { id } }: Props): JSX.Element => {
   const { value, retry } = useAsyncRetry(
     async () => wordListFinder.find(id),
-    []
+    [],
   );
   const fake = useFake();
   const list = fake ? fakeList : value;

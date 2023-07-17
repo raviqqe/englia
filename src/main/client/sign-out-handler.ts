@@ -4,5 +4,5 @@ import { SignOutHandler } from "@/application/sign-out-handler.js";
 
 export const signOutHandler = new SignOutHandler(
   authenticationController,
-  cachedRepositories
+  cachedRepositories,
 );

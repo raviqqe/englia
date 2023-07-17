@@ -6,9 +6,9 @@ export const removeAnnotations = (text: string): string =>
     .replace(
       new RegExp(
         `\\[${nonSquareBrackets}[0-9]{3,}${nonSquareBrackets}\\]`,
-        "g"
+        "g",
       ),
-      ""
+      "",
     )
     .replace(/\[(|.*( |-|–))[0-9]+th .*\]/g, "")
     .replace(/\[[0-9]+\]/g, "")
@@ -22,5 +22,5 @@ export const removeCitationLinks = (text: string): string =>
     text
       .replace(new RegExp(`\\(${citationLink}\\)`, "gi"), "")
       .replace(new RegExp(citationLink, "gi"), "")
-      .replace(/,\s*(;|$)/, "$1")
+      .replace(/,\s*(;|$)/, "$1"),
   );

@@ -7,7 +7,7 @@ import {
 
 const updater = new WordListUpdater(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 it("updates a list", async () => {
@@ -28,6 +28,6 @@ it("updates a list with an empty name", async () => {
 
 it("updates a list without sign in", async () => {
   await expect(updater.update("", {})).rejects.toThrowError(
-    "User is not signed in"
+    "User is not signed in",
   );
 });

@@ -4,6 +4,6 @@ export interface ExampleGenerationService {
   generate: (
     word: string,
     variants: string[],
-    options: ExampleOptions
+    options: ExampleOptions,
   ) => AsyncIterable<string>;
 }

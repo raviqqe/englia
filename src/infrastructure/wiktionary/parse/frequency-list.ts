@@ -16,7 +16,7 @@ export const parseFrequencyList = (xml: string): string[] => {
       .map(
         (node) =>
           node.type === ElementType.Tag &&
-          domutils.getAttributeValue(node, "title")
-      )
+          domutils.getAttributeValue(node, "title"),
+      ),
   ).filter((word) => !/^wiktionary:/i.test(word));
 };

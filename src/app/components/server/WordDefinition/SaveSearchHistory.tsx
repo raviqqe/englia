@@ -14,7 +14,7 @@ export const SaveSearchHistory = ({ word }: Props): null => {
       await searchHistorySaver.save(word);
     },
     configuration.searchHistory.saveDelay,
-    [word]
+    [word],
   );
 
   return null;

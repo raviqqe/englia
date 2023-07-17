@@ -40,7 +40,7 @@ export class CachedSearchHistoryRepository
     for await (const words of flatSlice(
       this.repository.list(),
       this.words.length,
-      Infinity
+      Infinity,
     )) {
       this.words.push(...words);
       yield words;

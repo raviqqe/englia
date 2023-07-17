@@ -8,7 +8,7 @@ import {
 
 const creator = new WordListCreator(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 it("creates a list", async () => {
@@ -18,7 +18,7 @@ it("creates a list", async () => {
   await creator.create(name);
 
   expect(wordListRepository.create).toHaveBeenCalledWith(
-    expect.objectContaining({ name })
+    expect.objectContaining({ name }),
   );
 });
 
@@ -31,12 +31,12 @@ it("creates lists more than a limit with subscription", async () => {
   await creator.create(name);
 
   expect(wordListRepository.create).toHaveBeenCalledWith(
-    expect.objectContaining({ name })
+    expect.objectContaining({ name }),
   );
 });
 
 it("creates a list without sign in", async () => {
   await expect(creator.create("foo")).rejects.toThrowError(
-    "User is not signed in"
+    "User is not signed in",
   );
 });

@@ -12,6 +12,6 @@ export const Message = forwardRef(
     <div className={classNames(styles.container, className)} ref={ref}>
       {children}
     </div>
-  )
+  ),
 );
 Message.displayName = "Message";
