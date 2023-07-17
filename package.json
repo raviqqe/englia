@@ -47,7 +47,7 @@
     "@vercel/analytics": "^1.0.1",
     "@vercel/kv": "^0.2.2",
     "classnames": "^2.3.2",
-    "cspell": "^6.31.1",
+    "cspell": "^6.31.2",
     "css-select": "^5.1.0",
     "dayjs": "^1.11.9",
     "default-import": "^1.1.5",
