@@ -101,8 +101,11 @@ export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
-  parameters: Record<string, string>
+  parameters: Record<string, string | string[]>
 ): Record<string, string> =>
   mapValues(parameters, (slug) =>
-    slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug)
+    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug)
   );
+
+const decodeSlug = (slug: string): string =>
+  slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
