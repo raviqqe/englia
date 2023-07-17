@@ -55,7 +55,7 @@ const findPartOfSpeechDefinition = (
       ({ description, subDefinitions }) =>
         description || findPartOfSpeechDefinition(subDefinitions),
     )
-    .find(Boolean) || null;
+    .find(Boolean) ?? null;
 
 const simpleWordDefinitionType = z.object({
   description: z.string().min(1),

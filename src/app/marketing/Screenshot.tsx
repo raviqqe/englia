@@ -13,7 +13,7 @@ export const Screenshot = ({
   width: defaultWidth,
 }: Props): JSX.Element => {
   const [ref, { width, height }] = useMeasure<HTMLDivElement>();
-  const scale = (defaultWidth || width) / width;
+  const scale = (defaultWidth ?? width) / width;
 
   return (
     <div className={styles.container} ref={ref}>

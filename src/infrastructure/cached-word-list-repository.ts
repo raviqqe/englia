@@ -98,6 +98,7 @@ export class CachedWordListRepository
   }
 
   public async containsWord(id: string, word: string): Promise<boolean> {
+    // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
     return this.words[id]?.has(word) || this.repository.containsWord(id, word);
   }
 
