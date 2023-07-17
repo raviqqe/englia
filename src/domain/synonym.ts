@@ -21,7 +21,7 @@ export const validateSynonym = (synonym: unknown): Synonym =>
   synonymType.parse(synonym);
 
 export const normalizeSynonymSimilarities = (
-  synonyms: Synonym[]
+  synonyms: Synonym[],
 ): Synonym[] => {
   if (!synonyms.length) {
     return synonyms;
@@ -38,18 +38,18 @@ export const normalizeSynonymSimilarities = (
 };
 
 export const serializeSynonyms = (
-  synonyms: AsyncIterable<Synonym>
+  synonyms: AsyncIterable<Synonym>,
 ): ReadableStream<Uint8Array> =>
   toByteStream(toStream(stringifyLines(synonyms)));
 
 export const deserializeSynonyms = (
-  stream: ReadableStream<Uint8Array>
+  stream: ReadableStream<Uint8Array>,
 ): AsyncIterable<Synonym> =>
   map(parseLines(toIterable(toStringStream(stream))), validateSynonym);
 
 export const areSynonymsValid = (
   word: string,
-  synonyms: Synonym[]
+  synonyms: Synonym[],
 ): boolean => {
   word = normalizeText(word);
 

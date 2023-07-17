@@ -32,9 +32,9 @@ describe(generateWordDefinitionDescription.name, () => {
       generateWordDefinitionDescription(
         word,
         parseDefinition(
-          await readFile(`test/wiktionary/definition/${word}.html`, "utf-8")
-        )
-      )
+          await readFile(`test/wiktionary/definition/${word}.html`, "utf-8"),
+        ),
+      ),
     ).toMatchSnapshot();
   });
 
@@ -59,7 +59,7 @@ describe(buildCanonicalWordUrl.name, () => {
             word: "foo",
           },
         ],
-      })
+      }),
     ).toBe(`https://${configuration.domain}/definition/foo`);
   });
 
@@ -73,7 +73,7 @@ describe(buildCanonicalWordUrl.name, () => {
             word: "Foo",
           },
         ],
-      })
+      }),
     ).toBe(`https://${configuration.domain}/definition/Foo`);
   });
 });

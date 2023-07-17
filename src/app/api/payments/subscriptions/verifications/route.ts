@@ -13,7 +13,7 @@ export const POST = rpcServer.mutate(
   z.boolean(),
   async (token, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
-      headers.get("authorization")
+      headers.get("authorization"),
     );
 
     const subscription = await subscriptionRepository.findByToken(token);
@@ -34,5 +34,5 @@ export const POST = rpcServer.mutate(
 
     return verified;
   },
-  { path: "/api/payments/subscriptions/verifications" }
+  { path: "/api/payments/subscriptions/verifications" },
 );

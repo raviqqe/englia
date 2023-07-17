@@ -39,7 +39,7 @@ export const ExampleList = ({
             partOfSpeech,
           })
         : undefined,
-    [on, word, partOfSpeech, attributes, description]
+    [on, word, partOfSpeech, attributes, description],
   );
   const { value } = useAutomaticAsyncIterable(iterable);
 

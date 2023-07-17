@@ -8,7 +8,7 @@ interface HighlightToken extends Token {
 
 export const highlightWords = (
   text: string,
-  words: string[]
+  words: string[],
 ): HighlightToken[] => {
   const patterns = words.map((word) => ({
     componentCount: word.split(separator).length,
@@ -27,7 +27,7 @@ export const highlightWords = (
           textWords
             .slice(0, length)
             .map(({ value }) => value.toLowerCase())
-            .join("")
+            .join(""),
         )
       ) {
         tokens.push({

@@ -4,14 +4,14 @@ import { WordAttributeList } from "./WordAttributeList.jsx";
 
 it("renders no attribute", () => {
   expect(
-    render(<WordAttributeList attributes={[]} />).container.firstChild
+    render(<WordAttributeList attributes={[]} />).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders an attribute", () => {
   expect(
     render(<WordAttributeList attributes={[{ name: "foo", values: [] }]} />)
-      .container.firstChild
+      .container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -23,8 +23,8 @@ it("renders two attributes", () => {
           { name: "foo", values: [] },
           { name: "bar", values: [] },
         ]}
-      />
-    ).container.firstChild
+      />,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -35,8 +35,8 @@ it("renders an attribute with a value", () => {
         attributes={[
           { name: "foo", values: [{ attributes: [], value: "bar" }] },
         ]}
-      />
-    ).container.firstChild
+      />,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -53,8 +53,8 @@ it("renders an attribute with values", () => {
             ],
           },
         ]}
-      />
-    ).container.firstChild
+      />,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -73,8 +73,8 @@ it("renders an attribute with a value with an attribute", () => {
             ],
           },
         ]}
-      />
-    ).container.firstChild
+      />,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -96,7 +96,7 @@ it("renders an attribute with a value with attributes", () => {
             ],
           },
         ]}
-      />
-    ).container.firstChild
+      />,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });

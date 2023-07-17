@@ -19,9 +19,9 @@ it("formats JSON objects deterministically", () => {
 
   expect(
     // eslint-disable-next-line sort-keys
-    Object.keys(formatJson({ foo: { foo: null, bar: null } }.foo))
+    Object.keys(formatJson({ foo: { foo: null, bar: null } }.foo)),
   ).toEqual(["bar", "foo"]);
   expect(
-    Object.keys(formatJson({ foo: { bar: null, foo: null } }.foo))
+    Object.keys(formatJson({ foo: { bar: null, foo: null } }.foo)),
   ).toEqual(["bar", "foo"]);
 });

@@ -27,7 +27,7 @@ export const PartOfSpeech = ({
       definitions={definitions}
       partOfSpeech={partOfSpeech}
       variants={compact(
-        attributes.flatMap(({ values }) => values.map(({ value }) => value))
+        attributes.flatMap(({ values }) => values.map(({ value }) => value)),
       )}
       word={word}
     />

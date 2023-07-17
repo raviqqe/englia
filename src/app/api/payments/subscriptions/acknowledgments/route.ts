@@ -13,5 +13,5 @@ export const POST = rpcServer.mutate(
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
     await googlePlayPurchaseManager.acknowledgeSubscription(token);
   },
-  { path: "/api/payments/subscriptions/acknowledgments" }
+  { path: "/api/payments/subscriptions/acknowledgments" },
 );

@@ -8,7 +8,7 @@ const fixtureDirectory = "test";
 const [word] = z.tuple([z.string().min(1)]).parse(process.argv.slice(2));
 
 const page = await new WiktionaryPageFetcher(new KyJsonHttpClient()).fetch(
-  word
+  word,
 );
 
 if (!page) {

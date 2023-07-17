@@ -20,7 +20,7 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
 
         const { word = "", ...data } = mapValues(
           Object.fromEntries(formData),
-          (value) => (typeof value === "string" ? value : "")
+          (value) => (typeof value === "string" ? value : ""),
         );
         const parameters = new URLSearchParams(data).toString();
 

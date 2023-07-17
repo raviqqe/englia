@@ -12,7 +12,7 @@ export class CachedWordListRepository
   implements WordListRepository, CachedRepository
 {
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
-    (id: string) => this.repository.countWords(id)
+    (id: string) => this.repository.countWords(id),
   );
 
   private lists: Record<string, WordList> = {};
@@ -45,7 +45,7 @@ export class CachedWordListRepository
 
   public async update(
     id: string,
-    update: Partial<WordListUpdate>
+    update: Partial<WordListUpdate>,
   ): Promise<void> {
     await this.repository.update(id, update);
 

@@ -7,7 +7,7 @@ import {
 export class SignInHandler {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly caches: CachedRepository[]
+    private readonly caches: CachedRepository[],
   ) {}
 
   public async signIn(provider: AuthenticationProvider): Promise<void> {

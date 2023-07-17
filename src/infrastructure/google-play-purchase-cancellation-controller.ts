@@ -7,7 +7,7 @@ export class GooglePlayPurchaseCancellationController
 {
   constructor(
     private readonly packageName: string,
-    private readonly itemId: string
+    private readonly itemId: string,
   ) {}
 
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -19,7 +19,7 @@ export class GooglePlayPurchaseCancellationController
           package: this.packageName,
           sku: this.itemId,
         }).toString(),
-      "_blank"
+      "_blank",
     );
   }
 }

@@ -9,7 +9,7 @@ export class CacheInitializer {
     private readonly client: TextHttpClient,
     private readonly logger: Logger,
     private readonly domain: string,
-    private readonly concurrency: number
+    private readonly concurrency: number,
   ) {}
 
   public async initialize(offset = 0): Promise<void> {
@@ -21,7 +21,7 @@ export class CacheInitializer {
       async ([index, word]) => {
         await this.client.get(this.createUrl(word));
         return index;
-      }
+      },
     )) {
       this.logger.log({ index, total: words.length });
     }

@@ -4,7 +4,7 @@ import configuration from "@/configuration.json";
 import { ScreenshotCapturer } from "@/infrastructure/screenshot-capturer.js";
 
 for (const [platform, options] of Object.entries(
-  screenshotConfiguration.landing.sizes
+  screenshotConfiguration.landing.sizes,
 )) {
   const directory = `asset/screenshots/landing/${platform}`;
 

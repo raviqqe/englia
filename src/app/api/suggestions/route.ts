@@ -10,10 +10,10 @@ export const GET = rpcServer.query(
   validateWords,
   (word) =>
     wordSuggester.suggest(
-      word.slice(0, configuration.limit.suggestionWordLength)
+      word.slice(0, configuration.limit.suggestionWordLength),
     ),
   {
     headers: queryRouteHeaders,
     path: "/api/suggestions",
-  }
+  },
 );

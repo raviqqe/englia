@@ -18,7 +18,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
   const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeSynonymSimilarities(value),
-    [value]
+    [value],
   );
 
   return error ? (

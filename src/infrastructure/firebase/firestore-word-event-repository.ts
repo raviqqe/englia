@@ -15,13 +15,16 @@ interface WordEventDocument extends Omit<SavedWord, "time"> {
 export class FirestoreWordEventRepository implements WordEventRepository {
   private readonly firestore: Firestore;
 
-  constructor(app: App, private readonly collectionPath: string) {
+  constructor(
+    app: App,
+    private readonly collectionPath: string,
+  ) {
     this.firestore = getFirestore(app);
   }
 
   public async list(): Promise<string[]> {
     return (await this.collection().orderBy("time", "desc").get()).docs.map(
-      (document) => document.data().word
+      (document) => document.data().word,
     );
   }
 
@@ -34,7 +37,7 @@ export class FirestoreWordEventRepository implements WordEventRepository {
 
   private collection(): CollectionReference<WordEventDocument> {
     return this.firestore.collection(
-      this.collectionPath
+      this.collectionPath,
     ) as CollectionReference<WordEventDocument>;
   }
 }

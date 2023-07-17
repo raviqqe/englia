@@ -70,7 +70,7 @@ export class FirebaseAuthenticationController
         : signInWithRedirect)(
         this.auth,
         provider,
-        browserPopupRedirectResolver
+        browserPopupRedirectResolver,
       );
     } catch (error) {
       if (

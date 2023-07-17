@@ -8,7 +8,7 @@ import {
 
 export class SearchHistoryLister {
   private readonly isUserSubscribed = defer(() =>
-    this.subscriptionChecker.check()
+    this.subscriptionChecker.check(),
   );
 
   constructor(
@@ -16,7 +16,7 @@ export class SearchHistoryLister {
     private readonly authenticationController: AuthenticationController,
     private readonly localSearchHistoryRepository: SearchHistoryRepository,
     private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
-    private readonly limit: number
+    private readonly limit: number,
   ) {}
 
   public async *list(): AsyncIterable<SavedWord[]> {
@@ -27,7 +27,7 @@ export class SearchHistoryLister {
     yield* flatSlice(
       repository.list(),
       0,
-      (await this.isUserSubscribed()) ? Infinity : this.limit
+      (await this.isUserSubscribed()) ? Infinity : this.limit,
     );
   }
 }

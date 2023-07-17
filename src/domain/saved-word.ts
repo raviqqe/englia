@@ -6,7 +6,7 @@ export interface SavedWord {
 // Words and times need to be sorted by dates in an descending order.
 export const groupSavedWords = (
   words: SavedWord[],
-  times: Date[]
+  times: Date[],
 ): SavedWord[][] => {
   const groups = [];
 

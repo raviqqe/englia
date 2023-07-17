@@ -11,7 +11,7 @@ import reportsJson from "@/../test/wikipedia/reports.json";
 
 const fetcher = new WikipediaPageFetcher(
   jsonHttpClient,
-  new MemoryCache<{ page: WikipediaPage | null }>()
+  new MemoryCache<{ page: WikipediaPage | null }>(),
 );
 
 it("checks an existent page", async () => {

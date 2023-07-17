@@ -11,7 +11,7 @@ const defaultList = { id: "1", name: "foo", time: new Date() };
 
 const lister = new FlashcardWordListLister(
   new WordListLister(authenticationController, wordListRepository),
-  wordListRepository
+  wordListRepository,
 );
 
 beforeEach(() => {

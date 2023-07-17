@@ -27,7 +27,7 @@ it("gets a variant", () => {
           word: "",
         },
       ],
-    })
+    }),
   ).toEqual(["foo"]);
 });
 
@@ -58,6 +58,6 @@ it("gets variants", () => {
           word: "",
         },
       ],
-    })
+    }),
   ).toEqual(["foo", "bar"]);
 });

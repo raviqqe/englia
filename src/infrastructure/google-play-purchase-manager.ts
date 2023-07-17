@@ -19,7 +19,7 @@ export class GooglePlayPurchaseManager {
     private readonly packageName: string,
     private readonly subscriptionId: string,
     google: GoogleApis,
-    private readonly errorReporter: ErrorReporter
+    private readonly errorReporter: ErrorReporter,
   ) {
     this.client = google.androidpublisher("v3");
   }
@@ -28,7 +28,7 @@ export class GooglePlayPurchaseManager {
     errorReporter: ErrorReporter,
     packageName: string,
     subscriptionId: string,
-    keyFile?: string
+    keyFile?: string,
   ): Promise<GooglePlayPurchaseManager> {
     return new GooglePlayPurchaseManager(
       packageName,
@@ -39,7 +39,7 @@ export class GooglePlayPurchaseManager {
           scopes: ["https://www.googleapis.com/auth/androidpublisher"],
         }).getClient(),
       }),
-      errorReporter
+      errorReporter,
     );
   }
 
@@ -50,8 +50,10 @@ export class GooglePlayPurchaseManager {
     if (!this.isSubscriptionStateValid(purchase)) {
       await this.errorReporter.report(
         new Error(
-          `Unexpected subscription state: ${String(purchase.subscriptionState)}`
-        )
+          `Unexpected subscription state: ${String(
+            purchase.subscriptionState,
+          )}`,
+        ),
       );
 
       return false;
@@ -59,9 +61,9 @@ export class GooglePlayPurchaseManager {
       await this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(
-            purchase.acknowledgementState
-          )}`
-        )
+            purchase.acknowledgementState,
+          )}`,
+        ),
       );
 
       return false;
@@ -97,7 +99,7 @@ export class GooglePlayPurchaseManager {
   }
 
   private isSubscriptionStateValid(
-    purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2
+    purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2,
   ): boolean {
     // TODO Validate a subscription state string with Zod.
     return [
@@ -108,7 +110,7 @@ export class GooglePlayPurchaseManager {
   }
 
   private async getPurchase(
-    token: string
+    token: string,
   ): Promise<androidpublisher_v3.Schema$SubscriptionPurchaseV2> {
     // spell-checker: disable-next-line
     const { data: purchase } = await this.client.purchases.subscriptionsv2.get({

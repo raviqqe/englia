@@ -25,7 +25,7 @@ export const Feature = ({
       styles.container,
       imagePosition,
       backgroundColor,
-      className
+      className,
     )}
   >
     <div className={styles.content}>{children}</div>

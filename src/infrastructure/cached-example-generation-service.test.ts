@@ -12,12 +12,12 @@ it("generates valid examples", async () => {
     toStream(
       (async function* () {
         yield new TextEncoder().encode(example);
-      })()
-    )
+      })(),
+    ),
   );
   const service = new CachedExampleGenerationService(
     exampleGenerationService,
-    new ExampleCache(streamCache)
+    new ExampleCache(streamCache),
   );
 
   expect(await toArray(service.generate("foo", [], {}))).toEqual([example]);
@@ -32,12 +32,12 @@ it("deletes cache", async () => {
     toStream(
       (async function* () {
         yield new TextEncoder().encode(example);
-      })()
-    )
+      })(),
+    ),
   );
   const service = new CachedExampleGenerationService(
     exampleGenerationService,
-    new ExampleCache(streamCache)
+    new ExampleCache(streamCache),
   );
 
   expect(await toArray(service.generate("foo", [], {}))).toEqual([example]);
@@ -52,22 +52,22 @@ it("deletes cache with part of speech and description", async () => {
     toStream(
       (async function* () {
         yield new TextEncoder().encode(example);
-      })()
-    )
+      })(),
+    ),
   );
   const service = new CachedExampleGenerationService(
     exampleGenerationService,
-    new ExampleCache(streamCache)
+    new ExampleCache(streamCache),
   );
 
   expect(
     await toArray(
-      service.generate("foo", [], { description: "baz", partOfSpeech: "noun" })
-    )
+      service.generate("foo", [], { description: "baz", partOfSpeech: "noun" }),
+    ),
   ).toEqual([example]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(
     1,
-    "description=baz&partOfSpeech=noun&word=foo"
+    "description=baz&partOfSpeech=noun&word=foo",
   );
 });

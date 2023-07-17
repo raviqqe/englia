@@ -47,8 +47,8 @@ for (const page of [
   it(`parses a page of ${page}`, async () => {
     expect(
       parseDefinition(
-        await readFile(`test/wiktionary/definition/${page}.html`, "utf-8")
-      )
+        await readFile(`test/wiktionary/definition/${page}.html`, "utf-8"),
+      ),
     ).toMatchSnapshot();
   });
 }
@@ -284,8 +284,8 @@ describe(wordAttributes.name, () => {
   it("parses attributes", () => {
     expect(
       wordAttributes()(
-        createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)")
-      )
+        createInput("(<i>foo</i><b>bar</b>,<i>baz</i><b>blah</b>)"),
+      ),
     ).toEqual([
       { name: "foo", values: [{ attributes: [], value: "bar" }] },
       { name: "baz", values: [{ attributes: [], value: "blah" }] },
@@ -311,8 +311,8 @@ describe(wordAttribute.name, () => {
   it("parses an attribute with an annotation", () => {
     expect(
       wordAttribute()(
-        createInput("<i>name</i> <span>(</span>bar<span>)</span> <b>foo</b>")
-      )
+        createInput("<i>name</i> <span>(</span>bar<span>)</span> <b>foo</b>"),
+      ),
     ).toEqual({
       name: "name",
       values: [{ attributes: [{ name: "bar", values: [] }], value: "foo" }],
@@ -321,7 +321,7 @@ describe(wordAttribute.name, () => {
 
   it("fails to parse an attribute with an incomplete annotation", () => {
     expect(
-      wordAttribute()(createInput("<i>name</i> <b>bar</b><span>)</span> foo"))
+      wordAttribute()(createInput("<i>name</i> <b>bar</b><span>)</span> foo")),
     ).toEqual({
       name: "name",
       values: [{ attributes: [], value: "bar" }],
@@ -332,15 +332,15 @@ describe(wordAttribute.name, () => {
 describe(wordAttributeAttributes.name, () => {
   it("parses an attribute", () => {
     expect(
-      wordAttributeAttributes()(createInput("<span>(</span>foo<span>)</span>"))
+      wordAttributeAttributes()(createInput("<span>(</span>foo<span>)</span>")),
     ).toEqual([{ name: "foo", values: [] }]);
   });
 
   it("parses attributes", () => {
     expect(
       wordAttributeAttributes()(
-        createInput("<span>(</span>foo, bar<span>)</span>")
-      )
+        createInput("<span>(</span>foo, bar<span>)</span>"),
+      ),
     ).toEqual([
       { name: "foo", values: [] },
       { name: "bar", values: [] },
@@ -362,8 +362,8 @@ describe(quotation.name, () => {
               <dd>bar</dd>
             </dl>
           </li>
-        `)
-      )
+        `),
+      ),
     ).toEqual({ material: "foo", quotation: "bar" });
   });
 });
@@ -371,19 +371,19 @@ describe(quotation.name, () => {
 describe(parentheses.name, () => {
   it("parses empty parentheses", () => {
     expect(
-      parentheses()(createInput("<span>(</span><span>)</span>"))
+      parentheses()(createInput("<span>(</span><span>)</span>")),
     ).toHaveLength(2);
   });
 
   it("parses parentheses with a word", () => {
     expect(
-      parentheses()(createInput("<span>(</span>foo<span>)</span>"))
+      parentheses()(createInput("<span>(</span>foo<span>)</span>")),
     ).toHaveLength(3);
   });
 
   it("parses parentheses with words", () => {
     expect(
-      parentheses()(createInput("<span>(</span>foo<br/>bar<span>)</span>"))
+      parentheses()(createInput("<span>(</span>foo<br/>bar<span>)</span>")),
     ).toHaveLength(5);
   });
 });

@@ -25,7 +25,7 @@ it("coverts a definition to a simple one", () => {
           word: "foo",
         },
       ],
-    })
+    }),
   ).toEqual({
     description: "it is that.",
     partOfSpeech: "noun",
@@ -64,7 +64,7 @@ it("coverts a definition with an empty definition with sub-definitions", () => {
           word: "foo",
         },
       ],
-    })
+    }),
   ).toEqual({
     description: "it is that.",
     partOfSpeech: "noun",
@@ -95,7 +95,7 @@ it("coverts a definition with a formatted description", () => {
           word: "foo",
         },
       ],
-    })
+    }),
   ).toEqual({
     description: "foo.",
     partOfSpeech: "noun",
@@ -133,7 +133,7 @@ it("tries a common definition first", () => {
           word: "foo",
         },
       ],
-    })
+    }),
   ).toEqual({
     description: "it is that.",
     partOfSpeech: "noun",
@@ -164,7 +164,7 @@ it("converts a uncommon definition", () => {
           word: "foo",
         },
       ],
-    })
+    }),
   ).toEqual({
     description: "it is that.",
     partOfSpeech: "noun",

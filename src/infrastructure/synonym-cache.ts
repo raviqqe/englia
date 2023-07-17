@@ -11,14 +11,14 @@ export class SynonymCache implements DeletableCache {
 
   public async *getOrSet(
     word: string,
-    getValue: () => AsyncIterable<Synonym>
+    getValue: () => AsyncIterable<Synonym>,
   ): AsyncIterable<Synonym> {
     yield* deserializeSynonyms(
       await this.cache.getOrSet(
         word,
         // eslint-disable-next-line @typescript-eslint/require-await
-        async () => serializeSynonyms(getValue())
-      )
+        async () => serializeSynonyms(getValue()),
+      ),
     );
   }
 

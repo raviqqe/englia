@@ -28,7 +28,7 @@ describe(removeAnnotations.name, () => {
   for (const punctuation of [",", "."]) {
     it(`removes double ${punctuation}`, () => {
       expect(removeAnnotations(punctuation + " " + punctuation)).toBe(
-        punctuation
+        punctuation,
       );
     });
   }
@@ -42,7 +42,7 @@ describe(removeAnnotations.name, () => {
     "foo [bar] baz",
   ]) {
     it(`does not remove any annotation from ${JSON.stringify(
-      sentence
+      sentence,
     )}`, () => {
       expect(removeAnnotations(sentence)).toBe(sentence);
     });

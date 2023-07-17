@@ -17,6 +17,6 @@ export const Loading = forwardRef(
       </span>
       <LoadingText />
     </Message>
-  )
+  ),
 );
 Loading.displayName = "Loading";

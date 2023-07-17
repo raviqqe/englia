@@ -7,7 +7,7 @@ export class AccountDeleter {
   constructor(
     private readonly authenticationController: AuthenticationController,
     private readonly localSearchHistoryRepository: SearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: SearchHistoryRepository
+    private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
   ) {}
 
   public async delete(): Promise<void> {

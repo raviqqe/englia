@@ -21,8 +21,8 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
           { time: new Date(), word },
           ...(await this.getWords()).filter((saved) => saved.word !== word),
         ],
-        this.limit
-      )
+        this.limit,
+      ),
     );
   }
 

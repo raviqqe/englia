@@ -12,12 +12,12 @@ it("lists valid synonyms", async () => {
     toStream(
       (async function* () {
         yield new TextEncoder().encode(JSON.stringify(synonym));
-      })()
-    )
+      })(),
+    ),
   );
   const service = new CachedThesaurusService(
     thesaurusService,
-    new SynonymCache(streamCache)
+    new SynonymCache(streamCache),
   );
 
   expect(await toArray(service.list("foo"))).toEqual([synonym]);
@@ -32,12 +32,12 @@ it("deletes cache if synonyms are invalid", async () => {
     toStream(
       (async function* () {
         yield new TextEncoder().encode(JSON.stringify(synonym));
-      })()
-    )
+      })(),
+    ),
   );
   const service = new CachedThesaurusService(
     thesaurusService,
-    new SynonymCache(streamCache)
+    new SynonymCache(streamCache),
   );
 
   expect(await toArray(service.list("foo"))).toEqual([synonym]);

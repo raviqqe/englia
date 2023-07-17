@@ -42,7 +42,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
-    []
+    [],
   );
   const { value, done, next, loading } = useFlatAsyncIterable(iterable);
 
@@ -65,8 +65,8 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
           [...times.map((time) => time.name), restTimeName],
           groupSavedWords(
             words,
-            times.map((time) => time.time)
-          )
+            times.map((time) => time.time),
+          ),
         ).map(([name, words]) =>
           name && words?.length ? (
             <WordGroup key={name} title={name}>
@@ -75,10 +75,10 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
                   renderWord(word)
                 ) : (
                   <WordPillLink key={word} word={word} />
-                )
+                ),
               )}
             </WordGroup>
-          ) : null
+          ) : null,
         )}
         {!done && <Loading ref={ref} />}
       </div>

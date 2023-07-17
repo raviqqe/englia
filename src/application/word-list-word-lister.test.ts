@@ -8,7 +8,7 @@ import {
 
 const lister = new WordListWordLister(
   authenticationController,
-  wordListRepository
+  wordListRepository,
 );
 
 it("lists words", async () => {
@@ -19,6 +19,6 @@ it("lists words", async () => {
 
 it("throws an error if a user is not signed in", async () => {
   await expect(toArray(lister.list(""))).rejects.toThrowError(
-    "User is not signed in"
+    "User is not signed in",
   );
 });

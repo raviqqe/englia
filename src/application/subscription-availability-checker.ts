@@ -6,7 +6,7 @@ export class SubscriptionAvailabilityChecker {
   constructor(
     private readonly authenticationController: AuthenticationController,
     private readonly currentUserRepository: CurrentUserRepository,
-    private readonly purchaseController: PurchaseController
+    private readonly purchaseController: PurchaseController,
   ) {}
 
   public async check(): Promise<boolean> {

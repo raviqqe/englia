@@ -6,7 +6,7 @@ import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 
 const appleHtml = await readFile(
   "test/wiktionary/definition/apple.html",
-  "utf-8"
+  "utf-8",
 );
 const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
 const searcher = new WiktionaryDictionaryService(fetcher);
@@ -14,13 +14,13 @@ const cases = ["apple", "Apple"];
 
 for (const [searchWord, pageWord] of [
   ...cases.flatMap((one) =>
-    cases.map((other): [string, string] => [one, other])
+    cases.map((other): [string, string] => [one, other]),
   ),
   ["APPLE", "APPLE"] as const,
 ]) {
   it(`searches "${pageWord}" as "${searchWord}"`, async () => {
     vi.spyOn(fetcher, "fetch").mockImplementation(async (word: string) =>
-      word === pageWord ? appleHtml : null
+      word === pageWord ? appleHtml : null,
     );
 
     expect(await searcher.search(searchWord)).toBeTruthy();

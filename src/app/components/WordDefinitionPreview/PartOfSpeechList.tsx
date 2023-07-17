@@ -17,7 +17,7 @@ export const PartOfSpeechList = ({ partsOfSpeech }: Props): JSX.Element => (
         <span className={styles.separator} key={index}>
           {" / "}
         </span>
-      )
+      ),
     )}
   </>
 );

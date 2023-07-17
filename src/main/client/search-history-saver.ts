@@ -6,5 +6,5 @@ import { SearchHistorySaver } from "@/application/search-history-saver.js";
 export const searchHistorySaver = new SearchHistorySaver(
   authenticationController,
   localSearchHistoryRepository,
-  remoteSearchHistoryRepository
+  remoteSearchHistoryRepository,
 );

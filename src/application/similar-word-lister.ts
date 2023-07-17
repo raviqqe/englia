@@ -10,7 +10,7 @@ export class SimilarWordLister {
   constructor(
     private readonly suggestionService: WordSuggestionService,
     private readonly cache: Cache<string[]>,
-    private readonly limit: number
+    private readonly limit: number,
   ) {}
 
   public async list(word: string): Promise<string[]> {
@@ -26,7 +26,7 @@ export class SimilarWordLister {
         .filter((other) => word.toLowerCase() !== other.toLowerCase())
         .map((other) => ({ distance: distance(word, other), word: other }))
         .filter(({ distance }) => distance < maxDistance),
-      "distance"
+      "distance",
     )
       .slice(0, this.limit)
       .map(({ word }) => word);

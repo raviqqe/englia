@@ -17,15 +17,15 @@ export class FrequentWordLister {
     for (const index of range(step, count, step)) {
       for (const word of parseFrequencyList(
         await this.client.get(
-          url + `/${index + 1}-${Math.min(index + step, count)}`
-        )
+          url + `/${index + 1}-${Math.min(index + step, count)}`,
+        ),
       )) {
         words.add(word);
       }
     }
 
     return [...words]
-      .filter((word) => isLowerCase(word) && !/-$/.test(word))
+      .filter((word) => isLowerCase(word) && !word.endsWith("-"))
       .sort();
   }
 }

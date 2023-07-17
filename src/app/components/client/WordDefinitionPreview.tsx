@@ -7,11 +7,11 @@ import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
-  clientApiClient.listPartsOfSpeech(word)
+  clientApiClient.listPartsOfSpeech(word),
 );
 
 const findDefinition = cache((word: string) =>
-  clientApiClient.findSimpleWordDefinition(word)
+  clientApiClient.findSimpleWordDefinition(word),
 );
 
 const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (

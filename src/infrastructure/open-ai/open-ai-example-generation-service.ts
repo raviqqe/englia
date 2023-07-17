@@ -10,17 +10,17 @@ export class OpenAiExampleGenerationService
 {
   constructor(
     private readonly chatCompleter: OpenAiChatCompleter,
-    private readonly temperature?: number
+    private readonly temperature?: number,
   ) {}
 
   public generate(
     word: string,
     variants: string[],
-    options: ExampleOptions
+    options: ExampleOptions,
   ): AsyncIterable<string> {
     return this.chatCompleter.complete(
       buildExamplePrompt(word, variants, { limit, ...options }),
-      this.temperature
+      this.temperature,
     );
   }
 }

@@ -23,11 +23,11 @@ export class ClientApiClient {
   constructor(private readonly auth: Auth) {}
 
   public async findSimpleWordDefinition(
-    word: string
+    word: string,
   ): Promise<SimpleWordDefinition> {
     return query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple/v2",
-      word
+      word,
     );
   }
 
@@ -45,7 +45,7 @@ export class ClientApiClient {
 
   public async listDescriptions(
     word: string,
-    options: { partOfSpeech?: string } = {}
+    options: { partOfSpeech?: string } = {},
   ): Promise<string[]> {
     return query<typeof descriptionApi.GET>("/api/descriptions", {
       ...options,
@@ -63,7 +63,7 @@ export class ClientApiClient {
 
   public async *listExamples(
     word: string,
-    options: ExampleOptions
+    options: ExampleOptions,
   ): AsyncIterable<string> {
     yield* queryStream<typeof exampleApi.GET>("/api/examples", {
       word,
@@ -75,7 +75,7 @@ export class ClientApiClient {
     return (
       await this.client.query<typeof purchaseTokenApi.GET>(
         "/api/payments/purchase-tokens",
-        token
+        token,
       )
     ).used;
   }
@@ -83,21 +83,21 @@ export class ClientApiClient {
   public async verifySubscription(token: string): Promise<boolean> {
     return this.client.mutate<typeof subscriptionVerificationApi.POST>(
       "/api/payments/subscriptions/verifications",
-      token
+      token,
     );
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
     return this.client.mutate<typeof subscriptionAcknowledgmentApi.POST>(
       "/api/payments/subscriptions/acknowledgments",
-      token
+      token,
     );
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
     return this.client.mutate<typeof subscriptionUpdateApi.POST>(
       "/api/payments/subscriptions/updates",
-      undefined
+      undefined,
     );
   }
 

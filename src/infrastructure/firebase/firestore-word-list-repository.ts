@@ -44,7 +44,7 @@ export class FirestoreWordListRepository implements WordListRepository {
     app: FirebaseApp,
     private readonly auth: Auth,
     private readonly listBatchSize: number,
-    private readonly wordBatchSize: number
+    private readonly wordBatchSize: number,
   ) {
     this.firestore = getFirestore(app);
   }
@@ -57,13 +57,13 @@ export class FirestoreWordListRepository implements WordListRepository {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
-      limit(this.listBatchSize)
+      limit(this.listBatchSize),
     );
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
       yield compact(
-        result.docs.map((snapshot) => this.convertSnapshot(snapshot))
+        result.docs.map((snapshot) => this.convertSnapshot(snapshot)),
       );
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
@@ -87,7 +87,7 @@ export class FirestoreWordListRepository implements WordListRepository {
 
   public async update(
     id: string,
-    update: Partial<WordListUpdate>
+    update: Partial<WordListUpdate>,
   ): Promise<void> {
     await updateDoc(doc(this.collection(), id), update);
   }
@@ -100,7 +100,7 @@ export class FirestoreWordListRepository implements WordListRepository {
     const listQuery = query(
       this.wordCollection(id),
       orderBy("word"),
-      limit(this.wordBatchSize)
+      limit(this.wordBatchSize),
     );
     let result = await getDocs(listQuery);
 
@@ -136,7 +136,7 @@ export class FirestoreWordListRepository implements WordListRepository {
   }
 
   private convertSnapshot(
-    snapshot: DocumentSnapshot<WordListDocument>
+    snapshot: DocumentSnapshot<WordListDocument>,
   ): WordList | null {
     const data = snapshot.data();
 
@@ -152,7 +152,7 @@ export class FirestoreWordListRepository implements WordListRepository {
   private wordCollection(id: string): CollectionReference<WordListWord> {
     return collection(
       this.collection(),
-      `${id}/words`
+      `${id}/words`,
     ) as CollectionReference<WordListWord>;
   }
 
@@ -165,7 +165,7 @@ export class FirestoreWordListRepository implements WordListRepository {
 
     return collection(
       this.firestore,
-      `users/${user.uid}/lists`
+      `users/${user.uid}/lists`,
     ) as CollectionReference<WordListDocument>;
   }
 }

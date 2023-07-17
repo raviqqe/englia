@@ -13,7 +13,7 @@ const lister = new SynonymLister(
   thesaurusService,
   new WordExistenceChecker(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
-  wordEventRepository
+  wordEventRepository,
 );
 
 beforeEach(() => {

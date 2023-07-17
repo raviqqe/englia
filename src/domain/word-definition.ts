@@ -12,8 +12,8 @@ export interface WordDefinition {
 export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   !attributes.some(({ name }) =>
     configuration.wiktionary.attributes.uncommon.some((pattern) =>
-      name.includes(pattern)
-    )
+      name.includes(pattern),
+    ),
   );
 
 export const getCanonicalForm = (definition: WordDefinition): string => {
@@ -30,13 +30,13 @@ export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
   uniq(
     (filterCommonDefinitions(definition)?.etymologies ?? []).flatMap(
       ({ partsOfSpeech }) =>
-        partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech)
-    )
+        partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech),
+    ),
   );
 
 export const getDescriptions = (
   definition: WordDefinition,
-  partOfSpeech?: string
+  partOfSpeech?: string,
 ): string[] =>
   uniq(
     (filterCommonDefinitions(definition)?.etymologies ?? [])
@@ -44,13 +44,13 @@ export const getDescriptions = (
         partsOfSpeech
           .filter(
             (definition) =>
-              !partOfSpeech || definition.partOfSpeech === partOfSpeech
+              !partOfSpeech || definition.partOfSpeech === partOfSpeech,
           )
           .flatMap(({ definitions }) =>
-            definitions.flatMap(getPartOfSpeechDescriptions)
-          )
+            definitions.flatMap(getPartOfSpeechDescriptions),
+          ),
       )
-      .map(formatDescription)
+      .map(formatDescription),
   );
 
 const getPartOfSpeechDescriptions = ({
@@ -67,7 +67,7 @@ const getPartOfSpeechDescriptions = ({
 
 export const getAttributedDescription = (
   attributes: Attribute[],
-  description: string
+  description: string,
 ): string => {
   const attributesString = stringifyAttributes(attributes);
 
@@ -93,7 +93,7 @@ export const filterCommonDefinitions = ({
 };
 
 const filterPartOfSpeechDefinition = (
-  definitions: PartOfSpeechDefinition[]
+  definitions: PartOfSpeechDefinition[],
 ): PartOfSpeechDefinition[] =>
   definitions
     .filter(({ attributes }) => isDefinitionCommon(attributes))

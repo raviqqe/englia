@@ -11,7 +11,7 @@ interface Props {
 export const SearchHistory = ({ id }: Props): JSX.Element => {
   const renderWord = useCallback(
     (word: string) => <WordPill listId={id} word={word} />,
-    [id]
+    [id],
   );
 
   return <GenericSearchHistory renderWord={renderWord} />;

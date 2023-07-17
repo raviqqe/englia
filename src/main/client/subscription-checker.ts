@@ -4,5 +4,5 @@ import { SubscriptionChecker } from "@/application/subscription-checker.js";
 
 export const subscriptionChecker = new SubscriptionChecker(
   authenticationController,
-  currentUserRepository
+  currentUserRepository,
 );

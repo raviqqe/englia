@@ -7,7 +7,7 @@ export class SearchHistorySaver {
   constructor(
     private readonly authenticationController: AuthenticationController,
     private readonly localSearchHistoryRepository: SearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: SearchHistoryRepository
+    private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
   ) {}
 
   public async save(word: string): Promise<void> {

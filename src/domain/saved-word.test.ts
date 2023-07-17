@@ -58,7 +58,7 @@ it("groups words with times", () => {
   expect(
     groupSavedWords(
       words,
-      words.map((word) => word.time)
-    )
+      words.map((word) => word.time),
+    ),
   ).toEqual([[words[0]], [words[1]], []]);
 });

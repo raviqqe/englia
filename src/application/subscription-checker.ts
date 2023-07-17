@@ -4,7 +4,7 @@ import { type AuthenticationController } from "@/infrastructure.js";
 export class SubscriptionChecker {
   constructor(
     private readonly authenticationController: AuthenticationController,
-    private readonly currentUserRepository: CurrentUserRepository
+    private readonly currentUserRepository: CurrentUserRepository,
   ) {}
 
   public async check(): Promise<boolean> {
