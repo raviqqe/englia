@@ -1,8 +1,10 @@
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
+import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
+import { ExampleLister } from "@/application/example-lister.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
@@ -12,26 +14,24 @@ import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
+import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
+import { ExampleCache } from "@/infrastructure/example-cache.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+} from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
+import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
   type DictionaryService,
   type WordSuggestionService,
-  ExampleGenerationService,
+  type ExampleGenerationService,
 } from "@/infrastructure.js";
-import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
-import {
-  OpenAiChatCompleter,
-  OpenAiExampleGenerationService,
-} from "@/infrastructure/open-ai.js";
-import { ExampleCache } from "@/infrastructure/example-cache.js";
-import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
-import { ExampleLister } from "@/application/example-lister.js";
-import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 
 // Infrastructure
 
