@@ -8,6 +8,7 @@ import { ExampleLister } from "@/application/example-lister.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
+import { SynonymLister } from "@/application/synonym-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
@@ -15,6 +16,7 @@ import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
@@ -25,6 +27,7 @@ import {
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
+import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
@@ -32,11 +35,8 @@ import {
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
-  ThesaurusService,
+  type ThesaurusService,
 } from "@/infrastructure.js";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
-import { SynonymCache } from "@/infrastructure/synonym-cache.js";
-import { SynonymLister } from "@/application/synonym-lister.js";
 
 // Infrastructure
 
