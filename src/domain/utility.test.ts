@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { formatJson } from "./server.js";
+import { formatJson } from "./utility.js";
 
 it("formats JSON objects deterministically", () => {
   expect(formatJson(null)).toBe(null);
