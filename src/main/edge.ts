@@ -1,6 +1,6 @@
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
-import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
+import { OpenAI } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
@@ -54,9 +54,7 @@ const wordSuggestionService: WordSuggestionService =
 export const rpcServer = new Server({ middlewares: [etag()] });
 
 const openAiChatCompleter = new OpenAiChatCompleter(
-  new OpenAIApi(
-    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
-  ),
+  new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
   configuration.ai.temperature,
 );
 
