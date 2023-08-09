@@ -21,7 +21,17 @@ import {
   type TextHttpClient,
   type DictionaryService,
   type WordSuggestionService,
+  ExampleGenerationService,
 } from "@/infrastructure.js";
+import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+} from "@/infrastructure/open-ai.js";
+import { ExampleCache } from "@/infrastructure/example-cache.js";
+import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
+import { ExampleLister } from "@/application/example-lister.js";
+import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 
 // Infrastructure
 
@@ -37,6 +47,22 @@ const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
 
 export const rpcServer = new Server({ middlewares: [etag()] });
+
+const openAiChatCompleter = new OpenAiChatCompleter(
+  new OpenAIApi(
+    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
+  ),
+  configuration.ai.temperature,
+);
+
+const exampleGenerationService: ExampleGenerationService =
+  new CachedExampleGenerationService(
+    new OpenAiExampleGenerationService(
+      openAiChatCompleter,
+      configuration.ai.example.temperature,
+    ),
+    new ExampleCache(new VercelBlobStreamCache("examples")),
+  );
 
 // Application
 
@@ -68,3 +94,9 @@ export const similarWordLister = new SimilarWordLister(
 export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);
 
 export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);
+
+export const exampleLister = new ExampleLister(
+  exampleGenerationService,
+  wordVariantLister,
+  canonicalFormFinder,
+);

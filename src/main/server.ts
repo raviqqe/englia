@@ -3,9 +3,7 @@ import {
   canonicalFormFinder,
   textHttpClient,
   wordExistenceChecker,
-  wordVariantLister,
 } from "./edge.js";
-import { ExampleLister } from "@/application/example-lister.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { SynonymLister } from "@/application/synonym-lister.js";
@@ -13,10 +11,7 @@ import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
-import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
-import { ExampleCache } from "@/infrastructure/example-cache.js";
-import { type ExampleGenerationService } from "@/infrastructure/example-generation-service.js";
 import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
@@ -31,7 +26,6 @@ import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
 import {
   OpenAiChatCompleter,
-  OpenAiExampleGenerationService,
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
@@ -115,15 +109,6 @@ const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new SynonymCache(new VercelBlobStreamCache("synonyms")),
 );
 
-const exampleGenerationService: ExampleGenerationService =
-  new CachedExampleGenerationService(
-    new OpenAiExampleGenerationService(
-      openAiChatCompleter,
-      configuration.ai.example.temperature,
-    ),
-    new ExampleCache(new VercelBlobStreamCache("examples")),
-  );
-
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
   new CachedDictionaryService(
     new WiktionaryDictionaryService(
@@ -169,11 +154,4 @@ export const synonymLister = new SynonymLister(
   wordExistenceChecker,
   canonicalFormFinder,
   new FirestoreWordEventRepository(firebaseApp, "synonymEvents"),
-);
-
-export const exampleLister = new ExampleLister(
-  exampleGenerationService,
-  wordVariantLister,
-  canonicalFormFinder,
-  new FirestoreWordEventRepository(firebaseApp, "exampleEvents"),
 );
