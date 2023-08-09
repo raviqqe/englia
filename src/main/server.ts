@@ -51,6 +51,7 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -112,7 +113,7 @@ const openAiChatCompleter = new OpenAiChatCompleter(
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
-  new SynonymCache(new FirebaseStorageStreamCache(firebaseApp, "synonyms")),
+  new SynonymCache(new VercelBlobStreamCache("synonyms")),
 );
 
 const exampleGenerationService: ExampleGenerationService =
@@ -121,7 +122,7 @@ const exampleGenerationService: ExampleGenerationService =
       openAiChatCompleter,
       configuration.ai.example.temperature,
     ),
-    new ExampleCache(new FirebaseStorageStreamCache(firebaseApp, "examples")),
+    new ExampleCache(new VercelBlobStreamCache("examples")),
   );
 
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
