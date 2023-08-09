@@ -1,4 +1,4 @@
-import { del, head, put } from "@vercel/blob";
+import { del, head, list, put } from "@vercel/blob";
 import ky from "ky";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type ByteStream, StreamCache } from "./stream-cache.js";
@@ -12,8 +12,13 @@ export class VercelBlobStreamCache
   }
 
   public async get(key: string): Promise<ByteStream | null> {
-    const metadata = await head(this.getPath(key));
+    const url = await this.fetch(key);
 
+    if (!url) {
+      return null;
+    }
+
+    const metadata = await head(url);
     return metadata && (await ky.get(metadata.url)).body;
   }
 
@@ -24,7 +29,17 @@ export class VercelBlobStreamCache
   }
 
   public async delete(key: string): Promise<void> {
-    await del(this.getPath(key));
+    const url = await this.fetch(key);
+
+    if (!url) {
+      return;
+    }
+
+    await del(url);
+  }
+
+  private async fetch(key: string): Promise<string | null> {
+    return (await list({ prefix: this.getPath(key) })).blobs[0]?.url ?? null;
   }
 
   private getPath(key: string): string {
