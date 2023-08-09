@@ -1,8 +1,12 @@
 import { ByteStream, StreamCache } from "./stream-cache.js";
-import { head, put } from "@vercel/blob";
+import { del, head, put } from "@vercel/blob";
 import ky from "ky";
+import { DeletableCache } from "./deletable-cache.js";
 
-export class VercelBlobStreamCache extends StreamCache {
+export class VercelBlobStreamCache
+  extends StreamCache
+  implements DeletableCache
+{
   public async get(key: string): Promise<ByteStream | null> {
     const metadata = await head(this.getPath(key));
 
@@ -13,6 +17,10 @@ export class VercelBlobStreamCache extends StreamCache {
     // TODO Make the access private when it is supported.
     // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
     void put(this.getPath(key), value, { access: "public" });
+  }
+
+  public async delete(key: string): Promise<void> {
+    void del(this.getPath(key));
   }
 
   private getPath(key: string): string {
