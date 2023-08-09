@@ -1,5 +1,5 @@
-import { join } from "path";
-import { Readable, Writable } from "stream";
+import { join } from "node:path";
+import { Readable, Writable } from "node:stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
 import { type DeletableCache } from "../deletable-cache.js";
