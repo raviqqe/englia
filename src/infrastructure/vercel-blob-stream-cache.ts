@@ -3,7 +3,7 @@ import { head, put } from "@vercel/blob";
 import ky from "ky";
 
 export class VercelBlobStreamCache extends StreamCache {
-  constructor(private readonly namespace: string) {
+  constructor() {
     super();
   }
 
@@ -20,6 +20,6 @@ export class VercelBlobStreamCache extends StreamCache {
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${key}`;
+    return encodeURIComponent(key);
   }
 }
