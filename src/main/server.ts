@@ -64,7 +64,7 @@ export const userRepository: UserRepository = new FirestoreUserRepository(
   firebaseApp,
 );
 
-export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
+export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   errorReporter,
   configuration.googlePlay.packageName,
   configuration.googlePlay.subscriptionId,

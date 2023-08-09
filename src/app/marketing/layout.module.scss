@@ -1,6 +1,10 @@
 @use "sass:color";
 @import "@/app/system.module";
 
+// TODO Enable this when stylelint's bug is fixed.
+// https://github.com/stylelint-scss/stylelint-scss/pull/843
+/* stylelint-disable scss/function-no-unknown */
+
 .container {
   @include dark-theme;
 

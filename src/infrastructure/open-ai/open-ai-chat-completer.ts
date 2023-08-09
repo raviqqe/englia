@@ -25,9 +25,11 @@ export class OpenAiChatCompleter {
     });
 
     for await (const chunk of response) {
-      for (const choice of chunk.choices) {
-        if (choice.delta.content) {
-          yield choice.delta.content;
+      for (const {
+        delta: { content },
+      } of chunk.choices) {
+        if (content) {
+          yield content;
         }
       }
     }
