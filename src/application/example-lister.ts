@@ -15,7 +15,7 @@ export class ExampleLister {
     private readonly service: ExampleGenerationService,
     private readonly wordVariantLister: WordVariantLister,
     private readonly canonicalFormFinder: CanonicalFormFinder,
-    private readonly eventRepository: WordEventRepository,
+    private readonly eventRepository?: WordEventRepository,
   ) {}
 
   public async *list(
@@ -29,7 +29,7 @@ export class ExampleLister {
       return;
     }
 
-    await this.eventRepository.create(canonicalForm);
+    await this.eventRepository?.create(canonicalForm);
 
     yield* this.service.generate(word, variants, options);
   }
