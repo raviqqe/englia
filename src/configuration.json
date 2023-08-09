@@ -71,11 +71,6 @@
       "measurementId": "G-R09FGQNEEK"
     }
   },
-  "vercel": {
-    "blob": {
-      "baseUrl": "https://ucy42xrfqlrfuefg.public.blob.vercel-storage.com"
-    }
-  },
   "googlePlay": {
     "projectId": "pc-api-6212867447094961227-547",
     "packageName": "org.code2d.dictionary",
