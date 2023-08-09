@@ -13,12 +13,12 @@ export class OpenAiExampleGenerationService
     private readonly temperature?: number,
   ) {}
 
-  public generate(
+  public async *generate(
     word: string,
     variants: string[],
     options: ExampleOptions,
   ): AsyncIterable<string> {
-    return this.chatCompleter.complete(
+    yield* this.chatCompleter.complete(
       buildExamplePrompt(word, variants, { limit, ...options }),
       this.temperature,
     );
