@@ -20,7 +20,6 @@ import { type ExampleGenerationService } from "@/infrastructure/example-generati
 import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
-import { FirebaseStorageStreamCache } from "@/infrastructure/firebase/firebase-storage-stream-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
@@ -39,6 +38,7 @@ import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
+import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
@@ -51,7 +51,6 @@ import {
   type ErrorReporter,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

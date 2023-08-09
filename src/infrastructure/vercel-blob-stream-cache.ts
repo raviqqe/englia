@@ -1,7 +1,7 @@
-import { ByteStream, StreamCache } from "./stream-cache.js";
 import { del, head, put } from "@vercel/blob";
 import ky from "ky";
-import { DeletableCache } from "./deletable-cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
+import { type ByteStream, StreamCache } from "./stream-cache.js";
 
 export class VercelBlobStreamCache
   extends StreamCache
@@ -24,7 +24,7 @@ export class VercelBlobStreamCache
   }
 
   public async delete(key: string): Promise<void> {
-    void del(this.getPath(key));
+    await del(this.getPath(key));
   }
 
   private getPath(key: string): string {
