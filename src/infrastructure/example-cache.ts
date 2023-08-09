@@ -36,6 +36,8 @@ export class ExampleCache implements DeletableCache {
   }
 
   private createKey(word: string, options: ExampleOptions): string {
-    return new URLSearchParams(canonicalizeJson({ word, ...options })).toString();
+    return new URLSearchParams(
+      canonicalizeJson({ word, ...options }),
+    ).toString();
   }
 }
