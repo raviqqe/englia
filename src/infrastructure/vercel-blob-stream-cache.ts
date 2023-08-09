@@ -7,6 +7,10 @@ export class VercelBlobStreamCache
   extends StreamCache
   implements DeletableCache
 {
+  constructor(private readonly namespace: string) {
+    super();
+  }
+
   public async get(key: string): Promise<ByteStream | null> {
     const metadata = await head(this.getPath(key));
 
@@ -24,6 +28,6 @@ export class VercelBlobStreamCache
   }
 
   private getPath(key: string): string {
-    return encodeURIComponent(key);
+    return `${this.namespace}/${encodeURIComponent(key)}`;
   }
 }
