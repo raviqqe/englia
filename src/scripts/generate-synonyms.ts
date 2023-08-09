@@ -1,4 +1,4 @@
-import { OpenAI } from "openai";
+import { Configuration, OpenAIApi } from "openai";
 import { z } from "zod";
 import configuration from "@/configuration.json";
 import { OpenAiChatCompleter } from "@/infrastructure/open-ai/open-ai-chat-completer.js";
@@ -10,7 +10,7 @@ const [, , word] = z
   .parse(process.argv);
 
 for await (const synonym of new OpenAiThesaurusService(
-  new OpenAiChatCompleter(new OpenAI({ apiKey })),
+  new OpenAiChatCompleter(new OpenAIApi(new Configuration({ apiKey }))),
   configuration.synonym.limit,
 ).list(word)) {
   process.stdout.write(JSON.stringify(synonym) + "\n");

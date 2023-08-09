@@ -1,4 +1,4 @@
-import { OpenAI } from "openai";
+import { Configuration, OpenAIApi } from "openai";
 import { z } from "zod";
 import configuration from "@/configuration.json";
 import {
@@ -13,7 +13,7 @@ const [, , word] = z
 
 for await (const delta of new OpenAiExampleGenerationService(
   new OpenAiChatCompleter(
-    new OpenAI({ apiKey }),
+    new OpenAIApi(new Configuration({ apiKey })),
     configuration.ai.example.temperature,
   ),
 ).generate(word, [], {})) {
