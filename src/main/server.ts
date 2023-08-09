@@ -1,4 +1,4 @@
-import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
+import { OpenAI } from "openai";
 import {
   canonicalFormFinder,
   textHttpClient,
@@ -104,9 +104,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 );
 
 const openAiChatCompleter = new OpenAiChatCompleter(
-  new OpenAIApi(
-    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
-  ),
+  new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
   configuration.ai.temperature,
 );
 
