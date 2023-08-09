@@ -1,73 +1,37 @@
-import { type IncomingMessage } from "http";
-import { toIterable } from "@raviqqe/hidash/stream";
-import { ChatCompletionRequestMessageRoleEnum, type OpenAIApi } from "openai";
-import { z } from "zod";
+import { type OpenAI } from "openai";
 
 const defaultTemperature = 0.05;
 
-const deltaResponseSchema = z.object({
-  choices: z.array(
-    z.object({
-      delta: z.object({ content: z.optional(z.string()) }),
-    }),
-  ),
-});
-
 export class OpenAiChatCompleter {
   constructor(
-    private readonly api: OpenAIApi,
+    private readonly openAi: OpenAI,
     private readonly temperature: number = defaultTemperature,
   ) {}
 
-  public complete(
+  public async *complete(
     prompt: string,
     temperature: number = this.temperature,
   ): AsyncIterable<string> {
-    return toIterable(
-      new ReadableStream({
-        start: async (controller) => {
-          const decoder = new TextDecoder();
-          const response = await this.api.createChatCompletion(
-            {
-              messages: [
-                {
-                  content: prompt,
-                  role: ChatCompletionRequestMessageRoleEnum.User,
-                },
-              ],
-              model: "gpt-4",
-              stream: true,
-              temperature,
-            },
-            { responseType: "stream" },
-          );
-
-          const message = response.data as unknown as IncomingMessage;
-
-          message.on("data", (data: Buffer) => {
-            for (const rawResponse of decoder
-              .decode(data)
-              .split("\n")
-              .map((text) => text.replace(/^data: /, "").trim())
-              .filter(Boolean)) {
-              if (rawResponse === "[DONE]") {
-                controller.close();
-                break;
-              }
-
-              const response = deltaResponseSchema.parse(
-                JSON.parse(rawResponse),
-              );
-
-              for (const choice of response.choices) {
-                if (choice.delta.content) {
-                  controller.enqueue(choice.delta.content);
-                }
-              }
-            }
-          });
+    const response = await this.openAi.chat.completions.create({
+      messages: [
+        {
+          content: prompt,
+          role: "user",
         },
-      }),
-    );
+      ],
+      model: "gpt-4",
+      stream: true,
+      temperature,
+    });
+
+    for await (const chunk of response) {
+      for (const {
+        delta: { content },
+      } of chunk.choices) {
+        if (content) {
+          yield content;
+        }
+      }
+    }
   }
 }

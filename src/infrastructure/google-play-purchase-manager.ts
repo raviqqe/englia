@@ -15,32 +15,18 @@ enum AcknowledgeState {
 export class GooglePlayPurchaseManager {
   private readonly client: androidpublisher_v3.Androidpublisher;
 
-  private constructor(
+  constructor(
+    private readonly errorReporter: ErrorReporter,
     private readonly packageName: string,
     private readonly subscriptionId: string,
-    google: GoogleApis,
-    private readonly errorReporter: ErrorReporter,
-  ) {
-    this.client = google.androidpublisher("v3");
-  }
-
-  public static async build(
-    errorReporter: ErrorReporter,
-    packageName: string,
-    subscriptionId: string,
     keyFile?: string,
-  ): Promise<GooglePlayPurchaseManager> {
-    return new GooglePlayPurchaseManager(
-      packageName,
-      subscriptionId,
-      new GoogleApis({
-        auth: await new Auth.GoogleAuth({
-          keyFile,
-          scopes: ["https://www.googleapis.com/auth/androidpublisher"],
-        }).getClient(),
+  ) {
+    this.client = new GoogleApis({
+      auth: new Auth.GoogleAuth({
+        keyFile,
+        scopes: ["https://www.googleapis.com/auth/androidpublisher"],
       }),
-      errorReporter,
-    );
+    }).androidpublisher("v3");
   }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements
