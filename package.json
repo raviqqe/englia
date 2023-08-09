@@ -45,6 +45,7 @@
     "@raviqqe/react-hooks": "^0.1.0",
     "@sentry/nextjs": "^7.61.1",
     "@vercel/analytics": "^1.0.1",
+    "@vercel/blob": "^0.10.0",
     "@vercel/kv": "^0.2.2",
     "classnames": "^2.3.2",
     "cspell": "^6.31.2",
