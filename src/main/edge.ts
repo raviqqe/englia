@@ -21,6 +21,7 @@ import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
+  OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
@@ -31,7 +32,11 @@ import {
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
+  ThesaurusService,
 } from "@/infrastructure.js";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
+import { SynonymCache } from "@/infrastructure/synonym-cache.js";
+import { SynonymLister } from "@/application/synonym-lister.js";
 
 // Infrastructure
 
@@ -63,6 +68,11 @@ const exampleGenerationService: ExampleGenerationService =
     ),
     new ExampleCache(new VercelBlobStreamCache("examples")),
   );
+
+const thesaurusService: ThesaurusService = new CachedThesaurusService(
+  new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
+  new SynonymCache(new VercelBlobStreamCache("synonyms")),
+);
 
 // Application
 
@@ -98,5 +108,11 @@ export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);
 export const exampleLister = new ExampleLister(
   exampleGenerationService,
   wordVariantLister,
+  canonicalFormFinder,
+);
+
+export const synonymLister = new SynonymLister(
+  thesaurusService,
+  wordExistenceChecker,
   canonicalFormFinder,
 );

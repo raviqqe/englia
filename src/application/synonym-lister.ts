@@ -11,7 +11,7 @@ export class SynonymLister {
     private readonly service: ThesaurusService,
     private readonly existenceChecker: WordExistenceChecker,
     private readonly canonicalFormFinder: CanonicalFormFinder,
-    private readonly eventRepository: WordEventRepository,
+    private readonly eventRepository?: WordEventRepository,
   ) {}
 
   public async *list(word: string): AsyncIterable<Synonym> {
@@ -21,7 +21,7 @@ export class SynonymLister {
       return;
     }
 
-    await this.eventRepository.create(canonicalForm);
+    await this.eventRepository?.create(canonicalForm);
 
     for await (const synonym of this.service.list(word)) {
       if (await this.existenceChecker.check(synonym.word)) {
