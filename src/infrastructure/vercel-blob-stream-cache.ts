@@ -3,10 +3,6 @@ import { head, put } from "@vercel/blob";
 import ky from "ky";
 
 export class VercelBlobStreamCache extends StreamCache {
-  constructor() {
-    super();
-  }
-
   public async get(key: string): Promise<ByteStream | null> {
     const metadata = await head(this.getPath(key));
 
