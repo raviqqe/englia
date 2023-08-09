@@ -7,7 +7,7 @@ import {
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
-import { formatJson } from "@/domain/utility.js";
+import { canonicalizeJson } from "@/domain/utility.js";
 
 export class ExampleCache implements DeletableCache {
   constructor(private readonly cache: StreamCache & DeletableCache) {}
@@ -36,6 +36,6 @@ export class ExampleCache implements DeletableCache {
   }
 
   private createKey(word: string, options: ExampleOptions): string {
-    return new URLSearchParams(formatJson({ word, ...options })).toString();
+    return new URLSearchParams(canonicalizeJson({ word, ...options })).toString();
   }
 }

@@ -6,7 +6,7 @@ import {
   getFirestore,
 } from "firebase-admin/firestore";
 import { Cache } from "../cache.js";
-import { formatJson } from "@/domain/utility.js";
+import { canonicalizeJson } from "@/domain/utility.js";
 
 const versionField = "__cacheVersion";
 
@@ -32,7 +32,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
     const data = document.data();
 
     return data && data[versionField] === this.version
-      ? formatJson(data)
+      ? canonicalizeJson(data)
       : null;
   }
 
