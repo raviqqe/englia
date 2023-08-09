@@ -34,10 +34,10 @@ export class GooglePlayPurchaseManager {
       packageName,
       subscriptionId,
       new GoogleApis({
-        auth: await new Auth.GoogleAuth({
+        auth: new Auth.GoogleAuth({
           keyFile,
           scopes: ["https://www.googleapis.com/auth/androidpublisher"],
-        }).getClient(),
+        }),
       }),
       errorReporter,
     );
