@@ -83,11 +83,6 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   ),
 );
 
-const openAiChatCompleter = new OpenAiChatCompleter(
-  new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
-  configuration.ai.temperature,
-);
-
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
   new CachedDictionaryService(
     new WiktionaryDictionaryService(
