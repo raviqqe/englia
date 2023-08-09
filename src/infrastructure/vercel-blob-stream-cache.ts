@@ -14,6 +14,8 @@ export class VercelBlobStreamCache extends StreamCache {
   }
 
   public set(key: string, value: ByteStream): void {
+    // TODO Make the access private when it is supported.
+    // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
     void put(this.getPath(key), value, { access: "public" });
   }
 
