@@ -59,6 +59,7 @@
     "fuse.js": "^6.6.2",
     "googleapis": "^123.0.0",
     "htmlparser2": "^9.0.0",
+    "json-canonicalize": "^1.0.6",
     "ky": "^0.33.3",
     "localforage": "^1.10.0",
     "lodash-unified": "^1.0.3",

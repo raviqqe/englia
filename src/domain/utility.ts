@@ -1,3 +1,4 @@
-import sortJson from "sort-json";
+import { canonicalize } from "json-canonicalize";
 
-export const canonicalizeJson = <T>(json: T): T => sortJson(json);
+export const canonicalizeJson = <T>(json: T): T =>
+  JSON.parse(canonicalize(json)) as T;
