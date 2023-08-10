@@ -1,6 +1,6 @@
 import { type DeletableCache } from "../deletable-cache.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
-import { VercelBlob } from "./vercel-blob.js";
+import { type VercelBlob } from "./vercel-blob.js";
 
 export class VercelBlobStreamCache
   extends StreamCache

@@ -1,5 +1,5 @@
 import { Cache } from "../cache.js";
-import { VercelBlob } from "./vercel-blob.js";
+import { type VercelBlob } from "./vercel-blob.js";
 
 export class VercelBlobCache<T> extends Cache<T> {
   constructor(private readonly blob: VercelBlob) {

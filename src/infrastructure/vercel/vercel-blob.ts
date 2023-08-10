@@ -1,4 +1,4 @@
-import { PutCommandOptions, del, list, put } from "@vercel/blob";
+import { type PutCommandOptions, del, list, put } from "@vercel/blob";
 import ky from "ky";
 
 export class VercelBlob {
