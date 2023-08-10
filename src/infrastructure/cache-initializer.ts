@@ -30,7 +30,7 @@ export class CacheInitializer {
         return { index, message };
       },
     )) {
-      this.logger.log({ index, total: words.length, message });
+      this.logger.log({ index, message, total: words.length });
     }
   }
 
