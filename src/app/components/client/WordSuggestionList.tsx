@@ -1,6 +1,5 @@
 "use client";
 
-import { ErrorBoundary } from "@sentry/nextjs";
 import { Suspense, cache } from "react";
 import { useAsyncMemo } from "@/app/hooks.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
@@ -24,11 +23,8 @@ interface Props {
 
 export const WordSuggestionList = ({ listId, word }: Props): JSX.Element => (
   <datalist id={listId}>
-    {/* TODO Remove this error boundary when React's Not an Implemented error is fixed. */}
-    <ErrorBoundary>
-      <Suspense>
-        <Words word={word} />
-      </Suspense>
-    </ErrorBoundary>
+    <Suspense>
+      <Words word={word} />
+    </Suspense>
   </datalist>
 );
