@@ -60,6 +60,11 @@
   "subscription": {
     "price": 1
   },
+  "vercel": {
+    "blob": {
+      "baseUrl": "https://ucy42xrfqlrfuefg.public.blob.vercel-storage.com"
+    }
+  },
   "firebase": {
     "proxyAuthDomain": "dictionary-d4b4f.firebaseapp.com",
     "app": {
