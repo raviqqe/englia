@@ -38,10 +38,14 @@ export class VercelBlobCache<T> extends Cache<T> {
   }
 
   private async fetchUrl(key: string): Promise<string | null> {
-    return (await list({ prefix: this.getPath(key) })).blobs[0]?.url ?? null;
+    return (await list({ prefix: this.getPrefix(key) })).blobs[0]?.url ?? null;
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}.txt`;
+    return `${this.getPrefix(key)}/data.txt`;
+  }
+
+  private getPrefix(key: string): string {
+    return `${this.namespace}/${encodeURIComponent(key)}`;
   }
 }
