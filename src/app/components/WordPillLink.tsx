@@ -9,6 +9,7 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "@//app/utility.js";
+import { PrefetchWord } from "./client/PrefetchWord.jsx";
 
 const Link = defaultImport(defaultLink);
 
@@ -37,6 +38,7 @@ export const WordPillLink = memo(
         {word}
         <LinkIcon />
       </Link>
+      <PrefetchWord word={word} />
     </li>
   ),
 );
