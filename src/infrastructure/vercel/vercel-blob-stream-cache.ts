@@ -43,7 +43,7 @@ export class VercelBlobStreamCache
   }
 
   private getPath(key: string): string {
-    return `${this.getPrefix(key)}data.txt`;
+    return `${this.getPrefix(key)}data`;
   }
 
   private getPrefix(key: string): string {
