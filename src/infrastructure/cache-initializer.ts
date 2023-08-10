@@ -15,15 +15,22 @@ export class CacheInitializer {
   public async initialize(offset = 0): Promise<void> {
     const words = await this.frequentWordLister.list();
 
-    for await (const index of asyncPool(
+    for await (const { index, error } of asyncPool(
       this.concurrency,
       [...words.entries()].filter(([index]) => index > offset),
       async ([index, word]) => {
-        await this.client.get(this.createUrl(word));
-        return index;
+        let error = null;
+
+        try {
+          await this.client.get(this.createUrl(word));
+        } catch (error) {
+          error = (error as Error).message;
+        }
+
+        return { index, error };
       },
     )) {
-      this.logger.log({ index, total: words.length });
+      this.logger.log({ index, total: words.length, error });
     }
   }
 
