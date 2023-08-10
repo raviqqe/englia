@@ -28,7 +28,7 @@ import {
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
-import { VercelBlobStreamCache } from "@/infrastructure/vercel-blob-stream-cache.js";
+import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
