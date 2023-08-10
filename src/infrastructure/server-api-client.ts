@@ -5,6 +5,7 @@ import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route
 import type * as partOfSpeechApi from "@/app/api/parts-of-speech/route.js";
 import type * as similarWordApi from "@/app/api/similar-words/route.js";
 import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route.js";
+import type * as wiktionaryPageApi from "@/app/api/wiktionary/pages/route.js";
 import type * as wordsOfTheDayApi from "@/app/api/words-of-the-day/route.js";
 import { type SimpleWordDefinition, type WordDefinition } from "@/domain.js";
 import { baseUrl } from "@/environment.js";
@@ -52,6 +53,13 @@ export class ServerApiClient {
   public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
     return this.client.query<typeof wikipediaPageApi.GET>(
       "/api/wikipedia/pages",
+      word,
+    );
+  }
+
+  public findWiktionaryPage(word: string): Promise<string | null> {
+    return this.client.query<typeof wiktionaryPageApi.GET>(
+      "/api/wiktionary/pages",
       word,
     );
   }
