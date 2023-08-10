@@ -42,10 +42,10 @@ export class VercelBlobCache<T> extends Cache<T> {
   }
 
   private getPath(key: string): string {
-    return `${this.getPrefix(key)}/data.txt`;
+    return `${this.getPrefix(key)}data.txt`;
   }
 
   private getPrefix(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}`;
+    return `${this.namespace}/${encodeURIComponent(key)}/`;
   }
 }
