@@ -75,6 +75,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 
 // Application
 
+// TODO Migrate this to the edge runtime.
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
