@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs";
 import { flow } from "lodash-unified";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
@@ -126,5 +127,19 @@ const nextConfiguration = {
 
 export default flow(
   withMdx(),
-  withBundleAnalyzer({ enabled: !!process.env.ANALYZE })
+  withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
+  (configuration) =>
+    withSentryConfig(
+      configuration,
+      {
+        silent: true,
+        org: "raviqqe",
+        project: "dictionary",
+      },
+      {
+        disableLogger: true,
+        hideSourceMaps: true,
+        widenClientFileUpload: true,
+      },
+    ),
 )(nextConfiguration);
