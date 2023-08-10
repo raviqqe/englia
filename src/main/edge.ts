@@ -74,11 +74,11 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
-          new VercelBlobCache("wiktionary"),
+          new VercelBlobCache(configuration.vercel.blob.baseUrl, "wiktionary"),
         ),
       ),
     ),
-    new VercelBlobCache("definitions"),
+    new VercelBlobCache(configuration.vercel.blob.baseUrl, "definitions"),
   ),
   new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
