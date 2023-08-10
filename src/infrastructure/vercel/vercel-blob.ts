@@ -17,10 +17,7 @@ export class VercelBlob {
   ): Promise<void> {
     // TODO Make the access private when it is supported.
     // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
-    await put(this.getPath(key), value, {
-      access: "public",
-      contentType: "application/json",
-    });
+    await put(this.getPath(key), value, { ...options, access: "public" });
   }
 
   public async delete(key: string): Promise<void> {
