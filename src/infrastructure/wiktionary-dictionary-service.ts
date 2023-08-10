@@ -1,11 +1,11 @@
 import { capitalizeText } from "@raviqqe/hidash/string";
 import { type DictionaryService } from "./dictionary-service.js";
-import { type ServerWiktionaryPageFetcher } from "./server-wiktionary-page-fetcher.js";
+import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 import * as wiktionary from "./wiktionary.js";
 import { normalizeText, type WordDefinition } from "@/domain.js";
 
 export class WiktionaryDictionaryService implements DictionaryService {
-  constructor(private readonly serverWiktionaryPageFetcher: ServerWiktionaryPageFetcher) {}
+  constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
 
   public async search(word: string): Promise<WordDefinition | null> {
     word = normalizeText(word);
@@ -22,7 +22,7 @@ export class WiktionaryDictionaryService implements DictionaryService {
   }
 
   private async searchWord(word: string): Promise<WordDefinition | null> {
-    const page = await this.serverWiktionaryPageFetcher.fetch(word);
+    const page = await this.wiktionaryPageFetcher.fetch(word);
 
     return page ? wiktionary.parseDefinition(page) : null;
   }

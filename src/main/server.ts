@@ -22,7 +22,7 @@ import { type SubscriptionRepository } from "@/infrastructure/subscription-repos
 import { type UserRepository } from "@/infrastructure/user-repository.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { ServerWiktionaryPageFetcher } from "@/infrastructure/server-wiktionary-page-fetcher.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
   CachedJsonHttpClient,
@@ -71,7 +71,7 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   googlePlayDeveloperApiKeyPath,
 );
 
-export const serverWiktionaryPageFetcher = new ServerWiktionaryPageFetcher(
+export const wiktionaryPageFetcher = new WiktionaryPageFetcher(
   new CachedJsonHttpClient(
     jsonHttpClient,
     new FirebaseStorageCache(firebaseApp, "wiktionary"),
@@ -93,7 +93,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
   new CachedDictionaryService(
     new WiktionaryDictionaryService(
-      new ServerWiktionaryPageFetcher(
+      new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
           new FirebaseStorageCache(firebaseApp, "wiktionary"),
