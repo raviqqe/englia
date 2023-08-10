@@ -13,11 +13,7 @@ export class VercelBlobStreamCache
   public async get(key: string): Promise<ByteStream | null> {
     const response = await this.blob.get(key);
 
-    if (!response) {
-      return null;
-    }
-
-    return response.body;
+    return response?.body ?? null;
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
