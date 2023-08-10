@@ -1,0 +1,40 @@
+import { type PutCommandOptions, del, list, put } from "@vercel/blob";
+import ky from "ky";
+
+export class VercelBlob {
+  constructor(private readonly namespace: string) {}
+
+  public async get(key: string): Promise<Response | null> {
+    const url = await this.fetchUrl(key);
+
+    return url ? ky.get(url) : null;
+  }
+
+  public async put(
+    key: string,
+    value: string | ReadableStream,
+    options: Pick<PutCommandOptions, "contentType"> = {},
+  ): Promise<void> {
+    // TODO Make the access private when it is supported.
+    // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
+    await put(this.getPath(key), value, { ...options, access: "public" });
+  }
+
+  public async delete(key: string): Promise<void> {
+    const url = await this.fetchUrl(key);
+
+    if (!url) {
+      return;
+    }
+
+    await del(url);
+  }
+
+  private async fetchUrl(key: string): Promise<string | null> {
+    return (await list({ prefix: this.getPath(key) })).blobs[0]?.url ?? null;
+  }
+
+  private getPath(key: string): string {
+    return `${this.namespace}/${encodeURIComponent(key)}/data`;
+  }
+}

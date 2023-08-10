@@ -1,48 +1,26 @@
-import { del, head, list, put } from "@vercel/blob";
-import ky from "ky";
 import { type DeletableCache } from "../deletable-cache.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
+import { type VercelBlob } from "./vercel-blob.js";
 
 export class VercelBlobStreamCache
   extends StreamCache
   implements DeletableCache
 {
-  constructor(private readonly namespace: string) {
+  constructor(private readonly blob: VercelBlob) {
     super();
   }
 
   public async get(key: string): Promise<ByteStream | null> {
-    const url = await this.fetchUrl(key);
+    const response = await this.blob.get(key);
 
-    if (!url) {
-      return null;
-    }
-
-    const metadata = await head(url);
-    return metadata && (await ky.get(metadata.url)).body;
+    return response?.body ?? null;
   }
 
-  public set(key: string, value: ByteStream): void {
-    // TODO Make the access private when it is supported.
-    // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
-    void put(this.getPath(key), value, { access: "public" });
+  public async set(key: string, value: ByteStream): Promise<void> {
+    await this.blob.put(key, value);
   }
 
   public async delete(key: string): Promise<void> {
-    const url = await this.fetchUrl(key);
-
-    if (!url) {
-      return;
-    }
-
-    await del(url);
-  }
-
-  private async fetchUrl(key: string): Promise<string | null> {
-    return (await list({ prefix: this.getPath(key) })).blobs[0]?.url ?? null;
-  }
-
-  private getPath(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}/data`;
+    await this.blob.delete(key);
   }
 }
