@@ -2,6 +2,7 @@ import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
+import { PrefetchWord } from "./client/PrefetchWord.jsx";
 import { LinkIcon } from "./icons/LinkIcon.jsx";
 import {
   buildDefinitionLinkTitle,
@@ -37,6 +38,7 @@ export const WordPillLink = memo(
         {word}
         <LinkIcon />
       </Link>
+      <PrefetchWord word={word} />
     </li>
   ),
 );
