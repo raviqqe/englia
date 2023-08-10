@@ -83,39 +83,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   ),
 );
 
-const dictionaryService: DictionaryService = new FallbackDictionaryService(
-  new CachedDictionaryService(
-    new WiktionaryDictionaryService(
-      new WiktionaryPageFetcher(
-        new CachedJsonHttpClient(
-          jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary"),
-        ),
-      ),
-    ),
-    new FirestoreCache(
-      firebaseApp,
-      "words",
-      configuration.wordDefinitions.version,
-    ),
-  ),
-  new FreeDictionaryApiDictionaryService(jsonHttpClient),
-  errorReporter,
-  configuration.wiktionary.deletedWords,
-);
-
 // Application
-
-export const wordDefinitionFinder = new WordDefinitionFinder(
-  dictionaryService,
-  new FirestoreWordEventRepository(firebaseApp, "definitionEvents"),
-);
-
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService,
-);
-
-export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),

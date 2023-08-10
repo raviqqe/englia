@@ -37,16 +37,14 @@ import {
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 
 // Infrastructure
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const serverApiClient = new ServerApiClient();
-
-const dictionaryService: DictionaryService = new WebDictionaryService(
-  serverApiClient,
-);
 
 const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
@@ -56,6 +54,27 @@ export const rpcServer = new Server({ middlewares: [etag()] });
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
   configuration.ai.temperature,
+);
+
+const dictionaryService: DictionaryService = new FallbackDictionaryService(
+  new CachedDictionaryService(
+    new WiktionaryDictionaryService(
+      new WiktionaryPageFetcher(
+        new CachedJsonHttpClient(
+          jsonHttpClient,
+          new FirebaseStorageCache(firebaseApp, "wiktionary"),
+        ),
+      ),
+    ),
+    new FirestoreCache(
+      firebaseApp,
+      "words",
+      configuration.wordDefinitions.version,
+    ),
+  ),
+  new FreeDictionaryApiDictionaryService(jsonHttpClient),
+  errorReporter,
+  configuration.wiktionary.deletedWords,
 );
 
 const exampleGenerationService: ExampleGenerationService =
