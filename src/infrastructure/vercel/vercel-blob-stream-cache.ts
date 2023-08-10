@@ -1,7 +1,7 @@
 import { del, head, list, put } from "@vercel/blob";
 import ky from "ky";
-import { type DeletableCache } from "./deletable-cache.js";
-import { type ByteStream, StreamCache } from "./stream-cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
+import { type ByteStream, StreamCache } from "../stream-cache.js";
 
 export class VercelBlobStreamCache
   extends StreamCache

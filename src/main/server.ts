@@ -1,19 +1,12 @@
 import { textHttpClient } from "./edge.js";
-import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
-import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
-import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
 import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
-import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
-import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
@@ -21,14 +14,11 @@ import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
-import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
   CachedJsonHttpClient,
   KyJsonHttpClient,
   type JsonHttpClient,
-  type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
 
@@ -83,40 +73,9 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
   ),
 );
 
-const dictionaryService: DictionaryService = new FallbackDictionaryService(
-  new CachedDictionaryService(
-    new WiktionaryDictionaryService(
-      new WiktionaryPageFetcher(
-        new CachedJsonHttpClient(
-          jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary"),
-        ),
-      ),
-    ),
-    new FirestoreCache(
-      firebaseApp,
-      "words",
-      configuration.wordDefinitions.version,
-    ),
-  ),
-  new FreeDictionaryApiDictionaryService(jsonHttpClient),
-  errorReporter,
-  configuration.wiktionary.deletedWords,
-);
-
 // Application
 
-export const wordDefinitionFinder = new WordDefinitionFinder(
-  dictionaryService,
-  new FirestoreWordEventRepository(firebaseApp, "definitionEvents"),
-);
-
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService,
-);
-
-export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
-
+// TODO Migrate this to the edge runtime.
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
   new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
