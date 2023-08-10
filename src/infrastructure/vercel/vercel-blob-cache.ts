@@ -21,7 +21,7 @@ export class VercelBlobCache<T> extends Cache<T> {
   public async set(key: string, value: T): Promise<void> {
     // TODO Make the access private when it is supported.
     // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
-    void put(this.getPath(key), JSON.stringify(value), {
+    await put(this.getPath(key), JSON.stringify(value), {
       access: "public",
       contentType: "application/json",
     });
