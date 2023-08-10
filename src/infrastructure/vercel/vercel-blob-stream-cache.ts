@@ -12,7 +12,7 @@ export class VercelBlobStreamCache
   }
 
   public async get(key: string): Promise<ByteStream | null> {
-    const url = await this.fetch(key);
+    const url = await this.fetchUrl(key);
 
     if (!url) {
       return null;
@@ -29,7 +29,7 @@ export class VercelBlobStreamCache
   }
 
   public async delete(key: string): Promise<void> {
-    const url = await this.fetch(key);
+    const url = await this.fetchUrl(key);
 
     if (!url) {
       return;
@@ -38,11 +38,11 @@ export class VercelBlobStreamCache
     await del(url);
   }
 
-  private async fetch(key: string): Promise<string | null> {
+  private async fetchUrl(key: string): Promise<string | null> {
     return (await list({ prefix: this.getPath(key) })).blobs[0]?.url ?? null;
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}`;
+    return `${this.namespace}/${encodeURIComponent(key)}.txt`;
   }
 }
