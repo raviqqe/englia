@@ -1,4 +1,4 @@
-import { del, list, put } from "@vercel/blob";
+import { PutCommandOptions, del, list, put } from "@vercel/blob";
 import ky from "ky";
 
 export class VercelBlob {
@@ -10,7 +10,11 @@ export class VercelBlob {
     return url ? ky.get(url) : null;
   }
 
-  public async put(key: string, value: string | ReadableStream): Promise<void> {
+  public async put(
+    key: string,
+    value: string | ReadableStream,
+    options: Pick<PutCommandOptions, "contentType"> = {},
+  ): Promise<void> {
     // TODO Make the access private when it is supported.
     // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
     await put(this.getPath(key), value, {
