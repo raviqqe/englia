@@ -78,7 +78,7 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
         ),
       ),
     ),
-    new VercelBlobCache("words"),
+    new VercelBlobCache("definitions"),
   ),
   new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
