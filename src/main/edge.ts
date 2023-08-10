@@ -15,9 +15,12 @@ import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
+import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
+import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
+import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import {
@@ -26,10 +29,14 @@ import {
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
+import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import {
   type TextHttpClient,
   type DictionaryService,
@@ -38,16 +45,9 @@ import {
   type ThesaurusService,
   CachedJsonHttpClient,
   KyJsonHttpClient,
-  JsonHttpClient,
-  ErrorReporter,
+  type JsonHttpClient,
+  type ErrorReporter,
 } from "@/infrastructure.js";
-import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
-import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
-import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 
 // Infrastructure
 
