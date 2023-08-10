@@ -4,6 +4,7 @@ import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
 import styles from "./WordLink.module.scss";
 import configuration from "@/configuration.json";
+import { PrefetchWord} from "./PrefetchWord.jsx"
 
 const Link = defaultImport(defaultLink);
 
@@ -18,22 +19,26 @@ interface Props {
 }
 
 export const WordLink = memo(
-  ({ highlighted, children }: Props): JSX.Element =>
-    highlighted ? (
-      <i>
-        <b>{children}</b>
-      </i>
-    ) : ignoredWords.has(children.toLowerCase()) ? (
-      // eslint-disable-next-line react/jsx-no-useless-fragment
-      <>{children}</>
-    ) : (
-      <Link
-        className={styles.link}
-        href={buildDefinitionUrl(children)}
-        title={buildDefinitionLinkTitle(children)}
-      >
-        {children}
-      </Link>
-    ),
+  ({ highlighted, children }: Props): JSX.Element => (
+    <>
+      {highlighted ? (
+        <i>
+          <b>{children}</b>
+        </i>
+      ) : ignoredWords.has(children.toLowerCase()) ? (
+        // eslint-disable-next-line react/jsx-no-useless-fragment
+        <>{children}</>
+      ) : (
+        <Link
+          className={styles.link}
+          href={buildDefinitionUrl(children)}
+          title={buildDefinitionLinkTitle(children)}
+        >
+          {children}
+        </Link>
+      )}
+			<PrefetchWord word={children}
+    </>
+  ),
 );
 WordLink.displayName = "WordLink";
