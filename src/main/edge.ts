@@ -34,7 +34,6 @@ import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
-import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import {
