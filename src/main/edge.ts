@@ -36,11 +36,24 @@ import {
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
+  CachedJsonHttpClient,
+  KyJsonHttpClient,
+  JsonHttpClient,
+  ErrorReporter,
 } from "@/infrastructure.js";
 import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
+import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
+import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 
 // Infrastructure
+
+const errorReporter: ErrorReporter = new SentryErrorReporter();
+
+const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
@@ -62,15 +75,11 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary"),
+          new VercelBlobCache("wiktionary"),
         ),
       ),
     ),
-    new FirestoreCache(
-      firebaseApp,
-      "words",
-      configuration.wordDefinitions.version,
-    ),
+    new VercelBlobCache("words"),
   ),
   new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
