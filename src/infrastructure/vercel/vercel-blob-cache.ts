@@ -35,7 +35,7 @@ export class VercelBlobCache<T> extends Cache<T> {
   }
 
   private getUrl(key: string): string {
-    return new URL(this.getPath(key), this.baseUrl);
+    return new URL(this.getPath(key), this.baseUrl).toString();
   }
 
   private getPath(key: string): string {
