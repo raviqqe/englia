@@ -47,6 +47,7 @@ import {
   type JsonHttpClient,
   type ErrorReporter,
 } from "@/infrastructure.js";
+import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
 // Infrastructure
 
@@ -74,11 +75,11 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
-          new VercelBlobCache("wiktionary"),
+          new VercelBlobCache(new VercelBlob("wiktionary")),
         ),
       ),
     ),
-    new VercelBlobCache("definitions"),
+    new VercelBlobCache(new VercelBlob("definitions")),
   ),
   new FreeDictionaryApiDictionaryService(jsonHttpClient),
   errorReporter,
@@ -91,12 +92,12 @@ const exampleGenerationService: ExampleGenerationService =
       openAiChatCompleter,
       configuration.ai.example.temperature,
     ),
-    new ExampleCache(new VercelBlobStreamCache("examples")),
+    new ExampleCache(new VercelBlobStreamCache(new VercelBlob("examples"))),
   );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
-  new SynonymCache(new VercelBlobStreamCache("synonyms")),
+  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms"))),
 );
 
 // Application
