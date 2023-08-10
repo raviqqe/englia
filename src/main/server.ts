@@ -71,6 +71,13 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   googlePlayDeveloperApiKeyPath,
 );
 
+export const wiktionaryPageFetcher = new WiktionaryPageFetcher(
+  new CachedJsonHttpClient(
+    jsonHttpClient,
+    new FirebaseStorageCache(firebaseApp, "wiktionary"),
+  ),
+);
+
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(
     jsonHttpClient,
