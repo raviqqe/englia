@@ -1,5 +1,6 @@
 import { type PutCommandOptions, del, list, put } from "@vercel/blob";
 import ky from "ky";
+import { HttpError } from "../http.js";
 
 export class VercelBlob {
   constructor(private readonly namespace: string) {}
@@ -7,7 +8,18 @@ export class VercelBlob {
   public async get(key: string): Promise<Response | null> {
     const url = await this.fetchUrl(key);
 
-    return url ? ky.get(url) : null;
+    if (!url) {
+      return null;
+    }
+
+    const response = await ky.get(url);
+
+    // TODO Somehow, Ky doesn't work well here as well as `KyJsonHttpClient`.
+    if (response.status >= 400) {
+      throw new HttpError(new Error("failed to fetch"), response.status);
+    }
+
+    return response;
   }
 
   public async put(
