@@ -43,6 +43,6 @@ export class VercelBlobStreamCache
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}`;
+    return `${this.namespace}/${encodeURIComponent(key)}.txt`;
   }
 }
