@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
 import { jsonHttpClient } from "./test.js";
-import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
+import { ServerWiktionaryPageFetcher } from "./server-wiktionary-page-fetcher.js";
 import appleJson from "@/../test/wiktionary/definition/json/apple.json";
 import applePenJson from "@/../test/wiktionary/definition/json/applePen.json";
 
-const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
+const fetcher = new ServerWiktionaryPageFetcher(jsonHttpClient);
 
 it("fetches a page", async () => {
   jsonHttpClient.get.mockResolvedValue(appleJson);
