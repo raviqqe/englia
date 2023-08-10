@@ -1,7 +1,7 @@
 "use client";
 
-import { clientApiClient } from "@/main/client/client-api-client.js";
 import { useAsync } from "react-use";
+import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {
   word: string;

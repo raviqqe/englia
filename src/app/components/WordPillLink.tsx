@@ -2,6 +2,7 @@ import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
+import { PrefetchWord } from "./client/PrefetchWord.jsx";
 import { LinkIcon } from "./icons/LinkIcon.jsx";
 import {
   buildDefinitionLinkTitle,
@@ -9,7 +10,6 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "@//app/utility.js";
-import { PrefetchWord } from "./client/PrefetchWord.jsx";
 
 const Link = defaultImport(defaultLink);
 
