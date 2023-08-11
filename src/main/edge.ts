@@ -30,6 +30,7 @@ import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
+import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
   type DictionaryService,
@@ -37,7 +38,6 @@ import {
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 
 // Infrastructure
 
