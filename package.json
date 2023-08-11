@@ -35,7 +35,8 @@
     "test:examples": "tsx src/scripts/generate-examples.ts",
     "test:synonyms": "tsx src/scripts/generate-synonyms.ts",
     "deploy": "firebase deploy",
-    "destroy:blob": "tsx src/scripts/destroy-vercel-blob.ts",
+    "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
+    "blob:list": "tsx src/scripts/list-vercel-blob.ts",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
