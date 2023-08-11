@@ -5,6 +5,7 @@ import { useAsync, useMedia } from "react-use";
 import { useSettings } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import { errorReporter } from "@/main/client/error-reporter.js";
+import { isBrowser } from "@/app/utility.js";
 
 declare global {
   interface Window {
@@ -31,7 +32,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
     }
   }, [enabled]);
 
-  return enabled ? (
+  return isBrowser && enabled ? (
     <ins
       className={classNames("adsbygoogle", className)}
       data-ad-client={configuration.adSense.client}
