@@ -14,7 +14,7 @@ export class WordDefinitionFinder {
     const definition = await this.dictionaryService.search(word);
 
     if (definition) {
-      await this.eventRepository?.create(getCanonicalForm(definition));
+      void this.eventRepository?.create(getCanonicalForm(definition));
     }
 
     return definition;

@@ -21,7 +21,7 @@ export class SynonymLister {
       return;
     }
 
-    await this.eventRepository?.create(canonicalForm);
+    void this.eventRepository?.create(canonicalForm);
 
     for await (const synonym of this.service.list(word)) {
       if (await this.existenceChecker.check(synonym.word)) {
