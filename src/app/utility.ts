@@ -10,7 +10,6 @@ import {
 } from "react-device-detect";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
-import { useState } from "react";
 
 const maxDescriptionLength = 150;
 
