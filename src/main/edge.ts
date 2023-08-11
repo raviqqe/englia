@@ -26,7 +26,6 @@ import {
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { SynonymCache } from "@/infrastructure/synonym-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
@@ -37,16 +36,9 @@ import {
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
-  KyJsonHttpClient,
-  type JsonHttpClient,
-  type ErrorReporter,
 } from "@/infrastructure.js";
 
 // Infrastructure
-
-const errorReporter: ErrorReporter = new SentryErrorReporter();
-
-const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
