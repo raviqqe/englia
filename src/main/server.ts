@@ -1,6 +1,6 @@
-import { Configuration as OpenAiConfiguration, OpenAIApi } from "openai";
 import {
   canonicalFormFinder,
+  openAiChatCompleter,
   textHttpClient,
   wordExistenceChecker,
   wordVariantLister,
@@ -31,7 +31,6 @@ import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
 import {
-  OpenAiChatCompleter,
   OpenAiExampleGenerationService,
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
@@ -84,7 +83,7 @@ export const userRepository: UserRepository = new FirestoreUserRepository(
   firebaseApp,
 );
 
-export const googlePlayPurchaseManager = await GooglePlayPurchaseManager.build(
+export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   errorReporter,
   configuration.googlePlay.packageName,
   configuration.googlePlay.subscriptionId,
@@ -101,13 +100,6 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
     "wikipedia",
     configuration.wikipedia.page.version,
   ),
-);
-
-const openAiChatCompleter = new OpenAiChatCompleter(
-  new OpenAIApi(
-    new OpenAiConfiguration({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
-  ),
-  configuration.ai.temperature,
 );
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(

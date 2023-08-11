@@ -1,9 +1,8 @@
 import { z } from "zod";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
-import { rpcServer, exampleLister } from "@/main/edge.js";
-
-export const runtime = "edge";
+import { rpcServer } from "@/main/edge.js";
+import { exampleLister } from "@/main/server.js";
 
 export const GET = rpcServer.queryStream(
   z.object({
