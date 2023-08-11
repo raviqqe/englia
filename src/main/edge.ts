@@ -37,6 +37,7 @@ import {
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 
 // Infrastructure
 
