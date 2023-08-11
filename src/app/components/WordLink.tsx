@@ -18,25 +18,22 @@ interface Props {
 }
 
 export const WordLink = memo(
-  ({ highlighted, children }: Props): JSX.Element => (
-    <>
-      {highlighted ? (
-        <i>
-          <b>{children}</b>
-        </i>
-      ) : ignoredWords.has(children.toLowerCase()) ? (
-        // eslint-disable-next-line react/jsx-no-useless-fragment
-        <>{children}</>
-      ) : (
-        <Link
-          className={styles.link}
-          href={buildDefinitionUrl(children)}
-          title={buildDefinitionLinkTitle(children)}
-        >
-          {children}
-        </Link>
-      )}
-    </>
-  ),
+  ({ highlighted, children }: Props): JSX.Element =>
+    highlighted ? (
+      <i>
+        <b>{children}</b>
+      </i>
+    ) : ignoredWords.has(children.toLowerCase()) ? (
+      // eslint-disable-next-line react/jsx-no-useless-fragment
+      <>{children}</>
+    ) : (
+      <Link
+        className={styles.link}
+        href={buildDefinitionUrl(children)}
+        title={buildDefinitionLinkTitle(children)}
+      >
+        {children}
+      </Link>
+    ),
 );
 WordLink.displayName = "WordLink";
