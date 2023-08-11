@@ -52,6 +52,10 @@ const headers = [
     key: "x-frame-options",
     value: "DENY",
   },
+  {
+    key: "document-policy",
+    value: "js-profiling",
+  },
 ];
 
 /** @type {import('next').NextConfig} */
