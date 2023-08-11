@@ -1,9 +1,8 @@
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type Synonym, normalizeText, validateSynonym } from "@/domain.js";
-import { rpcServer, synonymLister } from "@/main/edge.js";
-
-export const runtime = "edge";
+import { rpcServer } from "@/main/edge.js";
+import { synonymLister } from "@/main/server.js";
 
 export const GET = rpcServer.queryStream(
   validateWord,
