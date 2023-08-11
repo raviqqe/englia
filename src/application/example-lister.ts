@@ -29,7 +29,7 @@ export class ExampleLister {
       return;
     }
 
-    await this.eventRepository?.create(canonicalForm);
+    void this.eventRepository?.create(canonicalForm);
 
     yield* this.service.generate(word, variants, options);
   }
