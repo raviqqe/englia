@@ -1,5 +1,6 @@
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
+import { OpenAI } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
 import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
@@ -14,6 +15,7 @@ import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
+import { OpenAiChatCompleter } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
@@ -22,8 +24,6 @@ import {
   type DictionaryService,
   type WordSuggestionService,
 } from "@/infrastructure.js";
-import { OpenAiChatCompleter } from "@/infrastructure/open-ai.js";
-import OpenAI from "openai";
 
 // Infrastructure
 
