@@ -10,6 +10,7 @@ import {
 } from "react-device-detect";
 import configuration from "@/configuration.json";
 import { type WordDefinition } from "@/domain.js";
+import { useState } from "react";
 
 const maxDescriptionLength = 150;
 
@@ -80,8 +81,10 @@ export const buildDefinitionLinkTitle = (word: string): string =>
 export const buildSynonymLinkTitle = (word: string): string =>
   "Synonyms of " + word;
 
+export const isBrowser = typeof window === "object";
+
 export const isIdleCallbackAvailable = (): boolean =>
-  typeof window === "object" && "requestIdleCallback" in window && !isSafari;
+  isBrowser && "requestIdleCallback" in window && !isSafari;
 
 export const getQueryRouteHeaders = (
   cacheAge: number,
