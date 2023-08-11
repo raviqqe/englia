@@ -3,7 +3,6 @@ import defaultLink from "next/link.js";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
 import styles from "./WordLink.module.scss";
-import { PrefetchWord } from "./client/PrefetchWord.jsx";
 import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
@@ -37,7 +36,6 @@ export const WordLink = memo(
           {children}
         </Link>
       )}
-      <PrefetchWord word={children} />
     </>
   ),
 );
