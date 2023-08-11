@@ -1,0 +1,15 @@
+import { del, list } from "@vercel/blob";
+
+const limit = 100;
+
+let iteration = 0;
+let chunk;
+
+do {
+  chunk = await list({ cursor: chunk?.cursor, limit });
+
+  await Promise.all(chunk.blobs.map((blob) => del(blob.url)));
+
+  // eslint-disable-next-line no-console
+  console.log("iteration:", iteration++);
+} while (chunk.hasMore);
