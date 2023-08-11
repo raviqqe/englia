@@ -5,8 +5,5 @@ let chunk;
 do {
   chunk = await list(chunk);
 
-  for (const blob of chunk.blobs) {
-    await del(blob);
-  }
-  await Promise.all(chunk.blobs);
+  await Promise.all(chunk.blobs.map((blob) => del(blob.url)));
 } while (chunk.hasMore);
