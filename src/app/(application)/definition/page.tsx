@@ -5,7 +5,9 @@ import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
 import { createTitle } from "@/app/utility.js";
 
-export const runtime = "edge";
+// TODO Enable this when Next.js is fixed.
+// https://github.com/vercel/next.js/issues/52743
+// export const runtime = "edge";
 
 export const revalidate = 86400;
 
