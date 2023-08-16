@@ -7,6 +7,7 @@ import { createTitle } from "@/app/utility.js";
 
 // TODO Enable this when Next.js is fixed.
 // https://github.com/vercel/next.js/issues/52743
+// https://github.com/vercel/next.js/issues/51788
 // export const runtime = "edge";
 
 export const revalidate = 86400;
