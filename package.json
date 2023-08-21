@@ -40,7 +40,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
-    "@next/mdx": "^13.4.12",
+    "@next/mdx": "^13.4.19",
     "@raviqqe/hidash": "^1.8.2",
     "@raviqqe/parsdown": "^1.3.7",
     "@raviqqe/prompt-engine": "^0.2.0",
