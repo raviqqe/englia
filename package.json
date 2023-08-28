@@ -60,7 +60,7 @@
     "firebase": "^10.2.0",
     "firebase-admin": "^11.10.1",
     "fuse.js": "^6.6.2",
-    "googleapis": "^126.0.0",
+    "googleapis": "^126.0.1",
     "htmlparser2": "^9.0.0",
     "json-canonicalize": "^1.0.6",
     "ky": "^0.33.3",
