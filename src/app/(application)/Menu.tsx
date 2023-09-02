@@ -14,7 +14,6 @@ import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
 import {
-  AiBadge,
   ApplicationName,
   HorizontalSeparator,
   Image,
