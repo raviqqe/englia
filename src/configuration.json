@@ -22,7 +22,7 @@
   "wordDefinitions": {
     "version": 15
   },
-  "synonym": {
+  "thesaurus": {
     "limit": 30,
     "words": [
       "good",
