@@ -10,6 +10,7 @@ import {
   FaSearch,
   FaUser,
 } from "react-icons/fa";
+import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
@@ -48,6 +49,11 @@ export const Menu = (): JSX.Element => (
         name="Definitions"
       />
       <MenuItem href="/synonym" icon={<FaProjectDiagram />} name="Synonyms" />
+      <MenuItem
+        href="/antonym"
+        icon={<FaArrowRightArrowLeft />}
+        name="Antonyms"
+      />
       <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
