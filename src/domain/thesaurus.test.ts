@@ -1,20 +1,23 @@
 import { it, describe, expect } from "vitest";
-import { normalizeSynonymProbabilities, areSynonymsValid } from "./synonym.js";
+import {
+  normalizeThesaurusWordProbabilities,
+  areThesaurusWordsValid,
+} from "./thesaurus.js";
 
-describe(normalizeSynonymProbabilities.name, () => {
+describe(normalizeThesaurusWordProbabilities.name, () => {
   it("normalizes nothing", () => {
-    expect(normalizeSynonymProbabilities([])).toEqual([]);
+    expect(normalizeThesaurusWordProbabilities([])).toEqual([]);
   });
 
   it("normalizes a probability", () => {
     expect(
-      normalizeSynonymProbabilities([{ probability: 0.5, word: "" }]),
+      normalizeThesaurusWordProbabilities([{ probability: 0.5, word: "" }]),
     ).toEqual([{ probability: 0, word: "" }]);
   });
 
   it("normalizes probabilities", () => {
     expect(
-      normalizeSynonymProbabilities([
+      normalizeThesaurusWordProbabilities([
         { probability: 2, word: "foo" },
         { probability: 1, word: "bar" },
         { probability: 0, word: "baz" },
@@ -27,20 +30,20 @@ describe(normalizeSynonymProbabilities.name, () => {
   });
 });
 
-describe(areSynonymsValid.name, () => {
+describe(areThesaurusWordsValid.name, () => {
   it("validates nothing", () => {
-    expect(areSynonymsValid("foo", [])).toBe(true);
+    expect(areThesaurusWordsValid("foo", [])).toBe(true);
   });
 
   it("validates a synonym", () => {
-    expect(areSynonymsValid("foo", [{ probability: 0.5, word: "bar" }])).toBe(
-      true,
-    );
+    expect(
+      areThesaurusWordsValid("foo", [{ probability: 0.5, word: "bar" }]),
+    ).toBe(true);
   });
 
   it("validates synonyms", () => {
     expect(
-      areSynonymsValid("foo", [
+      areThesaurusWordsValid("foo", [
         { probability: 0.5, word: "bar" },
         { probability: 0.5, word: "baz" },
       ]),
@@ -48,26 +51,26 @@ describe(areSynonymsValid.name, () => {
   });
 
   it("validates a synonym for a capitalized word", () => {
-    expect(areSynonymsValid("Foo", [{ probability: 0.5, word: "Bar" }])).toBe(
-      true,
-    );
+    expect(
+      areThesaurusWordsValid("Foo", [{ probability: 0.5, word: "Bar" }]),
+    ).toBe(true);
   });
 
   it("validates a capitalized synonym", () => {
-    expect(areSynonymsValid("foo", [{ probability: 0.5, word: "Bar" }])).toBe(
-      false,
-    );
+    expect(
+      areThesaurusWordsValid("foo", [{ probability: 0.5, word: "Bar" }]),
+    ).toBe(false);
   });
 
   it("validates a synonym for the same word", () => {
-    expect(areSynonymsValid("foo", [{ probability: 0.5, word: "foo" }])).toBe(
-      false,
-    );
+    expect(
+      areThesaurusWordsValid("foo", [{ probability: 0.5, word: "foo" }]),
+    ).toBe(false);
   });
 
   it("validates duplicate synonyms", () => {
     expect(
-      areSynonymsValid("foo", [
+      areThesaurusWordsValid("foo", [
         { probability: 0.5, word: "bar" },
         { probability: 0.5, word: "bar" },
       ]),

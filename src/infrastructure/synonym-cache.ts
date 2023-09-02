@@ -2,8 +2,8 @@ import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import {
   type ThesaurusWord,
-  serializeSynonyms,
-  deserializeSynonyms,
+  serializeThesaurusWords,
+  deserializeThesaurusWords,
 } from "@/domain.js";
 
 export class SynonymCache implements DeletableCache {
@@ -13,11 +13,11 @@ export class SynonymCache implements DeletableCache {
     word: string,
     getValue: () => AsyncIterable<ThesaurusWord>,
   ): AsyncIterable<ThesaurusWord> {
-    yield* deserializeSynonyms(
+    yield* deserializeThesaurusWords(
       await this.cache.getOrSet(
         word,
         // eslint-disable-next-line @typescript-eslint/require-await
-        async () => serializeSynonyms(getValue()),
+        async () => serializeThesaurusWords(getValue()),
       ),
     );
   }

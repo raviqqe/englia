@@ -3,7 +3,7 @@ import { validateWord } from "@/domain/validation.js";
 import {
   type ThesaurusWord,
   normalizeText,
-  validateSynonym,
+  validateThesaurusWord,
 } from "@/domain.js";
 import { rpcServer, synonymLister } from "@/main/edge.js";
 
@@ -11,7 +11,7 @@ export const runtime = "edge";
 
 export const GET = rpcServer.queryStream(
   validateWord,
-  validateSynonym,
+  validateThesaurusWord,
   async function* (word: string): AsyncIterable<ThesaurusWord> {
     word = normalizeText(word);
 

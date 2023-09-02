@@ -1,6 +1,6 @@
 import { type SynonymCache } from "./synonym-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
-import { areSynonymsValid, type ThesaurusWord } from "@/domain.js";
+import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
 export class CachedThesaurusService implements ThesaurusService {
   constructor(
@@ -18,7 +18,7 @@ export class CachedThesaurusService implements ThesaurusService {
       yield synonym;
     }
 
-    if (!areSynonymsValid(word, synonyms)) {
+    if (!areThesaurusWordsValid(word, synonyms)) {
       await this.cache.delete(word);
     }
   }

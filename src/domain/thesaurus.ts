@@ -20,10 +20,10 @@ const thesaurusWordType = z.object({
   word: z.string(),
 });
 
-export const validateSynonym = (word: unknown): ThesaurusWord =>
+export const validateThesaurusWord = (word: unknown): ThesaurusWord =>
   thesaurusWordType.parse(word);
 
-export const normalizeSynonymProbabilities = (
+export const normalizeThesaurusWordProbabilities = (
   words: ThesaurusWord[],
 ): ThesaurusWord[] => {
   if (!words.length) {
@@ -40,16 +40,16 @@ export const normalizeSynonymProbabilities = (
   }));
 };
 
-export const serializeSynonyms = (
+export const serializeThesaurusWords = (
   words: AsyncIterable<ThesaurusWord>,
 ): ReadableStream<Uint8Array> => toByteStream(toStream(stringifyLines(words)));
 
-export const deserializeSynonyms = (
+export const deserializeThesaurusWords = (
   stream: ReadableStream<Uint8Array>,
 ): AsyncIterable<ThesaurusWord> =>
-  map(parseLines(toIterable(toStringStream(stream))), validateSynonym);
+  map(parseLines(toIterable(toStringStream(stream))), validateThesaurusWord);
 
-export const areSynonymsValid = (
+export const areThesaurusWordsValid = (
   word: string,
   words: ThesaurusWord[],
 ): boolean => {
