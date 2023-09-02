@@ -14,7 +14,6 @@ import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
 import {
-  AiBadge,
   ApplicationName,
   HorizontalSeparator,
   Image,
@@ -48,18 +47,8 @@ export const Menu = (): JSX.Element => (
         longName="Word Definitions"
         name="Definitions"
       />
-      <MenuItem
-        badge={<AiBadge flexible />}
-        href="/synonym"
-        icon={<FaProjectDiagram />}
-        name="Synonyms"
-      />
-      <MenuItem
-        badge={<AiBadge flexible />}
-        href="/example"
-        icon={<FaBoxes />}
-        name="Examples"
-      />
+      <MenuItem href="/synonym" icon={<FaProjectDiagram />} name="Synonyms" />
+      <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
         href="/history"
