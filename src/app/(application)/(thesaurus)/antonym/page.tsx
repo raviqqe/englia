@@ -1,10 +1,10 @@
 import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
-import { ThesaurusPage } from "@/app/components/server/ThesaurusPage.jsx";
+import { TopPage } from "../TopPage.jsx";
 
 export const runtime = "edge";
 
 export default (): JSX.Element => (
-  <ThesaurusPage
+  <TopPage
     pluralTitle="antonyms"
     welcomeMessage={
       <WelcomeMessage emoji="❌" title="Antonyms">

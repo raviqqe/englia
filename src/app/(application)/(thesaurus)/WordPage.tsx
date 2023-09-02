@@ -1,6 +1,6 @@
 import { capitalize } from "lodash-unified";
 import { type ReactNode } from "react";
-import styles from "./ThesaurusWordPage.module.scss";
+import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
@@ -12,7 +12,7 @@ interface Props {
   children: ReactNode;
 }
 
-export const ThesaurusWordPage = async ({
+export const WordPage = async ({
   word,
   pluralTitle,
   children,

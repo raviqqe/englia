@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { SynonymSet } from "@/app/components/client.js";
-import { ThesaurusWordPage } from "@/app/components/server/ThesaurusWordPage.jsx";
+import { WordPage } from "../../WordPage.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 
@@ -22,8 +22,8 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
   await redirectToCanonicalForm("/synonym", word);
 
   return (
-    <ThesaurusWordPage pluralTitle="synonyms" word={word}>
+    <WordPage pluralTitle="synonyms" word={word}>
       <SynonymSet antonyms={false} word={word} />
-    </ThesaurusWordPage>
+    </WordPage>
   );
 };

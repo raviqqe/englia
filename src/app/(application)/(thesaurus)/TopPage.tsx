@@ -1,6 +1,6 @@
 import { capitalize } from "lodash-unified";
 import { type ReactNode } from "react";
-import styles from "./ThesaurusPage.module.scss";
+import styles from "./TopPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Section } from "@/app/components/Section.jsx";
 import { Title } from "@/app/components/Title.jsx";
@@ -13,7 +13,7 @@ interface Props {
   welcomeMessage: ReactNode;
 }
 
-export const ThesaurusPage = ({
+export const TopPage = ({
   pluralTitle,
   welcomeMessage,
 }: Props): JSX.Element => (
