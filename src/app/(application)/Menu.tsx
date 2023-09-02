@@ -48,18 +48,8 @@ export const Menu = (): JSX.Element => (
         longName="Word Definitions"
         name="Definitions"
       />
-      <MenuItem
-        badge={<AiBadge flexible />}
-        href="/synonym"
-        icon={<FaProjectDiagram />}
-        name="Synonyms"
-      />
-      <MenuItem
-        badge={<AiBadge flexible />}
-        href="/example"
-        icon={<FaBoxes />}
-        name="Examples"
-      />
+      <MenuItem href="/synonym" icon={<FaProjectDiagram />} name="Synonyms" />
+      <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
         href="/history"
