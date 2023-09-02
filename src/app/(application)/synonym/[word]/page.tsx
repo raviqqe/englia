@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
+import { SynonymSet } from "@/app/components/client.js";
+import { ThesaurusWordPage } from "@/app/components/server/ThesaurusWordPage.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
-import { ThesaurusWordPage } from "@/app/components/server/ThesaurusWordPage.jsx";
-import { SynonymSet } from "@/app/components/client.js";
 
 export const runtime = "edge";
 
@@ -22,7 +22,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
   await redirectToCanonicalForm("/synonym", word);
 
   return (
-    <ThesaurusWordPage word={word} plural="synonyms">
+    <ThesaurusWordPage plural="synonyms" word={word}>
       <SynonymSet word={word} />
     </ThesaurusWordPage>
   );
