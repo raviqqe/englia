@@ -114,7 +114,7 @@ export const exampleLister = new ExampleLister(
   canonicalFormFinder,
 );
 
-export const thesaurusWordLister = new ThesaurusWordLister(
+export const synonymLister = new ThesaurusWordLister(
   synonymService,
   wordExistenceChecker,
   canonicalFormFinder,
