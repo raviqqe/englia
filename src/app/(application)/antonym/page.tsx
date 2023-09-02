@@ -1,5 +1,5 @@
-import { ThesaurusPage } from "@/app/components/ThesaurusPage.jsx";
 import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
+import { ThesaurusPage } from "@/app/components/server/ThesaurusPage.jsx";
 
 export const runtime = "edge";
 
