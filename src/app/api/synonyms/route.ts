@@ -5,7 +5,7 @@ import {
   normalizeText,
   validateThesaurusWord,
 } from "@/domain.js";
-import { rpcServer, thesaurusWordLister } from "@/main/edge.js";
+import { rpcServer, synonymLister } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -19,7 +19,7 @@ export const GET = rpcServer.queryStream(
       throw new Error("Word not defined");
     }
 
-    yield* thesaurusWordLister.list(word);
+    yield* synonymLister.list(word);
   },
   {
     headers: queryRouteHeaders,

@@ -20,7 +20,7 @@ export default (): JSX.Element => (
       </WelcomeMessage>
       <Section title="Let's look up synonyms of...">
         <WordDefinitionPreviewList>
-          {configuration.synonym.words.map((word) => (
+          {configuration.thesaurus.words.map((word) => (
             <li key={word}>
               <WordDefinitionPreview word={word} />
             </li>

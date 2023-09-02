@@ -1,5 +1,6 @@
 import { type Auth } from "firebase/auth";
 import { Client, query, queryStream } from "onerpc/client";
+import type * as antonymApi from "@/app/api/antonyms/route.js";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
@@ -59,6 +60,10 @@ export class ClientApiClient {
 
   public async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
     yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
+  }
+
+  public async *listAntonyms(word: string): AsyncIterable<ThesaurusWord> {
+    yield* queryStream<typeof antonymApi.GET>("/api/antonyms", word);
   }
 
   public async *listExamples(

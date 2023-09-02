@@ -71,10 +71,19 @@ const exampleGenerationService: ExampleGenerationService =
 const synonymService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(
     openAiChatCompleter,
-    configuration.synonym.limit,
+    configuration.thesaurus.limit,
     false,
   ),
   new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms/v2"))),
+);
+
+const antonymService: ThesaurusService = new CachedThesaurusService(
+  new OpenAiThesaurusService(
+    openAiChatCompleter,
+    configuration.thesaurus.limit,
+    true,
+  ),
+  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("antonyms/v2"))),
 );
 
 // Application
@@ -114,8 +123,14 @@ export const exampleLister = new ExampleLister(
   canonicalFormFinder,
 );
 
-export const thesaurusWordLister = new ThesaurusWordLister(
+export const synonymLister = new ThesaurusWordLister(
   synonymService,
+  wordExistenceChecker,
+  canonicalFormFinder,
+);
+
+export const antonymLister = new ThesaurusWordLister(
+  antonymService,
   wordExistenceChecker,
   canonicalFormFinder,
 );
