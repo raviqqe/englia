@@ -91,6 +91,31 @@ const synonymExamples: [Example, ...Example[]] = [
 
 const antonymExamples: [Example, ...Example[]] = [
   {
+    input: "good",
+    output: `
+1,bad
+0.95,evil
+0.9,awful
+0.85,terrible
+0.8,poor
+0.75,horrible
+0.7,wicked
+0.65,unpleasant
+0.6,unfavorable
+0.55,unfortunate
+0.5,unlucky
+0.45,unhappy
+0.4,unhealthy
+0.35,unfit
+0.3,unworthy
+0.25,unwelcome
+0.2,unfriendly
+0.15,unhelpful
+0.1,unsuccessful
+0.05,unprofitable
+`.trim(),
+  },
+  {
     input: "discover",
     output: `
 0.92,hide
