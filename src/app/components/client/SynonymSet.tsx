@@ -6,7 +6,7 @@ import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks.js";
-import { normalizeSynonymSimilarities } from "@/domain.js";
+import { normalizeSynonymProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {
@@ -17,7 +17,7 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => clientApiClient.listSynonyms(word), [word]);
   const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
-    () => value && normalizeSynonymSimilarities(value),
+    () => value && normalizeSynonymProbabilities(value),
     [value],
   );
 
@@ -28,9 +28,9 @@ export const SynonymSet = ({ word }: Props): JSX.Element => {
     </Message>
   ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
-      {synonyms.map(({ word, similarity }) => (
+      {synonyms.map(({ word, probability }) => (
         <li key={word}>
-          <WordDefinitionPreview intensity={similarity} word={word} />
+          <WordDefinitionPreview intensity={probability} word={word} />
         </li>
       ))}
       {!done && <Loading />}
