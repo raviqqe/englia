@@ -15,32 +15,34 @@ export interface ThesaurusWord {
   probability: number;
 }
 
-const synonymType = z.object({ probability: z.number(), word: z.string() });
+const thesaurusWordType = z.object({
+  probability: z.number(),
+  word: z.string(),
+});
 
-export const validateSynonym = (synonym: unknown): ThesaurusWord =>
-  synonymType.parse(synonym);
+export const validateSynonym = (word: unknown): ThesaurusWord =>
+  thesaurusWordType.parse(word);
 
 export const normalizeSynonymProbabilities = (
-  synonyms: ThesaurusWord[],
+  words: ThesaurusWord[],
 ): ThesaurusWord[] => {
-  if (!synonyms.length) {
-    return synonyms;
+  if (!words.length) {
+    return words;
   }
 
-  const probabilities = synonyms.map(({ probability }) => probability);
+  const probabilities = words.map(({ probability }) => probability);
   const minimum = Math.min(...probabilities);
   const unit = Math.max(...probabilities) - minimum;
 
-  return synonyms.map(({ probability, ...rest }) => ({
+  return words.map(({ probability, ...rest }) => ({
     ...rest,
     probability: unit && (probability - minimum) / unit,
   }));
 };
 
 export const serializeSynonyms = (
-  synonyms: AsyncIterable<ThesaurusWord>,
-): ReadableStream<Uint8Array> =>
-  toByteStream(toStream(stringifyLines(synonyms)));
+  words: AsyncIterable<ThesaurusWord>,
+): ReadableStream<Uint8Array> => toByteStream(toStream(stringifyLines(words)));
 
 export const deserializeSynonyms = (
   stream: ReadableStream<Uint8Array>,
@@ -49,16 +51,16 @@ export const deserializeSynonyms = (
 
 export const areSynonymsValid = (
   word: string,
-  synonyms: ThesaurusWord[],
+  words: ThesaurusWord[],
 ): boolean => {
   word = normalizeText(word);
 
   return (
-    !synonyms.length ||
+    !words.length ||
     !word[0] ||
     ((isUpperCase(word[0]) ||
-      synonyms.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
-      new Set([word, ...synonyms.map(({ word }) => word)]).size ===
-        synonyms.length + 1)
+      words.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
+      new Set([word, ...words.map(({ word }) => word)]).size ===
+        words.length + 1)
   );
 };
