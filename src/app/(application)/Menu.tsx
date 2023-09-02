@@ -3,6 +3,7 @@ import { defaultImport } from "default-import";
 import { Roboto_Slab } from "next/font/google";
 import defaultLink from "next/link.js";
 import {
+  FaBoxes,
   FaHistory,
   FaList,
   FaProjectDiagram,
@@ -52,6 +53,12 @@ export const Menu = (): JSX.Element => (
         href="/synonym"
         icon={<FaProjectDiagram />}
         name="Synonyms"
+      />
+      <MenuItem
+        badge={<AiBadge flexible />}
+        href="/example"
+        icon={<FaBoxes />}
+        name="Examples"
       />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
