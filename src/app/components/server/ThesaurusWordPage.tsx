@@ -14,12 +14,12 @@ interface Props {
 
 export const ThesaurusWordPage = async ({
   word,
-  pluralTitle: plural,
+  pluralTitle,
   children,
 }: Props): Promise<JSX.Element> => (
   <div className={styles.container}>
     <Title badge={<AiBadge />}>
-      {capitalize(plural)} of "{word}"
+      {capitalize(pluralTitle)} of "{word}"
     </Title>
     {(await wordExistenceChecker.check(word)) ? (
       children

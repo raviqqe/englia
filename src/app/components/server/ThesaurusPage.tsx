@@ -14,11 +14,11 @@ interface Props {
 }
 
 export const ThesaurusPage = ({
-  pluralTitle: plural,
+  pluralTitle,
   welcomeMessage,
 }: Props): JSX.Element => (
   <div className={styles.container}>
-    <Title badge={<AiBadge />}>{capitalize(plural)}</Title>
+    <Title badge={<AiBadge />}>{capitalize(pluralTitle)}</Title>
     <div className={styles.content}>
       {welcomeMessage}
       <Section title="Let's look up ${plural.toLowercase()} of...">
