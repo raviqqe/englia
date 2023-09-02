@@ -68,8 +68,12 @@ const exampleGenerationService: ExampleGenerationService =
     new ExampleCache(new VercelBlobStreamCache(new VercelBlob("examples"))),
   );
 
-const thesaurusService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
+const synonymService: ThesaurusService = new CachedThesaurusService(
+  new OpenAiThesaurusService(
+    openAiChatCompleter,
+    configuration.synonym.limit,
+    false,
+  ),
   new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms/v2"))),
 );
 
@@ -111,7 +115,7 @@ export const exampleLister = new ExampleLister(
 );
 
 export const synonymLister = new SynonymLister(
-  thesaurusService,
+  synonymService,
   wordExistenceChecker,
   canonicalFormFinder,
 );

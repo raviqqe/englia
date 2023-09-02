@@ -1,8 +1,10 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
-const buildDescription = (limit: number): string =>
+const buildDescription = (limit: number, antonyms: boolean): string =>
   `
-List synonyms of a given word with their probabilities.
+List ${
+    antonyms ? "antonyms" : "synonyms"
+  } of a given word with their probabilities.
 
 # Output format
 
@@ -19,7 +21,7 @@ List synonyms of a given word with their probabilities.
 - You must generate only the output but no prologue text.
 `.trim();
 
-const examples: [Example, ...Example[]] = [
+const synonymExamples: [Example, ...Example[]] = [
   {
     input: "good",
     output: `
@@ -87,5 +89,66 @@ const examples: [Example, ...Example[]] = [
   },
 ];
 
-export const buildSynonymPrompt = (input: string, limit: number): string =>
-  buildPrompt(buildDescription(limit), examples, input);
+const antonymExamples: [Example, ...Example[]] = [
+  {
+    input: "good",
+    output: `
+1,bad
+0.95,evil
+0.9,awful
+0.85,terrible
+0.8,poor
+0.75,horrible
+0.7,wicked
+0.65,unpleasant
+0.6,unfavorable
+0.55,unfortunate
+0.5,unlucky
+0.45,unhappy
+0.4,unhealthy
+0.35,unfit
+0.3,unworthy
+0.25,unwelcome
+0.2,unfriendly
+0.15,unhelpful
+0.1,unsuccessful
+0.05,unprofitable
+`.trim(),
+  },
+  {
+    input: "small",
+    output: `
+1,large
+0.95,big
+0.9,huge
+0.85,great
+0.8,grand
+0.75,massive
+0.7,gigantic
+0.65,enormous
+0.6,vast
+0.55,extensive
+0.5,wide
+0.45,broad
+0.4,spacious
+0.35,expansive
+0.3,ample
+0.25,roomy
+0.2,generous
+0.15,plentiful
+0.1,abundant
+0.05,profuse
+`.trim(),
+  },
+];
+
+export const buildThesaurusPrompt = (
+  input: string,
+  limit: number,
+  antonyms: boolean,
+): string =>
+  buildPrompt(
+    buildDescription(limit, antonyms),
+    antonyms ? antonymExamples : synonymExamples,
+    input,
+  );

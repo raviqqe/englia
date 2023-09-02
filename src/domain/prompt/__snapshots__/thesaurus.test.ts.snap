@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`builds a prompt 1`] = `
+exports[`builds a synonym prompt 1`] = `
 "List synonyms of a given word with their probabilities.
 
 # Output format
@@ -81,6 +81,80 @@ small
 0.39,peewee
 0.36,narrow
 0.34,short
+
+\\"\\"\\"USER
+find
+
+\\"\\"\\"BOT
+"
+`;
+
+exports[`builds an antonym prompt 1`] = `
+"List antonyms of a given word with their probabilities.
+
+# Output format
+
+- CSV
+	- Each line has cells of a probability and word in this order.
+	- Maximum number of rows: 42
+- Words must be in lower case unless if they are necessary to be capitalized.
+	- Examples: good, bad, go, find
+	- Exceptions: English, USA
+- Probability must be a real number in the range from 0 to 1.
+- Rows are sorted by their values of probability in the descending order.
+- Words must be unique among rows.
+- The input word itself must not be included.
+- You must generate only the output but no prologue text.
+
+\\"\\"\\"USER
+good
+
+\\"\\"\\"BOT
+1,bad
+0.95,evil
+0.9,awful
+0.85,terrible
+0.8,poor
+0.75,horrible
+0.7,wicked
+0.65,unpleasant
+0.6,unfavorable
+0.55,unfortunate
+0.5,unlucky
+0.45,unhappy
+0.4,unhealthy
+0.35,unfit
+0.3,unworthy
+0.25,unwelcome
+0.2,unfriendly
+0.15,unhelpful
+0.1,unsuccessful
+0.05,unprofitable
+
+\\"\\"\\"USER
+small
+
+\\"\\"\\"BOT
+1,large
+0.95,big
+0.9,huge
+0.85,great
+0.8,grand
+0.75,massive
+0.7,gigantic
+0.65,enormous
+0.6,vast
+0.55,extensive
+0.5,wide
+0.45,broad
+0.4,spacious
+0.35,expansive
+0.3,ample
+0.25,roomy
+0.2,generous
+0.15,plentiful
+0.1,abundant
+0.05,profuse
 
 \\"\\"\\"USER
 find
