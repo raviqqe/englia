@@ -3,7 +3,7 @@ import { map } from "@raviqqe/hidash/promise";
 import { z } from "zod";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { buildThesaurusPrompt, type Synonym } from "@/domain.js";
+import { buildThesaurusPrompt, type ThesaurusWord } from "@/domain.js";
 
 const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
@@ -14,7 +14,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     private readonly antonyms: boolean,
   ) {}
 
-  public async *list(input: string): AsyncIterable<Synonym> {
+  public async *list(input: string): AsyncIterable<ThesaurusWord> {
     const words = new Set([input]);
 
     for await (const [probability, word] of map(
