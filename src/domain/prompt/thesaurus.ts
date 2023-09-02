@@ -21,7 +21,7 @@ List ${
 - You must generate only the output but no prologue text.
 `.trim();
 
-const examples: [Example, ...Example[]] = [
+const synonymExamples: [Example, ...Example[]] = [
   {
     input: "good",
     output: `
@@ -89,8 +89,39 @@ const examples: [Example, ...Example[]] = [
   },
 ];
 
+const antonymExamples: [Example, ...Example[]] = [
+  {
+    input: "discover",
+    output: `
+0.92,hide
+0.85,lose
+0.8,ignore
+0.75,overlook
+0.7,miss
+0.65,conceal
+0.6,forget
+0.55,cover
+0.5,disregard
+0.45,oversee
+0.4,mask
+0.35,obscure
+0.3,veil
+0.25,shroud
+0.2,withhold
+0.15,secrete
+0.1,dissemble
+0.05,blot out
+`.trim(),
+  },
+];
+
 export const buildThesaurusPrompt = (
   input: string,
   limit: number,
   antonyms: boolean,
-): string => buildPrompt(buildDescription(limit, antonyms), examples, input);
+): string =>
+  buildPrompt(
+    buildDescription(limit, antonyms),
+    antonyms ? antonymExamples : synonymExamples,
+    input,
+  );
