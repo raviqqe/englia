@@ -11,10 +11,17 @@ import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {
   word: string;
+  antonyms: boolean;
 }
 
-export const SynonymSet = ({ word }: Props): JSX.Element => {
-  const iterable = useMemo(() => clientApiClient.listSynonyms(word), [word]);
+export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
+  const iterable = useMemo(
+    () =>
+      antonyms
+        ? clientApiClient.listAntonyms(word)
+        : clientApiClient.listSynonyms(word),
+    [word],
+  );
   const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
     () => value && normalizeThesaurusWordProbabilities(value),

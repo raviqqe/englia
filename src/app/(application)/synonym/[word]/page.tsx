@@ -23,7 +23,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
 
   return (
     <ThesaurusWordPage pluralTitle="synonyms" word={word}>
-      <SynonymSet word={word} />
+      <SynonymSet antonyms={false} word={word} />
     </ThesaurusWordPage>
   );
 };
