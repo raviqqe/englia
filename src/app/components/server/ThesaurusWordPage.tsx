@@ -8,13 +8,13 @@ import { wordExistenceChecker } from "@/main/edge.js";
 
 interface Props {
   word: string;
-  plural: string;
+  pluralTitle: string;
   children: ReactNode;
 }
 
 export const ThesaurusWordPage = async ({
   word,
-  plural,
+  pluralTitle: plural,
   children,
 }: Props): Promise<JSX.Element> => (
   <div className={styles.container}>

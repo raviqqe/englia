@@ -5,7 +5,7 @@ export const runtime = "edge";
 
 export default (): JSX.Element => (
   <ThesaurusPage
-    plural="antonyms"
+    pluralTitle="antonyms"
     welcomeMessage={
       <WelcomeMessage emoji="❌" title="Antonyms">
         Enhance your language choices with Englia Antonyms. Discover a wealth of

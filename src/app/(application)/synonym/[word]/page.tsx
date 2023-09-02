@@ -22,7 +22,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
   await redirectToCanonicalForm("/synonym", word);
 
   return (
-    <ThesaurusWordPage plural="synonyms" word={word}>
+    <ThesaurusWordPage pluralTitle="synonyms" word={word}>
       <SynonymSet word={word} />
     </ThesaurusWordPage>
   );

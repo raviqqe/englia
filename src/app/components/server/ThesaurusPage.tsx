@@ -9,12 +9,12 @@ import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPre
 import configuration from "@/configuration.json";
 
 interface Props {
-  plural: string;
+  pluralTitle: string;
   welcomeMessage: ReactNode;
 }
 
 export const ThesaurusPage = ({
-  plural,
+  pluralTitle: plural,
   welcomeMessage,
 }: Props): JSX.Element => (
   <div className={styles.container}>
