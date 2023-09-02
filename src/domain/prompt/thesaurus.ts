@@ -116,26 +116,28 @@ const antonymExamples: [Example, ...Example[]] = [
 `.trim(),
   },
   {
-    input: "discover",
+    input: "small",
     output: `
-0.92,hide
-0.85,lose
-0.8,ignore
-0.75,overlook
-0.7,miss
-0.65,conceal
-0.6,forget
-0.55,cover
-0.5,disregard
-0.45,oversee
-0.4,mask
-0.35,obscure
-0.3,veil
-0.25,shroud
-0.2,withhold
-0.15,secrete
-0.1,dissemble
-0.05,blot out
+1,large
+0.95,big
+0.9,huge
+0.85,great
+0.8,grand
+0.75,massive
+0.7,gigantic
+0.65,enormous
+0.6,vast
+0.55,extensive
+0.5,wide
+0.45,broad
+0.4,spacious
+0.35,expansive
+0.3,ample
+0.25,roomy
+0.2,generous
+0.15,plentiful
+0.1,abundant
+0.05,profuse
 `.trim(),
   },
 ];
