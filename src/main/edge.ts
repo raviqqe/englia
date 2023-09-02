@@ -119,3 +119,9 @@ export const synonymLister = new ThesaurusWordLister(
   wordExistenceChecker,
   canonicalFormFinder,
 );
+
+export const antonymLister = new ThesaurusWordLister(
+  antonymService,
+  wordExistenceChecker,
+  canonicalFormFinder,
+);

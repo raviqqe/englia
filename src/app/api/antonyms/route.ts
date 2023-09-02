@@ -5,7 +5,7 @@ import {
   normalizeText,
   validateThesaurusWord,
 } from "@/domain.js";
-import { rpcServer, synonymLister } from "@/main/edge.js";
+import { rpcServer, antonymLister } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -19,10 +19,10 @@ export const GET = rpcServer.queryStream(
       throw new Error("Word not defined");
     }
 
-    yield* synonymLister.list(word);
+    yield* antonymLister.list(word);
   },
   {
     headers: queryRouteHeaders,
-    path: "/api/synonyms",
+    path: "/api/antonyms",
   },
 );
