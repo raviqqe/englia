@@ -10,6 +10,7 @@ const measureTime = async (name: string, callback: () => Promise<void>) => {
 
   await callback();
 
+  // eslint-disable-next-line no-console
   console.log({ name, time: Date.now() - time });
 };
 
