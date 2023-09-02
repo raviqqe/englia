@@ -32,6 +32,7 @@
     "test": "vitest",
     "test:e2e": "playwright test",
     "test:parse": "tsx src/scripts/parse.ts",
+    "test:blob": "tsx src/scripts/test-blob.ts",
     "test:examples": "tsx src/scripts/generate-examples.ts",
     "test:synonyms": "tsx src/scripts/generate-synonyms.ts",
     "test:antonyms": "tsx src/scripts/generate-antonyms.ts",
