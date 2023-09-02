@@ -1,6 +1,10 @@
 import { expect, it } from "vitest";
-import { buildSynonymPrompt } from "./thesaurus.js";
+import { buildThesaurusPrompt } from "./thesaurus.js";
 
-it("builds a prompt", () => {
-  expect(buildSynonymPrompt("find", 42)).toMatchSnapshot();
+it("builds a synonym prompt", () => {
+  expect(buildThesaurusPrompt("find", 42, false)).toMatchSnapshot();
+});
+
+it("builds an antonym prompt", () => {
+  expect(buildThesaurusPrompt("find", 42, true)).toMatchSnapshot();
 });

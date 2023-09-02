@@ -1,8 +1,10 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
-const buildDescription = (words: string, limit: number): string =>
+const buildDescription = (limit: number, antonyms: boolean): string =>
   `
-List ${words} of a given word with their probabilities.
+List ${
+    antonyms ? "antonyms" : "synonyms"
+  } of a given word with their probabilities.
 
 # Output format
 
@@ -87,8 +89,8 @@ const examples: [Example, ...Example[]] = [
   },
 ];
 
-export const buildSynonymPrompt = (input: string, limit: number): string =>
-  buildPrompt(buildDescription("synonyms", limit), examples, input);
-
-export const buildAntonymPrompt = (input: string, limit: number): string =>
-  buildPrompt(buildDescription("antonyms", limit), examples, input);
+export const buildThesaurusPrompt = (
+  input: string,
+  limit: number,
+  antonyms: boolean,
+): string => buildPrompt(buildDescription(limit, antonyms), examples, input);
