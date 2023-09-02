@@ -35,13 +35,13 @@ describe(areThesaurusWordsValid.name, () => {
     expect(areThesaurusWordsValid("foo", [])).toBe(true);
   });
 
-  it("validates a synonym", () => {
+  it("validates a word", () => {
     expect(
       areThesaurusWordsValid("foo", [{ probability: 0.5, word: "bar" }]),
     ).toBe(true);
   });
 
-  it("validates synonyms", () => {
+  it("validates words", () => {
     expect(
       areThesaurusWordsValid("foo", [
         { probability: 0.5, word: "bar" },
@@ -50,25 +50,25 @@ describe(areThesaurusWordsValid.name, () => {
     ).toBe(true);
   });
 
-  it("validates a synonym for a capitalized word", () => {
+  it("validates a word for a capitalized word", () => {
     expect(
       areThesaurusWordsValid("Foo", [{ probability: 0.5, word: "Bar" }]),
     ).toBe(true);
   });
 
-  it("validates a capitalized synonym", () => {
+  it("validates a capitalized word", () => {
     expect(
       areThesaurusWordsValid("foo", [{ probability: 0.5, word: "Bar" }]),
     ).toBe(false);
   });
 
-  it("validates a synonym for the same word", () => {
+  it("validates the same word", () => {
     expect(
       areThesaurusWordsValid("foo", [{ probability: 0.5, word: "foo" }]),
     ).toBe(false);
   });
 
-  it("validates duplicate synonyms", () => {
+  it("validates duplicate words", () => {
     expect(
       areThesaurusWordsValid("foo", [
         { probability: 0.5, word: "bar" },
