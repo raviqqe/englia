@@ -6,7 +6,7 @@ import {
   deserializeThesaurusWords,
 } from "@/domain.js";
 
-export class SynonymCache implements DeletableCache {
+export class ThesaurusWordCache implements DeletableCache {
   constructor(private readonly cache: StreamCache & DeletableCache) {}
 
   public async *getOrSet(
