@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { SynonymSet } from "@/app/components/client/SynonymSet.jsx";
 import { WordPage } from "../../WordPage.jsx";
+import { SynonymSet } from "@/app/components/client/SynonymSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 

@@ -20,7 +20,7 @@ export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
       antonyms
         ? clientApiClient.listAntonyms(word)
         : clientApiClient.listSynonyms(word),
-    [word],
+    [word, antonyms],
   );
   const { done, error, value } = useAutomaticAsyncIterable(iterable);
   const synonyms = useMemo(
