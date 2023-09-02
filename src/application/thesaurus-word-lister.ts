@@ -6,7 +6,7 @@ import {
   type ThesaurusService,
 } from "@/infrastructure.js";
 
-export class SynonymLister {
+export class ThesaurusWordLister {
   constructor(
     private readonly service: ThesaurusService,
     private readonly existenceChecker: WordExistenceChecker,

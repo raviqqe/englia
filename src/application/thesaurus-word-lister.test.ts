@@ -1,7 +1,7 @@
 import { toArray } from "@raviqqe/hidash/promise";
 import { beforeEach, expect, it } from "vitest";
 import { CanonicalFormFinder } from "./canonical-form-finder.js";
-import { SynonymLister } from "./synonym-lister.js";
+import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
 import {
   thesaurusService,
@@ -9,7 +9,7 @@ import {
   wordEventRepository,
 } from "@/infrastructure/test.js";
 
-const lister = new SynonymLister(
+const lister = new ThesaurusWordLister(
   thesaurusService,
   new WordExistenceChecker(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
