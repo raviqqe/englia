@@ -13,7 +13,7 @@ import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
-import { type Synonym, type SimpleWordDefinition } from "@/domain.js";
+import { type ThesaurusWord, type SimpleWordDefinition } from "@/domain.js";
 
 export class ClientApiClient {
   private readonly client: Client = new Client(async () => ({
@@ -57,7 +57,7 @@ export class ClientApiClient {
     return query<typeof variantApi.GET>("/api/variants", word);
   }
 
-  public async *listSynonyms(word: string): AsyncIterable<Synonym> {
+  public async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
     yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
   }
 

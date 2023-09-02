@@ -8,7 +8,7 @@ import { ExampleLister } from "@/application/example-lister.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
-import { SynonymLister } from "@/application/synonym-lister.js";
+import { ThesaurusWordLister } from "@/application/thesaurus-word-lister.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
@@ -114,7 +114,7 @@ export const exampleLister = new ExampleLister(
   canonicalFormFinder,
 );
 
-export const synonymLister = new SynonymLister(
+export const thesaurusWordLister = new ThesaurusWordLister(
   synonymService,
   wordExistenceChecker,
   canonicalFormFinder,

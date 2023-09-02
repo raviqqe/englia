@@ -1,12 +1,12 @@
 import { type CanonicalFormFinder } from "./canonical-form-finder.js";
 import { type WordExistenceChecker } from "./word-existence-checker.js";
-import { type Synonym } from "@/domain.js";
+import { type ThesaurusWord } from "@/domain.js";
 import {
   type WordEventRepository,
   type ThesaurusService,
 } from "@/infrastructure.js";
 
-export class SynonymLister {
+export class ThesaurusWordLister {
   constructor(
     private readonly service: ThesaurusService,
     private readonly existenceChecker: WordExistenceChecker,
@@ -14,7 +14,7 @@ export class SynonymLister {
     private readonly eventRepository?: WordEventRepository,
   ) {}
 
-  public async *list(word: string): AsyncIterable<Synonym> {
+  public async *list(word: string): AsyncIterable<ThesaurusWord> {
     const canonicalForm = await this.canonicalFormFinder.find(word);
 
     if (!canonicalForm) {

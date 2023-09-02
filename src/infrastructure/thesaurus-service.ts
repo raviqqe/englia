@@ -1,5 +1,5 @@
-import { type Synonym } from "@/domain.js";
+import { type ThesaurusWord } from "@/domain.js";
 
 export interface ThesaurusService {
-  list: (word: string) => AsyncIterable<Synonym>;
+  list: (word: string) => AsyncIterable<ThesaurusWord>;
 }
