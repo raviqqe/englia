@@ -5,6 +5,7 @@ export const runtime = "edge";
 
 export default (): JSX.Element => (
   <TopPage
+    antonyms={false}
     pluralTitle="synonyms"
     welcomeMessage={
       <WelcomeMessage emoji="🫶" title="Synonyms">

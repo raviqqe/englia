@@ -1,15 +1,20 @@
 import { type ReactNode } from "react";
 import { Link } from "./Link.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
-import { buildDefinitionUrl, buildSynonymUrl } from "@/app/utility.js";
+import {
+  buildAntonymUrl,
+  buildDefinitionUrl,
+  buildSynonymUrl,
+} from "@/app/utility.js";
 
-interface Props {
+export interface Props {
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
   intensity?: number;
   prefetch?: boolean;
   synonymLinkDisabled?: boolean;
+  antonymLinkDisabled?: boolean;
 }
 
 export const WordDefinitionPreview = ({
@@ -18,6 +23,7 @@ export const WordDefinitionPreview = ({
   description,
   prefetch,
   synonymLinkDisabled,
+  antonymLinkDisabled,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <h2 className={styles.title}>{word}</h2>
@@ -34,6 +40,14 @@ export const WordDefinitionPreview = ({
           ・
           <Link href={buildSynonymUrl(word)} prefetch={prefetch}>
             Synonyms
+          </Link>
+        </>
+      )}
+      {!antonymLinkDisabled && (
+        <>
+          ・
+          <Link href={buildAntonymUrl(word)} prefetch={prefetch}>
+            Antonyms
           </Link>
         </>
       )}

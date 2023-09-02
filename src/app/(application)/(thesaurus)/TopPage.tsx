@@ -11,11 +11,13 @@ import configuration from "@/configuration.json";
 interface Props {
   pluralTitle: string;
   welcomeMessage: ReactNode;
+  antonyms: boolean;
 }
 
 export const TopPage = ({
   pluralTitle,
   welcomeMessage,
+  antonyms,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <Title badge={<AiBadge />}>{capitalize(pluralTitle)}</Title>
@@ -25,7 +27,11 @@ export const TopPage = ({
         <WordDefinitionPreviewList>
           {configuration.thesaurus.words.map((word) => (
             <li key={word}>
-              <WordDefinitionPreview word={word} />
+              <WordDefinitionPreview
+                word={word}
+                synonymLinkDisabled={antonyms}
+                antonymLinkDisabled={!antonyms}
+              />
             </li>
           ))}
         </WordDefinitionPreviewList>

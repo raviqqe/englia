@@ -22,6 +22,7 @@ export const WordsOfTheDay = async ({
             <WordDefinitionPreview
               prefetch={prefetch}
               synonymLinkDisabled
+              antonymLinkDisabled
               word={word}
             />
           </li>
