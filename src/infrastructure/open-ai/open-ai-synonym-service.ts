@@ -1,13 +1,13 @@
 import { parse } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/hidash/promise";
 import { z } from "zod";
-import { type ThesaurusService } from "../thesaurus-service.js";
+import { type SynonymService } from "../synonym-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { buildSynonymPrompt, type Synonym } from "@/domain.js";
 
 const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
 
-export class OpenAiThesaurusService implements ThesaurusService {
+export class OpenAiSynonymService implements SynonymService {
   constructor(
     private readonly chatCompleter: OpenAiChatCompleter,
     private readonly limit: number,

@@ -9,7 +9,7 @@ export * from "./infrastructure/http.js";
 export * from "./infrastructure/logger.js";
 export * from "./infrastructure/search-history-repository.js";
 export * from "./infrastructure/singleton-cache.js";
-export * from "./infrastructure/thesaurus-service.js";
+export * from "./infrastructure/synonym-service.js";
 export * from "./infrastructure/word-event-repository.js";
 export * from "./infrastructure/word-list-repository.js";
 export * from "./infrastructure/word-suggestion-service.js";

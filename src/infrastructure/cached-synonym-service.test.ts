@@ -1,9 +1,9 @@
 import { toArray } from "@raviqqe/hidash/promise";
 import { toStream } from "@raviqqe/hidash/stream";
 import { it, expect } from "vitest";
-import { CachedThesaurusService } from "./cached-thesaurus-service.js";
+import { CachedSynonymService } from "./cached-synonym-service.js";
 import { SynonymCache } from "./synonym-cache.js";
-import { thesaurusService, streamCache } from "./test.js";
+import { synonymService, streamCache } from "./test.js";
 
 it("lists valid synonyms", async () => {
   const synonym = { similarity: 1, word: "bar" };
@@ -15,8 +15,8 @@ it("lists valid synonyms", async () => {
       })(),
     ),
   );
-  const service = new CachedThesaurusService(
-    thesaurusService,
+  const service = new CachedSynonymService(
+    synonymService,
     new SynonymCache(streamCache),
   );
 
@@ -35,8 +35,8 @@ it("deletes cache if synonyms are invalid", async () => {
       })(),
     ),
   );
-  const service = new CachedThesaurusService(
-    thesaurusService,
+  const service = new CachedSynonymService(
+    synonymService,
     new SynonymCache(streamCache),
   );
 

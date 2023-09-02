@@ -4,13 +4,13 @@ import { CanonicalFormFinder } from "./canonical-form-finder.js";
 import { SynonymLister } from "./synonym-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
 import {
-  thesaurusService,
+  synonymService,
   dictionaryService,
   wordEventRepository,
 } from "@/infrastructure/test.js";
 
 const lister = new SynonymLister(
-  thesaurusService,
+  synonymService,
   new WordExistenceChecker(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
   wordEventRepository,
@@ -25,7 +25,7 @@ beforeEach(() => {
 it("lists synonyms", async () => {
   const synonym = { similarity: 1, word: "foo" };
 
-  thesaurusService.list.mockImplementation(async function* () {
+  synonymService.list.mockImplementation(async function* () {
     yield synonym;
   });
 
@@ -35,7 +35,7 @@ it("lists synonyms", async () => {
 it("does not list any nonexistent word", async () => {
   const synonym = { similarity: 1, word: "foo" };
 
-  thesaurusService.list.mockImplementation(async function* () {
+  synonymService.list.mockImplementation(async function* () {
     yield synonym;
   });
   dictionaryService.search.mockResolvedValue(null);

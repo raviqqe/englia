@@ -16,14 +16,14 @@ import { WordSuggester } from "@/application/word-suggester.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
+import { CachedSynonymService } from "@/infrastructure/cached-synonym-service.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
 import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
-  OpenAiThesaurusService,
+  OpenAiSynonymService,
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
@@ -36,7 +36,7 @@ import {
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
-  type ThesaurusService,
+  type SynonymService,
 } from "@/infrastructure.js";
 
 // Infrastructure
@@ -68,8 +68,8 @@ const exampleGenerationService: ExampleGenerationService =
     new ExampleCache(new VercelBlobStreamCache(new VercelBlob("examples"))),
   );
 
-const thesaurusService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
+const synonymService: SynonymService = new CachedSynonymService(
+  new OpenAiSynonymService(openAiChatCompleter, configuration.synonym.limit),
   new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms"))),
 );
 
@@ -111,7 +111,7 @@ export const exampleLister = new ExampleLister(
 );
 
 export const synonymLister = new SynonymLister(
-  thesaurusService,
+  synonymService,
   wordExistenceChecker,
   canonicalFormFinder,
 );

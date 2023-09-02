@@ -3,12 +3,12 @@ import { type WordExistenceChecker } from "./word-existence-checker.js";
 import { type Synonym } from "@/domain.js";
 import {
   type WordEventRepository,
-  type ThesaurusService,
+  type SynonymService,
 } from "@/infrastructure.js";
 
 export class SynonymLister {
   constructor(
-    private readonly service: ThesaurusService,
+    private readonly service: SynonymService,
     private readonly existenceChecker: WordExistenceChecker,
     private readonly canonicalFormFinder: CanonicalFormFinder,
     private readonly eventRepository?: WordEventRepository,
