@@ -61,6 +61,9 @@ export const buildDefinitionUrl = (word: string): string =>
 export const buildSynonymUrl = (word: string): string =>
   buildWordLink("/synonym", word);
 
+export const buildAntonymUrl = (word: string): string =>
+  buildWordLink("/antonym", word);
+
 export const buildCanonicalUrl = (path: string): string =>
   `https://${configuration.domain}${path}`;
 

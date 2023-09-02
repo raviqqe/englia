@@ -3,7 +3,10 @@
 import { use, cache, Suspense } from "react";
 import { LoadingText } from "../LoadingText.jsx";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
-import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.jsx";
+import {
+  WordDefinitionPreview as Preview,
+  type Props as PreviewProps,
+} from "../WordDefinitionPreview.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
@@ -23,12 +26,15 @@ const Description = ({ word }: { word: string }): JSX.Element => (
   <>{use(findDefinition(word)).description}</>
 );
 
-interface Props {
-  word: string;
-  intensity?: number;
-  prefetch?: boolean;
-  synonymLinkDisabled?: boolean;
-}
+interface Props
+  extends Pick<
+    PreviewProps,
+    | "word"
+    | "intensity"
+    | "prefetch"
+    | "synonymLinkDisabled"
+    | "antonymLinkDisabled"
+  > {}
 
 export const WordDefinitionPreview = ({
   word,

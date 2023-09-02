@@ -20,6 +20,7 @@ export const WordsOfTheDay = async ({
         .map((word) => (
           <li key={word}>
             <WordDefinitionPreview
+              antonymLinkDisabled
               prefetch={prefetch}
               synonymLinkDisabled
               word={word}
