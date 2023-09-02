@@ -1,11 +1,11 @@
-import { type SynonymCache } from "./synonym-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
+import { type ThesaurusWordCache } from "./thesaurus-word-cache.js";
 import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
 export class CachedThesaurusService implements ThesaurusService {
   constructor(
     private readonly service: ThesaurusService,
-    private readonly cache: SynonymCache,
+    private readonly cache: ThesaurusWordCache,
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
