@@ -38,6 +38,7 @@
     "deploy": "firebase deploy",
     "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
     "blob:list": "tsx src/scripts/list-vercel-blob.ts",
+    "blob:test": "tsx src/scripts/test-vercel-blob.ts",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
