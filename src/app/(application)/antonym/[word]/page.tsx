@@ -1,12 +1,8 @@
 import { type Metadata } from "next";
-import styles from "./page.module.scss";
-import { AiBadge } from "@/app/components/AiBadge.jsx";
-import { Title } from "@/app/components/Title.jsx";
-import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { SynonymSet } from "@/app/components/client/SynonymSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
-import { wordExistenceChecker } from "@/main/edge.js";
+import { ThesaurusWordPage } from "@/app/components/server/ThesaurusWordPage.jsx";
 
 export const runtime = "edge";
 
@@ -26,13 +22,8 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
   await redirectToCanonicalForm("/antonym", word);
 
   return (
-    <div className={styles.container}>
-      <Title badge={<AiBadge />}>Antonyms of "{word}"</Title>
-      {(await wordExistenceChecker.check(word)) ? (
-        <SynonymSet word={word} />
-      ) : (
-        <WordNotFoundMessage word={word} />
-      )}
-    </div>
+    <ThesaurusWordPage word={word} plural="Antonyms">
+      <SynonymSet word={word} />
+    </ThesaurusWordPage>
   );
 };
