@@ -11,6 +11,7 @@ import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/up
 import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route.js";
 import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
+import type * as antonymApi from "@/app/api/antonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
 import { type ThesaurusWord, type SimpleWordDefinition } from "@/domain.js";
@@ -59,6 +60,10 @@ export class ClientApiClient {
 
   public async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
     yield* queryStream<typeof synonymApi.GET>("/api/synonyms", word);
+  }
+
+  public async *listAntonyms(word: string): AsyncIterable<ThesaurusWord> {
+    yield* queryStream<typeof antonymApi.GET>("/api/antonyms", word);
   }
 
   public async *listExamples(
