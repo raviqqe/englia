@@ -1,11 +1,18 @@
 import { list } from "@vercel/blob";
 
-const [, , prefix] = process.argv;
+const prefix = "examples/description";
 
 // eslint-disable-next-line no-console
 console.log({ prefix });
 
-for (const { url } of (await list({ limit: 10, prefix })).blobs) {
-  // eslint-disable-next-line no-console
-  console.log(url);
-}
+const measureTime = async (name: string, callback: () => Promise<void>) => {
+  const time = Date.now();
+
+  await callback();
+
+  console.log({ name, time: Date.now() - time });
+};
+
+await measureTime("list", async () => {
+  await list({ limit: 10, prefix });
+});
