@@ -7,7 +7,7 @@ export default (): JSX.Element => (
   <TopPage
     pluralTitle="antonyms"
     welcomeMessage={
-      <WelcomeMessage emoji="❌" title="Antonyms">
+      <WelcomeMessage emoji="🐜" title="Antonyms">
         Explore Englia Antonyms! Enrich your vocabulary and communication with
         our AI-powered antonym search. Discover contrasting words for greater
         expression. Elevate your language skills now!
