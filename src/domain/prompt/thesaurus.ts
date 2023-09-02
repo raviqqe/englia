@@ -89,3 +89,6 @@ const examples: [Example, ...Example[]] = [
 
 export const buildSynonymPrompt = (input: string, limit: number): string =>
   buildPrompt(buildDescription(limit), examples, input);
+
+export const buildAntonymPrompt = (input: string, limit: number): string =>
+  buildPrompt(buildDescription(limit), examples, input);
