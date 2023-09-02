@@ -1,8 +1,3 @@
-import styles from "./loading.module.scss";
-import { Loading } from "@/app/components.js";
+import { LoadingPage } from "../LoadingPage.jsx";
 
-export default (): JSX.Element => (
-  <div className={styles.container}>
-    <Loading />
-  </div>
-);
+export default (): JSX.Element => <LoadingPage />;
