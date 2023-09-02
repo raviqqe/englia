@@ -12,28 +12,28 @@ import { normalizeText } from "./text.js";
 
 export interface Synonym {
   word: string;
-  similarity: number;
+  probability: number;
 }
 
-const synonymType = z.object({ similarity: z.number(), word: z.string() });
+const synonymType = z.object({ probability: z.number(), word: z.string() });
 
 export const validateSynonym = (synonym: unknown): Synonym =>
   synonymType.parse(synonym);
 
-export const normalizeSynonymSimilarities = (
+export const normalizeSynonymProbabilities = (
   synonyms: Synonym[],
 ): Synonym[] => {
   if (!synonyms.length) {
     return synonyms;
   }
 
-  const similarities = synonyms.map(({ similarity }) => similarity);
-  const minimum = Math.min(...similarities);
-  const unit = Math.max(...similarities) - minimum;
+  const probabilities = synonyms.map(({ probability }) => probability);
+  const minimum = Math.min(...probabilities);
+  const unit = Math.max(...probabilities) - minimum;
 
-  return synonyms.map(({ similarity, ...rest }) => ({
+  return synonyms.map(({ probability, ...rest }) => ({
     ...rest,
-    similarity: unit && (similarity - minimum) / unit,
+    probability: unit && (probability - minimum) / unit,
   }));
 };
 

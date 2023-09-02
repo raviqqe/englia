@@ -6,7 +6,7 @@ import { SynonymCache } from "./synonym-cache.js";
 import { thesaurusService, streamCache } from "./test.js";
 
 it("lists valid synonyms", async () => {
-  const synonym = { similarity: 1, word: "bar" };
+  const synonym = { probability: 1, word: "bar" };
 
   streamCache.getOrSet.mockImplementation(async () =>
     toStream(
@@ -26,7 +26,7 @@ it("lists valid synonyms", async () => {
 });
 
 it("deletes cache if synonyms are invalid", async () => {
-  const synonym = { similarity: 1, word: "BAR" };
+  const synonym = { probability: 1, word: "BAR" };
 
   streamCache.getOrSet.mockImplementation(async () =>
     toStream(
