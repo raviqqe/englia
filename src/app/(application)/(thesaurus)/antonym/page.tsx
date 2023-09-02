@@ -8,9 +8,9 @@ export default (): JSX.Element => (
     pluralTitle="antonyms"
     welcomeMessage={
       <WelcomeMessage emoji="❌" title="Antonyms">
-        Enhance your language choices with Englia Antonyms. Discover a wealth of
-        alternative words to elevate your writing and communication. Explore
-        now!
+        Explore Englia Antonyms! Enrich your vocabulary and communication with
+        our AI-powered antonym search. Discover contrasting words for greater
+        expression. Elevate your language skills now!
       </WelcomeMessage>
     }
   />
