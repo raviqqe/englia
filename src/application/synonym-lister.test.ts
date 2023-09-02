@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 it("lists synonyms", async () => {
-  const synonym = { similarity: 1, word: "foo" };
+  const synonym = { probability: 1, word: "foo" };
 
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;
@@ -33,7 +33,7 @@ it("lists synonyms", async () => {
 });
 
 it("does not list any nonexistent word", async () => {
-  const synonym = { similarity: 1, word: "foo" };
+  const synonym = { probability: 1, word: "foo" };
 
   thesaurusService.list.mockImplementation(async function* () {
     yield synonym;

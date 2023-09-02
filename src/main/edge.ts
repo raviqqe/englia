@@ -70,7 +70,7 @@ const exampleGenerationService: ExampleGenerationService =
 
 const thesaurusService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(openAiChatCompleter, configuration.synonym.limit),
-  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms"))),
+  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms/v2"))),
 );
 
 // Application

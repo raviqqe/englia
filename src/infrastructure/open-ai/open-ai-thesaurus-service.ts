@@ -16,7 +16,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
   public async *list(input: string): AsyncIterable<Synonym> {
     const words = new Set([input]);
 
-    for await (const [similarity, word] of map(
+    for await (const [probability, word] of map(
       parse(this.chatCompleter.complete(buildSynonymPrompt(input, this.limit))),
       (row) => rowType.parse(row),
     )) {
@@ -24,7 +24,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
         continue;
       }
 
-      const synonym = { similarity: Number(similarity), word };
+      const synonym = { probability: Number(probability), word };
 
       yield synonym;
       words.add(synonym.word);
