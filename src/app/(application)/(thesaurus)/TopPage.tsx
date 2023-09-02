@@ -28,9 +28,9 @@ export const TopPage = ({
           {configuration.thesaurus.words.map((word) => (
             <li key={word}>
               <WordDefinitionPreview
-                word={word}
-                synonymLinkDisabled={antonyms}
                 antonymLinkDisabled={!antonyms}
+                synonymLinkDisabled={antonyms}
+                word={word}
               />
             </li>
           ))}

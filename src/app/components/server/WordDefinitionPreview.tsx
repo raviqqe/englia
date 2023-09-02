@@ -1,7 +1,7 @@
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import {
   WordDefinitionPreview as Preview,
-  Props as PreviewProps,
+  type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
 import { serverApiClient } from "@/main/edge.js";
 
