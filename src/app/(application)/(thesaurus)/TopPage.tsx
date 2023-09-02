@@ -23,7 +23,7 @@ export const TopPage = ({
     <Title badge={<AiBadge />}>{capitalize(pluralTitle)}</Title>
     <div className={styles.content}>
       {welcomeMessage}
-      <Section title="Let's look up ${plural.toLowercase()} of...">
+      <Section title={`Let's look up ${pluralTitle.toLowerCase()} of...`}>
         <WordDefinitionPreviewList>
           {configuration.thesaurus.words.map((word) => (
             <li key={word}>
