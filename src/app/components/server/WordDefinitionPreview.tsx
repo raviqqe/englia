@@ -1,19 +1,22 @@
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
-import { WordDefinitionPreview as Preview } from "../WordDefinitionPreview.jsx";
+import {
+  WordDefinitionPreview as Preview,
+  type Props as PreviewProps,
+} from "../WordDefinitionPreview.jsx";
 import { serverApiClient } from "@/main/edge.js";
 
-interface Props {
-  word: string;
-  prefetch?: boolean;
-  synonymLinkDisabled?: boolean;
-}
+interface Props
+  extends Pick<
+    PreviewProps,
+    "word" | "prefetch" | "synonymLinkDisabled" | "antonymLinkDisabled"
+  > {}
 
 export const WordDefinitionPreview = async ({
   word,
-  prefetch,
-  synonymLinkDisabled,
+  ...props
 }: Props): Promise<JSX.Element> => (
   <Preview
+    {...props}
     description={
       (await serverApiClient.findSimpleWordDefinition(word)).description
     }
@@ -22,8 +25,6 @@ export const WordDefinitionPreview = async ({
         partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
       />
     }
-    prefetch={prefetch}
-    synonymLinkDisabled={synonymLinkDisabled}
     word={word}
   />
 );

@@ -1,0 +1,11 @@
+.container {
+  composes: container from "@/app/search.module.scss";
+}
+
+.searchBar {
+  composes: searchBar from "@/app/search.module.scss";
+}
+
+.ad {
+  grid-area: side;
+}
