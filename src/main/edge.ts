@@ -27,7 +27,7 @@ import {
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
-import { SynonymCache } from "@/infrastructure/synonym-cache.js";
+import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
@@ -74,7 +74,9 @@ const synonymService: ThesaurusService = new CachedThesaurusService(
     configuration.thesaurus.limit,
     false,
   ),
-  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("synonyms/v2"))),
+  new ThesaurusWordCache(
+    new VercelBlobStreamCache(new VercelBlob("synonyms/v2")),
+  ),
 );
 
 const antonymService: ThesaurusService = new CachedThesaurusService(
@@ -83,7 +85,9 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
     configuration.thesaurus.limit,
     true,
   ),
-  new SynonymCache(new VercelBlobStreamCache(new VercelBlob("antonyms/v2"))),
+  new ThesaurusWordCache(
+    new VercelBlobStreamCache(new VercelBlob("antonyms/v2")),
+  ),
 );
 
 // Application
