@@ -2,18 +2,18 @@ import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
 const buildDescription = (limit: number): string =>
   `
-List synonyms of a given word with their similarities.
+List synonyms of a given word with their probabilities.
 
 # Output format
 
 - CSV
-	- Each line has cells of a similarity and word in this order.
+	- Each line has cells of a probability and word in this order.
 	- Maximum number of rows: ${limit}
 - Words must be in lower case unless if they are necessary to be capitalized.
 	- Examples: good, bad, go, find
 	- Exceptions: English, USA
-- Similarity must be a real number in the range from 0 to 1.
-- Rows are sorted by their values of similarity in the descending order.
+- Probability must be a real number in the range from 0 to 1.
+- Rows are sorted by their values of probability in the descending order.
 - Words must be unique among rows.
 - The input word itself must not be included.
 - You must generate only the output but no prologue text.
