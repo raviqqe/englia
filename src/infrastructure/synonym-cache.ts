@@ -1,7 +1,7 @@
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import {
-  type Synonym,
+  type ThesaurusWord,
   serializeSynonyms,
   deserializeSynonyms,
 } from "@/domain.js";
@@ -11,8 +11,8 @@ export class SynonymCache implements DeletableCache {
 
   public async *getOrSet(
     word: string,
-    getValue: () => AsyncIterable<Synonym>,
-  ): AsyncIterable<Synonym> {
+    getValue: () => AsyncIterable<ThesaurusWord>,
+  ): AsyncIterable<ThesaurusWord> {
     yield* deserializeSynonyms(
       await this.cache.getOrSet(
         word,

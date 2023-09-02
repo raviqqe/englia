@@ -10,19 +10,19 @@ import { isLowerCase, isUpperCase } from "@raviqqe/hidash/string";
 import { z } from "zod";
 import { normalizeText } from "./text.js";
 
-export interface Synonym {
+export interface ThesaurusWord {
   word: string;
   probability: number;
 }
 
 const synonymType = z.object({ probability: z.number(), word: z.string() });
 
-export const validateSynonym = (synonym: unknown): Synonym =>
+export const validateSynonym = (synonym: unknown): ThesaurusWord =>
   synonymType.parse(synonym);
 
 export const normalizeSynonymProbabilities = (
-  synonyms: Synonym[],
-): Synonym[] => {
+  synonyms: ThesaurusWord[],
+): ThesaurusWord[] => {
   if (!synonyms.length) {
     return synonyms;
   }
@@ -38,18 +38,18 @@ export const normalizeSynonymProbabilities = (
 };
 
 export const serializeSynonyms = (
-  synonyms: AsyncIterable<Synonym>,
+  synonyms: AsyncIterable<ThesaurusWord>,
 ): ReadableStream<Uint8Array> =>
   toByteStream(toStream(stringifyLines(synonyms)));
 
 export const deserializeSynonyms = (
   stream: ReadableStream<Uint8Array>,
-): AsyncIterable<Synonym> =>
+): AsyncIterable<ThesaurusWord> =>
   map(parseLines(toIterable(toStringStream(stream))), validateSynonym);
 
 export const areSynonymsValid = (
   word: string,
-  synonyms: Synonym[],
+  synonyms: ThesaurusWord[],
 ): boolean => {
   word = normalizeText(word);
 
