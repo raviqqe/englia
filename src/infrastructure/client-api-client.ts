@@ -1,5 +1,6 @@
 import { type Auth } from "firebase/auth";
 import { Client, query, queryStream } from "onerpc/client";
+import type * as antonymApi from "@/app/api/antonyms/route.js";
 import type * as existenceApi from "@/app/api/definitions/existence/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
@@ -11,7 +12,6 @@ import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/up
 import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route.js";
 import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
-import type * as antonymApi from "@/app/api/antonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
 import { type ThesaurusWord, type SimpleWordDefinition } from "@/domain.js";
