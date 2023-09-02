@@ -14,5 +14,15 @@ const measureTime = async (name: string, callback: () => Promise<void>) => {
 };
 
 await measureTime("list", async () => {
-  await list({ limit: 10, prefix });
+  await list({ limit: 1, prefix });
+});
+
+const [blob] = (await list({ limit: 1, prefix })).blobs;
+
+if (!blob) {
+  throw new Error("Failed to fetch blob");
+}
+
+await measureTime("get", async () => {
+  await (await fetch(blob.url)).text();
 });
