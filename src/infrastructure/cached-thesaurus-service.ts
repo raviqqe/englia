@@ -1,5 +1,5 @@
-import { type ThesaurusWordCache } from "./thesaurus-word-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
+import { type ThesaurusWordCache } from "./thesaurus-word-cache.js";
 import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
 export class CachedThesaurusService implements ThesaurusService {

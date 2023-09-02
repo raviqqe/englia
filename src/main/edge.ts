@@ -74,7 +74,9 @@ const synonymService: ThesaurusService = new CachedThesaurusService(
     configuration.thesaurus.limit,
     false,
   ),
-  new ThesaurusWordCache(new VercelBlobStreamCache(new VercelBlob("synonyms/v2"))),
+  new ThesaurusWordCache(
+    new VercelBlobStreamCache(new VercelBlob("synonyms/v2")),
+  ),
 );
 
 const antonymService: ThesaurusService = new CachedThesaurusService(
@@ -83,7 +85,9 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
     configuration.thesaurus.limit,
     true,
   ),
-  new ThesaurusWordCache(new VercelBlobStreamCache(new VercelBlob("antonyms/v2"))),
+  new ThesaurusWordCache(
+    new VercelBlobStreamCache(new VercelBlob("antonyms/v2")),
+  ),
 );
 
 // Application

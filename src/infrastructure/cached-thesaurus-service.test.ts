@@ -2,8 +2,8 @@ import { toArray } from "@raviqqe/hidash/promise";
 import { toStream } from "@raviqqe/hidash/stream";
 import { it, expect } from "vitest";
 import { CachedThesaurusService } from "./cached-thesaurus-service.js";
-import { ThesaurusWordCache } from "./thesaurus-word-cache.js";
 import { thesaurusService, streamCache } from "./test.js";
+import { ThesaurusWordCache } from "./thesaurus-word-cache.js";
 
 it("lists valid synonyms", async () => {
   const synonym = { probability: 1, word: "bar" };
