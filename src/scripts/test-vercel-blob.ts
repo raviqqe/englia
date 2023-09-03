@@ -1,9 +1,10 @@
-import { list } from "@vercel/blob";
+import { list, put } from "@vercel/blob";
 
 const prefix = "examples/description";
+const path = `${prefix}/data`;
 
 // eslint-disable-next-line no-console
-console.log({ prefix });
+console.log({ prefix, path });
 
 const measureTime = async (name: string, callback: () => Promise<void>) => {
   const time = Date.now();
@@ -13,6 +14,10 @@ const measureTime = async (name: string, callback: () => Promise<void>) => {
   // eslint-disable-next-line no-console
   console.log({ name, time: Date.now() - time });
 };
+
+await measureTime("put", async () => {
+  await put(path, "", { access: "public" });
+});
 
 await measureTime("list", async () => {
   await list({ limit: 1, prefix });
