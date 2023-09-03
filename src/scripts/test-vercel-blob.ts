@@ -1,7 +1,7 @@
 import { list, put } from "@vercel/blob";
 
 const prefix = `test/${encodeURIComponent(
-  new URLSearchParams({ name: "apple", description: "red fruit" }).toString(),
+  new URLSearchParams({ description: "red fruit", name: "apple" }).toString(),
 )}`;
 const path = `${prefix}/data`;
 
@@ -22,6 +22,7 @@ await measureTime("put", async () => {
 });
 
 await measureTime("list", async () => {
+  // eslint-disable-next-line no-console
   console.log(await list({ limit: 1, prefix }));
 });
 
