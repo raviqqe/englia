@@ -72,7 +72,7 @@ const nextConfiguration = {
       ],
     },
     serverActions: true,
-    turbo: process.env.CI ? undefined : {},
+    turbo: {},
     webpackBuildWorker: true,
   },
   poweredByHeader: false,
