@@ -16,7 +16,7 @@ const measureTime = async (name: string, callback: () => Promise<void>) => {
 };
 
 await measureTime("put", async () => {
-  await put(path, "", { access: "public" });
+  await put(path, "Hello, world!", { access: "public" });
 });
 
 await measureTime("list", async () => {
