@@ -6,7 +6,7 @@ const prefix = `test/${encodeURIComponent(
 const path = `${prefix}/data`;
 
 // eslint-disable-next-line no-console
-console.log({ prefix, path });
+console.log({ path, prefix });
 
 const measureTime = async (name: string, callback: () => Promise<void>) => {
   const time = Date.now();
