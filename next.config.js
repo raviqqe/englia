@@ -73,7 +73,6 @@ const nextConfiguration = {
     },
     serverActions: true,
     turbo: {},
-    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
