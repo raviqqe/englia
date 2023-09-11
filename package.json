@@ -65,7 +65,7 @@
     "googleapis": "^126.0.1",
     "htmlparser2": "^9.0.0",
     "json-canonicalize": "^1.0.6",
-    "ky": "^1.0.0",
+    "ky": "^1.0.1",
     "localforage": "^1.10.0",
     "lodash-unified": "^1.0.3",
     "next": "^13.4.19",
