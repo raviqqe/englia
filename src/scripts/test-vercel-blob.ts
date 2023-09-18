@@ -1,9 +1,12 @@
-import { list } from "@vercel/blob";
+import { list, put } from "@vercel/blob";
 
-const prefix = "examples/description";
+const prefix = `test/${encodeURIComponent(
+  new URLSearchParams({ description: "red fruit", name: "apple" }).toString(),
+)}`;
+const path = `${prefix}/data`;
 
 // eslint-disable-next-line no-console
-console.log({ prefix });
+console.log({ path, prefix });
 
 const measureTime = async (name: string, callback: () => Promise<void>) => {
   const time = Date.now();
@@ -14,8 +17,13 @@ const measureTime = async (name: string, callback: () => Promise<void>) => {
   console.log({ name, time: Date.now() - time });
 };
 
+await measureTime("put", async () => {
+  await put(path, "Hello, world!", { access: "public" });
+});
+
 await measureTime("list", async () => {
-  await list({ limit: 1, prefix });
+  // eslint-disable-next-line no-console
+  console.log(await list({ limit: 1, prefix }));
 });
 
 const [blob] = (await list({ limit: 1, prefix })).blobs;
