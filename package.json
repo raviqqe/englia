@@ -94,7 +94,7 @@
     "@sentry/cli": "^2.20.7",
     "@testing-library/react": "^14.0.0",
     "@types/mdx": "^2.0.7",
-    "@types/node": "^20.6.0",
+    "@types/node": "^20.6.2",
     "@types/react": "^18.2.21",
     "@types/react-dom": "^18.2.7",
     "@types/sort-json": "^2.0.1",
