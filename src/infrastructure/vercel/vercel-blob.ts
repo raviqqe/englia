@@ -1,4 +1,4 @@
-import { type PutCommandOptions, del, list, put } from "@vercel/blob";
+import { del, list, put } from "@vercel/blob";
 import { HttpError } from "../http.js";
 
 export class VercelBlob {
@@ -24,7 +24,7 @@ export class VercelBlob {
   public async put(
     key: string,
     value: string | ReadableStream,
-    options: Pick<PutCommandOptions, "contentType"> = {},
+    options: { contentType?: string } = {},
   ): Promise<void> {
     // TODO Make the access private when it is supported.
     // https://vercel.com/docs/storage/vercel-blob/using-blob-sdk#put
