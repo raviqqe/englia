@@ -17,11 +17,11 @@ const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
   console.log({ name, time: Date.now() - time, value });
 };
 
-await measureTime("put", async () => {
-  await put(path, "Hello, world!", { access: "public" });
-});
+await measureTime("put", () =>
+  put(path, "Hello, world!", { access: "public" }),
+);
 
-await measureTime("list", async () => await list({ limit: 1, prefix }));
+await measureTime("list", () => list({ limit: 1, prefix }));
 
 const [blob] = (await list({ limit: 1, prefix })).blobs;
 
@@ -29,4 +29,4 @@ if (!blob) {
   throw new Error("Failed to fetch blob");
 }
 
-await measureTime("get", async () => await (await fetch(blob.url)).text());
+await measureTime("get", async () => (await fetch(blob.url)).text());
