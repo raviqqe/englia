@@ -64,6 +64,7 @@ const nextConfiguration = {
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
+    optimizePackageImports: ["lodash-unified", "react-icons"],
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
       "*": [
