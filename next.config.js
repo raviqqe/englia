@@ -64,7 +64,14 @@ const nextConfiguration = {
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
-    optimizePackageImports: ["react-icons"],
+    optimizePackageImports: [
+      "firebase",
+      "googleapis",
+      "openai",
+      "react-host-toast",
+      "react-icons",
+      "react-use",
+    ],
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
       "*": [
