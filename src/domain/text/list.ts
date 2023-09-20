@@ -1,4 +1,4 @@
-import { compact } from "lodash-unified";
+import { compact } from "lodash";
 import { normalizeText } from "./normalization.js";
 
 export const parseList = (text: string): string[] =>

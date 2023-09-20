@@ -1,4 +1,4 @@
-import { uniq } from "lodash-unified";
+import { uniq } from "lodash";
 import { type WordDefinition } from "./word-definition.js";
 
 export const listWordVariants = (definition: WordDefinition): string[] =>

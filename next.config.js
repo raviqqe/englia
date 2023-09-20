@@ -1,5 +1,5 @@
 import { withSentryConfig } from "@sentry/nextjs";
-import { flow } from "lodash-unified";
+import lodash from "lodash";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
@@ -64,7 +64,7 @@ const nextConfiguration = {
     mdxRs: true,
     nextScriptWorkers: true,
     optimizeCss: true,
-    optimizePackageImports: ["lodash-unified", "react-icons"],
+    optimizePackageImports: ["react-icons"],
     // https://github.com/vercel/next.js/issues/42641
     outputFileTracingExcludes: {
       "*": [
@@ -130,7 +130,7 @@ const nextConfiguration = {
   }),
 };
 
-export default flow(
+export default lodash.flow(
   withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>

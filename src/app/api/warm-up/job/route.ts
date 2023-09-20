@@ -1,5 +1,5 @@
 import { sleep } from "@raviqqe/hidash/promise";
-import { range } from "lodash-unified";
+import { range } from "lodash";
 import { headers } from "next/headers.js";
 import configuration from "@/configuration.json";
 import { textHttpClient } from "@/main/edge.js";
