@@ -1,4 +1,4 @@
-import { capitalize } from "lodash-unified";
+import { capitalize } from "lodash";
 import { type ReactNode } from "react";
 import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";

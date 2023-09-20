@@ -1,5 +1,5 @@
 import { distance } from "fastest-levenshtein";
-import { sortBy } from "lodash-unified";
+import { sortBy } from "lodash";
 import { normalizeText } from "@/domain.js";
 import { type WordSuggestionService, type Cache } from "@/infrastructure.js";
 

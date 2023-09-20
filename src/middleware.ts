@@ -1,13 +1,14 @@
-import { NextResponse, type NextRequest } from "next/server.js";
+import { headers } from "next/headers.js";
+import { NextResponse } from "next/server.js";
 
 // spell-checker: disable-next-line
 const botPatterns = [/MJ12bot/i, /SemrushBot/i];
 
-export const middleware = (request: NextRequest): NextResponse => {
-  const headers = new Headers(request.headers);
-
+export const middleware = (): NextResponse => {
   if (
-    botPatterns.some((pattern) => pattern.test(headers.get("user-agent") ?? ""))
+    botPatterns.some((pattern) =>
+      pattern.test(headers().get("user-agent") ?? ""),
+    )
   ) {
     return new NextResponse(null, { status: 403 });
   }

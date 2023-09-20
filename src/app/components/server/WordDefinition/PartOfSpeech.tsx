@@ -1,4 +1,4 @@
-import { compact } from "lodash-unified";
+import { compact } from "lodash";
 import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.jsx";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";

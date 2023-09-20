@@ -1,4 +1,4 @@
-import { mapValues } from "lodash-unified";
+import { mapValues } from "lodash";
 import {
   isAndroid,
   isChrome,

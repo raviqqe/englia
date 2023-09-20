@@ -1,4 +1,4 @@
-import { size } from "lodash-unified";
+import { size } from "lodash";
 import { redirect } from "next/navigation.js";
 import { canonicalFormFinder } from "@/main/edge.js";
 

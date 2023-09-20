@@ -1,7 +1,7 @@
 "use client";
 
 import { defaultImport } from "default-import";
-import { zip } from "lodash-unified";
+import { zip } from "lodash";
 import { type ReactNode, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.jsx";
