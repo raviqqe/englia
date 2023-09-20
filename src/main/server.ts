@@ -38,9 +38,8 @@ const serviceAccountInitializer = new GoogleServiceAccountInitializer();
 
 const googlePlayDeveloperApiKeyPath =
   await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
-const firebaseKeyPath = await serviceAccountInitializer.initialize(
-  firebaseKeyName,
-);
+const firebaseKeyPath =
+  await serviceAccountInitializer.initialize(firebaseKeyName);
 
 const errorReporter: ErrorReporter = new SentryErrorReporter();
 
