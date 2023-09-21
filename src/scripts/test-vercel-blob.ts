@@ -8,20 +8,23 @@ const path = `${prefix}/data`;
 // eslint-disable-next-line no-console
 console.log({ path, prefix });
 
-const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
+const measureTime = async (name: string, callback: () => Promise<void>) => {
   const time = Date.now();
 
-  const value = await callback();
+  await callback();
 
   // eslint-disable-next-line no-console
-  console.log({ name, time: Date.now() - time, value });
+  console.log({ name, time: Date.now() - time });
 };
 
-await measureTime("put", () =>
-  put(path, "Hello, world!", { access: "public" }),
-);
+await measureTime("put", async () => {
+  await put(path, "Hello, world!", { access: "public" });
+});
 
-await measureTime("list", () => list({ limit: 1, prefix }));
+await measureTime("list", async () => {
+  // eslint-disable-next-line no-console
+  console.log(await list({ limit: 1, prefix }));
+});
 
 const [blob] = (await list({ limit: 1, prefix })).blobs;
 
@@ -29,4 +32,6 @@ if (!blob) {
   throw new Error("Failed to fetch blob");
 }
 
-await measureTime("get", async () => (await fetch(blob.url)).text());
+await measureTime("get", async () => {
+  await (await fetch(blob.url)).text();
+});
