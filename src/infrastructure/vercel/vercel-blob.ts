@@ -50,6 +50,6 @@ export class VercelBlob {
   }
 
   private getPrefix(key: string): string {
-    return `${this.namespace}/${btoa(key)}`;
+    return `${this.namespace}/${encodeURIComponent(key)}`;
   }
 }
