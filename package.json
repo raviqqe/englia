@@ -110,7 +110,7 @@
     "eslint-config-next": "^13.5.2",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "firebase-tools": "^12.5.4",
-    "glob": "^10.3.4",
+    "glob": "^10.3.7",
     "jsdom": "^22.1.0",
     "sass": "^1.68.0",
     "stylelint": "^15.10.3",
