@@ -1,6 +1,6 @@
+import lodash from "lodash";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
-import lodash from "lodash";
 
 const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
   const time = Date.now();
@@ -18,9 +18,9 @@ const data = lodash
   .map((character) => String.fromCharCode(character))
   .join("");
 const key = new URLSearchParams({
-  foo: data,
   bar: data,
   baz: data,
+  foo: data,
 }).toString();
 
 // eslint-disable-next-line no-console
