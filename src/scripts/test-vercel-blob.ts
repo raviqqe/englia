@@ -22,6 +22,7 @@ const key = new URLSearchParams({
   bar: data,
   baz: data,
 }).toString();
+
 // eslint-disable-next-line no-console
 console.log({ key });
 
