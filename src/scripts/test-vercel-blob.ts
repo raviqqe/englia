@@ -1,12 +1,6 @@
-import { list, put } from "@vercel/blob";
-
-const prefix = `test/${encodeURIComponent(
-  new URLSearchParams({ description: "red fruit", name: "apple" }).toString(),
-)}`;
-const path = `${prefix}/data`;
-
-// eslint-disable-next-line no-console
-console.log({ path, prefix });
+import lodash from "lodash";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
+import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
 const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
   const time = Date.now();
@@ -17,16 +11,21 @@ const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
   console.log({ name, time: Date.now() - time, value });
 };
 
-await measureTime("put", () =>
-  put(path, "Hello, world!", { access: "public" }),
-);
+const cache = new VercelBlobCache(new VercelBlob("test"));
 
-await measureTime("list", () => list({ limit: 1, prefix }));
+const data = lodash
+  .range(32, 127)
+  .map((character) => String.fromCharCode(character))
+  .join("");
+const key = new URLSearchParams({
+  bar: data,
+  baz: data,
+  foo: data,
+}).toString();
 
-const [blob] = (await list({ limit: 1, prefix })).blobs;
+// eslint-disable-next-line no-console
+console.log({ key });
 
-if (!blob) {
-  throw new Error("Failed to fetch blob");
-}
-
-await measureTime("get", async () => (await fetch(blob.url)).text());
+await measureTime("delete", () => cache.delete(key));
+await measureTime("set", () => cache.set(key, { color: "red" }));
+await measureTime("get", () => cache.get(key));
