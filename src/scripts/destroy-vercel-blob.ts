@@ -1,6 +1,6 @@
 import { del, list } from "@vercel/blob";
 
-const limit = 100;
+const limit = 1;
 
 let iteration = 0;
 let chunk;
