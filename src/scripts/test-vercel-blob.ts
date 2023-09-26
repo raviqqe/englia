@@ -1,5 +1,6 @@
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
+import lodash from "lodash";
 
 const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
   const time = Date.now();
@@ -12,9 +13,14 @@ const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
 
 const cache = new VercelBlobCache(new VercelBlob("test"));
 
+const data = lodash
+  .range(32, 127)
+  .map((character) => String.fromCharCode(character))
+  .join("");
 const key = new URLSearchParams({
-  description: "red fruit",
-  name: "apple",
+  foo: data,
+  bar: data,
+  baz: data,
 }).toString();
 // eslint-disable-next-line no-console
 console.log({ key });
