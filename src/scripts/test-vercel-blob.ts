@@ -21,4 +21,4 @@ console.log({ key });
 
 await measureTime("delete", () => cache.delete(key));
 await measureTime("set", () => cache.set(key, { color: "red" }));
-await measureTime("list", () => cache.get(key));
+await measureTime("get", () => cache.get(key));
