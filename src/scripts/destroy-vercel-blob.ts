@@ -1,3 +1,4 @@
+import { sleep } from "@raviqqe/hidash/promise.js";
 import { del, list } from "@vercel/blob";
 
 const limit = 100;
@@ -9,6 +10,7 @@ do {
   chunk = await list({ cursor: chunk?.cursor, limit });
 
   await Promise.all(chunk.blobs.map((blob) => del(blob.url)));
+  await sleep(60 * 1000);
 
   // eslint-disable-next-line no-console
   console.log("iteration:", iteration++);
