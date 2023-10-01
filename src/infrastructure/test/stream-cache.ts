@@ -8,5 +8,5 @@ export const streamCache: Mocked<StreamCache & DeletableCache> = {
   getOrSet: vi.fn(async (_key: string, callback: () => Promise<ByteStream>) =>
     callback(),
   ),
-  set: vi.fn((_key: string, _value: ReadableStream) => {}),
+  set: vi.fn(async (_key: string, _value: ReadableStream) => {}),
 };
