@@ -1,4 +1,5 @@
 import { type DeletableCache } from "../deletable-cache.js";
+import { ErrorReporter } from "../error-reporter.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
 import { type VercelBlob } from "./vercel-blob.js";
 
@@ -6,7 +7,10 @@ export class VercelBlobStreamCache
   extends StreamCache
   implements DeletableCache
 {
-  constructor(private readonly blob: VercelBlob) {
+  constructor(
+    private readonly blob: VercelBlob,
+    private readonly errorReporter: ErrorReporter,
+  ) {
     super();
   }
 
@@ -17,7 +21,11 @@ export class VercelBlobStreamCache
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
-    await this.blob.put(key, value);
+    try {
+      await this.blob.put(key, value);
+    } catch (error) {
+      this.errorReporter.report(error);
+    }
   }
 
   public async delete(key: string): Promise<void> {
