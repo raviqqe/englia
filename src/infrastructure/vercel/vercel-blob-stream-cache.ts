@@ -1,5 +1,5 @@
 import { type DeletableCache } from "../deletable-cache.js";
-import { type ErrorReporter } from "../error-reporter.js";
+import { PromiseQueue } from "../promise-queue.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
 import { type VercelBlob } from "./vercel-blob.js";
 
@@ -9,7 +9,7 @@ export class VercelBlobStreamCache
 {
   constructor(
     private readonly blob: VercelBlob,
-    private readonly errorReporter: ErrorReporter,
+    private readonly queue?: PromiseQueue,
   ) {
     super();
   }
@@ -20,12 +20,9 @@ export class VercelBlobStreamCache
     return response?.body ?? null;
   }
 
-  public async set(key: string, value: ByteStream): Promise<void> {
-    try {
-      await this.blob.put(key, value);
-    } catch (error) {
-      await this.errorReporter.report(error);
-    }
+  public set(key: string, value: ByteStream): void {
+    const promise = this.blob.put(key, value);
+    this.queue?.push(promise);
   }
 
   public async delete(key: string): Promise<void> {
