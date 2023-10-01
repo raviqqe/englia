@@ -16,7 +16,7 @@ export abstract class StreamCache {
     const values = (await getValue()).tee();
     const promise = this.set(key, values[1]);
 
-    // On some edge runtime, pending promises get cancelled.
+    // On some edge runtime, pending promises get cancelled at the end of run.
     // So we forcibly wait for a `set` method to complete here.
     return toStream(
       (async function* () {
