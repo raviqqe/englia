@@ -1,5 +1,5 @@
 import { type DeletableCache } from "../deletable-cache.js";
-import { ErrorReporter } from "../error-reporter.js";
+import { type ErrorReporter } from "../error-reporter.js";
 import { type ByteStream, StreamCache } from "../stream-cache.js";
 import { type VercelBlob } from "./vercel-blob.js";
 
@@ -24,7 +24,7 @@ export class VercelBlobStreamCache
     try {
       await this.blob.put(key, value);
     } catch (error) {
-      this.errorReporter.report(error);
+      await this.errorReporter.report(error);
     }
   }
 

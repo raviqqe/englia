@@ -26,11 +26,11 @@ import {
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
@@ -38,7 +38,7 @@ import {
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
-  ErrorReporter,
+  type ErrorReporter,
 } from "@/infrastructure.js";
 
 // Infrastructure
