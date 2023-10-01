@@ -30,6 +30,7 @@ import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
+import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
   type TextHttpClient,
@@ -37,9 +38,12 @@ import {
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
+  ErrorReporter,
 } from "@/infrastructure.js";
 
 // Infrastructure
+
+const errorReporter: ErrorReporter = new SentryErrorReporter();
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
@@ -65,7 +69,9 @@ const exampleGenerationService: ExampleGenerationService =
       openAiChatCompleter,
       configuration.ai.example.temperature,
     ),
-    new ExampleCache(new VercelBlobStreamCache(new VercelBlob("examples"))),
+    new ExampleCache(
+      new VercelBlobStreamCache(new VercelBlob("examples"), errorReporter),
+    ),
   );
 
 const synonymService: ThesaurusService = new CachedThesaurusService(
@@ -75,7 +81,7 @@ const synonymService: ThesaurusService = new CachedThesaurusService(
     false,
   ),
   new ThesaurusWordCache(
-    new VercelBlobStreamCache(new VercelBlob("synonyms/v2")),
+    new VercelBlobStreamCache(new VercelBlob("synonyms/v2"), errorReporter),
   ),
 );
 
@@ -86,7 +92,7 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
     true,
   ),
   new ThesaurusWordCache(
-    new VercelBlobStreamCache(new VercelBlob("antonyms/v2")),
+    new VercelBlobStreamCache(new VercelBlob("antonyms/v2"), errorReporter),
   ),
 );
 
