@@ -97,7 +97,7 @@
     "@types/mdx": "^2.0.8",
     "@types/node": "^20.6.5",
     "@types/react": "^18.2.21",
-    "@types/react-dom": "^18.2.7",
+    "@types/react-dom": "^18.2.8",
     "@types/sort-json": "^2.0.1",
     "@types/tiny-async-pool": "^2.0.0",
     "@vitejs/plugin-react": "^4.1.0",
