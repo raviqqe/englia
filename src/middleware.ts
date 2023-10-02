@@ -2,7 +2,7 @@ import { headers } from "next/headers.js";
 import { NextResponse } from "next/server.js";
 
 // spell-checker: disable-next-line
-const botPatterns = [/MJ12bot/i, /SemrushBot/i];
+const botPatterns = [/Bytespider/i, /MJ12bot/i, /SemrushBot/i];
 
 export const middleware = (): NextResponse => {
   if (
