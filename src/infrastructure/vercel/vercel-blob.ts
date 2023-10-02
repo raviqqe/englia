@@ -46,6 +46,6 @@ export class VercelBlob {
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${encodeURIComponent(key)}/data`;
+    return `${this.namespace}/${btoa(key)}/data`;
   }
 }
