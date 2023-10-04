@@ -1,3 +1,4 @@
+import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import { Link } from "./Link.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
@@ -7,10 +8,13 @@ import {
   buildSynonymUrl,
 } from "@/app/utility.js";
 
+const classes = classNames.bind(styles);
+
 export interface Props {
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
+  descriptionFull?: boolean;
   intensity?: number;
   prefetch?: boolean;
   synonymLinkDisabled?: boolean;
@@ -22,6 +26,7 @@ export const WordDefinitionPreview = ({
   word,
   partsOfSpeech,
   description,
+  descriptionFull,
   prefetch,
   synonymLinkDisabled,
   antonymLinkDisabled,
@@ -32,7 +37,9 @@ export const WordDefinitionPreview = ({
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
-      <div className={styles.description}>{description}</div>
+      <div className={classes("description", { full: descriptionFull })}>
+        {description}
+      </div>
     </div>
     <div className={styles.links}>
       <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>

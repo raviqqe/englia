@@ -10,6 +10,7 @@ interface Props
     PreviewProps,
     | "word"
     | "title"
+    | "descriptionFull"
     | "prefetch"
     | "synonymLinkDisabled"
     | "antonymLinkDisabled"
