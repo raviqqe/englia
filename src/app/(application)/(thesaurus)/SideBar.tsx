@@ -8,7 +8,10 @@ interface Props {
 
 export const SideBar = ({ word }: Props): JSX.Element => (
   <aside className={styles.container}>
-    <WordDefinitionPreview word={word} />
+    <WordDefinitionPreview
+      title={<p className={styles.previewTitle}>Learn more...</p>}
+      word={word}
+    />
     <GoogleAd className={styles.ad} />
   </aside>
 );

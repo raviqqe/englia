@@ -15,6 +15,7 @@ export interface Props {
   prefetch?: boolean;
   synonymLinkDisabled?: boolean;
   antonymLinkDisabled?: boolean;
+  title?: ReactNode;
 }
 
 export const WordDefinitionPreview = ({
@@ -24,8 +25,10 @@ export const WordDefinitionPreview = ({
   prefetch,
   synonymLinkDisabled,
   antonymLinkDisabled,
+  title,
 }: Props): JSX.Element => (
   <div className={styles.container}>
+    {title}
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>

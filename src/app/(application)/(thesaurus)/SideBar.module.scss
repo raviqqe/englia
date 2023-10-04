@@ -6,5 +6,10 @@
   padding: 0.5rem;
   position: sticky;
   top: 0;
-	overflow-x: hidden;
+  overflow-x: hidden;
+}
+
+.previewTitle {
+  font-size: var(--large-font-size);
+  margin: 0;
 }
