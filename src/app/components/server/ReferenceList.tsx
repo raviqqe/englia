@@ -1,5 +1,6 @@
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
+import { Link } from "../Link.jsx";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymUrl,
@@ -25,14 +26,14 @@ export const ReferenceList = async ({
     <Card className={className} title="See more...">
       <ul className={styles.links}>
         <li>
-          <ExternalLink href={buildSynonymUrl(word)}>
+          <Link href={buildSynonymUrl(word)}>
             {buildSynonymLinkTitle(word)}
-          </ExternalLink>
+          </Link>
         </li>
         <li>
-          <ExternalLink href={buildAntonymUrl(word)}>
+          <Link href={buildAntonymUrl(word)}>
             {buildAntonymLinkTitle(word)}
-          </ExternalLink>
+          </Link>
         </li>
         {page && (
           <li>
