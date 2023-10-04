@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { createTitle } from "@/app/utility.js";
 import { Layout } from "../Layout.jsx";
+import { createTitle } from "@/app/utility.js";
 
 export const metadata: Metadata = { title: createTitle("Synonyms") };
 
