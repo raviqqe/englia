@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./WordLayout.module.scss";
+import styles from "./Layout.module.scss";
 import { GoogleAd, SearchBar } from "@/app/components/client.js";
 
 interface Props {
