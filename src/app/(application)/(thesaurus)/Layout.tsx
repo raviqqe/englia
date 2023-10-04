@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode;
 }
 
-export default ({ basePath, children }: Props): JSX.Element => (
+export const Layout = ({ basePath, children }: Props): JSX.Element => (
   <main className={styles.container}>
     <SearchBar basePath={basePath} className={styles.searchBar} />
     {children}
