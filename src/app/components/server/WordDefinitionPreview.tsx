@@ -8,7 +8,12 @@ import { serverApiClient } from "@/main/edge.js";
 interface Props
   extends Pick<
     PreviewProps,
-    "word" | "prefetch" | "synonymLinkDisabled" | "antonymLinkDisabled"
+    | "word"
+    | "title"
+    | "descriptionFull"
+    | "prefetch"
+    | "synonymLinkDisabled"
+    | "antonymLinkDisabled"
   > {}
 
 export const WordDefinitionPreview = async ({

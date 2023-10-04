@@ -5,7 +5,3 @@
 .searchBar {
   composes: searchBar from "@/app/search.module.scss";
 }
-
-.ad {
-  grid-area: side;
-}

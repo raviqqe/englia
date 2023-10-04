@@ -1,7 +1,6 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
-import { GoogleAd, SearchBar } from "@/app/components/client.js";
+import { Layout } from "../Layout.jsx";
 import { createTitle } from "@/app/utility.js";
 
 export const metadata: Metadata = { title: createTitle("Antonyms") };
@@ -11,9 +10,5 @@ interface Props {
 }
 
 export default ({ children }: Props): JSX.Element => (
-  <main className={styles.container}>
-    <SearchBar basePath="/antonym" className={styles.searchBar} />
-    {children}
-    <GoogleAd className={styles.ad} />
-  </main>
+  <Layout basePath="/antonym">{children}</Layout>
 );

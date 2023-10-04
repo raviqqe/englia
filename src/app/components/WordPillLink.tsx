@@ -6,33 +6,23 @@ import { LinkIcon } from "./icons/LinkIcon.jsx";
 import {
   buildDefinitionLinkTitle,
   buildDefinitionUrl,
-  buildSynonymLinkTitle,
-  buildSynonymUrl,
 } from "@//app/utility.js";
 
 const Link = defaultImport(defaultLink);
 
 interface Props {
   word: string;
-  type?: "definition" | "synonym";
   prefetch?: boolean;
 }
 
 export const WordPillLink = memo(
-  ({ word, type, prefetch }: Props): JSX.Element => (
+  ({ word, prefetch }: Props): JSX.Element => (
     <li>
       <Link
         className={styles.container}
+        href={buildDefinitionUrl(word)}
         prefetch={prefetch}
-        {...(type === "synonym"
-          ? {
-              href: buildSynonymUrl(word),
-              title: buildSynonymLinkTitle(word),
-            }
-          : {
-              href: buildDefinitionUrl(word),
-              title: buildDefinitionLinkTitle(word),
-            })}
+        title={buildDefinitionLinkTitle(word)}
       >
         {word}
         <LinkIcon />
