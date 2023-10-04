@@ -83,6 +83,9 @@ export const buildDefinitionLinkTitle = (word: string): string =>
 export const buildSynonymLinkTitle = (word: string): string =>
   "Synonyms of " + word;
 
+export const buildAntonymLinkTitle = (word: string): string =>
+  "Antonyms of " + word;
+
 export const isBrowser = typeof window === "object";
 
 export const isIdleCallbackAvailable = (): boolean =>
