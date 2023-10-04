@@ -1,3 +1,9 @@
+import {
+  buildAntonymUrl,
+  buildSynonymLinkTitle,
+  buildAntonymLinkTitle,
+  buildSynonymUrl,
+} from "@/app/utility.js";
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
 import styles from "./ReferenceList.module.scss";
@@ -18,6 +24,16 @@ export const ReferenceList = async ({
   return (
     <Card className={className} title="See more...">
       <ul className={styles.links}>
+        <li>
+          <ExternalLink href={buildSynonymUrl(word)}>
+            {buildSynonymLinkTitle(word)}
+          </ExternalLink>
+        </li>
+        <li>
+          <ExternalLink href={buildAntonymUrl(word)}>
+            {buildAntonymLinkTitle(word)}
+          </ExternalLink>
+        </li>
         {page && (
           <li>
             <ExternalLink
