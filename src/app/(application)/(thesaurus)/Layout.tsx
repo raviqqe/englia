@@ -10,7 +10,9 @@ interface Props {
 export const Layout = ({ basePath, children }: Props): JSX.Element => (
   <main className={styles.container}>
     <SearchBar basePath={basePath} className={styles.searchBar} />
+    <aside className={styles.sideBar}>
+      <GoogleAd className={styles.ad} />
+    </aside>
     {children}
-    <GoogleAd className={styles.ad} />
   </main>
 );
