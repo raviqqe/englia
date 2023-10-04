@@ -1,12 +1,12 @@
+import { Card } from "../Card.jsx";
+import { ExternalLink } from "../ExternalLink.jsx";
+import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymUrl,
   buildSynonymLinkTitle,
   buildAntonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
-import { Card } from "../Card.jsx";
-import { ExternalLink } from "../ExternalLink.jsx";
-import styles from "./ReferenceList.module.scss";
 import { serverApiClient } from "@/main/edge.js";
 
 interface Props {
