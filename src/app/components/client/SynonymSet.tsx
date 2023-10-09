@@ -35,11 +35,10 @@ export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
     </Message>
   ) : synonyms?.length ? (
     <WordDefinitionPreviewList>
-      {synonyms.map(({ word, probability }) => (
+      {synonyms.map(({ word }) => (
         <li key={word}>
           <WordDefinitionPreview
             antonymLinkDisabled={!antonyms}
-            intensity={probability}
             synonymLinkDisabled={antonyms}
             word={word}
           />
