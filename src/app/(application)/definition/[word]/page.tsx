@@ -1,4 +1,5 @@
 import { type Metadata } from "next";
+import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   createTitle,
@@ -31,5 +32,10 @@ export const runtime = "edge";
 
 export const dynamic = "force-static";
 
-// TODO Enable redirects to canonical forms.
-export default (): null => null;
+export default async ({ params }: Props): Promise<null> => {
+  const word = decodeParameters(params).word ?? "";
+
+  await redirectToCanonicalForm("/definition", word);
+
+  return null;
+};
