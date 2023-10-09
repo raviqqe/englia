@@ -29,11 +29,7 @@ const Description = ({ word }: { word: string }): JSX.Element => (
 interface Props
   extends Pick<
     PreviewProps,
-    | "word"
-    | "intensity"
-    | "prefetch"
-    | "synonymLinkDisabled"
-    | "antonymLinkDisabled"
+    "word" | "prefetch" | "synonymLinkDisabled" | "antonymLinkDisabled"
   > {}
 
 export const WordDefinitionPreview = ({
