@@ -1,6 +1,6 @@
 import { size } from "lodash";
-import { canonicalFormFinder } from "@/main/edge.js";
 import { redirect } from "next/navigation.js";
+import { canonicalFormFinder } from "@/main/edge.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,
