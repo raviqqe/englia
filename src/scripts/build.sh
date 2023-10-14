@@ -16,10 +16,6 @@ if [ -n "$CI" ]; then
   done
 
   for file in $(find src -name '*.ts*'); do
-    if echo "$file" | grep -e /about -e /example -e /api -e '/\(definition\|synonym\|antonym\)/\[word\]'; then
-      continue
-    fi
-
     sed 's/\(export const runtime = \)"edge";/\1"nodejs";/' $file >/tmp/file
     mv /tmp/file $file
   done
