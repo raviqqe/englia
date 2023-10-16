@@ -87,7 +87,7 @@
     "@axe-core/react": "^4.8.1",
     "@builder.io/partytown": "^0.8.1",
     "@next/bundle-analyzer": "^13.5.4",
-    "@playwright/test": "^1.38.1",
+    "@playwright/test": "^1.39.0",
     "@prettier/plugin-xml": "^3.2.1",
     "@raviqqe/eslint-config": "^1.2.18",
     "@raviqqe/react-tsconfig": "^1.0.18",
