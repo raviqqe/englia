@@ -84,7 +84,7 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
-    "@axe-core/react": "^4.7.3",
+    "@axe-core/react": "^4.8.1",
     "@builder.io/partytown": "^0.8.1",
     "@next/bundle-analyzer": "^13.5.4",
     "@playwright/test": "^1.38.1",
