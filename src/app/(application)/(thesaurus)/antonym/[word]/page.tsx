@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { WordPage } from "../../WordPage.jsx";
-import { SynonymSet } from "@/app/components/client/SynonymSet.jsx";
+import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 
@@ -23,7 +23,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
 
   return (
     <WordPage pluralTitle="Antonyms" word={word}>
-      <SynonymSet antonyms word={word} />
+      <ThesaurusWordSet antonyms word={word} />
     </WordPage>
   );
 };
