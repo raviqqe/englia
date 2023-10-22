@@ -14,7 +14,7 @@ interface Props {
   antonyms: boolean;
 }
 
-export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
+export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
   const iterable = useMemo(
     () =>
       antonyms
