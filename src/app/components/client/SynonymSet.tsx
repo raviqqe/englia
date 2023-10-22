@@ -30,8 +30,8 @@ export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
 
   return error ? (
     <Message>
-      We couldn't find any synonyms for "{word}". Our AI is trying to be more
-      intelligent...
+      We couldn't find any {antonyms ? "antonyms" : "synonyms"} for "{word}".
+      Our AI is trying to be more intelligent...
     </Message>
   ) : words?.length ? (
     <WordDefinitionPreviewList>
