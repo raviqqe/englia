@@ -23,7 +23,7 @@ export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
     [word, antonyms],
   );
   const { done, error, value } = useAutomaticAsyncIterable(iterable);
-  const synonyms = useMemo(
+  const words = useMemo(
     () => value && normalizeThesaurusWordProbabilities(value),
     [value],
   );
@@ -33,9 +33,9 @@ export const SynonymSet = ({ word, antonyms }: Props): JSX.Element => {
       We couldn't find any synonyms for "{word}". Our AI is trying to be more
       intelligent...
     </Message>
-  ) : synonyms?.length ? (
+  ) : words?.length ? (
     <WordDefinitionPreviewList>
-      {synonyms.map(({ word }) => (
+      {words.map(({ word }) => (
         <li key={word}>
           <WordDefinitionPreview
             antonymLinkDisabled={!antonyms}
