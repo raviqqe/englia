@@ -112,7 +112,7 @@
     "firebase-tools": "^12.7.0",
     "glob": "^10.3.10",
     "jsdom": "^22.1.0",
-    "sass": "^1.69.3",
+    "sass": "^1.69.4",
     "stylelint": "^15.10.3",
     "stylelint-config-css-modules": "^4.3.0",
     "stylelint-config-standard-scss": "^11.0.0",
