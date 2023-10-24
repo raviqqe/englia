@@ -23,11 +23,7 @@ export const WordDefinitionPreview = async ({
   <Preview
     {...props}
     description={""}
-    partsOfSpeech={
-      <PartOfSpeechList
-        partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
-      />
-    }
+    partsOfSpeech={<PartOfSpeechList partsOfSpeech={[]} />}
     word={word}
   />
 );
