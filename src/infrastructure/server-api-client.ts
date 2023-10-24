@@ -1,4 +1,4 @@
-import { Client } from "onerpc/client";
+import { Client, query } from "onerpc/client";
 import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
 import type * as definitionApi from "@/app/api/definitions/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v2/route.js";
@@ -22,7 +22,7 @@ export class ServerApiClient {
   public async findSimpleWordDefinition(
     word: string,
   ): Promise<SimpleWordDefinition> {
-    return this.client.query<typeof simpleDefinitionApi.GET>(
+    return query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple/v2",
       word,
     );
