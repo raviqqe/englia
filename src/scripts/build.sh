@@ -16,7 +16,7 @@ if [ -n "$CI" ]; then
   done
 
   for file in $(find src -name '*.ts*'); do
-    if echo "$file" | grep -e /about -e /example -e /api -e '/\(definition\|synonym\|antonym\)/\[word\]'; then
+    if echo "$file" | grep -e /about -e /example -e '/\(synonym\|antonym\)/\[word\]'; then
       continue
     fi
 
