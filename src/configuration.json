@@ -125,6 +125,9 @@
     "age": 2592000
   },
   "wiktionary": {
+    "definition": {
+      "version": 2
+    },
     "deletedWords": ["dwell on"],
     "attributes": {
       "uncommon": [
