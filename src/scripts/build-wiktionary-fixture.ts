@@ -16,4 +16,4 @@ if (!page) {
 }
 
 await mkdir(fixtureDirectory, { recursive: true });
-await writeFile(join(fixtureDirectory, word + ".html"), page);
+await writeFile(join(fixtureDirectory, word.replace(" ", "-") + ".html"), page);
