@@ -3,6 +3,7 @@ import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
+import { serverApiClient } from "@/main/edge.js";
 
 interface Props
   extends Pick<
@@ -15,14 +16,20 @@ interface Props
     | "antonymLinkDisabled"
   > {}
 
-export const WordDefinitionPreview = ({
+export const WordDefinitionPreview = async ({
   word,
   ...props
-}: Props): JSX.Element => (
+}: Props): Promise<JSX.Element> => (
   <Preview
     {...props}
-    description={""}
-    partsOfSpeech={<PartOfSpeechList partsOfSpeech={[]} />}
+    description={
+      (await serverApiClient.findSimpleWordDefinition(word)).description
+    }
+    partsOfSpeech={
+      <PartOfSpeechList
+        partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
+      />
+    }
     word={word}
   />
 );
