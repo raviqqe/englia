@@ -162,8 +162,8 @@ export const word = (): Parser<
                   (element) =>
                     (hasTag(element, "strong") &&
                       hasClass(element, "headword")) ||
-                    // spell-checker: disable-next-line
                     (hasTag(element, "span") &&
+                      // spell-checker: disable-next-line
                       hasClass(element, "infl-inline")),
                 ),
               ),
