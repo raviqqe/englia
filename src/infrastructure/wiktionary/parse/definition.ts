@@ -148,25 +148,32 @@ export const word = (): Parser<
       ),
       inner(
         element((element) => hasTag(element, "p")),
-        sequence(
-          inner(
-            skipTo(
-              element(
-                (element) =>
-                  (hasTag(element, "strong") &&
-                    hasClass(element, "headword")) ||
-                  // spell-checker: disable-next-line
-                  (hasTag(element, "span") && hasClass(element, "infl-inline")),
-              ),
-            ),
-            choice<ChildNode, [ChildNode[], [ChildNode]]>(
-              many1(
-                token((node) => domutils.isText(node) || hasTag(node, "a")),
-              ),
-              sequence(any()),
-            ),
+        inner(
+          element(
+            (element) =>
+              hasTag(element, "span") && hasClass(element, "headword-line"),
           ),
-          option(skipTo(wordAttributes())),
+          sequence(
+            inner(
+              skipTo(
+                element(
+                  (element) =>
+                    (hasTag(element, "strong") &&
+                      hasClass(element, "headword")) ||
+                    // spell-checker: disable-next-line
+                    (hasTag(element, "span") &&
+                      hasClass(element, "infl-inline")),
+                ),
+              ),
+              choice<ChildNode, [ChildNode[], [ChildNode]]>(
+                many1(
+                  token((node) => domutils.isText(node) || hasTag(node, "a")),
+                ),
+                sequence(any()),
+              ),
+            ),
+            option(skipTo(wordAttributes())),
+          ),
         ),
       ),
     ),
