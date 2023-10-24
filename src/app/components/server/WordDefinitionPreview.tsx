@@ -22,9 +22,7 @@ export const WordDefinitionPreview = async ({
 }: Props): Promise<JSX.Element> => (
   <Preview
     {...props}
-    description={
-      (await serverApiClient.findSimpleWordDefinition(word)).description
-    }
+    description={""}
     partsOfSpeech={
       <PartOfSpeechList
         partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
