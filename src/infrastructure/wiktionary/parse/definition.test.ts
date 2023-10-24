@@ -59,10 +59,12 @@ it("parses an etymology", () => {
       <span class="mw-headline" id="Etymology">Etymology</span>
     </h3>
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -86,20 +88,24 @@ it("parses etymologies", () => {
       <span class="mw-headline" id="Etymology">Etymology</span>
     </h3>
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
     <h3>
       <span class="mw-headline" id="Etymology_2">Etymology 2</span>
     </h3>
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -140,10 +146,12 @@ it("parses an etymology with pronunciation", () => {
     </h3>
     <ul></ul>
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -164,10 +172,12 @@ it("parses an etymology with pronunciation", () => {
 it("parses a part of speech", () => {
   const input = `
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -185,17 +195,21 @@ it("parses a part of speech", () => {
 it("parses parts of speech", () => {
   const input = `
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
     <h3>
-      <span class="mw-headline" id="verb">Verb</span> 
+      <span class="mw-headline" id="verb">Verb</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -223,20 +237,24 @@ it("parses parts of speech", () => {
 it("parses parts of speech with garbage sections", () => {
   const input = `
     <h3>
-      <span class="mw-headline" id="Noun">Noun</span> 
+      <span class="mw-headline" id="Noun">Noun</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
     <h4>
-      <span class="mw-headline" id="Foo">foo</span> 
+      <span class="mw-headline" id="Foo">foo</span>
     </h4>
     <h3>
-      <span class="mw-headline" id="Verb">verb</span> 
+      <span class="mw-headline" id="Verb">verb</span>
     </h3>
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
     <ol></ol>
   `;
@@ -264,7 +282,9 @@ it("parses parts of speech with garbage sections", () => {
 it("parses a word", () => {
   const input = `
     <p>
-      <strong class="headword">apple</strong>
+      <span class="headword-line">
+        <strong class="headword">apple</strong>
+      </span>
     </p>
   `;
 

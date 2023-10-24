@@ -149,9 +149,11 @@ export const word = (): Parser<
       inner(
         element((element) => hasTag(element, "p")),
         inner(
-          element(
-            (element) =>
-              hasTag(element, "span") && hasClass(element, "headword-line"),
+          skipTo(
+            element(
+              (element) =>
+                hasTag(element, "span") && hasClass(element, "headword-line"),
+            ),
           ),
           sequence(
             inner(
