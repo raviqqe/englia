@@ -12,7 +12,7 @@ npm run build:external
 
 if [ -n "$CI" ]; then
   for file in app/components/icons; do
-    rm src/$file.ts
+    rm -f src/$file.ts
   done
 
   for file in $(find src -name '*.ts*'); do
