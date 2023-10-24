@@ -55,6 +55,7 @@
   "limit": {
     "tokenLength": 2048,
     "wordLength": 64,
+    "descriptionLength": 64,
     "suggestionWordLength": 16
   },
   "subscription": {

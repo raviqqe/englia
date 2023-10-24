@@ -3,6 +3,12 @@ import configuration from "@/configuration.json";
 
 export const wordType = z.string().max(configuration.limit.wordLength);
 
+export const descriptionType = z
+  .string()
+  .max(configuration.limit.descriptionLength);
+
+export const partOfSpeechType = z.string().max(configuration.limit.wordLength);
+
 const wordArrayType = z.array(wordType);
 
 const tokenType = z.string().max(configuration.limit.tokenLength);
