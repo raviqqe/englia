@@ -86,7 +86,10 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       new WiktionaryPageFetcher(
         new CachedJsonHttpClient(
           jsonHttpClient,
-          new FirebaseStorageCache(firebaseApp, "wiktionary"),
+          new FirebaseStorageCache(
+            firebaseApp,
+            `wiktionary/v${configuration.wiktionary.definition.version}`,
+          ),
         ),
       ),
     ),

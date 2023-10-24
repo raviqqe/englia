@@ -148,25 +148,34 @@ export const word = (): Parser<
       ),
       inner(
         element((element) => hasTag(element, "p")),
-        sequence(
-          inner(
-            skipTo(
-              element(
-                (element) =>
-                  (hasTag(element, "strong") &&
-                    hasClass(element, "headword")) ||
-                  // spell-checker: disable-next-line
-                  (hasTag(element, "span") && hasClass(element, "infl-inline")),
-              ),
-            ),
-            choice<ChildNode, [ChildNode[], [ChildNode]]>(
-              many1(
-                token((node) => domutils.isText(node) || hasTag(node, "a")),
-              ),
-              sequence(any()),
+        inner(
+          skipTo(
+            element(
+              (element) =>
+                hasTag(element, "span") && hasClass(element, "headword-line"),
             ),
           ),
-          option(skipTo(wordAttributes())),
+          sequence(
+            inner(
+              skipTo(
+                element(
+                  (element) =>
+                    (hasTag(element, "strong") &&
+                      hasClass(element, "headword")) ||
+                    (hasTag(element, "span") &&
+                      // spell-checker: disable-next-line
+                      hasClass(element, "infl-inline")),
+                ),
+              ),
+              choice<ChildNode, [ChildNode[], [ChildNode]]>(
+                many1(
+                  token((node) => domutils.isText(node) || hasTag(node, "a")),
+                ),
+                sequence(any()),
+              ),
+            ),
+            option(skipTo(wordAttributes())),
+          ),
         ),
       ),
     ),
@@ -341,13 +350,21 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
 const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
   prefix(
     many(blank()),
-    surrounded(
-      leftParenthesis(),
-      inner(
-        element((element) => hasClass(element, "ib-content")),
-        separatedBy(definitionAttribute(), comma()),
+    inner(
+      skipTo(
+        element(
+          (element) =>
+            hasTag(element, "span") && hasClass(element, "usage-label-sense"),
+        ),
       ),
-      rightParenthesis(),
+      surrounded(
+        leftParenthesis(),
+        inner(
+          element((element) => hasClass(element, "ib-content")),
+          separatedBy(definitionAttribute(), comma()),
+        ),
+        rightParenthesis(),
+      ),
     ),
   );
 

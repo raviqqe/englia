@@ -4,7 +4,7 @@ import { z } from "zod";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { KyJsonHttpClient } from "@/infrastructure.js";
 
-const fixtureDirectory = "test";
+const fixtureDirectory = "test/wiktionary/definition";
 const [word] = z.tuple([z.string().min(1)]).parse(process.argv.slice(2));
 
 const page = await new WiktionaryPageFetcher(new KyJsonHttpClient()).fetch(
@@ -16,4 +16,4 @@ if (!page) {
 }
 
 await mkdir(fixtureDirectory, { recursive: true });
-await writeFile(join(fixtureDirectory, word + ".html"), page);
+await writeFile(join(fixtureDirectory, word.replace(" ", "-") + ".html"), page);
