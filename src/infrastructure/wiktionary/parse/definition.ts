@@ -348,13 +348,21 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
 const definitionAttributes = (): Parser<ChildNode, Attribute[]> =>
   prefix(
     many(blank()),
-    surrounded(
-      leftParenthesis(),
-      inner(
-        element((element) => hasClass(element, "ib-content")),
-        separatedBy(definitionAttribute(), comma()),
+    inner(
+      skipTo(
+        element(
+          (element) =>
+            hasTag(element, "span") && hasClass(element, "usage-label-sense"),
+        ),
       ),
-      rightParenthesis(),
+      surrounded(
+        leftParenthesis(),
+        inner(
+          element((element) => hasClass(element, "ib-content")),
+          separatedBy(definitionAttribute(), comma()),
+        ),
+        rightParenthesis(),
+      ),
     ),
   );
 
