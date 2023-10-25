@@ -452,7 +452,17 @@ const rightParenthesis = () => text(")");
 const comma = () => text(",");
 
 const textLike = (): Parser<ChildNode, string> =>
-  extractText(many1(not(choice(block(), wikipediaLink()))));
+  extractText(
+    map(
+      many1(
+        choice<ChildNode, [null, ChildNode]>(
+          map(wikipediaLink(), () => null),
+          not(block()),
+        ),
+      ),
+      compact,
+    ),
+  );
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
   map(parser, (nodes) =>

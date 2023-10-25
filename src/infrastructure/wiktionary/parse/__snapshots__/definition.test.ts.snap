@@ -1595,7 +1595,7 @@ exports[`parses a page of figure 1`] = `
             },
             {
               "attributes": [],
-              "description": "Any complex dance move",
+              "description": "Any complex dance move.",
               "examples": [],
               "quotations": [
                 {
