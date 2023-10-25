@@ -16,7 +16,7 @@ import {
   any,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import { Element, type ChildNode } from "domhandler";
+import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { compact, flattenDeep, range } from "lodash";
@@ -453,11 +453,14 @@ const comma = () => text(",");
 
 const textLike = (): Parser<ChildNode, string> =>
   extractText(
-    many1(
-      choice<ChildNode, [ChildNode, ChildNode]>(
-        map(wikipediaLink(), () => new Element("div", {})),
-        not(choice(block())),
+    map(
+      many1(
+        choice<ChildNode, [null, ChildNode]>(
+          map(wikipediaLink(), () => null),
+          not(choice(block())),
+        ),
       ),
+      compact,
     ),
   );
 
