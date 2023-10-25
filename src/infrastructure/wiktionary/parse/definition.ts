@@ -465,6 +465,7 @@ const block = () =>
 const wikipediaLink = () =>
   inner(
     element((element) => hasTag(element, "sup")),
+    // spell-checker: disable-next-line
     element((element) => hasTag(element, "a") && hasClass(element, "extiw")),
   );
 
