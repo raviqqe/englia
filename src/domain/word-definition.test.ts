@@ -170,7 +170,7 @@ describe(getPartsOfSpeech.name, () => {
     ).toEqual(["noun"]);
   });
 
-  it("does not fall back to an uncommon part of speech", () => {
+  it("falls back to an uncommon part of speech", () => {
     expect(
       getPartsOfSpeech({
         etymologies: [
@@ -192,7 +192,7 @@ describe(getPartsOfSpeech.name, () => {
           },
         ],
       }),
-    ).toEqual([]);
+    ).toEqual(["noun"]);
   });
 });
 
