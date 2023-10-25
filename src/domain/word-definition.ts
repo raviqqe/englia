@@ -76,7 +76,7 @@ export const getAttributedDescription = (
 
 export const filterCommonDefinitions = (
   definition: WordDefinition,
-): WordDefinition | null => {
+): WordDefinition => {
   const etymologies = definition.etymologies
     .map(({ partsOfSpeech, ...rest }) => ({
       ...rest,
