@@ -95,7 +95,7 @@ const language = (): Parser<ChildNode, Language> =>
 
 const languageHead = () =>
   inner(
-    element((node: ChildNode) => hasTag(node, "h2")),
+    element((node) => hasTag(node, "h2")),
     skipTo(languageId()),
   );
 
@@ -452,7 +452,7 @@ const rightParenthesis = () => text(")");
 const comma = () => text(",");
 
 const textLike = (): Parser<ChildNode, string> =>
-  extractText(many1(not(block())));
+  extractText(many1(not(choice(block(), wikipediaLink()))));
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
   map(parser, (nodes) =>
@@ -461,6 +461,12 @@ const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
 
 const block = () =>
   token((node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]));
+
+const wikipediaLink = () =>
+  inner(
+    element((element) => hasTag(element, "sup")),
+    element((element) => hasTag(element, "a") && hasClass(element, "extiw")),
+  );
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
