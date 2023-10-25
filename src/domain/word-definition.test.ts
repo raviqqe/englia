@@ -146,6 +146,41 @@ describe(getPartsOfSpeech.name, () => {
                 definitions: [
                   {
                     ...partOfSpeechDefinition,
+                    attributes: [],
+                  },
+                ],
+                partOfSpeech: "noun",
+              },
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    ...partOfSpeechDefinition,
+                    attributes: [{ name: "obsolete", values: [] }],
+                  },
+                ],
+                partOfSpeech: "verb",
+              },
+            ],
+            pronunciation: null,
+            word: "",
+          },
+        ],
+      }),
+    ).toEqual(["noun"]);
+  });
+
+  it("falls back to an uncommon part of speech", () => {
+    expect(
+      getPartsOfSpeech({
+        etymologies: [
+          {
+            partsOfSpeech: [
+              {
+                attributes: [],
+                definitions: [
+                  {
+                    ...partOfSpeechDefinition,
                     attributes: [{ name: "obsolete", values: [] }],
                   },
                 ],
@@ -157,7 +192,7 @@ describe(getPartsOfSpeech.name, () => {
           },
         ],
       }),
-    ).toEqual([]);
+    ).toEqual(["noun"]);
   });
 });
 

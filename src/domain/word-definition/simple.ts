@@ -16,8 +16,7 @@ export const convertToSimpleDefinition = (
 ): SimpleWordDefinition => {
   const commonDefinition = filterCommonDefinitions(definition);
   const simpleDefinition =
-    (commonDefinition && convertDefinition(commonDefinition)) ??
-    convertDefinition(definition);
+    convertDefinition(commonDefinition) ?? convertDefinition(definition);
 
   if (!simpleDefinition) {
     throw new Error("Simple definition not defined");
