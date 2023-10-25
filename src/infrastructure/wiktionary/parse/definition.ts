@@ -457,7 +457,7 @@ const textLike = (): Parser<ChildNode, string> =>
       many1(
         choice<ChildNode, [null, ChildNode]>(
           map(wikipediaLink(), () => null),
-          not(choice(block())),
+          not(block()),
         ),
       ),
       compact,
