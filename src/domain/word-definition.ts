@@ -28,7 +28,7 @@ export const getCanonicalForm = (definition: WordDefinition): string => {
 
 export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
   uniq(
-    (filterCommonDefinitions(definition)?.etymologies ?? []).flatMap(
+    filterCommonDefinitions(definition).etymologies.flatMap(
       ({ partsOfSpeech }) =>
         partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech),
     ),
@@ -39,8 +39,8 @@ export const getDescriptions = (
   partOfSpeech?: string,
 ): string[] =>
   uniq(
-    (filterCommonDefinitions(definition)?.etymologies ?? [])
-      .flatMap(({ partsOfSpeech }) =>
+    filterCommonDefinitions(definition)
+      .etymologies.flatMap(({ partsOfSpeech }) =>
         partsOfSpeech
           .filter(
             (definition) =>
