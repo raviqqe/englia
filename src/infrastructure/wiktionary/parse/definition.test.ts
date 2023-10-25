@@ -27,6 +27,7 @@ for (const page of [
   "destabilise",
   "difference",
   "email",
+  "figure",
   "fire",
   "function",
   "given",
