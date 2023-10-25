@@ -1,6 +1,6 @@
+import ky, { HTTPError } from "ky";
 import { HttpError } from "./http-error.js";
 import { type JsonHttpClient } from "./json-http-client.js";
-import ky, { HTTPError } from "ky";
 
 export class KyJsonHttpClient implements JsonHttpClient {
   public async get(url: string): Promise<unknown> {
