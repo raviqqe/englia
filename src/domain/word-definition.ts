@@ -74,10 +74,10 @@ export const getAttributedDescription = (
   return (attributesString ? attributesString + " " : "") + description;
 };
 
-export const filterCommonDefinitions = ({
-  etymologies,
-}: WordDefinition): WordDefinition | null => {
-  etymologies = etymologies
+export const filterCommonDefinitions = (
+  definition: WordDefinition,
+): WordDefinition | null => {
+  const etymologies = definition.etymologies
     .map(({ partsOfSpeech, ...rest }) => ({
       ...rest,
       partsOfSpeech: partsOfSpeech
@@ -89,7 +89,9 @@ export const filterCommonDefinitions = ({
     }))
     .filter(({ partsOfSpeech }) => partsOfSpeech.length);
 
-  return etymologies.length ? { etymologies } : null;
+  return {
+    etymologies: etymologies.length ? etymologies : definition.etymologies,
+  };
 };
 
 const filterPartOfSpeechDefinition = (
