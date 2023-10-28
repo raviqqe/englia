@@ -15,7 +15,7 @@ import {
 
 const rowType = passthrough(
   object({
-    key: string(),
+    key: optional(string()),
     value: unknown(),
     version: optional(number()),
   }),
