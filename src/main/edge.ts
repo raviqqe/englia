@@ -39,21 +39,14 @@ import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import {
-  type TextHttpClient,
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
   CachedJsonHttpClient,
-  type JsonHttpClient,
-  KyJsonHttpClient,
 } from "@/infrastructure.js";
 
 // Infrastructure
-
-export const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
-
-export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
 export const kysely = createKysely<CacheDatabase>();
 
