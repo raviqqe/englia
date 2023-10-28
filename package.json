@@ -14,7 +14,6 @@
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
-    "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "build:external": "src/scripts/build_external.sh",
@@ -39,7 +38,9 @@
     "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
     "blob:list": "tsx src/scripts/list-vercel-blob.ts",
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
-    "update:fixture": "src/scripts/update_fixtures.sh",
+    "fixture:add": "tsx src/scripts/build-wiktionary-fixture.ts",
+    "fixture:update": "src/scripts/update_fixtures.sh",
+    "postgres:migrate": "dbmate up",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
