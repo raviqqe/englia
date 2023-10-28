@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { rpcServer } from "@/main/edge.js";
 import {
   googlePlayPurchaseManager,

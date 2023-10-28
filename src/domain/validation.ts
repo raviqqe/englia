@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import configuration from "@/configuration.json";
 
 export const wordType = z.string().max(configuration.limit.wordLength);

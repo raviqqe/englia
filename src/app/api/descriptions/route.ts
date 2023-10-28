@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
 import { wordDescriptionLister, rpcServer } from "@/main/edge.js";

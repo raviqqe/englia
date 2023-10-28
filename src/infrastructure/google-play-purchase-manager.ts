@@ -87,7 +87,7 @@ export class GooglePlayPurchaseManager {
   private isSubscriptionStateValid(
     purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2,
   ): boolean {
-    // TODO Validate a subscription state string with Zod.
+    // TODO Validate a subscription state string with Valibot.
     return [
       SubscriptionState.Active,
       SubscriptionState.InGracePeriod,

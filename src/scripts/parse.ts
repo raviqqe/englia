@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { z } from "zod";
+import { z } from "valibot";
 import { parseDefinition } from "@/infrastructure/wiktionary.js";
 
 const [, , path] = z

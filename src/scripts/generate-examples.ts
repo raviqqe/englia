@@ -1,5 +1,5 @@
 import { OpenAI } from "openai";
-import { z } from "zod";
+import { z } from "valibot";
 import configuration from "@/configuration.json";
 import {
   OpenAiChatCompleter,

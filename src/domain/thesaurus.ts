@@ -7,7 +7,7 @@ import {
   toStringStream,
 } from "@raviqqe/hidash/stream";
 import { isLowerCase, isUpperCase } from "@raviqqe/hidash/string";
-import { z } from "zod";
+import { z } from "valibot";
 import { normalizeText } from "./text.js";
 
 export interface ThesaurusWord {

@@ -1,5 +1,5 @@
 import { writeFile, readFile } from "node:fs/promises";
-import { z } from "zod";
+import { z } from "valibot";
 
 // TODO Remove this hack when the `enhanced-resolve` package is updated in Next.js.
 

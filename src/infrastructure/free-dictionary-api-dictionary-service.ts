@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { type DictionaryService } from "./dictionary-service.js";
 import { type JsonHttpClient, HttpError } from "./http.js";
 import { type WordDefinition } from "@/domain.js";

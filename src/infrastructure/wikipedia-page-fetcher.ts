@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { type Cache } from "./cache.js";
 import { type JsonHttpClient } from "./http.js";
 

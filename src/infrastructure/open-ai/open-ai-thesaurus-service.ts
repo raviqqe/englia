@@ -1,6 +1,6 @@
 import { parse } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/hidash/promise";
-import { z } from "zod";
+import { z } from "valibot";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { buildThesaurusPrompt, type ThesaurusWord } from "@/domain.js";

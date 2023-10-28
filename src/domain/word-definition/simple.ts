@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { type PartOfSpeechDefinition } from "../part-of-speech-definition.js";
 import {
   type WordDefinition,

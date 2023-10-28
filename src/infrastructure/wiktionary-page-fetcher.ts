@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { type JsonHttpClient } from "./http.js";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";

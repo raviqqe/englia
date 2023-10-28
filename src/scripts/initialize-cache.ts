@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";

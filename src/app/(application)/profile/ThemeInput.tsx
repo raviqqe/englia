@@ -1,6 +1,6 @@
 "use client";
 
-import { z } from "zod";
+import { z } from "valibot";
 import styles from "./ThemeInput.module.scss";
 import { useSettings } from "@/app/hooks.js";
 

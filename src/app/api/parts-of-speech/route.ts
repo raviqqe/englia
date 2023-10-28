@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { partOfSpeechLister, rpcServer } from "@/main/edge.js";

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "valibot";
 import { getQueryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { validateWords } from "@/domain/validation.js";

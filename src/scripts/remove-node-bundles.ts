@@ -1,5 +1,5 @@
 import { writeFile, readFile } from "node:fs/promises";
-import { z } from "zod";
+import { z } from "valibot";
 
 // This script enforces the use of a browser bundle in a package.
 
