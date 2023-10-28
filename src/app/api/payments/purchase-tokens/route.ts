@@ -1,6 +1,6 @@
 import { boolean, object } from "valibot";
 import { validateToken } from "@/domain/validation.js";
-import { rpcServer } from "@/main/edge.js";
+import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
