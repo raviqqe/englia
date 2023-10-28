@@ -1,4 +1,5 @@
 import { del, list, put } from "@vercel/blob";
+import ky, { HTTPError } from "ky";
 import { HttpError } from "../http.js";
 
 export class VercelBlob {
@@ -11,14 +12,15 @@ export class VercelBlob {
       return null;
     }
 
-    const response = await fetch(url);
+    try {
+      return ky.get(url);
+    } catch (error) {
+      if (error instanceof HTTPError) {
+        throw new HttpError(error, error.response.status);
+      }
 
-    // TODO Somehow, Ky doesn't work well here as well as `KyJsonHttpClient`.
-    if (response.status >= 400) {
-      throw new HttpError(new Error("failed to fetch"), response.status);
+      throw error;
     }
-
-    return response;
   }
 
   public async put(

@@ -37,9 +37,16 @@ import {
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
+  CachedJsonHttpClient,
+  JsonHttpClient,
+  KyJsonHttpClient,
 } from "@/infrastructure.js";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 
 // Infrastructure
+
+const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
 
@@ -53,6 +60,18 @@ const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
 
 export const rpcServer = new Server({ middlewares: [etag()] });
+
+export const wikipediaPageFetcher = new WikipediaPageFetcher(
+  new CachedJsonHttpClient(
+    jsonHttpClient,
+    new VercelBlobCache(new VercelBlob("wikipedia")),
+  ),
+  new FirestoreCache(
+    firebaseApp,
+    "wikipedia",
+    configuration.wikipedia.page.version,
+  ),
+);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),

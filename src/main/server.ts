@@ -75,18 +75,6 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   googlePlayDeveloperApiKeyPath,
 );
 
-export const wikipediaPageFetcher = new WikipediaPageFetcher(
-  new CachedJsonHttpClient(
-    jsonHttpClient,
-    new FirebaseStorageCache(firebaseApp, "wikipedia"),
-  ),
-  new FirestoreCache(
-    firebaseApp,
-    "wikipedia",
-    configuration.wikipedia.page.version,
-  ),
-);
-
 const dictionaryService: DictionaryService = new FallbackDictionaryService(
   new CachedDictionaryService(
     new WiktionaryDictionaryService(
