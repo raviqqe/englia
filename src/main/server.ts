@@ -29,6 +29,7 @@ import {
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
+import { errorReporter } from "./edge/error-reporter.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -65,11 +66,6 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
 );
 
 // Application
-
-export const wordDefinitionFinder = new WordDefinitionFinder(
-  dictionaryService,
-  new FirestoreWordEventRepository(firebaseApp, "definitionEvents"),
-);
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
