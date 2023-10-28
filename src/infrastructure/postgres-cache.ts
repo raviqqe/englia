@@ -17,14 +17,8 @@ const rowType = object({
   version: optional(number()),
 });
 
-interface CacheTable {
-  key?: string;
-  value?: unknown;
-  version?: number;
-}
-
 export interface CacheDatabase {
-  word_definitions: CacheTable;
+  word_definitions: Output<typeof rowType>;
 }
 
 export class PostgresCache<T extends object> extends Cache<T> {
@@ -65,6 +59,7 @@ export class PostgresCache<T extends object> extends Cache<T> {
         await this.kysely
           .selectFrom(this.table)
           .where("key", "=", key)
+          .select(["key", "value", "version"])
           .executeTakeFirst(),
       ) ?? null
     );
