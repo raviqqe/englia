@@ -47,6 +47,11 @@ export class PostgresCache<T extends object> extends Cache<T> {
     await sql`
       INSERT INTO ${this.table} (version, key, value) VALUES
         (${this.version}, ${key}, ${JSON.stringify(value)}::jsonb);
+        ON CONFLICT (key) DO
+        UPDATE SET
+          value = ${JSON.stringify(value)}::jsonb,
+          version = ${this.version},
+          ;
     `;
   }
 
