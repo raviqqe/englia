@@ -12,13 +12,15 @@ import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
 
 const rowType = object({
-  type: optional(string()),
-  version: optional(number()),
   key: optional(string()),
+  type: optional(string()),
   value: unknown(),
+  version: optional(number()),
 });
 
-export type CacheDatabase = { cache: Output<typeof rowType> };
+export interface CacheDatabase {
+  cache: Output<typeof rowType>;
+}
 
 export class PostgresCache<T> extends Cache<T> {
   constructor(
@@ -46,7 +48,7 @@ export class PostgresCache<T> extends Cache<T> {
 
     await this.kysely
       .insertInto("cache")
-      .values({ type: this.type, key, ...values })
+      .values({ key, type: this.type, ...values })
       .onConflict((builder) =>
         builder.columns(["type", "key"]).doUpdateSet(values),
       )
