@@ -1,17 +1,30 @@
 import { writeFile, readFile } from "node:fs/promises";
-import { z } from "zod";
+import {
+  tuple,
+  unknown,
+  string,
+  minLength,
+  parse,
+  union,
+  record,
+  object,
+  passthrough,
+} from "valibot";
 
 // This script enforces the use of a browser bundle in a package.
 
-const [, , module] = z
-  .tuple([z.unknown(), z.unknown(), z.string().min(1)])
-  .parse(process.argv);
+const [, , module] = parse(
+  tuple([unknown(), unknown(), string([minLength(1)])]),
+  process.argv,
+);
 const path = `node_modules/${module}/package.json`;
 
-const json = z
-  .object({ exports: z.record(z.union([z.record(z.unknown()), z.string()])) })
-  .passthrough()
-  .parse(JSON.parse(await readFile(path, "utf-8")));
+const json = parse(
+  passthrough(
+    object({ exports: record(union([record(unknown()), string()])) }),
+  ),
+  JSON.parse(await readFile(path, "utf-8")),
+);
 
 for (const value of Object.values(json.exports)) {
   if (typeof value !== "object") {

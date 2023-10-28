@@ -1,11 +1,11 @@
-import { parse } from "@raviqqe/hidash/csv";
+import { parse as parseCsv } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/hidash/promise";
-import { z } from "zod";
+import { minLength, string, tuple, parse } from "valibot";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 import { buildThesaurusPrompt, type ThesaurusWord } from "@/domain.js";
 
-const rowType = z.tuple([z.string().min(1), z.string().min(1)]);
+const rowType = tuple([string([minLength(1)]), string([minLength(1)])]);
 
 export class OpenAiThesaurusService implements ThesaurusService {
   constructor(
@@ -18,12 +18,12 @@ export class OpenAiThesaurusService implements ThesaurusService {
     const words = new Set([input]);
 
     for await (const [probability, word] of map(
-      parse(
+      parseCsv(
         this.chatCompleter.complete(
           buildThesaurusPrompt(input, this.limit, this.antonyms),
         ),
       ),
-      (row) => rowType.parse(row),
+      (row) => parse(rowType, row),
     )) {
       if (words.has(word)) {
         continue;

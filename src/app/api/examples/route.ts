@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import {
   descriptionType,
@@ -10,12 +10,12 @@ import { rpcServer, exampleLister } from "@/main/edge.js";
 export const runtime = "edge";
 
 export const GET = rpcServer.queryStream(
-  z.object({
-    description: z.optional(descriptionType),
-    partOfSpeech: z.optional(partOfSpeechType),
+  object({
+    description: optional(descriptionType),
+    partOfSpeech: optional(partOfSpeechType),
     word: wordType,
   }),
-  z.string(),
+  string(),
   async function* ({
     description,
     partOfSpeech,

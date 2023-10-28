@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { boolean } from "valibot";
 import { validateToken } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge.js";
 import {
@@ -10,7 +10,7 @@ import {
 
 export const POST = rpcServer.mutate(
   validateToken,
-  z.boolean(),
+  boolean(),
   async (token, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
       headers.get("authorization"),

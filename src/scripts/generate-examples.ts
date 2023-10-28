@@ -1,15 +1,16 @@
 import { OpenAI } from "openai";
-import { z } from "zod";
+import { tuple, parse, string, minLength } from "valibot";
 import configuration from "@/configuration.json";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
 } from "@/infrastructure/open-ai.js";
 
-const apiKey = z.string().parse(process.env.OPENAI_API_KEY);
-const [, , word] = z
-  .tuple([z.string(), z.string(), z.string().min(1)])
-  .parse(process.argv);
+const apiKey = parse(string(), process.env.OPENAI_API_KEY);
+const [, , word] = parse(
+  tuple([string(), string(), string([minLength(1)])]),
+  process.argv,
+);
 
 for await (const delta of new OpenAiExampleGenerationService(
   new OpenAiChatCompleter(

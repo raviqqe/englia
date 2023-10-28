@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { array, boolean, number, object, parse, string, union } from "valibot";
 import { type Cache } from "./cache.js";
 import { type JsonHttpClient } from "./http.js";
 
@@ -8,22 +8,22 @@ const buildUrl = (word: string): string =>
   `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(
     word,
   )}`;
-const successType = z.object({
-  parse: z.object({
-    links: z.array(
-      z.object({
-        exists: z.boolean(),
-        ns: z.number(),
-        title: z.string(),
+const successType = object({
+  parse: object({
+    links: array(
+      object({
+        exists: boolean(),
+        ns: number(),
+        title: string(),
       }),
     ),
-    title: z.string(),
+    title: string(),
   }),
 });
-const errorType = z.object({
-  error: z.object({ code: z.string(), info: z.string() }),
+const errorType = object({
+  error: object({ code: string(), info: string() }),
 });
-const resultType = z.union([successType, errorType]);
+const resultType = union([successType, errorType]);
 
 export interface WikipediaPage {
   title: string;
@@ -44,7 +44,7 @@ export class WikipediaPageFetcher {
   }
 
   private async fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
-    const result = resultType.parse(await this.httpClient.get(buildUrl(word)));
+    const result = parse(resultType, await this.httpClient.get(buildUrl(word)));
 
     if ("error" in result && result.error.code === missingTitleCode) {
       return null;

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
-import { z } from "zod";
+import { minLength, parse, string, tuple } from "valibot";
 import { parseDefinition } from "@/infrastructure/wiktionary.js";
 
-const [, , path] = z
-  .tuple([z.string(), z.string(), z.string().min(1)])
-  .parse(process.argv);
+const [, , path] = parse(
+  tuple([string(), string(), string([minLength(1)])]),
+  process.argv,
+);
 
 const html = await readFile(path, "utf-8");
 

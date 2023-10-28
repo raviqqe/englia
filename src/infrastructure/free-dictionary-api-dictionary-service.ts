@@ -1,23 +1,23 @@
-import { z } from "zod";
+import { array, object, optional, parse, string } from "valibot";
 import { type DictionaryService } from "./dictionary-service.js";
 import { type JsonHttpClient, HttpError } from "./http.js";
 import { type WordDefinition } from "@/domain.js";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
-const responseType = z.array(
-  z.object({
-    meanings: z.array(
-      z.object({
-        definitions: z.array(
-          z.object({
-            definition: z.string(),
+const responseType = array(
+  object({
+    meanings: array(
+      object({
+        definitions: array(
+          object({
+            definition: string(),
           }),
         ),
-        partOfSpeech: z.string(),
+        partOfSpeech: string(),
       }),
     ),
-    phonetic: z.optional(z.string()),
-    word: z.string(),
+    phonetic: optional(string()),
+    word: string(),
   }),
 );
 
@@ -40,7 +40,7 @@ export class FreeDictionaryApiDictionaryService implements DictionaryService {
     }
 
     return {
-      etymologies: responseType.parse(json).map((definition) => ({
+      etymologies: parse(responseType, json).map((definition) => ({
         partsOfSpeech: definition.meanings.map((meaning) => ({
           attributes: [],
           definitions: meaning.definitions.map((definition) => ({

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { voidType } from "valibot";
 import { validateToken } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge.js";
 import {
@@ -8,7 +8,7 @@ import {
 
 export const POST = rpcServer.mutate(
   validateToken,
-  z.void(),
+  voidType(),
   async (token, { headers }) => {
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
     await googlePlayPurchaseManager.acknowledgeSubscription(token);
