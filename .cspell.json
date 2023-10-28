@@ -20,6 +20,7 @@
     "infini",
     "jabberwock",
     "jsons",
+    "kysely",
     "localforage",
     "luxon",
     "maxage",
