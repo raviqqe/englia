@@ -9,12 +9,14 @@ import {
   optional,
   parse,
   passthrough,
+  string,
   unknown,
 } from "valibot";
 
 const rowType = passthrough(
   object({
-    document: unknown(),
+    key: string(),
+    value: unknown(),
     version: optional(number()),
   }),
 );
