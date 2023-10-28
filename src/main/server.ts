@@ -1,4 +1,3 @@
-import { jsonHttpClient, kysely, textHttpClient } from "./edge.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
@@ -27,6 +26,9 @@ import {
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
+import { jsonHttpClient } from "./edge/json-http-client.js";
+import { kysely } from "./edge/kysely.js";
+import { textHttpClient } from "./edge/text-http-client.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

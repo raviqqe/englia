@@ -1,5 +1,3 @@
-import { Server } from "onerpc";
-import { etag } from "onerpc/middleware";
 import { OpenAI } from "openai";
 import index from "@/../data/index.json";
 import words from "@/../data/words.json";
@@ -47,8 +45,6 @@ const dictionaryService: DictionaryService = new WebDictionaryService(
 
 const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
-
-export const rpcServer = new Server({ middlewares: [etag()] });
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),

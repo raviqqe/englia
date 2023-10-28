@@ -2,7 +2,7 @@ import { object, string, union, nullType } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { wikipediaPageFetcher } from "@/main/edge/wikipedia-page-fetcher.js";
-import { wikipediaPageFetcher } from "@/main/edge/rpc-server.js";
+import { rpcServer } from "@/main/edge/rpc-server.js";
 
 export const runtime = "edge";
 

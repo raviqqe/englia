@@ -1,5 +1,5 @@
 import { voidType } from "valibot";
-import { rpcServer } from "@/main/edge.js";
+import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
