@@ -50,8 +50,7 @@ export class PostgresCache<T extends object> extends Cache<T> {
         ON CONFLICT (key) DO
         UPDATE SET
           value = ${JSON.stringify(value)}::jsonb,
-          version = ${this.version},
-          ;
+          version = ${this.version};
     `;
   }
 
