@@ -1,11 +1,10 @@
-import { join } from "path";
 import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
-
-const versionField = "__cacheVersion";
+import { VercelPoolClient, sql } from "@vercel/postgres";
 
 export class PostgresCache<T extends object> extends Cache<T> {
   constructor(
+    private readonly pool: VercelPoolClient,
     private readonly table: string,
     private readonly version: number,
   ) {
@@ -13,9 +12,7 @@ export class PostgresCache<T extends object> extends Cache<T> {
   }
 
   public async get(key: string): Promise<T | null> {
-    if (!key) {
-      return null;
-    }
+    const { rows } = await sql`SELECT * from ${this.table} where key = ${key};`;
 
     const document = await this.getDocument(key).get();
     const data = document.data();
@@ -38,17 +35,5 @@ export class PostgresCache<T extends object> extends Cache<T> {
     }
 
     await document.set({ ...value, [versionField]: this.version });
-  }
-
-  private getDocument(
-    key: string,
-  ): DocumentReference<T & { [versionField]: number }> {
-    return this.postgres.doc(
-      join(this.collectionPath, this.convertId(key)),
-    ) as DocumentReference<T & { [versionField]: number }>;
-  }
-
-  private convertId(key: string): string {
-    return key.replaceAll("/", "_");
   }
 }
