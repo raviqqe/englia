@@ -34,7 +34,7 @@ export class PostgresCache<T extends object> extends Cache<T> {
   public async get(key: string): Promise<T | null> {
     const row = await this.getRow(key);
 
-    return row ? canonicalizeJson(row.document as T) : null;
+    return row ? canonicalizeJson(row.value as T) : null;
   }
 
   public async set(key: string, value: T): Promise<void> {
