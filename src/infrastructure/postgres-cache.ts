@@ -19,7 +19,7 @@ const rowType = object({
 
 export type CacheDatabase = Record<"word_definitions", Output<typeof rowType>>;
 
-export class PostgresCache<T extends object> extends Cache<T> {
+export class PostgresCache<T> extends Cache<T> {
   constructor(
     private readonly kysely: Kysely<CacheDatabase>,
     private readonly table: keyof CacheDatabase,
