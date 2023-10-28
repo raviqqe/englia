@@ -18,7 +18,7 @@ const rowType = object({
 });
 
 export type CacheDatabase = Record<
-  "wikipedia" | "word_definitions",
+  "wikipedia_pages" | "word_definitions",
   Output<typeof rowType>
 >;
 

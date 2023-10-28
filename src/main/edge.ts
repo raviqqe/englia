@@ -73,7 +73,11 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
     jsonHttpClient,
     new VercelBlobCache(new VercelBlob("wikipedia")),
   ),
-  new PostgresCache(kysely, "wikipedia", configuration.wikipedia.page.version),
+  new PostgresCache(
+    kysely,
+    "wikipedia_pages",
+    configuration.wikipedia.page.version,
+  ),
 );
 
 const openAiChatCompleter = new OpenAiChatCompleter(
