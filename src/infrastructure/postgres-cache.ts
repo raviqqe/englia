@@ -1,8 +1,6 @@
-import { Cache } from "./cache.js";
-import { canonicalizeJson } from "@/domain/utility.js";
 import { sql } from "@vercel/postgres";
 import {
-  Output,
+  type Output,
   array,
   number,
   object,
@@ -11,6 +9,8 @@ import {
   string,
   unknown,
 } from "valibot";
+import { Cache } from "./cache.js";
+import { canonicalizeJson } from "@/domain/utility.js";
 
 const rowType = object({
   key: optional(string()),
