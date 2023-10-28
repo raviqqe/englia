@@ -35,6 +35,10 @@ export const dictionaryService: DictionaryService =
     ),
     new FreeDictionaryApiDictionaryService(jsonHttpClient),
     // TODO Use an error reporter.
-    { report: async () => {} },
+    {
+      report: async () => {
+        // Do nothing.
+      },
+    },
     configuration.wiktionary.deletedWords,
   );
