@@ -7,11 +7,11 @@ import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";
 import { PostgresCache } from "@/infrastructure/postgres-cache.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
+import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { type DictionaryService } from "@/infrastructure.js";
-import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
-import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
 export const dictionaryService: DictionaryService =
   new FallbackDictionaryService(
