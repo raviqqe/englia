@@ -7,7 +7,6 @@ import {
   parse,
   string,
   unknown,
-  nullable,
 } from "valibot";
 import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
@@ -50,22 +49,24 @@ export class PostgresCache<T extends object> extends Cache<T> {
       return;
     }
 
-    const update = { value, version: this.version };
+    const values = { value, version: this.version };
 
     await this.kysely
       .insertInto(this.table)
-      .values({ key, ...update })
-      .onConflict((builder) => builder.doUpdateSet(update))
+      .values({ key, ...values })
+      .onConflict((builder) => builder.column("key").doUpdateSet(values))
       .execute();
   }
 
   private async getRow(key: string): Promise<Output<typeof rowType> | null> {
-    return parse(
-      nullable(rowType),
-      await this.kysely
-        .selectFrom(this.table)
-        .where("key", "=", key)
-        .executeTakeFirst(),
+    return (
+      parse(
+        optional(rowType),
+        await this.kysely
+          .selectFrom(this.table)
+          .where("key", "=", key)
+          .executeTakeFirst(),
+      ) ?? null
     );
   }
 }
