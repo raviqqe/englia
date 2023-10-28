@@ -1,4 +1,3 @@
-import { errorReporter } from "./error-reporter.js";
 import { jsonHttpClient } from "./json-http-client.js";
 import { kysely } from "./kysely.js";
 import configuration from "@/configuration.json";
@@ -35,6 +34,7 @@ export const dictionaryService: DictionaryService =
       ),
     ),
     new FreeDictionaryApiDictionaryService(jsonHttpClient),
-    errorReporter,
+    // TODO Use an error reporter.
+    { report: async () => {} },
     configuration.wiktionary.deletedWords,
   );
