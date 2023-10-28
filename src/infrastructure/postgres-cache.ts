@@ -12,20 +12,18 @@ import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
 
 const rowType = object({
+  type: optional(string()),
+  version: optional(number()),
   key: optional(string()),
   value: unknown(),
-  version: optional(number()),
 });
 
-export type CacheDatabase = Record<
-  "wikipedia_pages" | "word_definitions",
-  Output<typeof rowType>
->;
+export type CacheDatabase = { cache: Output<typeof rowType> };
 
 export class PostgresCache<T> extends Cache<T> {
   constructor(
     private readonly kysely: Kysely<CacheDatabase>,
-    private readonly table: keyof CacheDatabase,
+    private readonly type: string,
     private readonly version: number,
   ) {
     super();
@@ -47,9 +45,11 @@ export class PostgresCache<T> extends Cache<T> {
     const values = { value, version: this.version };
 
     await this.kysely
-      .insertInto(this.table)
-      .values({ key, ...values })
-      .onConflict((builder) => builder.column("key").doUpdateSet(values))
+      .insertInto("cache")
+      .values({ type: this.type, key, ...values })
+      .onConflict((builder) =>
+        builder.columns(["type", "key"]).doUpdateSet(values),
+      )
       .execute();
   }
 
@@ -58,7 +58,8 @@ export class PostgresCache<T> extends Cache<T> {
       parse(
         optional(rowType),
         await this.kysely
-          .selectFrom(this.table)
+          .selectFrom("cache")
+          .where("type", "=", this.type)
           .where("key", "=", key)
           .select(["key", "value", "version"])
           .executeTakeFirst(),
