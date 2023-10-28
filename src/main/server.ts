@@ -1,5 +1,4 @@
-import { createKysely } from "@vercel/postgres-kysely";
-import { textHttpClient } from "./edge.js";
+import { jsonHttpClient, kysely, textHttpClient } from "./edge.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
@@ -16,21 +15,15 @@ import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
 import { JsonCache } from "@/infrastructure/json-cache.js";
-import {
-  type CacheDatabase,
-  PostgresCache,
-} from "@/infrastructure/postgres-cache.js";
+import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
-import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
   CachedJsonHttpClient,
-  KyJsonHttpClient,
-  type JsonHttpClient,
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
@@ -56,10 +49,6 @@ const firebaseApp = new FirebaseAdminInitializer(
 // Infrastructure
 
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
-
-const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
-
-const kysely = createKysely<CacheDatabase>();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);

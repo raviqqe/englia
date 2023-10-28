@@ -43,12 +43,19 @@ import {
 } from "@/infrastructure.js";
 import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
+import {
+  CacheDatabase,
+  PostgresCache,
+} from "@/infrastructure/postgres-cache.js";
+import { createKysely } from "@vercel/postgres-kysely";
 
 // Infrastructure
 
-const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
+export const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
 
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
+
+export const kysely = createKysely<CacheDatabase>();
 
 export const serverApiClient = new ServerApiClient();
 
@@ -66,11 +73,7 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
     jsonHttpClient,
     new VercelBlobCache(new VercelBlob("wikipedia")),
   ),
-  new FirestoreCache(
-    firebaseApp,
-    "wikipedia",
-    configuration.wikipedia.page.version,
-  ),
+  new PostgresCache(kysely, "wikipedia", configuration.wikipedia.page.version),
 );
 
 const openAiChatCompleter = new OpenAiChatCompleter(
