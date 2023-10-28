@@ -17,7 +17,10 @@ const rowType = object({
   version: optional(number()),
 });
 
-export type CacheDatabase = Record<"word_definitions", Output<typeof rowType>>;
+export type CacheDatabase = Record<
+  "wikipedia_pages" | "word_definitions",
+  Output<typeof rowType>
+>;
 
 export class PostgresCache<T> extends Cache<T> {
   constructor(

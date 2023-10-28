@@ -1,3 +1,4 @@
+import { createKysely } from "@vercel/postgres-kysely";
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
 import { OpenAI } from "openai";
@@ -25,23 +26,36 @@ import {
   OpenAiExampleGenerationService,
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
+import {
+  type CacheDatabase,
+  PostgresCache,
+} from "@/infrastructure/postgres-cache.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
+import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import {
   type TextHttpClient,
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
+  CachedJsonHttpClient,
+  type JsonHttpClient,
+  KyJsonHttpClient,
 } from "@/infrastructure.js";
 
 // Infrastructure
 
+export const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
+
 export const textHttpClient: TextHttpClient = new KyTextHttpClient();
+
+export const kysely = createKysely<CacheDatabase>();
 
 export const serverApiClient = new ServerApiClient();
 
@@ -53,6 +67,18 @@ const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
 
 export const rpcServer = new Server({ middlewares: [etag()] });
+
+export const wikipediaPageFetcher = new WikipediaPageFetcher(
+  new CachedJsonHttpClient(
+    jsonHttpClient,
+    new VercelBlobCache(new VercelBlob("wikipedia")),
+  ),
+  new PostgresCache(
+    kysely,
+    "wikipedia_pages",
+    configuration.wikipedia.page.version,
+  ),
+);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
