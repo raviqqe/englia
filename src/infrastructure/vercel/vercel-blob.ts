@@ -1,6 +1,6 @@
 import { del, list, put } from "@vercel/blob";
 import ky, { HTTPError } from "ky";
-import { HttpError } from "../http.js";
+import { HttpError } from "../http/http-error.js";
 
 export class VercelBlob {
   constructor(private readonly namespace: string) {}

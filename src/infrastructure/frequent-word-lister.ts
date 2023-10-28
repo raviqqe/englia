@@ -1,6 +1,6 @@
 import { isLowerCase } from "@raviqqe/hidash/string";
 import { range } from "lodash";
-import { type TextHttpClient } from "./http.js";
+import { type TextHttpClient } from "./http/text-http-client.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
 
 const url =

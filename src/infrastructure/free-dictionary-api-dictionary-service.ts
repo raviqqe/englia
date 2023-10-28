@@ -1,6 +1,7 @@
 import { array, object, optional, parse, string } from "valibot";
 import { type DictionaryService } from "./dictionary-service.js";
-import { type JsonHttpClient, HttpError } from "./http.js";
+import { HttpError } from "./http/http-error.js";
+import { type JsonHttpClient } from "./http/json-http-client.js";
 import { type WordDefinition } from "@/domain.js";
 
 // https://github.com/meetDeveloper/freeDictionaryAPI
