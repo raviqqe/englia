@@ -105,6 +105,7 @@
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
     "critters": "^0.0.20",
+    "dbmate": "^2.7.0",
     "encoding": "^0.1.13",
     "eslint": "^8.52.0",
     "eslint-config-next": "^14.0.0",
