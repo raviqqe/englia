@@ -48,8 +48,6 @@ import {
 
 // Infrastructure
 
-export const kysely = createKysely<CacheDatabase>();
-
 export const serverApiClient = new ServerApiClient();
 
 const dictionaryService: DictionaryService = new WebDictionaryService(
@@ -60,18 +58,6 @@ const wordSuggestionService: WordSuggestionService =
   new FuseWordSuggestionService(words, index);
 
 export const rpcServer = new Server({ middlewares: [etag()] });
-
-export const wikipediaPageFetcher = new WikipediaPageFetcher(
-  new CachedJsonHttpClient(
-    jsonHttpClient,
-    new VercelBlobCache(new VercelBlob("wikipedia")),
-  ),
-  new PostgresCache(
-    kysely,
-    "wikipedia_pages",
-    configuration.wikipedia.page.version,
-  ),
-);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
