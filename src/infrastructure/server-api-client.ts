@@ -11,6 +11,7 @@ import { baseUrl } from "@/environment.js";
 export class ServerApiClient {
   private readonly client: Client = new Client({ baseUrl });
 
+  // TODO Remove this.
   public async findSimpleWordDefinition(
     word: string,
   ): Promise<SimpleWordDefinition> {
@@ -20,6 +21,7 @@ export class ServerApiClient {
     );
   }
 
+  // TODO Remove this.
   public async listPartsOfSpeech(word: string): Promise<string[]> {
     return this.client.query<typeof partOfSpeechApi.GET>(
       "/api/parts-of-speech",
@@ -27,6 +29,7 @@ export class ServerApiClient {
     );
   }
 
+  // TODO Remove this.
   public listSimilarWords(word: string): Promise<string[]> {
     return this.client.query<typeof similarWordApi.GET>(
       "/api/similar-words",
@@ -34,6 +37,7 @@ export class ServerApiClient {
     );
   }
 
+  // TODO Remove this.
   public listWordsOfTheDay(): Promise<string[]> {
     return this.client.query<typeof wordsOfTheDayApi.GET>(
       "/api/words-of-the-day",
@@ -41,6 +45,7 @@ export class ServerApiClient {
     );
   }
 
+  // TODO Remove this.
   public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
     return this.client.query<typeof wikipediaPageApi.GET>(
       "/api/wikipedia/pages",
