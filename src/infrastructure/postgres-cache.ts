@@ -8,18 +8,15 @@ import {
   object,
   optional,
   parse,
-  passthrough,
   string,
   unknown,
 } from "valibot";
 
-const rowType = passthrough(
-  object({
-    key: optional(string()),
-    value: unknown(),
-    version: optional(number()),
-  }),
-);
+const rowType = object({
+  key: optional(string()),
+  value: unknown(),
+  version: optional(number()),
+});
 
 const rowArrayType = array(rowType);
 
