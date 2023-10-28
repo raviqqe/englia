@@ -52,7 +52,7 @@ export class PostgresCache<T extends object> extends Cache<T> {
     return (
       parse(
         rowArrayType,
-        (await sql`SELECT * from ${this.table} where key = ${key};`).rows,
+        (await sql`SELECT * FROM ${this.table} WHERE key = ${key};`).rows,
       )[0] ?? null
     );
   }
