@@ -1,3 +1,4 @@
+import { errorReporter } from "./edge/error-reporter.js";
 import { textHttpClient } from "./edge/text-http-client.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
@@ -12,7 +13,6 @@ import { JsonCache } from "@/infrastructure/json-cache.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
-import { errorReporter } from "./edge/error-reporter.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

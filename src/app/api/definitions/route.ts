@@ -2,8 +2,9 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type WordDefinition } from "@/domain.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
-import { wordDefinitionFinder } from "@/main/server.js";
+import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
+// TODO Remove this endpoint.
 export const GET = rpcServer.query(
   validateWord,
   // We skip validation because this object is built from scratch by a Wiktionary
