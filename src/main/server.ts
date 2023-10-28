@@ -29,6 +29,7 @@ import {
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
+import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -93,9 +94,8 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
         ),
       ),
     ),
-    new FirestoreCache(
-      firebaseApp,
-      "words",
+    new PostgresCache(
+      "word_definitions",
       configuration.wordDefinitions.version,
     ),
   ),
