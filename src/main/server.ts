@@ -1,3 +1,4 @@
+import { createKysely } from "@vercel/postgres-kysely";
 import { textHttpClient } from "./edge.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -29,7 +30,10 @@ import {
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
-import { PostgresCache } from "@/infrastructure/postgres-cache.js";
+import {
+  CacheDatabase,
+  PostgresCache,
+} from "@/infrastructure/postgres-cache.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
@@ -54,6 +58,8 @@ const firebaseApp = new FirebaseAdminInitializer(
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
+
+const kysely = createKysely<CacheDatabase>();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
@@ -95,6 +101,7 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
       ),
     ),
     new PostgresCache(
+      kysely,
       "word_definitions",
       configuration.wordDefinitions.version,
     ),
