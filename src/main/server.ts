@@ -41,8 +41,6 @@ const googlePlayDeveloperApiKeyPath =
 const firebaseKeyPath =
   await serviceAccountInitializer.initialize(firebaseKeyName);
 
-const errorReporter: ErrorReporter = new SentryErrorReporter();
-
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.app.storageBucket,
   firebaseKeyPath,
@@ -64,30 +62,6 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   configuration.googlePlay.packageName,
   configuration.googlePlay.subscriptionId,
   googlePlayDeveloperApiKeyPath,
-);
-
-const dictionaryService: DictionaryService = new FallbackDictionaryService(
-  new CachedDictionaryService(
-    new WiktionaryDictionaryService(
-      new WiktionaryPageFetcher(
-        new CachedJsonHttpClient(
-          jsonHttpClient,
-          new FirebaseStorageCache(
-            firebaseApp,
-            `wiktionary/v${configuration.wiktionary.definition.version}`,
-          ),
-        ),
-      ),
-    ),
-    new PostgresCache(
-      kysely,
-      "word_definitions",
-      configuration.wordDefinitions.version,
-    ),
-  ),
-  new FreeDictionaryApiDictionaryService(jsonHttpClient),
-  errorReporter,
-  configuration.wiktionary.deletedWords,
 );
 
 // Application
