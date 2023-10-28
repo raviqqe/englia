@@ -1,10 +1,9 @@
 import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
-import { VercelPoolClient, sql } from "@vercel/postgres";
+import { sql } from "@vercel/postgres";
 
 export class PostgresCache<T extends object> extends Cache<T> {
   constructor(
-    private readonly pool: VercelPoolClient,
     private readonly table: string,
     private readonly version: number,
   ) {
@@ -12,24 +11,17 @@ export class PostgresCache<T extends object> extends Cache<T> {
   }
 
   public async get(key: string): Promise<T | null> {
-    const { rows } = await sql`SELECT * from ${this.table} where key = ${key};`;
+    const {
+      rows: [row],
+    } = await sql`SELECT * from ${this.table} where key = ${key};`;
 
-    const document = await this.getDocument(key).get();
-    const data = document.data();
-
-    return data && data[versionField] === this.version
-      ? canonicalizeJson(data)
-      : null;
+    return row ? canonicalizeJson(row.document) : null;
   }
 
   public async set(key: string, value: T): Promise<void> {
-    if (!key) {
-      return;
-    }
-
     const document = this.getDocument(key);
     const version = (await document.get()).data()?.[versionField];
-
+    await sql`INSERT INTO ${this.table} where key = ${key};`;
     if (version && version > this.version) {
       return;
     }
