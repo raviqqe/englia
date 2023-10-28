@@ -1,34 +1,17 @@
-import { jsonHttpClient } from "./edge/json-http-client.js";
-import { kysely } from "./edge/kysely.js";
 import { textHttpClient } from "./edge/text-http-client.js";
-import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
-import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-service.js";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
-import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
-import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
-import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
-import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
 import { JsonCache } from "@/infrastructure/json-cache.js";
-import { PostgresCache } from "@/infrastructure/postgres-cache.js";
-import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
-import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
-import {
-  type DictionaryService,
-  type ErrorReporter,
-} from "@/infrastructure.js";
 import { errorReporter } from "./edge/error-reporter.js";
 
 const googlePlayDeveloperApiKeyName =

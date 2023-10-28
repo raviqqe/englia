@@ -1,10 +1,10 @@
 import { OpenAI } from "openai";
+import { dictionaryService } from "./edge/dictionary-service.js";
 import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
 import { ExampleLister } from "@/application/example-lister.js";
 import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
 import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { ThesaurusWordLister } from "@/application/thesaurus-word-lister.js";
-import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordDescriptionLister } from "@/application/word-description-lister.js";
 import { WordExistenceChecker } from "@/application/word-existence-checker.js";
 import { WordVariantLister } from "@/application/word-variant-lister.js";
@@ -21,9 +21,7 @@ import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
-import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
 import {
-  type DictionaryService,
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
@@ -31,10 +29,6 @@ import {
 // Infrastructure
 
 export const serverApiClient = new ServerApiClient();
-
-const dictionaryService: DictionaryService = new WebDictionaryService(
-  serverApiClient,
-);
 
 const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
@@ -73,8 +67,6 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
 );
 
 // Application
-
-export const wordDefinitionFinder = new WordDefinitionFinder(dictionaryService);
 
 export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
   dictionaryService,
