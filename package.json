@@ -40,7 +40,7 @@
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
     "fixture:build": "tsx src/scripts/build-wiktionary-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
-    "migrate": "dbmate up",
+    "migrate": "dbmate --url ${POSTGRES_URL:-postgres://localhost:5432/foo?sslmode=disable} up",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
