@@ -6,7 +6,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:next",
+    "build": "npm run migrate && npm run build:next",
     "build:tsc": "tsc",
     "build:next": "src/scripts/build.sh",
     "build:watch": "watchexec next build",
@@ -40,7 +40,7 @@
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
     "fixture:build": "tsx src/scripts/build-wiktionary-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
-    "postgres:migrate": "dbmate up",
+    "migrate": "dbmate up",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
