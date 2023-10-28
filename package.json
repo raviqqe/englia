@@ -38,7 +38,7 @@
     "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
     "blob:list": "tsx src/scripts/list-vercel-blob.ts",
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
-    "fixture:add": "tsx src/scripts/build-wiktionary-fixture.ts",
+    "fixture:build": "tsx src/scripts/build-wiktionary-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
     "postgres:migrate": "dbmate up",
     "sentry:login": "sentry-cli login"
