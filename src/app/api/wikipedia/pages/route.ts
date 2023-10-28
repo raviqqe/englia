@@ -1,8 +1,7 @@
 import { object, string, union, nullType } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
-import { rpcServer } from "@/main/edge.js";
-import { wikipediaPageFetcher } from "@/main/edge.js";
+import { rpcServer, wikipediaPageFetcher } from "@/main/edge.js";
 
 export const runtime = "edge";
 
