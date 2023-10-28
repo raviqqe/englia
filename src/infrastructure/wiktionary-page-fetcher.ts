@@ -1,20 +1,20 @@
-import { z } from "valibot";
+import { object, parse, string, union } from "valibot";
 import { type JsonHttpClient } from "./http.js";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line
 const notFoundErrorCode = "missingtitle";
 
-const responseType = z.union([
-  z.object({
-    parse: z.object({
-      text: z.string(),
+const responseType = union([
+  object({
+    parse: object({
+      text: string(),
     }),
   }),
-  z.object({
-    error: z.object({
-      code: z.string(),
-      info: z.string(),
+  object({
+    error: object({
+      code: string(),
+      info: string(),
     }),
   }),
 ]);
@@ -29,7 +29,8 @@ export class WiktionaryPageFetcher {
       return null;
     }
 
-    const json = responseType.parse(
+    const json = parse(
+      responseType,
       await this.client.get(
         apiUrl +
           "?" +

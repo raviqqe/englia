@@ -1,4 +1,4 @@
-import { z } from "valibot";
+import { number, parse } from "valibot";
 import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";
@@ -14,4 +14,4 @@ await new CacheInitializer(
   new ConsoleLogger(),
   configuration.domain,
   100,
-).initialize(z.number().parse(JSON.parse(offset)));
+).initialize(parse(number(), JSON.parse(offset)));

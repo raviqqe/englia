@@ -1,4 +1,4 @@
-import { z } from "valibot";
+import { minLength, object, parse, string } from "valibot";
 import { type PartOfSpeechDefinition } from "../part-of-speech-definition.js";
 import {
   type WordDefinition,
@@ -56,11 +56,11 @@ const findPartOfSpeechDefinition = (
     )
     .find(Boolean) ?? null;
 
-const simpleWordDefinitionType = z.object({
-  description: z.string().min(1),
-  partOfSpeech: z.string().min(1),
+const simpleWordDefinitionType = object({
+  description: string([minLength(1)]),
+  partOfSpeech: string([minLength(1)]),
 });
 
 export const validateSimpleWordDefinition = (
   definition: unknown,
-): SimpleWordDefinition => simpleWordDefinitionType.parse(definition);
+): SimpleWordDefinition => parse(simpleWordDefinitionType, definition);

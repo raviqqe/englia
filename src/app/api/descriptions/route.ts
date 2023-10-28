@@ -1,4 +1,4 @@
-import { z } from "valibot";
+import { array, object, optional, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
 import { wordDescriptionLister, rpcServer } from "@/main/edge.js";
@@ -6,11 +6,11 @@ import { wordDescriptionLister, rpcServer } from "@/main/edge.js";
 export const runtime = "edge";
 
 export const GET = rpcServer.query(
-  z.object({
-    partOfSpeech: z.optional(wordType),
+  object({
+    partOfSpeech: optional(wordType),
     word: wordType,
   }),
-  z.array(z.string()),
+  array(string()),
   ({ partOfSpeech, word }) =>
     wordDescriptionLister.list(word, { partOfSpeech }),
   {

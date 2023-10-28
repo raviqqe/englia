@@ -7,7 +7,7 @@ import {
   toStringStream,
 } from "@raviqqe/hidash/stream";
 import { isLowerCase, isUpperCase } from "@raviqqe/hidash/string";
-import { z } from "valibot";
+import { number, object, parse, string } from "valibot";
 import { normalizeText } from "./text.js";
 
 export interface ThesaurusWord {
@@ -15,13 +15,13 @@ export interface ThesaurusWord {
   probability: number;
 }
 
-const thesaurusWordType = z.object({
-  probability: z.number(),
-  word: z.string(),
+const thesaurusWordType = object({
+  probability: number(),
+  word: string(),
 });
 
 export const validateThesaurusWord = (word: unknown): ThesaurusWord =>
-  thesaurusWordType.parse(word);
+  parse(thesaurusWordType, word);
 
 export const normalizeThesaurusWordProbabilities = (
   words: ThesaurusWord[],

@@ -1,11 +1,11 @@
-import { z } from "valibot";
+import { object, parse, string } from "valibot";
 import { type ClientApiClient } from "./client-api-client.js";
 import { type ErrorReporter } from "./error-reporter.js";
 import { type PurchaseCancellationController } from "./purchase-cancellation-controller.js";
 import { type Price, type PurchaseController } from "./purchase-controller.js";
 
-const responseDetailsType = z.object({
-  purchaseToken: z.string(),
+const responseDetailsType = object({
+  purchaseToken: string(),
 });
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
@@ -65,7 +65,7 @@ export class BrowserPurchaseController implements PurchaseController {
     let token: string;
 
     try {
-      token = responseDetailsType.parse(response.details).purchaseToken;
+      token = parse(responseDetailsType, response.details).purchaseToken;
       const verified = await this.clientApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");
