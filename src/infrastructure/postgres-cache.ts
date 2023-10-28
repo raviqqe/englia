@@ -1,6 +1,25 @@
 import { Cache } from "./cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
 import { sql } from "@vercel/postgres";
+import {
+  Output,
+  array,
+  number,
+  object,
+  optional,
+  parse,
+  passthrough,
+  unknown,
+} from "valibot";
+
+const rowType = passthrough(
+  object({
+    document: unknown(),
+    version: optional(number()),
+  }),
+);
+
+const rowArrayType = array(rowType);
 
 export class PostgresCache<T extends object> extends Cache<T> {
   constructor(
@@ -11,21 +30,30 @@ export class PostgresCache<T extends object> extends Cache<T> {
   }
 
   public async get(key: string): Promise<T | null> {
-    const {
-      rows: [row],
-    } = await sql`SELECT * from ${this.table} where key = ${key};`;
+    const row = await this.getRow(key);
 
-    return row ? canonicalizeJson(row.document) : null;
+    return row ? canonicalizeJson(row.document as T) : null;
   }
 
   public async set(key: string, value: T): Promise<void> {
-    const document = this.getDocument(key);
-    const version = (await document.get()).data()?.[versionField];
-    await sql`INSERT INTO ${this.table} where key = ${key};`;
-    if (version && version > this.version) {
+    const row = await this.getRow(key);
+
+    if (row?.version && row.version > this.version) {
       return;
     }
 
-    await document.set({ ...value, [versionField]: this.version });
+    await sql`
+      INSERT INTO ${this.table} (version, key, value) values
+        (${this.version}, ${key}, ${JSON.stringify(value)}::jsonb);
+    `;
+  }
+
+  private async getRow(key: string): Promise<Output<typeof rowType> | null> {
+    return (
+      parse(
+        rowArrayType,
+        (await sql`SELECT * from ${this.table} where key = ${key};`).rows,
+      )[0] ?? null
+    );
   }
 }
