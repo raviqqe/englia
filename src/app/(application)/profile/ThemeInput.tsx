@@ -1,6 +1,6 @@
 "use client";
 
-import { z } from "valibot";
+import { literal, parse, union } from "valibot";
 import styles from "./ThemeInput.module.scss";
 import { useSettings } from "@/app/hooks.js";
 
@@ -13,9 +13,10 @@ export const ThemeInput = (): JSX.Element => {
       className={styles.select}
       onChange={(event) =>
         setTheme(
-          z
-            .union([z.literal("light"), z.literal("dark"), z.literal("")])
-            .parse(event.currentTarget.value) || null,
+          parse(
+            union([literal("light"), literal("dark"), literal("")]),
+            event.currentTarget.value,
+          ) || null,
         )
       }
       value={theme ?? ""}

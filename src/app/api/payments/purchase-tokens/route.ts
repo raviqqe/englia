@@ -1,4 +1,4 @@
-import { z } from "valibot";
+import { boolean, object } from "valibot";
 import { validateToken } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge.js";
 import {
@@ -8,7 +8,7 @@ import {
 
 export const GET = rpcServer.query(
   validateToken,
-  z.object({ used: z.boolean() }),
+  object({ used: boolean() }),
   async (token, { headers }) => {
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
 

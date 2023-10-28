@@ -1,4 +1,4 @@
-import { z } from "valibot";
+import { voidType } from "valibot";
 import { getQueryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { validateWords } from "@/domain/validation.js";
@@ -6,7 +6,7 @@ import { rpcServer } from "@/main/edge.js";
 import { wordsOfTheDayLister } from "@/main/server.js";
 
 export const GET = rpcServer.query(
-  z.void(),
+  voidType(),
   validateWords,
   () => wordsOfTheDayLister.list(),
   {
