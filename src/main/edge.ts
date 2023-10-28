@@ -1,4 +1,3 @@
-import { createKysely } from "@vercel/postgres-kysely";
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
 import { OpenAI } from "openai";
@@ -20,30 +19,22 @@ import { CachedExampleGenerationService } from "@/infrastructure/cached-example-
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
 import { FuseWordSuggestionService } from "@/infrastructure/fuse-word-suggestion-service.js";
-import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
   OpenAiThesaurusService,
 } from "@/infrastructure/open-ai.js";
-import {
-  type CacheDatabase,
-  PostgresCache,
-} from "@/infrastructure/postgres-cache.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { ServerApiClient } from "@/infrastructure/server-api-client.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
-import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { WebDictionaryService } from "@/infrastructure/web-dictionary-service.js";
-import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
 import {
   type DictionaryService,
   type WordSuggestionService,
   type ExampleGenerationService,
   type ThesaurusService,
-  CachedJsonHttpClient,
 } from "@/infrastructure.js";
 
 // Infrastructure
