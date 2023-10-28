@@ -7,7 +7,7 @@ import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
-import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
+import { JsonCache } from "@/infrastructure/json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
 import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
@@ -113,6 +113,6 @@ export const wordDefinitionFinder = new WordDefinitionFinder(
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
-  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
+  new JsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
   errorReporter,
 );
