@@ -5,7 +5,8 @@ import {
   partOfSpeechType,
   wordType,
 } from "@/domain/validation.js";
-import { rpcServer, exampleLister } from "@/main/edge.js";
+import { exampleLister } from "@/main/edge.js";
+import { rpcServer } from "@/main/edge/rpc-server.js";
 
 export const runtime = "edge";
 
