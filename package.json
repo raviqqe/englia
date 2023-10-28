@@ -6,7 +6,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:next",
+    "build": "npm run migrate && npm run build:next",
     "build:tsc": "tsc",
     "build:next": "src/scripts/build.sh",
     "build:watch": "watchexec next build",
@@ -14,7 +14,6 @@
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
-    "build:fixture": "tsx src/scripts/build-wiktionary-fixture.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "build:external": "src/scripts/build_external.sh",
@@ -39,7 +38,9 @@
     "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
     "blob:list": "tsx src/scripts/list-vercel-blob.ts",
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
-    "update:fixture": "src/scripts/update_fixtures.sh",
+    "fixture:build": "tsx src/scripts/build-wiktionary-fixture.ts",
+    "fixture:update": "src/scripts/update_fixtures.sh",
+    "migrate": "dbmate --url ${POSTGRES_URL:-postgres://localhost:5432/foo?sslmode=disable} up",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
@@ -105,6 +106,7 @@
     "capture-website": "^3.2.0",
     "content-security-policy-builder": "^2.1.1",
     "critters": "^0.0.20",
+    "dbmate": "^2.7.0",
     "encoding": "^0.1.13",
     "eslint": "^8.52.0",
     "eslint-config-next": "^14.0.0",
