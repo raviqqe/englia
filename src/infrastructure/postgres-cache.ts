@@ -1,4 +1,4 @@
-import { Kysely } from "kysely";
+import { type Kysely } from "kysely";
 import {
   type Output,
   number,
@@ -17,9 +17,7 @@ const rowType = object({
   version: optional(number()),
 });
 
-export interface CacheDatabase {
-  word_definitions: Output<typeof rowType>;
-}
+export type CacheDatabase = Record<"word_definitions", Output<typeof rowType>>;
 
 export class PostgresCache<T extends object> extends Cache<T> {
   constructor(

@@ -8,7 +8,6 @@ import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
-import { JsonCache } from "@/infrastructure/json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
 import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
@@ -16,6 +15,11 @@ import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictio
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
+import { JsonCache } from "@/infrastructure/json-cache.js";
+import {
+  type CacheDatabase,
+  PostgresCache,
+} from "@/infrastructure/postgres-cache.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
@@ -30,10 +34,6 @@ import {
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";
-import {
-  CacheDatabase,
-  PostgresCache,
-} from "@/infrastructure/postgres-cache.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
