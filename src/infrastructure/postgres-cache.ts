@@ -1,7 +1,6 @@
-import { sql } from "@vercel/postgres";
+import { type Kysely } from "kysely";
 import {
   type Output,
-  array,
   number,
   object,
   optional,
@@ -18,11 +17,12 @@ const rowType = object({
   version: optional(number()),
 });
 
-const rowArrayType = array(rowType);
+export type CacheDatabase = Record<"word_definitions", Output<typeof rowType>>;
 
-export class PostgresCache<T extends object> extends Cache<T> {
+export class PostgresCache<T> extends Cache<T> {
   constructor(
-    private readonly table: string,
+    private readonly kysely: Kysely<CacheDatabase>,
+    private readonly table: keyof CacheDatabase,
     private readonly version: number,
   ) {
     super();
@@ -41,22 +41,25 @@ export class PostgresCache<T extends object> extends Cache<T> {
       return;
     }
 
-    await sql`
-      INSERT INTO ${this.table} (version, key, value) VALUES
-        (${this.version}, ${key}, ${JSON.stringify(value)}::jsonb)
-        ON CONFLICT (key) DO
-        UPDATE SET
-          value = ${JSON.stringify(value)}::jsonb,
-          version = ${this.version};
-    `;
+    const values = { value, version: this.version };
+
+    await this.kysely
+      .insertInto(this.table)
+      .values({ key, ...values })
+      .onConflict((builder) => builder.column("key").doUpdateSet(values))
+      .execute();
   }
 
   private async getRow(key: string): Promise<Output<typeof rowType> | null> {
     return (
       parse(
-        rowArrayType,
-        (await sql`SELECT * FROM ${this.table} WHERE key = ${key};`).rows,
-      )[0] ?? null
+        optional(rowType),
+        await this.kysely
+          .selectFrom(this.table)
+          .where("key", "=", key)
+          .select(["key", "value", "version"])
+          .executeTakeFirst(),
+      ) ?? null
     );
   }
 }

@@ -1,3 +1,4 @@
+import { createKysely } from "@vercel/postgres-kysely";
 import { textHttpClient } from "./edge.js";
 import { WordDefinitionFinder } from "@/application/word-definition-finder.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
@@ -7,7 +8,6 @@ import { FallbackDictionaryService } from "@/infrastructure/fallback-dictionary-
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
 import { FirebaseStorageCache } from "@/infrastructure/firebase/firebase-storage-cache.js";
 import { FirestoreCache } from "@/infrastructure/firebase/firestore-cache.js";
-import { FirestoreJsonCache } from "@/infrastructure/firebase/firestore-json-cache.js";
 import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
 import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
 import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestore-word-event-repository.js";
@@ -15,6 +15,11 @@ import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictio
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
+import { JsonCache } from "@/infrastructure/json-cache.js";
+import {
+  type CacheDatabase,
+  PostgresCache,
+} from "@/infrastructure/postgres-cache.js";
 import { SentryErrorReporter } from "@/infrastructure/sentry-error-reporter.js";
 import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
 import { type UserRepository } from "@/infrastructure/user-repository.js";
@@ -53,6 +58,8 @@ const firebaseApp = new FirebaseAdminInitializer(
 export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
 
 const jsonHttpClient: JsonHttpClient = new KyJsonHttpClient();
+
+const kysely = createKysely<CacheDatabase>();
 
 export const subscriptionRepository: SubscriptionRepository =
   new FirestoreSubscriptionRepository(firebaseApp);
@@ -93,9 +100,9 @@ const dictionaryService: DictionaryService = new FallbackDictionaryService(
         ),
       ),
     ),
-    new FirestoreCache(
-      firebaseApp,
-      "words",
+    new PostgresCache(
+      kysely,
+      "word_definitions",
       configuration.wordDefinitions.version,
     ),
   ),
@@ -113,6 +120,6 @@ export const wordDefinitionFinder = new WordDefinitionFinder(
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),
-  new FirestoreJsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
+  new JsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
   errorReporter,
 );
