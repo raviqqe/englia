@@ -15,6 +15,7 @@ import { FirestoreWordEventRepository } from "@/infrastructure/firebase/firestor
 import { FreeDictionaryApiDictionaryService } from "@/infrastructure/free-dictionary-api-dictionary-service.js";
 import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
 import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";
 import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
 import { JsonCache } from "@/infrastructure/json-cache.js";
 import { PostgresCache } from "@/infrastructure/postgres-cache.js";
@@ -25,7 +26,6 @@ import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-diction
 import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
 import { WiktionaryWordsOfTheDayService } from "@/infrastructure/wiktionary-words-of-the-day-service.js";
 import {
-  CachedJsonHttpClient,
   type DictionaryService,
   type ErrorReporter,
 } from "@/infrastructure.js";

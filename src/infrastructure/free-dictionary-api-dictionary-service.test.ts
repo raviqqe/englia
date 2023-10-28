@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { FreeDictionaryApiDictionaryService } from "./free-dictionary-api-dictionary-service.js";
-import { HttpError } from "./http.js";
+import { HttpError } from "./http/http-error.js";
 import { jsonHttpClient } from "./test.js";
 import apple from "@/../test/free-dictionary-api/apple.json";
 
