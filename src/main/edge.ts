@@ -25,6 +25,9 @@ import {
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
+import { wordVariantLister } from "./edge/word-variant-lister.js";
+import { wordExistenceChecker } from "./edge/word-existence-checker.js";
+import { canonicalFormFinder } from "./edge/canonical-form-finder.js";
 
 // Infrastructure
 
@@ -67,16 +70,6 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
 );
 
 // Application
-
-export const wordDescriptionLister = new WordDescriptionLister(
-  dictionaryService,
-);
-
-export const wordVariantLister = new WordVariantLister(dictionaryService);
-
-export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);
-
-export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);
 
 export const exampleLister = new ExampleLister(
   exampleGenerationService,
