@@ -3,7 +3,7 @@ import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
-import { serverApiClient } from "@/main/edge.js";
+import { partOfSpeechLister, simpleWordDefinitionFinder } from "@/main/edge.js";
 
 interface Props
   extends Pick<
@@ -22,13 +22,9 @@ export const WordDefinitionPreview = async ({
 }: Props): Promise<JSX.Element> => (
   <Preview
     {...props}
-    description={
-      (await serverApiClient.findSimpleWordDefinition(word)).description
-    }
+    description={(await simpleWordDefinitionFinder.find(word)).description}
     partsOfSpeech={
-      <PartOfSpeechList
-        partsOfSpeech={await serverApiClient.listPartsOfSpeech(word)}
-      />
+      <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
     }
     word={word}
   />
