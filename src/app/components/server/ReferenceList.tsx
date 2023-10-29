@@ -1,4 +1,3 @@
-import { wikipediaPageFetcher } from "@/main/edge/wikipedia-page-fetcher.js";
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
 import { Link } from "../Link.jsx";
@@ -9,6 +8,7 @@ import {
   buildAntonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
+import { wikipediaPageFetcher } from "@/main/edge/wikipedia-page-fetcher.js";
 
 interface Props {
   className?: string;

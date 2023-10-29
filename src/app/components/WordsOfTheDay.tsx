@@ -1,7 +1,7 @@
-import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
+import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 
 const limit = 10;
 
