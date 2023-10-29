@@ -126,7 +126,7 @@
   },
   "wiktionary": {
     "definition": {
-      "version": 2
+      "version": 3
     },
     "deletedWords": ["dwell on"],
     "attributes": {
@@ -147,7 +147,7 @@
   },
   "wikipedia": {
     "page": {
-      "version": 3
+      "version": 4
     }
   },
   "fake": {
