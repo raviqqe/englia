@@ -1,5 +1,5 @@
-import { HttpClient } from "./http-client.js";
-import { TextHttpClient } from "./text-http-client.js";
+import { type HttpClient } from "./http-client.js";
+import { type TextHttpClient } from "./text-http-client.js";
 
 export class DefaultTextHttpClient implements TextHttpClient {
   constructor(private readonly client: HttpClient) {}
