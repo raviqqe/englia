@@ -24,15 +24,6 @@ import {
 
 // Infrastructure
 
-const exampleGenerationService: ExampleGenerationService =
-  new CachedExampleGenerationService(
-    new OpenAiExampleGenerationService(
-      openAiChatCompleter,
-      configuration.ai.example.temperature,
-    ),
-    new ExampleCache(new VercelBlobStreamCache(new VercelBlob("examples"))),
-  );
-
 const synonymService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(
     openAiChatCompleter,
