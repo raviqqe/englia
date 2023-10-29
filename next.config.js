@@ -63,22 +63,6 @@ const nextConfiguration = {
   experimental: {
     mdxRs: true,
     nextScriptWorkers: true,
-    optimizeCss: true,
-    optimizePackageImports: [
-      "firebase",
-      "googleapis",
-      "openai",
-      "react-host-toast",
-      "react-icons",
-      "react-use",
-    ],
-    // https://github.com/vercel/next.js/issues/42641
-    outputFileTracingExcludes: {
-      "*": [
-        "node_modules/@swc/core-linux-x64-gnu",
-        "node_modules/@swc/core-linux-x64-musl",
-      ],
-    },
     turbo: {},
     webpackBuildWorker: true,
   },
