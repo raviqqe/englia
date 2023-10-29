@@ -79,7 +79,6 @@ const nextConfiguration = {
         "node_modules/@swc/core-linux-x64-musl",
       ],
     },
-    serverActions: true,
     turbo: {},
     webpackBuildWorker: true,
   },
