@@ -2,7 +2,7 @@ import { array, object, optional, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { wordType } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
-import { wordDescriptionLister } from "@/main/edge.js";
+import { wordDescriptionLister } from "@/main/edge/word-description-lister.js";
 
 export const runtime = "edge";
 
