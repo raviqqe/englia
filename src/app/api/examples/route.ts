@@ -6,7 +6,7 @@ import {
   wordType,
 } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
-import { exampleLister } from "@/main/edge.js";
+import { exampleLister } from "@/main/edge/example-lister.js";
 
 export const runtime = "edge";
 
