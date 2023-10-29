@@ -68,6 +68,7 @@
     "googleapis": "^128.0.0",
     "htmlparser2": "^9.0.0",
     "json-canonicalize": "^1.0.6",
+    "ky": "^1.1.1",
     "kysely": "^0.26.3",
     "localforage": "^1.10.0",
     "lodash": "^4.17.21",
