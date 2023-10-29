@@ -1,13 +1,9 @@
 import { OpenAI } from "openai";
-import { dictionaryService } from "./edge/dictionary-service.js";
-import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
+import { canonicalFormFinder } from "./edge/canonical-form-finder.js";
+import { wordExistenceChecker } from "./edge/word-existence-checker.js";
+import { wordVariantLister } from "./edge/word-variant-lister.js";
 import { ExampleLister } from "@/application/example-lister.js";
-import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { ThesaurusWordLister } from "@/application/thesaurus-word-lister.js";
-import { WordDescriptionLister } from "@/application/word-description-lister.js";
-import { WordExistenceChecker } from "@/application/word-existence-checker.js";
-import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
@@ -67,23 +63,6 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
 );
 
 // Application
-
-// TODO Migrate those classes to separate files.
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService,
-);
-
-export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
-
-export const wordDescriptionLister = new WordDescriptionLister(
-  dictionaryService,
-);
-
-export const wordVariantLister = new WordVariantLister(dictionaryService);
-
-export const wordExistenceChecker = new WordExistenceChecker(dictionaryService);
-
-export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);
 
 export const exampleLister = new ExampleLister(
   exampleGenerationService,
