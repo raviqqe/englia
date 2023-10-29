@@ -24,13 +24,6 @@ import {
 
 // Infrastructure
 
-export const serverApiClient = new ServerApiClient();
-
-const openAiChatCompleter = new OpenAiChatCompleter(
-  new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" }),
-  configuration.ai.temperature,
-);
-
 const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
     new OpenAiExampleGenerationService(
