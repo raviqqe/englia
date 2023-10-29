@@ -1,5 +1,5 @@
 import { isLowerCase } from "@raviqqe/hidash/string";
-import { range } from "lodash";
+import lodash from "lodash";
 import { type TextHttpClient } from "./http/text-http-client.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
 
@@ -14,7 +14,7 @@ export class FrequentWordLister {
   public async list(): Promise<string[]> {
     const words = new Set(parseFrequencyList(await this.client.get(url)));
 
-    for (const index of range(step, count, step)) {
+    for (const index of lodash.range(step, count, step)) {
       for (const word of parseFrequencyList(
         await this.client.get(
           url + `/${index + 1}-${Math.min(index + step, count)}`,
