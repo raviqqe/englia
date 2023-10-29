@@ -1,4 +1,7 @@
 import { OpenAI } from "openai";
+import { canonicalFormFinder } from "./edge/canonical-form-finder.js";
+import { wordExistenceChecker } from "./edge/word-existence-checker.js";
+import { wordVariantLister } from "./edge/word-variant-lister.js";
 import { ExampleLister } from "@/application/example-lister.js";
 import { ThesaurusWordLister } from "@/application/thesaurus-word-lister.js";
 import configuration from "@/configuration.json";
@@ -18,9 +21,6 @@ import {
   type ExampleGenerationService,
   type ThesaurusService,
 } from "@/infrastructure.js";
-import { wordVariantLister } from "./edge/word-variant-lister.js";
-import { wordExistenceChecker } from "./edge/word-existence-checker.js";
-import { canonicalFormFinder } from "./edge/canonical-form-finder.js";
 
 // Infrastructure
 
