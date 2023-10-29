@@ -1,13 +1,6 @@
 import { OpenAI } from "openai";
-import { dictionaryService } from "./edge/dictionary-service.js";
-import { CanonicalFormFinder } from "@/application/canonical-form-finder.js";
 import { ExampleLister } from "@/application/example-lister.js";
-import { PartOfSpeechLister } from "@/application/part-of-speech-lister.js";
-import { SimpleWordDefinitionFinder } from "@/application/simple-word-definition-finder.js";
 import { ThesaurusWordLister } from "@/application/thesaurus-word-lister.js";
-import { WordDescriptionLister } from "@/application/word-description-lister.js";
-import { WordExistenceChecker } from "@/application/word-existence-checker.js";
-import { WordVariantLister } from "@/application/word-variant-lister.js";
 import configuration from "@/configuration.json";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
