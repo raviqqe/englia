@@ -1,7 +1,7 @@
 import { NextButton } from "./NextButton.jsx";
 import { Flashcard } from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
-import { simpleWordDefinitionFinder } from "@/main/edge.js";
+import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 
 export const runtime = "edge";
 

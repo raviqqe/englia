@@ -3,7 +3,7 @@ import styles from "./layout.module.scss";
 import { WordNotFoundMessage } from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
-import { wordExistenceChecker } from "@/main/edge.js";
+import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 interface Props {
   params: {

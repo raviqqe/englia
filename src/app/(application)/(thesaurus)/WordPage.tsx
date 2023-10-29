@@ -5,7 +5,7 @@ import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
-import { wordExistenceChecker } from "@/main/edge.js";
+import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;
