@@ -1,7 +1,7 @@
 import * as cssSelect from "css-select";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact } from "lodash";
+import _ from "lodash";
 
 export const parseFrequencyList = (xml: string): string[] => {
   const node = parseDocument(xml).firstChild?.next?.next;
@@ -10,7 +10,7 @@ export const parseFrequencyList = (xml: string): string[] => {
     throw new Error("Not an element");
   }
 
-  return compact(
+  return _.compact(
     cssSelect
       .selectAll("div[class=mw-parser-output] > p > a[href^=/wiki/]", node)
       .map(

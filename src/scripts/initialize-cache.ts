@@ -13,5 +13,5 @@ await new CacheInitializer(
   httpClient,
   new ConsoleLogger(),
   configuration.domain,
-  100,
+  10,
 ).initialize(parse(number(), JSON.parse(offset)));
