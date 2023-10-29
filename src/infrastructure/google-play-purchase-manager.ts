@@ -1,4 +1,8 @@
-import { type androidpublisher_v3, GoogleApis, Auth } from "googleapis";
+import {
+  type androidpublisher_v3,
+  androidpublisher,
+  auth,
+} from "@googleapis/androidpublisher";
 import { type ErrorReporter } from "./error-reporter.js";
 
 enum SubscriptionState {
@@ -21,12 +25,13 @@ export class GooglePlayPurchaseManager {
     private readonly subscriptionId: string,
     keyFile?: string,
   ) {
-    this.client = new GoogleApis({
-      auth: new Auth.GoogleAuth({
+    this.client = androidpublisher({
+      auth: new auth.GoogleAuth({
         keyFile,
         scopes: ["https://www.googleapis.com/auth/androidpublisher"],
       }),
-    }).androidpublisher("v3");
+      version: "v3",
+    });
   }
 
   // https://chromeos.dev/en/publish/play-billing-backend#verify-purchases-before-granting-entitlements

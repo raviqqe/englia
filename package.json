@@ -44,6 +44,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
+    "@googleapis/androidpublisher": "^10.0.0",
     "@next/mdx": "^14.0.0",
     "@raviqqe/hidash": "^1.8.2",
     "@raviqqe/parsdown": "^1.3.7",
@@ -65,7 +66,6 @@
     "firebase": "^10.5.2",
     "firebase-admin": "^11.11.0",
     "fuse.js": "^7.0.0",
-    "googleapis": "^128.0.0",
     "htmlparser2": "^9.0.0",
     "json-canonicalize": "^1.0.6",
     "ky": "^1.1.1",
