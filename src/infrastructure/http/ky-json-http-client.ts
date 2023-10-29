@@ -1,17 +1,14 @@
-import ky, { HTTPError } from "ky";
 import { HttpError } from "./http-error.js";
 import { type JsonHttpClient } from "./json-http-client.js";
 
 export class KyJsonHttpClient implements JsonHttpClient {
   public async get(url: string): Promise<unknown> {
-    try {
-      return await (await ky.get(url)).json();
-    } catch (error) {
-      if (error instanceof HTTPError) {
-        throw new HttpError(error, error.response.status);
-      }
+    const response = await fetch(url);
 
-      throw error;
+    if (response.status >= 400) {
+      throw new HttpError(new Error("Failed to fetch"), response.status);
     }
+
+    return response.json();
   }
 }
