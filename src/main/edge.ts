@@ -24,28 +24,6 @@ import {
 
 // Infrastructure
 
-const synonymService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(
-    openAiChatCompleter,
-    configuration.thesaurus.limit,
-    false,
-  ),
-  new ThesaurusWordCache(
-    new VercelBlobStreamCache(new VercelBlob("synonyms/v2")),
-  ),
-);
-
-const antonymService: ThesaurusService = new CachedThesaurusService(
-  new OpenAiThesaurusService(
-    openAiChatCompleter,
-    configuration.thesaurus.limit,
-    true,
-  ),
-  new ThesaurusWordCache(
-    new VercelBlobStreamCache(new VercelBlob("antonyms/v2")),
-  ),
-);
-
 // Application
 
 export const exampleLister = new ExampleLister(
