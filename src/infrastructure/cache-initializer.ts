@@ -1,12 +1,12 @@
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
+import { type TextHttpClient } from "./http/text-http-client.js";
 import { type Logger } from "./logger.js";
-import { HttpClient } from "./http/http-client.js";
 
 export class CacheInitializer {
   constructor(
     private readonly frequentWordLister: FrequentWordLister,
-    private readonly client: HttpClient,
+    private readonly client: TextHttpClient,
     private readonly logger: Logger,
     private readonly domain: string,
     private readonly concurrency: number,
