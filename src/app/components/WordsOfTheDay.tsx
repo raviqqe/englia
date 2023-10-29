@@ -1,7 +1,7 @@
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
-import { serverApiClient } from "@/main/edge.js";
+import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 
 const limit = 10;
 
@@ -14,7 +14,7 @@ export const WordsOfTheDay = async ({
 }: Props): Promise<JSX.Element> => (
   <Section title="Words of the day">
     <WordDefinitionPreviewList>
-      {(await serverApiClient.listWordsOfTheDay())
+      {(await wordsOfTheDayLister.list())
         .reverse()
         .slice(0, limit)
         .map((word) => (
