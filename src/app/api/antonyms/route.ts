@@ -5,8 +5,8 @@ import {
   normalizeText,
   validateThesaurusWord,
 } from "@/domain.js";
-import { rpcServer } from "@/main/edge/rpc-server.js";
 import { antonymLister } from "@/main/edge/antonym-lister.js";
+import { rpcServer } from "@/main/edge/rpc-server.js";
 
 export const runtime = "edge";
 
