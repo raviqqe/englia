@@ -1,7 +1,7 @@
 import { NextButton } from "./NextButton.jsx";
 import { Flashcard } from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
-import { serverApiClient } from "@/main/edge.js";
+import { simpleWordDefinitionFinder } from "@/main/edge.js";
 
 export const runtime = "edge";
 
@@ -15,10 +15,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
   return (
     <>
       <NextButton />
-      <Flashcard
-        {...await serverApiClient.findSimpleWordDefinition(word)}
-        word={word}
-      />
+      <Flashcard {...await simpleWordDefinitionFinder.find(word)} word={word} />
     </>
   );
 };
