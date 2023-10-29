@@ -1,7 +1,7 @@
 import { isLowerCase } from "@raviqqe/hidash/string";
 import { range } from "lodash";
-import { type TextHttpClient } from "./http/text-http-client.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
+import { HttpClient } from "./http/http-client.js";
 
 const url =
   "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";
@@ -9,16 +9,20 @@ const step = 10000;
 const count = 157000;
 
 export class FrequentWordLister {
-  constructor(private readonly client: TextHttpClient) {}
+  constructor(private readonly client: HttpClient) {}
 
   public async list(): Promise<string[]> {
-    const words = new Set(parseFrequencyList(await this.client.get(url)));
+    const words = new Set(
+      parseFrequencyList(await (await this.client.get(url)).text()),
+    );
 
     for (const index of range(step, count, step)) {
       for (const word of parseFrequencyList(
-        await this.client.get(
-          url + `/${index + 1}-${Math.min(index + step, count)}`,
-        ),
+        await (
+          await this.client.get(
+            url + `/${index + 1}-${Math.min(index + step, count)}`,
+          )
+        ).text(),
       )) {
         words.add(word);
       }
