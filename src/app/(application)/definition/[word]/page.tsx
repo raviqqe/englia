@@ -6,7 +6,7 @@ import {
   decodeParameters,
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
-import { wordDefinitionFinder } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 export interface Props {
   params: {

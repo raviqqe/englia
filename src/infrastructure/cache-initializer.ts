@@ -1,6 +1,6 @@
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
-import { type TextHttpClient } from "./http.js";
+import { type TextHttpClient } from "./http/text-http-client.js";
 import { type Logger } from "./logger.js";
 
 export class CacheInitializer {

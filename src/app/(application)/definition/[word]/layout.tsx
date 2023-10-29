@@ -14,7 +14,7 @@ import {
   WordNotFoundMessage,
 } from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
-import { wordDefinitionFinder } from "@/main/edge.js";
+import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 interface Props extends PageProps {
   children: ReactNode;

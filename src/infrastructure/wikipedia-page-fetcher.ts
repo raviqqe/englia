@@ -1,6 +1,6 @@
 import { array, boolean, number, object, parse, string, union } from "valibot";
 import { type Cache } from "./cache.js";
-import { type JsonHttpClient } from "./http.js";
+import { type JsonHttpClient } from "./http/json-http-client.js";
 
 // spell-checker: disable-next-line
 const missingTitleCode = "missingtitle";

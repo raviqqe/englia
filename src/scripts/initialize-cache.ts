@@ -3,7 +3,7 @@ import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";
 import { FrequentWordLister } from "@/infrastructure/frequent-word-lister.js";
-import { KyTextHttpClient } from "@/infrastructure.js";
+import { KyTextHttpClient } from "@/infrastructure/http/ky-text-http-client.js";
 
 const [, , offset = "0"] = process.argv;
 const httpClient = new KyTextHttpClient();

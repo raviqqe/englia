@@ -1,6 +1,5 @@
 import { del, list, put } from "@vercel/blob";
-import ky, { HTTPError } from "ky";
-import { HttpError } from "../http.js";
+import { HttpError } from "../http/http-error.js";
 
 export class VercelBlob {
   constructor(private readonly namespace: string) {}
@@ -12,15 +11,13 @@ export class VercelBlob {
       return null;
     }
 
-    try {
-      return ky.get(url);
-    } catch (error) {
-      if (error instanceof HTTPError) {
-        throw new HttpError(error, error.response.status);
-      }
+    const response = await fetch(url);
 
-      throw error;
+    if (response.status >= 400) {
+      throw new HttpError(new Error("Failed to fetch"), response.status);
     }
+
+    return response;
   }
 
   public async put(
