@@ -47,11 +47,3 @@ export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
   configuration.googlePlay.subscriptionId,
   googlePlayDeveloperApiKeyPath,
 );
-
-// Application
-
-export const wordsOfTheDayLister = new WordsOfTheDayLister(
-  new WiktionaryWordsOfTheDayService(textHttpClient),
-  new JsonCache(new FirestoreCache(firebaseApp, "wordsOfTheDay", 1)),
-  errorReporter,
-);
