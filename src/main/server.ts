@@ -1,5 +1,5 @@
+import { errorReporter } from "./edge/error-reporter.js";
 import { textHttpClient } from "./edge/text-http-client.js";
-import { errorReporter } from "./server/error-reporter.js";
 import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
 import configuration from "@/configuration.json";
 import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
