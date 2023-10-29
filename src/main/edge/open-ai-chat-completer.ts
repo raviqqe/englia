@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { OpenAI } from "openai";
 import configuration from "@/configuration.json";
 import { OpenAiChatCompleter } from "@/infrastructure/open-ai.js";
 
