@@ -68,11 +68,6 @@ const antonymService: ThesaurusService = new CachedThesaurusService(
 
 // Application
 
-// TODO Migrate those classes to separate files.
-export const simpleWordDefinitionFinder = new SimpleWordDefinitionFinder(
-  dictionaryService,
-);
-
 export const partOfSpeechLister = new PartOfSpeechLister(dictionaryService);
 
 export const wordDescriptionLister = new WordDescriptionLister(
