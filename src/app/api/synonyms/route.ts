@@ -6,7 +6,7 @@ import {
   validateThesaurusWord,
 } from "@/domain.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
-import { synonymLister } from "@/main/edge.js";
+import { synonymLister } from "@/main/edge/synonym-lister.js";
 
 export const runtime = "edge";
 

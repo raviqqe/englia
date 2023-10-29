@@ -1,7 +1,7 @@
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
-import { serverApiClient } from "@/main/edge.js";
+import { serverApiClient } from "@/main/edge/server-api-client.js";
 
 const limit = 10;
 
