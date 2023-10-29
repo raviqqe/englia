@@ -4,9 +4,6 @@
       "path": "/api/index-now",
       "schedule": "0 0 * * *"
     },
-    {
-      "path": "/api/warm-up/job",
-      "schedule": "* * * * *"
-    }
+    {}
   ]
 }
