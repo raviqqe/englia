@@ -1,6 +1,6 @@
 import { type HttpClient } from "./http-client.js";
 import {
-  JsonHttpRequestOptions,
+  type JsonHttpRequestOptions,
   type JsonHttpClient,
 } from "./json-http-client.js";
 
