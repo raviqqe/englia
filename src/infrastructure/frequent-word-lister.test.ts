@@ -7,7 +7,7 @@ const lister = new FrequentWordLister(textHttpClient);
 
 for (const count of [10000, 20000]) {
   it(`fetches frequent words in ${count}.html`, async () => {
-    textHttpClient.get.mockResolvedValue(
+    textHttpClient.fetch.mockResolvedValue(
       await readFile(`test/wiktionary/frequency-list/${count}.html`, "utf-8"),
     );
 
