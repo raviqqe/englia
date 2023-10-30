@@ -1,3 +1,4 @@
+import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { frequentWordLister } from "./frequent-word-lister.js";
 import { httpClient } from "./http-client.js";
 import { logger } from "./logger.js";
