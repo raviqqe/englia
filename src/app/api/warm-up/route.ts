@@ -1,7 +1,7 @@
 import { cacheInitializer } from "@/main/edge/cache-initializer.js";
 
 const total = 70000;
-const limit = 10;
+const limit = 30;
 const interval = 60_000; // in milliseconds
 
 // Mark this endpoint as dynamic.
