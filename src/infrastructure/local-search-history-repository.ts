@@ -3,7 +3,7 @@ import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 import { IDBPDatabase, openDB } from "idb";
 
-const key = "search-history-v2";
+const key = "default";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
