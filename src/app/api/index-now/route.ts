@@ -1,7 +1,7 @@
-import ky from "ky";
 import { headers } from "next/headers.js";
 import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
+import { httpClient } from "@/main/edge/http-client.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -17,24 +17,28 @@ export const GET = async (): Promise<Response> => {
       Math.floor(words.length / limit)) *
     limit;
 
-  const options = {
-    json: {
-      host: configuration.domain,
-      key: configuration.bing.indexNowKey,
-      keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
-      urlList: words
-        .slice(start, start + limit)
-        .map(
-          (word) =>
-            `https://${configuration.domain}/definition/${encodeURIComponent(
-              word,
-            )}`,
-        ),
-    },
+  const body = {
+    host: configuration.domain,
+    key: configuration.bing.indexNowKey,
+    keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
+    urlList: words
+      .slice(start, start + limit)
+      .map(
+        (word) =>
+          `https://${configuration.domain}/definition/${encodeURIComponent(
+            word,
+          )}`,
+      ),
   };
 
   await Promise.all(
-    domains.map((domain) => ky.post(`https://${domain}/indexnow`, options)),
+    domains.map((domain) =>
+      httpClient.fetch(`https://${domain}/indexnow`, {
+        method: "post",
+        body: JSON.stringify(body),
+        headers: { contentType: "application/json" },
+      }),
+    ),
   );
 
   return new Response(null, { status: 204 });
