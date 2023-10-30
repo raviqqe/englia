@@ -1,9 +1,9 @@
 import { mapValues } from "lodash-es";
 import { redirect } from "next/navigation.js";
-import { DescriptionInput } from "./DescriptionInput.jsx";
-import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";
-import { WordInput } from "./WordInput.jsx";
-import { ExampleFormProvider } from "./hooks/example.jsx";
+import { DescriptionInput } from "./DescriptionInput.js";
+import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
+import { WordInput } from "./WordInput.js";
+import { ExampleFormProvider } from "./hooks/example.js";
 import { Button, Field, Form, Label } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
 

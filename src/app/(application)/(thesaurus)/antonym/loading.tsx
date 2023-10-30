@@ -1,3 +1,3 @@
-import { LoadingPage } from "../LoadingPage.jsx";
+import { LoadingPage } from "../LoadingPage.js";
 
 export default (): JSX.Element => <LoadingPage />;

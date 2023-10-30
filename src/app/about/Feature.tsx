@@ -1,7 +1,7 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./Feature.module.scss";
-import { ImageContainer } from "./ImageContainer.jsx";
+import { ImageContainer } from "./ImageContainer.js";
 
 const classes = classNames.bind(styles);
 

@@ -4,7 +4,7 @@ import {
   ApplicationName,
   LegalLinkList,
 } from "../components.js";
-import { BackButton } from "./BackButton.jsx";
+import { BackButton } from "./BackButton.js";
 import styles from "./layout.module.scss";
 
 interface Props {

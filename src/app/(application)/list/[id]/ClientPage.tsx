@@ -2,7 +2,7 @@
 
 import { useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
-import { WordList } from "@/app/components/client/WordList.jsx";
+import { WordList } from "@/app/components/client/WordList.js";
 import {
   Breadcrumb,
   BreadcrumbList,

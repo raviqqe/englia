@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
-import { ExampleForm } from "./ExampleForm.jsx";
-import { ExampleTitle } from "./ExampleTitle.jsx";
+import { ExampleForm } from "./ExampleForm.js";
+import { ExampleTitle } from "./ExampleTitle.js";
 import styles from "./layout.module.scss";
-import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
+import { GoogleAd } from "@/app/components/client/GoogleAd.js";
 import { WelcomeMessage } from "@/app/components.js";
 
 interface Props {

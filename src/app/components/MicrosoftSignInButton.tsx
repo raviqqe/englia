@@ -1,5 +1,5 @@
 import { FaMicrosoft } from "react-icons/fa";
-import { SignInButton } from "./client/SignInButton.jsx";
+import { SignInButton } from "./client/SignInButton.js";
 import { AuthenticationProvider } from "@/domain.js";
 
 export const MicrosoftSignInButton = (): JSX.Element => (

@@ -1,4 +1,4 @@
-import { WordLink } from "./WordLink.jsx";
+import { WordLink } from "./WordLink.js";
 import { highlightWords } from "@/domain.js";
 
 interface Props {

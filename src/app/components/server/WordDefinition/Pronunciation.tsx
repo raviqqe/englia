@@ -1,7 +1,7 @@
 "use client";
 
 import { IoMdMegaphone } from "react-icons/io";
-import { CircleButton } from "../../CircleButton.jsx";
+import { CircleButton } from "../../CircleButton.js";
 import styles from "./Pronunciation.module.scss";
 import { isSsmlAvailable } from "@/app/utility.js";
 

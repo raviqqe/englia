@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./AccountSettingItem.module.scss";
-import { SettingItem } from "./SettingItem.jsx";
-import { SignOutButton } from "./SignOutButton.jsx";
+import { SettingItem } from "./SettingItem.js";
+import { SignOutButton } from "./SignOutButton.js";
 import {
   AppleSignInButton,
   BooleanStatus,

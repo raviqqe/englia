@@ -1,6 +1,6 @@
-import { DoneButton } from "./DoneButton.jsx";
-import { ListName } from "./ListName.jsx";
-import { SearchHistory } from "./SearchHistory.jsx";
+import { DoneButton } from "./DoneButton.js";
+import { ListName } from "./ListName.js";
+import { SearchHistory } from "./SearchHistory.js";
 import styles from "./page.module.scss";
 import { Breadcrumb, BreadcrumbList, Title } from "@/app/components.js";
 

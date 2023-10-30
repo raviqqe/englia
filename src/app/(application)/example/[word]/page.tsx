@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { ExampleList } from "./ExampleList.jsx";
+import { ExampleList } from "./ExampleList.js";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";

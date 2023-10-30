@@ -1,7 +1,7 @@
 "use client";
 
 import { RiHeartAddFill } from "react-icons/ri";
-import { Button } from "../Button.jsx";
+import { Button } from "../Button.js";
 import { useSettings } from "@/app/hooks.js";
 
 interface Props {

@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.jsx";
-import { AccountSettingItem } from "./AccountSettingItem.jsx";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem.jsx";
-import { ThemeSettingItem } from "./ThemeSettingItem.jsx";
-import { WebAppSettingItem } from "./WebAppSettingItem.jsx";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
+import { AccountSettingItem } from "./AccountSettingItem.js";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
+import { ThemeSettingItem } from "./ThemeSettingItem.js";
+import { WebAppSettingItem } from "./WebAppSettingItem.js";
 import styles from "./layout.module.scss";
 import {
   ExternalLink,

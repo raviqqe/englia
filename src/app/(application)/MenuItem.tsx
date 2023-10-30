@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { MenuItemContainer } from "./MenuItem/MenuItemContainer.jsx";
+import { MenuItemContainer } from "./MenuItem/MenuItemContainer.js";
 import styles from "./MenuItem.module.scss";
 
 interface Props {

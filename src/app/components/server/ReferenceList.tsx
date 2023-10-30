@@ -1,6 +1,6 @@
-import { Card } from "../Card.jsx";
-import { ExternalLink } from "../ExternalLink.jsx";
-import { Link } from "../Link.jsx";
+import { Card } from "../Card.js";
+import { ExternalLink } from "../ExternalLink.js";
+import { Link } from "../Link.js";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymUrl,

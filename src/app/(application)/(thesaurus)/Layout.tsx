@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import styles from "./Layout.module.scss";
-import { SearchBar } from "@/app/components/client/SearchBar.jsx";
+import { SearchBar } from "@/app/components/client/SearchBar.js";
 
 interface Props {
   basePath: string;
