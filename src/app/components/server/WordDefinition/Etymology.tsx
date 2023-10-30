@@ -1,4 +1,4 @@
-import { isNumber } from "lodash";
+import { isNumber } from "lodash-es";
 import { AddToListButton } from "../../client/AddToListButton.jsx";
 import { ShareButton } from "../../client/ShareButton.jsx";
 import styles from "./Etymology.module.scss";

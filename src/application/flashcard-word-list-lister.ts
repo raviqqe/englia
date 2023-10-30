@@ -1,5 +1,5 @@
 import { filter } from "@raviqqe/hidash/promise";
-import { compact } from "lodash";
+import { compact } from "lodash-es";
 import { type WordListLister } from "./word-list-lister.js";
 import { type WordList } from "@/domain.js";
 import { type WordListRepository } from "@/infrastructure.js";
