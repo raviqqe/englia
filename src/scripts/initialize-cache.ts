@@ -1,4 +1,4 @@
-import { parse, string, tuple, union, unknown } from "valibot";
+import { parse, string, transform, tuple, union, unknown } from "valibot";
 import configuration from "@/configuration.json";
 import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
 import { ConsoleLogger } from "@/infrastructure/console-logger.js";
@@ -9,7 +9,7 @@ import { textHttpClient } from "@/main/edge/text-http-client.js";
 const [, , offset = 0] = parse(
   union([
     tuple([unknown(), unknown()]),
-    tuple([unknown(), unknown(), string()]),
+    tuple([unknown(), unknown(), transform(string(), Number)]),
   ]),
   process.argv,
 );
@@ -20,4 +20,4 @@ await new CacheInitializer(
   new ConsoleLogger(),
   configuration.domain,
   10,
-).initialize({ offset: Number(offset) });
+).initialize({ offset });
