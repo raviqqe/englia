@@ -10,7 +10,7 @@ export const revalidate = 0;
 export const GET = async (): Promise<Response> => {
   await cacheInitializer.initialize({
     limit,
-    offset: Date.now() / ((total / limit) * interval),
+    offset: (Date.now() / interval / total) * limit,
   });
 
   return new Response(null, { status: 204 });
