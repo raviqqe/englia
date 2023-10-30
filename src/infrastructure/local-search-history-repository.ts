@@ -1,6 +1,7 @@
 import { take } from "lodash";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
+// spell-checker: disable-next-line
 import { IDBPDatabase, openDB } from "idb";
 
 const databaseName = "englia";
@@ -8,6 +9,7 @@ const storeName = "search-history";
 const key = "default";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
+  // spell-checker: disable-next-line
   private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
 
   constructor(private readonly limit: number) {
