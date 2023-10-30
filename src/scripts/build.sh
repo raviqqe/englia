@@ -20,7 +20,6 @@ if [ -n "$CI" ]; then
     mv /tmp/file $file
   done
 
-  export VERCEL_FORCE_NO_BUILD_CACHE=1
   build
 else
   build
