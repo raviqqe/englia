@@ -1,4 +1,3 @@
-import localforage from "localforage";
 import { take } from "lodash";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
@@ -6,7 +5,11 @@ import { type SavedWord } from "@/domain/saved-word.js";
 const key = "search-history-v2";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  constructor(private readonly limit: number) {}
+  private readonly db: IDBOpenDBRequest;
+
+  constructor(private readonly limit: number) {
+    this.db = await window.indexedDB.open("search-history");
+  }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async *list(): AsyncIterable<SavedWord[]> {
