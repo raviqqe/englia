@@ -14,7 +14,7 @@ export class DefaultJsonHttpClient implements JsonHttpClient {
     return (
       await this.client.fetch(url, {
         ...rest,
-        ...(typeof body === "undefined" ? {} : { body: JSON.stringify(body) }),
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         headers: { contentType: "application/json" },
       })
     ).json();
