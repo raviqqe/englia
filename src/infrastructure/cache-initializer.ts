@@ -40,7 +40,7 @@ export class CacheInitializer {
       this.logger.log(index, "/", words.length, "\t", word);
 
       if (error) {
-        console.error(error);
+        this.logger.log(error);
       }
     }
   }
