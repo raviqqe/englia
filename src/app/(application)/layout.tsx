@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
 import { ApplicationContainer } from "./ApplicationContainer.jsx";
 import { Menu } from "./Menu.jsx";
-import { CookieConsent, NetworkStatus } from "@/app/components/client.js";
+import { CookieConsent } from "@/app/components/client/CookieConsent.jsx";
+import { NetworkStatus } from "@/app/components/client/NetworkStatus.jsx";
 import { SettingsProvider } from "@/app/hooks.js";
 
 interface Props {
