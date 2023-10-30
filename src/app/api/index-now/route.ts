@@ -34,8 +34,8 @@ export const GET = async (): Promise<Response> => {
   await Promise.all(
     domains.map((domain) =>
       jsonHttpClient.fetch(`https://${domain}/indexnow`, {
-        method: "post",
         body,
+        method: "post",
       }),
     ),
   );
