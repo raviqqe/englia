@@ -9,5 +9,5 @@ export const cacheInitializer = new CacheInitializer(
   httpClient,
   logger,
   configuration.domain,
-  10,
+  configuration.cache.initialization.concurrency,
 );
