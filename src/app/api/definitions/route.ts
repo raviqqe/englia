@@ -2,7 +2,7 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { validateWord } from "@/domain/validation.js";
 import { type WordDefinition } from "@/domain.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
-import { wordDefinitionFinder } from "@/main/server.js";
+import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 export const GET = rpcServer.query(
   validateWord,
