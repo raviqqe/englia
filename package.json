@@ -91,7 +91,7 @@
     "@builder.io/partytown": "^0.8.1",
     "@next/bundle-analyzer": "^14.0.0",
     "@playwright/test": "^1.39.0",
-    "@prettier/plugin-xml": "^3.2.1",
+    "@prettier/plugin-xml": "^3.2.2",
     "@raviqqe/eslint-config": "^1.2.20",
     "@raviqqe/react-tsconfig": "^1.0.18",
     "@sentry/cli": "^2.21.2",
