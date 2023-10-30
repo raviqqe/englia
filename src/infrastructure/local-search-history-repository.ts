@@ -13,7 +13,15 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
 
   constructor(private readonly limit: number) {
-    this.db = openDB(databaseName);
+    this.db = (async () => {
+      const db = await openDB<SavedWord[]>(databaseName);
+
+      if (!db.objectStoreNames.contains(storeName)) {
+        db.createObjectStore(storeName);
+      }
+
+      return db;
+    })();
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
