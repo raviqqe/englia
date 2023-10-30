@@ -3,7 +3,7 @@ import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 import { IDBPDatabase, openDB } from "idb";
 
-const databaseName = "indexed-db";
+const databaseName = "englia";
 const storeName = "search-history";
 const key = "default";
 
@@ -23,7 +23,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     const db = await this.db;
 
     await db.put(
-      key,
+      storeName,
       take(
         [
           { time: new Date(), word },
@@ -31,6 +31,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
         ],
         this.limit,
       ),
+      key,
     );
   }
 
