@@ -3,7 +3,8 @@
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
-import { CreateListButton, WordListLink } from "@/app/components/client.js";
+import { CreateListButton } from "@/app/components/client/CreateListButton.jsx";
+import { WordListLink } from "@/app/components/client/WordListLink.jsx";
 import {
   Loading,
   NoWordListMessage,
