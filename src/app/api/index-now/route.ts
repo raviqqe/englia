@@ -17,7 +17,7 @@ export const GET = async (): Promise<Response> => {
       Math.floor(words.length / limit)) *
     limit;
 
-  const body = {
+  const body = JSON.stringify({
     host: configuration.domain,
     key: configuration.bing.indexNowKey,
     keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
@@ -29,13 +29,13 @@ export const GET = async (): Promise<Response> => {
             word,
           )}`,
       ),
-  };
+  });
 
   await Promise.all(
     domains.map((domain) =>
       httpClient.fetch(`https://${domain}/indexnow`, {
         method: "post",
-        body: JSON.stringify(body),
+        body,
         headers: { contentType: "application/json" },
       }),
     ),
