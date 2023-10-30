@@ -1,3 +1,3 @@
 export interface TextHttpClient {
-  get: (url: string) => Promise<string>;
+  fetch: (url: string) => Promise<string>;
 }

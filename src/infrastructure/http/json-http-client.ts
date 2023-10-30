@@ -1,3 +1,10 @@
+import { HttpRequestOptions } from "./http-client.js";
+
+export interface JsonHttpRequestOptions
+  extends Pick<HttpRequestOptions, "method"> {
+  body: unknown;
+}
+
 export interface JsonHttpClient {
-  get: (url: string) => Promise<unknown>;
+  fetch: (url: string, options?: JsonHttpRequestOptions) => Promise<unknown>;
 }

@@ -1,7 +1,7 @@
 import { headers } from "next/headers.js";
 import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
-import { httpClient } from "@/main/edge/http-client.js";
+import { jsonHttpClient } from "@/main/edge/json-http-client.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
@@ -17,7 +17,7 @@ export const GET = async (): Promise<Response> => {
       Math.floor(words.length / limit)) *
     limit;
 
-  const body = JSON.stringify({
+  const body = {
     host: configuration.domain,
     key: configuration.bing.indexNowKey,
     keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
@@ -29,14 +29,13 @@ export const GET = async (): Promise<Response> => {
             word,
           )}`,
       ),
-  });
+  };
 
   await Promise.all(
     domains.map((domain) =>
-      httpClient.fetch(`https://${domain}/indexnow`, {
+      jsonHttpClient.fetch(`https://${domain}/indexnow`, {
         method: "post",
         body,
-        headers: { contentType: "application/json" },
       }),
     ),
   );
