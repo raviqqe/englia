@@ -1,17 +1,12 @@
-import { number, parse } from "valibot";
-import configuration from "@/configuration.json";
-import { CacheInitializer } from "@/infrastructure/cache-initializer.js";
-import { ConsoleLogger } from "@/infrastructure/console-logger.js";
-import { FrequentWordLister } from "@/infrastructure/frequent-word-lister.js";
-import { httpClient } from "@/main/edge/http-client.js";
-import { textHttpClient } from "@/main/edge/text-http-client.js";
+import { parse, string, transform, tuple, union, unknown } from "valibot";
+import { cacheInitializer } from "@/main/edge/cache-initializer.js";
 
-const [, , offset = "0"] = process.argv;
+const [, , offset = 0] = parse(
+  union([
+    tuple([unknown(), unknown()]),
+    tuple([unknown(), unknown(), transform(string(), Number)]),
+  ]),
+  process.argv,
+);
 
-await new CacheInitializer(
-  new FrequentWordLister(textHttpClient),
-  httpClient,
-  new ConsoleLogger(),
-  configuration.domain,
-  10,
-).initialize(parse(number(), JSON.parse(offset)));
+await cacheInitializer.initialize({ offset });

@@ -1,8 +1,17 @@
-import { headers } from "next/headers.js";
+import { cacheInitializer } from "@/main/edge/cache-initializer.js";
 
-export const GET = (): Response => {
-  // Mark this endpoint as dynamic.
-  headers();
+const total = 70000;
+const limit = 10;
+const interval = 60_000; // in milliseconds
+
+// Mark this endpoint as dynamic.
+export const revalidate = 0;
+
+export const GET = async (): Promise<Response> => {
+  await cacheInitializer.initialize({
+    limit,
+    offset: Date.now() / ((total / limit) * interval),
+  });
 
   return new Response(null, { status: 204 });
 };

@@ -1,7 +1,13 @@
+import { drop, take } from "lodash-es";
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
 import { type Logger } from "./logger.js";
+
+interface Options {
+  offset?: number;
+  limit?: number;
+}
 
 export class CacheInitializer {
   constructor(
@@ -12,25 +18,30 @@ export class CacheInitializer {
     private readonly concurrency: number,
   ) {}
 
-  public async initialize(offset = 0): Promise<void> {
+  public async initialize(options: Options = {}): Promise<void> {
+    const { offset, limit } = { limit: Infinity, offset: 0, ...options };
     const words = await this.frequentWordLister.list();
 
-    for await (const { index, message } of asyncPool(
+    for await (const { error, index, word } of asyncPool(
       this.concurrency,
-      [...words.entries()].filter(([index]) => index > offset),
+      take(drop([...words.entries()], offset), limit),
       async ([index, word]) => {
-        let message = null;
+        let error = null;
 
         try {
           await this.client.get(this.createUrl(word));
-        } catch (error) {
-          message = (error as Error).message;
+        } catch (newError) {
+          error = newError;
         }
 
-        return { index, message };
+        return { error, index, word };
       },
     )) {
-      this.logger.log({ index, message, total: words.length });
+      this.logger.log(index, "/", words.length, "\t", word);
+
+      if (error) {
+        this.logger.log(error);
+      }
     }
   }
 

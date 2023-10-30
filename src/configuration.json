@@ -122,7 +122,10 @@
     "revalidationAge": 2592000
   },
   "cache": {
-    "age": 2592000
+    "age": 2592000,
+    "initialization": {
+      "concurrency": 10
+    }
   },
   "wiktionary": {
     "definition": {
