@@ -1,14 +1,15 @@
 import { take } from "lodash";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
+import { IDBPDatabase, openDB } from "idb";
 
 const key = "search-history-v2";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  private readonly db: IDBOpenDBRequest;
+  private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
 
   constructor(private readonly limit: number) {
-    this.db = await window.indexedDB.open("search-history");
+    this.db = openDB("search-history");
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -17,7 +18,9 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   public async create(word: string): Promise<void> {
-    await localforage.setItem(
+    const db = await this.db;
+
+    await db.put(
       key,
       take(
         [
@@ -30,10 +33,14 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   public async delete(): Promise<void> {
-    await localforage.removeItem(key);
+    const db = await this.db;
+
+    await db.put("foo", key);
   }
 
   private async getWords(): Promise<SavedWord[]> {
-    return (await localforage.getItem<SavedWord[]>(key)) ?? [];
+    const db = await this.db;
+
+    return (await db.get("foo", key)) ?? [];
   }
 }
