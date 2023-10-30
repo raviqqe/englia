@@ -2,6 +2,7 @@ import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
 import { type Logger } from "./logger.js";
+import { drop, take } from "lodash-es";
 
 interface Options {
   offset?: number;
@@ -23,9 +24,7 @@ export class CacheInitializer {
 
     for await (const { index, message } of asyncPool(
       this.concurrency,
-      [...words.entries()].filter(
-        ([index]) => offset <= index && index < offset + limit,
-      ),
+      take(drop([...words.entries()], offset), limit),
       async ([index, word]) => {
         let message = null;
 
