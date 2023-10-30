@@ -12,6 +12,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     yield this.getWords();
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async create(word: string): Promise<void> {
     localStorage.setItem(
       key,
@@ -19,7 +20,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
         take(
           [
             { time: new Date(), word },
-            ...(await this.getWords()).filter((saved) => saved.word !== word),
+            ...this.getWords().filter((saved) => saved.word !== word),
           ],
           this.limit,
         ),
@@ -27,11 +28,12 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   public async delete(): Promise<void> {
     localStorage.removeItem(key);
   }
 
-  private async getWords(): Promise<SavedWord[]> {
+  private getWords(): SavedWord[] {
     const string = localStorage.getItems(key, key);
 
     return string ? JSON.parse(string) : [];
