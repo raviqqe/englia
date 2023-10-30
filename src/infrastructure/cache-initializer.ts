@@ -1,8 +1,8 @@
+import { drop, take } from "lodash-es";
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
 import { type Logger } from "./logger.js";
-import { drop, take } from "lodash-es";
 
 interface Options {
   offset?: number;
