@@ -3,13 +3,15 @@ import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 import { IDBPDatabase, openDB } from "idb";
 
+const databaseName = "indexed-db";
+const storeName = "search-history";
 const key = "default";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
 
   constructor(private readonly limit: number) {
-    this.db = openDB("search-history");
+    this.db = openDB(databaseName);
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -35,12 +37,12 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   public async delete(): Promise<void> {
     const db = await this.db;
 
-    await db.put("foo", key);
+    await db.put(storeName, key);
   }
 
   private async getWords(): Promise<SavedWord[]> {
     const db = await this.db;
 
-    return (await db.get("foo", key)) ?? [];
+    return (await db.get(storeName, key)) ?? [];
   }
 }
