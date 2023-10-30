@@ -5,7 +5,7 @@ import styles from "./WordListCheckBox.module.scss";
 import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
-import { wordListWordCreator } from "@/main/client.js";
+import { wordListWordCreator } from "@/main/client/word-list-word-creator.js";
 
 interface Props {
   list: WordList;
