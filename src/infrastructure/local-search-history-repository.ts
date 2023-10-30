@@ -34,8 +34,8 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   private getWords(): SavedWord[] {
-    const string = localStorage.getItems(key, key);
+    const string = localStorage.getItem(key);
 
-    return string ? JSON.parse(string) : [];
+    return string ? (JSON.parse(string) as SavedWord[]) : [];
   }
 }
