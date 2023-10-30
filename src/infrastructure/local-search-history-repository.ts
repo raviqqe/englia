@@ -14,9 +14,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
 
   constructor(private readonly limit: number) {
     this.db = openDB(databaseName, 1, {
-      upgrade(db) {
-        db.createObjectStore(storeName);
-      },
+      upgrade: (db) => db.createObjectStore(storeName),
     });
   }
 
