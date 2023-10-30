@@ -13,13 +13,3 @@ import { WordListUpdater } from "@/application/word-list-updater.js";
 import { WordListWordCreator } from "@/application/word-list-word-creator.js";
 import { WordListWordLister } from "@/application/word-list-word-lister.js";
 import configuration from "@/configuration.json";
-
-export const wordListWordLister = new WordListWordLister(
-  authenticationController,
-  wordListRepository,
-);
-
-export const flashcardWordListLister = new FlashcardWordListLister(
-  wordListLister,
-  wordListRepository,
-);
