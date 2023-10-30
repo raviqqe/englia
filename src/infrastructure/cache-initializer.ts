@@ -29,7 +29,7 @@ export class CacheInitializer {
         let error = null;
 
         try {
-          await this.client.get(this.createUrl(word));
+          await this.client.fetch(this.createUrl(word));
         } catch (newError) {
           error = newError;
         }

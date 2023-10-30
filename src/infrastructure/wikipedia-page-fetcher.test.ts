@@ -15,19 +15,19 @@ const fetcher = new WikipediaPageFetcher(
 );
 
 it("checks an existent page", async () => {
-  jsonHttpClient.get.mockResolvedValue(appleJson);
+  jsonHttpClient.fetch.mockResolvedValue(appleJson);
 
   expect(await fetcher.fetch("apple")).toEqual({ title: "Apple" });
 });
 
 it("returns a correct title", async () => {
-  jsonHttpClient.get.mockResolvedValue(reportsJson);
+  jsonHttpClient.fetch.mockResolvedValue(reportsJson);
 
   expect(await fetcher.fetch("reports")).toEqual({ title: "Report" });
 });
 
 it("checks a nonexistent page", async () => {
-  jsonHttpClient.get.mockResolvedValue(applePenJson);
+  jsonHttpClient.fetch.mockResolvedValue(applePenJson);
 
   expect(await fetcher.fetch("apple pen")).toBe(null);
 });

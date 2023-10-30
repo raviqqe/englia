@@ -1,3 +1,8 @@
+export type HttpRequestOptions = Pick<
+  RequestInit,
+  "body" | "headers" | "method"
+>;
+
 export interface HttpClient {
-  get(url: string): Promise<Response>;
+  fetch(url: string, options?: HttpRequestOptions): Promise<Response>;
 }

@@ -44,7 +44,10 @@ export class WikipediaPageFetcher {
   }
 
   private async fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
-    const result = parse(resultType, await this.httpClient.get(buildUrl(word)));
+    const result = parse(
+      resultType,
+      await this.httpClient.fetch(buildUrl(word)),
+    );
 
     if ("error" in result && result.error.code === missingTitleCode) {
       return null;

@@ -9,6 +9,6 @@ export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
   constructor(private readonly httpClient: TextHttpClient) {}
 
   public async fetch(): Promise<string[]> {
-    return parseWordsOfTheDay(await this.httpClient.get(url));
+    return parseWordsOfTheDay(await this.httpClient.fetch(url));
   }
 }

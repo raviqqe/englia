@@ -31,7 +31,7 @@ export class WiktionaryPageFetcher {
 
     const json = parse(
       responseType,
-      await this.client.get(
+      await this.client.fetch(
         apiUrl +
           "?" +
           new URLSearchParams({

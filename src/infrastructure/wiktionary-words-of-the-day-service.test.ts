@@ -6,7 +6,7 @@ import { WiktionaryWordsOfTheDayService } from "./wiktionary-words-of-the-day-se
 const service = new WiktionaryWordsOfTheDayService(textHttpClient);
 
 it("fetches words of the day", async () => {
-  textHttpClient.get.mockResolvedValue(
+  textHttpClient.fetch.mockResolvedValue(
     await readFile("test/wiktionary/words-of-the-day.xml", "utf-8"),
   );
 

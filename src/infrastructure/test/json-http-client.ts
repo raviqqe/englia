@@ -2,5 +2,5 @@ import { type Mocked, vi } from "vitest";
 import { type JsonHttpClient } from "../http/json-http-client.js";
 
 export const jsonHttpClient: Mocked<JsonHttpClient> = {
-  get: vi.fn(async (_: string) => null),
+  fetch: vi.fn(async (_: string) => null),
 };
