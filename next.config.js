@@ -1,5 +1,5 @@
 import { withSentryConfig } from "@sentry/nextjs";
-import lodash from "lodash";
+import { flow } from "lodash-es";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
@@ -120,7 +120,7 @@ const nextConfiguration = {
   }),
 };
 
-export default lodash.flow(
+export default flow(
   withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
   (configuration) =>

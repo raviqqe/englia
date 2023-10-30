@@ -1,4 +1,4 @@
-import { capitalize } from "lodash";
+import { capitalize } from "lodash-es";
 import { type ReactNode } from "react";
 import { SideBar } from "./SideBar.jsx";
 import styles from "./WordPage.module.scss";

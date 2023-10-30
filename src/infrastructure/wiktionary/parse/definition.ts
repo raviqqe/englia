@@ -19,7 +19,7 @@ import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact, flattenDeep, range } from "lodash";
+import { compact, flattenDeep, range } from "lodash-es";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,

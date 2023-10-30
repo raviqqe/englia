@@ -1,5 +1,5 @@
 import { defer, filter } from "@raviqqe/hidash/promise";
-import { sortBy } from "lodash";
+import { sortBy } from "lodash-es";
 import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";
 import {

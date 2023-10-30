@@ -15,7 +15,7 @@ import {
   startAfter,
   Timestamp,
 } from "firebase/firestore/lite";
-import { last } from "lodash";
+import { last } from "lodash-es";
 import { type SearchHistoryRepository } from "../search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 
