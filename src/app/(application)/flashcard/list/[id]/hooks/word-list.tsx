@@ -13,8 +13,8 @@ import {
 import { useSessionStorage } from "react-use";
 import { useAsyncMemo } from "@/app/hooks.js";
 import { type WordList } from "@/domain.js";
+import { wordListFinder } from "@/main/client/word-list-finder.js";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
-import { wordListFinder } from "@/main/client.js";
 
 interface State {
   list: WordList | null;

@@ -12,7 +12,7 @@ import {
 import { useFake } from "@/app/hooks.js";
 import { emptyName } from "@/app/utility.js";
 import configuration from "@/configuration.json";
-import { wordListFinder } from "@/main/client.js";
+import { wordListFinder } from "@/main/client/word-list-finder.js";
 
 const fakeList = {
   id: "",

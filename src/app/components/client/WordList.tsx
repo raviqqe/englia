@@ -21,7 +21,8 @@ import { useFake, useFlatAsyncIterable, useMemoRetry } from "@/app/hooks.js";
 import configuration from "@/configuration.json";
 import type * as domain from "@/domain.js";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
-import { wordListUpdater, wordListWordLister } from "@/main/client.js";
+import { wordListUpdater } from "@/main/client/word-list-updater.js";
+import { wordListWordLister } from "@/main/client/word-list-word-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

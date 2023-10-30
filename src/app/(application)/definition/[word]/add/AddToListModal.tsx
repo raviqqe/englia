@@ -8,7 +8,7 @@ import { CloseButton } from "./CloseButton.jsx";
 import { WordListCheckBox } from "./WordListCheckBox.jsx";
 import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components.js";
 import { useFlatAsyncIterable } from "@/app/hooks.js";
-import { wordListLister } from "@/main/client.js";
+import { wordListLister } from "@/main/client/word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

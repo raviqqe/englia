@@ -16,7 +16,7 @@ import {
   useMemoRetry,
   useSettings,
 } from "@/app/hooks.js";
-import { wordListLister } from "@/main/client.js";
+import { wordListLister } from "@/main/client/word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
