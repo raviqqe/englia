@@ -1,4 +1,4 @@
-import lodash-es from "lodash-es";
+import { range } from "lodash-es";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
@@ -13,8 +13,7 @@ const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
 
 const cache = new VercelBlobCache(new VercelBlob("test"));
 
-const data = lodash-es
-  .range(32, 127)
+const data = range(32, 127)
   .map((character) => String.fromCharCode(character))
   .join("");
 const key = new URLSearchParams({
