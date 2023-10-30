@@ -1,22 +1,11 @@
 import { take } from "lodash";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
-// spell-checker: disable-next-line
-import { IDBPDatabase, openDB } from "idb";
 
-const databaseName = "englia";
-const storeName = "search-history";
-const key = "default";
+const key = "search-history-v3";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  // spell-checker: disable-next-line
-  private readonly db: Promise<IDBPDatabase<SavedWord[]>>;
-
-  constructor(private readonly limit: number) {
-    this.db = openDB(databaseName, 1, {
-      upgrade: (db) => db.createObjectStore(storeName),
-    });
-  }
+  constructor(private readonly limit: number) {}
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async *list(): AsyncIterable<SavedWord[]> {
@@ -24,30 +13,27 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   public async create(word: string): Promise<void> {
-    const db = await this.db;
-
-    await db.put(
-      storeName,
-      take(
-        [
-          { time: new Date(), word },
-          ...(await this.getWords()).filter((saved) => saved.word !== word),
-        ],
-        this.limit,
-      ),
+    localStorage.setItem(
       key,
+      JSON.stringify(
+        take(
+          [
+            { time: new Date(), word },
+            ...(await this.getWords()).filter((saved) => saved.word !== word),
+          ],
+          this.limit,
+        ),
+      ),
     );
   }
 
   public async delete(): Promise<void> {
-    const db = await this.db;
-
-    await db.put(storeName, key);
+    localStorage.removeItem(key);
   }
 
   private async getWords(): Promise<SavedWord[]> {
-    const db = await this.db;
+    const string = localStorage.getItems(key, key);
 
-    return (await db.get(storeName, key)) ?? [];
+    return string ? JSON.parse(string) : [];
   }
 }
