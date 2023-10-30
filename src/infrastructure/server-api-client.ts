@@ -1,9 +1,9 @@
 import { Client } from "onerpc/client";
+import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
 import type * as definitionApi from "@/app/api/definitions/route.js";
 import type * as wikipediaPageApi from "@/app/api/wikipedia/pages/route.js";
 import { type WordDefinition } from "@/domain.js";
 import { baseUrl } from "@/environment.js";
-import { WikipediaPage } from "./wikipedia-page-fetcher.js";
 
 export class ServerApiClient {
   private readonly client: Client = new Client({ baseUrl });
