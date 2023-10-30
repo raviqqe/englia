@@ -14,45 +14,6 @@ import { WordListWordCreator } from "@/application/word-list-word-creator.js";
 import { WordListWordLister } from "@/application/word-list-word-lister.js";
 import configuration from "@/configuration.json";
 
-export const accountDeleter = new AccountDeleter(
-  authenticationController,
-  localSearchHistoryRepository,
-  remoteSearchHistoryRepository,
-);
-
-export const searchHistoryLister = new SearchHistoryLister(
-  subscriptionChecker,
-  authenticationController,
-  localSearchHistoryRepository,
-  remoteSearchHistoryRepository,
-  configuration.searchHistory.limit,
-);
-
-export const wordListCreator = new WordListCreator(
-  authenticationController,
-  wordListRepository,
-);
-
-export const wordListFinder = new WordListFinder(
-  authenticationController,
-  wordListRepository,
-);
-
-export const wordListLister = new WordListLister(
-  authenticationController,
-  wordListRepository,
-);
-
-export const wordListUpdater = new WordListUpdater(
-  authenticationController,
-  wordListRepository,
-);
-
-export const wordListWordCreator = new WordListWordCreator(
-  authenticationController,
-  wordListRepository,
-);
-
 export const wordListWordLister = new WordListWordLister(
   authenticationController,
   wordListRepository,
