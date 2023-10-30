@@ -6,6 +6,8 @@ import { wikipediaPageFetcher } from "@/main/edge/wikipedia-page-fetcher.js";
 
 export const runtime = "edge";
 
+export const preferredRegion = "home";
+
 export const GET = rpcServer.query(
   validateWord,
   union([object({ title: string() }), nullType()]),
