@@ -14,7 +14,7 @@ import {
   WordListList,
 } from "@/app/components.js";
 import { useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
-import { flashcardWordListLister } from "@/main/client.js";
+import { flashcardWordListLister } from "@/main/client/flashcard-word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

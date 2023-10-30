@@ -2,7 +2,7 @@
 
 import { useAsyncMemo } from "@/app/hooks.js";
 import { emptyName } from "@/app/utility.js";
-import { wordListFinder } from "@/main/client.js";
+import { wordListFinder } from "@/main/client/word-list-finder.js";
 
 interface Props {
   id: string;

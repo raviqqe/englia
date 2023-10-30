@@ -3,7 +3,7 @@
 import { Button } from "@/app/components/Button.jsx";
 import { DeleteIcon } from "@/app/components/icons/DeleteIcon.jsx";
 import { useSettings } from "@/app/hooks/settings.jsx";
-import { accountDeleter } from "@/main/client.js";
+import { accountDeleter } from "@/main/client/account-deleter.js";
 
 export const DeleteAccountButton = (): JSX.Element => {
   const { reload } = useSettings();
