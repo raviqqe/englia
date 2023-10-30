@@ -68,7 +68,7 @@
     "fuse.js": "^7.0.0",
     "htmlparser2": "^9.0.0",
     "json-canonicalize": "^1.0.6",
-    "ky": "^1.1.1",
+    "ky": "^1.1.2",
     "kysely": "^0.26.3",
     "lodash-es": "^4.17.21",
     "next": "^14.0.0",
