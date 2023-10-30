@@ -1,4 +1,4 @@
-import { jsonHttpClient } from "./json-http-client.js";
+import { jsonHttpClient } from "../edge/json-http-client.js";
 import { kysely } from "./kysely.js";
 import configuration from "@/configuration.json";
 import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";

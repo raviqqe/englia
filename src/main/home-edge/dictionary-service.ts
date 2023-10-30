@@ -1,5 +1,5 @@
 import { jsonHttpClient } from "../edge/json-http-client.js";
-import { kysely } from "../edge/kysely.js";
+import { kysely } from "./kysely.js";
 import configuration from "@/configuration.json";
 import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
 import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";

@@ -8,7 +8,7 @@ import {
   buildAntonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
-import { wikipediaPageFetcher } from "@/main/edge/wikipedia-page-fetcher.js";
+import { serverApiClient } from "@/main/edge/server-api-client.js";
 
 interface Props {
   className?: string;
@@ -20,7 +20,7 @@ export const ReferenceList = async ({
   word,
 }: Props): Promise<JSX.Element> => {
   const encodedWord = encodeURIComponent(word);
-  const page = await wikipediaPageFetcher.fetch(word);
+  const page = await serverApiClient.findWikipediaPage(word);
 
   return (
     <Card className={className} title="See more...">
