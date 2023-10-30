@@ -5,6 +5,6 @@ export class DefaultJsonHttpClient implements JsonHttpClient {
   constructor(private readonly client: HttpClient) {}
 
   public async get(url: string): Promise<unknown> {
-    return (await this.client.get(url)).json();
+    return (await this.client.fetch(url)).json();
   }
 }

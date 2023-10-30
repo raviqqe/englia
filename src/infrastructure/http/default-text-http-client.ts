@@ -5,6 +5,6 @@ export class DefaultTextHttpClient implements TextHttpClient {
   constructor(private readonly client: HttpClient) {}
 
   public async get(url: string): Promise<string> {
-    return (await this.client.get(url)).text();
+    return (await this.client.fetch(url)).text();
   }
 }

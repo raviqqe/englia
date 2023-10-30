@@ -1,3 +1,3 @@
 export interface HttpClient {
-  get(url: string): Promise<Response>;
+  fetch(url: string, options?: Pick<RequestInit, "method">): Promise<Response>;
 }
