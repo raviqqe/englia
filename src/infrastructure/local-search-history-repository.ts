@@ -1,4 +1,3 @@
-import { take } from "lodash";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 
@@ -17,13 +16,10 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     localStorage.setItem(
       key,
       JSON.stringify(
-        take(
-          [
-            { time: new Date(), word },
-            ...this.getWords().filter((saved) => saved.word !== word),
-          ],
-          this.limit,
-        ),
+        [
+          { time: new Date(), word },
+          ...this.getWords().filter((saved) => saved.word !== word),
+        ].slice(0, this.limit),
       ),
     );
   }
