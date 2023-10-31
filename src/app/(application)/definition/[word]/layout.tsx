@@ -11,6 +11,7 @@ import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
+import { WordDefinitionContainer } from "../WordDefinitionContent.jsx";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -22,14 +23,14 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
 
   return (
     <>
-      <div className={styles.definition}>
+      <WordDefinitionContainer>
         <Title>Definition of "{word}"</Title>
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
           <WordNotFoundMessage word={word} />
         )}
-      </div>
+      </WordDefinitionContainer>
       <aside className={styles.sideBar}>
         <SimilarWordList word={word} />
         {definition && <ReferenceList word={word} />}
