@@ -5,14 +5,14 @@ import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
+import systemStyles from "@/app/system.module.scss";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
-import systemStyles from "@/app/system.module.scss";
 
 const Loading = ({ antonyms }: { antonyms?: boolean }) => (
   <WordDefinitionPreview
-    className={systemStyles.loaded}
     antonymLinkDisabled={!antonyms}
+    className={systemStyles.loaded}
     synonymLinkDisabled={antonyms}
     word="thesaurus"
   />
