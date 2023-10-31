@@ -1,7 +1,7 @@
 "use client";
 
-import { useExampleForm } from "./hooks/example.jsx";
-import { WordInput as Component } from "@/app/components/client/WordInput.jsx";
+import { useExampleForm } from "./hooks/example.js";
+import { WordInput as Component } from "@/app/components/client/WordInput.js";
 
 interface Props {
   id: string;

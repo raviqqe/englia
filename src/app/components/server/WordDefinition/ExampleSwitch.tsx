@@ -1,7 +1,7 @@
 "use client";
 
-import { PillSwitch } from "../../PillSwitch.jsx";
-import { useExample } from "./hooks/example.jsx";
+import { PillSwitch } from "../../PillSwitch.js";
+import { useExample } from "./hooks/example.js";
 
 interface Props {
   className?: string;

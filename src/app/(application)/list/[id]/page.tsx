@@ -1,4 +1,4 @@
-import { Page } from "./ClientPage.jsx";
+import { Page } from "./ClientPage.js";
 
 export const runtime = "edge";
 

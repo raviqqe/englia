@@ -1,7 +1,7 @@
 "use client";
 
-import { PillSwitch } from "../../PillSwitch.jsx";
-import { useQuotation } from "./hooks/quotation.jsx";
+import { PillSwitch } from "../../PillSwitch.js";
+import { useQuotation } from "./hooks/quotation.js";
 
 interface Props {
   className?: string;

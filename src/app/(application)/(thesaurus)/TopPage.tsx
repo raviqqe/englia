@@ -1,11 +1,11 @@
 import { capitalize } from "lodash-es";
 import { type ReactNode } from "react";
 import styles from "./TopPage.module.scss";
-import { AiBadge } from "@/app/components/AiBadge.jsx";
-import { Section } from "@/app/components/Section.jsx";
-import { Title } from "@/app/components/Title.jsx";
-import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
-import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
+import { AiBadge } from "@/app/components/AiBadge.js";
+import { Section } from "@/app/components/Section.js";
+import { Title } from "@/app/components/Title.js";
+import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.js";
+import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.js";
 import configuration from "@/configuration.json";
 
 interface Props {

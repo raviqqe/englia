@@ -13,7 +13,7 @@ import {
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
 import styles from "./Menu.module.scss";
-import { MenuItem } from "./MenuItem.jsx";
+import { MenuItem } from "./MenuItem.js";
 import {
   ApplicationName,
   HorizontalSeparator,

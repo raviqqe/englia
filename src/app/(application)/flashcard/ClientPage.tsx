@@ -4,7 +4,7 @@ import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
-import { WordListLink } from "@/app/components/client/WordListLink.jsx";
+import { WordListLink } from "@/app/components/client/WordListLink.js";
 import {
   Loading,
   NoWordListMessage,

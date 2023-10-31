@@ -1,7 +1,7 @@
-import { Description } from "./Description.jsx";
+import { Description } from "./Description.js";
 import styles from "./GetStarted.module.scss";
-import { Headline } from "./Headline.jsx";
-import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
+import { Headline } from "./Headline.js";
+import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.js";
 
 export const GetStarted = (): JSX.Element => (
   <div className={styles.container}>

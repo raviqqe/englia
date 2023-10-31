@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { ErrorMessage } from "./ErrorMessage.jsx";
+import { ErrorMessage } from "./ErrorMessage.js";
 
 it("renders an error", () => {
   render(<ErrorMessage error={new Error("foo")} />);

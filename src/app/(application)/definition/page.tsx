@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
 import styles from "./page.module.scss";
-import { Title } from "@/app/components/Title.jsx";
-import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
-import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.jsx";
+import { Title } from "@/app/components/Title.js";
+import { WelcomeMessage } from "@/app/components/WelcomeMessage.js";
+import { WordsOfTheDay } from "@/app/components/WordsOfTheDay.js";
 import { createTitle } from "@/app/utility.js";
 
 export const runtime = "edge";
