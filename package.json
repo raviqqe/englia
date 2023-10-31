@@ -72,7 +72,7 @@
     "lodash-es": "^4.17.21",
     "next": "^14.0.0",
     "noop-tag": "^2.0.0",
-    "onerpc": "^0.4.17",
+    "onerpc": "^0.4.18",
     "openai": "^4.14.1",
     "react": "^18.2.0",
     "react-device-detect": "^2.2.3",
