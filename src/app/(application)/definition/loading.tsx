@@ -10,15 +10,13 @@ const word = "loader";
 export default async (): Promise<JSX.Element> => {
   const definition = await wordDefinitionFinder.find(word);
 
-  return (
+  return definition ? (
+    <WordDefinitionContainer className={systemStyles.loaded} word={word}>
+      <WordDefinition actionable={false} definition={definition} />
+    </WordDefinitionContainer>
+  ) : (
     <div className={styles.container}>
-      {definition ? (
-        <WordDefinitionContainer className={systemStyles.loaded} word={word}>
-          <WordDefinition actionable={false} definition={definition} />
-        </WordDefinitionContainer>
-      ) : (
-        <Loading />
-      )}
+      <Loading />
     </div>
   );
 };
