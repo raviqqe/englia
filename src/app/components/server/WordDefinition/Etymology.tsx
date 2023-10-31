@@ -1,4 +1,3 @@
-import { isNumber } from "lodash-es";
 import { AddToListButton } from "../../client/AddToListButton.jsx";
 import { ShareButton } from "../../client/ShareButton.jsx";
 import styles from "./Etymology.module.scss";
@@ -22,7 +21,9 @@ export const Etymology = ({
       <div className={styles.literal}>
         <h2 className={styles.word}>
           {etymology.word}
-          {isNumber(index) && <sup className={styles.index}>{index + 1}</sup>}
+          {typeof index === "number" && (
+            <sup className={styles.index}>{index + 1}</sup>
+          )}
         </h2>
         {actionable && (
           <div className={styles.actions}>
