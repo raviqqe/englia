@@ -8,4 +8,3 @@ interface Props {
 export const LoadingFilter = ({ children }: Props): JSX.Element => (
   <div className={styles.container}>{children}</div>
 );
-LoadingFilter.displayName = "LoadingFilter";
