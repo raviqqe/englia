@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import styles from "./AiBadge.module.scss";
-import { AiIcon } from "./icons/AiIcon.js";
+import { AiIcon } from "./icons/AiIcon.jsx";
 
 const classes = classNames.bind(styles);
 

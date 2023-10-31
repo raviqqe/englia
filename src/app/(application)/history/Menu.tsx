@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AddToListModal } from "./AddToListModal.js";
-import { AddIcon } from "@/app/components/icons/AddIcon.js";
-import { CloseIcon } from "@/app/components/icons/CloseIcon.js";
+import { AddToListModal } from "./AddToListModal.jsx";
+import { AddIcon } from "@/app/components/icons/AddIcon.jsx";
+import { CloseIcon } from "@/app/components/icons/CloseIcon.jsx";
 import { FlatButton, MenuBox, Modal, ThreeDotMenu } from "@/app/components.js";
 import { useSettings } from "@/app/hooks.js";
 

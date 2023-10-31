@@ -6,9 +6,9 @@ import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
-import { GoogleAnalytics } from "./GoogleAnalytics.js";
-import { ServiceWorker } from "./ServiceWorker.js";
-import { MicrosoftClarity } from "./components/MicrosoftClarity.js";
+import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
+import { ServiceWorker } from "./ServiceWorker.jsx";
+import { MicrosoftClarity } from "./components.js";
 import configuration from "@/configuration.json";
 import "./global.scss";
 

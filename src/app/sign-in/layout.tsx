@@ -1,5 +1,10 @@
 import { type ReactNode } from "react";
-import { BackButton } from "./BackButton.js";
+import {
+  ApplicationLogo,
+  ApplicationName,
+  LegalLinkList,
+} from "../components.js";
+import { BackButton } from "./BackButton.jsx";
 import styles from "./layout.module.scss";
 import { ApplicationLogo } from "@/app/components/ApplicationLogo.js";
 import { ApplicationName } from "@/app/components/ApplicationName.js";

@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { Loading } from "../Loading.js";
-import { Message } from "../Message.js";
-import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
-import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
+import { Loading } from "../Loading.jsx";
+import { Message } from "../Message.jsx";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
+import { useAutomaticAsyncIterable } from "@/app/hooks.js";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
