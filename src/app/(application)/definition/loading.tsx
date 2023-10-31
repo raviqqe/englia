@@ -1,8 +1,22 @@
+import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
 import styles from "./loading.module.scss";
 import { Loading } from "@/app/components/Loading.jsx";
+import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
+import systemStyles from "@/app/system.module.scss";
+import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
 
-export default (): JSX.Element => (
-  <div className={styles.container}>
-    <Loading />
-  </div>
-);
+const word = "loader";
+
+export default async (): Promise<JSX.Element> => {
+  const definition = await wordDefinitionFinder.find(word);
+
+  return definition ? (
+    <WordDefinitionContainer className={systemStyles.loaded} word={word}>
+      <WordDefinition actionable={false} definition={definition} />
+    </WordDefinitionContainer>
+  ) : (
+    <div className={styles.container}>
+      <Loading />
+    </div>
+  );
+};

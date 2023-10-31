@@ -245,3 +245,7 @@ $laptop-width: 1366px;
     opacity: 1;
   }
 }
+
+.loaded {
+  filter: blur(0.4rem);
+}

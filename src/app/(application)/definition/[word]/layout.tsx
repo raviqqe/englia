@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
+import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
 import { Footer } from "@/app/components/Footer.jsx";
-import { Title } from "@/app/components/Title.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
@@ -22,14 +22,13 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
 
   return (
     <>
-      <div className={styles.definition}>
-        <Title>Definition of "{word}"</Title>
+      <WordDefinitionContainer word={word}>
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
           <WordNotFoundMessage word={word} />
         )}
-      </div>
+      </WordDefinitionContainer>
       <aside className={styles.sideBar}>
         <SimilarWordList word={word} />
         {definition && <ReferenceList word={word} />}
