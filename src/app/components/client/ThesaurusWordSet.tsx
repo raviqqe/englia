@@ -9,15 +9,6 @@ import systemStyles from "@/app/system.module.scss";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
-const Loading = ({ antonyms }: { antonyms?: boolean }) => (
-  <WordDefinitionPreview
-    antonymLinkDisabled={!antonyms}
-    className={systemStyles.loaded}
-    synonymLinkDisabled={antonyms}
-    word="thesaurus"
-  />
-);
-
 interface Props {
   word: string;
   antonyms: boolean;
@@ -48,14 +39,15 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
     <WordDefinitionPreviewList>
       {(words ?? []).map(({ word }) => (
         <li key={word}>
-          <WordDefinitionPreview
-            antonymLinkDisabled={!antonyms}
-            synonymLinkDisabled={antonyms}
-            word={word}
-          />
+          <WordDefinitionPreview word={word} />
         </li>
       ))}
-      {!done && <Loading antonyms={antonyms} />}
+      {!done && (
+        <WordDefinitionPreview
+          className={systemStyles.loaded}
+          word="thesaurus"
+        />
+      )}
     </WordDefinitionPreviewList>
   );
 };
