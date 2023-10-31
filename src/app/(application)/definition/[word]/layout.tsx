@@ -2,7 +2,6 @@ import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
 import { Footer } from "@/app/components/Footer.jsx";
-import { Title } from "@/app/components/Title.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
@@ -11,7 +10,7 @@ import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
-import { WordDefinitionContainer } from "../WordDefinitionContent.jsx";
+import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -23,8 +22,7 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
 
   return (
     <>
-      <WordDefinitionContainer>
-        <Title>Definition of "{word}"</Title>
+      <WordDefinitionContainer word={word}>
         {definition ? (
           <WordDefinition actionable definition={definition} />
         ) : (
