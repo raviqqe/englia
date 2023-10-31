@@ -43,7 +43,7 @@ export const WordDefinitionPreview = ({
   <Preview
     {...props}
     description={
-      <Suspense fallback={<LoadingText />}>
+      <Suspense fallback={null}>
         <Description word={word} />
       </Suspense>
     }
