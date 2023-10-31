@@ -247,8 +247,8 @@ $laptop-width: 1366px;
 }
 
 .loaded {
-  filter: blur(0.6rem);
   pointer-events: none;
+  filter: blur(0.6rem);
   animation: loading 4s ease-in-out infinite alternate;
 
   @keyframes loading {
