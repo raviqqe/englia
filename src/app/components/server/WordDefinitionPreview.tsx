@@ -23,6 +23,8 @@ export const WordDefinitionPreview = async ({
 }: Props): Promise<JSX.Element | null> => {
   const definition = await simpleWordDefinitionFinder.find(word);
 
+  // TODO Use the `notFound` function when it is fixed.
+
   return definition ? (
     <Preview
       {...props}
