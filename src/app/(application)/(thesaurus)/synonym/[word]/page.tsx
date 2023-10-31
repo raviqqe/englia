@@ -1,10 +1,10 @@
 import { type Metadata } from "next";
+import { NotFound } from "../../NotFound.jsx";
 import { WordPage } from "../../WordPage.jsx";
 import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
-import NotFound from "./not-found.jsx";
 
 export const runtime = "edge";
 
