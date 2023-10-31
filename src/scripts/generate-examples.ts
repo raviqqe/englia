@@ -1,10 +1,8 @@
 import { OpenAI } from "openai";
 import { tuple, parse, string, minLength } from "valibot";
 import configuration from "@/configuration.json";
-import {
-  OpenAiChatCompleter,
-  OpenAiExampleGenerationService,
-} from "@/infrastructure/open-ai.js";
+import { OpenAiChatCompleter } from "@/infrastructure/open-ai/open-ai-chat-completer.js";
+import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai/open-ai-example-generation-service.js";
 
 const apiKey = parse(string(), process.env.OPENAI_API_KEY);
 const [, , word] = parse(
