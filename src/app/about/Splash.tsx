@@ -1,13 +1,13 @@
 import classNames from "classnames";
 import { range } from "lodash-es";
 import { type ReactNode } from "react";
-import { SearchBar } from "../components/client/SearchBar.js";
-import { ColorText } from "./ColorText.js";
-import { Description } from "./Description.js";
-import { Headline } from "./Headline.js";
+import { SearchBar } from "../components/client/SearchBar.jsx";
+import { ColorText } from "./ColorText.jsx";
+import { Description } from "./Description.jsx";
+import { Headline } from "./Headline.jsx";
 import styles from "./Splash.module.scss";
 import { headlineFont } from "./utility.js";
-import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.js";
+import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
 import configuration from "@/configuration.json";
 
 const pageCount = 5;

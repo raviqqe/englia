@@ -5,7 +5,7 @@ import classNames from "classnames";
 import { useParams, useRouter } from "next/navigation.js";
 import { startTransition, useCallback, useId, useState } from "react";
 import styles from "./SearchBar.module.scss";
-import { WordSuggestionList } from "./WordSuggestionList.js";
+import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { decodeParameters, sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { normalizeText } from "@/domain.js";

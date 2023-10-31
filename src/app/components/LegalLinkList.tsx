@@ -1,4 +1,4 @@
-import { ExternalLink } from "./ExternalLink.js";
+import { ExternalLink } from "./ExternalLink.jsx";
 
 export const LegalLinkList = (): JSX.Element => (
   <span>

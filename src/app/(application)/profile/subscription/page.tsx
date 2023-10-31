@@ -1,12 +1,12 @@
-import { CancelButton } from "./CancelButton.js";
-import { SubscribeButton } from "./SubscribeButton.js";
-import { SubscriptionGuard } from "./SubscriptionGuard.js";
-import { SubscriptionPrice } from "./SubscriptionPrice.js";
-import { ButtonGroup } from "@/app/components/ButtonGroup.js";
-import { Dialog } from "@/app/components/Dialog.js";
-import { Modal } from "@/app/components/Modal.js";
-import { PremiumPlanDescription } from "@/app/components/PremiumPlanDescription.js";
-import { Title } from "@/app/components/Title.js";
+import { CancelButton } from "./CancelButton.jsx";
+import { SubscribeButton } from "./SubscribeButton.jsx";
+import { SubscriptionGuard } from "./SubscriptionGuard.jsx";
+import { SubscriptionPrice } from "./SubscriptionPrice.jsx";
+import { ButtonGroup } from "@/app/components/ButtonGroup.jsx";
+import { Dialog } from "@/app/components/Dialog.jsx";
+import { Modal } from "@/app/components/Modal.jsx";
+import { PremiumPlanDescription } from "@/app/components/PremiumPlanDescription.jsx";
+import { Title } from "@/app/components/Title.jsx";
 
 export const runtime = "edge";
 

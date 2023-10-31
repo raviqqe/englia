@@ -1,4 +1,4 @@
-import { LinkedText } from "../../LinkedText.js";
+import { LinkedText } from "../../LinkedText.jsx";
 import styles from "./Quotation.module.scss";
 import type * as domain from "@/domain.js";
 

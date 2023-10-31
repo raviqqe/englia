@@ -1,6 +1,6 @@
-import { Headline } from "../Headline.js";
-import { Highlight } from "../Highlight.js";
-import { Screenshot } from "../Screenshot.js";
+import { Headline } from "../Headline.jsx";
+import { Highlight } from "../Highlight.jsx";
+import { Screenshot } from "../Screenshot.jsx";
 
 export const runtime = "edge";
 

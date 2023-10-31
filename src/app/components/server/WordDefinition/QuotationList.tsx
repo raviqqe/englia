@@ -1,9 +1,9 @@
 "use client";
 
-import { DefinitionComplement } from "./DefinitionComplement.js";
-import { Quotation } from "./Quotation.js";
+import { DefinitionComplement } from "./DefinitionComplement.jsx";
+import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
-import { useQuotation } from "./hooks/quotation.js";
+import { useQuotation } from "./hooks/quotation.jsx";
 import type * as domain from "@/domain.js";
 
 interface Props {

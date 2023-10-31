@@ -1,5 +1,5 @@
 import styles from "./Footer.module.scss";
-import { LegalLinkList } from "@/app/components/LegalLinkList.js";
+import { LegalLinkList } from "@/app/components/LegalLinkList.jsx";
 import configuration from "@/configuration.json";
 
 export const Footer = (): JSX.Element => (
