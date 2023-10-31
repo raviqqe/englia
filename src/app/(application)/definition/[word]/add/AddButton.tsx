@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation.js";
 import { AddIcon } from "@/app/components/icons/AddIcon.jsx";
-import { Button } from "@/app/components.js";
+import { Button } from "@/app/components/Button.jsx";
 import { wordListWordCreator } from "@/main/client/word-list-word-creator.js";
 
 interface Props {

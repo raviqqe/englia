@@ -6,9 +6,12 @@ import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton.jsx";
 import { WordListCheckBox } from "./WordListCheckBox.jsx";
-import { Dialog, Loading, NoWordListMessage, Title } from "@/app/components.js";
-import { useFlatAsyncIterable } from "@/app/hooks.js";
+import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { wordListLister } from "@/main/client/word-list-lister.js";
+import { Dialog } from "@/app/components/Dialog.jsx";
+import { Title } from "@/app/components/Title.jsx";
+import { Loading } from "@/app/components/Loading.jsx";
+import { NoWordListMessage } from "@/app/components/NoWordListMessage.jsx";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

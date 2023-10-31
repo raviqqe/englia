@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
-import { WordNotFoundMessage } from "@/app/components.js";
+import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
 import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";

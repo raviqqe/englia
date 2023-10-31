@@ -4,7 +4,8 @@ import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 import { Toaster } from "@/app/components/client/Toaster.jsx";
-import { useFake, useSettings } from "@/app/hooks.js";
+import { useSettings } from "../hooks/settings.jsx";
+import { useFake } from "../hooks/fake.js";
 
 const classes = classNames.bind(styles);
 

@@ -3,7 +3,7 @@ import { ExampleForm } from "./ExampleForm.jsx";
 import { ExampleTitle } from "./ExampleTitle.jsx";
 import styles from "./layout.module.scss";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
-import { WelcomeMessage } from "@/app/components.js";
+import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 
 interface Props {
   children?: ReactNode;

@@ -4,8 +4,11 @@ import { DescriptionInput } from "./DescriptionInput.jsx";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";
 import { WordInput } from "./WordInput.jsx";
 import { ExampleFormProvider } from "./hooks/example.jsx";
-import { Button, Field, Form, Label } from "@/app/components.js";
 import { normalizeText } from "@/domain.js";
+import { Form } from "@/app/components/Form.jsx";
+import { Button } from "@/app/components/Button.jsx";
+import { Field } from "@/app/components/Field.jsx";
+import { Label } from "@/app/components/Label.jsx";
 
 interface Props {
   className?: string;

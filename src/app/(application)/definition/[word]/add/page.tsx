@@ -1,6 +1,6 @@
 import { type Props } from "../page.js";
 import { AddToListModal } from "./AddToListModal.jsx";
-import { Modal } from "@/app/components.js";
+import { Modal } from "@/app/components/Modal.jsx";
 import { decodeParameters } from "@/app/utility.js";
 
 export const runtime = "edge";
