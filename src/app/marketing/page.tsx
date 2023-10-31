@@ -1,5 +1,5 @@
 import styles from "./page.module.scss";
-import { Link } from "@/app/components/Link.js";
+import { Link } from "@/app/components/Link.jsx";
 
 export const runtime = "edge";
 

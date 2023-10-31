@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { WordPage } from "../../WordPage.js";
-import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.js";
+import { WordPage } from "../../WordPage.jsx";
+import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 

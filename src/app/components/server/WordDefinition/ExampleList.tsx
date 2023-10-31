@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo } from "react";
-import { AiBadge } from "../../AiBadge.js";
-import { LinkedText } from "../../LinkedText.js";
-import { Loading } from "../../Loading.js";
-import { DefinitionComplement } from "./DefinitionComplement.js";
+import { AiBadge } from "../../AiBadge.jsx";
+import { LinkedText } from "../../LinkedText.jsx";
+import { Loading } from "../../Loading.jsx";
+import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import styles from "./ExampleList.module.scss";
-import { useExample } from "./hooks/example.js";
+import { useExample } from "./hooks/example.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import {
   type Attribute,

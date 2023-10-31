@@ -1,4 +1,4 @@
-import { RetryButton } from "./RetryButton.js";
+import { RetryButton } from "./RetryButton.jsx";
 import styles from "./page.module.scss";
 
 export const runtime = "edge";

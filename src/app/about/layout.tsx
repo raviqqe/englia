@@ -1,17 +1,17 @@
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { buildCanonicalUrl } from "../utility.js";
-import { ColorText } from "./ColorText.js";
-import { Description } from "./Description.js";
-import { Feature } from "./Feature.js";
-import { FeatureList } from "./FeatureList.js";
-import { Footer } from "./Footer.js";
-import { GetStarted } from "./GetStarted.js";
-import { Header } from "./Header.js";
-import { Headline } from "./Headline.js";
-import { Image } from "./Image.js";
-import { Screenshot } from "./Screenshot.js";
-import { Splash } from "./Splash.js";
+import { ColorText } from "./ColorText.jsx";
+import { Description } from "./Description.jsx";
+import { Feature } from "./Feature.jsx";
+import { FeatureList } from "./FeatureList.jsx";
+import { Footer } from "./Footer.jsx";
+import { GetStarted } from "./GetStarted.jsx";
+import { Header } from "./Header.jsx";
+import { Headline } from "./Headline.jsx";
+import { Image } from "./Image.jsx";
+import { Screenshot } from "./Screenshot.jsx";
+import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.scss";
 import configuration from "@/configuration.json";
 
