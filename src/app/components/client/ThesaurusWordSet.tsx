@@ -14,7 +14,7 @@ const Loading = ({ antonyms }: { antonyms?: boolean }) => (
     className={systemStyles.loaded}
     antonymLinkDisabled={!antonyms}
     synonymLinkDisabled={antonyms}
-    word={word}
+    word="thesaurus"
   />
 );
 
@@ -53,11 +53,11 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
           />
         </li>
       ))}
-      {!done && <Loading />}
+      {!done && <Loading antonyms={antonyms} />}
     </WordDefinitionPreviewList>
   ) : done ? (
     <Message>No synonym is found for "{word}".</Message>
   ) : (
-    <Loading />
+    <Loading antonyms={antonyms} />
   );
 };
