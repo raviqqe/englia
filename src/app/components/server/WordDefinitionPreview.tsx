@@ -5,6 +5,7 @@ import {
 } from "../WordDefinitionPreview.jsx";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
+import { notFound } from "next/navigation.js";
 
 interface Props
   extends Pick<
@@ -20,13 +21,21 @@ interface Props
 export const WordDefinitionPreview = async ({
   word,
   ...props
-}: Props): Promise<JSX.Element> => (
-  <Preview
-    {...props}
-    description={(await simpleWordDefinitionFinder.find(word)).description}
-    partsOfSpeech={
-      <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
-    }
-    word={word}
-  />
-);
+}: Props): Promise<JSX.Element> => {
+  const definition = await simpleWordDefinitionFinder.find(word);
+
+  if (!definition) {
+    notFound();
+  }
+
+  return (
+    <Preview
+      {...props}
+      description={definition.description}
+      partsOfSpeech={
+        <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
+      }
+      word={word}
+    />
+  );
+};
