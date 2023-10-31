@@ -13,24 +13,18 @@ interface Props {
   children: ReactNode;
 }
 
-export const WordPage = async ({
+export const WordPage = ({
   word,
   pluralTitle,
   children,
-}: Props): Promise<JSX.Element> => {
-  if (!(await wordExistenceChecker.check(word))) {
-    notFound();
-  }
-
-  return (
-    <>
-      <div className={styles.container}>
-        <Title badge={<AiBadge />}>
-          {capitalize(pluralTitle)} of "{word}"
-        </Title>
-        {children}
-      </div>
-      <SideBar word={word} />
-    </>
-  );
-};
+}: Props): JSX.Element => (
+  <>
+    <div className={styles.container}>
+      <Title badge={<AiBadge />}>
+        {capitalize(pluralTitle)} of "{word}"
+      </Title>
+      {children}
+    </div>
+    <SideBar word={word} />
+  </>
+);
