@@ -12,7 +12,7 @@ export default async (): Promise<JSX.Element> => {
 
   return definition ? (
     <WordDefinitionContainer className={systemStyles.loaded} word={word}>
-      <WordDefinition actionable={false} definition={definition} />
+      <WordDefinition actionable definition={definition} />
     </WordDefinitionContainer>
   ) : (
     <div className={styles.container}>

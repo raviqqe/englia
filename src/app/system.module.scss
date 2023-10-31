@@ -247,5 +247,13 @@ $laptop-width: 1366px;
 }
 
 .loaded {
-  filter: blur(0.4rem);
+  pointer-events: none;
+  filter: blur(0.6rem);
+  animation: loading 4s ease-in-out infinite alternate;
+
+  @keyframes loading {
+    to {
+      filter: blur(0.8rem);
+    }
+  }
 }
