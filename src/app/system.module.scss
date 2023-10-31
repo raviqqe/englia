@@ -248,28 +248,12 @@ $laptop-width: 1366px;
 
 .loaded {
   filter: blur(0.4rem);
+  pointer-events: none;
+  animation: loading 200s linear infinite reverse;
 
-  &::after {
-    display: block;
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    opacity: 0.5;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0),
-      rgba(255, 255, 255, 0.1),
-      rgba(255, 255, 255, 0) 10rem
-    );
-    animation: loading 200s linear infinite reverse;
-
-    @keyframes loading {
-      from {
-        background-position: 0 1000rem;
-      }
+  @keyframes loading {
+    from {
+      background-position: 0 1000rem;
     }
   }
 }
