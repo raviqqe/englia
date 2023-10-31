@@ -18,7 +18,7 @@ export const generateMetadata = ({ params }: Props): Metadata => ({
   title: createTitle(`Synonyms of "${decodeParameters(params).word ?? ""}"`),
 });
 
-export default async ({ params }: Props): Promise<JSX.Element | null> => {
+export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
 
   // TODO Use the `notFound` function when it is fixed.
