@@ -5,5 +5,8 @@ interface Props {
 }
 
 export const WordNotFoundMessage = ({ word }: Props): JSX.Element => (
-  <Message>&quot;{word}&quot; is not found in our dictionary.</Message>
+  <Message>
+    {word ? <>The word, &quot;{word}&quot;</> : "The given word"} does not exist
+    in our dictionary.
+  </Message>
 );
