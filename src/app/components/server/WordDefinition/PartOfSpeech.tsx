@@ -1,4 +1,3 @@
-import { compact } from "lodash-es";
 import styles from "./PartOfSpeech.module.scss";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.js";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
@@ -26,8 +25,8 @@ export const PartOfSpeech = ({
       component={PartOfSpeechDefinition}
       definitions={definitions}
       partOfSpeech={partOfSpeech}
-      variants={compact(
-        attributes.flatMap(({ values }) => values.map(({ value }) => value)),
+      variants={attributes.flatMap(({ values }) =>
+        values.map(({ value }) => value),
       )}
       word={word}
     />
