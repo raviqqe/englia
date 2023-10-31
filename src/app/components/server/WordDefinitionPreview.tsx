@@ -24,7 +24,6 @@ export const WordDefinitionPreview = async ({
   const definition = await simpleWordDefinitionFinder.find(word);
 
   // TODO Use the `notFound` function when it is fixed.
-
   return definition ? (
     <Preview
       {...props}
