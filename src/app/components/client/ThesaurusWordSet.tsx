@@ -5,7 +5,7 @@ import { Loading } from "../Loading.js";
 import { Message } from "../Message.js";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useAutomaticAsyncIterable } from "@/app/hooks.js";
+import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
