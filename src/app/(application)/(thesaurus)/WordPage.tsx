@@ -4,8 +4,6 @@ import { SideBar } from "./SideBar.jsx";
 import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
-import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
-import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;
@@ -23,11 +21,7 @@ export const WordPage = async ({
       <Title badge={<AiBadge />}>
         {capitalize(pluralTitle)} of "{word}"
       </Title>
-      {(await wordExistenceChecker.check(word)) ? (
-        children
-      ) : (
-        <WordNotFoundMessage word={word} />
-      )}
+      {children}
     </div>
     <SideBar word={word} />
   </>
