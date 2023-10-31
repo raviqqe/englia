@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders 1`] = `
+<div
+  class="_container_b6c888 _loaded_4bbbff"
+>
+  foo bar baz
+</div>
+`;
