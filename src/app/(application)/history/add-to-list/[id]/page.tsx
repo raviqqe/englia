@@ -1,8 +1,10 @@
+import { Title } from "@/app/components/Title.jsx";
 import { DoneButton } from "./DoneButton.jsx";
 import { ListName } from "./ListName.jsx";
 import { SearchHistory } from "./SearchHistory.jsx";
 import styles from "./page.module.scss";
-import { Breadcrumb, BreadcrumbList, Title } from "@/app/components.js";
+import { BreadcrumbList } from "@/app/components/BreadcrumbList.jsx";
+import { Breadcrumb } from "@/app/components/Breadcrumb.jsx";
 
 export const runtime = "edge";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useWordList } from "./hooks/word-list.jsx";
-import { useFake } from "@/app/hooks.js";
+import { useFake } from "@/app/hooks/fake.js";
 import { emptyName } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 

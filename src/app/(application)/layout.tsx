@@ -3,7 +3,7 @@ import { ApplicationContainer } from "./ApplicationContainer.jsx";
 import { Menu } from "./Menu.jsx";
 import { CookieConsent } from "@/app/components/client/CookieConsent.jsx";
 import { NetworkStatus } from "@/app/components/client/NetworkStatus.jsx";
-import { SettingsProvider } from "@/app/hooks.js";
+import { SettingsProvider } from "@/app/hooks/settings.jsx";
 
 interface Props {
   children: ReactNode;
