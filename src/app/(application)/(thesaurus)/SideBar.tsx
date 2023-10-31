@@ -1,6 +1,6 @@
 import styles from "./SideBar.module.scss";
-import { GoogleAd } from "@/app/components/client/GoogleAd.js";
-import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.js";
+import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
+import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
 
 interface Props {
   word: string;

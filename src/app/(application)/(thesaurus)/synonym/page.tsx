@@ -1,5 +1,5 @@
-import { TopPage } from "../TopPage.js";
-import { WelcomeMessage } from "@/app/components/WelcomeMessage.js";
+import { TopPage } from "../TopPage.jsx";
+import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 
 export const runtime = "edge";
 

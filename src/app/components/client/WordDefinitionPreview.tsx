@@ -1,12 +1,12 @@
 "use client";
 
 import { use, cache, Suspense } from "react";
-import { LoadingText } from "../LoadingText.js";
-import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
+import { LoadingText } from "../LoadingText.jsx";
+import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
-} from "../WordDefinitionPreview.js";
+} from "../WordDefinitionPreview.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>

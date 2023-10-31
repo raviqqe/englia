@@ -113,7 +113,8 @@ const nextConfiguration = {
     resolve: {
       ...configuration.resolve,
       extensionAlias: {
-        ".js": [".ts", ".tsx", ".js"],
+        ".js": [".ts", ".js"],
+        ".jsx": [".tsx", ".jsx"],
       },
     },
   }),

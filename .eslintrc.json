@@ -14,7 +14,6 @@
     }
   ],
   "rules": {
-    "@typescript-eslint/no-unnecessary-condition": "off",
-    "import/no-unresolved": "off"
+    "@typescript-eslint/no-unnecessary-condition": "off"
   }
 }

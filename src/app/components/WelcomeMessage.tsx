@@ -1,4 +1,4 @@
-import { Card } from "./Card.js";
+import { Card } from "./Card.jsx";
 import styles from "./WelcomeMessage.module.scss";
 import configuration from "@/configuration.json";
 
