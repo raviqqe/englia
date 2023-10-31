@@ -1,11 +1,9 @@
 import { type ReactNode } from "react";
-import {
-  ApplicationLogo,
-  ApplicationName,
-  LegalLinkList,
-} from "../components.js";
 import { BackButton } from "./BackButton.js";
 import styles from "./layout.module.scss";
+import { ApplicationLogo } from "@/app/components/ApplicationLogo.js";
+import { ApplicationName } from "@/app/components/ApplicationName.js";
+import { LegalLinkList } from "@/app/components/LegalLinkList.js";
 
 interface Props {
   children: ReactNode;
