@@ -1,3 +1,6 @@
 import { Message } from "./Message.jsx";
+import styles from "@/app/system.module.scss";
 
-export const LoadingText = (): JSX.Element => <Message>Loading...</Message>;
+export const LoadingText = (): JSX.Element => (
+  <Message className={styles.loaded}>Loading...</Message>
+);
