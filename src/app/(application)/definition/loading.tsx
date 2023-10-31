@@ -14,7 +14,7 @@ export default async (): Promise<JSX.Element> => {
     <div className={styles.container}>
       {definition ? (
         <WordDefinitionContainer
-          className={systemStyles.loadingFilter}
+          className={systemStyles.loaded}
           word={word}
         >
           <WordDefinition actionable={false} definition={definition} />
