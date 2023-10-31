@@ -1,0 +1,4 @@
+.container {
+  composes: content from "@/app/search.module.scss";
+  gap: 1.8rem;
+}
