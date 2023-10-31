@@ -1,9 +1,11 @@
 import { capitalize } from "lodash-es";
 import { type ReactNode } from "react";
+import { NotFound } from "./NotFound.jsx";
 import { SideBar } from "./SideBar.jsx";
 import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
+import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;
@@ -11,18 +13,21 @@ interface Props {
   children: ReactNode;
 }
 
-export const WordPage = ({
+export const WordPage = async ({
   word,
   pluralTitle,
   children,
-}: Props): JSX.Element => (
-  <>
-    <div className={styles.container}>
-      <Title badge={<AiBadge />}>
-        {capitalize(pluralTitle)} of "{word}"
-      </Title>
-      {children}
-    </div>
-    <SideBar word={word} />
-  </>
-);
+}: Props): Promise<JSX.Element> =>
+  (await wordExistenceChecker.check(word)) ? (
+    <>
+      <div className={styles.container}>
+        <Title badge={<AiBadge />}>
+          {capitalize(pluralTitle)} of "{word}"
+        </Title>
+        {children}
+      </div>
+      <SideBar word={word} />
+    </>
+  ) : (
+    <NotFound />
+  );
