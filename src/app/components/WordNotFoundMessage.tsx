@@ -1,7 +1,7 @@
 import { Message } from "./Message.jsx";
 
 interface Props {
-  word: string;
+  word?: string;
 }
 
 export const WordNotFoundMessage = ({ word }: Props): JSX.Element => (
