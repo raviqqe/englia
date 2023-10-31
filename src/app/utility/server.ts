@@ -1,5 +1,5 @@
 import { size } from "lodash-es";
-import { notFound, redirect } from "next/navigation.js";
+import { redirect } from "next/navigation.js";
 import { canonicalFormFinder } from "@/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
@@ -9,9 +9,7 @@ export const redirectToCanonicalForm = async (
 ): Promise<void> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (!canonicalForm) {
-    notFound();
-  } else if (canonicalForm && word !== canonicalForm) {
+  if (canonicalForm && word !== canonicalForm) {
     const searchString = size(searchParameters)
       ? "?" + new URLSearchParams(searchParameters).toString()
       : "";
