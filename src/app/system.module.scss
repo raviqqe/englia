@@ -247,13 +247,13 @@ $laptop-width: 1366px;
 }
 
 .loaded {
-  filter: blur(0.4rem);
+  filter: blur(0.6rem);
   pointer-events: none;
-  animation: loading 200s linear infinite reverse;
+  animation: loading 4s ease-in-out infinite alternate;
 
   @keyframes loading {
     from {
-      background-position: 0 1000rem;
+      filter: blur(0.8rem);
     }
   }
 }
