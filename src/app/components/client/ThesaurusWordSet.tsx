@@ -42,9 +42,11 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       We couldn't find any {antonyms ? "antonyms" : "synonyms"} for "{word}".
       Our AI is trying to be more intelligent...
     </Message>
-  ) : words?.length ? (
+  ) : done && !words?.length ? (
+    <Message>No synonym is found for "{word}".</Message>
+  ) : (
     <WordDefinitionPreviewList>
-      {words.map(({ word }) => (
+      {(words ?? []).map(({ word }) => (
         <li key={word}>
           <WordDefinitionPreview
             antonymLinkDisabled={!antonyms}
@@ -55,9 +57,5 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       ))}
       {!done && <Loading antonyms={antonyms} />}
     </WordDefinitionPreviewList>
-  ) : done ? (
-    <Message>No synonym is found for "{word}".</Message>
-  ) : (
-    <Loading antonyms={antonyms} />
   );
 };
