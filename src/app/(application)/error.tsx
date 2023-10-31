@@ -1,10 +1,10 @@
 "use client";
 
 import { useAsync } from "react-use";
+import { Button } from "../components/Button.jsx";
+import { ErrorMessage } from "../components/ErrorMessage.jsx";
 import styles from "./error.module.scss";
 import { errorReporter } from "@/main/client/error-reporter.js";
-import { ErrorMessage } from "../components/ErrorMessage.jsx";
-import { Button } from "../components/Button.jsx";
 
 interface Props {
   error: Error;

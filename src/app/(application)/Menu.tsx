@@ -12,12 +12,12 @@ import {
 } from "react-icons/fa";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
+import { ApplicationName } from "../components/ApplicationName.jsx";
+import { HorizontalSeparator } from "../components/HorizontalSeparator.jsx";
+import { Image } from "../components/Image.jsx";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.jsx";
 import configuration from "@/configuration.json";
-import { Image } from "../components/Image.jsx";
-import { ApplicationName } from "../components/ApplicationName.jsx";
-import { HorizontalSeparator } from "../components/HorizontalSeparator.jsx";
 
 const Link = defaultImport(defaultLink);
 
