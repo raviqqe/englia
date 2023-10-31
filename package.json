@@ -72,7 +72,7 @@
     "lodash-es": "^4.17.21",
     "next": "^14.0.1",
     "noop-tag": "^2.0.0",
-    "onerpc": "^0.4.17",
+    "onerpc": "^0.4.18",
     "openai": "^4.14.2",
     "react": "^18.2.0",
     "react-device-detect": "^2.2.3",
@@ -83,7 +83,7 @@
     "react-use": "^17.4.0",
     "tiny-async-pool": "^2.1.0",
     "use-window-focus": "^1.4.2",
-    "valibot": "^0.19.0"
+    "valibot": "^0.20.0"
   },
   "devDependencies": {
     "@axe-core/react": "^4.8.1",
