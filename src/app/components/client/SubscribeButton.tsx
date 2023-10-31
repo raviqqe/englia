@@ -2,7 +2,7 @@
 
 import { RiHeartAddFill } from "react-icons/ri";
 import { Button } from "../Button.jsx";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 
 interface Props {
   onClick: () => void;

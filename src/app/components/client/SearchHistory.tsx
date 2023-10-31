@@ -12,11 +12,13 @@ import { Message } from "../Message.jsx";
 import { WordGroup } from "../WordGroup.jsx";
 import { WordPillLink } from "../WordPillLink.jsx";
 import styles from "./SearchHistory.module.scss";
-import { useFake, useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 import configuration from "@/configuration.json";
 import * as time from "@/domain/time.js";
 import { groupSavedWords, type SavedWord } from "@/domain.js";
 import { searchHistoryLister } from "@/main/client/search-history-lister.js";
+import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
+import { useFake } from "@/app/hooks/fake.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, cache } from "react";
-import { useAsyncMemo } from "@/app/hooks.js";
+import { useAsyncMemo } from "@/app/hooks/async-memo.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const suggestWords = cache((word: string) =>

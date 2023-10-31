@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation.js";
 import { useEffect } from "react";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 
 export const SubscriptionGuard = (): null => {
   const { signedIn, subscribed, loading } = useSettings();
