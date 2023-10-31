@@ -7,6 +7,6 @@ interface Props {
   };
 }
 
-export const NotFound = ({ params }: Props): JSX.Element => {
-  return <WordNotFoundMessage word={decodeParameters(params).word ?? ""} />;
-};
+export const NotFound = ({ params }: Props): JSX.Element => (
+  <WordNotFoundMessage word={decodeParameters(params).word ?? ""} />
+);

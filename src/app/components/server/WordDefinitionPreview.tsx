@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import {
   WordDefinitionPreview as Preview,
@@ -5,7 +6,6 @@ import {
 } from "../WordDefinitionPreview.jsx";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
-import { notFound } from "next/navigation.js";
 
 interface Props
   extends Pick<
