@@ -23,7 +23,7 @@ const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
 
 const Description = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>{use(findDefinition(word)).description}</>
+  <>{use(findDefinition(word))?.description}</>
 );
 
 interface Props

@@ -7,13 +7,9 @@ import { type DictionaryService } from "@/infrastructure.js";
 export class SimpleWordDefinitionFinder {
   constructor(private readonly dictionaryService: DictionaryService) {}
 
-  public async find(word: string): Promise<SimpleWordDefinition> {
+  public async find(word: string): Promise<SimpleWordDefinition | null> {
     const definition = await this.dictionaryService.search(word);
 
-    if (!definition) {
-      throw new Error("Word definition not found");
-    }
-
-    return convertToSimpleDefinition(definition);
+    return definition && convertToSimpleDefinition(definition);
   }
 }

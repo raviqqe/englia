@@ -24,7 +24,7 @@ export class ClientApiClient {
 
   public async findSimpleWordDefinition(
     word: string,
-  ): Promise<SimpleWordDefinition> {
+  ): Promise<SimpleWordDefinition | null> {
     return query<typeof simpleDefinitionApi.GET>(
       "/api/definitions/simple/v2",
       word,

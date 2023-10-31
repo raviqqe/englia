@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import {
   WordDefinitionPreview as Preview,
@@ -20,13 +21,21 @@ interface Props
 export const WordDefinitionPreview = async ({
   word,
   ...props
-}: Props): Promise<JSX.Element> => (
-  <Preview
-    {...props}
-    description={(await simpleWordDefinitionFinder.find(word)).description}
-    partsOfSpeech={
-      <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
-    }
-    word={word}
-  />
-);
+}: Props): Promise<JSX.Element> => {
+  const definition = await simpleWordDefinitionFinder.find(word);
+
+  if (!definition) {
+    notFound();
+  }
+
+  return (
+    <Preview
+      {...props}
+      description={definition.description}
+      partsOfSpeech={
+        <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
+      }
+      word={word}
+    />
+  );
+};
