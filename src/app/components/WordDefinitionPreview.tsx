@@ -11,6 +11,7 @@ import {
 const classes = classNames.bind(styles);
 
 export interface Props {
+  className?: string;
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
@@ -22,6 +23,7 @@ export interface Props {
 }
 
 export const WordDefinitionPreview = ({
+  className,
   word,
   partsOfSpeech,
   description,
@@ -31,7 +33,7 @@ export const WordDefinitionPreview = ({
   antonymLinkDisabled,
   title,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={classes("container", className)}>
     {title}
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>

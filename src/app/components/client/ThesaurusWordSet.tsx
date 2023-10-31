@@ -1,13 +1,22 @@
 "use client";
 
 import { useMemo } from "react";
-import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
+import systemStyles from "@/app/system.module.scss";
+
+const Loading = ({ antonyms }: { antonyms?: boolean }) => (
+  <WordDefinitionPreview
+    className={systemStyles.loaded}
+    antonymLinkDisabled={!antonyms}
+    synonymLinkDisabled={antonyms}
+    word={word}
+  />
+);
 
 interface Props {
   word: string;
