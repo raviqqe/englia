@@ -26,15 +26,13 @@ export const WordListLink = memo(
     return (
       <Link className={classNames(styles.container, className)} href={href}>
         <h2 className={styles.title}>{list.name}</h2>
-        <div className={styles.words}>
-          {!words ? (
-            <LoadingText />
-          ) : words.length ? (
-            words.join(", ")
-          ) : (
-            "No word is in this list."
-          )}
-        </div>
+        {!words ? (
+          <LoadingText />
+        ) : (
+          <div className={styles.words}>
+            {words.length ? words.join(", ") : "No word is in this list."}
+          </div>
+        )}
       </Link>
     );
   },
