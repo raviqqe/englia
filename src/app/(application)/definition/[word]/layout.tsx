@@ -1,16 +1,14 @@
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
+import { Footer } from "@/app/components/Footer.jsx";
+import { Title } from "@/app/components/Title.jsx";
+import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
+import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
 import { ReferenceList } from "@/app/components/server/ReferenceList.jsx";
 import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
-import {
-  Footer,
-  Title,
-  WiktionaryNotice,
-  WordNotFoundMessage,
-} from "@/app/components.js";
 import { decodeParameters } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 

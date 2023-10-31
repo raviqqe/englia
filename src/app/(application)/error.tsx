@@ -1,7 +1,8 @@
 "use client";
 
 import { useAsync } from "react-use";
-import { Button, ErrorMessage } from "../components.js";
+import { Button } from "../components/Button.jsx";
+import { ErrorMessage } from "../components/ErrorMessage.jsx";
 import styles from "./error.module.scss";
 import { errorReporter } from "@/main/client/error-reporter.js";
 

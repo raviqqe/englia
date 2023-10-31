@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import { useAsync, useMedia } from "react-use";
-import { useSettings } from "@/app/hooks.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 import { isBrowser } from "@/app/utility.js";
 import configuration from "@/configuration.json";
 import { errorReporter } from "@/main/client/error-reporter.js";

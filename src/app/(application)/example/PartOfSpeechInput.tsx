@@ -2,7 +2,7 @@
 
 import { Suspense, cache, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
-import { Select } from "@/app/components.js";
+import { Select } from "@/app/components/Select.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache(

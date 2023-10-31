@@ -8,7 +8,7 @@ import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
 import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
 import { ServiceWorker } from "./ServiceWorker.jsx";
-import { MicrosoftClarity } from "./components.js";
+import { MicrosoftClarity } from "./components/MicrosoftClarity.jsx";
 import configuration from "@/configuration.json";
 import "./global.scss";
 

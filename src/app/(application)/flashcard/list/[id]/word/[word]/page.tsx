@@ -1,5 +1,5 @@
 import { NextButton } from "./NextButton.jsx";
-import { Flashcard } from "@/app/components.js";
+import { Flashcard } from "@/app/components/Flashcard.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 

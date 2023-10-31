@@ -3,15 +3,13 @@
 import styles from "./AccountSettingItem.module.scss";
 import { SettingItem } from "./SettingItem.jsx";
 import { SignOutButton } from "./SignOutButton.jsx";
-import {
-  AppleSignInButton,
-  BooleanStatus,
-  GoogleSignInButton,
-  LoadingPlaceholder,
-  MicrosoftSignInButton,
-  SignInDescription,
-} from "@/app/components.js";
-import { useSettings } from "@/app/hooks.js";
+import { AppleSignInButton } from "@/app/components/AppleSignInButton.jsx";
+import { BooleanStatus } from "@/app/components/BooleanStatus.jsx";
+import { GoogleSignInButton } from "@/app/components/GoogleSignInButton.jsx";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.jsx";
+import { MicrosoftSignInButton } from "@/app/components/MicrosoftSignInButton.jsx";
+import { SignInDescription } from "@/app/components/SignInDescription.jsx";
+import { useSettings } from "@/app/hooks/settings.jsx";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { signedIn, loading } = useSettings();

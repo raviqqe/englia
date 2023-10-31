@@ -2,8 +2,8 @@
 
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.scss";
-import { LoadingPlaceholder } from "@/app/components.js";
-import { useLocale } from "@/app/hooks.js";
+import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.jsx";
+import { useLocale } from "@/app/hooks/locale.js";
 import configuration from "@/configuration.json";
 import { type Price } from "@/infrastructure/purchase-controller.js";
 import { purchaseController } from "@/main/client/purchase-controller.js";

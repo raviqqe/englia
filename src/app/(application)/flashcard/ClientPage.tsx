@@ -4,16 +4,15 @@ import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
+import { Loading } from "@/app/components/Loading.jsx";
+import { NoWordListMessage } from "@/app/components/NoWordListMessage.jsx";
+import { Section } from "@/app/components/Section.jsx";
+import { SignInRequiredMessage } from "@/app/components/SignInRequiredMessage.jsx";
+import { Title } from "@/app/components/Title.jsx";
+import { WordListList } from "@/app/components/WordListList.jsx";
 import { WordListLink } from "@/app/components/client/WordListLink.jsx";
-import {
-  Loading,
-  NoWordListMessage,
-  Section,
-  SignInRequiredMessage,
-  Title,
-  WordListList,
-} from "@/app/components.js";
-import { useFlatAsyncIterable, useSettings } from "@/app/hooks.js";
+import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
+import { useSettings } from "@/app/hooks/settings.jsx";
 import { flashcardWordListLister } from "@/main/client/flashcard-word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
