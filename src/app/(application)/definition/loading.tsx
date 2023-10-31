@@ -1,8 +1,8 @@
 import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
 import styles from "./loading.module.scss";
 import { Loading } from "@/app/components/Loading.jsx";
-import { LoadingFilter } from "@/app/components/LoadingFilter.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
+import systemStyles from "@/app/system.module.scss";
 import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
 
 const word = "loader";
@@ -13,11 +13,12 @@ export default async (): Promise<JSX.Element> => {
   return (
     <div className={styles.container}>
       {definition ? (
-        <LoadingFilter>
-          <WordDefinitionContainer word={word}>
-            <WordDefinition actionable={false} definition={definition} />
-          </WordDefinitionContainer>
-        </LoadingFilter>
+        <WordDefinitionContainer
+          className={systemStyles.loadingFilter}
+          word={word}
+        >
+          <WordDefinition actionable={false} definition={definition} />
+        </WordDefinitionContainer>
       ) : (
         <Loading />
       )}
