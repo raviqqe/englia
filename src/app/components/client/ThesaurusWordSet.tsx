@@ -1,13 +1,22 @@
 "use client";
 
 import { useMemo } from "react";
-import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
+import systemStyles from "@/app/system.module.scss";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
+
+const Loading = ({ antonyms }: { antonyms?: boolean }) => (
+  <WordDefinitionPreview
+    antonymLinkDisabled={!antonyms}
+    className={systemStyles.loaded}
+    synonymLinkDisabled={antonyms}
+    word="thesaurus"
+  />
+);
 
 interface Props {
   word: string;
@@ -33,9 +42,11 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       We couldn't find any {antonyms ? "antonyms" : "synonyms"} for "{word}".
       Our AI is trying to be more intelligent...
     </Message>
-  ) : words?.length ? (
+  ) : done && !words?.length ? (
+    <Message>No synonym is found for "{word}".</Message>
+  ) : (
     <WordDefinitionPreviewList>
-      {words.map(({ word }) => (
+      {(words ?? []).map(({ word }) => (
         <li key={word}>
           <WordDefinitionPreview
             antonymLinkDisabled={!antonyms}
@@ -44,11 +55,7 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
           />
         </li>
       ))}
-      {!done && <Loading />}
+      {!done && <Loading antonyms={antonyms} />}
     </WordDefinitionPreviewList>
-  ) : done ? (
-    <Message>No synonym is found for "{word}".</Message>
-  ) : (
-    <Loading />
   );
 };
