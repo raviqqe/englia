@@ -1,11 +1,9 @@
 import { capitalize } from "lodash-es";
-import { notFound } from "next/navigation.js";
 import { type ReactNode } from "react";
 import { SideBar } from "./SideBar.jsx";
 import styles from "./WordPage.module.scss";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
-import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;
