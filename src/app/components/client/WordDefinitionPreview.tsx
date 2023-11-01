@@ -8,6 +8,7 @@ import {
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word),
@@ -23,7 +24,9 @@ const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
 
 const Description = ({ word }: { word: string }): JSX.Element => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>{use(findDefinition(word))?.description}</>
+  <WordDefinitionPreviewDescription>
+    {use(findDefinition(word))?.description}
+  </WordDefinitionPreviewDescription>
 );
 
 type Props = Pick<
@@ -38,7 +41,7 @@ export const WordDefinitionPreview = ({
   <Preview
     {...props}
     description={
-      <Suspense fallback={null}>
+      <Suspense fallback={<LoadingText />}>
         <Description word={word} />
       </Suspense>
     }
