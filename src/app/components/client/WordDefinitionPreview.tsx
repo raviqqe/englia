@@ -23,7 +23,6 @@ const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
 );
 
 const Description = ({ word }: { word: string }): JSX.Element => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
   <WordDefinitionPreviewDescription>
     {use(findDefinition(word))?.description}
   </WordDefinitionPreviewDescription>
