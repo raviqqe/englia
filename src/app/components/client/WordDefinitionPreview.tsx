@@ -7,6 +7,7 @@ import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
@@ -22,19 +23,12 @@ const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
 );
 
 const Description = ({ word }: { word: string }): JSX.Element => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>{use(findDefinition(word))?.description}</>
+  <WordDefinitionPreviewDescription>
+    {use(findDefinition(word))?.description}
+  </WordDefinitionPreviewDescription>
 );
 
-interface Props
-  extends Pick<
-    PreviewProps,
-    | "className"
-    | "word"
-    | "prefetch"
-    | "synonymLinkDisabled"
-    | "antonymLinkDisabled"
-  > {}
+type Props = Pick<PreviewProps, "className" | "word">;
 
 export const WordDefinitionPreview = ({
   word,
@@ -43,7 +37,7 @@ export const WordDefinitionPreview = ({
   <Preview
     {...props}
     description={
-      <Suspense fallback={null}>
+      <Suspense fallback={<LoadingText />}>
         <Description word={word} />
       </Suspense>
     }

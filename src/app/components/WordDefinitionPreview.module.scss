@@ -24,18 +24,6 @@
   gap: 0.8rem;
 }
 
-.description {
-  color: var(--secondary-text-color);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  &.full {
-    white-space: initial;
-    overflow: initial;
-  }
-}
-
 .links {
   font-size: var(--small-font-size);
 }
