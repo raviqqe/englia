@@ -15,7 +15,6 @@ export interface Props {
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
-  prefetch?: boolean;
   synonymLinkDisabled?: boolean;
   antonymLinkDisabled?: boolean;
   title?: ReactNode;
@@ -26,7 +25,6 @@ export const WordDefinitionPreview = ({
   word,
   partsOfSpeech,
   description,
-  prefetch,
   synonymLinkDisabled,
   antonymLinkDisabled,
   title,
@@ -39,23 +37,15 @@ export const WordDefinitionPreview = ({
       {description}
     </div>
     <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>
-        Definition
-      </Link>
+      <Link href={buildDefinitionUrl(word)}>Definition</Link>
       {!synonymLinkDisabled && (
         <>
-          ・
-          <Link href={buildSynonymUrl(word)} prefetch={prefetch}>
-            Synonyms
-          </Link>
+          ・<Link href={buildSynonymUrl(word)}>Synonyms</Link>
         </>
       )}
       {!antonymLinkDisabled && (
         <>
-          ・
-          <Link href={buildAntonymUrl(word)} prefetch={prefetch}>
-            Antonyms
-          </Link>
+          ・<Link href={buildAntonymUrl(word)}>Antonyms</Link>
         </>
       )}
     </div>
