@@ -26,15 +26,10 @@ const Description = ({ word }: { word: string }): JSX.Element => (
   <>{use(findDefinition(word))?.description}</>
 );
 
-interface Props
-  extends Pick<
-    PreviewProps,
-    | "className"
-    | "word"
-    | "prefetch"
-    | "synonymLinkDisabled"
-    | "antonymLinkDisabled"
-  > {}
+type Props = Pick<
+  PreviewProps,
+  "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
+>;
 
 export const WordDefinitionPreview = ({
   word,

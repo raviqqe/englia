@@ -5,17 +5,12 @@ import {
 } from "../WordDefinitionPreview.jsx";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 
-interface Props
-  extends Pick<
-    PreviewProps,
-    | "word"
-    | "title"
-    | "descriptionFull"
-    | "prefetch"
-    | "synonymLinkDisabled"
-    | "antonymLinkDisabled"
-  > {}
+type Props = Pick<
+  PreviewProps,
+  "word" | "title" | "synonymLinkDisabled" | "antonymLinkDisabled"
+>;
 
 export const WordDefinitionPreview = async ({
   word,
@@ -27,7 +22,11 @@ export const WordDefinitionPreview = async ({
   return definition ? (
     <Preview
       {...props}
-      description={definition.description}
+      description={
+        <WordDefinitionPreviewDescription>
+          {definition.description}
+        </WordDefinitionPreviewDescription>
+      }
       partsOfSpeech={
         <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
       }

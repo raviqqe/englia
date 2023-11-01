@@ -9,7 +9,6 @@ interface Props {
 export const SideBar = ({ word }: Props): JSX.Element => (
   <aside className={styles.container}>
     <WordDefinitionPreview
-      descriptionFull
       title={<p className={styles.previewTitle}>Learn more...</p>}
       word={word}
     />

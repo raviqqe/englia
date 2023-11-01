@@ -3,13 +3,13 @@ import { type ReactNode } from "react";
 import styles from "./WordDefinitionPreviewDescription.module.scss";
 
 interface Props {
-  description: ReactNode;
+  children: ReactNode;
   full?: boolean;
 }
 
 export const WordDefinitionPreviewDescription = ({
-  description,
+  children,
   full,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, { full })}>{description}</div>
+  <div className={classNames(styles.container, { full })}>{children}</div>
 );
