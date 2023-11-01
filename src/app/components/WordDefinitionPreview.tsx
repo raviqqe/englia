@@ -15,7 +15,6 @@ export interface Props {
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
-  descriptionFull?: boolean;
   prefetch?: boolean;
   synonymLinkDisabled?: boolean;
   antonymLinkDisabled?: boolean;
