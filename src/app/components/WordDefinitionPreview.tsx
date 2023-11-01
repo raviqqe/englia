@@ -37,7 +37,7 @@ export const WordDefinitionPreview = ({
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
-      <div className={styles.description}>{description}</div>
+      {description}
     </div>
     <div className={styles.links}>
       <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>
