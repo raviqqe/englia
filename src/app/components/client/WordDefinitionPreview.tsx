@@ -28,10 +28,7 @@ const Description = ({ word }: { word: string }): JSX.Element => (
   </WordDefinitionPreviewDescription>
 );
 
-type Props = Pick<
-  PreviewProps,
-  "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
->;
+type Props = Pick<PreviewProps, "className" | "word">;
 
 export const WordDefinitionPreview = ({
   word,
