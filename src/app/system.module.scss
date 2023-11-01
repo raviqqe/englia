@@ -246,7 +246,7 @@ $laptop-width: 1366px;
   }
 }
 
-.loaded {
+.loading {
   pointer-events: none;
   filter: blur(0.6rem);
   animation: loading 4s ease-in-out infinite alternate;

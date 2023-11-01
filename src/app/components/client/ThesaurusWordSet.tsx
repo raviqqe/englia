@@ -44,7 +44,7 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       ))}
       {!done && (
         <WordDefinitionPreview
-          className={systemStyles.loaded}
+          className={systemStyles.loading}
           word="thesaurus"
         />
       )}
