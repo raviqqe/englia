@@ -7,12 +7,16 @@ import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 
-type Props = Pick<
-  PreviewProps,
-  "word" | "title" | "synonymLinkDisabled" | "antonymLinkDisabled"
->;
+interface Props
+  extends Pick<
+    PreviewProps,
+    "word" | "title" | "synonymLinkDisabled" | "antonymLinkDisabled"
+  > {
+  descriptionFull?: boolean;
+}
 
 export const WordDefinitionPreview = async ({
+  descriptionFull,
   word,
   ...props
 }: Props): Promise<JSX.Element | null> => {
@@ -23,7 +27,7 @@ export const WordDefinitionPreview = async ({
     <Preview
       {...props}
       description={
-        <WordDefinitionPreviewDescription>
+        <WordDefinitionPreviewDescription full={descriptionFull}>
           {definition.description}
         </WordDefinitionPreviewDescription>
       }
