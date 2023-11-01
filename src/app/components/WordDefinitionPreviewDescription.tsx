@@ -1,8 +1,6 @@
-import classNames from "classnames/bind.js";
+import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./WordDefinitionPreview.module.scss";
-
-const classes = classNames.bind(styles);
+import styles from "./WordDefinitionPreviewDescription.module.scss";
 
 interface Props {
   description: ReactNode;
@@ -13,5 +11,5 @@ export const WordDefinitionPreviewDescription = ({
   description,
   full,
 }: Props): JSX.Element => (
-  <div className={classes("description", { full })}>{description}</div>
+  <div className={classNames(styles.container, { full })}>{description}</div>
 );
