@@ -3,9 +3,9 @@ import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
-import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 
 interface Props
   extends Pick<
