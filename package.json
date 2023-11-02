@@ -110,7 +110,7 @@
     "encoding": "^0.1.13",
     "eslint": "^8.52.0",
     "eslint-config-next": "^14.0.1",
-    "eslint-plugin-jsx-a11y": "^6.7.1",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
     "firebase-tools": "^12.8.0",
     "glob": "^10.3.10",
     "jsdom": "^22.1.0",
