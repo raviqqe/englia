@@ -72,12 +72,11 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
         ).map(([name, words]) =>
           name && words?.length ? (
             <WordGroup key={name} title={name}>
-              {words.map(({ word }) =>
-                renderWord ? (
-                  renderWord(word)
-                ) : (
-                  <WordPillLink key={word} word={word} />
-                ),
+              {words.map(
+                ({ word }) =>
+                  renderWord?.(word) ?? (
+                    <WordPillLink key={word} prefetch={false} word={word} />
+                  ),
               )}
             </WordGroup>
           ) : null,
