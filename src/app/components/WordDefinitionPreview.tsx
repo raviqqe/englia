@@ -11,53 +11,41 @@ import {
 const classes = classNames.bind(styles);
 
 export interface Props {
+  className?: string;
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
-  descriptionFull?: boolean;
-  prefetch?: boolean;
   synonymLinkDisabled?: boolean;
   antonymLinkDisabled?: boolean;
   title?: ReactNode;
 }
 
 export const WordDefinitionPreview = ({
+  className,
   word,
   partsOfSpeech,
   description,
-  descriptionFull,
-  prefetch,
   synonymLinkDisabled,
   antonymLinkDisabled,
   title,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={classes("container", className)}>
     {title}
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
-      <div className={classes("description", { full: descriptionFull })}>
-        {description}
-      </div>
+      {description}
     </div>
     <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)} prefetch={prefetch}>
-        Definition
-      </Link>
+      <Link href={buildDefinitionUrl(word)}>Definition</Link>
       {!synonymLinkDisabled && (
         <>
-          ・
-          <Link href={buildSynonymUrl(word)} prefetch={prefetch}>
-            Synonyms
-          </Link>
+          ・<Link href={buildSynonymUrl(word)}>Synonyms</Link>
         </>
       )}
       {!antonymLinkDisabled && (
         <>
-          ・
-          <Link href={buildAntonymUrl(word)} prefetch={prefetch}>
-            Antonyms
-          </Link>
+          ・<Link href={buildAntonymUrl(word)}>Antonyms</Link>
         </>
       )}
     </div>

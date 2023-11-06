@@ -12,16 +12,15 @@ const Link = defaultImport(defaultLink);
 
 interface Props {
   word: string;
-  prefetch?: boolean;
 }
 
 export const WordPillLink = memo(
-  ({ word, prefetch }: Props): JSX.Element => (
+  ({ word }: Props): JSX.Element => (
     <li>
       <Link
         className={styles.container}
         href={buildDefinitionUrl(word)}
-        prefetch={prefetch}
+        prefetch={false}
         title={buildDefinitionLinkTitle(word)}
       >
         {word}

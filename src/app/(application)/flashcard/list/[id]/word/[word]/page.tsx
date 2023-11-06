@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation.js";
 import { NextButton } from "./NextButton.jsx";
 import { Flashcard } from "@/app/components/Flashcard.jsx";
 import { decodeParameters } from "@/app/utility.js";
@@ -11,11 +12,16 @@ interface Props {
 
 export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
+  const definition = await simpleWordDefinitionFinder.find(word);
+
+  if (!definition) {
+    notFound();
+  }
 
   return (
     <>
       <NextButton />
-      <Flashcard {...await simpleWordDefinitionFinder.find(word)} word={word} />
+      <Flashcard {...definition} word={word} />
     </>
   );
 };

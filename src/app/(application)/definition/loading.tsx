@@ -11,7 +11,7 @@ export default async (): Promise<JSX.Element> => {
   const definition = await wordDefinitionFinder.find(word);
 
   return definition ? (
-    <WordDefinitionContainer className={systemStyles.loaded} word={word}>
+    <WordDefinitionContainer className={systemStyles.loading} word={word}>
       <WordDefinition actionable definition={definition} />
     </WordDefinitionContainer>
   ) : (

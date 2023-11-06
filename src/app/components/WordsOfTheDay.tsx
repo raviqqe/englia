@@ -5,13 +5,7 @@ import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 
 const limit = 10;
 
-interface Props {
-  prefetch?: boolean;
-}
-
-export const WordsOfTheDay = async ({
-  prefetch,
-}: Props): Promise<JSX.Element> => (
+export const WordsOfTheDay = async (): Promise<JSX.Element> => (
   <Section title="Words of the day">
     <WordDefinitionPreviewList>
       {(await wordsOfTheDayLister.list())
@@ -21,7 +15,6 @@ export const WordsOfTheDay = async ({
           <li key={word}>
             <WordDefinitionPreview
               antonymLinkDisabled
-              prefetch={prefetch}
               synonymLinkDisabled
               word={word}
             />

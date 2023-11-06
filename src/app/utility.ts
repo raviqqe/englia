@@ -91,7 +91,7 @@ export const isBrowser = typeof window === "object";
 export const isIdleCallbackAvailable = (): boolean =>
   isBrowser && "requestIdleCallback" in window && !isSafari;
 
-export const getQueryRouteHeaders = (
+const getQueryRouteHeaders = (
   cacheAge: number,
   revalidationAge: number,
 ): Record<string, string> => ({
