@@ -3,17 +3,12 @@ import { beforeEach, expect, it } from "vitest";
 import { CanonicalFormFinder } from "./canonical-form-finder.js";
 import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
-import {
-  thesaurusService,
-  dictionaryService,
-  wordEventRepository,
-} from "@/infrastructure/test.js";
+import { thesaurusService, dictionaryService } from "@/infrastructure/test.js";
 
 const lister = new ThesaurusWordLister(
   thesaurusService,
   new WordExistenceChecker(dictionaryService),
   new CanonicalFormFinder(dictionaryService),
-  wordEventRepository,
 );
 
 beforeEach(() => {
@@ -41,10 +36,4 @@ it("does not list any nonexistent word", async () => {
   dictionaryService.search.mockResolvedValue(null);
 
   expect(await toArray(lister.list("bar"))).toEqual([]);
-});
-
-it("tracks an event", async () => {
-  await toArray(lister.list("bar"));
-
-  expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
 });
