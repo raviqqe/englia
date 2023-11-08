@@ -6,8 +6,8 @@ export const WebAppBadge = (): JSX.Element => (
     href="/"
     icons={
       <>
-        <FaChrome color="#259645" />
-        <FaFirefox color="#ff9500" />
+        <FaChrome />
+        <FaFirefox />
       </>
     }
   >
