@@ -88,7 +88,7 @@
   "devDependencies": {
     "@axe-core/react": "^4.8.1",
     "@builder.io/partytown": "^0.8.1",
-    "@next/bundle-analyzer": "^14.0.1",
+    "@next/bundle-analyzer": "^14.0.2",
     "@playwright/test": "^1.39.0",
     "@prettier/plugin-xml": "^3.2.2",
     "@raviqqe/eslint-config": "^1.2.20",
