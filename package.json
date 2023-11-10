@@ -93,7 +93,7 @@
     "@prettier/plugin-xml": "^3.2.2",
     "@raviqqe/eslint-config": "^1.2.20",
     "@raviqqe/react-tsconfig": "^1.0.18",
-    "@sentry/cli": "^2.21.2",
+    "@sentry/cli": "^2.21.3",
     "@testing-library/react": "^14.0.0",
     "@types/lodash-es": "^4.17.11",
     "@types/mdx": "^2.0.10",
