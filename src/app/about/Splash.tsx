@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { range } from "@raviqqe/loscore";
+import { map, range } from "@raviqqe/loscore";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client/SearchBar.jsx";
 import { ColorText } from "./ColorText.jsx";
@@ -33,9 +33,11 @@ export const Splash = ({ children }: Props): JSX.Element => (
       <ApplicationBadgeSet className={styles.applicationBadges} />
     </div>
     <div className={styles.demo}>
-      {range(pageCount).map((index) => (
-        <div className={styles.paper} key={index} />
-      ))}
+      {[
+        ...map(range(pageCount), (index) => (
+          <div className={styles.paper} key={index} />
+        )),
+      ]}
       <SearchBar
         basePath="/about"
         className={styles.searchBar}
