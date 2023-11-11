@@ -1,4 +1,4 @@
-import { uniq } from "@raviqqe/loscore";
+import { unique } from "@raviqqe/loscore";
 import { stringifyAttributes, type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
@@ -27,7 +27,7 @@ export const getCanonicalForm = (definition: WordDefinition): string => {
 };
 
 export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
-  uniq(
+  unique(
     filterCommonDefinitions(definition).etymologies.flatMap(
       ({ partsOfSpeech }) =>
         partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech),
