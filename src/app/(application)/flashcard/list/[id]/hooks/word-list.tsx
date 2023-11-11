@@ -59,12 +59,12 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
   }, [href, router]);
 
   const next = useCallback(() => {
-    setWords(word ? restWords : shuffle(allWords));
+    setWords(word ? restWords : shuffle(allWords ?? []));
     router.push(href);
   }, [router, allWords, word, restWords, setWords, href]);
 
   const start = useCallback(() => {
-    const [word, ...restWords] = shuffle(allWords);
+    const [word, ...restWords] = shuffle(allWords ?? []);
 
     if (!word) {
       return;
