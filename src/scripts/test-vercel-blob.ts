@@ -1,4 +1,4 @@
-import { range } from "@raviqqe/loscore";
+import { map, range } from "@raviqqe/loscore";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
@@ -13,9 +13,9 @@ const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
 
 const cache = new VercelBlobCache(new VercelBlob("test"));
 
-const data = range(32, 127)
-  .map((character) => String.fromCharCode(character))
-  .join("");
+const data = [
+  ...map(range(32, 127), (character) => String.fromCharCode(character)),
+].join("");
 const key = new URLSearchParams({
   bar: data,
   baz: data,
