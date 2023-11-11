@@ -1,5 +1,5 @@
-import { distance } from "fastest-levenshtein";
 import { sortBy } from "@raviqqe/loscore";
+import { distance } from "fastest-levenshtein";
 import { normalizeText } from "@/domain.js";
 import { type WordSuggestionService, type Cache } from "@/infrastructure.js";
 

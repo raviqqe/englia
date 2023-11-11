@@ -1,3 +1,5 @@
+import * as loscore from "@raviqqe/loscore";
+import { compact, range } from "@raviqqe/loscore";
 import {
   map,
   many,
@@ -15,12 +17,10 @@ import {
   lazy,
   any,
 } from "@raviqqe/parsdown";
-import * as loscore from "@raviqqe/loscore";
 import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact, range } from "@raviqqe/loscore";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,
