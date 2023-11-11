@@ -1,5 +1,5 @@
 import { isLowerCase } from "@raviqqe/hidash/string";
-import { range } from "lodash-es";
+import { range } from "@raviqqe/loscore";
 import { type TextHttpClient } from "./http/text-http-client.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
 

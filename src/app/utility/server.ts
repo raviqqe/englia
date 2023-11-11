@@ -1,4 +1,4 @@
-import { size } from "lodash-es";
+import { size } from "@raviqqe/loscore";
 import { redirect } from "next/navigation.js";
 import { canonicalFormFinder } from "@/main/edge/canonical-form-finder.js";
 

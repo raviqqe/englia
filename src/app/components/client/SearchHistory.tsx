@@ -1,7 +1,7 @@
 "use client";
 
+import { map, zip } from "@raviqqe/loscore";
 import { defaultImport } from "default-import";
-import { zip } from "lodash-es";
 import { type ReactNode, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.jsx";
@@ -63,22 +63,28 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   ) : words.length ? (
     <div className={styles.container}>
       <div className={styles.wordGroups}>
-        {zip(
-          [...times.map((time) => time.name), restTimeName],
-          groupSavedWords(
-            words,
-            times.map((time) => time.time),
+        {[
+          ...map(
+            zip(
+              [...times.map((time) => time.name), restTimeName],
+              groupSavedWords(
+                words,
+                times.map((time) => time.time),
+              ),
+            ),
+            ([name, words]) =>
+              name && words?.length ? (
+                <WordGroup key={name} title={name}>
+                  {words.map(
+                    ({ word }) =>
+                      renderWord?.(word) ?? (
+                        <WordPillLink key={word} word={word} />
+                      ),
+                  )}
+                </WordGroup>
+              ) : null,
           ),
-        ).map(([name, words]) =>
-          name && words?.length ? (
-            <WordGroup key={name} title={name}>
-              {words.map(
-                ({ word }) =>
-                  renderWord?.(word) ?? <WordPillLink key={word} word={word} />,
-              )}
-            </WordGroup>
-          ) : null,
-        )}
+        ]}
         {!done && <Loading ref={ref} />}
       </div>
       {!settings.loading.signedIn && !settings.signedIn && (

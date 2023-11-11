@@ -1,4 +1,4 @@
-import { uniq } from "lodash-es";
+import { unique } from "@raviqqe/loscore";
 import { stringifyAttributes, type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
@@ -26,19 +26,20 @@ export const getCanonicalForm = (definition: WordDefinition): string => {
   return word;
 };
 
-export const getPartsOfSpeech = (definition: WordDefinition): string[] =>
-  uniq(
+export const getPartsOfSpeech = (definition: WordDefinition): string[] => [
+  ...unique(
     filterCommonDefinitions(definition).etymologies.flatMap(
       ({ partsOfSpeech }) =>
         partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech),
     ),
-  );
+  ),
+];
 
 export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string,
-): string[] =>
-  uniq(
+): string[] => [
+  ...unique(
     filterCommonDefinitions(definition)
       .etymologies.flatMap(({ partsOfSpeech }) =>
         partsOfSpeech
@@ -51,7 +52,8 @@ export const getDescriptions = (
           ),
       )
       .map(formatDescription),
-  );
+  ),
+];
 
 const getPartOfSpeechDescriptions = ({
   attributes,

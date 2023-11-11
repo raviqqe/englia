@@ -22,6 +22,7 @@
     "jsons",
     "kysely",
     "localforage",
+    "loscore",
     "luxon",
     "maxage",
     "microsoftonline",

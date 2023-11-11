@@ -1,7 +1,7 @@
+import { isString } from "@raviqqe/loscore";
 import * as cssSelect from "css-select";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { isString } from "lodash-es";
 
 export const parseFrequencyList = (xml: string): string[] => {
   const node = parseDocument(xml).firstChild?.next?.next;

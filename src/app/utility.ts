@@ -1,4 +1,4 @@
-import { mapValues } from "lodash-es";
+import { mapValues } from "@raviqqe/loscore";
 import {
   isAndroid,
   isChrome,
