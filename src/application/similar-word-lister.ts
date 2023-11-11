@@ -26,7 +26,7 @@ export class SimilarWordLister {
         .filter((other) => word.toLowerCase() !== other.toLowerCase())
         .map((other) => ({ distance: distance(word, other), word: other }))
         .filter(({ distance }) => distance < maxDistance),
-      "distance",
+      ({ distance }) => distance,
     )
       .slice(0, this.limit)
       .map(({ word }) => word);
