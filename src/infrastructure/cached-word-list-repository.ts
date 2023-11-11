@@ -109,7 +109,10 @@ export class CachedWordListRepository
   }
 
   private async *listRaw(): AsyncIterable<WordList[]> {
-    const lists = sortBy(Object.values(this.lists), "time").reverse();
+    const lists = sortBy(
+      Object.values(this.lists),
+      ({ time }) => time,
+    ).reverse();
 
     yield lists;
 
