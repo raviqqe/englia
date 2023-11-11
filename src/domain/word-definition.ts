@@ -38,7 +38,7 @@ export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string,
 ): string[] =>
-  uniq(
+  unique(
     filterCommonDefinitions(definition)
       .etymologies.flatMap(({ partsOfSpeech }) =>
         partsOfSpeech
