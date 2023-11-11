@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { range } from "lodash-es";
+import { range } from "@raviqqe/loscore";
 import { type ReactNode } from "react";
 import { SearchBar } from "../components/client/SearchBar.jsx";
 import { ColorText } from "./ColorText.jsx";

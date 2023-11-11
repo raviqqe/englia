@@ -1,4 +1,4 @@
-import { range } from "lodash-es";
+import { range } from "@raviqqe/loscore";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 

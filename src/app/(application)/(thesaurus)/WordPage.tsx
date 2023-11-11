@@ -1,4 +1,4 @@
-import { capitalize } from "lodash-es";
+import { capitalize } from "@raviqqe/loscore";
 import { type ReactNode } from "react";
 import { NotFound } from "./NotFound.jsx";
 import { SideBar } from "./SideBar.jsx";

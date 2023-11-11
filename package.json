@@ -47,6 +47,7 @@
     "@googleapis/androidpublisher": "^10.0.0",
     "@next/mdx": "^14.0.1",
     "@raviqqe/hidash": "^1.8.4",
+    "@raviqqe/loscore": "^0.1.2",
     "@raviqqe/parsdown": "^1.3.8",
     "@raviqqe/prompt-engine": "^0.2.0",
     "@raviqqe/react-hooks": "^0.1.0",

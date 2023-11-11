@@ -1,6 +1,6 @@
 "use client";
 
-import { shuffle } from "lodash-es";
+import { shuffle } from "@raviqqe/loscore";
 import { useRouter } from "next/navigation.js";
 import {
   createContext,

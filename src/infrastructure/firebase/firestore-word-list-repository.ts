@@ -20,7 +20,7 @@ import {
   getCount,
   where,
 } from "firebase/firestore/lite";
-import { compact, last } from "lodash-es";
+import { compact, last } from "@raviqqe/loscore";
 import { type WordListRepository } from "../word-list-repository.js";
 import {
   type WordList,
