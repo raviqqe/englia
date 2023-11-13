@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@googleapis/androidpublisher": "^10.0.0",
-    "@next/mdx": "^14.0.1",
+    "@next/mdx": "^14.0.2",
     "@raviqqe/hidash": "^1.8.4",
     "@raviqqe/loscore": "^0.1.3",
     "@raviqqe/parsdown": "^1.3.8",
