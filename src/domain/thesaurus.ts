@@ -1,12 +1,12 @@
 import { parseLines, stringifyLines } from "@raviqqe/hidash/json";
-import { map } from "@raviqqe/loscore/async";
+import { isLowerCase, isUpperCase } from "@raviqqe/loscore";
 import {
+  map,
   toByteStream,
   toIterable,
   toStream,
   toStringStream,
 } from "@raviqqe/loscore/async";
-import { isLowerCase, isUpperCase } from "@raviqqe/loscore";
 import { number, object, parse, string } from "valibot";
 import { normalizeText } from "./text.js";
 

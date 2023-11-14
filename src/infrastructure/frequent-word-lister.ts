@@ -1,5 +1,4 @@
-import { isLowerCase } from "@raviqqe/loscore";
-import { range } from "@raviqqe/loscore";
+import { isLowerCase, range } from "@raviqqe/loscore";
 import { type TextHttpClient } from "./http/text-http-client.js";
 import { parseFrequencyList } from "./wiktionary/parse/frequency-list.js";
 
