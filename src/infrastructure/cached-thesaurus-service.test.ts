@@ -1,5 +1,4 @@
-import { toArray } from "@raviqqe/hidash/promise";
-import { toStream } from "@raviqqe/hidash/stream";
+import { toArray, toStream } from "@raviqqe/loscore/async";
 import { it, expect } from "vitest";
 import { CachedThesaurusService } from "./cached-thesaurus-service.js";
 import { thesaurusService, streamCache } from "./test.js";

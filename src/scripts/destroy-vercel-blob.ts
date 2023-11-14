@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash/promise.js";
+import { sleep } from "@raviqqe/loscore/async";
 import { type ListBlobResult, del, list } from "@vercel/blob";
 
 const limit = 100;

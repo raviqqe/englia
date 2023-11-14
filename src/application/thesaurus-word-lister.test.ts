@@ -1,4 +1,4 @@
-import { toArray } from "@raviqqe/hidash/promise";
+import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
 import { CanonicalFormFinder } from "./canonical-form-finder.js";
 import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
