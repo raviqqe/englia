@@ -94,7 +94,7 @@
     "@raviqqe/eslint-config": "^1.2.20",
     "@raviqqe/react-tsconfig": "^1.0.18",
     "@sentry/cli": "^2.21.3",
-    "@testing-library/react": "^14.0.0",
+    "@testing-library/react": "^14.1.0",
     "@types/mdx": "^2.0.10",
     "@types/node": "^20.9.0",
     "@types/react": "^18.2.37",
