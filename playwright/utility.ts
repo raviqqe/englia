@@ -1,4 +1,4 @@
-import { sleep } from "@raviqqe/hidash/promise";
+import { sleep } from "@raviqqe/loscore/async";
 
 const interactionDelay = 2000;
 

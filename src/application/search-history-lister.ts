@@ -1,4 +1,4 @@
-import { flatSlice, defer } from "@raviqqe/hidash/promise";
+import { flatSlice, defer } from "@raviqqe/loscore/async";
 import { type SubscriptionChecker } from "./subscription-checker.js";
 import { type SavedWord } from "@/domain.js";
 import {

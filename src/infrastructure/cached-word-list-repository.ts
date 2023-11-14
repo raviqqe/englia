@@ -1,4 +1,4 @@
-import { defer, filter } from "@raviqqe/hidash/promise";
+import { defer, filter } from "@raviqqe/loscore/async";
 import { sortBy } from "@raviqqe/loscore";
 import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";

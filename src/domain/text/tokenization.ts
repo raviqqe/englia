@@ -1,4 +1,4 @@
-import { isAlphabetic } from "@raviqqe/hidash/string";
+import { isAlphabetic } from "@raviqqe/loscore";
 import {
   choice,
   many,

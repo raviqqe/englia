@@ -1,5 +1,5 @@
 import { parse as parseCsv } from "@raviqqe/hidash/csv";
-import { map } from "@raviqqe/hidash/promise";
+import { map } from "@raviqqe/loscore/async";
 import { minLength, string, tuple, parse } from "valibot";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
