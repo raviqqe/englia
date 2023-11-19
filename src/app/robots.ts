@@ -35,6 +35,11 @@ export default (): MetadataRoute.Robots => ({
       // spell-checker: disable-next-line
       userAgent: "Googlebot",
     },
+    {
+      disallow: "/",
+      // spell-checker: disable-next-line
+      userAgent: ["Bytespider", "DotBot", "MJ12bot", "SemrushBot"],
+    },
   ],
   sitemap: `https://${configuration.domain}/sitemap.xml`,
 });
