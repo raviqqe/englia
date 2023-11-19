@@ -3,7 +3,7 @@ import {
   toIterable,
   toStream,
   toStringStream,
-} from "@raviqqe/hidash/stream";
+} from "@raviqqe/loscore/async";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 import { type ExampleOptions } from "@/application/example-lister.js";

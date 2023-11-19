@@ -1,3 +1,5 @@
+import * as loscore from "@raviqqe/loscore";
+import { compact, range } from "@raviqqe/loscore";
 import {
   map,
   many,
@@ -19,7 +21,6 @@ import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import { compact, flattenDeep, range } from "lodash-es";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,
@@ -143,7 +144,10 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !hasAnyTag(node, [...range(1, 7).map((level) => `h${level}`), "p"]),
+            !hasAnyTag(node, [
+              ...loscore.map(range(1, 7), (level) => `h${level}`),
+              "p",
+            ]),
         ),
       ),
       inner(
@@ -442,7 +446,7 @@ export const parentheses = (): Parser<ChildNode, ChildNode[]> =>
       ),
       rightParenthesis(),
     ),
-    flattenDeep,
+    (nodes) => nodes.flat(2),
   );
 
 const leftParenthesis = () => text("(");

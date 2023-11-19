@@ -1,4 +1,4 @@
-import { mapValues } from "lodash-es";
+import { mapValues } from "@raviqqe/loscore";
 import { redirect } from "next/navigation.js";
 import { DescriptionInput } from "./DescriptionInput.jsx";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";

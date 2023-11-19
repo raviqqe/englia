@@ -1,5 +1,4 @@
-import { toArray } from "@raviqqe/hidash/promise";
-import { toStream } from "@raviqqe/hidash/stream";
+import { toArray, toStream } from "@raviqqe/loscore/async";
 import { it, expect } from "vitest";
 import { CachedExampleGenerationService } from "./cached-example-generation-service.js";
 import { ExampleCache } from "./example-cache.js";

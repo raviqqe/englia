@@ -1,4 +1,4 @@
-import { flatSlice, filter } from "@raviqqe/hidash/promise";
+import { flatSlice, filter } from "@raviqqe/loscore/async";
 import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";

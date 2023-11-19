@@ -1,5 +1,5 @@
 import { withSentryConfig } from "@sentry/nextjs";
-import { flow } from "lodash-es";
+import { flow } from "@raviqqe/loscore";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";

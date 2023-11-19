@@ -1,4 +1,4 @@
-import { capitalizeText } from "@raviqqe/hidash/string";
+import { capitalize } from "@raviqqe/loscore";
 import { type DictionaryService } from "./dictionary-service.js";
 import { type WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 import * as wiktionary from "./wiktionary.js";
@@ -17,7 +17,7 @@ export class WiktionaryDictionaryService implements DictionaryService {
     return (
       (await this.searchWord(word)) ??
       (await this.searchWord(word.toLowerCase())) ??
-      this.searchWord(capitalizeText(word.toLowerCase()))
+      this.searchWord(capitalize(word.toLowerCase()))
     );
   }
 

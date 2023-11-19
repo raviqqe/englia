@@ -1,3 +1,4 @@
+import { last } from "@raviqqe/loscore";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
 import {
@@ -15,7 +16,6 @@ import {
   startAfter,
   Timestamp,
 } from "firebase/firestore/lite";
-import { last } from "lodash-es";
 import { type SearchHistoryRepository } from "../search-history-repository.js";
 import { type SavedWord } from "@/domain/saved-word.js";
 

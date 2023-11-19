@@ -1,4 +1,4 @@
-import { toIterable, toStream } from "@raviqqe/hidash/stream.js";
+import { toIterable, toStream } from "@raviqqe/loscore/async";
 
 export type ByteStream = ReadableStream<Uint8Array>;
 

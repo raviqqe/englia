@@ -1,3 +1,4 @@
+import { compact, last } from "@raviqqe/loscore";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
 import {
@@ -20,7 +21,6 @@ import {
   getCount,
   where,
 } from "firebase/firestore/lite";
-import { compact, last } from "lodash-es";
 import { type WordListRepository } from "../word-list-repository.js";
 import {
   type WordList,

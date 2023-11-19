@@ -1,4 +1,4 @@
-import { interleave } from "@raviqqe/hidash/array";
+import { interleave } from "@raviqqe/loscore";
 import styles from "./PartOfSpeechList.module.scss";
 
 interface Props {

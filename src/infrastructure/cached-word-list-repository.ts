@@ -1,5 +1,5 @@
-import { defer, filter } from "@raviqqe/hidash/promise";
-import { sortBy } from "lodash-es";
+import { sortBy } from "@raviqqe/loscore";
+import { defer, filter } from "@raviqqe/loscore/async";
 import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";
 import {
@@ -109,7 +109,10 @@ export class CachedWordListRepository
   }
 
   private async *listRaw(): AsyncIterable<WordList[]> {
-    const lists = sortBy(Object.values(this.lists), "time").reverse();
+    const lists = sortBy(
+      Object.values(this.lists),
+      ({ time }) => time,
+    ).reverse();
 
     yield lists;
 

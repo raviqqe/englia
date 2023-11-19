@@ -1,10 +1,10 @@
-import { sleep } from "@raviqqe/hidash/promise.js";
-import { del, list } from "@vercel/blob";
+import { sleep } from "@raviqqe/loscore/async";
+import { type ListBlobResult, del, list } from "@vercel/blob";
 
 const limit = 100;
 
 let iteration = 0;
-let chunk;
+let chunk: ListBlobResult | undefined;
 
 do {
   chunk = await list({ cursor: chunk?.cursor, limit });
