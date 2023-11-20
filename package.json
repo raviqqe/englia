@@ -83,7 +83,7 @@
     "react-use": "^17.4.0",
     "tiny-async-pool": "^2.1.0",
     "use-window-focus": "^1.4.2",
-    "valibot": "^0.20.1"
+    "valibot": "^0.21.0"
   },
   "devDependencies": {
     "@axe-core/react": "^4.8.1",
