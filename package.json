@@ -112,7 +112,7 @@
     "eslint-plugin-jsx-a11y": "^6.8.0",
     "firebase-tools": "^12.9.1",
     "glob": "^10.3.10",
-    "jsdom": "^22.1.0",
+    "jsdom": "^23.0.0",
     "sass": "^1.69.5",
     "stylelint": "^15.11.0",
     "stylelint-config-css-modules": "^4.3.0",
