@@ -6,6 +6,16 @@ import { objectStorage } from "./test/object-storage.js";
 const cache = buildCache<string>();
 const streamCache = new ObjectStorageStreamCache(cache, objectStorage);
 
+it("gets a key", async () => {
+  cache.get.mockResolvedValue("id");
+  objectStorage.get.mockResolvedValue(new ReadableStream());
+
+  expect(await streamCache.get("foo")).toEqual(expect.any(ReadableStream));
+
+  expect(cache.get).toHaveBeenCalledWith("foo");
+  expect(objectStorage.get).toHaveBeenCalledWith("id");
+});
+
 it("sets a key", async () => {
   objectStorage.set.mockResolvedValue("id");
 
