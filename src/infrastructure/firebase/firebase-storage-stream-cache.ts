@@ -3,7 +3,8 @@ import { Readable, Writable } from "node:stream";
 import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
 import { type DeletableCache } from "../deletable-cache.js";
-import { type ByteStream, StreamCache } from "../stream-cache.js";
+import { StreamCache } from "../stream-cache.js";
+import { ByteStream } from "../byte-stream.js";
 
 export class FirebaseStorageStreamCache
   extends StreamCache
