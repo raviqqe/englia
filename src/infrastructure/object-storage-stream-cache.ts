@@ -1,0 +1,37 @@
+import { type Cache } from "./cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
+import { type ObjectStorage } from "./object-storage.js";
+import { type ByteStream, StreamCache } from "./stream-cache.js";
+
+export class ObjectStorageStreamCache
+  extends StreamCache
+  implements DeletableCache
+{
+  constructor(
+    private readonly cache: Cache<string> & DeletableCache,
+    private readonly storage: ObjectStorage,
+  ) {
+    super();
+  }
+
+  public async get(key: string): Promise<ByteStream | null> {
+    const id = await this.cache.get(key);
+
+    return id ? this.storage.get(id) : null;
+  }
+
+  public async set(key: string, value: ByteStream): Promise<void> {
+    await this.cache.set(key, await this.storage.set(value));
+  }
+
+  public async delete(key: string): Promise<void> {
+    const id = await this.cache.get(key);
+
+    if (!id) {
+      return;
+    }
+
+    await this.cache.delete(key);
+    await this.storage.delete(id);
+  }
+}

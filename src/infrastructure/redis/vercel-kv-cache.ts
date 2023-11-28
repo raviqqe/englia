@@ -1,11 +1,12 @@
 import { kv } from "@vercel/kv";
 import { Cache } from "../cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "./utility.js";
 
-export class VercelKvCache<T> extends Cache<T> {
+export class VercelKvCache<T> extends Cache<T> implements DeletableCache {
   constructor(
     private readonly namespace: string,
-    private readonly expiry: number,
+    private readonly expiry?: number,
   ) {
     super();
   }
@@ -15,7 +16,15 @@ export class VercelKvCache<T> extends Cache<T> {
   }
 
   public async set(key: string, value: T): Promise<void> {
-    await kv.set(this.buildKey(key), value, { ex: this.expiry });
+    await kv.set(
+      this.buildKey(key),
+      value,
+      this.expiry ? { ex: this.expiry } : {},
+    );
+  }
+
+  public async delete(key: string): Promise<void> {
+    await kv.del(this.buildKey(key));
   }
 
   private buildKey(key: string): string {
