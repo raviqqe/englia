@@ -25,6 +25,13 @@ export class ObjectStorageStreamCache
   }
 
   public async delete(key: string): Promise<void> {
+    const id = await this.cache.get(key);
+
+    if (!id) {
+      return;
+    }
+
     await this.cache.delete(key);
+    await this.storage.delete(id);
   }
 }
