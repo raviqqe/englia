@@ -3,9 +3,10 @@ import configuration from "@/configuration.json";
 import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
 import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
-import { VercelBlobStreamCache } from "@/infrastructure/vercel/vercel-blob-stream-cache.js";
-import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 import { type ThesaurusService } from "@/infrastructure.js";
+import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
+import { VercelBlobObjectStorage } from "@/infrastructure/vercel/vercel-blob-object-storage.js";
+import { ObjectStorageStreamCache } from "@/infrastructure/object-storage-stream-cache.js";
 
 export const antonymService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(
@@ -14,6 +15,9 @@ export const antonymService: ThesaurusService = new CachedThesaurusService(
     true,
   ),
   new ThesaurusWordCache(
-    new VercelBlobStreamCache(new VercelBlob("antonyms/v2")),
+    new ObjectStorageStreamCache(
+      new VercelKvCache("antonyms:v2"),
+      new VercelBlobObjectStorage("antonyms/v2"),
+    ),
   ),
 );
