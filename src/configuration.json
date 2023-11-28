@@ -23,6 +23,7 @@
     "version": 17
   },
   "thesaurus": {
+    "expiry": 31536000,
     "limit": 30,
     "words": [
       "good",
@@ -40,6 +41,9 @@
       "person",
       "idea"
     ]
+  },
+  "examples": {
+    "expiry": 31536000,
   },
   "wordList": {
     "listBatchSize": 10,

@@ -1,10 +1,14 @@
 import { Cache } from "./cache.js";
+import { DeletableCache } from "./deletable-cache.js";
 import { ObjectStorage } from "./object-storage.js";
 import { ByteStream, StreamCache } from "./stream-cache.js";
 
-export class ObjectStorageStreamCache extends StreamCache {
+export class ObjectStorageStreamCache
+  extends StreamCache
+  implements DeletableCache
+{
   constructor(
-    private readonly cache: Cache<string>,
+    private readonly cache: Cache<string> & DeletableCache,
     private readonly storage: ObjectStorage,
   ) {
     super();
@@ -18,5 +22,9 @@ export class ObjectStorageStreamCache extends StreamCache {
 
   public async set(key: string, value: ByteStream): Promise<void> {
     await this.cache.set(key, await this.storage.set(value));
+  }
+
+  public async delete(key: string): Promise<void> {
+    await this.cache.delete(key);
   }
 }
