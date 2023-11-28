@@ -1,7 +1,7 @@
-import { Cache } from "./cache.js";
-import { DeletableCache } from "./deletable-cache.js";
-import { ObjectStorage } from "./object-storage.js";
-import { ByteStream, StreamCache } from "./stream-cache.js";
+import { type Cache } from "./cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
+import { type ObjectStorage } from "./object-storage.js";
+import { type ByteStream, StreamCache } from "./stream-cache.js";
 
 export class ObjectStorageStreamCache
   extends StreamCache

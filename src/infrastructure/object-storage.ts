@@ -1,4 +1,4 @@
-import { ByteStream } from "./stream-cache.js";
+import { type ByteStream } from "./stream-cache.js";
 
 export interface ObjectStorage {
   get(id: string): Promise<ByteStream | null>;

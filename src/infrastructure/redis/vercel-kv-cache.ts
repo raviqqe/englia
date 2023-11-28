@@ -1,7 +1,7 @@
 import { kv } from "@vercel/kv";
 import { Cache } from "../cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "./utility.js";
-import { DeletableCache } from "../deletable-cache.js";
 
 export class VercelKvCache<T> extends Cache<T> implements DeletableCache {
   constructor(
