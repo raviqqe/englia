@@ -16,8 +16,8 @@ export const synonymService: ThesaurusService = new CachedThesaurusService(
   ),
   new ThesaurusWordCache(
     new ObjectStorageStreamCache(
-      new VercelKvCache("synonyms:v2"),
-      new VercelBlobObjectStorage("synonyms/v2"),
+      new VercelKvCache("synonyms:v3"),
+      new VercelBlobObjectStorage("synonyms/v3"),
     ),
   ),
 );

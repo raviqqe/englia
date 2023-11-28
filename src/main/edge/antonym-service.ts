@@ -16,8 +16,8 @@ export const antonymService: ThesaurusService = new CachedThesaurusService(
   ),
   new ThesaurusWordCache(
     new ObjectStorageStreamCache(
-      new VercelKvCache("antonyms:v2"),
-      new VercelBlobObjectStorage("antonyms/v2"),
+      new VercelKvCache("antonyms:v3"),
+      new VercelBlobObjectStorage("antonyms/v3"),
     ),
   ),
 );
