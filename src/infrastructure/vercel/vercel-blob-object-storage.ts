@@ -1,6 +1,6 @@
 import { put, del } from "@vercel/blob";
+import { type ByteStream } from "../byte-stream.js";
 import { type ObjectStorage } from "../object-storage.js";
-import { type ByteStream } from "../stream-cache.js";
 
 export class VercelBlobObjectStorage implements ObjectStorage {
   constructor(private readonly namespace: string) {}

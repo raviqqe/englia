@@ -1,6 +1,5 @@
 import { toIterable, toStream } from "@raviqqe/loscore/async";
-
-export type ByteStream = ReadableStream<Uint8Array>;
+import { type ByteStream } from "./byte-stream.js";
 
 export abstract class StreamCache {
   public async getOrSet(
