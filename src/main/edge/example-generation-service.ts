@@ -16,8 +16,8 @@ export const exampleGenerationService: ExampleGenerationService =
     ),
     new ExampleCache(
       new ObjectStorageStreamCache(
-        new VercelKvCache("examples", configuration.examples.expiry),
-        new VercelBlobObjectStorage("examples"),
+        new VercelKvCache("examples:v2"),
+        new VercelBlobObjectStorage("examples/v2"),
       ),
     ),
   );
