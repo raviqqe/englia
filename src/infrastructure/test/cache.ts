@@ -1,6 +1,6 @@
 import { type Mocked, vi } from "vitest";
 import { type Cache } from "../cache.js";
-import { DeletableCache } from "../deletable-cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
 
 export const buildCache = <T>(): Mocked<Cache<T> & DeletableCache> => ({
   delete: vi.fn(async (_: string) => {}),

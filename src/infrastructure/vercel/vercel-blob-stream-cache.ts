@@ -1,4 +1,4 @@
-import { ByteStream } from "../byte-stream.js";
+import { type ByteStream } from "../byte-stream.js";
 import { type DeletableCache } from "../deletable-cache.js";
 import { StreamCache } from "../stream-cache.js";
 import { type VercelBlob } from "./vercel-blob.js";

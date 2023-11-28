@@ -1,4 +1,4 @@
-import { ByteStream } from "./byte-stream.js";
+import { type ByteStream } from "./byte-stream.js";
 import { type Cache } from "./cache.js";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type ObjectStorage } from "./object-storage.js";
