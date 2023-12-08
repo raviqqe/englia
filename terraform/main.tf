@@ -32,3 +32,5 @@ provider "aws" {
 provider "github" {}
 
 provider "cloudflare" {}
+
+data "cloudflare_accounts" "main" {}
