@@ -1,9 +1,9 @@
 resource "cloudflare_workers_kv_namespace" "production" {
-  account_id = "f037e56e89293a057740de681ac9abbe"
+  account_id = cloudflare_accounts.main.id
   title      = "production"
 }
 
 resource "cloudflare_workers_kv_namespace" "staging" {
-  account_id = "f037e56e89293a057740de681ac9abbe"
+  account_id = cloudflare_accounts.main.id
   title      = "staging"
 }

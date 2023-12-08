@@ -34,3 +34,5 @@ provider "github" {}
 provider "cloudflare" {
   email = "raviqqe@gmail.com"
 }
+
+data "cloudflare_accounts" "main" {}
