@@ -31,8 +31,6 @@ provider "aws" {
 
 provider "github" {}
 
-provider "cloudflare" {
-  email = "raviqqe@gmail.com"
-}
+provider "cloudflare" {}
 
 data "cloudflare_accounts" "main" {}
