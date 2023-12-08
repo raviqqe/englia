@@ -13,3 +13,5 @@ provider "aws" {
 }
 
 provider "github" {}
+
+provider "cloudflare" {}

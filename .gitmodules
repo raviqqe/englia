@@ -1,3 +1,0 @@
-[submodule "terraform/modules"]
-	path = terraform/modules
-	url = ssh://git@github.com/raviqqe/terraform-modules
