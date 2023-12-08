@@ -12,16 +12,12 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
-  }
 
-  required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "~> 4.0"
     }
-  }
 
-  required_providers {
     github = {
       source  = "integrations/github"
       version = "~> 5.0"
