@@ -37,5 +37,5 @@ resource "cloudflare_api_token" "main" {
 }
 
 output "foo" {
-  value = cloudflare_r2_bucket.id
+  value = cloudflare_r2_bucket.production.id
 }
