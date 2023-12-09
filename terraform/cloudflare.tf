@@ -25,6 +25,8 @@ resource "cloudflare_api_token" "main" {
 
   policy {
     permission_groups = [
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
       data.cloudflare_api_token_permission_groups.all.account["Workers R2 Storage Read"],
       data.cloudflare_api_token_permission_groups.all.account["Workers R2 Storage Write"],
     ]
