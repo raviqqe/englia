@@ -20,8 +20,8 @@ resource "cloudflare_r2_bucket" "staging" {
 
 data "cloudflare_api_token_permission_groups" "all" {}
 
-resource "cloudflare_api_token" "production" {
-  name = "dictionary-production"
+resource "cloudflare_api_token" "main" {
+  name = "dictionary"
 
   policy {
     permission_groups = [
@@ -35,16 +35,4 @@ resource "cloudflare_api_token" "production" {
 
 output "foo" {
   value = cloudflare_r2_bucket.id
-}
-resource "cloudflare_api_token" "production" {
-  name = "dictionary-production"
-
-  policy {
-    permission_groups = [
-      data.cloudflare_api_token_permission_groups.all.account["Workers R2 Storage"],
-    ]
-    resources = {
-      "com.cloudflare.api.account.${local.cloudflare_account.id}" = "*"
-    }
-  }
 }
