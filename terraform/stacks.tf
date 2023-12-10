@@ -7,7 +7,7 @@ module "production_stack" {
 
 module "staging_stack" {
   source            = "./modules/stack"
-  name              = "prodution"
+  name              = "staging"
   vercel_project_id = vercel_project.main.id
   vercel_target     = ["preview", "development"]
 }
