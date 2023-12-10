@@ -4,8 +4,8 @@ export class MemoryCache<T> extends Cache<T> {
   private values: Record<string, T> = {};
 
   // eslint-disable-next-line @typescript-eslint/require-await
-  public async get(key: string): Promise<T | null> {
-    return this.values[key] ?? null;
+  public async get(key: string): Promise<T | undefined> {
+    return this.values[key];
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await

@@ -8,10 +8,10 @@ export class JsonCache<
     super();
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     const object = await this.cache.get(key);
 
-    return object?.value ?? null;
+    return object?.value;
   }
 
   public async set(key: string, value: T): Promise<void> {

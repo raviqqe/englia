@@ -31,10 +31,10 @@ export class PostgresCache<T> extends Cache<T> {
     super();
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     const row = await this.getRow(key);
 
-    return row ? canonicalizeJson(row.value as T) : null;
+    return row && canonicalizeJson(row.value as T);
   }
 
   public async set(key: string, value: T): Promise<void> {
@@ -55,17 +55,17 @@ export class PostgresCache<T> extends Cache<T> {
       .execute();
   }
 
-  private async getRow(key: string): Promise<Output<typeof rowType> | null> {
-    return (
-      parse(
-        optional(rowType),
-        await this.kysely
-          .selectFrom("cache")
-          .where("type", "=", this.type)
-          .where("key", "=", key)
-          .select(["key", "value", "version"])
-          .executeTakeFirst(),
-      ) ?? null
+  private async getRow(
+    key: string,
+  ): Promise<Output<typeof rowType> | undefined> {
+    return parse(
+      optional(rowType),
+      await this.kysely
+        .selectFrom("cache")
+        .where("type", "=", this.type)
+        .where("key", "=", key)
+        .select(["key", "value", "version"])
+        .executeTakeFirst(),
     );
   }
 }
