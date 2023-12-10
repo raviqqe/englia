@@ -17,7 +17,7 @@ resource "vercel_project" "main" {
 
 resource "vercel_project_environment_variable" "cloudflare_api_token" {
   project_id = vercel_project.main.id
-  key        = "CLOUDFLARE_KV_NAMESPACE"
+  key        = "CLOUDFLARE_API_TOKEN"
   value      = cloudflare_api_token.main.value
   target     = ["production", "preview", "development"]
 }
