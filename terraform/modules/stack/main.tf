@@ -19,7 +19,8 @@ locals {
 }
 
 resource "cloudflare_workers_kv_namespace" "main" {
-  title = "dictioanry-${var.name}"
+  account_id = local.cloudflare_account.id
+  title      = "dictioanry-${var.name}"
 }
 
 resource "cloudflare_r2_bucket" "main" {
