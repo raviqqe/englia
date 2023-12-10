@@ -19,14 +19,16 @@ export class CloudflareR2ObjectStorage implements ObjectStorage {
 
   public async get(id: string): Promise<ByteStream | null> {
     /* eslint-disable @typescript-eslint/naming-convention */
-    return this.client.send(
-      new GetObjectCommand({ Bucket: this.bucket, Key: idhis.generateId() }),
+    const { Body } = await this.client.send(
+      new GetObjectCommand({ Bucket: this.bucket, Key: id }),
     );
     /* eslint-enable @typescript-eslint/naming-convention */
+
+    return Body instanceof ReadableStream ? Body : null;
   }
 
   public async set(value: ByteStream): Promise<string> {
-    const id = await this.generateId();
+    const id = this.generateId();
 
     /* eslint-disable @typescript-eslint/naming-convention */
     await this.client.send(
