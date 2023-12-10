@@ -30,13 +30,21 @@ export class AwsS3StreamCache extends StreamCache {
   }
 
   public async get(key: string): Promise<ByteStream | null> {
-    /* eslint-disable @typescript-eslint/naming-convention */
-    const { Body } = await this.client.send(
-      new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
-    );
-    /* eslint-enable @typescript-eslint/naming-convention */
+    try {
+      /* eslint-disable @typescript-eslint/naming-convention */
+      const { Body } = await this.client.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
+      );
+      /* eslint-enable @typescript-eslint/naming-convention */
 
-    return Body?.transformToWebStream() ?? null;
+      return Body?.transformToWebStream() ?? null;
+    } catch (error) {
+      if ((error as { Code: string }).Code === "NoSuchKey") {
+        return null;
+      }
+
+      throw error;
+    }
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
