@@ -43,21 +43,35 @@ resource "cloudflare_api_token" "main" {
 
 resource "vercel_project_environment_variable" "cloudflare_kv" {
   project_id = var.vercel_project_id
+  target     = var.vercel_target
   key        = "CLOUDFLARE_KV_NAMESPACE"
   value      = cloudflare_workers_kv_namespace.main.title
-  target     = var.vercel_target
 }
 
 resource "vercel_project_environment_variable" "cloudflare_r2" {
   project_id = var.vercel_project_id
+  target     = var.vercel_target
   key        = "CLOUDFLARE_R2_BUCKET"
   value      = cloudflare_r2_bucket.main.name
-  target     = var.vercel_target
 }
 
 resource "vercel_project_environment_variable" "cloudflare_api_token" {
   project_id = var.vercel_project_id
+  target     = var.vercel_target
   key        = "CLOUDFLARE_API_TOKEN"
   value      = cloudflare_api_token.main.value
+}
+
+resource "vercel_project_environment_variable" "cloudflare_r2_access_key_id" {
+  project_id = var.vercel_project_id
   target     = var.vercel_target
+  key        = "CLOUDFLARE_R2_ACCESS_KEY_ID"
+  value      = cloudflare_api_token.main.id
+}
+
+resource "vercel_project_environment_variable" "cloudflare_r2_secret_access_key" {
+  project_id = var.vercel_project_id
+  target     = var.vercel_target
+  key        = "CLOUDFLARE_R2_SECRET_ACCESS_KEY"
+  value      = sha256(cloudflare_api_token.main.value)
 }
