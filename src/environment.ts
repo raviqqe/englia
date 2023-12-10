@@ -15,10 +15,10 @@ const cloudflareAccountId = getEnvironmentVariable("CLOUDFLARE_ACCOUNT_ID");
 export const cloudflare = {
   kvNamespace: getEnvironmentVariable("CLOUDFLARE_KV_NAMESPACE"),
   r2: {
-    // spell-checker: disable-next-line
-    endpoint: `https:${cloudflareAccountId}.r2.cloudflarestorage.com`,
     accessKeyId: getEnvironmentVariable("CLOUDFLARE_R2_ACCESS_KEY_ID"),
     bucket: getEnvironmentVariable("CLOUDFLARE_R2_BUCKET"),
+    // spell-checker: disable-next-line
+    endpoint: `https:${cloudflareAccountId}.r2.cloudflarestorage.com`,
     secretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
   },
 };
