@@ -19,7 +19,11 @@ export class AwsS3StreamCache extends StreamCache {
     super();
 
     this.client = new S3Client({
-      credentials: { accessKeyId, secretAccessKey },
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+      },
+      region: "auto",
     });
   }
 
