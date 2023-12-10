@@ -1,8 +1,8 @@
 import { string, parse } from "valibot";
 import configuration from "./configuration.json";
 
-const parseEnvironmentVariable = (variable: string | undefined): string =>
-  parse(string(), variable);
+const getEnvironmentVariable = (name: string): string =>
+  parse(string(), process.env[name]);
 
 export const productionBuild: boolean = process.env.NODE_ENV === "production";
 
@@ -11,12 +11,8 @@ export const productionBuild: boolean = process.env.NODE_ENV === "production";
 export const baseUrl = `https://${configuration.domain}`;
 
 export const cloudflare = {
-  kvNamespace: parseEnvironmentVariable(process.env.CLOUDFLARE_KV_NAMESPACE),
-  r2Bucket: parseEnvironmentVariable(process.env.CLOUDFLARE_R2_BUCKET),
-  r2AccessKeyId: parseEnvironmentVariable(
-    process.env.CLOUDFLARE_R2_ACCESS_KEY_ID,
-  ),
-  r2SecretAccessKey: parseEnvironmentVariable(
-    process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY,
-  ),
+  kvNamespace: getEnvironmentVariable("CLOUDFLARE_KV_NAMESPACE"),
+  r2Bucket: getEnvironmentVariable("CLOUDFLARE_R2_BUCKET"),
+  r2AccessKeyId: getEnvironmentVariable("CLOUDFLARE_R2_ACCESS_KEY_ID"),
+  r2SecretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
 };
