@@ -22,6 +22,11 @@ terraform {
       source  = "integrations/github"
       version = "~> 5.0"
     }
+
+    vercel = {
+      source  = "vercel/vercel"
+      version = "~> 1.0"
+    }
   }
 }
 
@@ -33,8 +38,6 @@ provider "github" {}
 
 provider "cloudflare" {}
 
-data "cloudflare_accounts" "main" {}
-
-locals {
-  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+provider "vercel" {
+  team = "code2d"
 }
