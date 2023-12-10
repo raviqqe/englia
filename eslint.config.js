@@ -4,7 +4,7 @@ export default [
   ...configurations,
   {
     files: [
-      "src/app/**/{error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
+      "src/app/**/{error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
       "src/pages/api/**/*.ts",
     ],
     rules: {

@@ -13,7 +13,7 @@ export default ({ error }: { error: Error }): JSX.Element => {
   }, [error]);
 
   return (
-    <html>
+    <html lang="en">
       <body>
         <Error statusCode={404} withDarkMode />
       </body>
