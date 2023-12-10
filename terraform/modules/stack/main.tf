@@ -44,7 +44,7 @@ resource "cloudflare_api_token" "main" {
 resource "vercel_project_environment_variable" "cloudflare_account_id" {
   project_id = var.vercel_project_id
   target     = var.vercel_target
-  key        = "CLOUDFLARE_KV_ACCOUNT_ID"
+  key        = "CLOUDFLARE_ACCOUNT_ID"
   value      = var.cloudflare_account_id
 }
 
