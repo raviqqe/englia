@@ -1,11 +1,11 @@
-import { ByteStream } from "../byte-stream.js";
-import { ObjectStorage } from "../object-storage.js";
 import {
   DeleteObjectCommand,
   GetObjectCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
+import { type ByteStream } from "../byte-stream.js";
+import { type ObjectStorage } from "../object-storage.js";
 
 export class CloudflareR2ObjectStorage implements ObjectStorage {
   private readonly client: S3Client;
