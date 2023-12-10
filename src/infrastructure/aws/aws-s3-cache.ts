@@ -6,6 +6,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Cache } from "../cache.js";
+import { toString, toStringStream } from "@raviqqe/loscore/async";
 
 export class AwsS3Cache<T> extends Cache<T> {
   private readonly client: S3Client;
@@ -32,12 +33,16 @@ export class AwsS3Cache<T> extends Cache<T> {
   public async get(key: string): Promise<T | null> {
     try {
       /* eslint-disable @typescript-eslint/naming-convention */
-      const { Body } = await this.client.send(
-        new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
-      );
+      const stream = (
+        await this.client.send(
+          new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
+        )
+      ).Body?.transformToWebStream();
       /* eslint-enable @typescript-eslint/naming-convention */
 
-      return Body?.transformToWebStream() ?? null;
+      return stream
+        ? (JSON.parse(await toString(toStringStream(stream))) as T)
+        : null;
     } catch (error) {
       if (error instanceof NoSuchKey) {
         return null;
