@@ -41,11 +41,3 @@ resource "cloudflare_api_token" "main" {
     }
   }
 }
-
-output "staging_kv_namespace_id" {
-  value = cloudflare_workers_kv_namespace.staging.id
-}
-
-output "staging_bucket_id" {
-  value = cloudflare_r2_bucket.staging.id
-}
