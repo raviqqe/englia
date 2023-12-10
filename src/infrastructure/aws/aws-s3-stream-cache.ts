@@ -11,6 +11,7 @@ export class AwsS3StreamCache extends StreamCache {
   private readonly client: S3Client;
 
   constructor(
+    endpoint: string,
     private readonly bucket: string,
     private readonly namespace: string[],
     accessKeyId: string,
@@ -23,6 +24,7 @@ export class AwsS3StreamCache extends StreamCache {
         accessKeyId,
         secretAccessKey,
       },
+      endpoint,
       region: "auto",
     });
   }
