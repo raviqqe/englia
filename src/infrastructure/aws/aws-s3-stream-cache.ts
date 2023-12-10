@@ -13,10 +13,14 @@ export class AwsS3StreamCache extends StreamCache {
   constructor(
     private readonly bucket: string,
     private readonly namespace: string[],
+    accessKeyId: string,
+    secretAccessKey: string,
   ) {
     super();
 
-    this.client = new S3Client({});
+    this.client = new S3Client({
+      credentials: { accessKeyId, secretAccessKey },
+    });
   }
 
   public async get(key: string): Promise<ByteStream | null> {
