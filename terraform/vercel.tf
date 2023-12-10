@@ -10,7 +10,7 @@ resource "vercel_project" "main" {
     production_branch = "main"
   }
 
-  vercel_authentication {
+  vercel_authentication = {
     deployment_type = "standard_protection"
   }
 }
