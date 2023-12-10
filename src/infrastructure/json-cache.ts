@@ -1,5 +1,6 @@
 import { Cache } from "./cache.js";
 
+// TODO Remove this class.
 export class JsonCache<
   T extends boolean | number | null | object | string | unknown[],
 > extends Cache<T> {
