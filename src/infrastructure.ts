@@ -7,7 +7,6 @@ export type * from "./infrastructure/error-reporter.js";
 export type * from "./infrastructure/example-generation-service.js";
 export type * from "./infrastructure/logger.js";
 export type * from "./infrastructure/search-history-repository.js";
-export type * from "./infrastructure/singleton-cache.js";
 export type * from "./infrastructure/thesaurus-service.js";
 export type * from "./infrastructure/word-event-repository.js";
 export type * from "./infrastructure/word-list-repository.js";
