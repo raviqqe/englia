@@ -26,18 +26,36 @@ resource "cloudflare_r2_bucket" "staging" {
 
 data "cloudflare_api_token_permission_groups" "all" {}
 
-resource "cloudflare_api_token" "main" {
-  name = "dictionary"
+resource "cloudflare_api_token" "production" {
+  name = "dictionary-production"
 
   policy {
     permission_groups = [
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
-      data.cloudflare_api_token_permission_groups.all.account["Workers R2 Storage Read"],
-      data.cloudflare_api_token_permission_groups.all.account["Workers R2 Storage Write"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Read"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
-      "com.cloudflare.api.account.${local.cloudflare_account.id}" = "*"
+      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                                  = "*"
+      "com.cloudflare.edge.r2.bucket.${local.cloudflare_account.id}_default_${cloudflare_r2_bucket.production.id}" = "*"
+    }
+  }
+}
+
+resource "cloudflare_api_token" "staging" {
+  name = "dictionary-staging"
+
+  policy {
+    permission_groups = [
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Read"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
+    ]
+    resources = {
+      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                               = "*"
+      "com.cloudflare.edge.r2.bucket.${local.cloudflare_account.id}_default_${cloudflare_r2_bucket.staging.id}" = "*"
     }
   }
 }
