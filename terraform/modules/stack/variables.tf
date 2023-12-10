@@ -6,6 +6,6 @@ variable "vercel_project_id" {
   type = string
 }
 
-variable "vercel_scopes" {
+variable "vercel_target" {
   type = list(string)
 }
