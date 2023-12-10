@@ -12,19 +12,13 @@ terraform {
   }
 }
 
-data "cloudflare_accounts" "main" {}
-
-locals {
-  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
-}
-
 resource "cloudflare_workers_kv_namespace" "main" {
-  account_id = local.cloudflare_account.id
+  account_id = var.cloudflare_account_id
   title      = "dictioanry-${var.name}"
 }
 
 resource "cloudflare_r2_bucket" "main" {
-  account_id = local.cloudflare_account.id
+  account_id = var.cloudflare_account_id
   name       = "dictioanry-${var.name}"
 }
 
@@ -41,8 +35,8 @@ resource "cloudflare_api_token" "main" {
       data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
-      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                            = "*"
-      "com.cloudflare.edge.r2.bucket.${local.cloudflare_account.id}_default_${cloudflare_r2_bucket.main.id}" = "*"
+      "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
+      "com.cloudflare.edge.r2.bucket.${var.cloudflare_account_id}_default_${cloudflare_r2_bucket.main.id}" = "*"
     }
   }
 }
