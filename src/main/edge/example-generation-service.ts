@@ -1,6 +1,7 @@
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
+import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
 import { CachedExampleGenerationService } from "@/infrastructure/cached-example-generation-service.js";
 import { ExampleCache } from "@/infrastructure/example-cache.js";
@@ -15,11 +16,10 @@ export const exampleGenerationService: ExampleGenerationService =
     ),
     new ExampleCache(
       new AwsS3StreamCache(
-        environment.cloudflare.r2.endpoint,
-        environment.cloudflare.r2.bucket,
-        ["examples", "v1"],
-        environment.cloudflare.r2.accessKeyId,
-        environment.cloudflare.r2.secretAccessKey,
+        new AwsS3Bucket({
+          ...environment.cloudflare.r2,
+          namespace: ["examples", "v1"],
+        }),
       ),
     ),
   );

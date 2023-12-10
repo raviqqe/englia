@@ -15,10 +15,10 @@ export class ObjectStorageStreamCache
     super();
   }
 
-  public async get(key: string): Promise<ByteStream | null> {
+  public async get(key: string): Promise<ByteStream | undefined> {
     const id = await this.cache.get(key);
 
-    return id ? this.storage.get(id) : null;
+    return id ? this.storage.get(id) : undefined;
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {

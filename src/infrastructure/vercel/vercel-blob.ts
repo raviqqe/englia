@@ -4,11 +4,11 @@ import { HttpError } from "../http/http-error.js";
 export class VercelBlob {
   constructor(private readonly namespace: string) {}
 
-  public async get(key: string): Promise<Response | null> {
+  public async get(key: string): Promise<Response | undefined> {
     const url = await this.fetchUrl(key);
 
     if (!url) {
-      return null;
+      return undefined;
     }
 
     const response = await fetch(url);

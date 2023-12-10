@@ -13,6 +13,7 @@ export abstract class Cache<T> {
     return value;
   }
 
+  // TODO Return `T | undefined`.
   public abstract get(key: string): Promise<T | null>;
   public abstract set(key: string, value: T): Promise<void>;
 }

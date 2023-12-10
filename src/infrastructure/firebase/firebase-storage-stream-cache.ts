@@ -21,14 +21,14 @@ export class FirebaseStorageStreamCache
     this.storage = getStorage(app);
   }
 
-  public async get(key: string): Promise<ByteStream | null> {
+  public async get(key: string): Promise<ByteStream | undefined> {
     const file = this.getFile(key);
 
     if (!(await file.exists())[0]) {
-      return null;
+      return undefined;
     }
 
-    return Readable.toWeb(file.createReadStream()) as ByteStream;
+    return Readable.toWeb(file.createReadStream());
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {

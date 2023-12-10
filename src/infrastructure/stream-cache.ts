@@ -8,7 +8,7 @@ export abstract class StreamCache {
   ): Promise<ByteStream> {
     const cached = await this.get(key);
 
-    if (cached !== null) {
+    if (cached !== undefined) {
       return cached;
     }
 
@@ -25,6 +25,6 @@ export abstract class StreamCache {
     );
   }
 
-  public abstract get(key: string): Promise<ByteStream | null>;
+  public abstract get(key: string): Promise<ByteStream | undefined>;
   public abstract set(key: string, value: ByteStream): Promise<void>;
 }
