@@ -6,6 +6,7 @@ import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-servic
 import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { type ThesaurusService } from "@/infrastructure.js";
+import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 
 export const antonymService: ThesaurusService = new CachedThesaurusService(
   new OpenAiThesaurusService(
@@ -15,11 +16,10 @@ export const antonymService: ThesaurusService = new CachedThesaurusService(
   ),
   new ThesaurusWordCache(
     new AwsS3StreamCache(
-      environment.cloudflare.r2.endpoint,
-      environment.cloudflare.r2.bucket,
-      ["antonyms", "v1"],
-      environment.cloudflare.r2.accessKeyId,
-      environment.cloudflare.r2.secretAccessKey,
+      new AwsS3Bucket({
+        ...environment.cloudflare.r2,
+        namespace: ["antonyms", "v1"],
+      }),
     ),
   ),
 );

@@ -6,6 +6,7 @@ import { CachedExampleGenerationService } from "@/infrastructure/cached-example-
 import { ExampleCache } from "@/infrastructure/example-cache.js";
 import { OpenAiExampleGenerationService } from "@/infrastructure/open-ai/open-ai-example-generation-service.js";
 import { type ExampleGenerationService } from "@/infrastructure.js";
+import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 
 export const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(
@@ -15,11 +16,10 @@ export const exampleGenerationService: ExampleGenerationService =
     ),
     new ExampleCache(
       new AwsS3StreamCache(
-        environment.cloudflare.r2.endpoint,
-        environment.cloudflare.r2.bucket,
-        ["examples", "v1"],
-        environment.cloudflare.r2.accessKeyId,
-        environment.cloudflare.r2.secretAccessKey,
+        new AwsS3Bucket({
+          ...environment.cloudflare.r2,
+          namespace: ["examples", "v1"],
+        }),
       ),
     ),
   );
