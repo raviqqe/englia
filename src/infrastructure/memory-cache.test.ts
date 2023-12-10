@@ -8,14 +8,19 @@ beforeEach(() => {
   cache = new MemoryCache();
 });
 
-it("gets null", async () => {
-  expect(await cache.get("")).toBe(null);
+it("gets nothing", async () => {
+  expect(await cache.get("")).toBe(undefined);
 });
 
 it("gets a value", async () => {
   await cache.set("foo", 42);
 
   expect(await cache.get("foo")).toBe(42);
+});
+
+it("gets or sets null", async () => {
+  expect(await cache.getOrSet("foo", async () => null)).toBe(null);
+  expect(await cache.get("foo")).toBe(null);
 });
 
 it("gets or sets a value", async () => {

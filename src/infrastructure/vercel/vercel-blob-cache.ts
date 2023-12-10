@@ -6,10 +6,10 @@ export class VercelBlobCache<T> extends Cache<T> {
     super();
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     const response = await this.blob.get(key);
 
-    return response ? ((await response.json()) as T) : null;
+    return response && ((await response.json()) as T);
   }
 
   public async set(key: string, value: T): Promise<void> {

@@ -23,9 +23,9 @@ export class FirestoreCache<T extends object> extends Cache<T> {
     this.firestore = getFirestore(app);
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     if (!key) {
-      return null;
+      return undefined;
     }
 
     const document = await this.getDocument(key).get();
@@ -33,7 +33,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
 
     return data && data[versionField] === this.version
       ? canonicalizeJson(data)
-      : null;
+      : undefined;
   }
 
   public async set(key: string, value: T): Promise<void> {

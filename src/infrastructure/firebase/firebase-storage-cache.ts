@@ -15,11 +15,11 @@ export class FirebaseStorageCache<T> extends Cache<T> {
     this.storage = getStorage(app);
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     const file = this.getFile(key);
 
     if (!(await file.exists())[0]) {
-      return null;
+      return undefined;
     }
 
     const [buffer] = await file.download();

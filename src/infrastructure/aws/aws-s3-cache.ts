@@ -7,16 +7,17 @@ export class AwsS3Cache<T> extends Cache<T> {
     super();
   }
 
-  public async get(key: string): Promise<T | null> {
+  public async get(key: string): Promise<T | undefined> {
     const stream = await this.bucket.get(key);
 
-    return stream
-      ? (JSON.parse(
-          new TextDecoder().decode(
-            await toUint8Array(stream as ReadableStream<Uint8Array>),
-          ),
-        ) as T)
-      : null;
+    return (
+      stream &&
+      (JSON.parse(
+        new TextDecoder().decode(
+          await toUint8Array(stream as ReadableStream<Uint8Array>),
+        ),
+      ) as T)
+    );
   }
 
   public async set(key: string, value: T): Promise<void> {
