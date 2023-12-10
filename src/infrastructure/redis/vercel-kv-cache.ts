@@ -12,7 +12,11 @@ export class VercelKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   public async get(key: string): Promise<T | undefined> {
-    return (await kv.get(this.buildKey(key))) ?? undefined;
+    key = this.buildKey(key);
+
+    return (await kv.exists(key))
+      ? (await kv.get(key)) ?? undefined
+      : undefined;
   }
 
   public async set(key: string, value: T): Promise<void> {
