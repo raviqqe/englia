@@ -24,7 +24,7 @@ export class AwsS3ObjectStorage implements ObjectStorage {
     );
     /* eslint-enable @typescript-eslint/naming-convention */
 
-    return Body?.transformToWebStream() ?? null;
+    return Body instanceof ReadableStream ? Body : null;
   }
 
   public async set(value: ByteStream): Promise<string> {
