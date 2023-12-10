@@ -1,6 +1,7 @@
 import {
   DeleteObjectCommand,
   GetObjectCommand,
+  NoSuchKey,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -40,8 +41,7 @@ export class AwsS3StreamCache extends StreamCache {
 
       return Body?.transformToWebStream() ?? null;
     } catch (error) {
-      // eslint-disable-next-line @typescript-eslint/naming-convention
-      if ((error as { Code: string }).Code === "NoSuchKey") {
+      if (error instanceof NoSuchKey) {
         return null;
       }
 
