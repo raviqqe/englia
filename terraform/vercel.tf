@@ -15,16 +15,23 @@ resource "vercel_project" "main" {
   }
 }
 
+resource "vercel_project_environment_variable" "cloudflare_api_token" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_KV_NAMESPACE"
+  value      = cloudflare_api_token.main.value
+  target     = ["production", "preview", "development"]
+}
+
 resource "vercel_project_environment_variable" "cloudflare_kv_production" {
   project_id = vercel_project.main.id
   key        = "CLOUDFLARE_KV_NAMESPACE"
-  value      = cloudflare_wokers_kv_namespace.production.name
+  value      = cloudflare_workers_kv_namespace.production.title
   target     = ["production"]
 }
 
 resource "vercel_project_environment_variable" "cloudflare_kv_staging" {
   project_id = vercel_project.main.id
   key        = "CLOUDFLARE_KV_NAMESPACE"
-  value      = cloudflare_wokers_kv_namespace.staging.name
+  value      = cloudflare_workers_kv_namespace.staging.title
   target     = ["preview", "development"]
 }
