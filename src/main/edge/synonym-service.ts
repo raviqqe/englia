@@ -17,7 +17,7 @@ export const synonymService: ThesaurusService = new CachedThesaurusService(
     new AwsS3StreamCache(
       environment.cloudflare.r2.endpoint,
       environment.cloudflare.r2.bucket,
-      ["examples", "v1"],
+      ["synonyms", "v1"],
       environment.cloudflare.r2.accessKeyId,
       environment.cloudflare.r2.secretAccessKey,
     ),
