@@ -5,18 +5,18 @@ locals {
 }
 
 resource "cloudflare_workers_kv_namespace" "main" {
-  title      = "dictioanry-%{var.name}"
+  title = "dictioanry-${var.name}"
 }
 
 resource "cloudflare_r2_bucket" "main" {
   account_id = local.cloudflare_account.id
-  name       = "dictioanry-%{var.name}"
+  name       = "dictioanry-${var.name}"
 }
 
 data "cloudflare_api_token_permission_groups" "all" {}
 
 resource "cloudflare_api_token" "main" {
-  name = "dictionary-%{var.name}"
+  name = "dictionary-${var.name}"
 
   policy {
     permission_groups = [
@@ -26,7 +26,7 @@ resource "cloudflare_api_token" "main" {
       data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
-      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                                  = "*"
+      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                            = "*"
       "com.cloudflare.edge.r2.bucket.${local.cloudflare_account.id}_default_${cloudflare_r2_bucket.main.id}" = "*"
     }
   }
