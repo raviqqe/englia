@@ -1,6 +1,6 @@
 import { toString, toStringStream } from "@raviqqe/loscore/async";
 import { Cache } from "../cache.js";
-import { AwsS3Bucket } from "./aws-s3-bucket.js";
+import { type AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3Cache<T> extends Cache<T> {
   constructor(private readonly bucket: AwsS3Bucket) {

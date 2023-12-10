@@ -1,7 +1,7 @@
 import { toUint8Array } from "@raviqqe/loscore/async";
 import { type ByteStream } from "../byte-stream.js";
 import { StreamCache } from "../stream-cache.js";
-import { AwsS3Bucket } from "./aws-s3-bucket.js";
+import { type AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3StreamCache extends StreamCache {
   constructor(private readonly bucket: AwsS3Bucket) {
