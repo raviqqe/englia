@@ -5,8 +5,8 @@ import {
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
-import { Cache } from "../cache.js";
 import { toString, toStringStream } from "@raviqqe/loscore/async";
+import { Cache } from "../cache.js";
 
 export class AwsS3Cache<T> extends Cache<T> {
   private readonly client: S3Client;
@@ -41,7 +41,11 @@ export class AwsS3Cache<T> extends Cache<T> {
       /* eslint-enable @typescript-eslint/naming-convention */
 
       return stream
-        ? (JSON.parse(await toString(toStringStream(stream))) as T)
+        ? (JSON.parse(
+            await toString(
+              toStringStream(stream as ReadableStream<Uint8Array>),
+            ),
+          ) as T)
         : null;
     } catch (error) {
       if (error instanceof NoSuchKey) {
