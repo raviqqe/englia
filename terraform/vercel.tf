@@ -15,11 +15,18 @@ resource "vercel_project" "main" {
   }
 }
 
-resource "vercel_project_environment_variable" "cloudflare_api_token" {
+resource "vercel_project_environment_variable" "cloudflare_api_token_production" {
   project_id = vercel_project.main.id
   key        = "CLOUDFLARE_API_TOKEN"
-  value      = cloudflare_api_token.main.value
-  target     = ["production", "preview", "development"]
+  value      = cloudflare_api_token.production.value
+  target     = ["production"]
+}
+
+resource "vercel_project_environment_variable" "cloudflare_api_token_staging" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_API_TOKEN"
+  value      = cloudflare_api_token.staging.value
+  target     = ["preview", "development"]
 }
 
 resource "vercel_project_environment_variable" "cloudflare_kv_production" {
