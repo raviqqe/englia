@@ -60,9 +60,11 @@ export const parseDefinition = (html: string): WordDefinition | null => {
   }
 
   const languages = page()(nodeInput(node.firstChild));
-  const [language] = compact(
-    languageIds.map((id) => languages.find((language) => language.id === id)),
-  );
+  const [language] = [
+    ...compact(
+      languageIds.map((id) => languages.find((language) => language.id === id)),
+    ),
+  ];
 
   return language ? { etymologies: language.etymologies } : null;
 };
@@ -381,7 +383,7 @@ const definitionAttribute = (): Parser<ChildNode, Attribute> =>
 const quotations = (): Parser<ChildNode, Quotation[]> =>
   inner(
     skipTo(element((element) => hasTag(element, "ul"))),
-    map(many(quotation()), compact),
+    map(many(quotation()), (values) => [...compact(values)]),
   );
 
 export const quotation = (): Parser<ChildNode, Quotation | null> =>
@@ -411,7 +413,9 @@ const unwrappedQuotation = (): Parser<ChildNode, Quotation | null> =>
         material && lines.length
           ? {
               material,
-              quotation: normalizeText(compact(lines).join(multiLineSeparator)),
+              quotation: normalizeText(
+                [...compact(lines)].join(multiLineSeparator),
+              ),
             }
           : null,
     ),
@@ -464,7 +468,7 @@ const textLike = (): Parser<ChildNode, string> =>
           not(block()),
         ),
       ),
-      compact,
+      (values) => [...compact(values)],
     ),
   );
 

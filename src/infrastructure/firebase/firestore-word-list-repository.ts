@@ -62,9 +62,11 @@ export class FirestoreWordListRepository implements WordListRepository {
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
-      yield compact(
-        result.docs.map((snapshot) => this.convertSnapshot(snapshot)),
-      );
+      yield [
+        ...compact(
+          result.docs.map((snapshot) => this.convertSnapshot(snapshot)),
+        ),
+      ];
 
       result = await getDocs(query(listQuery, startAfter(last(result.docs))));
     }
