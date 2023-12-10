@@ -35,3 +35,17 @@ resource "vercel_project_environment_variable" "cloudflare_kv_staging" {
   value      = cloudflare_workers_kv_namespace.staging.title
   target     = ["preview", "development"]
 }
+
+resource "vercel_project_environment_variable" "cloudflare_r2_production" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_R2_BUCKET"
+  value      = cloudflare_r2_bucket.production.name
+  target     = ["production"]
+}
+
+resource "vercel_project_environment_variable" "cloudflare_r2_staging" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_R2_BUCKET"
+  value      = cloudflare_r2_bucket.staging.name
+  target     = ["preview", "development"]
+}
