@@ -3,7 +3,7 @@ variable "name" {
 }
 
 variable "vercel_project_id" {
-  type = list(string)
+  type = string
 }
 
 variable "vercel_scopes" {
