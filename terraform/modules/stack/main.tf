@@ -31,3 +31,24 @@ resource "cloudflare_api_token" "main" {
     }
   }
 }
+
+resource "vercel_project_environment_variable" "cloudflare_kv" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_KV_NAMESPACE"
+  value      = cloudflare_workers_kv_namespace.main.title
+  target     = var.vercel_scopes
+}
+
+resource "vercel_project_environment_variable" "cloudflare_r2" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_R2_BUCKET"
+  value      = cloudflare_r2_bucket.main.name
+  target     = var.vercel_scopes
+}
+
+resource "vercel_project_environment_variable" "cloudflare_api_token" {
+  project_id = vercel_project.main.id
+  key        = "CLOUDFLARE_API_TOKEN"
+  value      = cloudflare_api_token.main.value
+  target     = var.vercel_scopes
+}
