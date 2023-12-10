@@ -1,0 +1,33 @@
+data "cloudflare_accounts" "main" {}
+
+locals {
+  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+}
+
+resource "cloudflare_workers_kv_namespace" "main" {
+  title      = "dictioanry-%{var.name}"
+}
+
+resource "cloudflare_r2_bucket" "main" {
+  account_id = local.cloudflare_account.id
+  name       = "dictioanry-%{var.name}"
+}
+
+data "cloudflare_api_token_permission_groups" "all" {}
+
+resource "cloudflare_api_token" "main" {
+  name = "dictionary-%{var.name}"
+
+  policy {
+    permission_groups = [
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
+      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Read"],
+      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
+    ]
+    resources = {
+      "com.cloudflare.api.account.${local.cloudflare_account.id}"                                                  = "*"
+      "com.cloudflare.edge.r2.bucket.${local.cloudflare_account.id}_default_${cloudflare_r2_bucket.main.id}" = "*"
+    }
+  }
+}
