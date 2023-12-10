@@ -9,4 +9,8 @@ resource "vercel_project" "main" {
     repo              = "raviqqe/dictionary"
     production_branch = "main"
   }
+
+  vercel_authentication {
+    deployment_type = "standard_protection"
+  }
 }
