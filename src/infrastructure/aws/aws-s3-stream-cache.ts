@@ -31,7 +31,7 @@ export class AwsS3StreamCache extends StreamCache {
     });
   }
 
-  public async get(key: string): Promise<ByteStream | null> {
+  public async get(key: string): Promise<ByteStream | undefined> {
     try {
       /* eslint-disable @typescript-eslint/naming-convention */
       const { Body } = await this.client.send(
@@ -39,10 +39,10 @@ export class AwsS3StreamCache extends StreamCache {
       );
       /* eslint-enable @typescript-eslint/naming-convention */
 
-      return Body?.transformToWebStream() ?? null;
+      return Body?.transformToWebStream();
     } catch (error) {
       if (error instanceof NoSuchKey) {
-        return null;
+        return undefined;
       }
 
       throw error;

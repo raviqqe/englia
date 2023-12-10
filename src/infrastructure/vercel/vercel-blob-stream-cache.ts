@@ -11,10 +11,10 @@ export class VercelBlobStreamCache
     super();
   }
 
-  public async get(key: string): Promise<ByteStream | null> {
+  public async get(key: string): Promise<ByteStream | undefined> {
     const response = await this.blob.get(key);
 
-    return response?.body ?? null;
+    return response?.body ?? undefined;
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {

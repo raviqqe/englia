@@ -5,10 +5,10 @@ import { type ObjectStorage } from "../object-storage.js";
 export class VercelBlobObjectStorage implements ObjectStorage {
   constructor(private readonly namespace: string) {}
 
-  public async get(id: string): Promise<ByteStream | null> {
+  public async get(id: string): Promise<ByteStream | undefined> {
     const response = await fetch(id);
 
-    return response?.body ?? null;
+    return response?.body ?? undefined;
   }
 
   public async set(value: ByteStream): Promise<string> {

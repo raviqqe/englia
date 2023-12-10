@@ -5,7 +5,7 @@ import { type StreamCache } from "../stream-cache.js";
 
 export const streamCache: Mocked<StreamCache & DeletableCache> = {
   delete: vi.fn(async (_: string) => {}),
-  get: vi.fn(async (_: string) => null),
+  get: vi.fn(async (_: string) => undefined),
   getOrSet: vi.fn(async (_key: string, callback: () => Promise<ByteStream>) =>
     callback(),
   ),
