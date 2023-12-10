@@ -36,7 +36,7 @@ export class AwsS3StreamCache extends StreamCache {
     );
     /* eslint-enable @typescript-eslint/naming-convention */
 
-    return Body instanceof ReadableStream ? Body : null;
+    return Body?.transformToWebStream();
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
