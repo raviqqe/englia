@@ -6,6 +6,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { type ByteStream } from "../byte-stream.js";
 import { StreamCache } from "../stream-cache.js";
+import { toUint8Array } from "@raviqqe/loscore/async";
 
 export class AwsS3StreamCache extends StreamCache {
   private readonly client: S3Client;
@@ -48,11 +49,14 @@ export class AwsS3StreamCache extends StreamCache {
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
+    const array = await toUint8Array(value);
+
     /* eslint-disable @typescript-eslint/naming-convention */
     await this.client.send(
       new PutObjectCommand({
-        Body: value,
+        Body: array,
         Bucket: this.bucket,
+        ContentLength: array.length,
         Key: this.getKey(key),
       }),
     );
