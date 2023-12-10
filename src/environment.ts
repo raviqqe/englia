@@ -12,7 +12,9 @@ export const baseUrl = `https://${configuration.domain}`;
 
 export const cloudflare = {
   kvNamespace: getEnvironmentVariable("CLOUDFLARE_KV_NAMESPACE"),
-  r2AccessKeyId: getEnvironmentVariable("CLOUDFLARE_R2_ACCESS_KEY_ID"),
-  r2Bucket: getEnvironmentVariable("CLOUDFLARE_R2_BUCKET"),
-  r2SecretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
+  r2: {
+    accessKeyId: getEnvironmentVariable("CLOUDFLARE_R2_ACCESS_KEY_ID"),
+    bucket: getEnvironmentVariable("CLOUDFLARE_R2_BUCKET"),
+    secretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
+  },
 };
