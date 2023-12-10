@@ -7,7 +7,7 @@ import {
 import { type ByteStream } from "../byte-stream.js";
 import { type ObjectStorage } from "../object-storage.js";
 
-export class CloudflareR2ObjectStorage implements ObjectStorage {
+export class AwsS3ObjectStorage implements ObjectStorage {
   private readonly client: S3Client;
 
   constructor(
