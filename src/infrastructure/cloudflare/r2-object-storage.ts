@@ -1,21 +1,51 @@
 import { ByteStream } from "../byte-stream.js";
 import { ObjectStorage } from "../object-storage.js";
-import { S3Client } from "@aws-sdk/client-s3";
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 
 export class CloudflareR2ObjectStorage implements ObjectStorage {
   private readonly client: S3Client;
 
-  constructor() {
+  constructor(
+    private readonly bucket: string,
+    private readonly namespace: string[],
+  ) {
     this.client = new S3Client({});
   }
 
   public async get(id: string): Promise<ByteStream | null> {
-    return null;
+    /* eslint-disable @typescript-eslint/naming-convention */
+    return this.client.send(
+      new GetObjectCommand({ Bucket: this.bucket, Key: idhis.generateId() }),
+    );
+    /* eslint-enable @typescript-eslint/naming-convention */
   }
 
   public async set(value: ByteStream): Promise<string> {
-    return "";
+    const id = await this.generateId();
+
+    /* eslint-disable @typescript-eslint/naming-convention */
+    await this.client.send(
+      new PutObjectCommand({ Body: value, Bucket: this.bucket, Key: id }),
+    );
+    /* eslint-enable @typescript-eslint/naming-convention */
+
+    return id;
   }
 
-  public async delete(id: string): Promise<void> {}
+  public async delete(id: string): Promise<void> {
+    /* eslint-disable @typescript-eslint/naming-convention */
+    await this.client.send(
+      new DeleteObjectCommand({ Bucket: this.bucket, Key: id }),
+    );
+    /* eslint-enable @typescript-eslint/naming-convention */
+  }
+
+  private generateId(): string {
+    return [...this.namespace, crypto.randomUUID()].join("/");
+  }
 }
