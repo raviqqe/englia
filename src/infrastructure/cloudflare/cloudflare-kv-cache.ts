@@ -1,6 +1,7 @@
 import { Cache } from "../cache.js";
+import { DeletableCache } from "../deletable-cache.js";
 
-export class CloudflareKvCache<T> extends Cache<T> {
+export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly headers: Record<string, string>;
 
   constructor(
@@ -26,6 +27,13 @@ export class CloudflareKvCache<T> extends Cache<T> {
       body: JSON.stringify(value),
       headers: this.headers,
       method: "put",
+    });
+  }
+
+  public async delete(key: string): Promise<void> {
+    await fetch(this.buildUrl(key), {
+      headers: this.headers,
+      method: "delete",
     });
   }
 
