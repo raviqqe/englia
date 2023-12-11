@@ -15,16 +15,13 @@ resource "vercel_project" "main" {
   }
 }
 
-resource "vercel_project_domain" "englia_app" {
+resource "vercel_project_domain" "main" {
   project_id = vercel_project.main.id
   domain     = "englia.app"
-
-  redirect             = vercel_project_domain.example.domain
-  redirect_status_code = 307
 }
 
 
-resource "vercel_project_domain" "englia_app" {
+resource "vercel_project_domain" "deprecated" {
   for_each   = ["www.englia.app", "code2d.org", "dictionary.code2d.org"]
   project_id = vercel_project.main.id
   domain     = each.value
