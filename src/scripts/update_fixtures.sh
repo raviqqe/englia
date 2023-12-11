@@ -3,5 +3,5 @@
 set -e
 
 for word in $(echo test/wiktionary/definition/* | grep -o '[^/]*\.html' | sed 's/\.html$//'); do
-  npm run build:fixture -- "$(echo $word | sed 's/-/ /g')"
+  npm run fixture:build -- "$(echo $word | sed 's/-/ /g')"
 done
