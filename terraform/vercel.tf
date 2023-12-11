@@ -22,7 +22,7 @@ resource "vercel_project_domain" "main" {
 
 
 resource "vercel_project_domain" "deprecated" {
-  for_each   = ["www.englia.app", "code2d.org", "dictionary.code2d.org"]
+  for_each   = toset(["www.englia.app", "code2d.org", "dictionary.code2d.org"])
   project_id = vercel_project.main.id
   domain     = each.value
 
