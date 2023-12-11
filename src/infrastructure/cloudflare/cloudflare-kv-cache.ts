@@ -1,9 +1,14 @@
-import { parse, array, literal, object, unknown } from "valibot";
+import { parse, literal, object, tuple, is, array, string } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
 
-const errorBody = object({
-  errors: array(unknown()),
+const errorBodyType = object({
+  errors: array(object({ message: string() })),
+  success: literal(false),
+});
+
+const notFoundBodyType = object({
+  errors: tuple([object({ code: literal(10009) })]),
   success: literal(false),
 });
 
@@ -30,9 +35,13 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
       await fetch(this.buildUrl(key), { headers: this.headers })
     ).json()) as unknown;
 
-    try {
-      parse(errorBody, body);
+    if (is(notFoundBodyType, body)) {
       return undefined;
+    }
+
+    try {
+      const errorBody = parse(errorBodyType, body);
+      throw new Error(errorBody.errors[0]?.message, { cause: errorBody });
     } catch (_) {
       return body as T;
     }
