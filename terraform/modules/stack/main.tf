@@ -48,11 +48,11 @@ resource "vercel_project_environment_variable" "cloudflare_account_id" {
   value      = var.cloudflare_account_id
 }
 
-resource "vercel_project_environment_variable" "cloudflare_kv_namespace" {
+resource "vercel_project_environment_variable" "cloudflare_kv_namespace_id" {
   project_id = var.vercel_project_id
   target     = var.vercel_target
-  key        = "CLOUDFLARE_KV_NAMESPACE"
-  value      = cloudflare_workers_kv_namespace.main.title
+  key        = "CLOUDFLARE_KV_NAMESPACE_ID"
+  value      = cloudflare_workers_kv_namespace.main.id
 }
 
 resource "vercel_project_environment_variable" "cloudflare_r2_bucket" {
