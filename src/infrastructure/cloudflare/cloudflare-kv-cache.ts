@@ -26,9 +26,9 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   public async get(key: string): Promise<T | undefined> {
-    const body = await (
+    const body = (await (
       await fetch(this.buildUrl(key), { headers: this.headers })
-    ).json();
+    ).json()) as unknown;
 
     try {
       parse(errorBody, body);
