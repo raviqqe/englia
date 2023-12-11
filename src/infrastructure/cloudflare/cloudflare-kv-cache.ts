@@ -6,13 +6,11 @@ export class CloudflareKvCache<T> extends Cache<T> {
   constructor(
     private readonly accountId: string,
     private readonly namespaceId: string,
-    apitoken: string,
+    apiToken: string,
   ) {
     super();
 
-    this.headers = {
-      authorization: `Bearer ${process.env.CLOUDFLARE_KV_API_TOKEN}`,
-    };
+    this.headers = { authorization: `Bearer ${apiToken}` };
   }
 
   public async get(key: string): Promise<T | undefined> {
