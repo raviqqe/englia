@@ -1,5 +1,5 @@
 import { Cache } from "../cache.js";
-import { DeletableCache } from "../deletable-cache.js";
+import { type DeletableCache } from "../deletable-cache.js";
 
 export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly headers: Record<string, string>;

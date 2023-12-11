@@ -1,7 +1,7 @@
 import { map, range } from "@raviqqe/loscore";
+import { measureTime } from "@/infrastructure/benchmark.js";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
-import { measureTime } from "@/infrastructure/benchmark.js";
 
 const cache = new VercelBlobCache(new VercelBlob("test"));
 

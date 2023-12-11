@@ -1,7 +1,7 @@
 import { map, range } from "@raviqqe/loscore";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { measureTime } from "@/infrastructure/benchmark.js";
 import * as environment from "@/environment.js";
+import { measureTime } from "@/infrastructure/benchmark.js";
+import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
 
 const cache = new CloudflareKvCache(
   environment.cloudflare.accountId,
