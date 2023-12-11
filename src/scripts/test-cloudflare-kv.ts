@@ -1,7 +1,8 @@
-import { map, range } from "@raviqqe/loscore";
 import * as environment from "@/environment.js";
 import { measureTime } from "@/infrastructure/benchmark.js";
 import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
+
+const key = "foo";
 
 const cache = new CloudflareKvCache(
   environment.cloudflare.accountId,
@@ -10,18 +11,6 @@ const cache = new CloudflareKvCache(
   ["test"],
 );
 
-const data = [
-  ...map(range(32, 127), (character) => String.fromCharCode(character)),
-].join("");
-const key = new URLSearchParams({
-  bar: data,
-  baz: data,
-  foo: data,
-}).toString();
-
-// eslint-disable-next-line no-console
-console.log({ key });
-
-await measureTime("delete", () => cache.delete(key));
-await measureTime("set", () => cache.set(key, { color: "red" }));
+await measureTime("set", () => cache.set(key, { name: "john" }));
 await measureTime("get", () => cache.get(key));
+await measureTime("delete", () => cache.delete(key));
