@@ -14,12 +14,15 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
 
     this.headers = {
       authorization: `Bearer ${apiToken}`,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
       "content-type": "application/json",
     };
   }
 
   public async get(key: string): Promise<T | undefined> {
-    return (await fetch(this.buildUrl(key), { headers: this.headers })).json();
+    return (await (
+      await fetch(this.buildUrl(key), { headers: this.headers })
+    ).json()) as T;
   }
 
   public async set(key: string, value: T): Promise<void> {

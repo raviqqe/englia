@@ -1,7 +1,7 @@
 export const measureTime = async <T>(
   name: string,
   callback: () => Promise<T>,
-) => {
+): Promise<void> => {
   const time = Date.now();
 
   const value = await callback();
