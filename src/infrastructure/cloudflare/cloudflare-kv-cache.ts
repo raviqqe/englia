@@ -6,8 +6,8 @@ export class CloudflareKvCache<T> extends Cache<T> {
   constructor(
     private readonly accountId: string,
     private readonly namespaceId: string,
-    private readonly namespace: string[],
     apiToken: string,
+    private readonly namespace: string[],
   ) {
     super();
 

@@ -1,15 +1,7 @@
 import { map, range } from "@raviqqe/loscore";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
-
-const measureTime = async <T>(name: string, callback: () => Promise<T>) => {
-  const time = Date.now();
-
-  const value = await callback();
-
-  // eslint-disable-next-line no-console
-  console.log({ name, time: Date.now() - time, value });
-};
+import { measureTime } from "@/infrastructure/benchmark.js";
 
 const cache = new VercelBlobCache(new VercelBlob("test"));
 
