@@ -2,7 +2,10 @@ import { parse, array, literal, object, unknown } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
 
-const errorBody = object({ success: literal(false), errors: array(unknown()) });
+const errorBody = object({
+  errors: array(unknown()),
+  success: literal(false),
+});
 
 export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly headers: Record<string, string>;
