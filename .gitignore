@@ -1,5 +1,6 @@
 *.bin
 *.tsbuildinfo
+.env.*
 .next
 .sentryclirc
 .vercel
