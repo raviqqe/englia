@@ -319,7 +319,7 @@ exports[`parses a page of apple 1`] = `
                   "values": [],
                 },
               ],
-              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to post-Biblical Christian tradition; the forbidden fruit.",
+              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to modern Christian tradition; the forbidden fruit.",
               "examples": [],
               "quotations": [
                 {
@@ -1872,7 +1872,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, Act II, scene i",
+                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, (please specify the page)",
                   "quotation": "His loftie browes in foldes, do figure death,And in their ſmoothneſſe, amitie and life:",
                 },
                 {
@@ -2064,7 +2064,7 @@ exports[`parses a page of fire 1`] = `
                   "values": [],
                 },
                 {
-                  "name": "figuratively",
+                  "name": "figurative",
                   "values": [],
                 },
               ],
@@ -2098,6 +2098,10 @@ exports[`parses a page of fire 1`] = `
                 {
                   "material": "1687, Francis Atterbury, An Answer to Some Considerations on the Spirit of Martin Luther and the Original of the Reformation; […], Oxford, Oxfordshire: […] [Sheldonian] Theater",
                   "quotation": "He had fire in his temper.",
+                },
+                {
+                  "material": "1829, Edgar Allan Poe, “Tamerlane”, in Al Aaraaf, Tamerlane and Minor Poems",
+                  "quotation": "You call it hope—that fire of fire!It is but agony of desire: […]",
                 },
               ],
               "subDefinitions": [],
@@ -3086,6 +3090,10 @@ exports[`parses a page of go 1`] = `
                     {
                       "material": "1596, Edmund Spenser, “Book IV, Canto XI”, in The Faerie Queene. […], part II (books IV–VI), London: […] [Richard Field] for William Ponsonby, stanza 39, page 167",
                       "quotation": "And following Dee, which Britons long ygone / Did call diuine, that doth by Cheſter tend; […]",
+                    },
+                    {
+                      "material": "1850, [Alfred, Lord Tennyson], In Memoriam, London: Edward Moxon, […], canto XII",
+                      "quotation": "Like her I go; I cannot stay;⁠I leave this mortal ark behind,A weight of nerves without a mind,And leave the cliffs, and haste away […]",
                     },
                   ],
                   "subDefinitions": [],
@@ -4742,7 +4750,7 @@ exports[`parses a page of intense 1`] = `
             {
               "attributes": [
                 {
-                  "name": "also figuratively",
+                  "name": "also figurative",
                   "values": [],
                 },
               ],
@@ -4908,7 +4916,7 @@ exports[`parses a page of possess 1`] = `
                       "quotation": "Resolving to possess myself in some quiet if it might be, in a time of so great jealosy, I built by my Brother's permission a study, made a fishpond, an island, and some other solitudes and retirements, at Wotton, which gave the first occasion of improving them to those water-works and gardens which afterwards succeeded them.",
                     },
                     {
-                      "material": "1711 August 18 (Gregorian calendar), Joseph Addison, Richard Steele [et al.], “TUESDAY, August 7, 1711”, in The Spectator, number 137; republished in Alexander Chalmers, editor, The Spectator; a New Edition, […], volume II, New York, N.Y.: D[aniel] Appleton & Company, 1853, page 218",
+                      "material": "1711 August 18 (Gregorian calendar), [Joseph Addison; Richard Steele et al.], “TUESDAY, August 7, 1711”, in The Spectator, number 137; republished in Alexander Chalmers, editor, The Spectator; a New Edition, […], volume II, New York, N.Y.: D[aniel] Appleton & Company, 1853, page 218",
                       "quotation": "Uneasy persons, who cannot possess their own minds, vent their spleen upon all who depend upon them; […]",
                     },
                     {
@@ -5548,7 +5556,7 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1528 October 12 (Gregorian calendar), William Tyndale, “Of the Sacramentes”, in The Obedience of [a] Christen Man, […], [London: […] Thomas Ranalde and Wyllyam Hyll, and are to be solde […] by Rychard Iugge […]], published , folio clvii, verso",
+                  "material": "1528 October 12 (Gregorian calendar), Willyam Tyndale [i.e., William Tyndale], “Of the Sacramentes”, in The Obedience of [a] Christen Man, […], [London: […] Thomas Ranalde and Wyllyam Hyll, and are to be solde […] by Rychard Iugge […]], published , folio clvii, verso",
                   "quotation": "[T]herfore, I red the [thee], gette the [thee] to gods vvorde and thereby trye all doctrine, and agaynſte that receaue no thinge.",
                 },
                 {
