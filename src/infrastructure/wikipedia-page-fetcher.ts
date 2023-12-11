@@ -32,15 +32,11 @@ export interface WikipediaPage {
 export class WikipediaPageFetcher {
   constructor(
     private readonly httpClient: JsonHttpClient,
-    private readonly cache: Cache<{ page: WikipediaPage | null }>,
+    private readonly cache: Cache<WikipediaPage | null>,
   ) {}
 
   public async fetch(word: string): Promise<WikipediaPage | null> {
-    return (
-      await this.cache.getOrSet(word, async () => ({
-        page: await this.fetchWithoutCache(word),
-      }))
-    ).page;
+    return this.cache.getOrSet(word, () => this.fetchWithoutCache(word));
   }
 
   private async fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
