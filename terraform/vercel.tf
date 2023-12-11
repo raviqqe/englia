@@ -25,8 +25,9 @@ resource "vercel_project_domain" "englia_app" {
 
 
 resource "vercel_project_domain" "englia_app" {
+  for_each   = ["www.englia.app", "code2d.org", "dictionary.code2d.org"]
   project_id = vercel_project.main.id
-  domain     = for domain in ["www.englia.app", "dictionary.code2d.org"] : domain
+  domain     = each.value
 
   redirect             = vercel_project_domain.englia_app.domain
   redirect_status_code = 307
