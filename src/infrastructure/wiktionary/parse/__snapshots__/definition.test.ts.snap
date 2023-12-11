@@ -4616,6 +4616,98 @@ exports[`parses a page of hiking 1`] = `
 }
 `;
 
+exports[`parses a page of idiomatic 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "more idiomatic",
+                },
+              ],
+            },
+            {
+              "name": "superlative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "most idiomatic",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Pertaining or conforming to idiom, the natural mode of expression of a language.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "Resembling or characteristic of an idiom.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "music",
+                  "values": [],
+                },
+              ],
+              "description": "Relating to parts or pieces which are written both within the natural physical limitations of the instrument and human body and, less so or less often, the styles of playing used on specific instruments.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "idiomatics",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "Synonym of idiom",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2003, Thiery Dutoit, Yannis Stylianou, “Text-to-Speech Synthesis”, in Ruslan Mitkov, editor, The Oxford Handbook of Computational Linguistics‎, Oxford University Press, page 325",
+                  "quotation": "A preprocessing (or text normalization) module is necessary as a front end, since TTS [text-to-speech] systems should in principle be able to read any text, including numbers, abbreviations, acronyms, and idiomatics in any format.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/ˌɪdi.əˈmætɪk/",
+      "word": "idiomatic",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of intense 1`] = `
 {
   "etymologies": [
