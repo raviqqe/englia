@@ -26,6 +26,6 @@ resource "vercel_project_domain" "deprecated" {
   project_id = vercel_project.main.id
   domain     = each.value
 
-  redirect             = vercel_project_domain.englia_app.domain
+  redirect             = vercel_project_domain.main.domain
   redirect_status_code = 307
 }
