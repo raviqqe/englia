@@ -10,20 +10,20 @@ export class CloudflareKvCache<T> extends Cache<T> {
   ) {
     super();
 
-    this.headers = { authorization: `Bearer ${apiToken}` };
+    this.headers = {
+      authorization: `Bearer ${apiToken}`,
+      "content-type": "application/json",
+    };
   }
 
   public async get(key: string): Promise<T | undefined> {
-    return (await fetch(this.buildUrl(key))).json();
+    return (await fetch(this.buildUrl(key), { headers: this.headers })).json();
   }
 
   public async set(key: string, value: T): Promise<void> {
     await fetch(this.buildUrl(key), {
       body: JSON.stringify(value),
-      headers: {
-        ...this.headers,
-        "content-type": "application/json",
-      },
+      headers: this.headers,
       method: "put",
     });
   }
