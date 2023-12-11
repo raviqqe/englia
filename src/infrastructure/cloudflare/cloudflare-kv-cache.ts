@@ -6,6 +6,7 @@ export class CloudflareKvCache<T> extends Cache<T> {
   constructor(
     private readonly accountId: string,
     private readonly namespaceId: string,
+    private readonly namespace: string[],
     apiToken: string,
   ) {
     super();
@@ -29,6 +30,8 @@ export class CloudflareKvCache<T> extends Cache<T> {
   }
 
   private buildUrl(key: string): string {
+    key = [...this.namespace, key].join(":");
+
     return `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/values/${key}`;
   }
 }
