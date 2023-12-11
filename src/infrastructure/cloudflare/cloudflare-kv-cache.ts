@@ -1,5 +1,8 @@
+import { parse, array, literal, object, unknown } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
+
+const errorBody = object({ success: literal(false), errors: array(unknown()) });
 
 export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly headers: Record<string, string>;
@@ -20,9 +23,16 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   public async get(key: string): Promise<T | undefined> {
-    return (await (
+    const body = await (
       await fetch(this.buildUrl(key), { headers: this.headers })
-    ).json()) as T;
+    ).json();
+
+    try {
+      parse(errorBody, body);
+      return undefined;
+    } catch (_) {
+      return body as T;
+    }
   }
 
   public async set(key: string, value: T): Promise<void> {
