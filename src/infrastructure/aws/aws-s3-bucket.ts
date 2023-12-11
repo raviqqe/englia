@@ -76,6 +76,6 @@ export class AwsS3Bucket {
   }
 
   private getKey(key: string): string {
-    return [...this.namespace, key].join("/");
+    return [...this.namespace, key].map(encodeURIComponent).join("/");
   }
 }
