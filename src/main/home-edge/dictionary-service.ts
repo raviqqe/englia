@@ -20,7 +20,7 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
             ...environment.cloudflare.r2,
             namespace: [
               "wiktionary",
-              configuration.wiktionary.definition.version.toString(),
+              `v${configuration.wiktionary.definition.version}`,
             ],
           }),
         ),
