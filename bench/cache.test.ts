@@ -32,7 +32,7 @@ beforeEach(() => {
 for (const [name, cache] of Object.entries(caches)) {
   describe(`${name} cache`, () => {
     bench("gets an empty value", () => {
-      expect(cache.get("key")).toBe(undefined);
+      expect(cache.get("foo")).toBe(undefined);
     });
   });
 }

@@ -8,5 +8,8 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.ts{,x}"],
     setupFiles: "src/test.ts",
+    benchmark: {
+      include: ["bench/**/*.test.ts{,x}"],
+    },
   },
 });
