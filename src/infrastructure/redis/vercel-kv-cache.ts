@@ -5,7 +5,7 @@ import { buildKey } from "./utility.js";
 
 export class VercelKvCache<T> extends Cache<T> implements DeletableCache {
   constructor(
-    private readonly namespace: string,
+    private readonly namespace: string[],
     private readonly expiry?: number,
   ) {
     super();
@@ -32,6 +32,6 @@ export class VercelKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   private buildKey(key: string): string {
-    return buildKey([this.namespace], key);
+    return buildKey(this.namespace, key);
   }
 }
