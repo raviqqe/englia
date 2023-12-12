@@ -6172,6 +6172,10 @@ exports[`parses a page of sound 1`] = `
                   "material": "1667, John Milton, “Book I”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873,",
                   "quotation": "The warlike sound Of trumpets loud and clarions.",
                 },
+                {
+                  "material": "1905, [Edward Plunkett,] Lord Dunsany, The Gods of Pegāna‎, London: Elkin Mathews, […], page 88",
+                  "quotation": "Through all the Worlds are sounds, the noises of moving, and the echoes of voices and song; but upon the River is no sound ever heard, for there all echoes die.",
+                },
               ],
               "subDefinitions": [],
             },
