@@ -11,7 +11,7 @@ export const parseFrequencyList = (xml: string): string[] => {
   }
 
   return cssSelect
-    .selectAll("a[href^=/wiki/]", node)
+    .selectAll("div.mw-parser-output > p > a[href^=/wiki/]", node)
     .map(
       (node) =>
         node.type === ElementType.Tag &&
