@@ -1,6 +1,6 @@
-import { textHttpClient } from "@/main/edge/text-http-client.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { textHttpClient } from "@/main/edge/text-http-client.js";
 
 const url =
   "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";
