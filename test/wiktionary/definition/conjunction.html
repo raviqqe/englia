@@ -269,13 +269,13 @@
 <ul><li><span typeof="mw:File"><a href="https://en.wikipedia.org/wiki/conjunction" title="w:conjunction"><img src="//upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/15px-Wikipedia-logo-v2.svg.png" decoding="async" width="15" height="14" class="mw-file-element" srcset="//upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/23px-Wikipedia-logo-v2.svg.png 1.5x, //upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/30px-Wikipedia-logo-v2.svg.png 2x" data-file-width="103" data-file-height="94" /></a></span> <b class="Latn" lang="en"><a href="https://en.wikipedia.org/wiki/conjunction" class="extiw" title="w:conjunction">conjunction</a></b> on  Wikipedia.<span class="interProject"><a href="https://en.wikipedia.org/wiki/conjunction" class="extiw" title="w:conjunction">Wikipedia </a></span></li></ul>
 <!-- 
 NewPP limit report
-Parsed by mw2375
-Cached time: 20231211105625
+Parsed by mw2283
+Cached time: 20231212085818
 Cache expiry: 2592000
 Reduced expiry: false
 Complications: [vary‐revision‐sha1, show‐toc]
-CPU time usage: 1.106 seconds
-Real time usage: 1.423 seconds
+CPU time usage: 1.378 seconds
+Real time usage: 1.702 seconds
 Preprocessor visited node count: 6061/1000000
 Post‐expand include size: 138605/2097152 bytes
 Template argument size: 3611/2097152 bytes
@@ -283,24 +283,36 @@ Highest expansion depth: 12/100
 Expensive parser function count: 2/500
 Unstrip recursion depth: 0/20
 Unstrip post‐expand size: 231/5000000 bytes
-Lua time usage: 0.845/10.000 seconds
-Lua memory usage: 37576264/104857600 bytes
+Lua time usage: 1.047/10.000 seconds
+Lua memory usage: 37327039/104857600 bytes
+Lua Profile:
+    ?                                                                260 ms       25.5%
+    recursiveClone <mwInit.lua:41>                                   140 ms       13.7%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::gsub       80 ms        7.8%
+    type                                                              60 ms        5.9%
+    pcall                                                             60 ms        5.9%
+    validateData <mw.lua:728>                                         60 ms        5.9%
+    init <Module:string_utilities>                                    40 ms        3.9%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::expandTemplate       40 ms        3.9%
+    doTempSubstitutions <Module:languages:132>                        40 ms        3.9%
+    <mw.lua:694>                                                      20 ms        2.0%
+    [others]                                                         220 ms       21.6%
 Number of Wikibase entities loaded: 0/400
 -->
 <!--
 Transclusion expansion time report (%,ms,calls,template)
-100.00% 1259.895      1 -total
- 36.19%  455.994    141 Template:t+
- 20.38%  256.754     59 Template:t
- 10.25%  129.084      7 Template:quote-book
-  6.10%   76.806      1 Template:also
-  5.90%   74.342      1 Template:RQ:Eliot_Middlemarch
-  3.50%   44.129      5 Template:lb
-  3.03%   38.216      1 Template:root
-  2.86%   36.034     13 Template:categorize
-  2.69%   33.904      4 Template:no_deprecated_lang_param_usage
+100.00% 1515.316      1 -total
+ 37.11%  562.340    141 Template:t+
+ 20.04%  303.602     59 Template:t
+  9.66%  146.373      7 Template:quote-book
+  6.21%   94.121      1 Template:also
+  5.29%   80.219      1 Template:RQ:Eliot_Middlemarch
+  3.37%   51.046      5 Template:lb
+  3.05%   46.237     13 Template:categorize
+  3.03%   45.925      1 Template:root
+  2.51%   38.041      7 Template:t-needed
 -->
 
-<!-- Saved in parser cache with key enwiktionary:pcache:idhash:2069-0!canonical and timestamp 20231211105624 and revision id 76784632. Rendering was triggered because: page-view
+<!-- Saved in parser cache with key enwiktionary:pcache:idhash:2069-0!canonical and timestamp 20231212085816 and revision id 76784632. Rendering was triggered because: api-parse
  -->
 </div>

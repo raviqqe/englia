@@ -37,7 +37,8 @@
     "blob:destroy": "tsx src/scripts/destroy-vercel-blob.ts",
     "blob:list": "tsx src/scripts/list-vercel-blob.ts",
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
-    "fixture:build": "tsx src/scripts/build-wiktionary-fixture.ts",
+    "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
+    "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
     "migrate": "dbmate --url ${POSTGRES_URL:-postgres://localhost:5432/foo?sslmode=disable} up",
     "sentry:login": "sentry-cli login"
