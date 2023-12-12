@@ -21,18 +21,16 @@ const caches = {
   vercelKv: new VercelKvCache(["bench", "v1"]),
 };
 
-beforeEach(() => {
-  for (const [name, cache] of Object.entries(caches)) {
-    bench(`gets an empty value from ${name}`, async () => {
-      expect(await cache.get("key")).toBe(undefined);
-    });
+beforeEach(async () => {
+  for (const cache of Object.values(caches)) {
+    await cache.delete("foo");
   }
 });
 
-for (const [name, cache] of Object.entries(caches)) {
-  describe(`${name} cache`, async () => {
-    bench("gets an empty value", async () => {
+describe(`Get an empty value`, async () => {
+  for (const [name, cache] of Object.entries(caches)) {
+    bench(name, async () => {
       expect(await cache.get("foo")).toBe(undefined);
     });
-  });
-}
+  }
+});
