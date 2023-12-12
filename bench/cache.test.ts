@@ -23,16 +23,16 @@ const caches = {
 
 beforeEach(() => {
   for (const [name, cache] of Object.entries(caches)) {
-    bench(`gets an empty value from ${name}`, () => {
-      expect(cache.get("key")).toBe(undefined);
+    bench(`gets an empty value from ${name}`, async () => {
+      expect(await cache.get("key")).toBe(undefined);
     });
   }
 });
 
 for (const [name, cache] of Object.entries(caches)) {
-  describe(`${name} cache`, () => {
-    bench("gets an empty value", () => {
-      expect(cache.get("foo")).toBe(undefined);
+  describe(`${name} cache`, async () => {
+    bench("gets an empty value", async () => {
+      expect(await cache.get("foo")).toBe(undefined);
     });
   });
 }
