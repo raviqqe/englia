@@ -1,4 +1,4 @@
-import { beforeEach, describe, bench, expect } from "vitest";
+import { beforeEach, describe, bench } from "vitest";
 import * as environment from "@/environment.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
