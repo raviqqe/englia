@@ -1,11 +1,11 @@
 import { beforeEach, describe, bench, expect } from "vitest";
 import * as environment from "@/environment.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
+import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
 import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
 import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { kysely } from "@/main/home-edge/kysely.js";
-import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
 
 const benchOptions = { warmupIterations: 2 };
 
