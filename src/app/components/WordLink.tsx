@@ -7,10 +7,7 @@ import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
 
-const ignoredWords = new Set([
-  ...configuration.commonWords,
-  ...configuration.seo.ignoredLinkWords,
-]);
+const ignoredWords = new Set(configuration.seo.ignoredLinkWords);
 
 interface Props {
   highlighted?: boolean;
@@ -30,7 +27,6 @@ export const WordLink = memo(
       <Link
         className={styles.link}
         href={buildDefinitionUrl(children)}
-        prefetch={false}
         title={buildDefinitionLinkTitle(children)}
       >
         {children}
