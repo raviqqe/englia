@@ -22,6 +22,8 @@ const caches = {
   ),
   vercelBlob: new VercelBlobCache(new VercelBlob(["bench"])),
   vercelKv: new VercelKvCache(["bench"]),
+  // TODO
+  // vercelPostgres: new PostgresCache(["bench"]),
 };
 
 beforeEach(async () => {
