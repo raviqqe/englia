@@ -4,8 +4,8 @@ import { beforeEach, describe, bench, expect } from "vitest";
 import * as environment from "@/environment.js";
 import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
-import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
+import { PostgresCache } from "@/infrastructure/postgres-cache.js";
+import { kysely } from "@/main/home-edge/kysely.js";
 
 const caches = {
   cloudflareKv: new CloudflareKvCache(
@@ -20,10 +20,11 @@ const caches = {
       namespace: ["bench"],
     }),
   ),
-  vercelBlob: new VercelBlobCache(new VercelBlob(["bench"])),
+  // TODO Enable this.
+  // Vercel Blob doesn't allow concurrent requests somehow.
+  // vercelBlob: new VercelBlobCache(new VercelBlob(["bench"])),
   vercelKv: new VercelKvCache(["bench"]),
-  // TODO
-  // vercelPostgres: new PostgresCache(["bench"]),
+  vercelPostgres: new PostgresCache(kysely, "benchmark", 1),
 };
 
 beforeEach(async () => {
