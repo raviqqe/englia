@@ -8,13 +8,13 @@ import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 import { kysely } from "@/main/home-edge/kysely.js";
 
 const caches = {
-  cloudflareKv: new CloudflareKvCache(
+  "Cloudflare KV": new CloudflareKvCache(
     environment.cloudflare.accountId,
     environment.cloudflare.apiToken,
     environment.cloudflare.kv.namespaceId,
     ["bench"],
   ),
-  cloudflareR2: new AwsS3StreamCache(
+  "Cloudflare R2": new AwsS3StreamCache(
     new AwsS3Bucket({
       ...environment.cloudflare.r2,
       namespace: ["bench"],
@@ -22,9 +22,9 @@ const caches = {
   ),
   // TODO Enable this.
   // Vercel Blob doesn't allow concurrent requests somehow.
-  // vercelBlob: new VercelBlobCache(new VercelBlob(["bench"])),
-  vercelKv: new VercelKvCache(["bench"]),
-  vercelPostgres: new PostgresCache(kysely, "benchmark", 1),
+  // "Vercel Blob": new VercelBlobCache(new VercelBlob(["bench"])),
+  "Vercel KV": new VercelKvCache(["bench"]),
+  "Vercel Postgres": new PostgresCache(kysely, "benchmark", 1),
 };
 
 beforeEach(async () => {
