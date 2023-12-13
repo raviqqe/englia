@@ -1,6 +1,7 @@
 import { parse, literal, object, tuple, is, array, string } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
+import { buildKey } from "../redis/utility.js";
 
 const errorBodyType = object({
   errors: array(object({ message: string() })),
@@ -63,7 +64,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   private buildUrl(key: string): string {
-    key = [...this.namespace, key].join(":");
+    key = buildKey(this.namespace, key);
 
     return `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/values/${key}`;
   }

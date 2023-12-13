@@ -3,7 +3,7 @@ import { measureTime } from "@/infrastructure/benchmark.js";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
-const cache = new VercelBlobCache(new VercelBlob("test"));
+const cache = new VercelBlobCache(new VercelBlob(["test"]));
 
 const data = [
   ...map(range(32, 127), (character) => String.fromCharCode(character)),

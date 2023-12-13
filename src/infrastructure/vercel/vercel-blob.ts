@@ -2,7 +2,7 @@ import { del, list, put } from "@vercel/blob";
 import { HttpError } from "../http/http-error.js";
 
 export class VercelBlob {
-  constructor(private readonly namespace: string) {}
+  constructor(private readonly namespace: string[]) {}
 
   public async get(key: string): Promise<Response | undefined> {
     const url = await this.fetchUrl(key);
@@ -45,6 +45,6 @@ export class VercelBlob {
   }
 
   private getPath(key: string): string {
-    return `${this.namespace}/${btoa(key)}/data`;
+    return [...this.namespace, btoa(key), "data"].join("/");
   }
 }

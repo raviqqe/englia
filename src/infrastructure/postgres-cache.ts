@@ -9,6 +9,7 @@ import {
   unknown,
 } from "valibot";
 import { Cache } from "./cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
 
 const rowType = object({
@@ -22,7 +23,7 @@ export interface CacheDatabase {
   cache: Output<typeof rowType>;
 }
 
-export class PostgresCache<T> extends Cache<T> {
+export class PostgresCache<T> extends Cache<T> implements DeletableCache {
   constructor(
     private readonly kysely: Kysely<CacheDatabase>,
     private readonly type: string,
@@ -52,6 +53,14 @@ export class PostgresCache<T> extends Cache<T> {
       .onConflict((builder) =>
         builder.columns(["type", "key"]).doUpdateSet(values),
       )
+      .execute();
+  }
+
+  public async delete(key: string): Promise<void> {
+    await this.kysely
+      .deleteFrom("cache")
+      .where("type", "=", this.type)
+      .where("key", "=", key)
       .execute();
   }
 
