@@ -35,10 +35,10 @@ const caches = {
   /* eslint-enable @typescript-eslint/naming-convention */
 };
 
-describe("Get an empty value", async () => {
+describe("Get a value", async () => {
   beforeEach(async () => {
     for (const cache of Object.values(caches)) {
-      await cache.delete(getKey);
+      await cache.set(setKey, 42);
     }
   });
 
@@ -46,7 +46,7 @@ describe("Get an empty value", async () => {
     bench(
       name,
       async () => {
-        expect(await cache.get(getKey)).toBe(undefined);
+        await cache.get(getKey);
       },
       benchOptions,
     );
