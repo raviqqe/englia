@@ -14,11 +14,11 @@ it("renders a link with a word containing a space", () => {
   ).toMatchSnapshot();
 });
 
-it("does not render a common word as a link", () => {
+it("renders a common word as a link", () => {
   expect(render(<WordLink>a</WordLink>).container.firstChild).toMatchSnapshot();
 });
 
-it("does not render a capitalized common word as a link", () => {
+it("renders a capitalized common word as a link", () => {
   expect(render(<WordLink>A</WordLink>).container.firstChild).toMatchSnapshot();
 });
 
