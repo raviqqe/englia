@@ -9,16 +9,16 @@ const caches = {
   cloudflareR2: new AwsS3StreamCache(
     new AwsS3Bucket({
       ...environment.cloudflare.r2,
-      namespace: ["antonyms", "v1"],
+      namespace: ["bench"],
     }),
   ),
   cloudflareKv: new CloudflareKvCache(
     environment.cloudflare.accountId,
     environment.cloudflare.apiToken,
     environment.cloudflare.kv.namespaceId,
-    ["word-definitions", "v1"],
+    ["bench"],
   ),
-  vercelKv: new VercelKvCache(["bench", "v1"]),
+  vercelKv: new VercelKvCache(["bench"]),
 };
 
 beforeEach(async () => {
