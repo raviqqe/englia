@@ -5,6 +5,7 @@ import * as environment from "@/environment.js";
 import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
+import { VercelBlob } from "@/infrastructure/vercel/vercel-blob.js";
 
 const caches = {
   cloudflareKv: new CloudflareKvCache(
@@ -19,7 +20,7 @@ const caches = {
       namespace: ["bench"],
     }),
   ),
-  vercelBlob: new VercelBlobCache(["bench"]),
+  vercelBlob: new VercelBlobCache(new VercelBlob(["bench"])),
   vercelKv: new VercelKvCache(["bench"]),
 };
 
