@@ -7,6 +7,10 @@ import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
 import { kysely } from "@/main/home-edge/kysely.js";
 
+const getKey = "foo";
+const setKey = "bar";
+const deleteKey = "baz";
+
 const benchOptions = { warmupIterations: 2 };
 
 const caches = {
@@ -34,7 +38,7 @@ const caches = {
 describe("Get an empty value", async () => {
   beforeEach(async () => {
     for (const cache of Object.values(caches)) {
-      await cache.delete("foo");
+      await cache.delete(getKey);
     }
   });
 
@@ -42,7 +46,25 @@ describe("Get an empty value", async () => {
     bench(
       name,
       async () => {
-        expect(await cache.get("foo")).toBe(undefined);
+        expect(await cache.get(getKey)).toBe(undefined);
+      },
+      benchOptions,
+    );
+  }
+});
+
+describe("Set a key", async () => {
+  beforeEach(async () => {
+    for (const cache of Object.values(caches)) {
+      await cache.delete(setKey);
+    }
+  });
+
+  for (const [name, cache] of Object.entries(caches)) {
+    bench(
+      name,
+      async () => {
+        await cache.set(setKey, 42);
       },
       benchOptions,
     );
@@ -52,7 +74,7 @@ describe("Get an empty value", async () => {
 describe("Delete a key", async () => {
   beforeEach(async () => {
     for (const cache of Object.values(caches)) {
-      await cache.set("foo", null);
+      await cache.set(deleteKey, null);
     }
   });
 
@@ -60,7 +82,7 @@ describe("Delete a key", async () => {
     bench(
       name,
       async () => {
-        expect(await cache.get("foo")).toBe(undefined);
+        await cache.delete(deleteKey);
       },
       benchOptions,
     );
