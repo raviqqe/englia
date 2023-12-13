@@ -4,20 +4,22 @@ import { beforeEach, describe, bench, expect } from "vitest";
 import * as environment from "@/environment.js";
 import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
+import { VercelBlobCache } from "@/infrastructure/vercel/vercel-blob-cache.js";
 
 const caches = {
-  cloudflareR2: new AwsS3StreamCache(
-    new AwsS3Bucket({
-      ...environment.cloudflare.r2,
-      namespace: ["bench"],
-    }),
-  ),
   cloudflareKv: new CloudflareKvCache(
     environment.cloudflare.accountId,
     environment.cloudflare.apiToken,
     environment.cloudflare.kv.namespaceId,
     ["bench"],
   ),
+  cloudflareR2: new AwsS3StreamCache(
+    new AwsS3Bucket({
+      ...environment.cloudflare.r2,
+      namespace: ["bench"],
+    }),
+  ),
+  vercelBlob: new VercelBlobCache(["bench"]),
   vercelKv: new VercelKvCache(["bench"]),
 };
 
