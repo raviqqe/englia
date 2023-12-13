@@ -9,8 +9,8 @@ import {
   unknown,
 } from "valibot";
 import { Cache } from "./cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
 import { canonicalizeJson } from "@/domain/utility.js";
-import { DeletableCache } from "./deletable-cache.js";
 
 const rowType = object({
   key: optional(string()),
