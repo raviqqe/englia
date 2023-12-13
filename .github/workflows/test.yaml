@@ -27,6 +27,7 @@ jobs:
       - run: npm run build:tsc
       - run: npm test
       - run: npm run lint
+      - run: npm run fixture:update
   e2e_test:
     runs-on: ubuntu-latest
     steps:
