@@ -7,6 +7,8 @@ import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { PostgresCache } from "@/infrastructure/postgres-cache.js";
 import { kysely } from "@/main/home-edge/kysely.js";
 
+const benchOptions = { warmupIterations: 2 };
+
 const caches = {
   "Cloudflare KV": new CloudflareKvCache(
     environment.cloudflare.accountId,
@@ -35,8 +37,12 @@ beforeEach(async () => {
 
 describe(`Get an empty value`, async () => {
   for (const [name, cache] of Object.entries(caches)) {
-    bench(name, async () => {
-      expect(await cache.get("foo")).toBe(undefined);
-    });
+    bench(
+      name,
+      async () => {
+        expect(await cache.get("foo")).toBe(undefined);
+      },
+      benchOptions,
+    );
   }
 });
