@@ -6,7 +6,7 @@ import styles from "./Link.module.scss";
 
 const NextLink = defaultImport(defaultLink);
 
-interface Props extends Pick<LinkProps, "href" | "prefetch"> {
+interface Props extends Pick<LinkProps, "href"> {
   target?: string;
   className?: string;
   children?: ReactNode;
