@@ -2,7 +2,15 @@ import FlexSearch, { Index } from "flexsearch";
 import { type WordSuggestionService } from "./word-suggestion-service.js";
 
 export class FlexSearchWordSuggestionService implements WordSuggestionService {
-  constructor(private readonly index: Index<string>) {}
+  private readonly index: Index<string>;
+
+  constructor(serializedIndex: Record<string, unknown>) {
+    this.index = FlexSearch.create();
+
+    for (const [key, value] of Object.entries(serializedIndex)) {
+      (this.index.import as (key: string, value: unknown) => void)(key, value);
+    }
+  }
 
   public static async createIndex(
     words: string[],
@@ -13,13 +21,13 @@ export class FlexSearchWordSuggestionService implements WordSuggestionService {
       index.add(id, word);
     }
 
-    const object: Record<string, unknown> = {};
+    const serializedIndex: Record<string, unknown> = {};
 
     await index.export((key, value: unknown) => {
-      object[key] = value;
+      serializedIndex[key] = value;
     });
 
-    return object;
+    return serializedIndex;
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
