@@ -85,6 +85,7 @@
     "react-infinite-scroll-hook": "^4.1.1",
     "react-use": "^17.4.2",
     "tiny-async-pool": "^2.1.0",
+    "typed-css-modules": "^0.8.1",
     "use-window-focus": "^1.4.2",
     "valibot": "^0.24.1"
   },
