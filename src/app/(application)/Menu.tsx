@@ -46,8 +46,14 @@ export const Menu = (): JSX.Element => (
         longName="Word Definitions"
         name="Definitions"
       />
-      <MenuItem href="/synonym" icon={<FaProjectDiagram />} name="Synonyms" />
       <MenuItem
+        className={styles.synonyms}
+        href="/synonym"
+        icon={<FaProjectDiagram />}
+        name="Synonyms"
+      />
+      <MenuItem
+        className={styles.antonyms}
         href="/antonym"
         icon={<FaArrowRightArrowLeft />}
         name="Antonyms"
