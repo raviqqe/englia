@@ -7,11 +7,11 @@ import styles from "./ReferenceLink.module.scss";
 const Link = defaultImport(defaultLink);
 
 interface Props
-  extends Required<
-    Pick<LinkProps & HTMLAttributes<HTMLAnchorElement>, "href" | "title">
+  extends Pick<
+    LinkProps & HTMLAttributes<HTMLAnchorElement>,
+    "className" | "href" | "title"
   > {
   children: ReactNode;
-  className?: string;
 }
 
 export const ReferenceLink = ({
@@ -19,11 +19,7 @@ export const ReferenceLink = ({
   className,
   ...rest
 }: Props): JSX.Element => (
-  <Link
-    {...rest}
-    className={classNames(styles.container, className)}
-    title="foo"
-  >
+  <Link {...rest} className={classNames(styles.container, className)}>
     {children}
   </Link>
 );
