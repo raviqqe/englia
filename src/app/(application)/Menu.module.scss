@@ -1,4 +1,5 @@
 @import "@/app/system.module";
+@import "@/app/colors.module";
 
 .container {
   display: flex;
@@ -83,6 +84,14 @@
       font-size: 1.2rem;
     }
   }
+}
+
+.synonyms {
+  --primary-interactive-color: #{$blue-color};
+}
+
+.antonyms {
+  --primary-interactive-color: #{$yellow-color};
 }
 
 .separator {

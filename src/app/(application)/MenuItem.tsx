@@ -8,6 +8,7 @@ interface Props {
   longName?: string;
   href: string;
   disabled?: boolean;
+  className?: string;
 }
 
 export const MenuItem = ({

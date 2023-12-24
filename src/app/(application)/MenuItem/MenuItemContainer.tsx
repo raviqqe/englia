@@ -17,6 +17,7 @@ interface Props {
   disabled?: boolean;
   href: string;
   children: ReactNode;
+  className?: string;
 }
 
 export const MenuItemContainer = ({
@@ -25,6 +26,7 @@ export const MenuItemContainer = ({
   disabled,
   href,
   children,
+  className,
 }: Props): JSX.Element => {
   const path = usePathname();
 
@@ -32,10 +34,14 @@ export const MenuItemContainer = ({
     <Link
       aria-disabled={disabled}
       aria-label={name}
-      className={classes("container", {
-        current: path.startsWith(href),
-        disabled,
-      })}
+      className={classes(
+        "container",
+        {
+          current: path.startsWith(href),
+          disabled,
+        },
+        className,
+      )}
       data-tooltip="This feature will be available soon."
       href={disabled ? path : href}
       title={longName ?? name}

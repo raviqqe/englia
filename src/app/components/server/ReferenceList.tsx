@@ -1,11 +1,12 @@
+import classNames from "classnames";
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
-import { Link } from "../Link.jsx";
+import { ReferenceLink } from "../ReferenceLink.jsx";
 import styles from "./ReferenceList.module.scss";
 import {
+  buildAntonymLinkTitle,
   buildAntonymUrl,
   buildSynonymLinkTitle,
-  buildAntonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
 import { serverApiClient } from "@/main/edge/server-api-client.js";
@@ -24,17 +25,27 @@ export const ReferenceList = async ({
 
   return (
     <Card className={className} title="See more...">
+      <ul className={classNames(styles.links, styles.special)}>
+        <li>
+          <ReferenceLink
+            className={styles.synonyms}
+            href={buildSynonymUrl(word)}
+            title={buildSynonymLinkTitle(word)}
+          >
+            <b>Synonyms</b> of "{word}"
+          </ReferenceLink>
+        </li>
+        <li>
+          <ReferenceLink
+            className={styles.antonyms}
+            href={buildAntonymUrl(word)}
+            title={buildAntonymLinkTitle(word)}
+          >
+            <b>Antonyms</b> of "{word}"
+          </ReferenceLink>
+        </li>
+      </ul>
       <ul className={styles.links}>
-        <li>
-          <Link href={buildSynonymUrl(word)}>
-            {buildSynonymLinkTitle(word)}
-          </Link>
-        </li>
-        <li>
-          <Link href={buildAntonymUrl(word)}>
-            {buildAntonymLinkTitle(word)}
-          </Link>
-        </li>
         {page && (
           <li>
             <ExternalLink
