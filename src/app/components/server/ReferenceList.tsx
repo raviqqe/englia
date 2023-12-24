@@ -27,12 +27,18 @@ export const ReferenceList = async ({
     <Card className={className} title="See more...">
       <ul className={classNames(styles.links, styles.special)}>
         <li>
-          <ReferenceLink href={buildSynonymUrl(word)}>
+          <ReferenceLink
+            className={styles.synonyms}
+            href={buildSynonymUrl(word)}
+          >
             {buildSynonymLinkTitle(word)}
           </ReferenceLink>
         </li>
         <li>
-          <ReferenceLink href={buildAntonymUrl(word)}>
+          <ReferenceLink
+            className={styles.antonyms}
+            href={buildAntonymUrl(word)}
+          >
             {buildAntonymLinkTitle(word)}
           </ReferenceLink>
         </li>
