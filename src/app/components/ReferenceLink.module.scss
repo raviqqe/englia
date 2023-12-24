@@ -1,8 +1,13 @@
 .container {
   --text-color: var(--inverted-text-color);
 
+  color: var(--text-color);
   text-shadow: var(--text-shadow);
   background-color: var(--primary-interactive-color);
   padding: 0.7em 1em;
   border-radius: 1000px;
+
+  &:visited {
+    color: var(--text-color);
+  }
 }
