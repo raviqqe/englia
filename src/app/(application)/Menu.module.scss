@@ -87,11 +87,11 @@
 }
 
 .synonyms {
-  background: $blue-color;
+  --primary-interactive-color: #{$blue-color};
 }
 
 .antonyms {
-  background: $yellow-color;
+  --primary-interactive-color: #{$yellow-color};
 }
 
 .separator {
