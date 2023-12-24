@@ -4,9 +4,9 @@ import { ExternalLink } from "../ExternalLink.jsx";
 import { ReferenceLink } from "../ReferenceLink.jsx";
 import styles from "./ReferenceList.module.scss";
 import {
+  buildAntonymLinkTitle,
   buildAntonymUrl,
   buildSynonymLinkTitle,
-  buildAntonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
 import { serverApiClient } from "@/main/edge/server-api-client.js";
@@ -30,16 +30,18 @@ export const ReferenceList = async ({
           <ReferenceLink
             className={styles.synonyms}
             href={buildSynonymUrl(word)}
+            title={buildSynonymLinkTitle(word)}
           >
-            {buildSynonymLinkTitle(word)}
+            <b>Synonyms</b> of "{word}"
           </ReferenceLink>
         </li>
         <li>
           <ReferenceLink
             className={styles.antonyms}
             href={buildAntonymUrl(word)}
+            title={buildAntonymLinkTitle(word)}
           >
-            {buildAntonymLinkTitle(word)}
+            <b>Antonyms</b> of "{word}"
           </ReferenceLink>
         </li>
       </ul>
