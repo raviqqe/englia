@@ -4,7 +4,8 @@
   margin: 0;
   padding-left: 1.5rem;
   display: flex;
-  gap: 0.5rem 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
 
   &.special {
     list-style: none;

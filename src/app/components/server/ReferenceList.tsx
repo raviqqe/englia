@@ -1,5 +1,7 @@
+import classNames from "classnames";
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
+import { ReferenceLink } from "../ReferenceLink.jsx";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymUrl,
@@ -8,8 +10,6 @@ import {
   buildSynonymUrl,
 } from "@/app/utility.js";
 import { serverApiClient } from "@/main/edge/server-api-client.js";
-import { ReferenceLink } from "../ReferenceLink.jsx";
-import classNames from "classnames";
 
 interface Props {
   className?: string;
