@@ -4,7 +4,7 @@
   color: var(--inverted-text-color);
   background: var(--primary-interactive-color);
   text-decoration: none;
-  text-shadow: 0 0 0.2rem rgba(0, 0, 0, 0.2);
+  text-shadow: var(--text-shadow);
   display: flex;
   align-items: center;
   gap: 0.5rem;
