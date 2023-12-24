@@ -77,14 +77,17 @@ export const buildCanonicalWordUrl = (
     : null;
 };
 
+const buildWordLinkTitle = (name: string, word: string): string =>
+  `${name} of "${word}"`;
+
 export const buildDefinitionLinkTitle = (word: string): string =>
-  "Definition of " + word;
+  buildWordLinkTitle("Definition", word);
 
 export const buildSynonymLinkTitle = (word: string): string =>
-  `Synonyms of "${word}"`;
+  buildWordLinkTitle("Synonyms", word);
 
 export const buildAntonymLinkTitle = (word: string): string =>
-  `Antonyms of "${word}"`;
+  buildWordLinkTitle("Antonyms", word);
 
 export const isBrowser = typeof window === "object";
 

@@ -1,14 +1,14 @@
 import classNames from "classnames";
 import { defaultImport } from "default-import";
 import defaultLink, { type LinkProps } from "next/link.js";
-import { type HTMLAttributes, type ReactNode } from "react";
+import { type HTMLProps, type ReactNode } from "react";
 import styles from "./ReferenceLink.module.scss";
 
 const Link = defaultImport(defaultLink);
 
 interface Props
   extends Pick<
-    LinkProps & HTMLAttributes<HTMLAnchorElement>,
+    LinkProps & HTMLProps<HTMLAnchorElement>,
     "className" | "href" | "title"
   > {
   children: ReactNode;

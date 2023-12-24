@@ -3,8 +3,11 @@ import { type ReactNode } from "react";
 import { Link } from "./Link.jsx";
 import styles from "./WordDefinitionPreview.module.scss";
 import {
+  buildAntonymLinkTitle,
   buildAntonymUrl,
+  buildDefinitionLinkTitle,
   buildDefinitionUrl,
+  buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
 
@@ -37,15 +40,32 @@ export const WordDefinitionPreview = ({
       {description}
     </div>
     <div className={styles.links}>
-      <Link href={buildDefinitionUrl(word)}>Definition</Link>
+      <Link
+        href={buildDefinitionUrl(word)}
+        title={buildDefinitionLinkTitle(word)}
+      >
+        Definition
+      </Link>
       {!synonymLinkDisabled && (
         <>
-          ・<Link href={buildSynonymUrl(word)}>Synonyms</Link>
+          ・
+          <Link
+            href={buildSynonymUrl(word)}
+            title={buildSynonymLinkTitle(word)}
+          >
+            Synonyms
+          </Link>
         </>
       )}
       {!antonymLinkDisabled && (
         <>
-          ・<Link href={buildAntonymUrl(word)}>Antonyms</Link>
+          ・
+          <Link
+            href={buildAntonymUrl(word)}
+            title={buildAntonymLinkTitle(word)}
+          >
+            Antonyms
+          </Link>
         </>
       )}
     </div>
