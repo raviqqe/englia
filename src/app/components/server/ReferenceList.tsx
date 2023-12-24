@@ -1,6 +1,5 @@
 import { Card } from "../Card.jsx";
 import { ExternalLink } from "../ExternalLink.jsx";
-import { Link } from "../Link.jsx";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymUrl,
@@ -9,6 +8,8 @@ import {
   buildSynonymUrl,
 } from "@/app/utility.js";
 import { serverApiClient } from "@/main/edge/server-api-client.js";
+import { ReferenceLink } from "../ReferenceLink.jsx";
+import classNames from "classnames";
 
 interface Props {
   className?: string;
@@ -24,17 +25,19 @@ export const ReferenceList = async ({
 
   return (
     <Card className={className} title="See more...">
-      <ul className={styles.links}>
+      <ul className={classNames(styles.links, styles.special)}>
         <li>
-          <Link href={buildSynonymUrl(word)}>
+          <ReferenceLink href={buildSynonymUrl(word)}>
             {buildSynonymLinkTitle(word)}
-          </Link>
+          </ReferenceLink>
         </li>
         <li>
-          <Link href={buildAntonymUrl(word)}>
+          <ReferenceLink href={buildAntonymUrl(word)}>
             {buildAntonymLinkTitle(word)}
-          </Link>
+          </ReferenceLink>
         </li>
+      </ul>
+      <ul className={styles.links}>
         {page && (
           <li>
             <ExternalLink

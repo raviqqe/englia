@@ -1,5 +1,6 @@
 .container {
-  color: var(--inverted-text-color);
+  --text-color: var(--inverted-text-color);
+
   background-color: var(--primary-interactive-color);
   padding: 0.7em 1em;
   border-radius: 1000px;
