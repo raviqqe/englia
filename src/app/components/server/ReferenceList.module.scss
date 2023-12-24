@@ -17,9 +17,9 @@
 }
 
 .synonyms {
-  --primary-interactive-color: $blue-color;
+  --primary-interactive-color: #{$blue-color};
 }
 
 .antonyms {
-  --primary-interactive-color: $yellow-color;
+  --primary-interactive-color: #{$yellow-color};
 }
