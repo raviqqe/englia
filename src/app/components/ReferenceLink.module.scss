@@ -6,7 +6,7 @@
   text-decoration: none;
   background-color: var(--primary-interactive-color);
   padding: 0.7em 1em;
-  border-radius: 1000rem;
+  border-radius: var(--large-border-radius);
 
   &:visited {
     color: var(--text-color);
