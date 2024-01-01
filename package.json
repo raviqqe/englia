@@ -95,7 +95,7 @@
     "@next/bundle-analyzer": "^14.0.3",
     "@playwright/test": "^1.40.0",
     "@prettier/plugin-xml": "^3.2.2",
-    "@raviqqe/eslint-config": "^2.0.4",
+    "@raviqqe/eslint-config": "^2.0.6",
     "@raviqqe/react-tsconfig": "^1.0.18",
     "@sentry/cli": "^2.23.1",
     "@testing-library/react": "^14.1.2",
