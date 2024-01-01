@@ -125,7 +125,7 @@
     "tsx": "^4.7.0",
     "typescript": "^5.3.3",
     "typescript-plugin-css-modules": "^5.0.2",
-    "vite-tsconfig-paths": "^4.2.1",
+    "vite-tsconfig-paths": "^4.2.3",
     "vitest": "^0.34.6"
   }
 }
