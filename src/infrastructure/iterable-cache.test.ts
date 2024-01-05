@@ -41,6 +41,17 @@ it("gets values of different keys", async () => {
   expect(list).toHaveBeenCalledTimes(2);
 });
 
+it("gets values of valid values", async () => {
+  const list = vi.fn(async function* () {
+    yield 1;
+  });
+  const test = (values: unknown[]) => values.length;
+
+  expect(await toArray(cache.getOrSet("foo", list, test))).toEqual([1]);
+  expect(await toArray(cache.getOrSet("foo", list, test))).toEqual([1]);
+  expect(list).toHaveBeenCalledTimes(1);
+});
+
 it("gets values of invalid values", async () => {
   const list = vi.fn(async function* () {});
   const test = (values: unknown[]) => values.length;
