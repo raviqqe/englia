@@ -7,10 +7,10 @@ export class IterableCache<T> {
     key: string,
     getValues: () => AsyncIterable<T>,
   ): AsyncIterable<T> {
-    const cachedWords = await this.cache.get(key);
+    const cached = await this.cache.get(key);
 
-    if (cachedWords) {
-      yield* cachedWords;
+    if (cached) {
+      yield* cached;
       return;
     }
 
