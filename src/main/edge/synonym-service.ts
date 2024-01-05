@@ -7,19 +7,25 @@ import { StreamCachedThesaurusService } from "@/infrastructure/stream-cached-the
 import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
 import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
 import { type ThesaurusService } from "@/infrastructure.js";
+import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
+import * as environment from "@/environment.js";
+import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
+import { IterableCache } from "@/infrastructure/iterable-cache.js";
 
-export const synonymService: ThesaurusService = new StreamCachedThesaurusService(
-  new OpenAiThesaurusService(
-    openAiChatCompleter,
-    configuration.thesaurus.limit,
-    false,
-  ),
-  new ThesaurusWordCache(
-    new AwsS3StreamCache(
-      new AwsS3Bucket({
-        ...environment.cloudflare.r2,
-        namespace: ["synonyms", "v1"],
-      }),
+export const synonymService: ThesaurusService = new CachedThesaurusService(
+  new StreamCachedThesaurusService(
+    new OpenAiThesaurusService(
+      openAiChatCompleter,
+      configuration.thesaurus.limit,
+      false,
+    ),
+    new ThesaurusWordCache(
+      new AwsS3StreamCache(
+        new AwsS3Bucket({
+          ...environment.cloudflare.r2,
+          namespace: ["synonyms", "v1"],
+        }),
+      ),
     ),
   ),
 );
