@@ -6,6 +6,7 @@ export class IterableCache<T> {
   public async *getOrSet(
     key: string,
     getValues: () => AsyncIterable<T>,
+    test: (values: T[]) => boolean = () => true,
   ): AsyncIterable<T> {
     const cached = await this.cache.get(key);
 
@@ -21,6 +22,8 @@ export class IterableCache<T> {
       yield value;
     }
 
-    await this.cache.set(key, values);
+    if (test(values)) {
+      await this.cache.set(key, values);
+    }
   }
 }
