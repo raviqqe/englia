@@ -1,6 +1,6 @@
 import { toArray, toStream } from "@raviqqe/loscore/async";
 import { it, expect } from "vitest";
-import { CachedThesaurusService } from "./cached-thesaurus-service.js";
+import { StreamCachedThesaurusService } from "./stream-cached-thesaurus-service.js";
 import { thesaurusService, streamCache } from "./test.js";
 import { ThesaurusWordCache } from "./thesaurus-word-cache.js";
 
@@ -14,7 +14,7 @@ it("lists valid synonyms", async () => {
       })(),
     ),
   );
-  const service = new CachedThesaurusService(
+  const service = new StreamCachedThesaurusService(
     thesaurusService,
     new ThesaurusWordCache(streamCache),
   );
@@ -34,7 +34,7 @@ it("deletes cache if synonyms are invalid", async () => {
       })(),
     ),
   );
-  const service = new CachedThesaurusService(
+  const service = new StreamCachedThesaurusService(
     thesaurusService,
     new ThesaurusWordCache(streamCache),
   );
