@@ -32,7 +32,7 @@ export const antonymService: ThesaurusService = new CachedThesaurusService(
       environment.cloudflare.accountId,
       environment.cloudflare.apiToken,
       environment.cloudflare.kv.namespaceId,
-      ["synonyms", "v1"],
+      ["antonyms", "v1"],
     ),
   ),
 );
