@@ -1,26 +1,28 @@
-import { type CanonicalFormFinder } from "./canonical-form-finder.js";
-import { type WordExistenceChecker } from "./word-existence-checker.js";
+import { Cache } from "@/infrastructure/cache.js";
+import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
 import { type ThesaurusWord } from "@/domain.js";
-import { type ThesaurusService } from "@/infrastructure.js";
 
-export class ThesaurusWordLister {
+export class CachedThesaurusWordLister {
   constructor(
-    private readonly service: ThesaurusService,
-    private readonly existenceChecker: WordExistenceChecker,
-    private readonly canonicalFormFinder: CanonicalFormFinder,
+    private readonly lister: ThesaurusWordLister,
+    private readonly cache: Cache<ThesaurusWord[]>,
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
-    const canonicalForm = await this.canonicalFormFinder.find(word);
+    const cachedWords = await this.cache.get(word);
 
-    if (!canonicalForm) {
+    if (cachedWords) {
+      yield* cachedWords;
       return;
     }
 
-    for await (const synonym of this.service.list(word)) {
-      if (await this.existenceChecker.check(synonym.word)) {
-        yield synonym;
-      }
+    const words = [];
+
+    for await (const synonym of this.lister.list(word)) {
+      words.push(synonym);
+      yield synonym;
     }
+
+    await this.cache.set(word, words);
   }
 }
