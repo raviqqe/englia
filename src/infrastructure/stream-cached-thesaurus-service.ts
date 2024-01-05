@@ -1,11 +1,11 @@
 import { type ThesaurusService } from "./thesaurus-service.js";
-import { type ThesaurusWordCache } from "./thesaurus-word-cache.js";
+import { type ThesaurusWordStreamCache } from "./thesaurus-word-stream-cache.js";
 import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
 export class StreamCachedThesaurusService implements ThesaurusService {
   constructor(
     private readonly service: ThesaurusService,
-    private readonly cache: ThesaurusWordCache,
+    private readonly cache: ThesaurusWordStreamCache,
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {

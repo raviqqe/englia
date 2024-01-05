@@ -8,7 +8,7 @@ import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cac
 import { IterableCache } from "@/infrastructure/iterable-cache.js";
 import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
 import { StreamCachedThesaurusService } from "@/infrastructure/stream-cached-thesaurus-service.js";
-import { ThesaurusWordCache } from "@/infrastructure/thesaurus-word-cache.js";
+import { ThesaurusWordStreamCache } from "@/infrastructure/thesaurus-word-stream-cache.js";
 import { type ThesaurusService } from "@/infrastructure.js";
 
 export const synonymService: ThesaurusService = new CachedThesaurusService(
@@ -18,7 +18,7 @@ export const synonymService: ThesaurusService = new CachedThesaurusService(
       configuration.thesaurus.limit,
       false,
     ),
-    new ThesaurusWordCache(
+    new ThesaurusWordStreamCache(
       new AwsS3StreamCache(
         new AwsS3Bucket({
           ...environment.cloudflare.r2,

@@ -2,7 +2,7 @@ import { toArray, toStream } from "@raviqqe/loscore/async";
 import { it, expect } from "vitest";
 import { StreamCachedThesaurusService } from "./stream-cached-thesaurus-service.js";
 import { thesaurusService, streamCache } from "./test.js";
-import { ThesaurusWordCache } from "./thesaurus-word-cache.js";
+import { ThesaurusWordStreamCache } from "./thesaurus-word-stream-cache.js";
 
 it("lists valid synonyms", async () => {
   const synonym = { probability: 1, word: "bar" };
@@ -16,7 +16,7 @@ it("lists valid synonyms", async () => {
   );
   const service = new StreamCachedThesaurusService(
     thesaurusService,
-    new ThesaurusWordCache(streamCache),
+    new ThesaurusWordStreamCache(streamCache),
   );
 
   expect(await toArray(service.list("foo"))).toEqual([synonym]);
@@ -36,7 +36,7 @@ it("deletes cache if synonyms are invalid", async () => {
   );
   const service = new StreamCachedThesaurusService(
     thesaurusService,
-    new ThesaurusWordCache(streamCache),
+    new ThesaurusWordStreamCache(streamCache),
   );
 
   expect(await toArray(service.list("foo"))).toEqual([synonym]);
