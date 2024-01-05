@@ -1,6 +1,6 @@
-import { IterableCache } from "@/infrastructure/iterable-cache.js";
-import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
+import { type ThesaurusWordLister } from "./thesaurus-word-lister.js";
 import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
+import { type IterableCache } from "@/infrastructure/iterable-cache.js";
 
 export class CachedThesaurusWordLister {
   constructor(

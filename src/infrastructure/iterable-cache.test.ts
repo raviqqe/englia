@@ -1,7 +1,7 @@
-import { beforeEach, it, expect, vi } from "vitest";
-import { MemoryCache } from "./memory-cache.js";
-import { IterableCache } from "./iterable-cache.js";
 import { toArray } from "@raviqqe/loscore/async";
+import { beforeEach, it, expect, vi } from "vitest";
+import { IterableCache } from "./iterable-cache.js";
+import { MemoryCache } from "./memory-cache.js";
 
 let cache: IterableCache<unknown>;
 
