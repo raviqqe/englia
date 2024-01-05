@@ -1,4 +1,4 @@
-import { IterableCache } from "./iterable-cache.js";
+import { type IterableCache } from "./iterable-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
 import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
