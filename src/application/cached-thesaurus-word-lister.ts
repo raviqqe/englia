@@ -1,6 +1,6 @@
 import { IterableCache } from "@/infrastructure/iterable-cache.js";
 import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
-import { type ThesaurusWord } from "@/domain.js";
+import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
 
 export class CachedThesaurusWordLister {
   constructor(
@@ -9,6 +9,10 @@ export class CachedThesaurusWordLister {
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
-    return this.cache.getOrSet(word, () => this.lister.list(word));
+    return this.cache.getOrSet(
+      word,
+      () => this.lister.list(word),
+      (words) => areThesaurusWordsValid(word, words),
+    );
   }
 }
