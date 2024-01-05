@@ -1,6 +1,5 @@
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import configuration from "@/configuration.json";
-import * as environment from "@/environment.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
 import { StreamCachedThesaurusService } from "@/infrastructure/stream-cached-thesaurus-service.js";
@@ -26,6 +25,14 @@ export const synonymService: ThesaurusService = new CachedThesaurusService(
           namespace: ["synonyms", "v1"],
         }),
       ),
+    ),
+  ),
+  new IterableCache(
+    new CloudflareKvCache(
+      environment.cloudflare.accountId,
+      environment.cloudflare.apiToken,
+      environment.cloudflare.kv.namespaceId,
+      ["synonyms", "v1"],
     ),
   ),
 );
