@@ -9,7 +9,7 @@ export class CachedThesaurusWordLister {
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
-    return this.cache.getOrSet(
+    yield* this.cache.getOrSet(
       word,
       () => this.lister.list(word),
       (words) => areThesaurusWordsValid(word, words),
