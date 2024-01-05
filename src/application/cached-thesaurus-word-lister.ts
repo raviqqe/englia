@@ -9,11 +9,13 @@ export class CachedThesaurusWordLister {
   ) {}
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
-    const cachedWords = await this.cache.get(word);
+    {
+      const words = await this.cache.get(word);
 
-    if (cachedWords) {
-      yield* cachedWords;
-      return;
+      if (words) {
+        yield* words;
+        return;
+      }
     }
 
     const words = [];
