@@ -61,7 +61,7 @@
     "@vercel/postgres-kysely": "^0.6.0",
     "@vercel/speed-insights": "^1.0.2",
     "classnames": "^2.5.1",
-    "cspell": "^8.3.0",
+    "cspell": "^8.3.2",
     "css-select": "^5.1.0",
     "dayjs": "^1.11.9",
     "default-import": "^1.1.5",
