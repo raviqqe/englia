@@ -71,7 +71,7 @@
     "firebase": "^10.7.1",
     "firebase-admin": "^12.0.0",
     "fuse.js": "^7.0.0",
-    "htmlparser2": "^9.0.0",
+    "htmlparser2": "^9.1.0",
     "json-canonicalize": "^1.0.6",
     "kysely": "^0.26.3",
     "next": "^14.0.2",
