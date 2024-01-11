@@ -19,7 +19,6 @@
     "build:external": "src/scripts/build_external.sh",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
     "build:add-ts-exports": "tsx src/scripts/add-ts-exports.ts",
-    "build:fix-react-icons": "tsx src/scripts/fix-react-icons.ts",
     "analyze": "ANALYZE=true npm run build:next",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
