@@ -28,7 +28,7 @@ export const generateMetadata = async ({
   };
 };
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export const dynamic = "force-static";
 

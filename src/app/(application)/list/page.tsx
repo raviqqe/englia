@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { Page } from "./ClientPage.jsx";
 import { createTitle } from "@/app/utility.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export const metadata: Metadata = { title: createTitle("Word Lists") };
 

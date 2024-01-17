@@ -1,7 +1,7 @@
 import { TopPage } from "../TopPage.jsx";
 import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export default (): JSX.Element => (
   <TopPage

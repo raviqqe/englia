@@ -8,7 +8,7 @@ import {
 import { antonymLister } from "@/main/edge/antonym-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export const GET = rpcServer.queryStream(
   validateWord,

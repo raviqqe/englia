@@ -1,7 +1,7 @@
 import { type MetadataRoute } from "next";
 import configuration from "@/configuration.json";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export default (): MetadataRoute.Robots => ({
   rules: [

@@ -2,7 +2,7 @@ import { type MetadataRoute } from "next";
 import words from "@/../data/words.json";
 import configuration from "@/configuration.json";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 const lastModified = new Date();
 
