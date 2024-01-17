@@ -5,7 +5,7 @@ import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { buildDefinitionUrl } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 interface Props {
   searchParams?: { word?: string };

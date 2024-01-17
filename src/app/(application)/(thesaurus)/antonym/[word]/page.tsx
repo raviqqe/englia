@@ -4,7 +4,7 @@ import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 interface Props {
   params: {

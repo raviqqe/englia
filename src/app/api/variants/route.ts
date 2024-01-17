@@ -3,7 +3,7 @@ import { validateWord, validateWords } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wordVariantLister } from "@/main/edge/word-variant-lister.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export const GET = rpcServer.query(
   validateWord,

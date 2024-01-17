@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { redirect } from "next/navigation.js";
 import { buildCanonicalUrl } from "@/app/utility.js";
 
-export const runtime = "edge";
+export const runtime = "experimental-edge";
 
 export const metadata: Metadata = {
   alternates: {
