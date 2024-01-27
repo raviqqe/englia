@@ -1,9 +1,10 @@
-import { type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ExampleForm } from "./ExampleForm.jsx";
 import { ExampleTitle } from "./ExampleTitle.jsx";
 import styles from "./layout.module.scss";
 import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
+import { Loading } from "@/app/components/Loading.jsx";
 
 interface Props {
   children?: ReactNode;
@@ -19,7 +20,9 @@ export default ({ children }: Props): JSX.Element => (
         real-world context. Perfect for learners and wordsmiths alike. Elevate
         your language journey today!
       </WelcomeMessage>
-      <ExampleForm className={styles.form} />
+      <Suspense fallback={<Loading />}>
+        <ExampleForm className={styles.form} />
+      </Suspense>
       {children}
     </div>
     <GoogleAd className={styles.ad} />
