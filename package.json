@@ -96,7 +96,7 @@
     "@prettier/plugin-xml": "^3.2.2",
     "@raviqqe/eslint-config": "^2.0.6",
     "@raviqqe/react-tsconfig": "^1.0.18",
-    "@sentry/cli": "^2.25.3",
+    "@sentry/cli": "^2.26.0",
     "@testing-library/react": "^14.1.2",
     "@types/mdx": "^2.0.10",
     "@types/node": "^20.11.5",
