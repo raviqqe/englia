@@ -7,6 +7,8 @@ import { createTitle } from "@/app/utility.js";
 
 export const runtime = "experimental-edge";
 
+export const preferredRegion = "home";
+
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
