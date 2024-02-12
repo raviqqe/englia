@@ -16,7 +16,7 @@ if [ -n "$CI" ]; then
       continue
     fi
 
-    sed 's/\(export const runtime = \)"experimental-edge";/\1"nodejs";/' $file >/tmp/file
+    sed 's/\(export const runtime = \)"edge";/\1"nodejs";/' $file >/tmp/file
     mv /tmp/file $file
   done
 

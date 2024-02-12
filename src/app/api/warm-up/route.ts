@@ -4,7 +4,7 @@ const total = 70000;
 const limit = 30;
 const interval = 60_000; // in milliseconds
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 // Mark this endpoint as dynamic.
 export const revalidate = 0;
