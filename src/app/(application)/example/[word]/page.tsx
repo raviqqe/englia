@@ -4,7 +4,7 @@ import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import { createTitle, decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 interface Props {
   params: {
