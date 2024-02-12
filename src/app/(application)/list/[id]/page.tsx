@@ -1,6 +1,6 @@
 import { Page } from "./ClientPage.jsx";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 interface Props {
   params: { id: string };

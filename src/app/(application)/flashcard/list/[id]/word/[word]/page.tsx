@@ -4,7 +4,7 @@ import { Flashcard } from "@/app/components/Flashcard.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 interface Props {
   params: { word: string };
