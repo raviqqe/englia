@@ -1,6 +1,6 @@
 import { createTitle } from "@/app/utility.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const metadata = { title: createTitle("Profile") };
 
