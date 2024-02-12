@@ -100,7 +100,7 @@
     "@testing-library/react": "^14.2.1",
     "@types/mdx": "^2.0.11",
     "@types/node": "^20.11.16",
-    "@types/react": "^18.2.53",
+    "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
     "@types/tiny-async-pool": "^2.0.3",
     "@vitejs/plugin-react": "^4.2.0",
