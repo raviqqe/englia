@@ -7,7 +7,7 @@ import { GoogleSignInButton } from "@/app/components/GoogleSignInButton.jsx";
 import { MicrosoftSignInButton } from "@/app/components/MicrosoftSignInButton.jsx";
 import { SignInDescription } from "@/app/components/SignInDescription.jsx";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const metadata: Metadata = {
   title: createTitle("Sign In"),

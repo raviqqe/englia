@@ -3,7 +3,7 @@ import Page from "./page.mdx";
 import styles from "./page.module.scss";
 import { createTitle } from "@/app/utility.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const metadata: Metadata = { title: createTitle("Privacy Policy") };
 
