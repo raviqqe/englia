@@ -3,7 +3,7 @@ import { AddToListModal } from "./AddToListModal.jsx";
 import { Modal } from "@/app/components/Modal.jsx";
 import { decodeParameters } from "@/app/utility.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const dynamic = "force-static";
 

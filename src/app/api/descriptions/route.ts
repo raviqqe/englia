@@ -4,7 +4,7 @@ import { wordType } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wordDescriptionLister } from "@/main/edge/word-description-lister.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const GET = rpcServer.query(
   object({
