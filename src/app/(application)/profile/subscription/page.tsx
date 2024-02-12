@@ -8,7 +8,7 @@ import { Modal } from "@/app/components/Modal.jsx";
 import { PremiumPlanDescription } from "@/app/components/PremiumPlanDescription.jsx";
 import { Title } from "@/app/components/Title.jsx";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export default (): JSX.Element => (
   <>

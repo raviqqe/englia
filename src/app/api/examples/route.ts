@@ -8,7 +8,7 @@ import {
 import { exampleLister } from "@/main/edge/example-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const GET = rpcServer.queryStream(
   object({
