@@ -4,7 +4,7 @@ import { validateSimpleWordDefinition } from "@/domain.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 
-export const runtime = "experimental-edge";
+export const runtime = "edge";
 
 export const GET = rpcServer.query(
   validateWord,
