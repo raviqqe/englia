@@ -44,7 +44,7 @@
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.511.0",
+    "@aws-sdk/client-s3": "^3.515.0",
     "@googleapis/androidpublisher": "^12.1.0",
     "@next/mdx": "^14.1.0",
     "@raviqqe/hidash": "^2.0.0",
