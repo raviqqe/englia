@@ -12,6 +12,7 @@ npm run build:external
 
 if [ -n "$CI" ]; then
   for file in $(find src -name '*.ts*'); do
+    # TODO Skip `/api` endpoints.
     if echo "$file" | grep -e /about -e '/\(definition\|synonym\|antonym\|example\)/\[word\]'; then
       continue
     fi
