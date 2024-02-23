@@ -1,5 +1,4 @@
-// TODO Enable Sentry.
-// import { init } from "@sentry/nextjs";
-// import configuration from "./src/configuration.json";
+import { init } from "@sentry/nextjs";
+import configuration from "./src/configuration.json";
 
-// init(configuration.sentry.sdk);
+init(configuration.sentry.sdk);
