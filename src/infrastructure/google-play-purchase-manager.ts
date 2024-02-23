@@ -3,17 +3,21 @@ import {
   androidpublisher,
   auth,
 } from "@googleapis/androidpublisher";
+import { enum_, nullable, parse } from "valibot";
 import { type ErrorReporter } from "./error-reporter.js";
 
 enum SubscriptionState {
   Active = "SUBSCRIPTION_STATE_ACTIVE",
   Cancelled = "SUBSCRIPTION_STATE_CANCELED",
+  Expired = "SUBSCRIPTION_STATE_EXPIRED",
   InGracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
   OnHold = "SUBSCRIPTION_STATE_ON_HOLD",
   Paused = "SUBSCRIPTION_STATE_PAUSED",
   Pending = "SUBSCRIPTION_STATE_PENDING", // used for cash payment
   Unspecified = "SUBSCRIPTION_STATE_UNSPECIFIED",
 }
+
+const subscriptionStateSchema = enum_(SubscriptionState);
 
 enum AcknowledgeState {
   Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
@@ -96,12 +100,19 @@ export class GooglePlayPurchaseManager {
   private isSubscriptionStateValid(
     purchase: androidpublisher_v3.Schema$SubscriptionPurchaseV2,
   ): boolean {
-    // TODO Validate a subscription state string with Valibot.
-    return [
-      SubscriptionState.Active,
-      SubscriptionState.InGracePeriod,
-      SubscriptionState.Pending,
-    ].includes(purchase.subscriptionState as SubscriptionState);
+    const state = parse(
+      nullable(subscriptionStateSchema),
+      purchase.subscriptionState,
+    );
+
+    return (
+      !!state &&
+        [
+          SubscriptionState.Active,
+          SubscriptionState.InGracePeriod,
+          SubscriptionState.Pending,
+        ].includes(state),
+    );
   }
 
   private async getPurchase(
