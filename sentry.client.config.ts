@@ -1,6 +1,6 @@
 import {
-  BrowserProfilingIntegration,
-  BrowserTracing,
+  browserProfilingIntegration,
+  browserTracingIntegration,
   init,
 } from "@sentry/nextjs";
 import configuration from "./src/configuration.json";
@@ -8,8 +8,8 @@ import configuration from "./src/configuration.json";
 init({
   ...configuration.sentry.sdk,
   integrations: [
-    new BrowserProfilingIntegration(),
-    new BrowserTracing({
+    browserProfilingIntegration(),
+    browserTracingIntegration({
       tracePropagationTargets: ["localhost", /^https:\/\/englia\.app\/api/],
     }),
   ],
