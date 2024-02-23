@@ -107,11 +107,11 @@ export class GooglePlayPurchaseManager {
 
     return (
       !!state &&
-        [
-          SubscriptionState.Active,
-          SubscriptionState.InGracePeriod,
-          SubscriptionState.Pending,
-        ].includes(state),
+      [
+        SubscriptionState.Active,
+        SubscriptionState.InGracePeriod,
+        SubscriptionState.Pending,
+      ].includes(state)
     );
   }
 
