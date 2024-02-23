@@ -2,6 +2,7 @@ import { getToday, getYesterday } from "@/domain/time.js";
 import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service.js";
 import { type Cache, type ErrorReporter } from "@/infrastructure.js";
 
+// TODO Use a singleton cache.
 export class WordsOfTheDayLister {
   constructor(
     private readonly service: WordsOfTheDayService,
