@@ -124,18 +124,19 @@ const nextConfiguration = {
 export default flow(
   withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
-  (configuration) =>
-    withSentryConfig(
-      configuration,
-      {
-        silent: true,
-        org: "raviqqe",
-        project: "dictionary",
-      },
-      {
-        disableLogger: true,
-        hideSourceMaps: true,
-        widenClientFileUpload: true,
-      },
-    ),
+  // TODO Enable Sentry.
+  // (configuration) =>
+  //   withSentryConfig(
+  //     configuration,
+  //     {
+  //       silent: true,
+  //       org: "raviqqe",
+  //       project: "dictionary",
+  //     },
+  //     {
+  //       disableLogger: true,
+  //       hideSourceMaps: true,
+  //       widenClientFileUpload: true,
+  //     },
+  //   ),
 )(nextConfiguration);
