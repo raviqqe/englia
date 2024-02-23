@@ -7,8 +7,12 @@ import { type ErrorReporter } from "./error-reporter.js";
 
 enum SubscriptionState {
   Active = "SUBSCRIPTION_STATE_ACTIVE",
+  Cancelled = "SUBSCRIPTION_STATE_CANCELED",
   InGracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
+  OnHold = "SUBSCRIPTION_STATE_ON_HOLD",
+  Paused = "SUBSCRIPTION_STATE_PAUSED",
   Pending = "SUBSCRIPTION_STATE_PENDING", // used for cash payment
+  Unspecified = "SUBSCRIPTION_STATE_UNSPECIFIED",
 }
 
 enum AcknowledgeState {
