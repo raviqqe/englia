@@ -8,7 +8,6 @@ build() {
 
 npm run build:svg
 npm run build:suggestion-index
-npm run build:external
 
 if [ -n "$CI" ]; then
   for file in $(find src -name '*.ts*'); do
