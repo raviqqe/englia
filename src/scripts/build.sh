@@ -11,8 +11,8 @@ npm run build:suggestion-index
 
 if [ -n "$CI" ]; then
   for file in $(find src -name '*.ts*'); do
-    # TODO Skip `/api` and `/definition` endpoints.
-    if echo "$file" | grep -e /about -e '/\(synonym\|antonym\|example\)/\[word\]'; then
+    # TODO Skip `/api` endpoints.
+    if echo "$file" | grep -e /about -e '/\(definition\|synonym\|antonym\|example\)/\[word\]'; then
       continue
     fi
 
