@@ -10,7 +10,7 @@ jobs:
       GOOGLE_APPLICATION_CREDENTIALS: /tmp/service-account.json
     steps:
       - uses: actions/checkout@v4
-      - run: npm install
+      - run: npm ci
       - run: echo "$FIREBASE_SERVICE_ACCOUNT" > $GOOGLE_APPLICATION_CREDENTIALS
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
