@@ -97,7 +97,7 @@
     "@sentry/cli": "^2.30.2",
     "@testing-library/react": "^14.2.1",
     "@types/mdx": "^2.0.11",
-    "@types/node": "^20.11.25",
+    "@types/node": "^20.11.28",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.22",
     "@types/tiny-async-pool": "^2.0.3",
