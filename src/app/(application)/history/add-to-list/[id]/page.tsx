@@ -6,8 +6,6 @@ import { Breadcrumb } from "@/app/components/Breadcrumb.jsx";
 import { BreadcrumbList } from "@/app/components/BreadcrumbList.jsx";
 import { Title } from "@/app/components/Title.jsx";
 
-export const runtime = "edge";
-
 interface Props {
   params: {
     id: string;

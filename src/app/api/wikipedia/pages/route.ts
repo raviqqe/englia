@@ -4,8 +4,6 @@ import { validateWord } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "@/main/home-edge/wikipedia-page-fetcher.js";
 
-export const runtime = "edge";
-
 export const preferredRegion = "home";
 
 export const GET = rpcServer.query(

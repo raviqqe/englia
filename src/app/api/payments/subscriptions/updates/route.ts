@@ -7,6 +7,8 @@ import {
   userRepository,
 } from "@/main/server.js";
 
+export const runtime = "nodejs";
+
 export const POST = rpcServer.mutate(
   voidType(),
   voidType(),

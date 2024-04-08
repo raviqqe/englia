@@ -15,6 +15,8 @@ import "./global.scss";
 
 const Script = defaultImport(defaultScript);
 
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   description: configuration.description,
   icons: {
