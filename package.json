@@ -87,7 +87,7 @@
     "valibot": "^0.24.1"
   },
   "devDependencies": {
-    "@axe-core/react": "^4.8.5",
+    "@axe-core/react": "^4.9.0",
     "@builder.io/partytown": "^0.10.1",
     "@next/bundle-analyzer": "^14.1.4",
     "@playwright/test": "^1.43.0",
