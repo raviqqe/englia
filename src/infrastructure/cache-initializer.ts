@@ -1,8 +1,8 @@
+import { range } from "@raviqqe/loscore";
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
 import { type Logger } from "./logger.js";
-import { range } from "@raviqqe/loscore";
 
 interface Options {
   offset?: number;
