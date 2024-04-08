@@ -4,8 +4,6 @@ import { validateWord, validateWords } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wordSuggester } from "@/main/edge/word-suggester.js";
 
-export const runtime = "edge";
-
 export const GET = rpcServer.query(
   validateWord,
   validateWords,

@@ -1,8 +1,6 @@
 import styles from "./page.module.scss";
 import { Link } from "@/app/components/Link.jsx";
 
-export const runtime = "edge";
-
 export default (): JSX.Element => (
   <main className={styles.container}>
     <ul className={styles.list}>

@@ -1,8 +1,6 @@
 import { RetryButton } from "./RetryButton.jsx";
 import styles from "./page.module.scss";
 
-export const runtime = "edge";
-
 export default (): JSX.Element => (
   <>
     <RetryButton />

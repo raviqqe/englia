@@ -1,4 +1,4 @@
-import { voidType } from "valibot";
+import { void_ } from "valibot";
 import { validateToken } from "@/domain/validation.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
@@ -6,9 +6,11 @@ import {
   httpRequestAuthorizer,
 } from "@/main/server.js";
 
+export const runtime = "nodejs";
+
 export const POST = rpcServer.mutate(
   validateToken,
-  voidType(),
+  void_(),
   async (token, { headers }) => {
     await httpRequestAuthorizer.authorize(headers.get("authorization"));
     await googlePlayPurchaseManager.acknowledgeSubscription(token);
