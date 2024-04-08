@@ -2,6 +2,7 @@ import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
 import { type Logger } from "./logger.js";
+import { range } from "@raviqqe/loscore";
 
 interface Options {
   offset?: number;
@@ -28,7 +29,7 @@ export class CacheInitializer {
         let error = null;
 
         try {
-          await this.client.fetch(this.createUrl(word));
+          await this.initializeWord(word);
         } catch (newError) {
           error = newError;
         }
@@ -41,6 +42,12 @@ export class CacheInitializer {
       if (error) {
         this.logger.log(error);
       }
+    }
+  }
+
+  private async initializeWord(word: string): Promise<void> {
+    for (const index of range(0, word.length)) {
+      await this.client.fetch(this.createUrl(word.slice(0, index + 1)));
     }
   }
 
