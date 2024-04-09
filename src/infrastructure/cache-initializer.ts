@@ -1,4 +1,4 @@
-import { map, range, unique } from "@raviqqe/loscore";
+import { map, range, uniqueBy } from "@raviqqe/loscore";
 import asyncPool from "tiny-async-pool";
 import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type HttpClient } from "./http/http-client.js";
@@ -25,8 +25,7 @@ export class CacheInitializer {
     for await (const { error, index, word } of asyncPool(
       this.concurrency,
       [
-        // TODO
-        ...unique(
+        ...uniqueBy(
           [...words.entries()]
             .slice(offset)
             .slice(0, limit)
@@ -39,6 +38,7 @@ export class CacheInitializer {
                 ],
               ),
             ]),
+          ([, word]) => word,
         ),
       ],
       async ([index, word]) => {
