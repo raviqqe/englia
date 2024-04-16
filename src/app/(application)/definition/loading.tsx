@@ -4,14 +4,16 @@ import { Loading } from "@/app/components/Loading.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import systemStyles from "@/app/system.module.scss";
 import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
-
-const word = "loader";
+import configuration from "@/configuration.json";
 
 export default async (): Promise<JSX.Element> => {
-  const definition = await wordDefinitionFinder.find(word);
+  const definition = await wordDefinitionFinder.find(configuration.loaderWord);
 
   return definition ? (
-    <WordDefinitionContainer className={systemStyles.loading} word={word}>
+    <WordDefinitionContainer
+      className={systemStyles.loading}
+      word={configuration.loaderWord}
+    >
       <WordDefinition actionable definition={definition} />
     </WordDefinitionContainer>
   ) : (

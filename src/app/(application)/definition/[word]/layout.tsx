@@ -12,8 +12,7 @@ import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
-
-const loaderWord = "loader";
+import configuration from "@/configuration.json";
 
 interface Props extends PageProps {
   children: ReactNode;
@@ -37,7 +36,7 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
           fallback={
             <SimilarWordList
               className={systemStyles.loading}
-              word={loaderWord}
+              word={configuration.loaderWord}
             />
           }
         >
@@ -46,7 +45,7 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
             fallback={
               <ReferenceList
                 className={systemStyles.loading}
-                word={loaderWord}
+                word={configuration.loaderWord}
               />
             }
           >
