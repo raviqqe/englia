@@ -1,4 +1,5 @@
-import { type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import systemStyles from "../../../system.module.scss";
 import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
@@ -10,6 +11,7 @@ import { ReferenceList } from "@/app/components/server/ReferenceList.jsx";
 import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
+import configuration from "@/configuration.json";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 interface Props extends PageProps {
@@ -30,12 +32,30 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
         )}
       </WordDefinitionContainer>
       <aside className={styles.sideBar}>
-        <SimilarWordList word={word} />
-        {definition && <ReferenceList word={word} />}
-        <Footer className={styles.footer}>
-          <WiktionaryNotice />
-        </Footer>
-        <GoogleAd />
+        <Suspense
+          fallback={
+            <SimilarWordList
+              className={systemStyles.loading}
+              word={configuration.loaderWord}
+            />
+          }
+        >
+          <SimilarWordList word={word} />
+          <Suspense
+            fallback={
+              <ReferenceList
+                className={systemStyles.loading}
+                word={configuration.loaderWord}
+              />
+            }
+          >
+            {definition && <ReferenceList word={word} />}
+            <Footer className={styles.footer}>
+              <WiktionaryNotice />
+            </Footer>
+            <GoogleAd />
+          </Suspense>
+        </Suspense>
       </aside>
       {children}
     </>
