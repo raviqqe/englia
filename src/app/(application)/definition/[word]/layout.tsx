@@ -32,12 +32,15 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
           <WordNotFoundMessage word={word} />
         )}
       </WordDefinitionContainer>
-      <Suspense
-        fallback={
-          <SimilarWordList className={systemStyles.loading} word={loaderWord} />
-        }
-      >
-        <aside className={styles.sideBar}>
+      <aside className={styles.sideBar}>
+        <Suspense
+          fallback={
+            <SimilarWordList
+              className={systemStyles.loading}
+              word={loaderWord}
+            />
+          }
+        >
           <SimilarWordList word={word} />
           <Suspense
             fallback={
@@ -53,8 +56,8 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
             </Footer>
             <GoogleAd />
           </Suspense>
-        </aside>
-      </Suspense>
+        </Suspense>
+      </aside>
       {children}
     </>
   );
