@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
 import styles from "./layout.module.scss";
 import { type Props as PageProps } from "./page.js";
@@ -29,14 +29,16 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
           <WordNotFoundMessage word={word} />
         )}
       </WordDefinitionContainer>
-      <aside className={styles.sideBar}>
-        <SimilarWordList word={word} />
-        {definition && <ReferenceList word={word} />}
-        <Footer className={styles.footer}>
-          <WiktionaryNotice />
-        </Footer>
-        <GoogleAd />
-      </aside>
+      <Suspense>
+        <aside className={styles.sideBar}>
+          <SimilarWordList word={word} />
+          {definition && <ReferenceList word={word} />}
+          <Footer className={styles.footer}>
+            <WiktionaryNotice />
+          </Footer>
+          <GoogleAd />
+        </aside>
+      </Suspense>
       {children}
     </>
   );
