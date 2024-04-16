@@ -11,8 +11,8 @@ import { ReferenceList } from "@/app/components/server/ReferenceList.jsx";
 import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
-import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 import configuration from "@/configuration.json";
+import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 interface Props extends PageProps {
   children: ReactNode;
