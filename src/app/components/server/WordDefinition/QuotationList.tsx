@@ -19,8 +19,11 @@ export const QuotationList = ({
 }: Props): JSX.Element | null => {
   const { on } = useQuotation();
 
-  return on && quotations.length ? (
-    <DefinitionComplement title="Quotations">
+  return quotations.length ? (
+    <DefinitionComplement
+      style={on ? {} : { display: "none" }}
+      title="Quotations"
+    >
       <ul className={styles.list}>
         {quotations.map((quotation) => (
           <li className={styles.item} key={quotation.material}>
