@@ -12,11 +12,12 @@ interface Props {
 
 export const DefinitionComplement = ({
   className,
+  style,
   title,
   badge,
   children,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
+  <div className={classNames(styles.container, className)} style={style}>
     <div className={styles.titleContainer}>
       <h3 className={styles.title}>{title}</h3>
       {badge}
