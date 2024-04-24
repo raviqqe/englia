@@ -1,9 +1,10 @@
 import classNames from "classnames";
-import { type ReactNode } from "react";
+import { CSSProperties, type ReactNode } from "react";
 import styles from "./DefinitionComplement.module.scss";
 
 interface Props {
   className?: string;
+  style?: CSSProperties;
   title: ReactNode;
   badge?: ReactNode;
   children: ReactNode;

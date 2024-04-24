@@ -1,13 +1,10 @@
 "use client";
 
-import classNames from "classnames/bind";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation.jsx";
 import type * as domain from "@/domain.js";
-
-const classes = classNames.bind(styles);
 
 interface Props {
   quotations: domain.Quotation[];
@@ -24,7 +21,7 @@ export const QuotationList = ({
 
   return quotations.length ? (
     <DefinitionComplement
-      className={classes({ hidden: !on })}
+      style={on ? {} : { display: "none" }}
       title="Quotations"
     >
       <ul className={styles.list}>
