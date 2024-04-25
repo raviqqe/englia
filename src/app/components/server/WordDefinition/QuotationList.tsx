@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { useQuotation } from "./hooks/quotation.jsx";
 
