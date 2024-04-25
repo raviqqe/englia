@@ -2,8 +2,6 @@
 
 import { ReactNode } from "react";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
-import { Quotation } from "./Quotation.jsx";
-import styles from "./QuotationList.module.scss";
 import { useQuotation } from "./hooks/quotation.jsx";
 import type * as domain from "@/domain.js";
 
@@ -16,8 +14,6 @@ interface Props {
 
 export const QuotationList = ({
   quotations,
-  word,
-  variants,
   children,
 }: Props): JSX.Element | null => {
   const { on } = useQuotation();
