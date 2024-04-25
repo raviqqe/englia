@@ -1,6 +1,3 @@
-"use client";
-
-import { ReactNode } from "react";
 import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
 import type * as domain from "@/domain.js";
@@ -9,10 +6,9 @@ interface Props {
   quotations: domain.Quotation[];
   word: string;
   variants: string[];
-  children: ReactNode;
 }
 
-export const QuotationList = ({
+export const QuotationListContent = ({
   quotations,
   word,
   variants,

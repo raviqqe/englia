@@ -7,8 +7,6 @@ import type * as domain from "@/domain.js";
 
 interface Props {
   quotations: domain.Quotation[];
-  word: string;
-  variants: string[];
   children: ReactNode;
 }
 

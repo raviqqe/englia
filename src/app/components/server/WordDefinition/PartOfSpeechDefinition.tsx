@@ -5,6 +5,7 @@ import { ExampleSwitch } from "./ExampleSwitch.jsx";
 import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
 import { QuotationList } from "./QuotationList.jsx";
+import { QuotationListContent } from "./QuotationListContent.jsx";
 import { QuotationSwitch } from "./QuotationSwitch.jsx";
 import { ExampleProvider } from "./hooks/example.jsx";
 import { QuotationProvider } from "./hooks/quotation.jsx";
@@ -59,11 +60,13 @@ export const PartOfSpeechDefinition = ({
           variants={variants}
           word={word}
         />
-        <QuotationList
-          quotations={quotations}
-          variants={variants}
-          word={word}
-        />
+        <QuotationList quotations={quotations}>
+          <QuotationListContent
+            quotations={quotations}
+            variants={variants}
+            word={word}
+          />
+        </QuotationList>
         <PartOfSpeechDefinitionList
           actionable={actionable}
           component={PartOfSpeechDefinition}
