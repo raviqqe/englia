@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactNode } from "react";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { Quotation } from "./Quotation.jsx";
 import styles from "./QuotationList.module.scss";
@@ -10,12 +11,14 @@ interface Props {
   quotations: domain.Quotation[];
   word: string;
   variants: string[];
+  children: ReactNode;
 }
 
 export const QuotationList = ({
   quotations,
   word,
   variants,
+  children,
 }: Props): JSX.Element | null => {
   const { on } = useQuotation();
 
@@ -24,13 +27,7 @@ export const QuotationList = ({
       style={on ? {} : { display: "none" }}
       title="Quotations"
     >
-      <ul className={styles.list}>
-        {quotations.map((quotation) => (
-          <li className={styles.item} key={quotation.material}>
-            <Quotation quotation={quotation} words={[word, ...variants]} />
-          </li>
-        ))}
-      </ul>
+      {children}
     </DefinitionComplement>
   ) : null;
 };
