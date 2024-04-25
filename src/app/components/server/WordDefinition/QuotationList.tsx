@@ -3,25 +3,20 @@
 import { ReactNode } from "react";
 import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import { useQuotation } from "./hooks/quotation.jsx";
-import type * as domain from "@/domain.js";
 
 interface Props {
-  quotations: domain.Quotation[];
   children: ReactNode;
 }
 
-export const QuotationList = ({
-  quotations,
-  children,
-}: Props): JSX.Element | null => {
+export const QuotationList = ({ children }: Props): JSX.Element | null => {
   const { on } = useQuotation();
 
-  return quotations.length ? (
+  return (
     <DefinitionComplement
       style={on ? {} : { display: "none" }}
       title="Quotations"
     >
       {children}
     </DefinitionComplement>
-  ) : null;
+  );
 };

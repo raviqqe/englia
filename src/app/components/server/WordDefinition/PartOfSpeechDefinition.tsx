@@ -60,13 +60,15 @@ export const PartOfSpeechDefinition = ({
           variants={variants}
           word={word}
         />
-        <QuotationList quotations={quotations}>
-          <QuotationListContent
-            quotations={quotations}
-            variants={variants}
-            word={word}
-          />
-        </QuotationList>
+        {!!quotations.length && (
+          <QuotationList>
+            <QuotationListContent
+              quotations={quotations}
+              variants={variants}
+              word={word}
+            />
+          </QuotationList>
+        )}
         <PartOfSpeechDefinitionList
           actionable={actionable}
           component={PartOfSpeechDefinition}
