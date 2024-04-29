@@ -88,7 +88,7 @@
   },
   "devDependencies": {
     "@axe-core/react": "^4.9.0",
-    "@builder.io/partytown": "^0.10.1",
+    "@builder.io/partytown": "^0.10.2",
     "@next/bundle-analyzer": "^14.2.2",
     "@playwright/test": "^1.43.1",
     "@prettier/plugin-xml": "^3.4.1",
