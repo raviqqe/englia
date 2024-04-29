@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.556.0",
-    "@googleapis/androidpublisher": "^13.0.0",
+    "@googleapis/androidpublisher": "^14.0.0",
     "@next/mdx": "^14.2.2",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.3",
