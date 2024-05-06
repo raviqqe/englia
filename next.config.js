@@ -61,13 +61,11 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
-    // TODO Enable this.
-    //instrumentationHook: true,
+    instrumentationHook: true,
     mdxRs: true,
     nextScriptWorkers: true,
-    // TODO Enable this.
-    //turbo: {},
-    //webpackBuildWorker: true,
+    turbo: {},
+    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
