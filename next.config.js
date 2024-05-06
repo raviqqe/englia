@@ -64,6 +64,8 @@ const nextConfiguration = {
     instrumentationHook: true,
     mdxRs: true,
     nextScriptWorkers: true,
+    serverMinification: true,
+    serverSourceMaps: true,
     turbo: {},
     webpackBuildWorker: true,
   },
