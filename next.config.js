@@ -62,7 +62,6 @@ const headers = [
 const nextConfiguration = {
   experimental: {
     instrumentationHook: true,
-    mdxRs: true,
     nextScriptWorkers: true,
   },
   poweredByHeader: false,
@@ -83,6 +82,7 @@ const nextConfiguration = {
       },
     ],
   },
+  pageExtensions: ["md", "mdx", "ts", "tsx"],
   redirects: () => [
     {
       source: "/",
