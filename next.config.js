@@ -64,7 +64,6 @@ const nextConfiguration = {
     instrumentationHook: true,
     mdxRs: true,
     nextScriptWorkers: true,
-    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
