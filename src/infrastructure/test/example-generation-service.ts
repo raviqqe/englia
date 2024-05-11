@@ -7,5 +7,5 @@ export const exampleGenerationService: Mocked<ExampleGenerationService> = {
     _word: string,
     _variants: string[],
     _options: ExampleOptions,
-  ) {}),
+  ): AsyncIterable<string> {}),
 };

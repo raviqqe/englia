@@ -62,12 +62,7 @@ const headers = [
 const nextConfiguration = {
   experimental: {
     instrumentationHook: true,
-    mdxRs: true,
     nextScriptWorkers: true,
-    serverMinification: true,
-    serverSourceMaps: true,
-    turbo: {},
-    webpackBuildWorker: true,
   },
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
@@ -87,6 +82,7 @@ const nextConfiguration = {
       },
     ],
   },
+  pageExtensions: ["md", "mdx", "ts", "tsx"],
   redirects: () => [
     {
       source: "/",

@@ -4,6 +4,6 @@ import { type ObjectStorage } from "../object-storage.js";
 
 export const objectStorage: Mocked<ObjectStorage> = {
   delete: vi.fn(async (_: string) => {}),
-  get: vi.fn(async (_: string) => undefined),
+  get: vi.fn(async (_: string): Promise<ByteStream | undefined> => undefined),
   set: vi.fn(async (_: ByteStream) => ""),
 };

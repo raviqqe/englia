@@ -6,7 +6,7 @@ exports[`renders a capitalized common word as a link 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/A"
-  title="Definition of \\"A\\""
+  title="Definition of "A""
 >
   A
 </a>
@@ -16,7 +16,7 @@ exports[`renders a common word as a link 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/a"
-  title="Definition of \\"a\\""
+  title="Definition of "a""
 >
   a
 </a>
@@ -34,7 +34,7 @@ exports[`renders a link 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/infinity"
-  title="Definition of \\"infinity\\""
+  title="Definition of "infinity""
 >
   infinity
 </a>
@@ -44,7 +44,7 @@ exports[`renders a link with a word containing a space 1`] = `
 <a
   class="_link_e34c75"
   href="/definition/infinity%20dictionary"
-  title="Definition of \\"infinity dictionary\\""
+  title="Definition of "infinity dictionary""
 >
   infinity dictionary
 </a>

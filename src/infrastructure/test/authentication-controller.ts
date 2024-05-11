@@ -4,7 +4,7 @@ import { type AuthenticationProvider } from "@/domain.js";
 
 export const authenticationController: Mocked<AuthenticationController> = {
   deleteAccount: vi.fn(async () => {}),
-  isSignedIn: vi.fn(async () => false),
+  isSignedIn: vi.fn(async (): Promise<boolean> => false),
   signIn: vi.fn(async (_: AuthenticationProvider) => {}),
   signOut: vi.fn(async () => {}),
 };
