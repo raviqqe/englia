@@ -17,10 +17,10 @@ exports[`builds a synonym prompt 1`] = `
 - The input word itself must not be included.
 - You must generate only the output but no prologue text.
 
-\\"\\"\\"USER
+"""USER
 good
 
-\\"\\"\\"BOT
+"""BOT
 0.89,great
 0.81,excellent
 0.76,fantastic
@@ -51,10 +51,10 @@ good
 0.43,superior
 0.42,acceptable
 
-\\"\\"\\"USER
+"""USER
 small
 
-\\"\\"\\"BOT
+"""BOT
 0.87,miniature
 0.85,tiny
 0.78,little
@@ -82,10 +82,10 @@ small
 0.36,narrow
 0.34,short
 
-\\"\\"\\"USER
+"""USER
 find
 
-\\"\\"\\"BOT
+"""BOT
 "
 `;
 
@@ -106,10 +106,10 @@ exports[`builds an antonym prompt 1`] = `
 - The input word itself must not be included.
 - You must generate only the output but no prologue text.
 
-\\"\\"\\"USER
+"""USER
 good
 
-\\"\\"\\"BOT
+"""BOT
 1,bad
 0.95,evil
 0.9,awful
@@ -131,10 +131,10 @@ good
 0.1,unsuccessful
 0.05,unprofitable
 
-\\"\\"\\"USER
+"""USER
 small
 
-\\"\\"\\"BOT
+"""BOT
 1,large
 0.95,big
 0.9,huge
@@ -156,9 +156,9 @@ small
 0.1,abundant
 0.05,profuse
 
-\\"\\"\\"USER
+"""USER
 find
 
-\\"\\"\\"BOT
+"""BOT
 "
 `;

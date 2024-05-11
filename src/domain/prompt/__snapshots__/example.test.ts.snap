@@ -15,31 +15,31 @@ Variants, parts of speech, and definitions may or may not be provided.
   - If no part of speech is given, you should use the most common part of speech of the word.
   - If no definition is given, you should use the most common definition of the word.
 - You must keep the form of the given word and its variants.
-  - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
+  - For example, you cannot use the word "discovery" if a given word is "discover" and given variants are "discovers" and "discovered".
 
-\\"\\"\\"USER
+"""USER
 Word: apple
 
-\\"\\"\\"BOT
+"""BOT
 I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
 The teacher gave each student an apple as a reward.
 
-\\"\\"\\"USER
+"""USER
 Word: discover
 Variants: discovers, discovered
 Part of speech: verb
 Definition: To find something for the first time.
 
-\\"\\"\\"BOT
+"""BOT
 I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
 She was surprised to discover that her favorite author was actually her neighbor.
 
-\\"\\"\\"USER
+"""USER
 Word: find
 
-\\"\\"\\"BOT
+"""BOT
 "
 `;
 
@@ -58,33 +58,33 @@ Variants, parts of speech, and definitions may or may not be provided.
   - If no part of speech is given, you should use the most common part of speech of the word.
   - If no definition is given, you should use the most common definition of the word.
 - You must keep the form of the given word and its variants.
-  - For example, you cannot use the word \\"discovery\\" if a given word is \\"discover\\" and given variants are \\"discovers\\" and \\"discovered\\".
+  - For example, you cannot use the word "discovery" if a given word is "discover" and given variants are "discovers" and "discovered".
 
-\\"\\"\\"USER
+"""USER
 Word: apple
 
-\\"\\"\\"BOT
+"""BOT
 I love to eat apples for a healthy snack.
 The apple pie my grandmother makes is the best.
 The teacher gave each student an apple as a reward.
 
-\\"\\"\\"USER
+"""USER
 Word: discover
 Variants: discovers, discovered
 Part of speech: verb
 Definition: To find something for the first time.
 
-\\"\\"\\"BOT
+"""BOT
 I discovered a new restaurant in town that serves amazing sushi.
 After years of searching, the archaeologist finally discovered the lost city.
 She was surprised to discover that her favorite author was actually her neighbor.
 
-\\"\\"\\"USER
+"""USER
 Word: find
 Variants: finds, found
 Part of speech: verb
 Definition: To find something for the first time.
 
-\\"\\"\\"BOT
+"""BOT
 "
 `;

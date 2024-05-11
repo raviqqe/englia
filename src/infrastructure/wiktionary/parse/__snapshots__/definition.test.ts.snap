@@ -209,7 +209,7 @@ exports[`parses a page of apple 1`] = `
                 },
                 {
                   "material": "1889, Report of the Secretary of Agriculture, United States. Department of Agriculture, page 376",
-                  "quotation": "The \\"apple\\" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
+                  "quotation": "The "apple" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
                 },
               ],
               "subDefinitions": [],
@@ -229,7 +229,7 @@ exports[`parses a page of apple 1`] = `
                 },
                 {
                   "material": "1851, Robert Bigsby, Old Places Revisited; Or the Antiquarians Enthusiast, page 200",
-                  "quotation": "The arms of Upland were a \\"golden apple,\\" or globe, surrounded with a belt, in allusion to the monarchy.",
+                  "quotation": "The arms of Upland were a "golden apple," or globe, surrounded with a belt, in allusion to the monarchy.",
                 },
                 {
                   "material": "1956, Marion Hargrove, The Girl He Left Behind: Or, All Quiet in the Third Platoon, page 129",
@@ -264,7 +264,7 @@ exports[`parses a page of apple 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "1990, \\"The Telltale Head\\" (The Simpsons season 1 episode 8)",
+                      "material": "1990, "The Telltale Head" (The Simpsons season 1 episode 8)",
                       "quotation": "- Hey Dad! What do you say we toss the old apple around, huh? Sound like fun?",
                     },
                   ],
@@ -301,7 +301,7 @@ exports[`parses a page of apple 1`] = `
                     },
                     {
                       "material": "2005, Sandra Benitez, Night of the Radishes, Hyperion",
-                      "quotation": "The apple in his neck bobbles as he gulps. “You've got to be kidding.” “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars.\\"",
+                      "quotation": "The apple in his neck bobbles as he gulps. “You've got to be kidding.” “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars."",
                     },
                     {
                       "material": "2020, George R. R. Martin, A Storm of Swords, Bantam, page 959",
@@ -404,7 +404,7 @@ exports[`parses a page of apple 1`] = `
                 },
                 {
                   "material": "2012 November 12, Joel Spring, The Cultural Transformation of A Native American Family and Its Tribe 1763-1995: A Basket of Apples‎, Routledge, ch. 9",
-                  "quotation": "My ancestors five generations removed were \\"apples\\" who were \\"White\\" on the inside and \\"Red\\" on the outside.",
+                  "quotation": "My ancestors five generations removed were "apples" who were "White" on the inside and "Red" on the outside.",
                 },
               ],
               "subDefinitions": [],
@@ -437,7 +437,7 @@ exports[`parses a page of apple 1`] = `
               "quotations": [
                 {
                   "material": "1977, New Scientist, volume 74, page 764",
-                  "quotation": "Because of overcrowding, many a CB enthusiast (called an \\"apple\\") is strapping an illegal linear amplifier (\\"boots\\") on to his transceiver (\\"ears\\") […]",
+                  "quotation": "Because of overcrowding, many a CB enthusiast (called an "apple") is strapping an illegal linear amplifier ("boots") on to his transceiver ("ears") […]",
                 },
               ],
               "subDefinitions": [],
@@ -533,7 +533,7 @@ exports[`parses a page of apple 1`] = `
                 },
                 {
                   "material": "1807, The Complete Farmer",
-                  "quotation": "Other cultivators, however, advise \\"that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
+                  "quotation": "Other cultivators, however, advise "that the seed collected from a few turnips thus transplanted, should be preserved and sown in drills, in order to raise plants for see for the general crop, drawing out all such as are weak and improper, leaving only those that are strong and which take the lead; and that when these have appled or formed bulbs, to again take out such as do not appear good and perfect, as by this means turnip seed may be procured, not only of a more vigorous nature, but which is capable of vegetating with less moisture and which produces stronger and more hardy plants.",
                 },
               ],
               "subDefinitions": [],
@@ -2223,7 +2223,7 @@ exports[`parses a page of fire 1`] = `
               "quotations": [
                 {
                   "material": "1897, H[erbert] G[eorge] Wells, “At the House in Great Portland Street”, in The Invisible Man: A Grotesque Romance, New York, N.Y., London: Harper & Brothers Publishers, page 186",
-                  "quotation": "[\\"]Then I slipped up again with a box of matches, fired my heap of paper and rubbish, put the chairs and bedding thereby, led the gas to the affair, by means of an india-rubber tube, and waving a farewell to the room left it for the last time.\\" / \\"You fired the house!\\" exclaimed Kemp. / \\"Fired the house. It was the only way to cover my trail – and no doubt it was insured.[\\"]",
+                  "quotation": "["]Then I slipped up again with a box of matches, fired my heap of paper and rubbish, put the chairs and bedding thereby, led the gas to the affair, by means of an india-rubber tube, and waving a farewell to the room left it for the last time." / "You fired the house!" exclaimed Kemp. / "Fired the house. It was the only way to cover my trail – and no doubt it was insured.["]",
                 },
                 {
                   "material": "1886 October – 1887 January, H[enry] Rider Haggard, She: A History of Adventure, London: Longmans, Green, and Co., published 1887",
@@ -2471,7 +2471,7 @@ exports[`parses a page of fire 1`] = `
               "quotations": [
                 {
                   "material": "1864, Joseph Sheridan Le Fanu, Uncle Silas",
-                  "quotation": "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — \\"That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
+                  "quotation": "Inexperienced girl as I was, I fired at the idea of becoming his dupe, and fancying, perhaps, that there was more in merely answering his note than it would have amounted to, I said — "That kind of thing may answer very well with button-makers, but ladies don't like it. […]",
                 },
                 {
                   "material": "1700, [John] Dryden, “Cymon and Iphigenia, from Boccace”, in Fables Ancient and Modern; […], London: […] Jacob Tonson, […]",
@@ -2493,8 +2493,8 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1961 March, \\"\\"Balmore\\"\\", “Driving and firing modern French steam locomotives”, in Trains Illustrated, pages 150, 151",
-                  "quotation": "We left with the \\"Blue Train\\", dead on time. This time I fired all the way. […] The next day took me home again on No. E.16 with Henri Dutertre. I fired from Paris to Calais.",
+                  "material": "1961 March, ""Balmore"", “Driving and firing modern French steam locomotives”, in Trains Illustrated, pages 150, 151",
+                  "quotation": "We left with the "Blue Train", dead on time. This time I fired all the way. […] The next day took me home again on No. E.16 with Henri Dutertre. I fired from Paris to Calais.",
                 },
               ],
               "subDefinitions": [],
@@ -3018,7 +3018,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2010, Charlotte Sadler, Time for One More Dance, page 162",
-                      "quotation": "\\"I don't know how to tell you this, Aubrey, but you can't go back to 1938 […] the program won't accept any date that I input before 1941.\\" […] \\"Well, I'll go to 1941, then.\\"",
+                      "quotation": ""I don't know how to tell you this, Aubrey, but you can't go back to 1938 […] the program won't accept any date that I input before 1941." […] "Well, I'll go to 1941, then."",
                     },
                   ],
                   "subDefinitions": [],
@@ -3043,7 +3043,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2012, Glen E. Clarke, Edward Tetz, CompTIA A+ Certification All-in-One For Dummies, page 280",
-                      "quotation": "Go to drive C: through My Computer (or Computer in Windows 7 and Vista) and double-click the c:\\\\data folder.",
+                      "quotation": "Go to drive C: through My Computer (or Computer in Windows 7 and Vista) and double-click the c:\\data folder.",
                     },
                   ],
                   "subDefinitions": [],
@@ -3145,7 +3145,7 @@ exports[`parses a page of go 1`] = `
               "quotations": [
                 {
                   "material": "1997, New Scientist, volume 154, page 105",
-                  "quotation": "'Although the lemon is now black and shrivelled the motor is still going strong. If I can make my small motor run for month after month on a single lemon, just imagine how much \\"juice\\" there must be in a whole sackful', Mr Ashill said.",
+                  "quotation": "'Although the lemon is now black and shrivelled the motor is still going strong. If I can make my small motor run for month after month on a single lemon, just imagine how much "juice" there must be in a whole sackful', Mr Ashill said.",
                 },
                 {
                   "material": "2008, Michael Buckley, Shangri-La: A Practical Guide to the Himalayan Dream, page 146",
@@ -3343,7 +3343,7 @@ exports[`parses a page of go 1`] = `
               "quotations": [
                 {
                   "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, page 18",
-                  "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that \\"you can't possibly explain the Hollywood communists away […] \\"",
+                  "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that "you can't possibly explain the Hollywood communists away […] "",
                 },
               ],
               "subDefinitions": [],
@@ -3526,7 +3526,7 @@ exports[`parses a page of go 1`] = `
                 },
                 {
                   "material": "1997, John Wheatcroft, The Education of Malcolm Palmer‎, page 85",
-                  "quotation": "\\"Your father's gone.\\" \\"Okay, okay, the Gaffer's kicked off. What happened?\\"",
+                  "quotation": ""Your father's gone." "Okay, okay, the Gaffer's kicked off. What happened?"",
                 },
               ],
               "subDefinitions": [],
@@ -3614,7 +3614,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2012, Carolyn Keene, Mardi Gras Masquerade, page 38",
-                      "quotation": "Jackson shook his head. \\"The contractor said those panes could go at any moment.\\" / \\"Right. Just like the wiring could go at any moment, and the roof could go at any moment.\\"",
+                      "quotation": "Jackson shook his head. "The contractor said those panes could go at any moment." / "Right. Just like the wiring could go at any moment, and the roof could go at any moment."",
                     },
                   ],
                   "subDefinitions": [],
@@ -3984,7 +3984,7 @@ exports[`parses a page of go 1`] = `
                   "quotation": "She's gone black now. That's a big change for you, Cassie. So tell me, is it true what they say about black men?",
                 },
                 {
-                  "material": "2017 May 16, Judith A. Yates, \\"She Is Evil!\\": Madness and Murder in Memphis‎, WildBlue Press",
+                  "material": "2017 May 16, Judith A. Yates, "She Is Evil!": Madness and Murder in Memphis‎, WildBlue Press",
                   "quotation": "“She went black,” he remembers. “She only started dating black guys. Or foreigners.”",
                 },
                 {
@@ -4255,7 +4255,7 @@ exports[`parses a page of go 1`] = `
               "quotations": [
                 {
                   "material": "2012, Alex Montgomery, Martin O'Neill: The Biography, page 196",
-                  "quotation": "You have to stay and we will have a go at winning the championship next season.\\"",
+                  "quotation": "You have to stay and we will have a go at winning the championship next season."",
                 },
               ],
               "subDefinitions": [],
@@ -4267,7 +4267,7 @@ exports[`parses a page of go 1`] = `
               "quotations": [
                 {
                   "material": "1894, Bret Harte, The Sheriff of Siskyou",
-                  "quotation": "\\"Well, Tom, is it a go? You can trust me, for you'll have the thousand in your pocket before you start. […] \\"",
+                  "quotation": ""Well, Tom, is it a go? You can trust me, for you'll have the thousand in your pocket before you start. […] "",
                 },
                 {
                   "material": "2009, Craig Nelson, Rocket Men: The Epic Story of the First Men on the Moon",
@@ -4316,7 +4316,7 @@ exports[`parses a page of go 1`] = `
                 },
                 {
                   "material": "1886 October – 1887 January, H[enry] Rider Haggard, She: A History of Adventure, London: Longmans, Green, and Co., published 1887",
-                  "quotation": "\\"Supposing now that some of them were to slip into the boat at night and cut the cable, make off with her? That would be a pretty go, that would.\\"",
+                  "quotation": ""Supposing now that some of them were to slip into the boat at night and cut the cable, make off with her? That would be a pretty go, that would."",
                 },
                 {
                   "material": "2018 February 11, Colin Dexter, Russell Lewis, 01:02:03 from the start, in Endeavour(Cartouche), season 5, episode 2 (TV series), spoken by DCI Fred Thursday (Roger Allam)",
@@ -4375,7 +4375,7 @@ exports[`parses a page of go 1`] = `
               "quotations": [
                 {
                   "material": "1836, Charles Dickens, Sketches by Boz",
-                  "quotation": "When the cloth was removed, Mr. Thomas Potter ordered the waiter to bring in two goes of his best Scotch whiskey, with warm water and sugar, and a couple of his \\"very mildest\\" Havannas,",
+                  "quotation": "When the cloth was removed, Mr. Thomas Potter ordered the waiter to bring in two goes of his best Scotch whiskey, with warm water and sugar, and a couple of his "very mildest" Havannas,",
                 },
                 {
                   "material": "1868 March, In a City Bus, in the Eclectic Magazine, new series volume VII, number 3",
@@ -4493,7 +4493,7 @@ exports[`parses a page of go 1`] = `
                 },
                 {
                   "material": "1964, Instruments and Control Systems",
-                  "quotation": "\\"Life support system is go,\\" said the earphone.",
+                  "quotation": ""Life support system is go," said the earphone.",
                 },
                 {
                   "material": "2011, Matthew Stover, Luke Skywalker and the Shadows of Mindor: Star Wars Legends, Del Rey",
@@ -4818,7 +4818,7 @@ exports[`parses a page of intense 1`] = `
                 },
                 {
                   "material": "1886, Annie Besant, Life, Death, and Immortality, London: Freethought Publishing Company, […], page 3",
-                  "quotation": "Of all the questions which, throughout the centuries, have escaped from the lips of man, there is none which has been asked with such persistence, none which has possessed interest more perennial, than \\"Whence do I come? Whither shall I go?\\" Man's origin, man's hereafter, have ever been of intensest interest to man.",
+                  "quotation": "Of all the questions which, throughout the centuries, have escaped from the lips of man, there is none which has been asked with such persistence, none which has possessed interest more perennial, than "Whence do I come? Whither shall I go?" Man's origin, man's hereafter, have ever been of intensest interest to man.",
                 },
                 {
                   "material": "1894, Louis Couperus, chapter II, in A[lexander] Teixeira de Mattos, Ernest Dowson, transl., Majesty, London: T[homas] Fisher Unwin, section VI, page 103",
@@ -4834,7 +4834,7 @@ exports[`parses a page of intense 1`] = `
               "quotations": [
                 {
                   "material": "1879 June 14, [George du Maurier], “Refinements of Modern Speech”, in Punch, or The London Charivari, volume LXXVI, London: […] Bradbury, Agnew, & Co., […], page 270",
-                  "quotation": "Fair Æsthetic (suddenly, and in deepest tones, to Smith, who has just been introduced to take her in to Dinner). \\"Are you Intense?\\"",
+                  "quotation": "Fair Æsthetic (suddenly, and in deepest tones, to Smith, who has just been introduced to take her in to Dinner). "Are you Intense?"",
                 },
               ],
               "subDefinitions": [],
@@ -5373,7 +5373,7 @@ exports[`parses a page of read 1`] = `
                   "quotation": "During the whole time of his abode in the university he generally spent thirteen hours of the day in study; by which assiduity besides an exact dispatch of the whole course of philosophy, he read over in a manner all classic authors that are extant […]",
                 },
                 {
-                  "material": "1982, Robert M. Evenson, “\\"Liberated\\" Woman\\"”, in The Cincinnati Enquirer",
+                  "material": "1982, Robert M. Evenson, “"Liberated" Woman"”, in The Cincinnati Enquirer",
                   "quotation": "She reads Playgirl magazine, goes to a male-strip joint and then complains about sexual harassment on the job.",
                 },
                 {
@@ -5599,10 +5599,10 @@ exports[`parses a page of read 1`] = `
                 },
                 {
                   "material": "2003, Philip Auslander, Performance: Media and technology, page 179",
-                  "quotation": "CB [a black gay person being quoted]: \\"So, one time I read him and we were standing downstairs at the front desk in the dorm and I read him and there was this little bell […] .\\" In the first example, the interviewee [CB] used snapping to read his white friend in a playful way, […] .",
+                  "quotation": "CB [a black gay person being quoted]: "So, one time I read him and we were standing downstairs at the front desk in the dorm and I read him and there was this little bell […] ." In the first example, the interviewee [CB] used snapping to read his white friend in a playful way, […] .",
                 },
                 {
-                  "material": "2013, Queer Looks, page 114 (discussing Paris is Burning and \\"the ball world\\")",
+                  "material": "2013, Queer Looks, page 114 (discussing Paris is Burning and "the ball world")",
                   "quotation": "[One] assumes that such language contests are racially motivated—black folks talking back to white folks. However, the ball world makes it clear that blacks can read each other too.",
                 },
               ],
@@ -5697,7 +5697,7 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1879, Frederick James Furnivall, letter to the editor of \\"The Spectator\\"",
+                  "material": "1879, Frederick James Furnivall, letter to the editor of "The Spectator"",
                   "quotation": "One newswoman here lets magazines for a penny a read.",
                 },
                 {
@@ -5742,7 +5742,7 @@ exports[`parses a page of read 1`] = `
               "quotations": [
                 {
                   "material": "1997, Framing Culture: Africanism, Sexuality and Performance, page 186 (also discussing Paris is Burning)",
-                  "quotation": "[As] Corey points out, \\"if you and I are both black queens then we can't call each other black queens because that's not a read. That's a [fact].\\"",
+                  "quotation": "[As] Corey points out, "if you and I are both black queens then we can't call each other black queens because that's not a read. That's a [fact]."",
                 },
                 {
                   "material": "2003, Philip Auslander, Performance: Media and technology, page 185",
@@ -5932,7 +5932,7 @@ exports[`parses a page of seventh-art 1`] = `
                 },
                 {
                   "material": "2004 spring, Barry Keith Grant, “Diversity or Dilution? Thoughts on Film Studies and the SCMS [Society for Cinema and Media Studies]”, in Jon Lewis, editor, Cinema Journal: The Journal of the Society for Cinema and Media Studies, volume 43, number 3, Austin, Tex.: University of Texas Press for the Society for Cinema and Media Studies, page 90",
-                  "quotation": "Because of the inherent interdisciplinarity of studying film—once called, appositely, the \\"seventh art\\"—film studies was among the first disciplines to embrace such theories and methodologies as feminism, semiotics, and structuralism.",
+                  "quotation": "Because of the inherent interdisciplinarity of studying film—once called, appositely, the "seventh art"—film studies was among the first disciplines to embrace such theories and methodologies as feminism, semiotics, and structuralism.",
                 },
                 {
                   "material": "2008 May 14, Richard_Corliss, Mary Corliss, “Can Cannes still Do It?”, in Time‎, New York, N.Y.: Time Warner Publishing, archived from the original on 2008-05-16",
@@ -6795,7 +6795,7 @@ exports[`parses a page of sovereign 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "2004, December 11, \\"Birkenhead, Merseyside\\" BBC Voices recording (0:06:52)",
+                  "material": "2004, December 11, "Birkenhead, Merseyside" BBC Voices recording (0:06:52)",
                   "quotation": "No, someone who wears loads of sovereigns as well loads of gold and has uh a curly perm and peroxide blonde hair, orange, orange sunbed skin and a fringe like this blow-dried to death, that’s a ‘scally’.",
                 },
                 {
