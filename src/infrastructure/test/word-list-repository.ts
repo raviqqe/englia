@@ -1,6 +1,10 @@
 import { type Mocked, vi } from "vitest";
 import { type WordListRepository } from "../word-list-repository.js";
-import { WordList, type WordListInput, type WordListUpdate } from "@/domain.js";
+import {
+  type WordList,
+  type WordListInput,
+  type WordListUpdate,
+} from "@/domain.js";
 
 export const wordListRepository: Mocked<WordListRepository> = {
   containsWord: vi.fn(

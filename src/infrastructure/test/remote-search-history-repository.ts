@@ -1,6 +1,6 @@
 import { type Mocked, vi } from "vitest";
 import { type SearchHistoryRepository } from "../search-history-repository.js";
-import { SavedWord } from "@/domain.js";
+import { type SavedWord } from "@/domain.js";
 
 export const remoteSearchHistoryRepository: Mocked<SearchHistoryRepository> = {
   create: vi.fn(async (_: string) => {}),

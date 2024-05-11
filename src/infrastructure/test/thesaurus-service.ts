@@ -1,6 +1,6 @@
 import { type Mocked, vi } from "vitest";
 import { type ThesaurusService } from "../thesaurus-service.js";
-import { ThesaurusWord } from "@/domain.js";
+import { type ThesaurusWord } from "@/domain.js";
 
 export const thesaurusService: Mocked<ThesaurusService> = {
   list: vi.fn(async function* (_: string): AsyncIterable<ThesaurusWord> {}),
