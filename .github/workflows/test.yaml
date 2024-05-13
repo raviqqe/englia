@@ -31,7 +31,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:remix
-  e2e_test:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+  unit_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+      - run: npm ci
+      - run: npm test
+  integration_test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +76,8 @@ jobs:
     needs:
       - next
       - remix
+      - lint
+      - unit_test
       - spell_check
       - readme
     if: always()
