@@ -17,6 +17,7 @@
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
+    "build:remix": "remix vite:build",
     "analyze": "ANALYZE=true npm run build:next",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
@@ -98,6 +99,7 @@
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^2.0.14",
     "@raviqqe/react-tsconfig": "^1.0.18",
+    "@remix-run/dev": "^2.9.2",
     "@sentry/cli": "^2.31.2",
     "@testing-library/react": "^15.0.7",
     "@types/mdx": "^2.0.13",
@@ -124,6 +126,7 @@
     "tsx": "^4.10.1",
     "typescript": "^5.4.5",
     "typescript-plugin-css-modules": "^5.1.0",
+    "vite": "^5.1.0",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "^1.6.0"
   }
