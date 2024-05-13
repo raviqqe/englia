@@ -61,6 +61,5 @@ export default ({ children }: Props): JSX.Element => (
     </body>
     <ServiceWorker />
     <Analytics />
-    <SpeedInsights />
   </html>
 );
