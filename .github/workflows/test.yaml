@@ -39,6 +39,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: npm run build:suggestion-index
       - run: npm run lint
   unit_test:
     runs-on: ubuntu-latest
