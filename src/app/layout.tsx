@@ -1,7 +1,5 @@
 // eslint-disable-next-line import/extensions
 import { Analytics } from "@vercel/analytics/react";
-// eslint-disable-next-line import/extensions
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
 import { defaultImport } from "default-import";
 import { type Metadata } from "next";
