@@ -18,7 +18,7 @@ export default (): JSX.Element => (
           rel="noreferrer"
           target="_blank"
         >
-          15m Quickstart Blog Tutorial
+          15m Quick start Blog Tutorial
         </a>
       </li>
       <li>
