@@ -8,7 +8,7 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  next:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +27,16 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run fixture:update
+  remix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .eslintcache
+          key: eslint
+      - run: npm ci
+      - run: npm run build:remix
   e2e_test:
     runs-on: ubuntu-latest
     steps:
@@ -50,3 +60,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: raviqqe/markdown-link-check@main
+  test:
+    needs:
+      - next
+      - remix
+      - spell_check
+      - readme
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: for result in ${{ join(needs.*.result, ' ') }}; do [ $result = success ]; done
