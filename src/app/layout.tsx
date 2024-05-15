@@ -13,8 +13,7 @@ import "./global.scss";
 
 const Script = defaultImport(defaultScript);
 
-// TODO Use an edge runtime.
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export const metadata: Metadata = {
   description: configuration.description,
