@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "../colors.module";
+@import "../colors.module.scss";
 
 @function background-color($color) {
   @return linear-gradient(
