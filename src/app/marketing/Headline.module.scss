@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "@/app/system.module";
+@import "../system.module";
 
 .container {
   color: color.adjust(#41729f, $lightness: 45%);

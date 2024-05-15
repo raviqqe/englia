@@ -16,6 +16,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: npm run build:scss
       - run: npm run build:svg
       - run: npm run build:suggestion-index
       - run: npm run build:tsc

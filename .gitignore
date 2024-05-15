@@ -1,4 +1,6 @@
 *.bin
+*.css
+*.map
 *.tsbuildinfo
 .env.*
 .next
