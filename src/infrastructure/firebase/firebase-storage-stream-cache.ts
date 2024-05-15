@@ -28,7 +28,7 @@ export class FirebaseStorageStreamCache
       return undefined;
     }
 
-    return Readable.toWeb(file.createReadStream());
+    return Readable.toWeb(file.createReadStream()) as ByteStream;
   }
 
   public async set(key: string, value: ByteStream): Promise<void> {
