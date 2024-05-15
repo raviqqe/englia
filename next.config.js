@@ -61,7 +61,6 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
-    instrumentationHook: true,
     nextScriptWorkers: true,
   },
   poweredByHeader: false,
