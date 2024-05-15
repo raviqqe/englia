@@ -1,5 +1,5 @@
 .container {
-  composes: tooltip from "@/app/system.module.scss";
+  composes: tooltip from "../system.module.scss";
   line-height: 0;
 }
 
