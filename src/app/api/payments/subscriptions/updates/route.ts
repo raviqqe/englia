@@ -1,4 +1,4 @@
-import { voidType } from "valibot";
+import { void_ } from "valibot";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
   googlePlayPurchaseManager,
@@ -10,8 +10,8 @@ import {
 export const runtime = "nodejs";
 
 export const POST = rpcServer.mutate(
-  voidType(),
-  voidType(),
+  void_(),
+  void_(),
   async (_, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
       headers.get("authorization"),
