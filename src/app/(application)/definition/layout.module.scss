@@ -1,7 +1,7 @@
 .container {
-  composes: container from "@/app/search.module.scss";
+  composes: container from "../../search.module.scss";
 }
 
 .searchBar {
-  composes: searchBar from "@/app/search.module.scss";
+  composes: searchBar from "../../search.module.scss";
 }
