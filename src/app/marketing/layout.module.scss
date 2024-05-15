@@ -1,0 +1,29 @@
+@use "sass:color";
+@import "@/app/system.module";
+
+// TODO Enable this when stylelint's bug is fixed.
+// https://github.com/stylelint-scss/stylelint-scss/pull/843
+/* stylelint-disable scss/function-no-unknown */
+
+.container {
+  @include dark-theme;
+
+  display: grid;
+  grid-template-rows: 1fr 2.5fr;
+  place-items: center;
+  width: 100%;
+  height: 125%;
+  padding: 2rem 10vw;
+  gap: 2rem;
+  box-sizing: border-box;
+  background: linear-gradient(
+    to bottom,
+    var(--primary-color),
+    70%,
+    color.adjust($primary-color, $lightness: -30%)
+  );
+
+  @media (max-width: $phone-width) {
+    padding: 2rem;
+  }
+}
