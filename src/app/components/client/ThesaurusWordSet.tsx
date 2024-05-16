@@ -6,6 +6,7 @@ import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import systemStyles from "@/app/system.module.css";
+import configuration from "@/configuration.json";
 import { normalizeThesaurusWordProbabilities } from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
@@ -45,7 +46,7 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       {!done && (
         <WordDefinitionPreview
           className={systemStyles.loading}
-          word="thesaurus"
+          word={configuration.loaderWord}
         />
       )}
     </WordDefinitionPreviewList>
