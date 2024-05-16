@@ -1,4 +1,4 @@
-@import "./system.module.scss";
+@use "./system.module.scss" as *;
 
 :root {
   @include light-theme;
