@@ -4,8 +4,10 @@ export default [
   ...configurations,
   {
     files: [
+      // For Next.js
       "src/app/**/{error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
-      "src/remix/**/{root,route,_index}.ts{,x}",
+      // For Remix
+      "src/app/**/{root,route,_index}.ts{,x}",
     ],
     rules: {
       "import/no-anonymous-default-export": "off",

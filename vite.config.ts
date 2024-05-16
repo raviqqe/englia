@@ -8,7 +8,7 @@ installGlobals();
 export default defineConfig({
   plugins: [
     remix({
-      appDirectory: "src/remix",
+      appDirectory: "src/app",
     }),
     tsconfigPaths(),
   ],
