@@ -1,4 +1,4 @@
-import styles from "./Footer.module.scss";
+import styles from "./Footer.module.css";
 import { LegalLinkList } from "@/app/components/LegalLinkList.jsx";
 import configuration from "@/configuration.json";
 

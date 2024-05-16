@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import styles from "./WordListCheckBox.module.scss";
+import styles from "./WordListCheckBox.module.css";
 import { useAsyncMemo } from "@/app/hooks/async-memo.js";
 import { type WordList } from "@/domain.js";
 import { wordListRepository } from "@/main/client/word-list-repository.js";

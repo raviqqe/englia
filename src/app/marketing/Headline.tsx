@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./Headline.module.scss";
+import styles from "./Headline.module.css";
 
 interface Props {
   children: ReactNode;

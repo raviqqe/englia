@@ -1,5 +1,5 @@
 import { type InputHTMLAttributes } from "react";
-import styles from "./TextInput.module.scss";
+import styles from "./TextInput.module.css";
 
 interface Props
   extends Pick<

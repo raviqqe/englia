@@ -1,7 +1,7 @@
 "use client";
 
 import { useAsyncRetry } from "react-use";
-import styles from "./page.module.scss";
+import styles from "./page.module.css";
 import { Breadcrumb } from "@/app/components/Breadcrumb.jsx";
 import { BreadcrumbList } from "@/app/components/BreadcrumbList.jsx";
 import { Loading } from "@/app/components/Loading.jsx";

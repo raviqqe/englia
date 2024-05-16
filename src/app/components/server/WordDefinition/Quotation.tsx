@@ -1,5 +1,5 @@
 import { LinkedText } from "../../LinkedText.jsx";
-import styles from "./Quotation.module.scss";
+import styles from "./Quotation.module.css";
 import type * as domain from "@/domain.js";
 
 interface Props {

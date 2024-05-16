@@ -4,7 +4,7 @@ import { AccountSettingItem } from "./AccountSettingItem.jsx";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem.jsx";
 import { ThemeSettingItem } from "./ThemeSettingItem.jsx";
 import { WebAppSettingItem } from "./WebAppSettingItem.jsx";
-import styles from "./layout.module.scss";
+import styles from "./layout.module.css";
 import { ExternalLink } from "@/app/components/ExternalLink.jsx";
 import { Footer } from "@/app/components/Footer.jsx";
 import { Title } from "@/app/components/Title.jsx";

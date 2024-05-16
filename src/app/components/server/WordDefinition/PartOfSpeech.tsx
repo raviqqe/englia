@@ -1,4 +1,4 @@
-import styles from "./PartOfSpeech.module.scss";
+import styles from "./PartOfSpeech.module.css";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.jsx";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
 import { WordAttributeList } from "./WordAttributeList.jsx";

@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./PillSwitch.module.scss";
+import styles from "./PillSwitch.module.css";
 
 const classes = classNames.bind(styles);
 

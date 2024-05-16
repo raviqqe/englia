@@ -1,4 +1,4 @@
-import styles from "./SideBar.module.scss";
+import styles from "./SideBar.module.css";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
 import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
 

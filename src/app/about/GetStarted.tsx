@@ -1,5 +1,5 @@
 import { Description } from "./Description.jsx";
-import styles from "./GetStarted.module.scss";
+import styles from "./GetStarted.module.css";
 import { Headline } from "./Headline.jsx";
 import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
 
