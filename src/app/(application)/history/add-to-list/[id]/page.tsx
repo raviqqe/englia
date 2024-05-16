@@ -1,7 +1,7 @@
 import { DoneButton } from "./DoneButton.jsx";
 import { ListName } from "./ListName.jsx";
 import { SearchHistory } from "./SearchHistory.jsx";
-import styles from "./page.module.scss";
+import styles from "./page.module.css";
 import { Breadcrumb } from "@/app/components/Breadcrumb.jsx";
 import { BreadcrumbList } from "@/app/components/BreadcrumbList.jsx";
 import { Title } from "@/app/components/Title.jsx";

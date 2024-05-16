@@ -49,6 +49,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: npm run build:scss
       - run: npm test
   integration_test:
     runs-on: ubuntu-latest

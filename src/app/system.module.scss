@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "./colors.module.scss";
+@use "./colors.module.scss" as *;
 
 @function dark-mode-color($color, $lightness: 15%) {
   @return color.adjust(

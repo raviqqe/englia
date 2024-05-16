@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import styles from "./DefinitionAttributeList.module.scss";
+import styles from "./DefinitionAttributeList.module.css";
 import { type Attribute } from "@/domain.js";
 
 interface Props {

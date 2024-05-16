@@ -2,7 +2,7 @@
 
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./page.module.scss";
+import styles from "./page.module.css";
 import { Loading } from "@/app/components/Loading.jsx";
 import { NoWordListMessage } from "@/app/components/NoWordListMessage.jsx";
 import { SignInRequiredMessage } from "@/app/components/SignInRequiredMessage.jsx";

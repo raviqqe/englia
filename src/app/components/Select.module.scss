@@ -1,4 +1,4 @@
 .container {
-  composes: container from "./TextInput.module.scss";
+  composes: container from "./TextInput.module.css";
   appearance: none;
 }

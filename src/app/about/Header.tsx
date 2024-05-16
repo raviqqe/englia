@@ -1,7 +1,7 @@
 import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { AppLink } from "./AppLink.jsx";
-import styles from "./Header.module.scss";
+import styles from "./Header.module.css";
 import { ApplicationLogo } from "@/app/components/ApplicationLogo.jsx";
 import { ApplicationName } from "@/app/components/ApplicationName.jsx";
 

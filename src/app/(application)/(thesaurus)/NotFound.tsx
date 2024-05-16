@@ -1,4 +1,4 @@
-import styles from "./NotFound.module.scss";
+import styles from "./NotFound.module.css";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 
 export const NotFound = (): JSX.Element => (

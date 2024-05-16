@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { AndroidAppBadge } from "./AndroidAppBadge.jsx";
-import styles from "./ApplicationBadgeSet.module.scss";
+import styles from "./ApplicationBadgeSet.module.css";
 import { IOsAppBadge } from "./IOsAppBadge.jsx";
 import { WebAppBadge } from "./WebAppBadge.jsx";
 import { WindowsAppBadge } from "./WindowsAppBadge.jsx";
