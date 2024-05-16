@@ -15,7 +15,7 @@ done
 
 for path in $(find node_modules -type f -name '*.js'); do
   cat $path | sed 's/require("stream")/require("node:stream")/' >$path.tmp
-  mv $path.tmp $path
+  cat $path.tmp >$path
 done
 
 npx @cloudflare/next-on-pages
