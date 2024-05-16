@@ -9,7 +9,7 @@ import { type ReactNode } from "react";
 import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
 import { ServiceWorker } from "./ServiceWorker.jsx";
 import configuration from "@/configuration.json";
-import "./global.scss";
+import "./global.css";
 
 const Script = defaultImport(defaultScript);
 

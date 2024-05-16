@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
+import styles from "./layout.module.css";
 import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
 import { decodeParameters } from "@/app/utility.js";
 import { normalizeText } from "@/domain.js";

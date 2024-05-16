@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { WordPillList } from "./WordPillList.jsx";
-import styles from "./WordPillSet.module.scss";
+import styles from "./WordPillSet.module.css";
 
 interface Props {
   children: ReactNode;

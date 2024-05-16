@@ -11,7 +11,7 @@ import { Loading } from "../Loading.jsx";
 import { Message } from "../Message.jsx";
 import { WordGroup } from "../WordGroup.jsx";
 import { WordPillLink } from "../WordPillLink.jsx";
-import styles from "./SearchHistory.module.scss";
+import styles from "./SearchHistory.module.css";
 import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { useFake } from "@/app/hooks/fake.js";
 import { useSettings } from "@/app/hooks/settings.jsx";

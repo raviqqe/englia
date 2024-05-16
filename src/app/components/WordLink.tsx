@@ -2,7 +2,7 @@ import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
-import styles from "./WordLink.module.scss";
+import styles from "./WordLink.module.css";
 import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);

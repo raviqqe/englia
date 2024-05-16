@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { Image } from "./Image.jsx";
-import styles from "./Screenshot.module.scss";
+import styles from "./Screenshot.module.css";
 
 const classes = classNames.bind(styles);
 

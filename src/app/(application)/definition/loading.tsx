@@ -1,8 +1,8 @@
 import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
-import styles from "./loading.module.scss";
+import styles from "./loading.module.css";
 import { Loading } from "@/app/components/Loading.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
-import systemStyles from "@/app/system.module.scss";
+import systemStyles from "@/app/system.module.css";
 import configuration from "@/configuration.json";
 import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
 

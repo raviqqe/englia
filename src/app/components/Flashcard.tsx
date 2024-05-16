@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { buildDefinitionUrl } from "../utility.js";
-import styles from "./Flashcard.module.scss";
+import styles from "./Flashcard.module.css";
 import { Link } from "./Link.jsx";
 
 const classes = classNames.bind(styles);

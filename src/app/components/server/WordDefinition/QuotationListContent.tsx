@@ -1,5 +1,5 @@
 import { Quotation } from "./Quotation.jsx";
-import styles from "./QuotationList.module.scss";
+import styles from "./QuotationList.module.css";
 import type * as domain from "@/domain.js";
 
 interface Props {

@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
-import systemStyles from "../../../system.module.scss";
+import systemStyles from "../../../system.module.css";
 import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
-import styles from "./layout.module.scss";
+import styles from "./layout.module.css";
 import { type Props as PageProps } from "./page.js";
 import { Footer } from "@/app/components/Footer.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";

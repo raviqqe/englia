@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { defaultImport } from "default-import";
 import defaultLink, { type LinkProps } from "next/link.js";
 import { type HTMLProps, type ReactNode } from "react";
-import styles from "./Link.module.scss";
+import styles from "./Link.module.css";
 
 const NextLink = defaultImport(defaultLink);
 

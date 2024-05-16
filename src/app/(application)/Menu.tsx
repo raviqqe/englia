@@ -15,7 +15,7 @@ import { IoMdFlash } from "react-icons/io";
 import { ApplicationName } from "../components/ApplicationName.jsx";
 import { HorizontalSeparator } from "../components/HorizontalSeparator.jsx";
 import { Image } from "../components/Image.jsx";
-import styles from "./Menu.module.scss";
+import styles from "./Menu.module.css";
 import { MenuItem } from "./MenuItem.jsx";
 import configuration from "@/configuration.json";
 
