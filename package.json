@@ -6,10 +6,9 @@
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run migrate && npm run build:next",
+    "build": "src/scripts/build.sh",
     "build:tsc": "tsc",
     "build:scss": "sass src",
-    "build:next": "src/scripts/build.sh",
     "build:watch": "watchexec next build",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
@@ -19,7 +18,7 @@
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
     "build:remix": "remix vite:build",
-    "analyze": "ANALYZE=true npm run build:next",
+    "analyze": "ANALYZE=true npm run build",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
     "lint:js": "eslint --cache src bench playwright",
@@ -40,7 +39,6 @@
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
-    "migrate": "dbmate --url ${POSTGRES_URL:-postgres://localhost:5432/foo?sslmode=disable} up",
     "sentry:login": "sentry-cli login"
   },
   "dependencies": {
@@ -110,7 +108,6 @@
     "@vitejs/plugin-react": "^4.2.0",
     "capture-website": "^4.1.0",
     "content-security-policy-builder": "^2.2.0",
-    "dbmate": "^2.15.0",
     "encoding": "^0.1.13",
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.2.3",
