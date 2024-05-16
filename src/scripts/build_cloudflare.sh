@@ -8,7 +8,7 @@ npm run build:scss
 
 for path in $(git ls-files next.config.js 'src/**/*.ts' 'src/**/*.tsx'); do
   cat $path |
-    sed 's/with .*;//' |
+    sed 's/with \(.*\);/assert \1;/' |
     sed 's/nodejs/edge/' >$path.tmp
   mv $path.tmp $path
 done
