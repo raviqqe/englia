@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs";
 import { flow } from "@raviqqe/loscore";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
@@ -60,6 +61,7 @@ const headers = [
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
   experimental: {
+    instrumentationHook: true,
     nextScriptWorkers: true,
   },
   poweredByHeader: false,
@@ -120,4 +122,18 @@ const nextConfiguration = {
 export default flow(
   withMdx(),
   withBundleAnalyzer({ enabled: !!process.env.ANALYZE }),
+  (configuration) =>
+    withSentryConfig(
+      configuration,
+      {
+        silent: true,
+        org: "raviqqe",
+        project: "dictionary",
+      },
+      {
+        disableLogger: true,
+        hideSourceMaps: true,
+        widenClientFileUpload: true,
+      },
+    ),
 )(nextConfiguration);
