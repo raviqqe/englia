@@ -13,7 +13,7 @@ for path in $(git ls-files next.config.js 'src/**/*.ts' 'src/**/*.tsx'); do
   mv $path.tmp $path
 done
 
-for path in $(find node_modules); do
+for path in $(find node_modules -type f); do
   cat $path | sed 's/require("stream")/require("node:stream")/' >$path.tmp
   mv $path.tmp $path
 done
