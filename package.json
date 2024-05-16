@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "src/scripts/build.sh",
-    "build:cloudflare": "npm run build:svg && npm run build:suggestion-index && npm run build:scss",
+    "build:cloudflare": "npm run build:svg && npm run build:suggestion-index && npm run build:scss && npx @cloudflare/next-on-pages",
     "build:tsc": "tsc",
     "build:scss": "sass src",
     "build:watch": "watchexec next build",
