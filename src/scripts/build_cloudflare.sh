@@ -6,4 +6,11 @@ npm run build:svg
 npm run build:suggestion-index
 npm run build:scss
 
+for path in $(git ls-files src); do
+  cat $path |
+    sed 's/with .*;//' |
+    sed 's/nodejs/edge/' >$path.tmp
+  mv $path.tmp $path
+done
+
 npx @cloudflare/next-on-pages
