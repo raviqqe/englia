@@ -1,6 +1,6 @@
 "use client";
 
-import { use, cache, Suspense } from "react";
+import { use, Suspense } from "react";
 import { LoadingText } from "../LoadingText.jsx";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
 import {
@@ -10,13 +10,13 @@ import {
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
-const listPartsOfSpeech = cache((word: string) =>
-  clientApiClient.listPartsOfSpeech(word),
-);
+// TODO Use the `cache` API.
+const listPartsOfSpeech = (word: string) =>
+  clientApiClient.listPartsOfSpeech(word);
 
-const findDefinition = cache((word: string) =>
-  clientApiClient.findSimpleWordDefinition(word),
-);
+// TODO Use the `cache` API.
+const findDefinition = (word: string) =>
+  clientApiClient.findSimpleWordDefinition(word);
 
 const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
   <PartOfSpeechList partsOfSpeech={use(listPartsOfSpeech(word))} />
