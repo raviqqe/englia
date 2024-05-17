@@ -6,6 +6,6 @@ export class ConsoleErrorReporter implements ErrorReporter {
     error: unknown,
     extra?: Record<string, unknown>,
   ): Promise<void> {
-    console.log({ error, extra });
+    console.error({ error, extra });
   }
 }
