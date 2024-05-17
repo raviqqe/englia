@@ -32,7 +32,9 @@ export const WordDefinitionPreview = async ({
         </WordDefinitionPreviewDescription>
       }
       partsOfSpeech={
-        <PartOfSpeechList partsOfSpeech={await partOfSpeechLister.list(word)} />
+        <PartOfSpeechList
+          partsOfSpeech={(await partOfSpeechLister.list(word)) ?? []}
+        />
       }
       word={word}
     />

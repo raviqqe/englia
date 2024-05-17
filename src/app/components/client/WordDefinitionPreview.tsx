@@ -19,7 +19,7 @@ const findDefinition = cache((word: string) =>
 );
 
 const PartsOfSpeech = ({ word }: { word: string }): JSX.Element => (
-  <PartOfSpeechList partsOfSpeech={use(listPartsOfSpeech(word))} />
+  <PartOfSpeechList partsOfSpeech={use(listPartsOfSpeech(word)) ?? []} />
 );
 
 const Description = ({ word }: { word: string }): JSX.Element => (
