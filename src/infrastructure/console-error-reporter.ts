@@ -6,6 +6,7 @@ export class ConsoleErrorReporter implements ErrorReporter {
     error: unknown,
     extra?: Record<string, unknown>,
   ): Promise<void> {
+    // eslint-disable-next-line no-console
     console.error({ error, extra });
   }
 }
