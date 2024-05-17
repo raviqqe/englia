@@ -3,9 +3,6 @@ import * as environment from "@/environment.js";
 import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
 import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
 import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { PostgresCache } from "@/infrastructure/postgres-cache.js";
-import { VercelKvCache } from "@/infrastructure/redis/vercel-kv-cache.js";
-import { kysely } from "@/main/home-edge/kysely.js";
 
 const getKey = "foo";
 const setKey = "bar";
@@ -27,12 +24,6 @@ const caches = {
       namespace: ["bench"],
     }),
   ),
-  // TODO Enable this.
-  // Vercel Blob doesn't allow concurrent requests somehow.
-  // "Vercel Blob": new VercelBlobCache(new VercelBlob(["bench"])),
-  "Vercel KV": new VercelKvCache(["bench"]),
-  "Vercel Postgres": new PostgresCache(kysely, "benchmark", 1),
-  /* eslint-enable @typescript-eslint/naming-convention */
 };
 
 describe("Get a value", async () => {
