@@ -7,15 +7,7 @@ import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-f
 export const GET = rpcServer.query(
   validateWord,
   validateSimpleWordDefinition,
-  async (word: string) => {
-    const definition = await simpleWordDefinitionFinder.find(word);
-
-    // TODO Remove this.
-    // eslint-disable-next-line no-console
-    console.log({ definition });
-
-    return definition;
-  },
+  (word: string) => simpleWordDefinitionFinder.find(word),
   {
     headers: queryRouteHeaders,
     path: "/api/definitions/simple/v2.1",
