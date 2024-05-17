@@ -24,6 +24,7 @@ const caches = {
       namespace: ["bench"],
     }),
   ),
+  /* eslint-enable @typescript-eslint/naming-convention */
 };
 
 describe("Get a value", async () => {
