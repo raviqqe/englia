@@ -35,7 +35,7 @@ export class ClientApiClient {
     return query<typeof suggestionApi.GET>("/api/suggestions", word);
   }
 
-  public async listPartsOfSpeech(word: string): Promise<string[]> {
+  public async listPartsOfSpeech(word: string): Promise<string[] | null> {
     return query<typeof partOfSpeechApi.GET>("/api/parts-of-speech/v2", word);
   }
 
