@@ -4,7 +4,7 @@ import type * as antonymApi from "@/app/api/antonyms/route.js";
 import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v3/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
-import type * as partOfSpeechApi from "@/app/api/parts-of-speech/route.js";
+import type * as partOfSpeechApi from "@/app/api/parts-of-speech/v2/route.js";
 import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
 import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route.js";
 import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/updates/route.js";
@@ -36,7 +36,7 @@ export class ClientApiClient {
   }
 
   public async listPartsOfSpeech(word: string): Promise<string[]> {
-    return query<typeof partOfSpeechApi.GET>("/api/parts-of-speech", word);
+    return query<typeof partOfSpeechApi.GET>("/api/parts-of-speech/v2", word);
   }
 
   public async listDescriptions(
