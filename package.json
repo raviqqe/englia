@@ -39,8 +39,7 @@
     "blob:test": "tsx src/scripts/test-vercel-blob.ts",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
-    "fixture:update": "src/scripts/update_fixtures.sh",
-    "sentry:login": "sentry-cli login"
+    "fixture:update": "src/scripts/update_fixtures.sh"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.574.0",
@@ -54,11 +53,9 @@
     "@remix-run/node": "^2.9.2",
     "@remix-run/react": "^2.9.2",
     "@remix-run/serve": "^2.9.2",
-    "@sentry/nextjs": "^7.114.0",
     "@vercel/analytics": "^1.2.2",
     "@vercel/blob": "^0.23.2",
     "@vercel/kv": "^1.0.1",
-    "@vercel/otel": "^1.8.2",
     "@vercel/postgres-kysely": "^0.8.0",
     "classnames": "^2.5.1",
     "cspell": "^8.8.1",
@@ -100,7 +97,6 @@
     "@raviqqe/eslint-config": "^2.0.14",
     "@raviqqe/react-tsconfig": "^1.0.18",
     "@remix-run/dev": "^2.9.2",
-    "@sentry/cli": "^2.31.2",
     "@testing-library/react": "^15.0.7",
     "@types/mdx": "^2.0.13",
     "@types/node": "^20.12.11",
