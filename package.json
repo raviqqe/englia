@@ -64,7 +64,7 @@
     "isbot": "^5.1.6",
     "json-canonicalize": "^1.0.6",
     "kysely": "^0.27.3",
-    "next": "^14.2.3",
+    "next": "^14.2.1",
     "noop-tag": "^2.0.0",
     "onerpc": "^0.4.26",
     "openai": "^4.45.0",
