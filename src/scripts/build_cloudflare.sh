@@ -14,7 +14,7 @@ for path in $(git ls-files next.config.js 'src/**/*.ts' 'src/**/*.tsx'); do
 done
 
 for path in $(find node_modules -type f -name '*.js'); do
-  cat $path | sed 's/require("\(crypto\|http\|https\|querystring\|stream\)")/require("node:\1")/' >$path.tmp
+  cat $path | sed 's/require("\(crypto\|fs\|http\|https\|querystring\|stream\|tls\)")/require("node:\1")/' >$path.tmp
   cat $path.tmp >$path
 done
 
