@@ -1,5 +1,3 @@
-// eslint-disable-next-line import/extensions
-import { Analytics } from "@vercel/analytics/react";
 import classNames from "classnames";
 import { defaultImport } from "default-import";
 import { type Metadata } from "next";
@@ -60,6 +58,5 @@ export default ({ children }: Props): JSX.Element => (
       {children}
     </body>
     <ServiceWorker />
-    <Analytics />
   </html>
 );
