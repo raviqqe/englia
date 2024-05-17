@@ -10,6 +10,6 @@ export const GET = rpcServer.query(
   (word) => partOfSpeechLister.list(word),
   {
     headers: queryRouteHeaders,
-    path: "/api/parts-of-speech",
+    path: "/api/parts-of-speech/v2",
   },
 );
