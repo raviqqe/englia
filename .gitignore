@@ -1,3 +1,4 @@
+!data/words.json
 *.bin
 *.css
 *.map
@@ -12,7 +13,6 @@ build
 cypress/screenshots
 cypress/videos
 data/*
-!data/words.json
 node_modules
 out
 playwright-report
@@ -20,3 +20,4 @@ public/**/*.map
 public/**/*.svg
 public/**/*.xml
 public/**/robots.txt
+test-results
