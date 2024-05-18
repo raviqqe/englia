@@ -10,8 +10,8 @@ export default [
       "src/app/**/{root,route,_index}.ts{,x}",
     ],
     rules: {
-      "import/no-anonymous-default-export": "off",
-      "import/no-default-export": "off",
+      "import-x/no-anonymous-default-export": "off",
+      "import-x/no-default-export": "off",
       "react/display-name": "off",
     },
   },
