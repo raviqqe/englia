@@ -3,8 +3,7 @@ import configuration from "./src/configuration.json" with { type: "json" };
 
 export default defineConfig({
   testDir: "./playwright",
-  expect: { timeout: 30000 },
-  fullyParallel: true,
+  expect: { timeout: 10000 },
   forbidOnly: !!process.env.CI,
   reporter: "html",
   use: {
