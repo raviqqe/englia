@@ -64,7 +64,7 @@ jobs:
       - run: npx playwright install --with-deps
       - run: npm run build:suggestion-index
       - run: npm run build:tsc
-      - run: npm run test:e2e
+      - run: npm run test:integration
   spell_check:
     runs-on: ubuntu-latest
     steps:
