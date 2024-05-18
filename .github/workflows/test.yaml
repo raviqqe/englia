@@ -52,12 +52,12 @@ jobs:
       - run: npm run build:scss
       - run: npm test
   integration_test:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: lts
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps
