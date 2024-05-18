@@ -5,7 +5,6 @@ export default defineConfig({
   testDir: "./playwright",
   expect: { timeout: 10000 },
   forbidOnly: !!process.env.CI,
-  reporter: "html",
   use: {
     baseURL: `https://${configuration.domain}`,
   },
