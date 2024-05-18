@@ -4,8 +4,6 @@ import { SearchBar } from "@/app/components/client/SearchBar.jsx";
 
 export const dynamic = "force-static";
 
-export const runtime = "nodejs";
-
 interface Props {
   children: ReactNode;
 }
