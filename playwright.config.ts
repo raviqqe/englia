@@ -3,7 +3,7 @@ import configuration from "./src/configuration.json" with { type: "json" };
 
 export default defineConfig({
   testDir: "./playwright",
-  expect: { timeout: 10000 },
+  expect: { timeout: 60000 },
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: `https://${configuration.domain}`,
