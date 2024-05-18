@@ -2,6 +2,8 @@ import { type ReactNode } from "react";
 import styles from "./layout.module.css";
 import { SearchBar } from "@/app/components/client/SearchBar.jsx";
 
+export const dynamic = "force-static";
+
 export const runtime = "nodejs";
 
 interface Props {
