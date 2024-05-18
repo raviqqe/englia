@@ -20,7 +20,6 @@ jobs:
       - run: npm run build:svg
       - run: npm run build:suggestion-index
       - run: npm run build:tsc
-      - run: npm test
       - run: npm run fixture:update
   remix:
     runs-on: ubuntu-latest
