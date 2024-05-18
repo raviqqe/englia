@@ -3,6 +3,8 @@ import { type ReactNode } from "react";
 import { Layout } from "../Layout.jsx";
 import { createTitle } from "@/app/utility.js";
 
+export const runtime = "nodejs";
+
 export const metadata: Metadata = { title: createTitle("Synonyms") };
 
 interface Props {
