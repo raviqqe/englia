@@ -11,6 +11,8 @@ import { Title } from "@/app/components/Title.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
 import configuration from "@/configuration.json";
 
+export const runtime = "nodejs";
+
 interface Props {
   children?: ReactNode;
 }

@@ -8,12 +8,6 @@ import {
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
-export interface Props {
-  params: {
-    word: string;
-  };
-}
-
 export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
@@ -28,7 +22,11 @@ export const generateMetadata = async ({
   };
 };
 
-export const dynamic = "force-static";
+export interface Props {
+  params: {
+    word: string;
+  };
+}
 
 export default async ({ params }: Props): Promise<null> => {
   const word = decodeParameters(params).word ?? "";
