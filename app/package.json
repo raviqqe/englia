@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
+  "exports": {
+    "./domain": {
+      "default": "./dist/domain.js",
+      "types": "./dist/domain.d.ts"
+    }
+  },
   "scripts": {
     "build": "tsc",
     "build:words": "src/scripts/build_words.sh",
