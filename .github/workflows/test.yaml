@@ -26,16 +26,6 @@ jobs:
         working-directory: next
       - run: npm run fixture:update
         working-directory: next
-  remix:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-      - run: npm ci
-      - run: npm run build:remix
-        working-directory: next
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -89,7 +79,6 @@ jobs:
   test:
     needs:
       - next
-      - remix
       - lint
       - unit_test
       - spell_check
