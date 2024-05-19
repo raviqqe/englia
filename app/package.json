@@ -31,7 +31,6 @@
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/parsdown": "^1.3.8",
     "@raviqqe/prompt-engine": "^0.2.1",
-    "classnames": "^2.5.1",
     "css-select": "^5.1.0",
     "dayjs": "^1.11.11",
     "default-import": "^1.1.5",
