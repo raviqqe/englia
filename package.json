@@ -1,5 +1,5 @@
 {
   "name": "dictionary",
   "type": "module",
-  "workspaces": ["next"]
+  "workspaces": ["dictionary", "next"]
 }
