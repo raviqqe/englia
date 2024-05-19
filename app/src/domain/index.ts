@@ -2,7 +2,6 @@ export * from "./attribute.js";
 export * from "./authentication-provider.js";
 export * from "./etymology.js";
 export * from "./example.js";
-export * from "./index.js";
 export * from "./part-of-speech-definition.js";
 export * from "./part-of-speech.js";
 export * from "./prompt.js";
