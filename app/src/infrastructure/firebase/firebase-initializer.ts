@@ -3,7 +3,7 @@ import {
   type FirebaseOptions,
   initializeApp,
 } from "firebase/app";
-import { isBrowser } from "@/app/utility.js";
+import { isBrowser } from "../utility.js";
 
 interface FirebaseConfiguration
   extends Required<Pick<FirebaseOptions, "apiKey" | "projectId">> {}
