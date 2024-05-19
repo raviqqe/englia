@@ -17,10 +17,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:scss
+        working-directory: next
       - run: npm run build:svg
+        working-directory: next
       - run: npm run build:suggestion-index
+        working-directory: next
       - run: npm run build:tsc
+        working-directory: next
       - run: npm run fixture:update
+        working-directory: next
   remix:
     runs-on: ubuntu-latest
     steps:
@@ -30,6 +35,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:remix
+        working-directory: next
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -39,8 +45,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:suggestion-index
+        working-directory: next
       - run: npm run build:scss
-      - run: npm run lint
+        working-directory: next
+      - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +58,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:scss
-      - run: npm test
+        working-directory: next
+      - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
     steps:
@@ -60,9 +69,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps
+        working-directory: next
       - run: npm run build:suggestion-index
+        working-directory: next
       - run: npm run build:tsc
+        working-directory: next
       - run: npm run test:integration
+        working-directory: next
   spell_check:
     runs-on: ubuntu-latest
     steps:
