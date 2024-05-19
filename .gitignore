@@ -1,0 +1,13 @@
+*.bin
+*.css
+*.map
+*.tsbuildinfo
+.env.*
+.vscode
+build
+cypress/screenshots
+cypress/videos
+node_modules
+out
+playwright-report
+test-results
