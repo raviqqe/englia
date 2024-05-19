@@ -12,7 +12,7 @@ $primary-color: $green-color;
 $accent-color: $red-color;
 $dangerous-color: crimson;
 
-$background-surface-color: #fefefe;
+$background-surface-color: #fefefc;
 $primary-surface-color: white;
 
 $border-color: lightgray;
@@ -133,7 +133,7 @@ $laptop-width: 1366px;
 
   --dangerous-color: #{color.adjust($dangerous-color, $lightness: -10%)};
 
-  --background-surface-color: #{dark-mode-color($background-surface-color)};
+  --background-surface-color: #{dark-mode-color(#fefefe)};
   --primary-surface-color: #{dark-mode-color($primary-surface-color)};
 
   --border-color: #{dark-mode-color($border-color)};

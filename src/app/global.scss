@@ -1,9 +1,5 @@
 @use "./system.module.scss" as *;
 
-:root {
-  @include light-theme;
-}
-
 body {
   margin: 0;
   padding: 0;
