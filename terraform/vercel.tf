@@ -3,6 +3,7 @@ resource "vercel_project" "main" {
   framework                  = "nextjs"
   serverless_function_region = "iad1"
   team_id                    = "team_CtXFKulhRPYZlIl3yKDuVQ5l"
+  root_directory             = "next"
 
   git_repository = {
     type              = "github"
