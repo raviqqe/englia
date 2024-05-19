@@ -1,4 +1,3 @@
-!data/words.json
 *.bin
 *.css
 *.map
@@ -21,3 +20,5 @@ public/**/*.svg
 public/**/*.xml
 public/**/robots.txt
 test-results
+
+!data/words.json
