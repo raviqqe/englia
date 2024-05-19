@@ -35,6 +35,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:remix
+        working-directory: next
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -68,6 +69,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps
+        working-directory: next
       - run: npm run build:suggestion-index
         working-directory: next
       - run: npm run build:tsc
