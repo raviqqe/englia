@@ -1,0 +1,31 @@
+.button {
+  composes: clickButtonEffect from "../system.module.css";
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-shrink: 0;
+  padding: 0.7em 1em;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  color: var(--primary-text-color);
+  white-space: nowrap;
+}
+
+.disabled {
+  composes: disabled from "../system.module.css";
+  opacity: 0.5;
+}
+
+.secondary {
+  color: var(--secondary-text-color);
+}
+
+.dangerous {
+  color: var(--dangerous-text-color);
+}
+
+.icon {
+  font-size: 1.2em;
+  line-height: 0;
+}

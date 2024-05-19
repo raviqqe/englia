@@ -1,0 +1,16 @@
+.container {
+  display: flex;
+  flex-direction: row-reverse;
+  max-width: 100%;
+}
+
+.mobile {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.desktop {
+  width: 100%;
+  height: 100%;
+}

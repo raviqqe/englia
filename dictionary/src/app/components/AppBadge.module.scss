@@ -1,0 +1,28 @@
+.container {
+  composes: clickButtonEffect from "../system.module.css";
+  composes: hoverButtonEffect from "../system.module.css";
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--primary-surface-color);
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  border: var(--border);
+  border-radius: var(--large-border-radius);
+  box-shadow: var(--small-box-shadow);
+  box-sizing: border-box;
+}
+
+.icons {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 0;
+}
+
+.text {
+  font-size: 1.1rem;
+  font-weight: 550;
+  white-space: nowrap;
+}

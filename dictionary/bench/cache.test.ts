@@ -1,0 +1,82 @@
+import { beforeEach, describe, bench } from "vitest";
+import * as environment from "@/environment.js";
+import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
+import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
+import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
+
+const getKey = "foo";
+const setKey = "bar";
+const deleteKey = "baz";
+
+const benchOptions = { warmupIterations: 2 };
+
+const caches = {
+  /* eslint-disable @typescript-eslint/naming-convention */
+  "Cloudflare KV": new CloudflareKvCache(
+    environment.cloudflare.accountId,
+    environment.cloudflare.apiToken,
+    environment.cloudflare.kv.namespaceId,
+    ["bench"],
+  ),
+  "Cloudflare R2": new AwsS3Cache(
+    new AwsS3Bucket({
+      ...environment.cloudflare.r2,
+      namespace: ["bench"],
+    }),
+  ),
+  /* eslint-enable @typescript-eslint/naming-convention */
+};
+
+describe("Get a value", async () => {
+  beforeEach(async () => {
+    for (const cache of Object.values(caches)) {
+      await cache.set(setKey, 42);
+    }
+  });
+
+  for (const [name, cache] of Object.entries(caches)) {
+    bench(
+      name,
+      async () => {
+        await cache.get(getKey);
+      },
+      benchOptions,
+    );
+  }
+});
+
+describe("Set a key", async () => {
+  beforeEach(async () => {
+    for (const cache of Object.values(caches)) {
+      await cache.delete(setKey);
+    }
+  });
+
+  for (const [name, cache] of Object.entries(caches)) {
+    bench(
+      name,
+      async () => {
+        await cache.set(setKey, 42);
+      },
+      benchOptions,
+    );
+  }
+});
+
+describe("Delete a key", async () => {
+  beforeEach(async () => {
+    for (const cache of Object.values(caches)) {
+      await cache.set(deleteKey, null);
+    }
+  });
+
+  for (const [name, cache] of Object.entries(caches)) {
+    bench(
+      name,
+      async () => {
+        await cache.delete(deleteKey);
+      },
+      benchOptions,
+    );
+  }
+});

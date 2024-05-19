@@ -1,0 +1,44 @@
+import { errorReporter } from "./edge/error-reporter.js";
+import configuration from "@/configuration.json";
+import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
+import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
+import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
+import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
+import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
+import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
+import { type UserRepository } from "@/infrastructure/user-repository.js";
+
+const googlePlayDeveloperApiKeyName =
+  "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
+const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
+
+const serviceAccountInitializer = new GoogleServiceAccountInitializer();
+
+const googlePlayDeveloperApiKeyPath =
+  await serviceAccountInitializer.initialize(googlePlayDeveloperApiKeyName);
+const firebaseKeyPath =
+  await serviceAccountInitializer.initialize(firebaseKeyName);
+
+const firebaseApp = new FirebaseAdminInitializer(
+  configuration.firebase.app.storageBucket,
+  firebaseKeyPath,
+).initialize();
+
+// Infrastructure
+
+export const httpRequestAuthorizer = new HttpRequestAuthorizer(firebaseApp);
+
+export const subscriptionRepository: SubscriptionRepository =
+  new FirestoreSubscriptionRepository(firebaseApp);
+
+export const userRepository: UserRepository = new FirestoreUserRepository(
+  firebaseApp,
+);
+
+export const googlePlayPurchaseManager = new GooglePlayPurchaseManager(
+  errorReporter,
+  configuration.googlePlay.packageName,
+  configuration.googlePlay.subscriptionId,
+  googlePlayDeveloperApiKeyPath,
+);

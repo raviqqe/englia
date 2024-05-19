@@ -1,0 +1,16 @@
+.link {
+  --color: var(--inverted-text-color);
+
+  color: var(--color);
+  background: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 0.8em 1.2em;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+
+  &:visited {
+    color: var(--color);
+  }
+}

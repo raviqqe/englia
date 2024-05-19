@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.code2d.dictionary",
+      "sha256_cert_fingerprints": [
+        "6D:03:BD:12:B9:D9:44:16:6F:53:23:89:67:85:B7:87:91:A5:1B:B0:25:1F:AD:F2:95:5C:87:11:8C:D1:9A:2F"
+      ]
+    }
+  }
+]
