@@ -1,4 +1,5 @@
 {
+  "name": "dictionary",
   "type": "module",
   "workspaces": ["next"]
 }
