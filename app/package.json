@@ -1,0 +1,70 @@
+{
+  "name": "@dictionary/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./domain": {
+      "default": "./dist/domain.js",
+      "types": "./dist/domain.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:words": "src/scripts/build_words.sh",
+    "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
+    "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
+    "lint": "npm run lint:js && npm run lint:spell",
+    "lint:js": "eslint --cache src",
+    "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
+    "format": "prettier --write '{asset,src,test}/**/*.{json,,ts}'",
+    "test": "vitest",
+    "test:parse": "tsx src/scripts/parse.ts",
+    "test:examples": "tsx src/scripts/generate-examples.ts",
+    "test:synonyms": "tsx src/scripts/generate-synonyms.ts",
+    "test:antonyms": "tsx src/scripts/generate-antonyms.ts",
+    "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
+    "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
+    "fixture:update": "src/scripts/update_fixtures.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.574.0",
+    "@googleapis/androidpublisher": "^16.0.0",
+    "@raviqqe/hidash": "^2.0.2",
+    "@raviqqe/loscore": "^0.2.4",
+    "@raviqqe/parsdown": "^1.3.8",
+    "@raviqqe/prompt-engine": "^0.2.1",
+    "@raviqqe/tsconfig": "^1.0.9",
+    "css-select": "^5.1.0",
+    "dayjs": "^1.11.11",
+    "default-import": "^1.1.5",
+    "domhandler": "^5.0.3",
+    "domutils": "^3.1.0",
+    "fastest-levenshtein": "^1.0.16",
+    "firebase": "^10.11.1",
+    "firebase-admin": "^12.1.0",
+    "fuse.js": "^7.0.0",
+    "htmlparser2": "^9.1.0",
+    "json-canonicalize": "^1.0.6",
+    "noop-tag": "^2.0.0",
+    "onerpc": "^0.4.26",
+    "openai": "^4.45.0",
+    "tiny-async-pool": "^2.1.0",
+    "valibot": "^0.30.0"
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.1",
+    "@raviqqe/eslint-config": "^2.0.14",
+    "@types/node": "^20.12.11",
+    "@types/tiny-async-pool": "^2.0.3",
+    "encoding": "^0.1.13",
+    "eslint": "^8.57.0",
+    "tsx": "^4.10.1",
+    "typescript": "^5.4.5",
+    "typescript-plugin-css-modules": "^5.1.0",
+    "vite": "^5.1.0",
+    "vite-tsconfig-paths": "^4.3.2",
+    "vitest": "^1.6.0"
+  }
+}

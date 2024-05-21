@@ -1,5 +1,12 @@
 {
   "name": "dictionary",
   "type": "module",
-  "workspaces": ["next"]
+  "workspaces": [
+    "app",
+    "next"
+  ],
+  "devDependencies": {
+    "cspell": "^8.8.1",
+    "eslint": "^8.57.0"
+  }
 }
