@@ -48,7 +48,7 @@
     "@raviqqe/prompt-engine": "^0.2.1",
     "@raviqqe/react-hooks": "^0.1.0",
     "classnames": "^2.5.1",
-    "cspell": "^8.8.1",
+    "cspell": "^8.8.3",
     "css-select": "^5.1.0",
     "dayjs": "^1.11.11",
     "default-import": "^1.1.5",
