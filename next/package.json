@@ -76,7 +76,7 @@
     "valibot": "^0.30.0"
   },
   "devDependencies": {
-    "@axe-core/react": "^4.9.0",
+    "@axe-core/react": "^4.9.1",
     "@builder.io/partytown": "^0.10.2",
     "@cloudflare/next-on-pages": "^1.11.3",
     "@next/bundle-analyzer": "^14.2.3",
