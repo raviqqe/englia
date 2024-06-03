@@ -37,7 +37,7 @@
     "fixture:update": "src/scripts/update_fixtures.sh"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.583.0",
+    "@aws-sdk/client-s3": "^3.588.0",
     "@dictionary/app": "../app",
     "@googleapis/androidpublisher": "^16.0.0",
     "@mdx-js/loader": "^3.0.1",
