@@ -7,6 +7,8 @@ const interval = 60_000; // in milliseconds
 // Mark this endpoint as dynamic.
 export const revalidate = 0;
 
+export const runtime = "nodejs";
+
 export const GET = async (): Promise<Response> => {
   await cacheInitializer.initialize({
     limit: step,
