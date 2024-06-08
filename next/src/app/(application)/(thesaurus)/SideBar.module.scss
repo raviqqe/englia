@@ -1,15 +1,21 @@
 .container {
-  grid-area: side;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 0.5rem;
-  position: sticky;
-  bottom: 0;
+  padding: 0 0.5rem;
   overflow-x: hidden;
+}
+
+.preview {
+  composes: container;
+  grid-area: side;
+  position: sticky;
+  bottom: 3.5rem;
 }
 
 .previewTitle {
   color: var(--secondary-text-color);
   margin: 0;
+}
+
+.ad {
+  composes: container;
+  grid-area: ad;
 }
