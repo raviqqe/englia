@@ -1428,7 +1428,7 @@ exports[`parses a page of email 1`] = `
                 },
                 {
                   "material": "1594, Tho[mas] Nashe, The Terrors of the Night or, A Discourse of Apparitions, London: Printed by Iohn Danter for William Iones, […], signature Diii; republished in Alexander B[alloch] Grosart, editor, The Complete Works of Thomas Nashe. In Four Volumes. […] (The Huth Library), volume III, London, Aylesbury, Buckinghamshire: Printed [by Hazell, Watson, and Viney] for private circulation only, 1883–1884, pages 242–243",
-                  "quotation": "It is reported, that the Pope long ſince gaue them [the people of Iceland] a diſpenſation to receiue the Sacrament in ale, inſomuch as for their vnceſſant froſts there, no wine but was turned to red emayle, as ſoone as euer it came amongſt them.In other words, the weather was so cold that wine froze and resembled red enamel.",
+                  "quotation": "It is reported, that the Pope long ſince gaue them [the people of Iceland] a diſpenſation to receiue the Sacrament in ale, inſomuch as for their vnceſſant froſts there, no wine but was turned to red emayle, as ſoone as euer it came amongſt them. In other words, the weather was so cold that wine froze and resembled red enamel.",
                 },
                 {
                   "material": "1684, [Samuel] Du Clos, “The Eighth Class. Of Cold Waters somewhat Aigre and Vinous, which Participate of a Salt Resembling the Nitre of the Ancients.”, in Observations on the Mineral Waters of France, Made in the Royal Academy of the Sciences, […] Now Made English, London: Printed for Henry Faithorne, and John Kersey […], pages 96–97",
@@ -2997,7 +2997,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2016, VOA Learning English (public domain)",
-                      "quotation": "I have to go now. Audio (US)(file)",
+                      "quotation": "I have to go now. Audio (US) (file)",
                     },
                   ],
                   "subDefinitions": [],
