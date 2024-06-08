@@ -1,12 +1,11 @@
 .container {
   grid-area: side;
-  position: sticky;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 0.5rem;
   position: sticky;
-  top: 0;
+  bottom: 0;
   overflow-x: hidden;
 }
 
