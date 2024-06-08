@@ -4,6 +4,7 @@ import { type ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {
+  pronunciation,
   wordAttribute,
   wordAttributes,
   etymology,
@@ -54,6 +55,20 @@ for (const page of [
     ).toMatchSnapshot();
   });
 }
+
+it("parses a pronunciation with a paragraph", () => {
+  const input = `
+    <div class="mw-heading mw-heading3">
+      <h3 id="Pronunciation">Pronunciation</h3>
+      <span />
+    </div>
+    <p>
+      <span class="IPA">/foo/</span>
+    </p>
+  `;
+
+  expect(pronunciation()(createInput(input))).toEqual("/foo/");
+});
 
 it("parses an etymology", () => {
   const input = `
