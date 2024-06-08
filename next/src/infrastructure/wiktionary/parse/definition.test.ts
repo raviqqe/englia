@@ -70,7 +70,6 @@ it("parses a pronunciation with a paragraph", () => {
   expect(pronunciation()(createInput(input))).toEqual("/foo/");
 });
 
-// TODO
 it("parses a pronunciation with a list", () => {
   const input = `
     <div class="mw-heading mw-heading4">
