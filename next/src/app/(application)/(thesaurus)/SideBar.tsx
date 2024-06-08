@@ -15,8 +15,6 @@ export const SideBar = ({ word }: Props): JSX.Element => (
         word={word}
       />
     </aside>
-    <aside className={styles.ad}>
-      <GoogleAd />
-    </aside>
+    <GoogleAd className={styles.ad} />
   </>
 );
