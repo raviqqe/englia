@@ -145,10 +145,7 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !hasAnyTag(node, [
-              ...loscore.map(range(1, 7), (level) => `h${level}`),
-              "p",
-            ]),
+            !(hasTag(node, "p") || hasClass(node, "mw-heading")),
         ),
       ),
       inner(

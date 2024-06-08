@@ -90,19 +90,6 @@ exports[`parses a page of Commonwealth 1`] = `
           ],
           "partOfSpeech": "proper noun",
         },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "Commonwealth",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "translations",
-        },
       ],
       "pronunciation": "/ˈkɒmənˌwɛlθ/",
       "word": "Commonwealth",
@@ -564,20 +551,7 @@ exports[`parses a page of apple 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "synonyms",
-        },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "Alternative form of appel",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "see also",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ˈæpəl/",
@@ -711,7 +685,7 @@ exports[`parses a page of billy 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "etymology 1",
+          "partOfSpeech": "noun",
         },
         {
           "attributes": [
@@ -1464,7 +1438,7 @@ exports[`parses a page of email 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "pronunciation",
+          "partOfSpeech": "noun",
         },
       ],
       "pronunciation": "/ˈiːmeɪl/",
@@ -1933,7 +1907,7 @@ exports[`parses a page of figure 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "derived terms",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ˈfɪɡə/",
@@ -2200,7 +2174,7 @@ exports[`parses a page of fire 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "alternative forms",
+          "partOfSpeech": "noun",
         },
         {
           "attributes": [
@@ -2609,19 +2583,6 @@ exports[`parses a page of fire 1`] = `
           ],
           "partOfSpeech": "interjection",
         },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "third-person singular present indicative of firir",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "further reading",
-        },
       ],
       "pronunciation": "/ˈfaɪ.ə/",
       "word": "fire",
@@ -2825,30 +2786,7 @@ exports[`parses a page of function 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "hyponyms",
-        },
-        {
-          "attributes": [
-            {
-              "name": "plural",
-              "values": [
-                {
-                  "attributes": [],
-                  "value": "functions",
-                },
-              ],
-            },
-          ],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "function (what something's intended use is)",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "related terms",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ˈfʌŋ(k)ʃən/",
@@ -2910,7 +2848,7 @@ exports[`parses a page of given 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "translations",
+          "partOfSpeech": "noun",
         },
         {
           "attributes": [
@@ -2975,7 +2913,7 @@ exports[`parses a page of given 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "translations",
+          "partOfSpeech": "adjective",
         },
       ],
       "pronunciation": "/ˈɡɪv.ən/",
@@ -4601,7 +4539,7 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "usage notes",
+          "partOfSpeech": "noun",
         },
         {
           "attributes": [
@@ -4668,7 +4606,7 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "alternative forms",
+          "partOfSpeech": "noun",
         },
       ],
       "pronunciation": "/ɡoʊ/",
@@ -4830,7 +4768,7 @@ exports[`parses a page of idiomatic 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "antonyms",
+          "partOfSpeech": "noun",
         },
       ],
       "pronunciation": "/ˌɪdi.əˈmætɪk/",
@@ -4985,41 +4923,6 @@ exports[`parses a page of intense 1`] = `
             },
           ],
           "partOfSpeech": "adjective",
-        },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "inflection of intens:",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [
-                {
-                  "attributes": [],
-                  "description": "masculine/feminine singular attributive",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "definite neuter singular attributive",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "plural attributive",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-              ],
-            },
-          ],
-          "partOfSpeech": "derived terms",
         },
       ],
       "pronunciation": "/ɪnˈtɛns/",
@@ -5975,20 +5878,7 @@ exports[`parses a page of read 1`] = `
               ],
             },
           ],
-          "partOfSpeech": "pronunciation",
-        },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "nominative plural of rida",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "anagrams",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ɹiːd/",
@@ -6979,7 +6869,7 @@ exports[`parses a page of sovereign 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "synonyms",
+          "partOfSpeech": "noun",
         },
         {
           "attributes": [
@@ -7025,7 +6915,7 @@ exports[`parses a page of sovereign 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "hyponyms",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ˈsɒv.ɹɪn/",
@@ -7173,20 +7063,7 @@ exports[`parses a page of synapse 1`] = `
               "subDefinitions": [],
             },
           ],
-          "partOfSpeech": "derived terms",
-        },
-        {
-          "attributes": [],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "synapse",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "translations",
+          "partOfSpeech": "verb",
         },
       ],
       "pronunciation": "/ˈsɪnæps/",
