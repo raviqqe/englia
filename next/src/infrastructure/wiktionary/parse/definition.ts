@@ -1,5 +1,4 @@
-import * as loscore from "@raviqqe/loscore";
-import { compact, range } from "@raviqqe/loscore";
+import { compact } from "@raviqqe/loscore";
 import {
   map,
   many,
@@ -130,9 +129,7 @@ const unwrappedEtymology = (): Parser<ChildNode, Etymology> =>
 const etymologyHead = (): Parser<ChildNode, unknown> =>
   inner(
     element((node) => hasClass(node, "mw-heading3")),
-    skipTo(
-      element((node) => !!cssSelect.selectOne('h3[id^="Etymology"]', node)),
-    ),
+    skipTo(element((node) => !!node.attribs.id?.startsWith("Etymology"))),
   );
 
 export const word = (): Parser<

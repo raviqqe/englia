@@ -687,6 +687,12 @@ exports[`parses a page of billy 1`] = `
           ],
           "partOfSpeech": "noun",
         },
+      ],
+      "pronunciation": null,
+      "word": "billy",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -1395,6 +1401,12 @@ exports[`parses a page of email 1`] = `
           ],
           "partOfSpeech": "verb",
         },
+      ],
+      "pronunciation": "/ˈiːmeɪl/",
+      "word": "email",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -1441,7 +1453,7 @@ exports[`parses a page of email 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ˈiːmeɪl/",
+      "pronunciation": null,
       "word": "email",
     },
   ],
@@ -2199,6 +2211,12 @@ exports[`parses a page of fire 1`] = `
           ],
           "partOfSpeech": "adjective",
         },
+      ],
+      "pronunciation": "/ˈfaɪ.ə/",
+      "word": "fire",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -4585,6 +4603,12 @@ exports[`parses a page of go 1`] = `
           ],
           "partOfSpeech": "adjective",
         },
+      ],
+      "pronunciation": "/ɡoʊ/",
+      "word": "go",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -4609,7 +4633,7 @@ exports[`parses a page of go 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ɡoʊ/",
+      "pronunciation": null,
       "word": "go",
     },
   ],
@@ -5852,6 +5876,12 @@ exports[`parses a page of read 1`] = `
           ],
           "partOfSpeech": "noun",
         },
+      ],
+      "pronunciation": "/ɹiːd/",
+      "word": "read",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [],
           "definitions": [
@@ -5881,7 +5911,7 @@ exports[`parses a page of read 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ɹiːd/",
+      "pronunciation": null,
       "word": "read",
     },
   ],
@@ -6216,6 +6246,12 @@ exports[`parses a page of sound 1`] = `
           ],
           "partOfSpeech": "interjection",
         },
+      ],
+      "pronunciation": "/saʊnd/",
+      "word": "sound",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -6469,6 +6505,12 @@ exports[`parses a page of sound 1`] = `
           ],
           "partOfSpeech": "verb",
         },
+      ],
+      "pronunciation": "/saʊnd/",
+      "word": "sound",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
@@ -6514,6 +6556,12 @@ exports[`parses a page of sound 1`] = `
           ],
           "partOfSpeech": "noun",
         },
+      ],
+      "pronunciation": "/saʊnd/",
+      "word": "sound",
+    },
+    {
+      "partsOfSpeech": [
         {
           "attributes": [
             {
