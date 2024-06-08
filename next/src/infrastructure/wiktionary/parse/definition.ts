@@ -145,7 +145,8 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !(hasTag(node, "p") || hasClass(node, "mw-heading")),
+            (node.type === ElementType.Tag &&
+              !(hasTag(node, "p") || hasClass(node, "mw-heading"))),
         ),
       ),
       inner(
