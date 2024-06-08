@@ -18,7 +18,7 @@ exports[`parses a page of Commonwealth 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Britain",
+                  "name": "British",
                   "values": [],
                 },
               ],
@@ -91,7 +91,7 @@ exports[`parses a page of Commonwealth 1`] = `
           "partOfSpeech": "proper noun",
         },
       ],
-      "pronunciation": "/ˈkɒmənˌwelθ/",
+      "pronunciation": "/ˈkɒmənˌwɛlθ/",
       "word": "Commonwealth",
     },
   ],
@@ -319,11 +319,11 @@ exports[`parses a page of apple 1`] = `
                   "values": [],
                 },
               ],
-              "description": "The fruit of the Tree of Knowledge, eaten by Adam and Eve according to modern Christian tradition; the forbidden fruit.",
+              "description": "The fruit of the tree of knowledge, eaten by Adam and Eve according to modern Christian tradition; the forbidden fruit.",
               "examples": [],
               "quotations": [
                 {
-                  "material": "1667, John Milton, “Book IX”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 485–487",
+                  "material": "1667, John Milton, “Book IX”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 485–487",
                   "quotation": "Him by fraud I have ſeduc'd / From his Creator, and the more to increaſe / Your wonder, with an Apple; […]",
                 },
                 {
@@ -442,6 +442,18 @@ exports[`parses a page of apple 1`] = `
               ],
               "subDefinitions": [],
             },
+            {
+              "attributes": [
+                {
+                  "name": "geometry",
+                  "values": [],
+                },
+              ],
+              "description": "The surface of revolution of a circular arc of angle greater than 180° rotated about the straight line passing through the arc’s two endpoints.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
           ],
           "partOfSpeech": "noun",
         },
@@ -542,7 +554,7 @@ exports[`parses a page of apple 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈæp.əl/",
+      "pronunciation": "/ˈæpəl/",
       "word": "apple",
     },
   ],
@@ -605,7 +617,7 @@ exports[`parses a page of billy 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Tyneside",
+                  "name": "Geordie",
                   "values": [],
                 },
               ],
@@ -1441,7 +1453,7 @@ exports[`parses a page of email 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ɛˈmeɪl/",
+      "pronunciation": null,
       "word": "email",
     },
   ],
@@ -1760,7 +1772,7 @@ exports[`parses a page of figure 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To be reasonable.",
+              "description": "To be reasonable or predictable.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -1872,7 +1884,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, (please specify the page)",
+                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, Act II, scene i",
                   "quotation": "His loftie browes in foldes, do figure death,And in their ſmoothneſſe, amitie and life:",
                 },
                 {
@@ -1962,7 +1974,7 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1913, Joseph C. Lincoln, chapter 8, in Mr. Pratt's Patients",
+                  "material": "1913, Joseph C[rosby] Lincoln, chapter VIII, in Mr. Pratt’s Patients, New York, N.Y., London: D[aniel] Appleton and Company",
                   "quotation": "We toted in the wood and got the fire going nice and comfortable. Lord James still set in one of the chairs and Applegate had cabbaged the other and was hugging the stove.",
                 },
               ],
@@ -2012,7 +2024,7 @@ exports[`parses a page of fire 1`] = `
                   "values": [],
                 },
                 {
-                  "name": "Britain",
+                  "name": "British",
                   "values": [],
                 },
               ],
@@ -2055,6 +2067,31 @@ exports[`parses a page of fire 1`] = `
               "description": "A planned bombardment by artillery or similar weapons, or the capability to deliver such.",
               "examples": [],
               "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "countable",
+                  "values": [],
+                },
+                {
+                  "name": "African-American Vernacular",
+                  "values": [],
+                },
+                {
+                  "name": "slang",
+                  "values": [],
+                },
+              ],
+              "description": "A firearm.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2023 June 23, “Special K” (track 7), in BLP Kosher (lyrics), Bars Mitzva‎, 2:01",
+                  "quotation": "I used to work at Five Below but now I keep that fire below",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -2128,7 +2165,7 @@ exports[`parses a page of fire 1`] = `
                   "quotation": "Stars, hide your fires.",
                 },
                 {
-                  "material": "1667, John Milton, “Book XII”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873,",
+                  "material": "1667, John Milton, “Book XII”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873,",
                   "quotation": "As in a zodiac representing the heavenly fires.",
                 },
               ],
@@ -2963,13 +3000,22 @@ exports[`parses a page of go 1`] = `
                   ],
                   "value": "went",
                 },
+                {
+                  "attributes": [
+                    {
+                      "name": "substituted in certain contexts",
+                      "values": [],
+                    },
+                  ],
+                  "value": "been",
+                },
               ],
             },
           ],
           "definitions": [
             {
               "attributes": [],
-              "description": "To move:",
+              "description": "To move, either physically or in an abstract sense:",
               "examples": [],
               "quotations": [],
               "subDefinitions": [
@@ -2980,7 +3026,7 @@ exports[`parses a page of go 1`] = `
                       "values": [],
                     },
                   ],
-                  "description": "To move through space (especially to or through a place). (May be used of tangible things like people or cars, or intangible things like moods or information.)",
+                  "description": "To move through space (especially to or through a place). (May be used of tangible things such as people or cars, or intangible things such as moods or information.)",
                   "examples": [],
                   "quotations": [
                     {
@@ -2997,7 +3043,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2016, VOA Learning English (public domain)",
-                      "quotation": "I have to go now. Audio (US) (file)",
+                      "quotation": "I have to go now. Audio (US): (file)",
                     },
                   ],
                   "subDefinitions": [],
@@ -3092,10 +3138,29 @@ exports[`parses a page of go 1`] = `
                       "quotation": "And following Dee, which Britons long ygone / Did call diuine, that doth by Cheſter tend; […]",
                     },
                     {
-                      "material": "1850, [Alfred, Lord Tennyson], In Memoriam, London: Edward Moxon, […], canto XII",
+                      "material": "1850, [Alfred, Lord Tennyson], In Memoriam, London: Edward Moxon, […], Canto XII",
                       "quotation": "Like her I go; I cannot stay;⁠I leave this mortal ark behind,A weight of nerves without a mind,And leave the cliffs, and haste away […]",
                     },
                   ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "To follow or proceed according to (a course or path).",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "1951?, Gunther Olesch et al., Siddhartha, translation of original by Hermann Hesse",
+                      "quotation": "I'm repeating it: I wish that you would go this path up to its end, that you shall find salvation!",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "To travel or pass along.",
+                  "examples": [],
+                  "quotations": [],
                   "subDefinitions": [],
                 },
                 {
@@ -3262,36 +3327,21 @@ exports[`parses a page of go 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "To follow or travel along (a path):",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [
+              "attributes": [
                 {
-                  "attributes": [],
-                  "description": "To follow or proceed according to (a course or path).",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1951?, Gunther Olesch et al., Siddhartha, translation of original by Hermann Hesse",
-                      "quotation": "I'm repeating it: I wish that you would go this path up to its end, that you shall find salvation!",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "To travel or pass along.",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "2010, Luke Dixon, Khartoum, page 60",
-                      "quotation": "A shady promenade went the length of the street and the entrance to the hotel was a few steps back in the darkness, away from the glaring sunshine.",
-                    },
-                  ],
-                  "subDefinitions": [],
+                  "name": "intransitive",
+                  "values": [],
                 },
               ],
+              "description": "To extend along.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2010, Luke Dixon, Khartoum, page 60",
+                  "quotation": "A shady promenade went the length of the street and the entrance to the hotel was a few steps back in the darkness, away from the glaring sunshine.",
+                },
+              ],
+              "subDefinitions": [],
             },
             {
               "attributes": [
@@ -3321,7 +3371,7 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To lead (to a place); to give access to.",
+              "description": "To lead (to a place); to give access (to).",
               "examples": [],
               "quotations": [
                 {
@@ -3332,20 +3382,54 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
+              "description": "To become, move to or come to (a state, position, situation)",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [
+                    {
+                      "name": "copulative",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To become. (The adjective that follows often, but not always, describes a negative state.)",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, page 18",
+                      "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that "you can't possibly explain the Hollywood communists away […] "",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "To move to (a position or state).",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "To come (to a certain condition or state).",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
               "attributes": [
                 {
-                  "name": "copulative",
+                  "name": "intransitive",
                   "values": [],
                 },
               ],
-              "description": "To become. (The adjective that follows usually describes a negative state.)",
+              "description": "To change (from one value to another).",
               "examples": [],
-              "quotations": [
-                {
-                  "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, page 18",
-                  "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that "you can't possibly explain the Hollywood communists away […] "",
-                },
-              ],
+              "quotations": [],
               "subDefinitions": [],
             },
             {
@@ -3381,30 +3465,6 @@ exports[`parses a page of go 1`] = `
               "subDefinitions": [],
             },
             {
-              "attributes": [
-                {
-                  "name": "copulative",
-                  "values": [],
-                },
-              ],
-              "description": "To come to (a certain condition or state).",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [
-                {
-                  "name": "intransitive",
-                  "values": [],
-                },
-              ],
-              "description": "To change (from one value to another) in the meaning of wend.",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-            {
               "attributes": [],
               "description": "To turn out, to result; to come to (a certain result).",
               "examples": [],
@@ -3423,7 +3483,7 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To tend (toward a result).",
+              "description": "To tend (toward a result)",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -3761,7 +3821,7 @@ exports[`parses a page of go 1`] = `
                       "values": [],
                     },
                   ],
-                  "description": "To be valid.",
+                  "description": "To be valid or applicable.",
                   "examples": [],
                   "quotations": [
                     {
@@ -3790,7 +3850,7 @@ exports[`parses a page of go 1`] = `
                       "values": [],
                     },
                   ],
-                  "description": "To say (something, aloud or to oneself). (Often used in present tense.)",
+                  "description": "To say (something, aloud or to oneself).",
                   "examples": [],
                   "quotations": [],
                   "subDefinitions": [],
@@ -4082,8 +4142,13 @@ exports[`parses a page of go 1`] = `
               ],
             },
             {
-              "attributes": [],
-              "description": "To be in general; to be usually; often in comparison to others of the same group.",
+              "attributes": [
+                {
+                  "name": "in phrases with 'as'",
+                  "values": [],
+                },
+              ],
+              "description": "Used to express how some category of things generally is, as a reference for, or contrast to, a particular example.",
               "examples": [],
               "quotations": [
                 {
@@ -4164,7 +4229,12 @@ exports[`parses a page of go 1`] = `
               ],
               "description": "To enjoy. (Compare go for.)",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1996, Jonathan Goodman, The Last Sentence, Chivers North America",
+                  "quotation": "'But I bet you could go a cup of tea? I know I could. Always ready for char.' He looked over my shoulder towards Albert Hicks, who was standing in the doorway. 'Albert, could you rustle up a pot of our best Darjeeling? […]'",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -4178,7 +4248,7 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To urinate or defecate.",
+              "description": "To go to the toilet; to urinate or defecate.",
               "examples": [],
               "quotations": [
                 {
@@ -4262,28 +4332,32 @@ exports[`parses a page of go 1`] = `
             },
             {
               "attributes": [],
-              "description": "An approval or permission to do something, or that which has been approved.",
+              "description": "A period of activity.",
               "examples": [],
               "quotations": [
                 {
-                  "material": "1894, Bret Harte, The Sheriff of Siskyou",
-                  "quotation": ""Well, Tom, is it a go? You can trust me, for you'll have the thousand in your pocket before you start. […] "",
-                },
-                {
-                  "material": "2009, Craig Nelson, Rocket Men: The Epic Story of the First Men on the Moon",
-                  "quotation": "And as soon as we gave them the go to continue, we lost communication.",
+                  "material": "1995, William Noel, The Harley Psalter, page 65",
+                  "quotation": "This could mean that the artist traced the illustration in two goes, as it were, or that the Utrecht Psalter slipped while he was tracing, but I do not think that the relative proportions are consistent enough to demonstrate this.",
                 },
               ],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "An act; the working or operation.",
+              "description": "A time; an experience.",
               "examples": [],
               "quotations": [
                 {
-                  "material": "1598, John Marston, Pigmalion, The Metamorphosis of Pigmalions Image and Certaine Satyres, 1856, J. O. Halliwell (editor), The Works of John Marston: Reprinted from the Original Editions, Volume 3, page 211",
-                  "quotation": "Let this suffice, that that same happy night, So gracious were the goes of marriage […]",
+                  "material": "2011 May 20, Sue L Hall M D, For the Love of Babies: One Doctor's Stories about Life in the Neonatal ICU, WorldMaker Media, page 155",
+                  "quotation": "Even if she was bigger and more mature, she would have a tough go of it. We have read a lot on this diagnosis and have known from the beginning what she has been up against.” “It's true about this being a tough go,” I said. “Listen, I'm very sorry, but I'm on call here tomorrow and I will […]"",
+                },
+                {
+                  "material": "2013 July 2, Addison Fox, From This Moment On: An Alaskan Nights Novella (A Penguin Special from Signet Eclipse), Penguin",
+                  "quotation": ""She's had a rough go of things and no one wants to see her hurt.” Jason stared at Kate's slender frame, backlit by a spear of sunlight breaking through the cloud cover. "Then that makes the entire town plus one."",
+                },
+                {
+                  "material": "2015 May 26, Dr. Kevin Leman, Jeff Nesbit, A Perfect Ambition (The Worthington Destiny Book 1): A Novel, Revell",
+                  "quotation": "With public opinion turned more empathetic toward AF with the bombing of their building, Sarah and the Justice Department would have a tough go of it. But if this really was true [that they were behind the bombing themselves], and the media got ahold of it. .",
                 },
               ],
               "subDefinitions": [],
@@ -4321,6 +4395,34 @@ exports[`parses a page of go 1`] = `
                 {
                   "material": "2018 February 11, Colin Dexter, Russell Lewis, 01:02:03 from the start, in Endeavour(Cartouche), season 5, episode 2 (TV series), spoken by DCI Fred Thursday (Roger Allam)",
                   "quotation": "“It’s a rum go and no mistake.”",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "An approval or permission to do something, or that which has been approved.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1894, Bret Harte, The Sheriff of Siskyou",
+                  "quotation": ""Well, Tom, is it a go? You can trust me, for you'll have the thousand in your pocket before you start. […] "",
+                },
+                {
+                  "material": "2009, Craig Nelson, Rocket Men: The Epic Story of the First Men on the Moon",
+                  "quotation": "And as soon as we gave them the go to continue, we lost communication.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "An act; the working or operation.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1598, John Marston, Pigmalion, The Metamorphosis of Pigmalions Image and Certaine Satyres, 1856, J. O. Halliwell (editor), The Works of John Marston: Reprinted from the Original Editions, Volume 3, page 211",
+                  "quotation": "Let this suffice, that that same happy night, So gracious were the goes of marriage […]",
                 },
               ],
               "subDefinitions": [],
@@ -4374,6 +4476,10 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
+                  "material": "1820, Thomas Moore, W. Simpkin, R. Marshall, Jack Randall's Diary of Proceedings at the House of Call for Genius",
+                  "quotation": "Jack Randall then impatient rose, / And said, ‘Tom's speech were just as fine / If he would call that first of goes [i.e. gin] / By that genteeler name—white wine.'",
+                },
+                {
                   "material": "1836, Charles Dickens, Sketches by Boz",
                   "quotation": "When the cloth was removed, Mr. Thomas Potter ordered the waiter to bring in two goes of his best Scotch whiskey, with warm water and sugar, and a couple of his "very mildest" Havannas,",
                 },
@@ -4423,18 +4529,6 @@ exports[`parses a page of go 1`] = `
               "description": "The situation where a player cannot play a card which will not carry the aggregate count above thirty-one.",
               "examples": [],
               "quotations": [],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [],
-              "description": "A period of activity.",
-              "examples": [],
-              "quotations": [
-                {
-                  "material": "1995, William Noel, The Harley Psalter, page 65",
-                  "quotation": "This could mean that the artist traced the illustration in two goes, as it were, or that the Utrecht Psalter slipped while he was tracing, but I do not think that the relative proportions are consistent enough to demonstrate this.",
-                },
-              ],
               "subDefinitions": [],
             },
             {
@@ -4930,6 +5024,10 @@ exports[`parses a page of possess 1`] = `
                       "material": "1921, Ben Travers, chapter 1, in A Cuckoo in the Nest, London: The Bodley Head",
                       "quotation": "He read the letter aloud. Sophia listened with the studied air of one for whom, even in these days, a title possessed some surreptitious allurement.",
                     },
+                    {
+                      "material": "1951 September, B. D. J. Walsh, “The Sudbury and Haverhill Line, Eastern Region”, in Railway Magazine, page 619",
+                      "quotation": "Here the line is joined by the Colne Valley branch, and both tracks are carried into Haverhill station upon a high embankment from which the town can be seen on the south side. The twin tracks, after traversing a scissors crossover, become the down and up roads through the station, which possesses an extensive goods yard.",
+                    },
                   ],
                   "subDefinitions": [],
                 },
@@ -4986,6 +5084,10 @@ exports[`parses a page of possess 1`] = `
                       "material": "2018 December 31, Paula Chao, “God of Earth welcomes the Matsu pilgrimage in person?”, in Radio Taiwan International‎, archived from the original on 23 September 2023‎",
                       "quotation": "But when an older man approaches her to pay his respects, something unusual happens. He begins shaking violently, stroking an invisible beard and laughing out loud.Security camera footage shows the man running into the temple, leaving behind his shoes. Worshippers say that the man may have been possessed by the God of the Earth, who is often portrayed with a long beard. Some say that the god was using the old man to welcome Matsu.",
                     },
+                    {
+                      "material": "2023 October 14, HarryBlank, “Face Time”, in SCP Foundation‎, archived from the original on 23 May 2024",
+                      "quotation": ""He's been waiting to jump my brain-bones since I left R&E. I could feel him hammering on the door." She trotted to the nearest wall and knocked on it for emphasis. "But whatever it is that makes us remember the good old days, it also makes us impossible to possess now. That's why Willie and I both woke up, and why Noè never got taken out by Mukami. So all I had to do was open my mind up to the guy, invite him in, then... gas the foyer, as it were."",
+                    },
                   ],
                   "subDefinitions": [],
                 },
@@ -5009,7 +5111,7 @@ exports[`parses a page of possess 1`] = `
                     },
                     {
                       "material": "1711 August 18 (Gregorian calendar), [Joseph Addison; Richard Steele et al.], “TUESDAY, August 7, 1711”, in The Spectator, number 137; republished in Alexander Chalmers, editor, The Spectator; a New Edition, […], volume II, New York, N.Y.: D[aniel] Appleton & Company, 1853, page 218",
-                      "quotation": "Uneasy persons, who cannot possess their own minds, vent their spleen upon all who depend upon them; […]",
+                      "quotation": "Uneasy persons, who cannot possess their own minds, vent their spleen upon all who depend upon them; […] The spelling has been modernized.",
                     },
                     {
                       "material": "1826, [Mary Shelley], chapter IV, in The Last Man. […], volume I, London: Henry Colburn, […], page 136",
@@ -5092,7 +5194,7 @@ exports[`parses a page of possess 1`] = `
                       "examples": [],
                       "quotations": [
                         {
-                          "material": "1653, Iz[aak] Wa[lton], chapter I, in The Compleat Angler or The Contemplative Man’s Recreation. Being a Discourse of Fish and Fishing, […], London: […] T. Maxey for Rich[ard] Marriot, […]; reprinted as The Compleat Angler (Homo Ludens; 6), Nieuwkoop, South Holland, Netherlands: Miland Publishers, 1969,",
+                          "material": "1653, Iz[aak] Wa[lton], chapter I, in The Compleat Angler or The Contemplative Man’s Recreation. Being a Discourse of Fish and Fishing, […], London: […] T. Maxey for Rich[ard] Marriot, […]; reprinted as The Compleat Angler (Homo Ludens; 6), Nieuwkoop, South Holland, Netherlands: Miland Publishers, 1969, pages 33–34",
                           "quotation": "[W]hen he [Henry Wotton] was beyond ſeventy years of age he made this deſcription of a part of the preſent pleaſure that poſſeſt him, […]",
                         },
                         {
@@ -5199,7 +5301,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "To[by Belch]. Poſſeſſe vs, poſſeſſe vs, tell vs ſomething of him. / Mar[ia]. Marrie ſir, ſometimes he is a kinde of Puritane.",
                         },
                         {
-                          "material": "1634, T[homas] H[erbert], “Occurrents in Cazbeen”, in A Relation of Some Yeares Travaile, Begunne Anno 1626. into Afrique and the Greater Asia, […], London: […] William Stansby, and Jacob Bloome, page 123",
+                          "material": "1634, T[homas] H[erbert], “Occurrents in Cazbeen”, in A Relation of Some Yeares Trauaile, Begunne Anno 1626. into Afrique and the Greater Asia, […], London: […] William Stansby, and Jacob Bloome, page 123",
                           "quotation": "The Pagan in ſhort told him, if hee had any more to poſſeſſe the King he ſhould firſt acquaint him, and conſequently haue an anſwer, to which our Ambaſſadour replyed little, tho diſcontented much, perceiuing by this, he ſhould haue no further acceſſe vnto the King, […]",
                         },
                       ],
@@ -5223,7 +5325,7 @@ exports[`parses a page of possess 1`] = `
                       "examples": [],
                       "quotations": [
                         {
-                          "material": "1667, John Milton, “Book IV”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 426–432",
+                          "material": "1667, John Milton, “Book IV”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 426–432",
                           "quotation": "[W]ell thou knowſt / God hath pronounc't it death to taſte that Tree, / The only ſign of our obedience left / Among ſo many ſignes of power and rule / Conferrd upon us, and Dominion giv'n / Over all other Creatures that poſſeſſe Earth, Aire, and Sea.",
                         },
                         {
@@ -5398,7 +5500,7 @@ exports[`parses a page of read 1`] = `
                   "quotation": "In the old days, to my commonplace and unobserving mind, he gave no evidences of genius whatsoever. He never read me any of his manuscripts, […] and therefore my lack of detection of his promise may in some degree be pardoned.",
                 },
                 {
-                  "material": "1922, Ben Travers, chapter 1, in A Cuckoo in the Nest‎",
+                  "material": "1921, Ben Travers, chapter 1, in A Cuckoo in the Nest, Garden City, N.Y.: Doubleday, Page & Company, published 1925",
                   "quotation": "He read the letter aloud. Sophia listened with the studied air of one for whom, even in these days, a title possessed some surreptitious allurement. […]",
                 },
               ],
@@ -5594,6 +5696,10 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
+                  "material": "1976 August 7, Tommi Avicolli, “The Politics of Camp”, in Gay Community News, page 9",
+                  "quotation": "I've seen drags "read" an unattractive transsexual until she was almost in tears.",
+                },
+                {
                   "material": "1997, Framing Culture: Africanism, Sexuality and Performance, page 186 (also discussing Paris is Burning)",
                   "quotation": "Snapping, we are told, comes from reading, or exposing hidden flaws in a person's life, and out of reading comes shade […]",
                 },
@@ -5648,8 +5754,8 @@ exports[`parses a page of read 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1528 October 12 (Gregorian calendar), Willyam Tyndale [i.e., William Tyndale], “Of the Sacramentes”, in The Obedience of [a] Christen Man, […], [London: […] Thomas Ranalde and Wyllyam Hyll, and are to be solde […] by Rychard Iugge […]], published , folio clvii, verso",
-                  "quotation": "[T]herfore, I red the [thee], gette the [thee] to gods vvorde and thereby trye all doctrine, and agaynſte that receaue no thinge.",
+                  "material": "1528 October 12 (Gregorian calendar), William Tyndale, “The .IIIJ. Senses of yͤ Scripture”, in The Obediẽce of a Christen Man […], [Antwerp]: [Johannes Hoochstraten], folio cxlvi, verso",
+                  "quotation": "[T]herfore / I red the [thee] / gete the [thee] to Gods vvorde ãd [and] therby trye all doctrine and agenſt that receave nothinge.",
                 },
                 {
                   "material": "1590, Edmund Spenser, “Book I, Canto I”, in The Faerie Queene. […], London: […] [John Wolfe] for William Ponsonbie, page 6",
@@ -5805,7 +5911,7 @@ exports[`parses a page of read 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ɹɛd/",
+      "pronunciation": null,
       "word": "read",
     },
   ],
@@ -5998,7 +6104,7 @@ exports[`parses a page of sound 1`] = `
               "quotations": [
                 {
                   "material": "1614–1615, Homer, “(please specify the book number)”, in Geo[rge] Chapman, transl., Homer’s Odysses. […], London: […] Rich[ard] Field [and William Jaggard], for Nathaniell Butter, published 1615; republished in The Odysseys of Homer, […], volumes (please specify the book number), London: John Russell Smith, […], 1857,",
-                  "quotation": "The brasswork here, how rich it is in beams, And how, besides, it makes the whole house sound.",
+                  "quotation": "The brasswork here, how rich it is in beams, / And how, besides, it makes the whole house sound. The spelling has been modernized.",
                 },
                 {
                   "material": "2021 November 17, Andrew Mourant, “Okehampton: a new dawn for Dartmoor”, in Rail, number 944, page 43",
@@ -6031,7 +6137,7 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Britain",
+                  "name": "British",
                   "values": [],
                 },
                 {
@@ -6120,7 +6226,7 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "Britain",
+                  "name": "British",
                   "values": [],
                 },
                 {
@@ -6132,7 +6238,7 @@ exports[`parses a page of sound 1`] = `
                   "values": [],
                 },
               ],
-              "description": "Yes; used to show agreement or understanding, generally without much enthusiasm.",
+              "description": "Yes; used to show agreement or understanding.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -6169,11 +6275,11 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1667, John Milton, “Book I”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873,",
-                  "quotation": "The warlike sound Of trumpets loud and clarions.",
+                  "material": "1667, John Milton, “Book I”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873,",
+                  "quotation": "The warlike sound / Of trumpets loud and clarions.",
                 },
                 {
-                  "material": "1905, [Edward Plunkett,] Lord Dunsany, The Gods of Pegāna‎, London: Elkin Mathews, […], page 88",
+                  "material": "1905, Lord Dunsany , The Gods of Pegāna, London: [Charles] Elkin Mathews, […], page 88",
                   "quotation": "Through all the Worlds are sounds, the noises of moving, and the echoes of voices and song; but upon the River is no sound ever heard, for there all echoes die.",
                 },
               ],
@@ -6207,7 +6313,7 @@ exports[`parses a page of sound 1`] = `
               "quotations": [
                 {
                   "material": "1954, Valentine Davies et al., The Glenn Miller Story",
-                  "quotation": "He looks like he's got it, maybe. Listen to those kids!There's no maybe about it. That's it, that's the sound.",
+                  "quotation": "He looks like he's got it, maybe. Listen to those kids!/There's no maybe about it. That's it, that's the sound.",
                 },
               ],
               "subDefinitions": [],
@@ -6506,11 +6612,11 @@ exports[`parses a page of sound 1`] = `
               "quotations": [
                 {
                   "material": "1595 December 9 (first known performance), William Shakespeare, “The life and death of King Richard the Second”, in Mr. William Shakespeares Comedies, Histories, & Tragedies: Published According to the True Originall Copies (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act I, scene i], page 23, column 1",
-                  "quotation": "Tell me moreouer, haſt thou ſounded him,If he appeale the Duke on ancient malice,Or worthily as a good ſubiect ſhouldOn ſome knowne ground of treacherie in him.",
+                  "quotation": "Tell me moreouer, haſt thou ſounded him,/If he appeale the Duke on ancient malice,/Or worthily as a good ſubiect ſhould/On ſome knowne ground of treacherie in him.",
                 },
                 {
-                  "material": "1665, John Dryden, The Indian Emperour […]‎, London: Printed by J.M. for H. Herringman, published 1667, Act IV, scene i, page 40",
-                  "quotation": "I was in Jeſt: And by that offer meant to ſound your breaſt.",
+                  "material": "1665 (first performance), John Dryden, The Indian Emperour, or, The Conquest of Mexico by the Spaniards. […], London: […] J[ohn] M[acock] for H[enry] Herringman […], published 1667, Act IV, scene [i], page 40",
+                  "quotation": "I was in Jeſt: / And by that offer meant to ſound your breaſt.",
                 },
                 {
                   "material": "1712 (date written), [Joseph] Addison, Cato, a Tragedy. […], London: […] J[acob] Tonson, […], published 1713, Act I, scene i, page 1",
@@ -6526,7 +6632,7 @@ exports[`parses a page of sound 1`] = `
               "quotations": [
                 {
                   "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, Act III, scene ii",
-                  "quotation": "As when the Sea-man […] All fearefull foldes his ſailes, and ſounds the maine,Lifting his prayers to the heauens for aid,Againſt the terrour of the winds and waues.",
+                  "quotation": "As when the Sea-man […] /All fearefull foldes his ſailes, and ſounds the maine,/Lifting his prayers to the heauens for aid,/Againſt the terrour of the winds and waues.",
                 },
               ],
               "subDefinitions": [],
@@ -6655,7 +6761,7 @@ exports[`parses a page of sovereign 1`] = `
                   "quotation": "a sovereign remedy",
                 },
                 {
-                  "material": "1692–1717, Robert South, Twelve Sermons Preached upon Several Occasions, 6th edition, volumes (please specify |volume=I to VI), London: […] J[ames] Bettenham, for Jonah Bowyer, […], published 1727",
+                  "material": "1692–1717, Robert South, Twelve Sermons Preached upon Several Occasions, volumes (please specify |volume=I to VI), London",
                   "quotation": "Such a sovereign influence has this passion upon the regulation of the lives and actions of men.",
                 },
                 {
@@ -6727,7 +6833,7 @@ exports[`parses a page of sovereign 1`] = `
                   "quotation": "The petty ſtreames that paie a dailie det To their ſalt ſoveraigne with their freſh fals haſt, Adde to his flowe, but alter not his taſt.",
                 },
                 {
-                  "material": "1667, John Milton, “Book I”, in Paradise Lost. […], London: […] [Samuel Simmons], […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 242-249",
+                  "material": "1667, John Milton, “Book I”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […]; republished as Paradise Lost in Ten Books: […], London: Basil Montagu Pickering […], 1873, lines 242-249",
                   "quotation": "Is this the Region, this the Soil, the Clime, Said then the lost Archangel, this the seat That we must change for Heaven?, this mournful gloom For that celestial light? Be it so, since hee Who now is Sovran can dispose and bid What shall be right : fardest from him is best Whom reason hath equald, force hath made supream Above his equals. […]",
                 },
                 {
@@ -6745,9 +6851,14 @@ exports[`parses a page of sovereign 1`] = `
               "subDefinitions": [
                 {
                   "attributes": [],
-                  "description": "Short for sovereign citizen.",
+                  "description": "Ellipsis of sovereign citizen.",
                   "examples": [],
-                  "quotations": [],
+                  "quotations": [
+                    {
+                      "material": "2019 March 29, Ashley Powers, “How Sovereign Citizens Helped Swindle $1 Billion From the Government They Disavow”, in The New York Times‎",
+                      "quotation": "A loose network of perhaps tens of thousands of far-right antigovernment extremists, sovereigns share certain conspiratorial beliefs and, sometimes, a desire to profit off a government whose legitimacy they deny.",
+                    },
+                  ],
                   "subDefinitions": [],
                 },
               ],
@@ -6775,7 +6886,7 @@ exports[`parses a page of sovereign 1`] = `
             },
             {
               "attributes": [],
-              "description": "Any butterfly of the tribe Nymphalini, or genus Basilarchia, as the ursula and the viceroy.",
+              "description": "Any butterfly of the tribe Nymphalini, or genus Basilarchia, eg., ursula, viceroy.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -6895,12 +7006,12 @@ exports[`parses a page of suffocating 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "suffocation",
+              "description": "Synonym of suffocation",
               "examples": [],
               "quotations": [
                 {
-                  "material": "1897, Mark Twain [pseudonym; Samuel Langhorne Clemens], How to Tell a Story",
-                  "quotation": "after explosion of thunderous horse-laughter, repeating that nub from time to time through his gaspings and shriekings and suffocatings.",
+                  "material": "1895 October 3, Mark Twain [pseudonym; Samuel Langhorne Clemens], “How to Tell a Story”, in How to Tell a Story and Other Essays, New York, N.Y.; London: Harper & Brothers, published 1898, page 6",
+                  "quotation": "Here the narrator bursts into explosion after explosion of thunderous horse-laughter, repeating that nub from time to time through his gaspings and shriekings and suffocatings.",
                 },
               ],
               "subDefinitions": [],

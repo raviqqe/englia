@@ -4,6 +4,7 @@ import { type ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { it, expect, describe } from "vitest";
 import {
+  pronunciation,
   wordAttribute,
   wordAttributes,
   etymology,
@@ -55,14 +56,43 @@ for (const page of [
   });
 }
 
+it("parses a pronunciation with a paragraph", () => {
+  const input = `
+    <div class="mw-heading mw-heading3">
+      <h3 id="Pronunciation">Pronunciation</h3>
+      <span />
+    </div>
+    <p>
+      <span class="IPA">/foo/</span>
+    </p>
+  `;
+
+  expect(pronunciation()(createInput(input))).toEqual("/foo/");
+});
+
+// TODO
+it("parses a pronunciation with a list", () => {
+  const input = `
+    <div class="mw-heading mw-heading3">
+      <h3 id="Pronunciation">Pronunciation</h3>
+      <span />
+    </div>
+    <p>
+      <span class="IPA">/foo/</span>
+    </p>
+  `;
+
+  expect(pronunciation()(createInput(input))).toEqual("/foo/");
+});
+
 it("parses an etymology", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Etymology">Etymology</span>
-    </h3>
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Etymology">Etymology</h3>
+    </div>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
@@ -86,24 +116,24 @@ it("parses an etymology", () => {
 
 it("parses etymologies", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Etymology">Etymology</span>
-    </h3>
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Etymology">Etymology</h3>
+    </div>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
       </span>
     </p>
     <ol></ol>
-    <h3>
-      <span class="mw-headline" id="Etymology_2">Etymology 2</span>
-    </h3>
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Etymology">Etymology</h3>
+    </div>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
@@ -140,16 +170,16 @@ it("parses etymologies", () => {
 
 it("parses an etymology with pronunciation", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Etymology">Etymology</span>
-    </h3>
-    <h3>
-      <span class="mw-headline" id="Pronunciation">Pronunciation</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Etymology">Etymology</h3>
+    </div>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Pronunciation">Pronunciation</h3>
+    </div>
     <ul></ul>
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
@@ -173,9 +203,9 @@ it("parses an etymology with pronunciation", () => {
 
 it("parses a part of speech", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
@@ -196,18 +226,18 @@ it("parses a part of speech", () => {
 
 it("parses parts of speech", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
       </span>
     </p>
     <ol></ol>
-    <h3>
-      <span class="mw-headline" id="verb">Verb</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Verb">Verb</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
@@ -238,21 +268,21 @@ it("parses parts of speech", () => {
 
 it("parses parts of speech with garbage sections", () => {
   const input = `
-    <h3>
-      <span class="mw-headline" id="Noun">Noun</span>
-    </h3>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Noun">Noun</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>
       </span>
     </p>
     <ol></ol>
-    <h4>
-      <span class="mw-headline" id="Foo">foo</span>
-    </h4>
-    <h3>
-      <span class="mw-headline" id="Verb">verb</span>
-    </h3>
+    <div class="mw-heading mw-heading4">
+      <h4 id="Foo">Foo</h4>
+    </div>
+    <div class="mw-heading mw-heading3">
+      <h3 id="Verb">Verb</h3>
+    </div>
     <p>
       <span class="headword-line">
         <strong class="headword">apple</strong>

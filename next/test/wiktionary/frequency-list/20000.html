@@ -7,7 +7,25 @@
       Wiktionary, the free dictionary
     </title>
     <script>
-      document.documentElement.className = "client-js";
+      (function () {
+        var className = "client-js";
+        var cookie = document.cookie.match(
+          /(?:^|; )enwiktionarymwclientpreferences=([^;]+)/,
+        );
+        if (cookie) {
+          cookie[1].split("%2C").forEach(function (pref) {
+            className = className.replace(
+              new RegExp(
+                "(^| )" +
+                  pref.replace(/-clientpref-\w+$|[^\w-]+/g, "") +
+                  "-clientpref-\\w+( |$)",
+              ),
+              "$1" + pref + "$2",
+            );
+          });
+        }
+        document.documentElement.className = className;
+      })();
       RLCONF = {
         wgBreakFrames: false,
         wgSeparatorTransformTable: ["", ""],
@@ -28,7 +46,7 @@
           "November",
           "December",
         ],
-        wgRequestId: "6c95e4b8-f791-4ac1-b0a7-7fc6f6fa760b",
+        wgRequestId: "ab18a224-5e7a-4822-b3b3-68d4dc433772",
         wgCanonicalNamespace: "Project",
         wgCanonicalSpecialPageName: false,
         wgNamespaceNumber: 4,
@@ -55,6 +73,7 @@
         wgRestrictionEdit: [],
         wgRestrictionMove: [],
         wgNoticeProject: "wiktionary",
+        wgCiteReferencePreviewsActive: true,
         wgMediaViewerOnClick: true,
         wgMediaViewerEnabledByDefault: true,
         wgVisualEditor: {
@@ -86,6 +105,7 @@
         wgDiscussionToolsFallbackEditMode: "source",
         wgULSPosition: "interlanguage",
         wgULSisCompactLinksEnabled: true,
+        wgVector2022LanguageInHeader: false,
         wgULSisLanguageSelectorEmpty: false,
         wgCheckUserClientHintsHeadersJsApi: [
           "architecture",
@@ -114,6 +134,7 @@
         "oojs-ui-core.icons": "ready",
         "skins.vector.styles.legacy": "ready",
         "ext.visualEditor.desktopArticleTarget.noscript": "ready",
+        "codex-search-styles": "ready",
         "ext.uls.interlanguage": "ready",
         "wikibase.client.init": "ready",
         "ext.wikimediaBadges": "ready",
@@ -125,15 +146,14 @@
         "ext.centralNotice.geoIP",
         "ext.centralNotice.startUp",
         "ext.gadget.LegacyScripts",
-        "ext.gadget.JavascriptHeadings",
         "ext.gadget.TargetedTranslations",
         "ext.gadget.DocTabs",
         "ext.gadget.BlockInfo",
         "ext.gadget.RevdelInfo",
         "ext.gadget.CodeLinks",
+        "ext.gadget.SpecialSearch",
         "ext.gadget.TranslationAdder",
         "ext.gadget.RhymesAdder",
-        "ext.gadget.SpecialSearch",
         "ext.gadget.zhDialMap",
         "ext.gadget.catfix",
         "ext.gadget.Edittools",
@@ -171,7 +191,7 @@
     </script>
     <link
       rel="stylesheet"
-      href="/w/load.php?lang=en&amp;modules=ext.discussionTools.init.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
+      href="/w/load.php?lang=en&amp;modules=codex-search-styles%7Cext.discussionTools.init.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
     />
     <script
       async=""
@@ -186,12 +206,13 @@
       rel="stylesheet"
       href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector"
     />
-    <meta name="generator" content="MediaWiki 1.42.0-wmf.7" />
+    <meta name="generator" content="MediaWiki 1.43.0-wmf.8" />
     <meta name="referrer" content="origin" />
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="robots" content="max-image-preview:standard" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="viewport" content="width=1000" />
+    <meta property="og:site_name" content="Wiktionary" />
     <meta
       property="og:title"
       content="Wiktionary:Frequency lists/English/Wikipedia (2016)/10001-20000 - Wiktionary, the free dictionary"
@@ -213,7 +234,7 @@
     <link
       rel="search"
       type="application/opensearchdescription+xml"
-      href="/w/opensearch_desc.php"
+      href="/w/rest.php/v1/search"
       title="Wiktionary (en)"
     />
     <link
@@ -245,7 +266,7 @@
     <div id="mw-head-base" class="noprint"></div>
     <div id="content" class="mw-body" role="main">
       <a id="top"></a>
-      <div id="siteNotice"><!-- CentralNotice --></div>
+      <div id="siteNotice" class="notheme"><!-- CentralNotice --></div>
       <div class="mw-indicators"></div>
       <h1 id="firstHeading" class="firstHeading mw-first-heading">
         <span class="mw-page-title-namespace">Wiktionary</span
@@ -290,25 +311,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="10001-20000"
-                  data-mw-thread-id="h-10001-20000"
-                  ><span data-mw-comment-start="" id="h-10001-20000"></span
-                  >10001-20000<span
-                    data-mw-comment-end="h-10001-20000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)/10001-20000&amp;action=edit&amp;section=1"
-                    title="Edit section: 10001-20000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="10001-20000" data-mw-thread-id="h-10001-20000">
+                <span data-mw-comment-start="" id="h-10001-20000"></span
+                >10001-20000<span data-mw-comment-end="h-10001-20000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-10001-20000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)/10001-20000&amp;action=edit&amp;section=1"
+                  title="Edit section: 10001-20000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-10001-20000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/Honduras#English" title="Honduras">Honduras</a>
@@ -1603,12 +1617,7 @@
               <a href="/wiki/guess#English" title="guess">guess</a>
               <a href="/wiki/hated#English" title="hated">hated</a>
               <a href="/wiki/impaired#English" title="impaired">impaired</a>
-              <a
-                href="/w/index.php?title=in_motion&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="in motion (page does not exist)"
-                >in motion</a
-              >
+              <a href="/wiki/in_motion#English" title="in motion">in motion</a>
               <a href="/wiki/initiation#English" title="initiation"
                 >initiation</a
               >
@@ -2312,12 +2321,7 @@
               <a href="/wiki/exploded#English" title="exploded">exploded</a>
               <a href="/wiki/ferries#English" title="ferries">ferries</a>
               <a href="/wiki/gland#English" title="gland">gland</a>
-              <a
-                href="/w/index.php?title=his/her&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="his/her (page does not exist)"
-                >his/her</a
-              >
+              <a href="/wiki/his/her#English" title="his/her">his/her</a>
               <a href="/wiki/ignition#English" title="ignition">ignition</a>
               <a href="/wiki/implements#English" title="implements"
                 >implements</a
@@ -4070,12 +4074,7 @@
                 >isomorphism</a
               >
               <a href="/wiki/iteration#English" title="iteration">iteration</a>
-              <a
-                href="/w/index.php?title=land_on&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="land on (page does not exist)"
-                >land on</a
-              >
+              <a href="/wiki/land_on#English" title="land on">land on</a>
               <a href="/wiki/lobby#English" title="lobby">lobby</a>
               <a href="/wiki/machine_gun#English" title="machine gun"
                 >machine gun</a
@@ -5265,9 +5264,9 @@
                 >temperament</a
               >
               <a
-                href="/w/index.php?title=the_Balkans&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="the Balkans (page does not exist)"
+                href="/wiki/the_Balkans#English"
+                class="mw-redirect"
+                title="the Balkans"
                 >the Balkans</a
               >
               <a
@@ -6287,12 +6286,7 @@
               <a href="/wiki/Niagara#English" title="Niagara">Niagara</a>
               <a href="/wiki/Peters#English" title="Peters">Peters</a>
               <a href="/wiki/RISC#English" title="RISC">RISC</a>
-              <a
-                href="/w/index.php?title=Rican&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="Rican (page does not exist)"
-                >Rican</a
-              >
+              <a href="/wiki/Rican#English" title="Rican">Rican</a>
               <a href="/wiki/Riemann#English" title="Riemann">Riemann</a>
               <a href="/wiki/Sundays#English" title="Sundays">Sundays</a>
               <a href="/wiki/Tasmania#English" title="Tasmania">Tasmania</a>
@@ -7180,12 +7174,7 @@
               <a href="/wiki/Emily#English" title="Emily">Emily</a>
               <a href="/wiki/Flemish#English" title="Flemish">Flemish</a>
               <a href="/wiki/Fritz#English" title="Fritz">Fritz</a>
-              <a
-                href="/w/index.php?title=G%C3%B6ring&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="Göring (page does not exist)"
-                >Göring</a
-              >
+              <a href="/wiki/G%C3%B6ring#English" title="Göring">Göring</a>
               <a href="/wiki/Haydn#English" title="Haydn">Haydn</a>
               <a href="/wiki/Higgins#English" title="Higgins">Higgins</a>
               <a href="/wiki/Hindi#English" title="Hindi">Hindi</a>
@@ -7610,10 +7599,7 @@
               <a href="/wiki/faiths#English" title="faiths">faiths</a>
               <a href="/wiki/fallout#English" title="fallout">fallout</a>
               <a href="/wiki/flourish#English" title="flourish">flourish</a>
-              <a
-                href="/w/index.php?title=for_the_time&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="for the time (page does not exist)"
+              <a href="/wiki/for_the_time#English" title="for the time"
                 >for the time</a
               >
               <a href="/wiki/functor#English" title="functor">functor</a>
@@ -8334,12 +8320,7 @@
               <a href="/wiki/irreversible#English" title="irreversible"
                 >irreversible</a
               >
-              <a
-                href="/w/index.php?title=light_on&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="light on (page does not exist)"
-                >light on</a
-              >
+              <a href="/wiki/light_on#English" title="light on">light on</a>
               <a href="/wiki/long-time#English" title="long-time">long-time</a>
               <a href="/wiki/mascot#English" title="mascot">mascot</a>
               <a href="/wiki/mates#English" title="mates">mates</a>
@@ -11006,12 +10987,7 @@
               >
               <a href="/wiki/NES#English" title="NES">NES</a>
               <a href="/wiki/Newport#English" title="Newport">Newport</a>
-              <a
-                href="/w/index.php?title=Orbison&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="Orbison (page does not exist)"
-                >Orbison</a
-              >
+              <a href="/wiki/Orbison#English" title="Orbison">Orbison</a>
               <a href="/wiki/Ottoman_Empire#English" title="Ottoman Empire"
                 >Ottoman Empire</a
               >
@@ -11991,12 +11967,7 @@
               >
               <a href="/wiki/migrant#English" title="migrant">migrant</a>
               <a href="/wiki/moreover#English" title="moreover">moreover</a>
-              <a
-                href="/w/index.php?title=move_into&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="move into (page does not exist)"
-                >move into</a
-              >
+              <a href="/wiki/move_into#English" title="move into">move into</a>
               <a href="/wiki/nocturnal#English" title="nocturnal">nocturnal</a>
               <a href="/wiki/north-west#English" title="north-west"
                 >north-west</a
@@ -14153,10 +14124,7 @@
               <a href="/wiki/Pentium#English" title="Pentium">Pentium</a>
               <a href="/wiki/Rothbard#English" title="Rothbard">Rothbard</a>
               <a href="/wiki/Shia#English" title="Shia">Shia</a>
-              <a
-                href="/w/index.php?title=Snake_River&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="Snake River (page does not exist)"
+              <a href="/wiki/Snake_River#English" title="Snake River"
                 >Snake River</a
               >
               <a href="/wiki/South_Vietnam#English" title="South Vietnam"
@@ -16690,9 +16658,9 @@
               <a href="/wiki/insecure#English" title="insecure">insecure</a>
               <a href="/wiki/instructs#English" title="instructs">instructs</a>
               <a
-                href="/w/index.php?title=into_question&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="into question (page does not exist)"
+                href="/wiki/into_question#English"
+                class="mw-redirect"
+                title="into question"
                 >into question</a
               >
               <a href="/wiki/kicker#English" title="kicker">kicker</a>
@@ -17247,12 +17215,7 @@
                 title="with the assistance of (page does not exist)"
                 >with the assistance of</a
               >
-              <a
-                href="/w/index.php?title=with_us&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="with us (page does not exist)"
-                >with us</a
-              >
+              <a href="/wiki/with_us#English" title="with us">with us</a>
               <a href="/wiki/wrap#English" title="wrap">wrap</a>
               <a href="/wiki/Ahab#English" title="Ahab">Ahab</a>
               <a href="/wiki/Algerian#English" title="Algerian">Algerian</a>
@@ -18552,10 +18515,7 @@
               <a href="/wiki/unprepared#English" title="unprepared"
                 >unprepared</a
               >
-              <a
-                href="/w/index.php?title=upper_bound&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="upper bound (page does not exist)"
+              <a href="/wiki/upper_bound#English" title="upper bound"
                 >upper bound</a
               >
               <a
@@ -19044,12 +19004,7 @@
               >
               <a href="/wiki/Baxter#English" title="Baxter">Baxter</a>
               <a href="/wiki/Benito#English" title="Benito">Benito</a>
-              <a
-                href="/w/index.php?title=Beria&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="Beria (page does not exist)"
-                >Beria</a
-              >
+              <a href="/wiki/Beria#English" title="Beria">Beria</a>
               <a href="/wiki/Boise#English" title="Boise">Boise</a>
               <a href="/wiki/Bragg#English" title="Bragg">Bragg</a>
               <a href="/wiki/Brandt#English" title="Brandt">Brandt</a>
@@ -19842,14 +19797,14 @@
             </p>
             <!-- 
 NewPP limit report
-Parsed by mw2315
-Cached time: 20231210220836
+Parsed by mw‐web.codfw.main‐5dcd688bb‐k7mmq
+Cached time: 20240607100011
 Cache expiry: 2592000
 Reduced expiry: false
 Complications: []
-DiscussionTools time usage: 0.336 seconds
-CPU time usage: 1.708 seconds
-Real time usage: 2.081 seconds
+DiscussionTools time usage: 0.367 seconds
+CPU time usage: 1.705 seconds
+Real time usage: 2.042 seconds
 Preprocessor visited node count: 2/1000000
 Post‐expand include size: 0/2097152 bytes
 Template argument size: 0/2097152 bytes
@@ -19864,7 +19819,7 @@ Transclusion expansion time report (%,ms,calls,template)
 100.00%    0.000      1 -total
 -->
 
-            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247156-0!canonical and timestamp 20231210220834 and revision id 71589041. Rendering was triggered because: page-view
+            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247156-0!canonical and timestamp 20240607100011 and revision id 71589041. Rendering was triggered because: page-view
  -->
           </div>
           <!--esi <esi:include src="/esitest-fa8a495983347898/content" /> --><noscript
@@ -19898,7 +19853,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-personal"
           class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu"
           aria-labelledby="p-personal-label"
-          role="navigation"
         >
           <h3 id="p-personal-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Personal tools</span>
@@ -19951,7 +19905,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-namespaces"
             class="mw-portlet mw-portlet-namespaces vector-menu-tabs vector-menu-tabs-legacy vector-menu"
             aria-labelledby="p-namespaces-label"
-            role="navigation"
           >
             <h3 id="p-namespaces-label" class="vector-menu-heading">
               <span class="vector-menu-heading-label">Namespaces</span>
@@ -19983,7 +19936,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-variants"
             class="mw-portlet mw-portlet-variants emptyPortlet vector-menu-dropdown vector-menu"
             aria-labelledby="p-variants-label"
-            role="navigation"
           >
             <input
               type="checkbox"
@@ -20007,7 +19959,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-views"
             class="mw-portlet mw-portlet-views vector-menu-tabs vector-menu-tabs-legacy vector-menu"
             aria-labelledby="p-views-label"
-            role="navigation"
           >
             <h3 id="p-views-label" class="vector-menu-heading">
               <span class="vector-menu-heading-label">Views</span>
@@ -20044,7 +19995,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-cactions"
             class="mw-portlet mw-portlet-cactions emptyPortlet vector-menu-dropdown vector-menu"
             aria-labelledby="p-cactions-label"
-            role="navigation"
             title="More options"
           >
             <input
@@ -20127,7 +20077,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-navigation"
           class="mw-portlet mw-portlet-navigation vector-menu-portal portal vector-menu"
           aria-labelledby="p-navigation-label"
-          role="navigation"
         >
           <h3 id="p-navigation-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Navigation</span>
@@ -20142,11 +20091,6 @@ Transclusion expansion time report (%,ms,calls,template)
                   href="/wiki/Wiktionary:Community_portal"
                   title="About the project, what you can do, where to find things"
                   ><span>Community portal</span></a
-                >
-              </li>
-              <li id="n-wiktprefs" class="mw-list-item">
-                <a href="/wiki/Wiktionary:Per-browser_preferences"
-                  ><span>Preferences</span></a
                 >
               </li>
               <li id="n-requestedarticles" class="mw-list-item">
@@ -20200,7 +20144,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-tb"
           class="mw-portlet mw-portlet-tb vector-menu-portal portal vector-menu"
           aria-labelledby="p-tb-label"
-          role="navigation"
         >
           <h3 id="p-tb-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Tools</span>
@@ -20260,6 +20203,12 @@ Transclusion expansion time report (%,ms,calls,template)
                   ><span>Get shortened URL</span></a
                 >
               </li>
+              <li id="t-urlshortener-qrcode" class="mw-list-item">
+                <a
+                  href="/w/index.php?title=Special:QrCode&amp;url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2FWiktionary%3AFrequency_lists%2FEnglish%2FWikipedia_%282016%29%2F10001-20000"
+                  ><span>Download QR code</span></a
+                >
+              </li>
             </ul>
           </div>
         </nav>
@@ -20268,7 +20217,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-coll-print_export"
           class="mw-portlet mw-portlet-coll-print_export vector-menu-portal portal vector-menu"
           aria-labelledby="p-coll-print_export-label"
-          role="navigation"
         >
           <h3 id="p-coll-print_export-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Print/export</span>
@@ -20303,7 +20251,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-lang"
           class="mw-portlet mw-portlet-lang vector-menu-portal portal vector-menu"
           aria-labelledby="p-lang-label"
-          role="navigation"
         >
           <h3 id="p-lang-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">In other languages</span>
@@ -20326,7 +20273,7 @@ Transclusion expansion time report (%,ms,calls,template)
       </div>
     </div>
 
-    <footer id="footer" class="mw-footer" role="contentinfo">
+    <footer id="footer" class="mw-footer">
       <ul id="footer-info">
         <li id="footer-info-lastmod">
           This page was last edited on 6 March 2023, at 20:18.
@@ -20336,9 +20283,13 @@ Transclusion expansion time report (%,ms,calls,template)
           <a href="//creativecommons.org/licenses/by-sa/4.0/"
             >Creative Commons Attribution-ShareAlike License</a
           >; additional terms may apply. By using this site, you agree to the
-          <a href="//wikimediafoundation.org/wiki/Terms_of_Use">Terms of Use</a>
+          <a
+            href="//foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use"
+            >Terms of Use</a
+          >
           and
-          <a href="//wikimediafoundation.org/wiki/Privacy_policy"
+          <a
+            href="//foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy"
             >Privacy Policy.</a
           >
         </li>
@@ -20420,9 +20371,12 @@ Transclusion expansion time report (%,ms,calls,template)
 
     <script>
       (RLQ = window.RLQ || []).push(function () {
+        mw.log.warn(
+          'This page is using the deprecated ResourceLoader module "codex-search-styles".\n[1.43] Use a CodexModule with codexComponents to set your specific components used: https://www.mediawiki.org/wiki/Codex#Using_a_limited_subset_of_components',
+        );
         mw.config.set({
-          wgHostname: "mw2388",
-          wgBackendResponseTime: 95,
+          wgHostname: "mw-web.codfw.main-5b77cdc55f-ncm2c",
+          wgBackendResponseTime: 79,
           wgDiscussionToolsPageThreads: [
             {
               headingLevel: 2,
@@ -20434,10 +20388,10 @@ Transclusion expansion time report (%,ms,calls,template)
             },
           ],
           wgPageParseReport: {
-            discussiontools: { "limitreport-timeusage": "0.336" },
+            discussiontools: { "limitreport-timeusage": "0.367" },
             limitreport: {
-              cputime: "1.708",
-              walltime: "2.081",
+              cputime: "1.705",
+              walltime: "2.042",
               ppvisitednodes: { value: 2, limit: 1000000 },
               postexpandincludesize: { value: 0, limit: 2097152 },
               templateargumentsize: { value: 0, limit: 2097152 },
@@ -20449,8 +20403,8 @@ Transclusion expansion time report (%,ms,calls,template)
               timingprofile: ["100.00%    0.000      1 -total"],
             },
             cachereport: {
-              origin: "mw2315",
-              timestamp: "20231210220836",
+              origin: "mw-web.codfw.main-5dcd688bb-k7mmq",
+              timestamp: "20240607100011",
               ttl: 2592000,
               transientcontent: false,
             },

@@ -7,7 +7,25 @@
       dictionary
     </title>
     <script>
-      document.documentElement.className = "client-js";
+      (function () {
+        var className = "client-js";
+        var cookie = document.cookie.match(
+          /(?:^|; )enwiktionarymwclientpreferences=([^;]+)/,
+        );
+        if (cookie) {
+          cookie[1].split("%2C").forEach(function (pref) {
+            className = className.replace(
+              new RegExp(
+                "(^| )" +
+                  pref.replace(/-clientpref-\w+$|[^\w-]+/g, "") +
+                  "-clientpref-\\w+( |$)",
+              ),
+              "$1" + pref + "$2",
+            );
+          });
+        }
+        document.documentElement.className = className;
+      })();
       RLCONF = {
         wgBreakFrames: false,
         wgSeparatorTransformTable: ["", ""],
@@ -28,7 +46,7 @@
           "November",
           "December",
         ],
-        wgRequestId: "999236aa-4fab-4bd2-987e-8fdd14d2a8ec",
+        wgRequestId: "07de0bea-5cb6-4a71-9827-b4fc063def00",
         wgCanonicalNamespace: "Project",
         wgCanonicalSpecialPageName: false,
         wgNamespaceNumber: 4,
@@ -54,6 +72,7 @@
         wgRestrictionEdit: [],
         wgRestrictionMove: [],
         wgNoticeProject: "wiktionary",
+        wgCiteReferencePreviewsActive: true,
         wgMediaViewerOnClick: true,
         wgMediaViewerEnabledByDefault: true,
         wgVisualEditor: {
@@ -85,6 +104,7 @@
         wgDiscussionToolsFallbackEditMode: "source",
         wgULSPosition: "interlanguage",
         wgULSisCompactLinksEnabled: true,
+        wgVector2022LanguageInHeader: false,
         wgULSisLanguageSelectorEmpty: false,
         wgCheckUserClientHintsHeadersJsApi: [
           "architecture",
@@ -118,6 +138,7 @@
         "oojs-ui-core.icons": "ready",
         "skins.vector.styles.legacy": "ready",
         "ext.visualEditor.desktopArticleTarget.noscript": "ready",
+        "codex-search-styles": "ready",
         "ext.uls.interlanguage": "ready",
         "wikibase.client.init": "ready",
         "ext.wikimediaBadges": "ready",
@@ -131,15 +152,14 @@
         "ext.centralNotice.geoIP",
         "ext.centralNotice.startUp",
         "ext.gadget.LegacyScripts",
-        "ext.gadget.JavascriptHeadings",
         "ext.gadget.TargetedTranslations",
         "ext.gadget.DocTabs",
         "ext.gadget.BlockInfo",
         "ext.gadget.RevdelInfo",
         "ext.gadget.CodeLinks",
+        "ext.gadget.SpecialSearch",
         "ext.gadget.TranslationAdder",
         "ext.gadget.RhymesAdder",
-        "ext.gadget.SpecialSearch",
         "ext.gadget.zhDialMap",
         "ext.gadget.catfix",
         "ext.gadget.Edittools",
@@ -177,7 +197,7 @@
     </script>
     <link
       rel="stylesheet"
-      href="/w/load.php?lang=en&amp;modules=ext.cite.styles%7Cext.discussionTools.init.styles%7Cext.inputBox.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.ui.button%2Ccheckbox%2Cinput%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
+      href="/w/load.php?lang=en&amp;modules=codex-search-styles%7Cext.cite.styles%7Cext.discussionTools.init.styles%7Cext.inputBox.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.ui.button%2Ccheckbox%2Cinput%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
     />
     <script
       async=""
@@ -192,12 +212,13 @@
       rel="stylesheet"
       href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector"
     />
-    <meta name="generator" content="MediaWiki 1.42.0-wmf.7" />
+    <meta name="generator" content="MediaWiki 1.43.0-wmf.8" />
     <meta name="referrer" content="origin" />
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="robots" content="max-image-preview:standard" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="viewport" content="width=1000" />
+    <meta property="og:site_name" content="Wiktionary" />
     <meta
       property="og:title"
       content="Wiktionary:Frequency lists/English/Wikipedia (2016) - Wiktionary, the free dictionary"
@@ -219,7 +240,7 @@
     <link
       rel="search"
       type="application/opensearchdescription+xml"
-      href="/w/opensearch_desc.php"
+      href="/w/rest.php/v1/search"
       title="Wiktionary (en)"
     />
     <link
@@ -251,7 +272,7 @@
     <div id="mw-head-base" class="noprint"></div>
     <div id="content" class="mw-body" role="main">
       <a id="top"></a>
-      <div id="siteNotice"><!-- CentralNotice --></div>
+      <div id="siteNotice" class="notheme"><!-- CentralNotice --></div>
       <div class="mw-indicators"></div>
       <h1 id="firstHeading" class="firstHeading mw-first-heading">
         <span class="mw-page-title-namespace">Wiktionary</span
@@ -347,8 +368,8 @@
                   <input
                     type="submit"
                     name="fulltext"
-                    class="mw-ui-button"
                     value="Search"
+                    class="mw-ui-button"
                   /><input type="hidden" value="Search" name="fulltext" />
                 </form>
               </div>
@@ -451,23 +472,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="Subpages"
-                  data-mw-thread-id="h-Subpages"
-                  ><span data-mw-comment-start="" id="h-Subpages"></span
-                  >Subpages<span data-mw-comment-end="h-Subpages"></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Template:Wortschatz_Leipzig_frequency_list_header&amp;action=edit&amp;section=T-1"
-                    title="Edit section: Subpages"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="Subpages" data-mw-thread-id="h-Subpages">
+                <span data-mw-comment-start="" id="h-Subpages"></span
+                >Subpages<span data-mw-comment-end="h-Subpages"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Subpages","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Template:Wortschatz_Leipzig_frequency_list_header&amp;action=edit&amp;section=T-1"
+                  title="Edit section: Subpages"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Subpages","replies":[]}}-->
             </div>
             <div class="derivedterms ul-column-count" data-column-count="4">
               <ul>
@@ -581,27 +597,20 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="References"
-                  data-mw-thread-id="h-References"
-                  ><span data-mw-comment-start="" id="h-References"></span
-                  >References<span
-                    data-mw-comment-end="h-References"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Template:Wortschatz_Leipzig_frequency_list_header&amp;action=edit&amp;section=T-2"
-                    title="Edit section: References"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="References" data-mw-thread-id="h-References">
+                <span data-mw-comment-start="" id="h-References"></span
+                >References<span data-mw-comment-end="h-References"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-References","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Template:Wortschatz_Leipzig_frequency_list_header&amp;action=edit&amp;section=T-2"
+                  title="Edit section: References"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-References","replies":[]}}-->
             </div>
-            <style data-mw-deduplicate="TemplateStyles:r67971073">
+            <style data-mw-deduplicate="TemplateStyles:r79053813">
               .mw-parser-output .reflist.list-style-lower-alpha ol {
                 list-style: lower-alpha;
               }
@@ -699,23 +708,19 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="1-1000"
-                  data-mw-thread-id="h-1-1000"
-                  ><span data-mw-comment-start="" id="h-1-1000"></span
-                  >1-1000<span data-mw-comment-end="h-1-1000"></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=1"
-                    title="Edit section: 1-1000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="1-1000" data-mw-thread-id="h-1-1000">
+                <span data-mw-comment-start="" id="h-1-1000"></span>1-1000<span
+                  data-mw-comment-end="h-1-1000"
+                ></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-1-1000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=1"
+                  title="Edit section: 1-1000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-1-1000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/the#English" title="the">the</a>
@@ -1933,25 +1938,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="1001-2000"
-                  data-mw-thread-id="h-1001-2000"
-                  ><span data-mw-comment-start="" id="h-1001-2000"></span
-                  >1001-2000<span
-                    data-mw-comment-end="h-1001-2000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=2"
-                    title="Edit section: 1001-2000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="1001-2000" data-mw-thread-id="h-1001-2000">
+                <span data-mw-comment-start="" id="h-1001-2000"></span
+                >1001-2000<span data-mw-comment-end="h-1001-2000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-1001-2000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=2"
+                  title="Edit section: 1001-2000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-1001-2000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/difference#English" title="difference"
@@ -3431,25 +3429,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="2001-3000"
-                  data-mw-thread-id="h-2001-3000"
-                  ><span data-mw-comment-start="" id="h-2001-3000"></span
-                  >2001-3000<span
-                    data-mw-comment-end="h-2001-3000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=3"
-                    title="Edit section: 2001-3000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="2001-3000" data-mw-thread-id="h-2001-3000">
+                <span data-mw-comment-start="" id="h-2001-3000"></span
+                >2001-3000<span data-mw-comment-end="h-2001-3000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-2001-3000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=3"
+                  title="Edit section: 2001-3000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-2001-3000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/moves#English" title="moves">moves</a>
@@ -4997,25 +4988,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="3001-4000"
-                  data-mw-thread-id="h-3001-4000"
-                  ><span data-mw-comment-start="" id="h-3001-4000"></span
-                  >3001-4000<span
-                    data-mw-comment-end="h-3001-4000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=4"
-                    title="Edit section: 3001-4000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="3001-4000" data-mw-thread-id="h-3001-4000">
+                <span data-mw-comment-start="" id="h-3001-4000"></span
+                >3001-4000<span data-mw-comment-end="h-3001-4000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-3001-4000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=4"
+                  title="Edit section: 3001-4000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-3001-4000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/realized#English" title="realized">realized</a>
@@ -6559,25 +6543,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="4001-5000"
-                  data-mw-thread-id="h-4001-5000"
-                  ><span data-mw-comment-start="" id="h-4001-5000"></span
-                  >4001-5000<span
-                    data-mw-comment-end="h-4001-5000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=5"
-                    title="Edit section: 4001-5000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="4001-5000" data-mw-thread-id="h-4001-5000">
+                <span data-mw-comment-start="" id="h-4001-5000"></span
+                >4001-5000<span data-mw-comment-end="h-4001-5000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-4001-5000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=5"
+                  title="Edit section: 4001-5000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-4001-5000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/tended#English" title="tended">tended</a>
@@ -7912,10 +7889,7 @@
               >
               <a href="/wiki/passive#English" title="passive">passive</a>
               <a href="/wiki/seal#English" title="seal">seal</a>
-              <a
-                href="/w/index.php?title=search_for&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="search for (page does not exist)"
+              <a href="/wiki/search_for#English" title="search for"
                 >search for</a
               >
               <a href="/wiki/suited#English" title="suited">suited</a>
@@ -8102,12 +8076,7 @@
               <a href="/wiki/coordinates#English" title="coordinates"
                 >coordinates</a
               >
-              <a
-                href="/w/index.php?title=full_of&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="full of (page does not exist)"
-                >full of</a
-              >
+              <a href="/wiki/full_of#English" title="full of">full of</a>
               <a href="/wiki/graduated#English" title="graduated">graduated</a>
               <a href="/wiki/hill#English" title="hill">hill</a>
               <a href="/wiki/yields#English" title="yields">yields</a>
@@ -8164,12 +8133,7 @@
               >
               <a href="/wiki/colored#English" title="colored">colored</a>
               <a href="/wiki/digits#English" title="digits">digits</a>
-              <a
-                href="/w/index.php?title=in_length&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="in length (page does not exist)"
-                >in length</a
-              >
+              <a href="/wiki/in_length#English" title="in length">in length</a>
               <a href="/wiki/pregnancy#English" title="pregnancy">pregnancy</a>
               <a href="/wiki/qualified#English" title="qualified">qualified</a>
               <a href="/wiki/retail#English" title="retail">retail</a>
@@ -8224,25 +8188,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="5001-6000"
-                  data-mw-thread-id="h-5001-6000"
-                  ><span data-mw-comment-start="" id="h-5001-6000"></span
-                  >5001-6000<span
-                    data-mw-comment-end="h-5001-6000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=6"
-                    title="Edit section: 5001-6000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="5001-6000" data-mw-thread-id="h-5001-6000">
+                <span data-mw-comment-start="" id="h-5001-6000"></span
+                >5001-6000<span data-mw-comment-end="h-5001-6000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-5001-6000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=6"
+                  title="Edit section: 5001-6000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-5001-6000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/expect#English" title="expect">expect</a>
@@ -8544,10 +8501,7 @@
               <a href="/wiki/rifle#English" title="rifle">rifle</a>
               <a href="/wiki/set_out#English" title="set out">set out</a>
               <a href="/wiki/versus#English" title="versus">versus</a>
-              <a
-                href="/wiki/a_great_deal#English"
-                class="mw-redirect"
-                title="a great deal"
+              <a href="/wiki/a_great_deal#English" title="a great deal"
                 >a great deal</a
               >
               <a href="/wiki/animation#English" title="animation">animation</a>
@@ -9875,25 +9829,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="6001-7000"
-                  data-mw-thread-id="h-6001-7000"
-                  ><span data-mw-comment-start="" id="h-6001-7000"></span
-                  >6001-7000<span
-                    data-mw-comment-end="h-6001-7000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=7"
-                    title="Edit section: 6001-7000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="6001-7000" data-mw-thread-id="h-6001-7000">
+                <span data-mw-comment-start="" id="h-6001-7000"></span
+                >6001-7000<span data-mw-comment-end="h-6001-7000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-6001-7000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=7"
+                  title="Edit section: 6001-7000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-6001-7000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/sensors#English" title="sensors">sensors</a>
@@ -9909,10 +9856,7 @@
               <a href="/wiki/dinner#English" title="dinner">dinner</a>
               <a href="/wiki/exhibited#English" title="exhibited">exhibited</a>
               <a href="/wiki/lying#English" title="lying">lying</a>
-              <a
-                href="/w/index.php?title=many_times&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="many times (page does not exist)"
+              <a href="/wiki/many_times#English" title="many times"
                 >many times</a
               >
               <a href="/wiki/planted#English" title="planted">planted</a>
@@ -11555,25 +11499,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="7001-8000"
-                  data-mw-thread-id="h-7001-8000"
-                  ><span data-mw-comment-start="" id="h-7001-8000"></span
-                  >7001-8000<span
-                    data-mw-comment-end="h-7001-8000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=8"
-                    title="Edit section: 7001-8000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="7001-8000" data-mw-thread-id="h-7001-8000">
+                <span data-mw-comment-start="" id="h-7001-8000"></span
+                >7001-8000<span data-mw-comment-end="h-7001-8000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-7001-8000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=8"
+                  title="Edit section: 7001-8000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-7001-8000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/fulfill#English" title="fulfill">fulfill</a>
@@ -12575,7 +12512,10 @@
               <a href="/wiki/advocates#English" title="advocates">advocates</a>
               <a href="/wiki/arguably#English" title="arguably">arguably</a>
               <a href="/wiki/axes#English" title="axes">axes</a>
-              <a href="/wiki/believe_in#English" title="believe in"
+              <a
+                href="/wiki/believe_in#English"
+                class="mw-redirect"
+                title="believe in"
                 >believe in</a
               >
               <a href="/wiki/canonical#English" title="canonical">canonical</a>
@@ -13315,25 +13255,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="8001-9000"
-                  data-mw-thread-id="h-8001-9000"
-                  ><span data-mw-comment-start="" id="h-8001-9000"></span
-                  >8001-9000<span
-                    data-mw-comment-end="h-8001-9000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=9"
-                    title="Edit section: 8001-9000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="8001-9000" data-mw-thread-id="h-8001-9000">
+                <span data-mw-comment-start="" id="h-8001-9000"></span
+                >8001-9000<span data-mw-comment-end="h-8001-9000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-8001-9000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=9"
+                  title="Edit section: 8001-9000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-8001-9000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/hurt#English" title="hurt">hurt</a>
@@ -13944,12 +13877,7 @@
               <a href="/wiki/attachment#English" title="attachment"
                 >attachment</a
               >
-              <a
-                href="/w/index.php?title=be_on&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="be on (page does not exist)"
-                >be on</a
-              >
+              <a href="/wiki/be_on#English" title="be on">be on</a>
               <a href="/wiki/bison#English" title="bison">bison</a>
               <a href="/wiki/blame#English" title="blame">blame</a>
               <a href="/wiki/carriage#English" title="carriage">carriage</a>
@@ -15131,12 +15059,7 @@
                 >make use of</a
               >
               <a href="/wiki/on_earth#English" title="on earth">on earth</a>
-              <a
-                href="/w/index.php?title=passed_by&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="passed by (page does not exist)"
-                >passed by</a
-              >
+              <a href="/wiki/passed_by#English" title="passed by">passed by</a>
               <a href="/wiki/programmed#English" title="programmed"
                 >programmed</a
               >
@@ -15169,25 +15092,18 @@
             <div
               class="mw-heading mw-heading2 ext-discussiontools-init-section"
             >
-              <h2>
-                <span
-                  class="mw-headline"
-                  id="9001-10000"
-                  data-mw-thread-id="h-9001-10000"
-                  ><span data-mw-comment-start="" id="h-9001-10000"></span
-                  >9001-10000<span
-                    data-mw-comment-end="h-9001-10000"
-                  ></span></span
-                ><span class="mw-editsection"
-                  ><span class="mw-editsection-bracket">[</span
-                  ><a
-                    href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=10"
-                    title="Edit section: 9001-10000"
-                    ><span>edit</span></a
-                  ><span class="mw-editsection-bracket">]</span></span
-                >
+              <h2 id="9001-10000" data-mw-thread-id="h-9001-10000">
+                <span data-mw-comment-start="" id="h-9001-10000"></span
+                >9001-10000<span data-mw-comment-end="h-9001-10000"></span>
               </h2>
-              <!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-9001-10000","replies":[]}}-->
+              <span class="mw-editsection"
+                ><span class="mw-editsection-bracket">[</span
+                ><a
+                  href="/w/index.php?title=Wiktionary:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;section=10"
+                  title="Edit section: 9001-10000"
+                  ><span>edit</span></a
+                ><span class="mw-editsection-bracket">]</span></span
+              ><!--__DTELLIPSISBUTTON__{"threadItem":{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-9001-10000","replies":[]}}-->
             </div>
             <p>
               <a href="/wiki/Herodotus#English" title="Herodotus">Herodotus</a>
@@ -15819,10 +15735,7 @@
               <a href="/wiki/BIOS#English" title="BIOS">BIOS</a>
               <a href="/wiki/Dennis#English" title="Dennis">Dennis</a>
               <a href="/wiki/Dorothy#English" title="Dorothy">Dorothy</a>
-              <a
-                href="/w/index.php?title=English-speaking&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="English-speaking (page does not exist)"
+              <a href="/wiki/English-speaking#English" title="English-speaking"
                 >English-speaking</a
               >
               <a href="/wiki/HIV#English" title="HIV">HIV</a>
@@ -16037,12 +15950,7 @@
               <a href="/wiki/queue#English" title="queue">queue</a>
               <a href="/wiki/rebuild#English" title="rebuild">rebuild</a>
               <a href="/wiki/rotary#English" title="rotary">rotary</a>
-              <a
-                href="/w/index.php?title=see_that&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="see that (page does not exist)"
-                >see that</a
-              >
+              <a href="/wiki/see_that#English" title="see that">see that</a>
               <a href="/wiki/skating#English" title="skating">skating</a>
               <a href="/wiki/stretches#English" title="stretches">stretches</a>
               <a
@@ -16502,10 +16410,7 @@
                 title="not found (page does not exist)"
                 >not found</a
               >
-              <a
-                href="/wiki/on_the_part_of#English"
-                class="mw-redirect"
-                title="on the part of"
+              <a href="/wiki/on_the_part_of#English" title="on the part of"
                 >on the part of</a
               >
               <a href="/wiki/paragraph#English" title="paragraph">paragraph</a>
@@ -16997,36 +16902,36 @@
             </p>
             <!-- 
 NewPP limit report
-Parsed by mw‐api‐int.codfw.main‐5945678658‐wt89s
-Cached time: 20231122211000
-Cache expiry: 1814400
+Parsed by mw‐api‐int.eqiad.main‐86c6595cb‐wzn26
+Cached time: 20240606185655
+Cache expiry: 2592000
 Reduced expiry: false
 Complications: [show‐toc]
-DiscussionTools time usage: 0.386 seconds
-CPU time usage: 2.016 seconds
-Real time usage: 2.544 seconds
+DiscussionTools time usage: 0.697 seconds
+CPU time usage: 3.298 seconds
+Real time usage: 3.633 seconds
 Preprocessor visited node count: 9081/1000000
 Post‐expand include size: 2763/2097152 bytes
 Template argument size: 308/2097152 bytes
 Highest expansion depth: 6/100
 Expensive parser function count: 0/500
 Unstrip recursion depth: 0/20
-Unstrip post‐expand size: 2674/5000000 bytes
-Lua time usage: 0.003/10.000 seconds
-Lua memory usage: 649116/104857600 bytes
+Unstrip post‐expand size: 2672/5000000 bytes
+Lua time usage: 0.018/10.000 seconds
+Lua memory usage: 893749/104857600 bytes
 Number of Wikibase entities loaded: 0/400
 -->
             <!--
 Transclusion expansion time report (%,ms,calls,template)
-100.00%   47.397      1 Template:Wortschatz_Leipzig_frequency_list_header
-100.00%   47.397      1 -total
- 42.36%   20.077      1 Template:reflist
-  7.80%    3.699      1 Template:search_box
-  3.49%    1.656      1 Template:top4
-  3.48%    1.648      1 Template:bottom
+100.00%   88.752      1 Template:Wortschatz_Leipzig_frequency_list_header
+100.00%   88.752      1 -total
+ 34.98%   31.045      1 Template:reflist
+  4.96%    4.406      1 Template:search_box
+  1.95%    1.727      1 Template:top4
+  1.90%    1.682      1 Template:bottom
 -->
 
-            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247038-0!canonical and timestamp 20231122210958 and revision id 75202756. Rendering was triggered because: api-parse
+            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247038-0!canonical and timestamp 20240606185655 and revision id 75202756. Rendering was triggered because: api-parse
  -->
           </div>
           <!--esi <esi:include src="/esitest-fa8a495983347898/content" /> --><noscript
@@ -17060,7 +16965,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-personal"
           class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu"
           aria-labelledby="p-personal-label"
-          role="navigation"
         >
           <h3 id="p-personal-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Personal tools</span>
@@ -17113,7 +17017,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-namespaces"
             class="mw-portlet mw-portlet-namespaces vector-menu-tabs vector-menu-tabs-legacy vector-menu"
             aria-labelledby="p-namespaces-label"
-            role="navigation"
           >
             <h3 id="p-namespaces-label" class="vector-menu-heading">
               <span class="vector-menu-heading-label">Namespaces</span>
@@ -17145,7 +17048,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-variants"
             class="mw-portlet mw-portlet-variants emptyPortlet vector-menu-dropdown vector-menu"
             aria-labelledby="p-variants-label"
-            role="navigation"
           >
             <input
               type="checkbox"
@@ -17169,7 +17071,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-views"
             class="mw-portlet mw-portlet-views vector-menu-tabs vector-menu-tabs-legacy vector-menu"
             aria-labelledby="p-views-label"
-            role="navigation"
           >
             <h3 id="p-views-label" class="vector-menu-heading">
               <span class="vector-menu-heading-label">Views</span>
@@ -17206,7 +17107,6 @@ Transclusion expansion time report (%,ms,calls,template)
             id="p-cactions"
             class="mw-portlet mw-portlet-cactions emptyPortlet vector-menu-dropdown vector-menu"
             aria-labelledby="p-cactions-label"
-            role="navigation"
             title="More options"
           >
             <input
@@ -17289,7 +17189,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-navigation"
           class="mw-portlet mw-portlet-navigation vector-menu-portal portal vector-menu"
           aria-labelledby="p-navigation-label"
-          role="navigation"
         >
           <h3 id="p-navigation-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Navigation</span>
@@ -17304,11 +17203,6 @@ Transclusion expansion time report (%,ms,calls,template)
                   href="/wiki/Wiktionary:Community_portal"
                   title="About the project, what you can do, where to find things"
                   ><span>Community portal</span></a
-                >
-              </li>
-              <li id="n-wiktprefs" class="mw-list-item">
-                <a href="/wiki/Wiktionary:Per-browser_preferences"
-                  ><span>Preferences</span></a
                 >
               </li>
               <li id="n-requestedarticles" class="mw-list-item">
@@ -17362,7 +17256,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-tb"
           class="mw-portlet mw-portlet-tb vector-menu-portal portal vector-menu"
           aria-labelledby="p-tb-label"
-          role="navigation"
         >
           <h3 id="p-tb-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Tools</span>
@@ -17422,6 +17315,12 @@ Transclusion expansion time report (%,ms,calls,template)
                   ><span>Get shortened URL</span></a
                 >
               </li>
+              <li id="t-urlshortener-qrcode" class="mw-list-item">
+                <a
+                  href="/w/index.php?title=Special:QrCode&amp;url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2FWiktionary%3AFrequency_lists%2FEnglish%2FWikipedia_%282016%29"
+                  ><span>Download QR code</span></a
+                >
+              </li>
             </ul>
           </div>
         </nav>
@@ -17430,7 +17329,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-coll-print_export"
           class="mw-portlet mw-portlet-coll-print_export vector-menu-portal portal vector-menu"
           aria-labelledby="p-coll-print_export-label"
-          role="navigation"
         >
           <h3 id="p-coll-print_export-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">Print/export</span>
@@ -17465,7 +17363,6 @@ Transclusion expansion time report (%,ms,calls,template)
           id="p-lang"
           class="mw-portlet mw-portlet-lang vector-menu-portal portal vector-menu"
           aria-labelledby="p-lang-label"
-          role="navigation"
         >
           <h3 id="p-lang-label" class="vector-menu-heading">
             <span class="vector-menu-heading-label">In other languages</span>
@@ -17488,7 +17385,7 @@ Transclusion expansion time report (%,ms,calls,template)
       </div>
     </div>
 
-    <footer id="footer" class="mw-footer" role="contentinfo">
+    <footer id="footer" class="mw-footer">
       <ul id="footer-info">
         <li id="footer-info-lastmod">
           This page was last edited on 12 July 2023, at 17:12.
@@ -17498,9 +17395,13 @@ Transclusion expansion time report (%,ms,calls,template)
           <a href="//creativecommons.org/licenses/by-sa/4.0/"
             >Creative Commons Attribution-ShareAlike License</a
           >; additional terms may apply. By using this site, you agree to the
-          <a href="//wikimediafoundation.org/wiki/Terms_of_Use">Terms of Use</a>
+          <a
+            href="//foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use"
+            >Terms of Use</a
+          >
           and
-          <a href="//wikimediafoundation.org/wiki/Privacy_policy"
+          <a
+            href="//foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy"
             >Privacy Policy.</a
           >
         </li>
@@ -17583,17 +17484,20 @@ Transclusion expansion time report (%,ms,calls,template)
     <script>
       (RLQ = window.RLQ || []).push(function () {
         mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.input".\n[1.41] Please use Codex. See migration guidelines: https://w.wiki/7TAh',
+          'This page is using the deprecated ResourceLoader module "mediawiki.ui.input".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
         );
         mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.checkbox".\n[1.41] Please use Codex. See migration guidelines: https://w.wiki/7TAh',
+          'This page is using the deprecated ResourceLoader module "mediawiki.ui.checkbox".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
         );
         mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.button".\n[1.41] Please use Codex. See migration guidelines: https://w.wiki/7TAh',
+          'This page is using the deprecated ResourceLoader module "mediawiki.ui.button".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
+        );
+        mw.log.warn(
+          'This page is using the deprecated ResourceLoader module "codex-search-styles".\n[1.43] Use a CodexModule with codexComponents to set your specific components used: https://www.mediawiki.org/wiki/Codex#Using_a_limited_subset_of_components',
         );
         mw.config.set({
-          wgHostname: "mw2412",
-          wgBackendResponseTime: 116,
+          wgHostname: "mw-web.codfw.main-5b77cdc55f-ncm2c",
+          wgBackendResponseTime: 97,
           wgDiscussionToolsPageThreads: [
             {
               headingLevel: 2,
@@ -17693,35 +17597,35 @@ Transclusion expansion time report (%,ms,calls,template)
             },
           ],
           wgPageParseReport: {
-            discussiontools: { "limitreport-timeusage": "0.386" },
+            discussiontools: { "limitreport-timeusage": "0.697" },
             limitreport: {
-              cputime: "2.016",
-              walltime: "2.544",
+              cputime: "3.298",
+              walltime: "3.633",
               ppvisitednodes: { value: 9081, limit: 1000000 },
               postexpandincludesize: { value: 2763, limit: 2097152 },
               templateargumentsize: { value: 308, limit: 2097152 },
               expansiondepth: { value: 6, limit: 100 },
               expensivefunctioncount: { value: 0, limit: 500 },
               "unstrip-depth": { value: 0, limit: 20 },
-              "unstrip-size": { value: 2674, limit: 5000000 },
+              "unstrip-size": { value: 2672, limit: 5000000 },
               entityaccesscount: { value: 0, limit: 400 },
               timingprofile: [
-                "100.00%   47.397      1 Template:Wortschatz_Leipzig_frequency_list_header",
-                "100.00%   47.397      1 -total",
-                " 42.36%   20.077      1 Template:reflist",
-                "  7.80%    3.699      1 Template:search_box",
-                "  3.49%    1.656      1 Template:top4",
-                "  3.48%    1.648      1 Template:bottom",
+                "100.00%   88.752      1 Template:Wortschatz_Leipzig_frequency_list_header",
+                "100.00%   88.752      1 -total",
+                " 34.98%   31.045      1 Template:reflist",
+                "  4.96%    4.406      1 Template:search_box",
+                "  1.95%    1.727      1 Template:top4",
+                "  1.90%    1.682      1 Template:bottom",
               ],
             },
             scribunto: {
-              "limitreport-timeusage": { value: "0.003", limit: "10.000" },
-              "limitreport-memusage": { value: 649116, limit: 104857600 },
+              "limitreport-timeusage": { value: "0.018", limit: "10.000" },
+              "limitreport-memusage": { value: 893749, limit: 104857600 },
             },
             cachereport: {
-              origin: "mw-api-int.codfw.main-5945678658-wt89s",
-              timestamp: "20231122211000",
-              ttl: 1814400,
+              origin: "mw-api-int.eqiad.main-86c6595cb-wzn26",
+              timestamp: "20240606185655",
+              ttl: 2592000,
               transientcontent: false,
             },
           },

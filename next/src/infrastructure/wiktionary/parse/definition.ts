@@ -1,5 +1,4 @@
-import * as loscore from "@raviqqe/loscore";
-import { compact, range } from "@raviqqe/loscore";
+import { compact } from "@raviqqe/loscore";
 import {
   map,
   many,
@@ -98,15 +97,13 @@ const language = (): Parser<ChildNode, Language> =>
 
 const languageHead = () =>
   inner(
-    element((node) => hasTag(node, "h2")),
+    element((node) => hasClass(node, "mw-heading2")),
     skipTo(languageId()),
   );
 
 const languageId = () =>
   map(
-    element(
-      (element) => hasTag(element, "span") && domutils.hasAttrib(element, "id"),
-    ),
+    element((element) => domutils.hasAttrib(element, "id")),
     (element) => domutils.getAttributeValue(element, "id") ?? "",
   );
 
@@ -130,10 +127,9 @@ const unwrappedEtymology = (): Parser<ChildNode, Etymology> =>
   );
 
 const etymologyHead = (): Parser<ChildNode, unknown> =>
-  token(
-    (node: ChildNode) =>
-      hasTag(node, "h3") &&
-      !!cssSelect.selectOne('span[id^="Etymology"]', node),
+  inner(
+    element((node) => hasClass(node, "mw-heading3")),
+    skipTo(element((node) => !!node.attribs.id?.startsWith("Etymology"))),
   );
 
 export const word = (): Parser<
@@ -146,10 +142,8 @@ export const word = (): Parser<
         token(
           (node: ChildNode) =>
             node.type === ElementType.Text ||
-            !hasAnyTag(node, [
-              ...loscore.map(range(1, 7), (level) => `h${level}`),
-              "p",
-            ]),
+            (node.type === ElementType.Tag &&
+              !(hasTag(node, "p") || hasClass(node, "mw-heading"))),
         ),
       ),
       inner(
@@ -250,7 +244,7 @@ export const wordAttributeAttributes = (): Parser<ChildNode, Attribute[]> =>
     ),
   );
 
-const pronunciation = (): Parser<ChildNode, string | null> =>
+export const pronunciation = (): Parser<ChildNode, string | null> =>
   map(
     prefix(
       many(not(choice(pronunciationHead(), etymologyHead()))),
@@ -281,10 +275,17 @@ const findIpaPronunciation = (node: ChildNode): string | null =>
     .find((text) => text.startsWith("/") && text.endsWith("/")) ?? null;
 
 const pronunciationHead = () =>
-  token(
-    (node: ChildNode) =>
-      hasAnyTag(node, ["h3", "h4"]) &&
-      !!cssSelect.selectOne('span[id^="Pronunciation"]', node),
+  inner(
+    element(
+      (node) => hasClass(node, "mw-heading3") || hasClass(node, "mw-heading4"),
+    ),
+    skipTo(
+      element(
+        (node) =>
+          (hasTag(node, "h3") || hasTag(node, "h4")) &&
+          node.attribs.id === "Pronunciation",
+      ),
+    ),
   );
 
 export const partOfSpeech = (): Parser<
@@ -309,12 +310,12 @@ export const partOfSpeech = (): Parser<
 const partOfSpeechHead = (): Parser<ChildNode, string> =>
   map(
     inner(
-      element((element) => hasAnyTag(element, ["h3", "h4"])),
+      element(
+        (node) =>
+          hasClass(node, "mw-heading3") || hasClass(node, "mw-heading4"),
+      ),
       skipTo(
-        element(
-          (element) =>
-            hasTag(element, "span") && hasClass(element, "mw-headline"),
-        ),
+        element((element) => hasTag(element, "h3") || hasTag(element, "h4")),
       ),
     ),
     (element) => domutils.textContent(element).toLowerCase(),
