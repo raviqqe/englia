@@ -283,7 +283,7 @@ const pronunciationHead = () =>
       element(
         (node) =>
           (hasTag(node, "h3") || hasTag(node, "h4")) &&
-          node.attribs.id === "Pronunciation",
+          node.attribs.id?.startsWith("Pronunciation"),
       ),
     ),
   );
