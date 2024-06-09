@@ -32,7 +32,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
-      - run: npm run build:tsc
+      - run: npm run build
         working-directory: wiktionary
       - run: npm run fixture:update
         working-directory: wiktionary
