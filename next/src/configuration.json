@@ -20,8 +20,8 @@
     "batchSize": 50,
     "saveDelay": 5000
   },
-  "wordDefinitions": {
-    "version": 17
+  "wordDefinition": {
+    "version": 1
   },
   "thesaurus": {
     "limit": 30,
@@ -134,7 +134,7 @@
   },
   "wiktionary": {
     "definition": {
-      "version": 3
+      "version": 4
     },
     "attributes": {
       "uncommon": [
