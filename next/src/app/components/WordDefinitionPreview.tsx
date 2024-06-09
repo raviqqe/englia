@@ -15,6 +15,7 @@ const classes = classNames.bind(styles);
 
 export interface Props {
   className?: string;
+  foldable?: boolean;
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;

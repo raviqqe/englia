@@ -11,13 +11,13 @@ interface Props
   extends Pick<
     PreviewProps,
     | "className"
+    | "foldable"
     | "word"
     | "title"
     | "synonymLinkDisabled"
     | "antonymLinkDisabled"
   > {
   descriptionFull?: boolean;
-  foldable?: boolean;
 }
 
 export const WordDefinitionPreview = async ({
