@@ -9,7 +9,7 @@ import { QuotationListContent } from "./QuotationListContent.jsx";
 import { QuotationSwitch } from "./QuotationSwitch.jsx";
 import { ExampleProvider } from "./hooks/example.jsx";
 import { QuotationProvider } from "./hooks/quotation.jsx";
-import * as domain from "@/domain.js";
+import * as domain from "@dictionary/domain";
 
 const SwitchSpace = () => <>&nbsp;&nbsp;</>;
 

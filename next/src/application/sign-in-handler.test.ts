@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { SignInHandler } from "./sign-in-handler.js";
-import { AuthenticationProvider } from "@/domain.js";
+import { AuthenticationProvider } from "@dictionary/domain";
 import {
   authenticationController,
   cachedRepository,

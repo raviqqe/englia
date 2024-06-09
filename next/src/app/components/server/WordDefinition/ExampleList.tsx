@@ -12,7 +12,7 @@ import {
   type Attribute,
   getAttributedDescription,
   parseList,
-} from "@/domain.js";
+} from "@dictionary/domain";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {

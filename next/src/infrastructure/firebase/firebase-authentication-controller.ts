@@ -17,7 +17,7 @@ import {
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS, isSafari } from "react-device-detect";
 import { type AuthenticationController } from "../authentication-controller.js";
-import { AuthenticationProvider } from "@/domain.js";
+import { AuthenticationProvider } from "@dictionary/domain";
 
 const statusCheckDelay = 10;
 

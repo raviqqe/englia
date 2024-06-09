@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { Etymology } from "./WordDefinition/Etymology.jsx";
 import { SaveSearchHistory } from "./WordDefinition/SaveSearchHistory.jsx";
 import styles from "./WordDefinition.module.css";
-import type * as domain from "@/domain.js";
+import type * as domain from "@dictionary/domain";
 
 interface Props {
   className?: string;

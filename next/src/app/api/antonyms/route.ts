@@ -4,7 +4,7 @@ import {
   type ThesaurusWord,
   normalizeText,
   validateThesaurusWord,
-} from "@/domain.js";
+} from "@dictionary/domain";
 import { antonymLister } from "@/main/edge/antonym-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 

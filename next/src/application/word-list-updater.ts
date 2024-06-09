@@ -1,4 +1,4 @@
-import { sanitizeName, type WordListUpdate } from "@/domain.js";
+import { sanitizeName, type WordListUpdate } from "@dictionary/domain";
 import {
   type AuthenticationController,
   type WordListRepository,

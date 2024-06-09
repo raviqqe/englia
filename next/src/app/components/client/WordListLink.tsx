@@ -7,7 +7,7 @@ import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.jsx";
 import styles from "./WordListLink.module.css";
 import { useAutomaticFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
-import { type WordList } from "@/domain.js";
+import { type WordList } from "@dictionary/domain";
 import { wordListWordLister } from "@/main/client/word-list-word-lister.js";
 
 const Link = defaultImport(defaultLink);

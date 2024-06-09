@@ -8,7 +8,7 @@ import { Button } from "@/app/components/Button.jsx";
 import { Field } from "@/app/components/Field.jsx";
 import { Form } from "@/app/components/Form.jsx";
 import { Label } from "@/app/components/Label.jsx";
-import { normalizeText } from "@/domain.js";
+import { normalizeText } from "@dictionary/domain";
 
 interface Props {
   className?: string;

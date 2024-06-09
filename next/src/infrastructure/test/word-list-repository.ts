@@ -4,7 +4,7 @@ import {
   type WordList,
   type WordListInput,
   type WordListUpdate,
-} from "@/domain.js";
+} from "@dictionary/domain";
 
 export const wordListRepository: Mocked<WordListRepository> = {
   containsWord: vi.fn(

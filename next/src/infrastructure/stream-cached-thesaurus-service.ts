@@ -1,6 +1,6 @@
 import { type ThesaurusService } from "./thesaurus-service.js";
 import { type ThesaurusWordStreamCache } from "./thesaurus-word-stream-cache.js";
-import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
+import { areThesaurusWordsValid, type ThesaurusWord } from "@dictionary/domain";
 
 export class StreamCachedThesaurusService implements ThesaurusService {
   constructor(

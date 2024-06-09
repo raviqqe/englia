@@ -26,7 +26,7 @@ import {
   type WordList,
   type WordListInput,
   type WordListUpdate,
-} from "@/domain.js";
+} from "@dictionary/domain";
 
 interface WordListDocument {
   name: string;

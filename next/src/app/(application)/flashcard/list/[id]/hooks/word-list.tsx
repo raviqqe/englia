@@ -12,7 +12,7 @@ import {
 } from "react";
 import { useSessionStorage } from "react-use";
 import { useAsyncMemo } from "@/app/hooks/async-memo.js";
-import { type WordList } from "@/domain.js";
+import { type WordList } from "@dictionary/domain";
 import { wordListFinder } from "@/main/client/word-list-finder.js";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
 

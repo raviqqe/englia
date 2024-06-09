@@ -9,7 +9,7 @@ import {
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
-import { type WordDefinition } from "@/domain.js";
+import { type WordDefinition } from "@dictionary/domain";
 
 const maxDescriptionLength = 150;
 

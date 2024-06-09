@@ -1,4 +1,4 @@
-import { type WordList } from "@/domain.js";
+import { type WordList } from "@dictionary/domain";
 import {
   type AuthenticationController,
   type WordListRepository,

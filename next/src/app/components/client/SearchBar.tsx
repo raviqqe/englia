@@ -8,7 +8,7 @@ import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { decodeParameters, sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
-import { normalizeText } from "@/domain.js";
+import { normalizeText } from "@dictionary/domain";
 
 interface Props {
   className?: string;

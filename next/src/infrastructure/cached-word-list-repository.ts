@@ -6,7 +6,7 @@ import {
   type WordList,
   type WordListUpdate,
   type WordListInput,
-} from "@/domain.js";
+} from "@dictionary/domain";
 
 export class CachedWordListRepository
   implements WordListRepository, CachedRepository

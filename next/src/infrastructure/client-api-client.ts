@@ -13,7 +13,7 @@ import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import { type ExampleOptions } from "@/application/example-lister.js";
-import { type ThesaurusWord, type SimpleWordDefinition } from "@/domain.js";
+import { type ThesaurusWord, type SimpleWordDefinition } from "@dictionary/domain";
 
 export class ClientApiClient {
   private readonly client: Client = new Client(async () => ({

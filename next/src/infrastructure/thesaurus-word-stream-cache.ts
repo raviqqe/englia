@@ -4,7 +4,7 @@ import {
   type ThesaurusWord,
   serializeThesaurusWords,
   deserializeThesaurusWords,
-} from "@/domain.js";
+} from "@dictionary/domain";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
   constructor(private readonly cache: StreamCache & DeletableCache) {}

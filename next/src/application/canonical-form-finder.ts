@@ -1,4 +1,4 @@
-import { getCanonicalForm } from "@/domain.js";
+import { getCanonicalForm } from "@dictionary/domain";
 import { type DictionaryService } from "@/infrastructure.js";
 
 export class CanonicalFormFinder {

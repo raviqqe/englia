@@ -17,7 +17,7 @@ import { useFake } from "@/app/hooks/fake.js";
 import { useSettings } from "@/app/hooks/settings.jsx";
 import configuration from "@/configuration.json";
 import * as time from "@/domain/time.js";
-import { groupSavedWords, type SavedWord } from "@/domain.js";
+import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { searchHistoryLister } from "@/main/client/search-history-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);

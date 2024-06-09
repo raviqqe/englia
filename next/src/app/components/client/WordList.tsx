@@ -21,7 +21,7 @@ import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { useFake } from "@/app/hooks/fake.js";
 import { useMemoRetry } from "@/app/hooks/memo-retry.js";
 import configuration from "@/configuration.json";
-import type * as domain from "@/domain.js";
+import type * as domain from "@dictionary/domain";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
 import { wordListUpdater } from "@/main/client/word-list-updater.js";
 import { wordListWordLister } from "@/main/client/word-list-word-lister.js";

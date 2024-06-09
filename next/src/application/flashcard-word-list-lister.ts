@@ -1,6 +1,6 @@
 import { filter } from "@raviqqe/loscore/async";
 import { type WordListLister } from "./word-list-lister.js";
-import { type WordList } from "@/domain.js";
+import { type WordList } from "@dictionary/domain";
 import { type WordListRepository } from "@/infrastructure.js";
 
 export class FlashcardWordListLister {

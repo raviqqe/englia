@@ -1,6 +1,6 @@
 import { type IterableCache } from "./iterable-cache.js";
 import { type ThesaurusService } from "./thesaurus-service.js";
-import { areThesaurusWordsValid, type ThesaurusWord } from "@/domain.js";
+import { areThesaurusWordsValid, type ThesaurusWord } from "@dictionary/domain";
 
 export class CachedThesaurusService implements ThesaurusService {
   constructor(
