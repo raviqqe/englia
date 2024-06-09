@@ -14,7 +14,7 @@
     "build": "tsc",
     "lint": "npm run lint:js && && npm run lint:spell",
     "lint:js": "eslint --cache src",
-    "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
+    "lint:spell": "cspell '**/*.{md,ts}'",
     "format": "prettier --write '{src,test}/**/*.{html,json,ts}'",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
