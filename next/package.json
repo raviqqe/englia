@@ -33,8 +33,7 @@
     "test:bench": "vitest bench --single-thread",
     "deploy": "firebase deploy",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
-    "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
-    "fixture:update": "src/scripts/update_fixtures.sh"
+    "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.588.0",
