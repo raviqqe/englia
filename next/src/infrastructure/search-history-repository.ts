@@ -1,4 +1,4 @@
-import { type SavedWord } from "@/domain/saved-word.js";
+import { type SavedWord } from "@dictionary/domain";
 
 export interface SearchHistoryRepository {
   list(): AsyncIterable<SavedWord[]>;

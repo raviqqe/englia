@@ -6,7 +6,7 @@ import {
   getFirestore,
 } from "firebase-admin/firestore";
 import { Cache } from "../cache.js";
-import { canonicalizeJson } from "@/domain/utility.js";
+import { canonicalizeJson } from "@dictionary/domain";
 
 const versionField = "__cacheVersion";
 

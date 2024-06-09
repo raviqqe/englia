@@ -6,7 +6,7 @@ import {
   Timestamp,
 } from "firebase-admin/firestore";
 import { type WordEventRepository } from "../word-event-repository.js";
-import { type SavedWord } from "@/domain/saved-word.js";
+import { type SavedWord } from "@dictionary/domain";
 
 interface WordEventDocument extends Omit<SavedWord, "time"> {
   time: Timestamp;

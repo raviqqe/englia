@@ -17,7 +17,7 @@ import {
   Timestamp,
 } from "firebase/firestore/lite";
 import { type SearchHistoryRepository } from "../search-history-repository.js";
-import { type SavedWord } from "@/domain/saved-word.js";
+import { type SavedWord } from "@dictionary/domain";
 
 interface SavedWordDocument extends Omit<SavedWord, "time"> {
   time: Timestamp;

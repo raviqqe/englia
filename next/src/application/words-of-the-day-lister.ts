@@ -1,4 +1,4 @@
-import { getToday, getYesterday } from "@/domain/time.js";
+import { getToday, getYesterday } from "@dictionary/domain";
 import { type WordsOfTheDayService } from "@/infrastructure/words-of-the-day-service.js";
 import { type Cache, type ErrorReporter } from "@/infrastructure.js";
 

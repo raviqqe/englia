@@ -1,5 +1,5 @@
 import { type SearchHistoryRepository } from "./search-history-repository.js";
-import { type SavedWord } from "@/domain/saved-word.js";
+import { type SavedWord } from "@dictionary/domain";
 
 const key = "search-history-v3";
 
