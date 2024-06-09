@@ -1,5 +1,5 @@
 import { array, maxLength, parse, string } from "valibot";
-import configuration from "@/configuration.json";
+import configuration from "./configuration.json";
 
 export const wordType = string([maxLength(configuration.limit.wordLength)]);
 
