@@ -20,6 +20,16 @@ import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
+import {
+  type Attribute,
+  type Etymology,
+  type PartOfSpeech,
+  type PartOfSpeechDefinition,
+  type WordDefinition,
+  normalizeText,
+  type AttributeValue,
+  type Quotation,
+} from "../domain.js";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,
@@ -32,16 +42,6 @@ import {
   nodeInput,
   skipTo,
 } from "./utility.js";
-import {
-  type Attribute,
-  type Etymology,
-  type PartOfSpeech,
-  type PartOfSpeechDefinition,
-  type WordDefinition,
-  normalizeText,
-  type AttributeValue,
-  type Quotation,
-} from "../domain.js";
 
 interface Language {
   id: string;
