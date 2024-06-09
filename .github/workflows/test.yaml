@@ -24,7 +24,7 @@ jobs:
         working-directory: next
       - run: npm run build:tsc
         working-directory: next
-  wiktionary:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,10 +32,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
-      - run: npm run build
-        working-directory: wiktionary
-      - run: npm run fixture:update
-        working-directory: wiktionary
+      - run: npm -ws run build
   lint:
     runs-on: ubuntu-latest
     steps:
