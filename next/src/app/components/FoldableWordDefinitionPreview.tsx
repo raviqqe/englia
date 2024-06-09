@@ -2,7 +2,7 @@ import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./FoldableWordDefinitionPreview.module.css";
 import {
-  Props as ContentProps,
+  type Props as ContentProps,
   WordDefinitionPreviewContent,
 } from "./WordDefinitionPreviewContent.jsx";
 

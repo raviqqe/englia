@@ -1,10 +1,10 @@
+import classNames from "classnames";
+import { Suspense } from "react";
+import configuration from "../../../configuration.json";
+import systemStyles from "../../system.module.css";
 import styles from "./SideBar.module.css";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
 import { FoldableWordDefinitionPreview } from "@/app/components/server/FoldableWordDefinitionPreview.jsx";
-import { Suspense } from "react";
-import systemStyles from "../../system.module.css";
-import configuration from "../../../configuration.json";
-import classNames from "classnames";
 
 interface Props {
   word: string;

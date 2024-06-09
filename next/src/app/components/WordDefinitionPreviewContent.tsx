@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { type ReactNode } from "react";
 import { Link } from "./Link.jsx";
 import styles from "./WordDefinitionPreviewContent.module.css";
@@ -9,7 +10,6 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
-import classNames from "classnames";
 
 export interface Props {
   className?: string;
