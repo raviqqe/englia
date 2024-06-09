@@ -41,7 +41,7 @@ import {
   normalizeText,
   type AttributeValue,
   type Quotation,
-} from "@/domain.js";
+} from "../domain.js";
 
 interface Language {
   id: string;
