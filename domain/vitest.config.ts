@@ -4,11 +4,6 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
-    environment: "jsdom",
     include: ["src/**/*.test.ts"],
-    setupFiles: "src/test.ts",
-    benchmark: {
-      include: ["bench/**/*.test.ts"],
-    },
   },
 });
