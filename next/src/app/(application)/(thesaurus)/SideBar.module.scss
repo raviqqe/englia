@@ -7,7 +7,7 @@
   composes: container;
   grid-area: side;
   position: sticky;
-  bottom: var(--sticky-bottom);
+  bottom: var(--side-bottom);
 }
 
 .previewTitle {
