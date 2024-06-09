@@ -12,7 +12,7 @@ export const SideBar = ({ word }: Props): JSX.Element => (
       <WordDefinitionPreview
         descriptionFull
         foldable
-        title={<p className={styles.previewTitle}>Learn more...</p>}
+        title={<span className={styles.previewTitle}>Learn more...</span>}
         word={word}
       />
     </aside>
