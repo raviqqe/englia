@@ -20,7 +20,7 @@ jobs:
         working-directory: next
       - run: npm run build:scss
         working-directory: next
-      - run: npm -ws run build
+      - run: npm --workspace domain --workspace wiktionary --workspace app run build
       - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run build:scss
         working-directory: next
-      - run: npm -ws run build
+      - run: npm --workspace domain --workspace wiktionary --workspace app run build
       - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
