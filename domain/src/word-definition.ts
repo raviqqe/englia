@@ -1,9 +1,9 @@
 import { unique } from "@raviqqe/loscore";
 import { stringifyAttributes, type Attribute } from "./attribute.js";
+import configuration from "./configuration.json";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 import { formatDescription } from "./word-definition/utility.js";
-import configuration from "./configuration.json";
 
 export interface WordDefinition {
   etymologies: Etymology[];
