@@ -11,7 +11,6 @@ interface Props
   extends Pick<
     PreviewProps,
     | "className"
-    | "foldable"
     | "word"
     | "title"
     | "synonymLinkDisabled"

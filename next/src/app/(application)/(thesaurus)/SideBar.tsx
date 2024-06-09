@@ -1,6 +1,6 @@
 import styles from "./SideBar.module.css";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
-import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
+import { FoldableWordDefinitionPreview } from "@/app/components/server/FoldableWordDefinitionPreview.jsx";
 
 interface Props {
   word: string;
@@ -9,9 +9,7 @@ interface Props {
 export const SideBar = ({ word }: Props): JSX.Element => (
   <>
     <aside className={styles.preview}>
-      <WordDefinitionPreview
-        descriptionFull
-        foldable
+      <FoldableWordDefinitionPreview
         title={<span className={styles.previewTitle}>Learn more...</span>}
         word={word}
       />
