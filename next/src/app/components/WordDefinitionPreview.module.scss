@@ -1,15 +1,23 @@
-.container {
+.content {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  color: var(--primary-text-color);
-  background: var(--primary-surface-color);
+
+  &.details {
+    margin-top: 1rem;
+  }
+}
+
+.container {
+  composes: content;
   box-shadow: var(--box-shadow);
   border: var(--border);
   border-radius: var(--border-radius);
   padding: 1.5rem;
   box-sizing: border-box;
   overflow: hidden;
+  color: var(--primary-text-color);
+  background: var(--primary-surface-color);
 }
 
 .title {

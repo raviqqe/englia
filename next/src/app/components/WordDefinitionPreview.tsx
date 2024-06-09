@@ -15,6 +15,7 @@ const classes = classNames.bind(styles);
 
 export interface Props {
   className?: string;
+  foldable?: boolean;
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
@@ -23,17 +24,14 @@ export interface Props {
   title?: ReactNode;
 }
 
-export const WordDefinitionPreview = ({
-  className,
+const Content = ({
   word,
   partsOfSpeech,
   description,
   synonymLinkDisabled,
   antonymLinkDisabled,
-  title,
 }: Props): JSX.Element => (
-  <div className={classes("container", className)}>
-    {title}
+  <>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
@@ -69,5 +67,26 @@ export const WordDefinitionPreview = ({
         </>
       )}
     </div>
-  </div>
+  </>
 );
+
+// TODO Consider separating a `FoldableWordDefinitionPreview` component.
+export const WordDefinitionPreview = ({
+  className,
+  foldable,
+  title,
+  ...rest
+}: Props): JSX.Element =>
+  foldable ? (
+    <details className={classes("container", className)} open>
+      {title && <summary>{title}</summary>}
+      <div className={classes("content", { details: true })}>
+        <Content {...rest} />
+      </div>
+    </details>
+  ) : (
+    <div className={classes("container", className)}>
+      {title}
+      <Content {...rest} />
+    </div>
+  );
