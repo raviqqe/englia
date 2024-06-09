@@ -70,6 +70,7 @@ const Content = ({
   </>
 );
 
+// TODO Consider separating a `FoldableWordDefinitionPreview` component.
 export const WordDefinitionPreview = ({
   className,
   foldable,
