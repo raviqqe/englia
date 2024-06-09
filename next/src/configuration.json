@@ -8,6 +8,9 @@
   "domain": "englia.app",
   "inputPrefetchDelay": 100,
   "loaderWord": "loader",
+  "limit": {
+    "wordLength": 64
+  },
   "ai": {
     "temperature": 0.1,
     "example": { "temperature": 1 }
@@ -47,17 +50,14 @@
     "wordBatchSize": 50
   },
   "wordSuggestion": {
-    "limit": 10
+    "limit": {
+      "wordCount": 10,
+      "wordLength": 16
+    }
   },
   "similarWords": {
     "limit": 10,
     "version": 2
-  },
-  "limit": {
-    "tokenLength": 2048,
-    "wordLength": 64,
-    "descriptionLength": 512,
-    "suggestionWordLength": 16
   },
   "subscription": {
     "price": 1
@@ -135,21 +135,6 @@
   "wiktionary": {
     "definition": {
       "version": 4
-    },
-    "attributes": {
-      "uncommon": [
-        "archaic",
-        "historical",
-        "history",
-        "military",
-        "neologism",
-        "nonstandard",
-        "obsolete",
-        "ology",
-        "rare",
-        "sex",
-        "slang"
-      ]
     }
   },
   "wikipedia": {
