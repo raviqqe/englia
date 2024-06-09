@@ -33,8 +33,8 @@ export const WordDefinitionPreview = ({
   antonymLinkDisabled,
   title,
 }: Props): JSX.Element => (
-  <div className={classes("container", className)}>
-    {title}
+  <details className={classes("container", className)}>
+    <summary>{title}</summary>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
@@ -70,5 +70,5 @@ export const WordDefinitionPreview = ({
         </>
       )}
     </div>
-  </div>
+  </details>
 );
