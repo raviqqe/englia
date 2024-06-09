@@ -29,7 +29,7 @@ import {
   normalizeText,
   type AttributeValue,
   type Quotation,
-} from "../domain.js";
+} from "@dictionary/domain";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,

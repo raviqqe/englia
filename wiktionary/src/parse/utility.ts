@@ -12,7 +12,7 @@ import * as cssSelect from "css-select";
 import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType } from "htmlparser2";
-import { normalizeText } from "../domain.js";
+import { normalizeText } from "@dictionary/domain";
 import { removeAnnotations } from "../normalization.js";
 
 export const element = (
