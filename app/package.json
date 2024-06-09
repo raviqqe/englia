@@ -15,6 +15,7 @@
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
+    "prepare": "npm run build",
     "lint": "npm run lint:js && npm run lint:spell",
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
