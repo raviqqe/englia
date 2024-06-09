@@ -62,7 +62,6 @@ jobs:
       - uses: raviqqe/markdown-link-check@main
   test:
     needs:
-      - next
       - lint
       - unit_test
       - spell_check
