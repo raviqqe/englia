@@ -15,7 +15,8 @@ export const WordDefinitionPreview = ({
   className,
   ...rest
 }: Props): JSX.Element => (
-  <div className={classes("container", className)}>
-    <WordDefinitionPreviewContent {...rest} />
-  </div>
+  <WordDefinitionPreviewContent
+    className={classes("container", className)}
+    {...rest}
+  />
 );
