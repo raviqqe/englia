@@ -6,16 +6,16 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "default": "./dist/main.js",
-      "types": "./dist/main.d.ts"
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
     },
     "./test": {
-      "default": "./dist/test.js",
-      "types": "./dist/test.d.ts"
+      "types": "./dist/test.d.ts",
+      "default": "./dist/test.js"
     },
     "./validation": {
-      "default": "./dist/validation.js",
-      "types": "./dist/validation.d.ts"
+      "types": "./dist/validation.d.ts",
+      "default": "./dist/validation.js"
     }
   },
   "scripts": {

@@ -4,8 +4,7 @@
     "baseUrl": ".",
     "jsx": "preserve",
     "paths": {
-      "@/*": ["./src/*"],
-      "~/*": ["./src/*"]
+      "@/*": ["./src/*"]
     },
     "plugins": [
       { "name": "next" },
@@ -24,6 +23,5 @@
     "src",
     "bench",
     "playwright"
-  ],
-  "exclude": ["node_modules"]
+  ]
 }
