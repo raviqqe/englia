@@ -23,5 +23,6 @@
     "src",
     "bench",
     "playwright"
-  ]
+  ],
+  "exclude": ["node_modules"]
 }
