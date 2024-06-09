@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { parseDefinition } from "@dictionary/wiktionary";
 import { describe, expect, it } from "vitest";
 import {
   buildCanonicalWordUrl,
@@ -9,7 +10,6 @@ import {
   sanitizeInput,
 } from "./utility.js";
 import configuration from "@/configuration.json";
-import { parseDefinition } from "@dictionary/wiktionary";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
