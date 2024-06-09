@@ -5,5 +5,5 @@ set -e
 npm \
   --workspace domain \
   --workspace wiktionary \
-  --workspace app \
+  --workspace application \
   run build
