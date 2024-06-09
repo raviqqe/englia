@@ -24,17 +24,15 @@ export interface Props {
   title?: ReactNode;
 }
 
-export const WordDefinitionPreview = ({
-  className,
+const Content = ({
   word,
   partsOfSpeech,
   description,
   synonymLinkDisabled,
   antonymLinkDisabled,
-  title,
 }: Props): JSX.Element => (
-  <details className={classes("container", className)}>
-    <summary>{title}</summary>
+  <>
+    {" "}
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
@@ -70,5 +68,24 @@ export const WordDefinitionPreview = ({
         </>
       )}
     </div>
-  </details>
+  </>
 );
+
+export const WordDefinitionPreview = ({
+  className,
+  foldable,
+  title,
+  ...rest
+}: Props): JSX.Element => {
+  return foldable ? (
+    <details className={classes("container", className)}>
+      {title && <summary>{title}</summary>}
+      <Content {...rest} />
+    </details>
+  ) : (
+    <div className={classes("container", className)}>
+      {title}
+      <Content {...rest} />
+    </div>
+  );
+};
