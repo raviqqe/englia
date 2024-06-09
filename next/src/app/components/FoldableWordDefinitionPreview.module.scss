@@ -1,11 +1,5 @@
 .container {
-  box-shadow: var(--box-shadow);
-  border: var(--border);
-  border-radius: var(--border-radius);
-  padding: 1.5rem;
-  box-sizing: border-box;
-  overflow: hidden;
-  background: var(--primary-surface-color);
+  composes: container from "./WordDefinitionPreview.module.css";
 }
 
 .summary {

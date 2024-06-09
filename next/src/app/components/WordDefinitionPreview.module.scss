@@ -1,15 +1,4 @@
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-
-  &.details {
-    margin-top: 1rem;
-  }
-}
-
 .container {
-  composes: content;
   box-shadow: var(--box-shadow);
   border: var(--border);
   border-radius: var(--border-radius);
@@ -18,25 +7,4 @@
   overflow: hidden;
   color: var(--primary-text-color);
   background: var(--primary-surface-color);
-}
-
-.summary {
-  > * {
-    margin-left: 0.1rem;
-  }
-}
-
-.title {
-  font-size: var(--large-title-font-size);
-  margin: 0;
-}
-
-.definition {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.links {
-  font-size: var(--small-font-size);
 }

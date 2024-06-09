@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { Link } from "./Link.jsx";
-import styles from "./WordDefinitionPreview.module.css";
+import styles from "./WordDefinitionPreviewContent.module.css";
 import {
   buildAntonymLinkTitle,
   buildAntonymUrl,
@@ -9,8 +9,10 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "@/app/utility.js";
+import classNames from "classnames";
 
 export interface Props {
+  className?: string;
   word: string;
   partsOfSpeech: ReactNode;
   description: ReactNode;
@@ -19,13 +21,14 @@ export interface Props {
 }
 
 export const WordDefinitionPreviewContent = ({
+  className,
   word,
   partsOfSpeech,
   description,
   synonymLinkDisabled,
   antonymLinkDisabled,
 }: Props): JSX.Element => (
-  <>
+  <div className={classNames(styles.container, className)}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
@@ -61,5 +64,5 @@ export const WordDefinitionPreviewContent = ({
         </>
       )}
     </div>
-  </>
+  </div>
 );

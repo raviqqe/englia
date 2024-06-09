@@ -20,8 +20,6 @@ export const FoldableWordDefinitionPreview = ({
 }: Props): JSX.Element => (
   <details className={classes("container", className)} open>
     <summary className={styles.summary}>{title}</summary>
-    <div className={classes("content", { details: true })}>
-      <WordDefinitionPreviewContent className={styles.content} {...rest} />
-    </div>
+    <WordDefinitionPreviewContent className={styles.content} {...rest} />
   </details>
 );
