@@ -9,7 +9,7 @@ import {
   sanitizeInput,
 } from "./utility.js";
 import configuration from "@/configuration.json";
-import { parseDefinition } from "@/infrastructure/wiktionary.js";
+import { parseDefinition } from "@dictionary/wiktionary";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {
