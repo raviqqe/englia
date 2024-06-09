@@ -5,9 +5,9 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./domain": {
-      "default": "./dist/domain.js",
-      "types": "./dist/domain.d.ts"
+    ".": {
+      "default": "./dist/main.js",
+      "types": "./dist/main.d.ts"
     }
   },
   "scripts": {
