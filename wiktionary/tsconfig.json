@@ -1,22 +1,13 @@
 {
-  "extends": "@raviqqe/react-tsconfig/tsconfig.json",
+  "extends": "@raviqqe/tsconfig/tsconfig.json",
   "compilerOptions": {
+    "outDir": "dist",
     "baseUrl": ".",
     "jsx": "preserve",
     "paths": {
       "@/*": ["./src/*"],
       "~/*": ["./src/*"]
-    },
-    "plugins": [
-      { "name": "next" },
-      {
-        "name": "typescript-plugin-css-modules",
-        "options": {
-          "goToDefinition": true,
-          "noUncheckedIndexedAccess": true
-        }
-      }
-    ]
+    }
   },
   "include": [
     ".next/types/**/*.ts",
