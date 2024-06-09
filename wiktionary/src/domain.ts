@@ -8,7 +8,6 @@ export * from "./domain/prompt.js";
 export * from "./domain/quotation.js";
 export * from "./domain/saved-word.js";
 export * from "./domain/text.js";
-export * from "./domain/thesaurus.js";
 export * from "./domain/user.js";
 export * from "./domain/variant.js";
 export * from "./domain/word-definition.js";
