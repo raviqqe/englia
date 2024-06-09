@@ -5,9 +5,5 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     include: ["src/**/*.test.ts"],
-    setupFiles: "src/test.ts",
-    benchmark: {
-      include: ["bench/**/*.test.ts"],
-    },
   },
 });
