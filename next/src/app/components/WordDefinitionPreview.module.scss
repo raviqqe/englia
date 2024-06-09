@@ -20,6 +20,12 @@
   background: var(--primary-surface-color);
 }
 
+.summary {
+  > * {
+    margin-left: 0.1rem;
+  }
+}
+
 .title {
   font-size: var(--large-title-font-size);
   margin: 0;
