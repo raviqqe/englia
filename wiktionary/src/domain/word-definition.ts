@@ -3,7 +3,7 @@ import { stringifyAttributes, type Attribute } from "./attribute.js";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 import { formatDescription } from "./word-definition/utility.js";
-import configuration from "@/configuration.json";
+import configuration from "../configuration.json";
 
 export interface WordDefinition {
   etymologies: Etymology[];
@@ -11,9 +11,7 @@ export interface WordDefinition {
 
 export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   !attributes.some(({ name }) =>
-    configuration.wiktionary.attributes.uncommon.some((pattern) =>
-      name.includes(pattern),
-    ),
+    configuration.attributes.uncommon.some((pattern) => name.includes(pattern)),
   );
 
 export const getCanonicalForm = (definition: WordDefinition): string => {
