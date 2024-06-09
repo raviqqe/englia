@@ -20,6 +20,8 @@
   }
 
   @media (max-width: $laptop-width) {
+    --sticky-bottom: 3.5rem;
+
     grid-template:
       "bar" min-content
       "main" 1fr
