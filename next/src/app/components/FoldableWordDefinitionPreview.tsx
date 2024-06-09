@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./WordDefinitionPreview.module.css";
+import styles from "./FoldableWordDefinitionPreview.module.css";
 import {
   Props as ContentProps,
   WordDefinitionPreviewContent,
@@ -21,7 +21,7 @@ export const FoldableWordDefinitionPreview = ({
   <details className={classes("container", className)} open>
     <summary className={styles.summary}>{title}</summary>
     <div className={classes("content", { details: true })}>
-      <WordDefinitionPreviewContent {...rest} />
+      <WordDefinitionPreviewContent className={styles.content} {...rest} />
     </div>
   </details>
 );
