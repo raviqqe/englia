@@ -1,6 +1,6 @@
 import { queryRouteHeaders } from "@/app/utility.js";
 import configuration from "@/configuration.json";
-import { validateWord, validateWords } from "@/domain/validation.js";
+import { validateWord, validateWords } from "@dictionary/domain/validation";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wordSuggester } from "@/main/edge/word-suggester.js";
 

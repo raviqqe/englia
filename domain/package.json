@@ -8,6 +8,10 @@
     ".": {
       "default": "./dist/main.js",
       "types": "./dist/main.d.ts"
+    },
+    "./validation": {
+      "default": "./dist/validation.js",
+      "types": "./dist/validation.d.ts"
     }
   },
   "scripts": {

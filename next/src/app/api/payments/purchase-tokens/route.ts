@@ -1,5 +1,5 @@
 import { boolean, object } from "valibot";
-import { validateToken } from "@/domain/validation.js";
+import { validateToken } from "@dictionary/domain/validation";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
   httpRequestAuthorizer,

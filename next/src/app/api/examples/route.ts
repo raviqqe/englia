@@ -4,7 +4,7 @@ import {
   descriptionType,
   partOfSpeechType,
   wordType,
-} from "@/domain/validation.js";
+} from "@dictionary/domain/validation";
 import { exampleLister } from "@/main/edge/example-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 

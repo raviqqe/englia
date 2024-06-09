@@ -1,6 +1,6 @@
 import { array, object, optional, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
-import { wordType } from "@/domain/validation.js";
+import { wordType } from "@dictionary/domain/validation";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wordDescriptionLister } from "@/main/edge/word-description-lister.js";
 

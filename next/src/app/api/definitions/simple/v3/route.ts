@@ -1,5 +1,5 @@
 import { queryRouteHeaders } from "@/app/utility.js";
-import { validateWord } from "@/domain/validation.js";
+import { validateWord } from "@dictionary/domain/validation";
 import { validateSimpleWordDefinition } from "@dictionary/domain";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";

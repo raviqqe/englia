@@ -1,5 +1,5 @@
 import { queryRouteHeaders } from "@/app/utility.js";
-import { validateWord } from "@/domain/validation.js";
+import { validateWord } from "@dictionary/domain/validation";
 import {
   type ThesaurusWord,
   normalizeText,
