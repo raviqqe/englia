@@ -42,6 +42,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: tools/build_libraries.sh
       - run: npx playwright install --with-deps
         working-directory: next
       - run: npm run build:suggestion-index
