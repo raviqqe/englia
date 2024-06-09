@@ -9,6 +9,10 @@
       "default": "./dist/main.js",
       "types": "./dist/main.d.ts"
     },
+    "./test": {
+      "default": "./dist/test.js",
+      "types": "./dist/test.d.ts"
+    },
     "./validation": {
       "default": "./dist/validation.js",
       "types": "./dist/validation.d.ts"

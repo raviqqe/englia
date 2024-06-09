@@ -1,7 +1,7 @@
 import { it, expect } from "vitest";
 import { SearchHistoryLister } from "./search-history-lister.js";
 import { SubscriptionChecker } from "./subscription-checker.js";
-import { user } from "@/domain/test.js";
+import { user } from "@dictionary/domain/test";
 import {
   authenticationController,
   currentUserRepository,
