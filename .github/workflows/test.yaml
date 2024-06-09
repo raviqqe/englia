@@ -8,31 +8,6 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  next:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-      - run: npm ci
-      - run: npm run build:scss
-        working-directory: next
-      - run: npm run build:svg
-        working-directory: next
-      - run: npm run build:suggestion-index
-        working-directory: next
-      - run: npm run build:tsc
-        working-directory: next
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-      - run: npm ci
-      - run: npm --workspace=domain --workspace=wiktionary --workspace=app run build
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -45,6 +20,7 @@ jobs:
         working-directory: next
       - run: npm run build:scss
         working-directory: next
+      - run: npm -ws run build
       - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
@@ -56,6 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run build:scss
         working-directory: next
+      - run: npm -ws run build
       - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
