@@ -4,6 +4,7 @@ resource "vercel_project" "main" {
   serverless_function_region = "iad1"
   team_id                    = "team_CtXFKulhRPYZlIl3yKDuVQ5l"
   root_directory             = "next"
+  build_command              = "cd .. && npm -ws run build"
 
   git_repository = {
     type              = "github"

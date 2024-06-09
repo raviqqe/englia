@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.588.0",
-    "@dictionary/app": "file:../app",
+    "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
     "@dictionary/wiktionary": "file:../wiktionary",
     "@googleapis/androidpublisher": "^16.0.0",
