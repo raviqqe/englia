@@ -20,7 +20,7 @@
   }
 
   @media (max-width: $laptop-width) {
-    --sticky-bottom: 3.5rem;
+    --side-bottom: 0;
 
     grid-template:
       "bar" min-content
@@ -29,6 +29,8 @@
       "ad" min-content / minmax(0, 1fr);
 
     @media (pointer: coarse) {
+      --side-bottom: 3.5rem;
+
       grid-template:
         "main" 1fr
         "side" min-content
