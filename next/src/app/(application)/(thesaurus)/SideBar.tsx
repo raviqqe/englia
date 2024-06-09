@@ -11,6 +11,7 @@ export const SideBar = ({ word }: Props): JSX.Element => (
     <aside className={styles.preview}>
       <WordDefinitionPreview
         descriptionFull
+        foldable
         title={<p className={styles.previewTitle}>Learn more...</p>}
         word={word}
       />

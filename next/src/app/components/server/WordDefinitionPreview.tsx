@@ -17,6 +17,7 @@ interface Props
     | "antonymLinkDisabled"
   > {
   descriptionFull?: boolean;
+  foldable?: boolean;
 }
 
 export const WordDefinitionPreview = async ({
