@@ -2,10 +2,9 @@
   composes: container from "./WordDefinitionPreview.module.css";
 }
 
-.summary {
-  > * {
-    margin-left: 0.1rem;
-  }
+.title {
+  color: var(--secondary-text-color);
+  margin-left: 0.2rem;
 }
 
 .content {

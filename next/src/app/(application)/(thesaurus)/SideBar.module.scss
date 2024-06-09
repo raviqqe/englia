@@ -10,11 +10,6 @@
   bottom: var(--side-bottom);
 }
 
-.previewTitle {
-  color: var(--secondary-text-color);
-  margin: 0;
-}
-
 .ad {
   composes: container;
   grid-area: ad;

@@ -14,18 +14,12 @@ export const SideBar = ({ word }: Props): JSX.Element => (
   <Suspense
     fallback={
       <aside className={classNames(styles.preview, systemStyles.loading)}>
-        <FoldableWordDefinitionPreview
-          title={<span className={styles.previewTitle}>Learn more...</span>}
-          word={configuration.loaderWord}
-        />
+        <FoldableWordDefinitionPreview word={configuration.loaderWord} />
       </aside>
     }
   >
     <aside className={styles.preview}>
-      <FoldableWordDefinitionPreview
-        title={<span className={styles.previewTitle}>Learn more...</span>}
-        word={word}
-      />
+      <FoldableWordDefinitionPreview word={word} />
     </aside>
     <GoogleAd className={styles.ad} />
   </Suspense>
