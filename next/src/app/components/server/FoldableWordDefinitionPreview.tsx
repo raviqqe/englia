@@ -24,7 +24,7 @@ export const FoldableWordDefinitionPreview = async ({
     <Preview
       {...props}
       description={
-        <WordDefinitionPreviewDescription>
+        <WordDefinitionPreviewDescription full>
           {definition.description}
         </WordDefinitionPreviewDescription>
       }
