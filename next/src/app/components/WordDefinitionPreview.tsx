@@ -32,7 +32,6 @@ const Content = ({
   antonymLinkDisabled,
 }: Props): JSX.Element => (
   <>
-    {" "}
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>
