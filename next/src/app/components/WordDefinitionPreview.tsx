@@ -4,7 +4,7 @@ import styles from "./WordDefinitionPreview.module.css";
 import {
   Props as ContentProps,
   WordDefinitionPreviewContent,
-} from "./WordDefinitionPreviewContent.js";
+} from "./WordDefinitionPreviewContent.jsx";
 
 const classes = classNames.bind(styles);
 
