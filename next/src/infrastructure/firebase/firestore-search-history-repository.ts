@@ -1,3 +1,4 @@
+import { type SavedWord } from "@dictionary/domain";
 import { last } from "@raviqqe/loscore";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
@@ -17,7 +18,6 @@ import {
   Timestamp,
 } from "firebase/firestore/lite";
 import { type SearchHistoryRepository } from "../search-history-repository.js";
-import { type SavedWord } from "@dictionary/domain";
 
 interface SavedWordDocument extends Omit<SavedWord, "time"> {
   time: Timestamp;

@@ -1,9 +1,9 @@
+import { buildThesaurusPrompt, type ThesaurusWord } from "@dictionary/domain";
 import { parse as parseCsv } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/loscore/async";
 import { minLength, string, tuple, parse } from "valibot";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { buildThesaurusPrompt, type ThesaurusWord } from "@dictionary/domain";
 
 const rowType = tuple([string([minLength(1)]), string([minLength(1)])]);
 

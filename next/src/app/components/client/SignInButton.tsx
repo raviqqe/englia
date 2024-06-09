@@ -1,9 +1,9 @@
 "use client";
 
+import { type AuthenticationProvider } from "@dictionary/domain";
 import { type ReactNode } from "react";
 import { Button } from "../Button.jsx";
 import { useSettings } from "@/app/hooks/settings.jsx";
-import { type AuthenticationProvider } from "@dictionary/domain";
 import { signInHandler } from "@/main/client/sign-in-handler.js";
 
 interface Props {

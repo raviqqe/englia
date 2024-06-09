@@ -1,6 +1,6 @@
+import { validateWord } from "@dictionary/domain/validation";
 import { object, string, nullable } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
-import { validateWord } from "@dictionary/domain/validation";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "@/main/home-edge/wikipedia-page-fetcher.js";
 

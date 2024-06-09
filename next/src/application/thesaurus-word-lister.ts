@@ -1,6 +1,6 @@
+import { type ThesaurusWord } from "@dictionary/domain";
 import { type CanonicalFormFinder } from "./canonical-form-finder.js";
 import { type WordExistenceChecker } from "./word-existence-checker.js";
-import { type ThesaurusWord } from "@dictionary/domain";
 import { type ThesaurusService } from "@/infrastructure.js";
 
 export class ThesaurusWordLister {

@@ -1,6 +1,6 @@
+import { type SavedWord } from "@dictionary/domain";
 import { flatSlice, defer } from "@raviqqe/loscore/async";
 import { type SubscriptionChecker } from "./subscription-checker.js";
-import { type SavedWord } from "@dictionary/domain";
 import {
   type AuthenticationController,
   type SearchHistoryRepository,

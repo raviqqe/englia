@@ -1,6 +1,6 @@
+import { validateWord } from "@dictionary/domain/validation";
 import { array, nullable, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
-import { validateWord } from "@dictionary/domain/validation";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 

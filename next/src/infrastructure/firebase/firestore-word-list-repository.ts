@@ -1,3 +1,8 @@
+import {
+  type WordList,
+  type WordListInput,
+  type WordListUpdate,
+} from "@dictionary/domain";
 import { compact, last } from "@raviqqe/loscore";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
@@ -22,11 +27,6 @@ import {
   where,
 } from "firebase/firestore/lite";
 import { type WordListRepository } from "../word-list-repository.js";
-import {
-  type WordList,
-  type WordListInput,
-  type WordListUpdate,
-} from "@dictionary/domain";
 
 interface WordListDocument {
   name: string;

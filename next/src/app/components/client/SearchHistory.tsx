@@ -1,5 +1,7 @@
 "use client";
 
+import * as time from "@dictionary/domain";
+import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { map, zip } from "@raviqqe/loscore";
 import { defaultImport } from "default-import";
 import { type ReactNode, useMemo } from "react";
@@ -16,8 +18,6 @@ import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { useFake } from "@/app/hooks/fake.js";
 import { useSettings } from "@/app/hooks/settings.jsx";
 import configuration from "@/configuration.json";
-import * as time from "@dictionary/domain";
-import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { searchHistoryLister } from "@/main/client/search-history-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);

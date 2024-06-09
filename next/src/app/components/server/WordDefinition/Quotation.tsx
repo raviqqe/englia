@@ -1,6 +1,6 @@
+import type * as domain from "@dictionary/domain";
 import { LinkedText } from "../../LinkedText.jsx";
 import styles from "./Quotation.module.css";
-import type * as domain from "@dictionary/domain";
 
 interface Props {
   words?: string[];

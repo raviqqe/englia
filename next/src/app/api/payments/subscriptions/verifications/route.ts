@@ -1,5 +1,5 @@
-import { boolean } from "valibot";
 import { validateToken } from "@dictionary/domain/validation";
+import { boolean } from "valibot";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
   googlePlayPurchaseManager,

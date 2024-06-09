@@ -1,6 +1,6 @@
+import { parseList } from "@dictionary/domain";
 import styles from "./AiExampleList.module.css";
 import { LinkedText } from "./LinkedText.jsx";
-import { parseList } from "@dictionary/domain";
 
 interface Props {
   words?: string[];

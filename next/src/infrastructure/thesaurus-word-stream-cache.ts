@@ -1,10 +1,10 @@
-import { type DeletableCache } from "./deletable-cache.js";
-import { type StreamCache } from "./stream-cache.js";
 import {
   type ThesaurusWord,
   serializeThesaurusWords,
   deserializeThesaurusWords,
 } from "@dictionary/domain";
+import { type DeletableCache } from "./deletable-cache.js";
+import { type StreamCache } from "./stream-cache.js";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
   constructor(private readonly cache: StreamCache & DeletableCache) {}

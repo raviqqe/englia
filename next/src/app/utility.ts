@@ -1,3 +1,4 @@
+import { type WordDefinition } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
 import {
   isAndroid,
@@ -9,7 +10,6 @@ import {
   isWindows,
 } from "react-device-detect";
 import configuration from "@/configuration.json";
-import { type WordDefinition } from "@dictionary/domain";
 
 const maxDescriptionLength = 150;
 
