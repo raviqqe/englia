@@ -20,6 +20,9 @@
     "batchSize": 50,
     "saveDelay": 5000
   },
+  "wordDefinition": {
+    "version": 1
+  },
   "thesaurus": {
     "limit": 30,
     "words": [

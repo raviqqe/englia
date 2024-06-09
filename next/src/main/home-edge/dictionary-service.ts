@@ -31,6 +31,6 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
     environment.cloudflare.accountId,
     environment.cloudflare.apiToken,
     environment.cloudflare.kv.namespaceId,
-    ["word-definitions", "v1"],
+    ["word-definitions", `v${configuration.wordDefinition.version}`],
   ),
 );
