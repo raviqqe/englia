@@ -1,10 +1,10 @@
-import { queryRouteHeaders } from "@/app/utility.js";
-import { validateWord } from "@/domain/validation.js";
 import {
   type ThesaurusWord,
   normalizeText,
   validateThesaurusWord,
-} from "@/domain.js";
+} from "@dictionary/domain";
+import { validateWord } from "@dictionary/domain/validation";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { antonymLister } from "@/main/edge/antonym-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 

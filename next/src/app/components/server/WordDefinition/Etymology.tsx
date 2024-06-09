@@ -1,9 +1,9 @@
+import type * as domain from "@dictionary/domain";
 import { AddToListButton } from "../../client/AddToListButton.jsx";
 import { ShareButton } from "../../client/ShareButton.jsx";
 import styles from "./Etymology.module.css";
 import { PartOfSpeech } from "./PartOfSpeech.jsx";
 import { Pronunciation } from "./Pronunciation.jsx";
-import type * as domain from "@/domain.js";
 
 interface Props {
   etymology: domain.Etymology;

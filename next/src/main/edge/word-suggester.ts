@@ -4,5 +4,5 @@ import configuration from "@/configuration.json";
 
 export const wordSuggester = new WordSuggester(
   wordSuggestionService,
-  configuration.wordSuggestion.limit,
+  configuration.wordSuggestion.limit.wordCount,
 );

@@ -1,5 +1,5 @@
+import { highlightWords } from "@dictionary/domain";
 import { WordLink } from "./WordLink.jsx";
-import { highlightWords } from "@/domain.js";
 
 interface Props {
   words?: string[];

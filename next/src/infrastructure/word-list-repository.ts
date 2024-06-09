@@ -2,7 +2,7 @@ import {
   type WordList,
   type WordListInput,
   type WordListUpdate,
-} from "@/domain.js";
+} from "@dictionary/domain";
 
 export interface WordListRepository {
   find(id: string): Promise<WordList | null>;

@@ -1,4 +1,4 @@
-import { type AuthenticationProvider } from "@/domain.js";
+import { type AuthenticationProvider } from "@dictionary/domain";
 
 export interface AuthenticationController {
   signIn(provider: AuthenticationProvider): Promise<void>;

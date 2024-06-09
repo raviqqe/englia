@@ -1,4 +1,4 @@
-import { getPartsOfSpeech } from "@/domain.js";
+import { getPartsOfSpeech } from "@dictionary/domain";
 import { type DictionaryService } from "@/infrastructure.js";
 
 export class PartOfSpeechLister {

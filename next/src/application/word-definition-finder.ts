@@ -1,4 +1,4 @@
-import { type WordDefinition } from "@/domain.js";
+import { type WordDefinition } from "@dictionary/domain";
 import { type DictionaryService } from "@/infrastructure.js";
 
 export class WordDefinitionFinder {

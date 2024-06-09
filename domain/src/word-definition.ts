@@ -1,6 +1,6 @@
 import { unique } from "@raviqqe/loscore";
-import configuration from "../configuration.json";
 import { stringifyAttributes, type Attribute } from "./attribute.js";
+import configuration from "./configuration.json";
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 import { formatDescription } from "./word-definition/utility.js";
@@ -11,7 +11,9 @@ export interface WordDefinition {
 
 export const isDefinitionCommon = (attributes: Attribute[]): boolean =>
   !attributes.some(({ name }) =>
-    configuration.attributes.uncommon.some((pattern) => name.includes(pattern)),
+    configuration.wiktionary.attributes.uncommon.some((pattern) =>
+      name.includes(pattern),
+    ),
   );
 
 export const getCanonicalForm = (definition: WordDefinition): string => {

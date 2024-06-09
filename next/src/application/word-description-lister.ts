@@ -1,4 +1,4 @@
-import { getDescriptions } from "@/domain.js";
+import { getDescriptions } from "@dictionary/domain";
 import { type DictionaryService } from "@/infrastructure.js";
 
 export class WordDescriptionLister {

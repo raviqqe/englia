@@ -1,3 +1,13 @@
+import {
+  type Attribute,
+  type Etymology,
+  type PartOfSpeech,
+  type PartOfSpeechDefinition,
+  type WordDefinition,
+  normalizeText,
+  type AttributeValue,
+  type Quotation,
+} from "@dictionary/domain";
 import { compact } from "@raviqqe/loscore";
 import {
   map,
@@ -20,16 +30,6 @@ import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
-import {
-  type Attribute,
-  type Etymology,
-  type PartOfSpeech,
-  type PartOfSpeechDefinition,
-  type WordDefinition,
-  normalizeText,
-  type AttributeValue,
-  type Quotation,
-} from "../domain.js";
 import { removeCitationLinks } from "../normalization.js";
 import {
   convertNodesToText,

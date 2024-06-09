@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  type Attribute,
+  getAttributedDescription,
+  parseList,
+} from "@dictionary/domain";
 import { useMemo } from "react";
 import { AiBadge } from "../../AiBadge.jsx";
 import { LinkedText } from "../../LinkedText.jsx";
@@ -8,11 +13,6 @@ import { DefinitionComplement } from "./DefinitionComplement.jsx";
 import styles from "./ExampleList.module.css";
 import { useExample } from "./hooks/example.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
-import {
-  type Attribute,
-  getAttributedDescription,
-  parseList,
-} from "@/domain.js";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {

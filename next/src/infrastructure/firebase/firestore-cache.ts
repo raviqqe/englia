@@ -1,4 +1,5 @@
 import { join } from "path";
+import { canonicalizeJson } from "@dictionary/domain";
 import { type App } from "firebase-admin/app";
 import {
   type Firestore,
@@ -6,7 +7,6 @@ import {
   getFirestore,
 } from "firebase-admin/firestore";
 import { Cache } from "../cache.js";
-import { canonicalizeJson } from "@/domain/utility.js";
 
 const versionField = "__cacheVersion";
 

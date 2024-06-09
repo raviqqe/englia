@@ -1,8 +1,8 @@
+import type * as domain from "@dictionary/domain";
 import styles from "./PartOfSpeech.module.css";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.jsx";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
 import { WordAttributeList } from "./WordAttributeList.jsx";
-import type * as domain from "@/domain.js";
 
 interface Props {
   actionable?: boolean;

@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { useParams, useRouter } from "next/navigation.js";
@@ -8,7 +9,6 @@ import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { decodeParameters, sanitizeInput } from "@/app/utility.js";
 import configuration from "@/configuration.json";
-import { normalizeText } from "@/domain.js";
 
 interface Props {
   className?: string;

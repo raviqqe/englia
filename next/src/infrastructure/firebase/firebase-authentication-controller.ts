@@ -1,3 +1,4 @@
+import { AuthenticationProvider } from "@dictionary/domain";
 import { sleep } from "@raviqqe/loscore/async";
 import { FirebaseError, type FirebaseApp } from "firebase/app";
 import {
@@ -17,7 +18,6 @@ import {
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS, isSafari } from "react-device-detect";
 import { type AuthenticationController } from "../authentication-controller.js";
-import { AuthenticationProvider } from "@/domain.js";
 
 const statusCheckDelay = 10;
 

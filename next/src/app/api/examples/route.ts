@@ -1,10 +1,10 @@
-import { object, optional, string } from "valibot";
-import { queryRouteHeaders } from "@/app/utility.js";
 import {
   descriptionType,
   partOfSpeechType,
   wordType,
-} from "@/domain/validation.js";
+} from "@dictionary/domain/validation";
+import { object, optional, string } from "valibot";
+import { queryRouteHeaders } from "@/app/utility.js";
 import { exampleLister } from "@/main/edge/example-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 

@@ -1,7 +1,7 @@
+import { type SavedWord } from "@dictionary/domain";
 import { flatSlice, filter } from "@raviqqe/loscore/async";
 import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
-import { type SavedWord } from "@/domain/saved-word.js";
 
 export class CachedSearchHistoryRepository
   implements SearchHistoryRepository, CachedRepository

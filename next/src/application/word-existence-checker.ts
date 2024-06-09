@@ -1,4 +1,4 @@
-import { normalizeText } from "@/domain.js";
+import { normalizeText } from "@dictionary/domain";
 import { type DictionaryService } from "@/infrastructure.js";
 
 // TODO Cache results.
