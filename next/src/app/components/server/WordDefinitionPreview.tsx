@@ -10,11 +10,7 @@ import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-f
 interface Props
   extends Pick<
     PreviewProps,
-    | "className"
-    | "word"
-    | "title"
-    | "synonymLinkDisabled"
-    | "antonymLinkDisabled"
+    "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
   > {
   descriptionFull?: boolean;
 }
