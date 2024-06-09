@@ -1,0 +1,15 @@
+// TODO Share this style with the history page.
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  flex: 1;
+  padding: var(--page-padding);
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--max-component-width);
+}

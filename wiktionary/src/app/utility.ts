@@ -1,0 +1,123 @@
+import { mapValues } from "@raviqqe/loscore";
+import {
+  isAndroid,
+  isChrome,
+  isEdge,
+  isIOS,
+  isMacOs,
+  isSafari,
+  isWindows,
+} from "react-device-detect";
+import configuration from "@/configuration.json";
+import { type WordDefinition } from "@/domain.js";
+
+const maxDescriptionLength = 150;
+
+export const emptyName = "-";
+
+export const createTitle = (title: string): string =>
+  title + " | " + configuration.name;
+
+export const sanitizeInput = (input: string): string =>
+  input.replace(/[/[\]]/, "");
+
+export const isSsmlAvailable = (): boolean =>
+  (isChrome && (isAndroid || isIOS || isMacOs || isWindows)) || isEdge;
+
+export const generateWordDefinitionDescription = (
+  word: string,
+  definition: WordDefinition | null,
+): string =>
+  definition
+    ? (
+        word +
+        " - " +
+        definition.etymologies
+          .map(({ partsOfSpeech }) =>
+            partsOfSpeech
+              .map(
+                ({ partOfSpeech, definitions }) =>
+                  partOfSpeech +
+                  " " +
+                  definitions
+                    .map(
+                      ({ description }, index) =>
+                        `${index + 1}. ${description}`,
+                    )
+                    .join(" "),
+              )
+              .join(" "),
+          )
+          .join(" ")
+      ).slice(0, maxDescriptionLength) + "…"
+    : `"${word}" is not found in our dictionary.`;
+
+const buildWordLink = (basePath: string, word: string): string =>
+  `${basePath}/${encodeURIComponent(word)}`;
+
+export const buildDefinitionUrl = (word: string): string =>
+  buildWordLink("/definition", word);
+
+export const buildSynonymUrl = (word: string): string =>
+  buildWordLink("/synonym", word);
+
+export const buildAntonymUrl = (word: string): string =>
+  buildWordLink("/antonym", word);
+
+export const buildCanonicalUrl = (path: string): string =>
+  `https://${configuration.domain}${path}`;
+
+export const buildCanonicalWordUrl = (
+  definition: WordDefinition | null,
+): string | null => {
+  const definitionWord = definition?.etymologies[0]?.word;
+
+  return definitionWord
+    ? buildCanonicalUrl(`/definition/${definitionWord}`)
+    : null;
+};
+
+const buildWordLinkTitle = (name: string, word: string): string =>
+  `${name} of "${word}"`;
+
+export const buildDefinitionLinkTitle = (word: string): string =>
+  buildWordLinkTitle("Definition", word);
+
+export const buildSynonymLinkTitle = (word: string): string =>
+  buildWordLinkTitle("Synonyms", word);
+
+export const buildAntonymLinkTitle = (word: string): string =>
+  buildWordLinkTitle("Antonyms", word);
+
+export const isBrowser = typeof window === "object";
+
+export const isIdleCallbackAvailable = (): boolean =>
+  isBrowser && "requestIdleCallback" in window && !isSafari;
+
+const getQueryRouteHeaders = (
+  cacheAge: number,
+  revalidationAge: number,
+): Record<string, string> => ({
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  "cache-control": [
+    `max-age=${cacheAge}`,
+    `s-maxage=${cacheAge}`,
+    `stale-while-revalidate=${revalidationAge}`,
+  ].join(" "),
+});
+
+export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
+  configuration.http.cacheAge,
+  configuration.http.revalidationAge,
+);
+
+// On SSG, Next.js passes a slug of `[foo]`.
+export const decodeParameters = (
+  parameters: Record<string, string | string[]>,
+): Record<string, string> =>
+  mapValues(parameters, (slug) =>
+    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug),
+  );
+
+const decodeSlug = (slug: string): string =>
+  slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);

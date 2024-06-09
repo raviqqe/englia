@@ -1,0 +1,25 @@
+.container {
+  --color: rgba(255 255 255 / 80%);
+
+  display: flex;
+  align-items: center;
+}
+
+.line {
+  border: solid 0.05rem var(--color);
+  flex: 1;
+}
+
+.boxContainer {
+  padding-inline: 0.4rem;
+}
+
+.box {
+  --size: 0.5rem;
+
+  border: solid 0.15rem var(--color);
+  width: var(--size);
+  height: var(--size);
+  transform: rotate(45deg);
+  box-sizing: border-box;
+}

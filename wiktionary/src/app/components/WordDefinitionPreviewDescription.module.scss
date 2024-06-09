@@ -1,0 +1,11 @@
+.container {
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.full {
+    white-space: initial;
+    overflow: initial;
+  }
+}
