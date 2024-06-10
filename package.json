@@ -3,7 +3,7 @@
   "type": "module",
   "workspaces": ["domain", "wiktionary", "application", "next"],
   "devDependencies": {
-    "cspell": "^8.8.3",
+    "cspell": "^8.8.4",
     "eslint": "^8.57.0"
   }
 }
