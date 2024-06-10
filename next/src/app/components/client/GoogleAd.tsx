@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "classnames";
 import { useAsync, useMedia } from "react-use";
 import { useSettings } from "@/app/hooks/settings.jsx";
 import { isBrowser } from "@/app/utility.js";
