@@ -23,9 +23,10 @@ export const FoldedDetails = ({
     setOpen(!narrow);
   }, [narrow]);
 
+  // https://github.com/facebook/react/issues/15486
   return (
     <details className={className} open={open}>
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <summary
         onClick={(event) => {
           event.preventDefault();
