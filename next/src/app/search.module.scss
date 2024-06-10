@@ -5,8 +5,7 @@
   flex: 1;
   grid-template:
     "bar side" min-content
-    "main side" 1fr
-    "main ad" min-content / 2fr 1fr;
+    "main side" 1fr / 2fr 1fr;
   align-items: start;
   gap: 1rem;
   padding: 1rem;
@@ -15,8 +14,7 @@
   @media (pointer: coarse) {
     grid-template:
       "main side" 1fr
-      "bar side" min-content
-      "bar ad" min-content / 2fr 1fr;
+      "bar side" min-content / 2fr 1fr;
   }
 
   @media (max-width: $laptop-width) {
@@ -25,8 +23,7 @@
     grid-template:
       "bar" min-content
       "main" 1fr
-      "side" min-content
-      "ad" min-content / minmax(0, 1fr);
+      "side" min-content/ minmax(0, 1fr);
 
     @media (pointer: coarse) {
       --side-bottom: 3.5rem;
@@ -34,7 +31,6 @@
       grid-template:
         "main" 1fr
         "side" min-content
-        "ad" min-content
         "bar" min-content / minmax(0, 1fr);
     }
   }
@@ -85,8 +81,4 @@
     top: auto;
     bottom: 0;
   }
-}
-
-.ad {
-  grid-area: side;
 }

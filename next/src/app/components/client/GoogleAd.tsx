@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "classnames";
 import { useAsync, useMedia } from "react-use";
 import { useSettings } from "@/app/hooks/settings.jsx";
 import { isBrowser } from "@/app/utility.js";
@@ -33,15 +32,17 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
   }, [enabled]);
 
   return isBrowser && enabled ? (
-    <ins
-      className={classNames("adsbygoogle", className)}
-      data-ad-client={configuration.adSense.client}
-      data-ad-format="fluid"
-      data-ad-layout-key="-gw-3+1f-3d+2z"
-      data-ad-slot={
-        configuration.adSense.slot[theme ?? (light ? "light" : "dark")]
-      }
-      style={{ display: "block" }}
-    />
+    <div className={className}>
+      <ins
+        className="adsbygoogle"
+        data-ad-client={configuration.adSense.client}
+        data-ad-format="fluid"
+        data-ad-layout-key="-gw-3+1f-3d+2z"
+        data-ad-slot={
+          configuration.adSense.slot[theme ?? (light ? "light" : "dark")]
+        }
+        style={{ display: "block" }}
+      />
+    </div>
   ) : null;
 };
