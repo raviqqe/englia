@@ -54,7 +54,7 @@
     "@types/node": "^20.14.2",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
-    "eslint": "^8.57.0",
+    "eslint": "^9.4.0",
     "tsx": "^4.15.1",
     "typescript": "^5.4.5",
     "typescript-plugin-css-modules": "^5.1.0",
