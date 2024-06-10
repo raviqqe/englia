@@ -1,10 +1,10 @@
 import classNames from "classnames/bind.js";
 import styles from "./FoldableWordDefinitionPreview.module.css";
-import { FoldedDetails } from "./client/FoldedDetails.jsx";
 import {
   type Props as ContentProps,
   WordDefinitionPreviewContent,
 } from "./WordDefinitionPreviewContent.jsx";
+import { FoldedDetails } from "./client/FoldedDetails.jsx";
 
 const classes = classNames.bind(styles);
 
