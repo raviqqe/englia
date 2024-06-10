@@ -1,16 +1,6 @@
-.container {
-  padding: 0 0.5rem;
-  overflow-x: hidden;
-}
-
 .preview {
-  composes: container;
+  padding: 0 0.5rem;
   grid-area: side;
   position: sticky;
   bottom: var(--side-bottom);
-}
-
-.ad {
-  composes: container;
-  grid-area: ad;
 }
