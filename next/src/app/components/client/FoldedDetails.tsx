@@ -25,6 +25,7 @@ export const FoldedDetails = ({
 
   return (
     <details className={className} open={open}>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
       <summary
         onClick={(event) => {
           event.preventDefault();
