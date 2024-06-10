@@ -40,7 +40,7 @@
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
     "@dictionary/wiktionary": "file:../wiktionary",
-    "@googleapis/androidpublisher": "^16.0.0",
+    "@googleapis/androidpublisher": "^17.0.0",
     "@mdx-js/loader": "^3.0.1",
     "@next/mdx": "^14.2.3",
     "@raviqqe/hidash": "^2.0.2",
