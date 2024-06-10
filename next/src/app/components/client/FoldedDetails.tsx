@@ -10,12 +10,10 @@ interface Props {
 }
 
 export const FoldedDetails = ({ className, children }: Props): JSX.Element => {
-  const widthSmall = useMedia(`(max-width: ${laptopWidth})`);
-
-  console.log({ widthSmall });
+  const narrow = useMedia(`(max-width: ${laptopWidth}px)`);
 
   return (
-    <details className={className} open={!widthSmall}>
+    <details className={className} open={!narrow}>
       {children}
     </details>
   );
