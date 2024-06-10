@@ -4,6 +4,7 @@ import {
   type Props as ContentProps,
   WordDefinitionPreviewContent,
 } from "./WordDefinitionPreviewContent.jsx";
+import { FoldedDetails } from "./client/FoldedDetails.jsx";
 
 const classes = classNames.bind(styles);
 
@@ -15,10 +16,10 @@ export const FoldableWordDefinitionPreview = ({
   className,
   ...rest
 }: Props): JSX.Element => (
-  <details className={classes("container", className)} open>
-    <summary>
-      <span className={styles.title}>Learn more...</span>
-    </summary>
+  <FoldedDetails
+    className={classes("container", className)}
+    summary={<span className={styles.title}>Learn more...</span>}
+  >
     <WordDefinitionPreviewContent className={styles.content} {...rest} />
-  </details>
+  </FoldedDetails>
 );
