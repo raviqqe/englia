@@ -7,10 +7,15 @@ const laptopWidth = 1366;
 
 interface Props {
   className?: string;
+  summary: React.ReactNode;
   children: React.ReactNode;
 }
 
-export const FoldedDetails = ({ className, children }: Props): JSX.Element => {
+export const FoldedDetails = ({
+  className,
+  summary,
+  children,
+}: Props): JSX.Element => {
   const narrow = useMedia(`(max-width: ${laptopWidth}px)`);
   const [open, setOpen] = useState(false);
 
@@ -19,15 +24,15 @@ export const FoldedDetails = ({ className, children }: Props): JSX.Element => {
   }, [narrow]);
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
-    <details
-      className={className}
-      onClick={(event) => {
-        event.preventDefault();
-        setOpen(!open);
-      }}
-      open={open}
-    >
+    <details className={className} open={open}>
+      <summary
+        onClick={(event) => {
+          event.preventDefault();
+          setOpen(!open);
+        }}
+      >
+        {summary}
+      </summary>
       {children}
     </details>
   );
