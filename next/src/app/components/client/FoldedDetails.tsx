@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames/bind.js";
-import styles from "./FoldableWordDefinitionPreview.module.css";
+import styles from "./FoldedDetails.module.css";
 
 const classes = classNames.bind(styles);
 
@@ -10,10 +10,7 @@ export interface Props {
   children: React.ReactNode;
 }
 
-export const FoldableWordDefinitionPreview = ({
-  className,
-  children,
-}: Props): JSX.Element => {
+export const FoldedDetails = ({ className, children }: Props): JSX.Element => {
   return (
     <details className={classes("container", className)} open>
       {children}
