@@ -21,6 +21,8 @@ export const SideBar = ({ word }: Props): JSX.Element => (
     <aside className={styles.preview}>
       <FoldableWordDefinitionPreview word={word} />
     </aside>
-    <GoogleAd className={styles.ad} />
+    <div className={styles.ad}>
+      <GoogleAd />
+    </div>
   </Suspense>
 );
