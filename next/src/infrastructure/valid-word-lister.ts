@@ -1,3 +1,17 @@
+import { last } from "@raviqqe/loscore";
+import { array, boolean, number, object, parse, string } from "valibot";
+
+const responseSchema = object({
+  errors: array(object({})),
+  messages: array(object({})),
+  result: array(object({ name: string() })),
+  result_info: object({
+    count: number(),
+    cursor: string(),
+  }),
+  success: boolean(),
+});
+
 export class ValidWordLister {
   constructor(
     private readonly accountId: string,
@@ -6,17 +20,23 @@ export class ValidWordLister {
   ) {}
 
   public async list(): Promise<string[]> {
-    const response = await fetch(
+    const url = new URL(
       `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/keys`,
-      {
-        headers: {
-          "content-type": "application/json",
-          authorization: `Bearer ${this.token}`,
-        },
-      },
     );
-    const body = await response.json();
 
-    return body;
+    url.searchParams.set("prefix", "word-definitions:v1:");
+    url.searchParams.set("limit", "1000");
+
+    const response = await fetch(url, {
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${this.token}`,
+      },
+    });
+    const body = parse(responseSchema, await response.json());
+
+    return body.result
+      .map(({ name }) => last(name.split(":")) ?? "")
+      .filter(Boolean);
   }
 }

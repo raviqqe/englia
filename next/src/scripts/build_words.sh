@@ -3,9 +3,7 @@
 set -e
 
 if [ -r .env.local ]; then
-  for line in $(cat .env.local | grep -v '^#'); do
-    export $line
-  done
+  eval "$(cat .env.local | grep -v '^#' | sed 's/^/export /')"
 fi
 
 tsx src/scripts/build-words.ts
