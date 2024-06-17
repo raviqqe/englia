@@ -1,16 +1,22 @@
-import { type App } from "firebase-admin/app";
-import { getFirestore, type Firestore } from "firebase-admin/firestore";
-
 export class ValidWordLister {
-  private readonly firestore: Firestore;
-
-  constructor(app: App) {
-    this.firestore = getFirestore(app);
-  }
+  constructor(
+    private readonly accountId: string,
+    private readonly namespaceId: string,
+    private readonly token: string,
+  ) {}
 
   public async list(): Promise<string[]> {
-    return (await this.firestore.collection("definitionEvents").listDocuments())
-      .map(({ id }) => id)
-      .filter((word) => word.toLowerCase() === word);
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/keys`,
+      {
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${this.token}`,
+        },
+      },
+    );
+    const body = await response.json();
+
+    return body;
   }
 }
