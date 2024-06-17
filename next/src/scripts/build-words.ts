@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 import { cloudflare } from "@/environment.js";
 
+const dataDirectory = "data";
+
 export const validWordLister = new ValidWordLister(
   cloudflare.accountId,
   cloudflare.apiToken,
