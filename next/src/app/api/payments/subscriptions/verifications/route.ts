@@ -1,4 +1,5 @@
 import { validateToken } from "@dictionary/domain/validation";
+import { valibot } from "onerpc/validation";
 import { boolean } from "valibot";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
@@ -12,7 +13,7 @@ export const runtime = "nodejs";
 
 export const POST = rpcServer.mutate(
   validateToken,
-  boolean(),
+  valibot(boolean()),
   async (token, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
       headers.get("authorization"),

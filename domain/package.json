@@ -33,13 +33,13 @@
     "@raviqqe/prompt-engine": "^0.2.1",
     "dayjs": "^1.11.11",
     "json-canonicalize": "^1.0.6",
-    "valibot": "^0.30.0"
+    "valibot": "^0.32.0"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^2.0.14",
     "@raviqqe/tsconfig": "^1.0.9",
     "eslint": "^8.57.0",
-    "tsx": "^4.15.5",
+    "tsx": "^4.15.6",
     "typescript": "^5.4.5",
     "vite": "^5.3.1",
     "vite-tsconfig-paths": "^4.3.2",
