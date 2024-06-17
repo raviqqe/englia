@@ -6,6 +6,7 @@ import { cloudflare } from "@/environment.js";
 const dataDirectory = "data";
 
 await mkdir(dataDirectory, { recursive: true });
+
 await writeFile(
   join(dataDirectory, "words.json"),
   JSON.stringify(
