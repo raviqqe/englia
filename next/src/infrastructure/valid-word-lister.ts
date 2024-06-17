@@ -19,11 +19,14 @@ export class ValidWordLister {
     private readonly namespaceId: string,
   ) {}
 
-  public async list(): Promise<string[]> {
+  public async list(
+    cursor?: string,
+  ): Promise<{ cursor: string | null; words: string[] }> {
     const url = new URL(
       `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/keys`,
     );
 
+    url.searchParams.set("cursor", cursor ?? "");
     url.searchParams.set("prefix", "word-definitions:v1:");
     url.searchParams.set("limit", "1000");
 
@@ -35,8 +38,11 @@ export class ValidWordLister {
     });
     const body = parse(responseSchema, await response.json());
 
-    return body.result
-      .map(({ name }) => last(name.split(":")) ?? "")
-      .filter(Boolean);
+    return {
+      words: body.result
+        .map(({ name }) => last(name.split(":")) ?? "")
+        .filter(Boolean),
+      cursor: body.result_info.cursor || null,
+    };
   }
 }
