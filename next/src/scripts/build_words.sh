@@ -3,10 +3,9 @@
 set -e
 
 if [ -r .env.local ]; then
-  . .env.local
-  export CLOUDFLARE_ACCOUNT_ID
-  export CLOUDFLARE_API_TOKEN
-  export CLOUDFLARE_KV_NAMESPACE_ID
+  for line in $(cat .env.local); do
+    export $line
+  done
 fi
 
 tsx src/scripts/build-words.ts
