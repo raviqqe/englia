@@ -1,8 +1,8 @@
 export class ValidWordLister {
   constructor(
     private readonly accountId: string,
-    private readonly namespaceId: string,
     private readonly token: string,
+    private readonly namespaceId: string,
   ) {}
 
   public async list(): Promise<string[]> {
