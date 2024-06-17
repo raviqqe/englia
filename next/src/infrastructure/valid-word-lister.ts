@@ -33,18 +33,18 @@ export class ValidWordLister {
 
     const response = await fetch(url, {
       headers: {
+        authorization: `Bearer ${this.token}`,
         // eslint-disable-next-line @typescript-eslint/naming-convention
         "content-type": "application/json",
-        authorization: `Bearer ${this.token}`,
       },
     });
     const body = parse(responseSchema, await response.json());
 
     return {
+      cursor: body.result_info.cursor || null,
       words: body.result
         .map(({ name }) => last(name.split(":")) ?? "")
         .filter(Boolean),
-      cursor: body.result_info.cursor || null,
     };
   }
 }
