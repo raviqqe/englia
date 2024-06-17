@@ -22,6 +22,7 @@ do {
   words.push(...result.words);
   cursor = result.cursor;
 
+  // eslint-disable-next-line no-console
   console.log({ count: words.length, cursor: last(words) });
 } while (cursor);
 
