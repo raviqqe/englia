@@ -7,13 +7,18 @@ const dataDirectory = "data";
 
 await mkdir(dataDirectory, { recursive: true });
 
-await writeFile(
-  join(dataDirectory, "words.json"),
-  JSON.stringify(
-    await new ValidWordLister(
-      cloudflare.accountId,
-      cloudflare.apiToken,
-      cloudflare.kv.namespaceId,
-    ).list(),
-  ),
-);
+const words = [];
+let cursor;
+
+do {
+  const result = await new ValidWordLister(
+    cloudflare.accountId,
+    cloudflare.apiToken,
+    cloudflare.kv.namespaceId,
+  ).list();
+
+  words.push(...result.words);
+  cursor = result.cursor;
+} while (cursor);
+
+await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
