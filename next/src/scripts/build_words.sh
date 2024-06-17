@@ -3,8 +3,7 @@
 set -e
 
 if [ -r .env.local ]; then
-  . .env.local
-  export FIREBASE_SERVICE_ACCOUNT
+  eval "$(cat .env.local | grep -v '^#' | sed 's/^/export /')"
 fi
 
 tsx src/scripts/build-words.ts

@@ -1,25 +1,32 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import configuration from "@/configuration.json";
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
+import { last } from "@raviqqe/loscore";
+import { cloudflare } from "@/environment.js";
 import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 
 const dataDirectory = "data";
-const firebaseKeyName = "FIREBASE_SERVICE_ACCOUNT";
-
-const firebaseKeyPath = await new GoogleServiceAccountInitializer().initialize(
-  firebaseKeyName,
+const lister = new ValidWordLister(
+  cloudflare.accountId,
+  cloudflare.apiToken,
+  cloudflare.kv.namespaceId,
 );
-const firebaseApp = new FirebaseAdminInitializer(
-  configuration.firebase.app.storageBucket,
-  firebaseKeyPath,
-).initialize();
-
-export const validWordLister = new ValidWordLister(firebaseApp);
 
 await mkdir(dataDirectory, { recursive: true });
+
+const words = [];
+let cursor: string | null = null;
+
+do {
+  const result = await lister.list(cursor ?? undefined);
+
+  words.push(...result.words);
+  cursor = result.cursor;
+
+  // eslint-disable-next-line no-console
+  console.log({ count: words.length, cursor: last(words) });
+} while (cursor);
+
 await writeFile(
   join(dataDirectory, "words.json"),
-  JSON.stringify(await validWordLister.list()),
+  JSON.stringify(words.toSorted()),
 );
