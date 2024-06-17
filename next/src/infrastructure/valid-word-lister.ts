@@ -43,7 +43,7 @@ export class ValidWordLister {
     return {
       cursor: body.result_info.cursor || null,
       words: body.result
-        .map(({ name }) => last(name.split(":")) ?? "")
+        .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
         .filter(Boolean),
     };
   }
