@@ -5,7 +5,7 @@ import { cloudflare } from "@/environment.js";
 
 const dataDirectory = "data";
 
-export const validWordLister = new ValidWordLister(
+const validWordLister = new ValidWordLister(
   cloudflare.accountId,
   cloudflare.apiToken,
   cloudflare.kv.namespaceId,
