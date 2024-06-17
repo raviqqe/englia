@@ -1,4 +1,4 @@
-import { minLength, object, parse, string } from "valibot";
+import { minLength, object, parse, pipe, string } from "valibot";
 import { type PartOfSpeechDefinition } from "../part-of-speech-definition.js";
 import {
   type WordDefinition,
@@ -57,8 +57,8 @@ const findPartOfSpeechDefinition = (
     .find(Boolean) ?? null;
 
 const simpleWordDefinitionType = object({
-  description: string([minLength(1)]),
-  partOfSpeech: string([minLength(1)]),
+  description: pipe(string(), minLength(1)),
+  partOfSpeech: pipe(string(), minLength(1)),
 });
 
 export const validateSimpleWordDefinition = (
