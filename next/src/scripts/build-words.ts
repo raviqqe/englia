@@ -20,6 +20,8 @@ do {
 
   words.push(...result.words);
   cursor = result.cursor;
+
+  console.log({ count: words.length });
 } while (cursor);
 
 await writeFile(
