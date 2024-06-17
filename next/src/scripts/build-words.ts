@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 import { cloudflare } from "@/environment.js";
+import { last } from "@raviqqe/loscore";
 
 const dataDirectory = "data";
 const lister = new ValidWordLister(
@@ -13,15 +14,15 @@ const lister = new ValidWordLister(
 await mkdir(dataDirectory, { recursive: true });
 
 const words = [];
-let cursor;
+let cursor: string | null = null;
 
 do {
-  const result = await lister.list();
+  const result = await lister.list(cursor ?? undefined);
 
   words.push(...result.words);
   cursor = result.cursor;
 
-  console.log({ count: words.length });
+  console.log({ count: words.length, cursor: last(words) });
 } while (cursor);
 
 await writeFile(
