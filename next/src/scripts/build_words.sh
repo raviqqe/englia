@@ -3,7 +3,7 @@
 set -e
 
 if [ -r .env.local ]; then
-  for line in $(cat .env.local); do
+  for line in $(cat .env.local | grep -v '^#'); do
     export $line
   done
 fi
