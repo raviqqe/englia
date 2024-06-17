@@ -7,8 +7,8 @@ import {
   parse,
   union,
   record,
-  object,
   pipe,
+  looseObject,
 } from "valibot";
 
 // This script enforces the use of a browser bundle in a package.
@@ -20,7 +20,7 @@ const [, , module] = parse(
 const path = `node_modules/${module}/package.json`;
 
 const json = parse(
-  object({
+  looseObject({
     exports: record(string(), union([record(string(), unknown()), string()])),
   }),
   JSON.parse(await readFile(path, "utf-8")),
