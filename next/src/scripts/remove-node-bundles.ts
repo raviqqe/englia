@@ -8,19 +8,21 @@ import {
   union,
   record,
   object,
-  never,
+  pipe,
 } from "valibot";
 
 // This script enforces the use of a browser bundle in a package.
 
 const [, , module] = parse(
-  tuple([unknown(), unknown(), string([minLength(1)])]),
+  tuple([unknown(), unknown(), pipe(string(), minLength(1))]),
   process.argv,
 );
 const path = `node_modules/${module}/package.json`;
 
 const json = parse(
-  object({ exports: record(union([record(unknown()), string()])) }, never()),
+  object({
+    exports: record(string(), union([record(string(), unknown()), string()])),
+  }),
   JSON.parse(await readFile(path, "utf-8")),
 );
 
