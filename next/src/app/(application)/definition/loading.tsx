@@ -6,6 +6,8 @@ import systemStyles from "@/app/system.module.css";
 import configuration from "@/configuration.json";
 import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
 
+export const runtime = "nodejs";
+
 export default async (): Promise<JSX.Element> => {
   const definition = await wordDefinitionFinder.find(configuration.loaderWord);
 
