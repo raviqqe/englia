@@ -23,7 +23,7 @@
     "lint:js": "eslint --cache src bench playwright",
     "lint:css": "stylelint 'src/**/*.scss'",
     "lint:spell": "cspell '**/*.{md,scss,ts,tsx}'",
-    "format": "prettier --write '{asset,src,test}/**/*.{json,html,scss,svg,ts,tsx}'",
+    "format": "prettier --write '{asset,data,src,test}/**/*.{json,html,scss,svg,ts,tsx}'",
     "test": "vitest",
     "test:integration": "playwright test",
     "test:parse": "tsx src/scripts/parse.ts",
