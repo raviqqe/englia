@@ -3,6 +3,7 @@ import {
   partOfSpeechType,
   wordType,
 } from "@dictionary/domain/validation";
+import { valibot } from "onerpc/validation";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "@/app/utility.js";
 import { exampleLister } from "@/main/edge/example-lister.js";
@@ -11,12 +12,14 @@ import { rpcServer } from "@/main/edge/rpc-server.js";
 export const runtime = "nodejs";
 
 export const GET = rpcServer.queryStream(
-  object({
-    description: optional(descriptionType),
-    partOfSpeech: optional(partOfSpeechType),
-    word: wordType,
-  }),
-  string(),
+  valibot(
+    object({
+      description: optional(descriptionType),
+      partOfSpeech: optional(partOfSpeechType),
+      word: wordType,
+    }),
+  ),
+  valibot(string()),
   async function* ({
     description,
     partOfSpeech,

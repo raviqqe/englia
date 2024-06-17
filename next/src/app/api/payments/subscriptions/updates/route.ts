@@ -1,3 +1,4 @@
+import { valibot } from "onerpc/validation";
 import { void_ } from "valibot";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import {
@@ -10,8 +11,8 @@ import {
 export const runtime = "nodejs";
 
 export const POST = rpcServer.mutate(
-  void_(),
-  void_(),
+  valibot(void_()),
+  valibot(void_()),
   async (_, { headers }) => {
     const userId = await httpRequestAuthorizer.authorize(
       headers.get("authorization"),

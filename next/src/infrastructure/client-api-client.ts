@@ -1,4 +1,7 @@
-import { type ThesaurusWord, type SimpleWordDefinition } from "@dictionary/domain";
+import {
+  type ThesaurusWord,
+  type SimpleWordDefinition,
+} from "@dictionary/domain";
 import { type Auth } from "firebase/auth";
 import { Client, query, queryStream } from "onerpc/client";
 import type * as antonymApi from "@/app/api/antonyms/route.js";

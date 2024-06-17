@@ -43,10 +43,10 @@
     "htmlparser2": "^9.1.0",
     "json-canonicalize": "^1.0.6",
     "noop-tag": "^2.0.0",
-    "onerpc": "^0.4.26",
+    "onerpc": "^0.5.1",
     "openai": "^4.51.0",
     "tiny-async-pool": "^2.1.0",
-    "valibot": "^0.30.0"
+    "valibot": "^0.32.0"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.1",

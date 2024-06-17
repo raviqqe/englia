@@ -1,19 +1,24 @@
-import { array, maxLength, parse, string } from "valibot";
+import { array, maxLength, parse, pipe, string } from "valibot";
 import configuration from "./configuration.json";
 
-export const wordType = string([maxLength(configuration.limit.wordLength)]);
-
-export const descriptionType = string([
-  maxLength(configuration.limit.descriptionLength),
-]);
-
-export const partOfSpeechType = string([
+export const wordType = pipe(
+  string(),
   maxLength(configuration.limit.wordLength),
-]);
+);
+
+export const descriptionType = pipe(
+  string(),
+  maxLength(configuration.limit.descriptionLength),
+);
+
+export const partOfSpeechType = pipe(
+  string(),
+  maxLength(configuration.limit.wordLength),
+);
 
 const wordArrayType = array(wordType);
 
-const tokenType = string([maxLength(configuration.limit.tokenLength)]);
+const tokenType = pipe(string(), maxLength(configuration.limit.tokenLength));
 
 export const validateWord = (word: unknown): string => parse(wordType, word);
 
