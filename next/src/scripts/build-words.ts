@@ -22,4 +22,7 @@ do {
   cursor = result.cursor;
 } while (cursor);
 
-await writeFile(join(dataDirectory, "words.json"), JSON.stringify(words));
+await writeFile(
+  join(dataDirectory, "words.json"),
+  JSON.stringify(words.toSorted()),
+);
