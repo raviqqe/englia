@@ -44,7 +44,7 @@
     "json-canonicalize": "^1.0.6",
     "noop-tag": "^2.0.0",
     "onerpc": "^0.4.26",
-    "openai": "^4.49.1",
+    "openai": "^4.51.0",
     "tiny-async-pool": "^2.1.0",
     "valibot": "^0.30.0"
   },
