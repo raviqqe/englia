@@ -5,14 +5,14 @@ import { cloudflare } from "@/environment.js";
 
 const dataDirectory = "data";
 
-const validWordLister = new ValidWordLister(
-  cloudflare.accountId,
-  cloudflare.apiToken,
-  cloudflare.kv.namespaceId,
-);
-
 await mkdir(dataDirectory, { recursive: true });
 await writeFile(
   join(dataDirectory, "words.json"),
-  JSON.stringify(await validWordLister.list()),
+  JSON.stringify(
+    await new ValidWordLister(
+      cloudflare.accountId,
+      cloudflare.apiToken,
+      cloudflare.kv.namespaceId,
+    ).list(),
+  ),
 );
