@@ -1,6 +1,6 @@
+import configuration from "@dictionary/application/configuration";
 import { headers } from "next/headers.js";
 import words from "@/../data/words.json";
-import configuration from "@/configuration.json";
 import { httpClient } from "@/main/edge/http-client.js";
 
 const limit = 10000;

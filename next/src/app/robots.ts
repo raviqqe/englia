@@ -1,5 +1,5 @@
+import configuration from "@dictionary/application/configuration";
 import { type MetadataRoute } from "next";
-import configuration from "@/configuration.json";
 
 export default (): MetadataRoute.Robots => ({
   rules: [

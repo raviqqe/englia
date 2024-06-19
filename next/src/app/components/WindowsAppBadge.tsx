@@ -1,6 +1,6 @@
+import configuration from "@dictionary/application/configuration";
 import { FaWindows } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.jsx";
-import configuration from "@/configuration.json";
 
 export const WindowsAppBadge = (): JSX.Element => (
   <AppBadge

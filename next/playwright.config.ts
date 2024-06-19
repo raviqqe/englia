@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import configuration from "./src/configuration.json" with { type: "json" };
+import configuration from "@dictionary/application/configuration";
 
 export default defineConfig({
   testDir: "./playwright",

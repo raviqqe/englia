@@ -1,8 +1,10 @@
+import {
+  AwsS3Bucket,
+  AwsS3Cache,
+  CloudflareKvCache,
+} from "@dictionary/application/infrastructure";
 import { beforeEach, describe, bench } from "vitest";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
 
 const getKey = "foo";
 const setKey = "bar";

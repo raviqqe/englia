@@ -1,5 +1,5 @@
-import configuration from "@/configuration.json";
-import { FirebaseInitializer } from "@/infrastructure/firebase/firebase-initializer.js";
+import configuration from "@dictionary/application/configuration";
+import { FirebaseInitializer } from "@dictionary/application/infrastructure";
 
 export const firebaseApp = new FirebaseInitializer(
   configuration.firebase.app,

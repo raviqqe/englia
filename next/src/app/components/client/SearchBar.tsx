@@ -1,5 +1,6 @@
 "use client";
 
+import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
@@ -8,7 +9,6 @@ import { startTransition, useCallback, useId, useState } from "react";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { decodeParameters, sanitizeInput } from "@/app/utility.js";
-import configuration from "@/configuration.json";
 
 interface Props {
   className?: string;

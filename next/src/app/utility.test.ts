@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import configuration from "@dictionary/application/configuration";
 import { parseDefinition } from "@dictionary/wiktionary";
 import { describe, expect, it } from "vitest";
 import {
@@ -9,7 +10,6 @@ import {
   generateWordDefinitionDescription,
   sanitizeInput,
 } from "./utility.js";
-import configuration from "@/configuration.json";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {

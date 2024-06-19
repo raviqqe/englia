@@ -5,13 +5,25 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./domain": {
-      "default": "./dist/domain.js",
-      "types": "./dist/domain.d.ts"
+    "./application": {
+      "types": "./dist/application.d.ts",
+      "default": "./dist/application.js"
+    },
+    "./infrastructure": {
+      "types": "./dist/infrastructure.d.ts",
+      "default": "./dist/infrastructure.js"
+    },
+    "./infrastructure/node": {
+      "types": "./dist/infrastructure/node.d.ts",
+      "default": "./dist/infrastructure/node.js"
+    },
+    "./configuration": {
+      "types": "./dist/configuration.d.ts",
+      "default": "./dist/configuration.js"
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp src/configuration.json dist",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",

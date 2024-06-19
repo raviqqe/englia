@@ -1,13 +1,17 @@
+import configuration from "@dictionary/application/configuration";
+import {
+  type SubscriptionRepository,
+  type UserRepository,
+} from "@dictionary/application/infrastructure";
+import {
+  FirebaseAdminInitializer,
+  FirestoreSubscriptionRepository,
+  FirestoreUserRepository,
+  GooglePlayPurchaseManager,
+  GoogleServiceAccountInitializer,
+  HttpRequestAuthorizer,
+} from "@dictionary/application/infrastructure/node";
 import { errorReporter } from "./edge/error-reporter.js";
-import configuration from "@/configuration.json";
-import { FirebaseAdminInitializer } from "@/infrastructure/firebase/firebase-admin-initializer.js";
-import { FirestoreSubscriptionRepository } from "@/infrastructure/firebase/firestore-subscription-repository.js";
-import { FirestoreUserRepository } from "@/infrastructure/firebase/firestore-user-repository.js";
-import { GooglePlayPurchaseManager } from "@/infrastructure/google-play-purchase-manager.js";
-import { GoogleServiceAccountInitializer } from "@/infrastructure/google-service-account-initializer.js";
-import { HttpRequestAuthorizer } from "@/infrastructure/http-request-authorizer.js";
-import { type SubscriptionRepository } from "@/infrastructure/subscription-repository.js";
-import { type UserRepository } from "@/infrastructure/user-repository.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

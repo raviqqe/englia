@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import classNames from "classnames/bind.js";
 import { defaultImport } from "default-import";
 import { Roboto_Slab } from "next/font/google";
@@ -17,7 +18,6 @@ import { HorizontalSeparator } from "../components/HorizontalSeparator.jsx";
 import { Image } from "../components/Image.jsx";
 import styles from "./Menu.module.css";
 import { MenuItem } from "./MenuItem.jsx";
-import configuration from "@/configuration.json";
 
 const Link = defaultImport(defaultLink);
 

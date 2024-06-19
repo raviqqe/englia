@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { ValidWordLister } from "@dictionary/application/infrastructure";
 import { last } from "@raviqqe/loscore";
 import { cloudflare } from "@/environment.js";
-import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
 
 const dataDirectory = "data";
 const lister = new ValidWordLister(

@@ -1,15 +1,17 @@
+import configuration from "@dictionary/application/configuration";
+import {
+  AwsS3Bucket,
+  AwsS3StreamCache,
+  CachedThesaurusService,
+  CloudflareKvCache,
+  IterableCache,
+  OpenAiThesaurusService,
+  StreamCachedThesaurusService,
+  ThesaurusWordStreamCache,
+  type ThesaurusService,
+} from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
-import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { IterableCache } from "@/infrastructure/iterable-cache.js";
-import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
-import { StreamCachedThesaurusService } from "@/infrastructure/stream-cached-thesaurus-service.js";
-import { ThesaurusWordStreamCache } from "@/infrastructure/thesaurus-word-stream-cache.js";
-import { type ThesaurusService } from "@/infrastructure.js";
 
 export const synonymService: ThesaurusService = new CachedThesaurusService(
   new StreamCachedThesaurusService(

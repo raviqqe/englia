@@ -1,5 +1,6 @@
 "use client";
 
+import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation.js";
@@ -21,7 +22,6 @@ import styles from "./WordList.module.css";
 import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
 import { useFake } from "@/app/hooks/fake.js";
 import { useMemoRetry } from "@/app/hooks/memo-retry.js";
-import configuration from "@/configuration.json";
 import { wordListRepository } from "@/main/client/word-list-repository.js";
 import { wordListUpdater } from "@/main/client/word-list-updater.js";
 import { wordListWordLister } from "@/main/client/word-list-word-lister.js";

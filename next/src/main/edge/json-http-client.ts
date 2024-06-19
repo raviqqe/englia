@@ -1,6 +1,8 @@
+import {
+  DefaultJsonHttpClient,
+  type JsonHttpClient,
+} from "@dictionary/application/infrastructure";
 import { httpClient } from "./http-client.js";
-import { DefaultJsonHttpClient } from "@/infrastructure/http/default-json-http-client.js";
-import { type JsonHttpClient } from "@/infrastructure/http/json-http-client.js";
 
 export const jsonHttpClient: JsonHttpClient = new DefaultJsonHttpClient(
   httpClient,

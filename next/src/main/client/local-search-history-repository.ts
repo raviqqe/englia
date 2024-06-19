@@ -1,6 +1,8 @@
-import configuration from "@/configuration.json";
-import { LocalSearchHistoryRepository } from "@/infrastructure/local-search-history-repository.js";
-import { type SearchHistoryRepository } from "@/infrastructure.js";
+import configuration from "@dictionary/application/configuration";
+import {
+  LocalSearchHistoryRepository,
+  type SearchHistoryRepository,
+} from "@dictionary/application/infrastructure";
 
 export const localSearchHistoryRepository: SearchHistoryRepository =
   new LocalSearchHistoryRepository(configuration.searchHistory.limit);
