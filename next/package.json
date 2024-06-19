@@ -16,7 +16,6 @@
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
-    "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
     "analyze": "ANALYZE=true npm run build",
     "start": "next start",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
