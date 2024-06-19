@@ -1,1 +1,1 @@
-export { default } from "./configuration.json";
+export { default } from "./configuration.json" with { type: "json" };
