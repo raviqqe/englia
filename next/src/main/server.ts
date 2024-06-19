@@ -1,5 +1,15 @@
-import { FirebaseAdminInitializer , FirestoreSubscriptionRepository , FirestoreUserRepository , GooglePlayPurchaseManager , GoogleServiceAccountInitializer , HttpRequestAuthorizer } from "@dictionary/application/infrastructure";
-import { type SubscriptionRepository , type UserRepository } from "@dictionary/application/infrastructure";
+import {
+  FirebaseAdminInitializer,
+  FirestoreSubscriptionRepository,
+  FirestoreUserRepository,
+  GooglePlayPurchaseManager,
+  GoogleServiceAccountInitializer,
+  HttpRequestAuthorizer,
+} from "@dictionary/application/infrastructure/node";
+import {
+  type SubscriptionRepository,
+  type UserRepository,
+} from "@dictionary/application/infrastructure";
 import { errorReporter } from "./edge/error-reporter.js";
 import configuration from "@dictionary/application/configuration";
 

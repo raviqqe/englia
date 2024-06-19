@@ -24,8 +24,6 @@ export * from "./infrastructure/firebase.js";
 export * from "./infrastructure/frequent-word-lister.js";
 export * from "./infrastructure/fuse-word-suggestion-service.js";
 export * from "./infrastructure/google-play-purchase-cancellation-controller.js";
-export * from "./infrastructure/google-play-purchase-manager.js";
-export * from "./infrastructure/google-service-account-initializer.js";
 export * from "./infrastructure/http.js";
 export * from "./infrastructure/iterable-cache.js";
 export * from "./infrastructure/local-search-history-repository.js";
