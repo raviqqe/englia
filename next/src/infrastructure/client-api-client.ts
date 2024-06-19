@@ -16,8 +16,8 @@ import type * as subscriptionVerificationApi from "@/app/api/payments/subscripti
 import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
-import * as application from "@dictionary/application/application";
 import * as infrastructure from "@dictionary/application/infrastructure";
+import { ExampleOptions } from "@dictionary/application/application";
 
 export class ClientApiClient implements infrastructure.ClientApiClient {
   private readonly client: Client = new Client(async () => ({
@@ -67,7 +67,7 @@ export class ClientApiClient implements infrastructure.ClientApiClient {
 
   public async *listExamples(
     word: string,
-    options: application.ExampleOptions,
+    options: ExampleOptions,
   ): AsyncIterable<string> {
     yield* queryStream<typeof exampleApi.GET>("/api/examples", {
       word,
