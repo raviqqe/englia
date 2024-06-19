@@ -1,5 +1,6 @@
 export * from "./infrastructure/authentication-controller.js";
 export * from "./infrastructure/cache.js";
+export * from "./infrastructure/cached-dictionary-service.js";
 export * from "./infrastructure/cached-repository.js";
 export * from "./infrastructure/client-api-client.js";
 export * from "./infrastructure/cloudflare.js";
@@ -21,6 +22,8 @@ export * from "./infrastructure/subscription-repository.js";
 export * from "./infrastructure/thesaurus-service.js";
 export * from "./infrastructure/user-repository.js";
 export * from "./infrastructure/valid-word-lister.js";
+export * from "./infrastructure/wikipedia-page-fetcher.js";
+export * from "./infrastructure/wiktionary-dictionary-service.js";
 export * from "./infrastructure/wiktionary-page-fetcher.js";
 export * from "./infrastructure/word-event-repository.js";
 export * from "./infrastructure/word-list-repository.js";
