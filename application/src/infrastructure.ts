@@ -2,6 +2,7 @@ export * from "./infrastructure/authentication-controller.js";
 export * from "./infrastructure/aws.js";
 export * from "./infrastructure/cache.js";
 export * from "./infrastructure/cached-dictionary-service.js";
+export * from "./infrastructure/cached-example-generation-service.js";
 export * from "./infrastructure/cached-repository.js";
 export * from "./infrastructure/client-api-client.js";
 export * from "./infrastructure/cloudflare.js";
