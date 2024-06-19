@@ -16,9 +16,9 @@ import type * as subscriptionVerificationApi from "@/app/api/payments/subscripti
 import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
-import { type ExampleOptions } from "@/application/example-lister.js";
+import * as application from "@dictionary/application/application";
 
-export class ClientApiClient {
+export class ClientApiClient implements application.ClientApiClient {
   private readonly client: Client = new Client(async () => ({
     headers: await this.getHeaders(),
   }));
@@ -66,7 +66,7 @@ export class ClientApiClient {
 
   public async *listExamples(
     word: string,
-    options: ExampleOptions,
+    options: application.ExampleOptions,
   ): AsyncIterable<string> {
     yield* queryStream<typeof exampleApi.GET>("/api/examples", {
       word,

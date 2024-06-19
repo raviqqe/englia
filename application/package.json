@@ -5,9 +5,13 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./domain": {
-      "default": "./dist/domain.js",
-      "types": "./dist/domain.d.ts"
+    "./application": {
+      "types": "./dist/application.d.ts",
+      "default": "./dist/application.js"
+    },
+    "./infrastructure": {
+      "types": "./dist/infrastructure.d.ts",
+      "default": "./dist/infrastructure.js"
     }
   },
   "scripts": {
