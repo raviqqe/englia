@@ -1,12 +1,12 @@
 import { firebaseApp } from "./firebase-app.js";
 import { firebaseAuth } from "./firebase-auth.js";
 import configuration from "@/configuration.json";
-import { CachedSearchHistoryRepository } from "@/infrastructure/cached-search-history-repository.js";
-import { FirestoreSearchHistoryRepository } from "@/infrastructure/firebase/firestore-search-history-repository.js";
+import { CachedSearchHistoryRepository } from "@dictionary/application/infrastructure";
+import { FirestoreSearchHistoryRepository } from "@dictionary/application/infrastructure";
 import {
   type CachedRepository,
   type SearchHistoryRepository,
-} from "@/infrastructure.js";
+} from "@dictionary/application/infrastructure";
 
 export const remoteSearchHistoryRepository: SearchHistoryRepository &
   CachedRepository = new CachedSearchHistoryRepository(

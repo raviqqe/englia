@@ -1,6 +1,6 @@
 import { firebaseAuth } from "./firebase-auth.js";
-import { FirebaseAuthenticationController } from "@/infrastructure/firebase/firebase-authentication-controller.js";
-import { type AuthenticationController } from "@/infrastructure.js";
+import { FirebaseAuthenticationController } from "@dictionary/application/infrastructure";
+import { type AuthenticationController } from "@dictionary/application/infrastructure";
 
 export const authenticationController: AuthenticationController =
   new FirebaseAuthenticationController(firebaseAuth);

@@ -2,7 +2,7 @@ import { wordSuggestionService } from "./word-suggestion-service.js";
 import { SimilarWordLister } from "@/application/similar-word-lister.js";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
+import { CloudflareKvCache } from "@dictionary/application/infrastructure";
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,

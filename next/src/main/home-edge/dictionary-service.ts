@@ -1,14 +1,14 @@
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
-import { CachedDictionaryService } from "@/infrastructure/cached-dictionary-service.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";
-import { WiktionaryDictionaryService } from "@/infrastructure/wiktionary-dictionary-service.js";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
-import { type DictionaryService } from "@/infrastructure.js";
+import { AwsS3Bucket } from "@dictionary/application/infrastructure";
+import { AwsS3Cache } from "@dictionary/application/infrastructure";
+import { CachedDictionaryService } from "@dictionary/application/infrastructure";
+import { CloudflareKvCache } from "@dictionary/application/infrastructure";
+import { CachedJsonHttpClient } from "@dictionary/application/infrastructure";
+import { WiktionaryDictionaryService } from "@dictionary/application/infrastructure";
+import { WiktionaryPageFetcher } from "@dictionary/application/infrastructure";
+import { type DictionaryService } from "@dictionary/application/infrastructure";
 
 export const dictionaryService: DictionaryService = new CachedDictionaryService(
   new WiktionaryDictionaryService(

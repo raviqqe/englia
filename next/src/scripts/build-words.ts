@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { last } from "@raviqqe/loscore";
 import { cloudflare } from "@/environment.js";
-import { ValidWordLister } from "@/infrastructure/valid-word-lister.js";
+import { ValidWordLister } from "@dictionary/application/infrastructure";
 
 const dataDirectory = "data";
 const lister = new ValidWordLister(

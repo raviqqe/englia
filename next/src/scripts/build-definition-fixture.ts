@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { minLength, parse, pipe, string, tuple } from "valibot";
-import { WiktionaryPageFetcher } from "@/infrastructure/wiktionary-page-fetcher.js";
+import { WiktionaryPageFetcher } from "@dictionary/application/infrastructure";
 import { jsonHttpClient } from "@/main/edge/json-http-client.js";
 
 const fixtureDirectory = "test/wiktionary/definition";

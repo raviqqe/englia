@@ -1,15 +1,15 @@
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { AwsS3StreamCache } from "@/infrastructure/aws/aws-s3-stream-cache.js";
-import { CachedThesaurusService } from "@/infrastructure/cached-thesaurus-service.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { IterableCache } from "@/infrastructure/iterable-cache.js";
-import { OpenAiThesaurusService } from "@/infrastructure/open-ai/open-ai-thesaurus-service.js";
-import { StreamCachedThesaurusService } from "@/infrastructure/stream-cached-thesaurus-service.js";
-import { ThesaurusWordStreamCache } from "@/infrastructure/thesaurus-word-stream-cache.js";
-import { type ThesaurusService } from "@/infrastructure.js";
+import { AwsS3Bucket } from "@dictionary/application/infrastructure";
+import { AwsS3StreamCache } from "@dictionary/application/infrastructure";
+import { CachedThesaurusService } from "@dictionary/application/infrastructure";
+import { CloudflareKvCache } from "@dictionary/application/infrastructure";
+import { IterableCache } from "@dictionary/application/infrastructure";
+import { OpenAiThesaurusService } from "@dictionary/application/infrastructure";
+import { StreamCachedThesaurusService } from "@dictionary/application/infrastructure";
+import { ThesaurusWordStreamCache } from "@dictionary/application/infrastructure";
+import { type ThesaurusService } from "@dictionary/application/infrastructure";
 
 export const antonymService: ThesaurusService = new CachedThesaurusService(
   new StreamCachedThesaurusService(

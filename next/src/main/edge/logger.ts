@@ -1,3 +1,3 @@
-import { ConsoleLogger } from "@/infrastructure/console-logger.js";
+import { ConsoleLogger } from "@dictionary/application/infrastructure";
 
 export const logger = new ConsoleLogger();

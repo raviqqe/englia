@@ -1,3 +1,3 @@
-import { ServerApiClient } from "@/infrastructure/server-api-client.js";
+import { ServerApiClient } from "@dictionary/application/infrastructure";
 
 export const serverApiClient = new ServerApiClient();

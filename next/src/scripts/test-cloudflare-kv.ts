@@ -1,6 +1,6 @@
 import * as environment from "@/environment.js";
-import { measureTime } from "@/infrastructure/benchmark.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
+import { measureTime } from "@dictionary/application/infrastructure";
+import { CloudflareKvCache } from "@dictionary/application/infrastructure";
 
 const key = "foo";
 

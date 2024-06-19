@@ -1,10 +1,10 @@
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@/infrastructure/aws/aws-s3-bucket.js";
-import { AwsS3Cache } from "@/infrastructure/aws/aws-s3-cache.js";
-import { CloudflareKvCache } from "@/infrastructure/cloudflare/cloudflare-kv-cache.js";
-import { CachedJsonHttpClient } from "@/infrastructure/http/cached-json-http-client.js";
-import { WikipediaPageFetcher } from "@/infrastructure/wikipedia-page-fetcher.js";
+import { AwsS3Bucket } from "@dictionary/application/infrastructure";
+import { AwsS3Cache } from "@dictionary/application/infrastructure";
+import { CloudflareKvCache } from "@dictionary/application/infrastructure";
+import { CachedJsonHttpClient } from "@dictionary/application/infrastructure";
+import { WikipediaPageFetcher } from "@dictionary/application/infrastructure";
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(
