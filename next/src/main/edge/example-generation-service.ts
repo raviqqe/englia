@@ -1,6 +1,12 @@
 import configuration from "@dictionary/application/configuration";
-import { AwsS3Bucket , AwsS3StreamCache , CachedExampleGenerationService , ExampleCache , OpenAiExampleGenerationService } from "@dictionary/application/infrastructure";
-import { type ExampleGenerationService } from "@dictionary/application/infrastructure";
+import {
+  AwsS3Bucket,
+  AwsS3StreamCache,
+  CachedExampleGenerationService,
+  ExampleCache,
+  OpenAiExampleGenerationService,
+  type ExampleGenerationService,
+} from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import * as environment from "@/environment.js";
 

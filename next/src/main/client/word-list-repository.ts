@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import { CachedWordListRepository , FirestoreWordListRepository } from "@dictionary/application/infrastructure";
 import {
+  CachedWordListRepository,
+  FirestoreWordListRepository,
   type CachedRepository,
   type WordListRepository,
 } from "@dictionary/application/infrastructure";

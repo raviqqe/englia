@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import { CachedSearchHistoryRepository , FirestoreSearchHistoryRepository } from "@dictionary/application/infrastructure";
 import {
+  CachedSearchHistoryRepository,
+  FirestoreSearchHistoryRepository,
   type CachedRepository,
   type SearchHistoryRepository,
 } from "@dictionary/application/infrastructure";
