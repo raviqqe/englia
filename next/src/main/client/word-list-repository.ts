@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { CachedWordListRepository , FirestoreWordListRepository } from "@dictionary/application/infrastructure";
 import {
   type CachedRepository,
@@ -5,7 +6,6 @@ import {
 } from "@dictionary/application/infrastructure";
 import { firebaseApp } from "./firebase-app.js";
 import { firebaseAuth } from "./firebase-auth.js";
-import configuration from "@dictionary/application/configuration";
 
 export const wordListRepository: WordListRepository & CachedRepository =
   new CachedWordListRepository(

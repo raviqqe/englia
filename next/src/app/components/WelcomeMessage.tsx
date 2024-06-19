@@ -1,6 +1,6 @@
+import configuration from "@dictionary/application/configuration";
 import { Card } from "./Card.jsx";
 import styles from "./WelcomeMessage.module.css";
-import configuration from "@dictionary/application/configuration";
 
 interface Props {
   className?: string;

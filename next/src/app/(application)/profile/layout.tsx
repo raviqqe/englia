@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { type ReactNode } from "react";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.jsx";
 import { AccountSettingItem } from "./AccountSettingItem.jsx";
@@ -9,7 +10,6 @@ import { ExternalLink } from "@/app/components/ExternalLink.jsx";
 import { Footer } from "@/app/components/Footer.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
-import configuration from "@dictionary/application/configuration";
 
 interface Props {
   children?: ReactNode;

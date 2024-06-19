@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import classNames from "classnames";
 import { type ReactNode } from "react";
@@ -8,7 +9,6 @@ import { Headline } from "./Headline.jsx";
 import styles from "./Splash.module.css";
 import { headlineFont } from "./utility.js";
 import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
-import configuration from "@dictionary/application/configuration";
 
 const pageCount = 5;
 

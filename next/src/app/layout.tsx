@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
 import { defaultImport } from "default-import";
 import { type Metadata } from "next";
@@ -6,7 +7,6 @@ import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
 import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
 import { ServiceWorker } from "./ServiceWorker.jsx";
-import configuration from "@dictionary/application/configuration";
 import "./global.css";
 
 const Script = defaultImport(defaultScript);

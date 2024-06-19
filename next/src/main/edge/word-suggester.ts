@@ -1,6 +1,6 @@
 import { WordSuggester } from "@dictionary/application/application";
-import { wordSuggestionService } from "./word-suggestion-service.js";
 import configuration from "@dictionary/application/configuration";
+import { wordSuggestionService } from "./word-suggestion-service.js";
 
 export const wordSuggester = new WordSuggester(
   wordSuggestionService,

@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { Suspense, type ReactNode } from "react";
 import systemStyles from "../../../system.module.css";
 import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
@@ -11,7 +12,6 @@ import { ReferenceList } from "@/app/components/server/ReferenceList.jsx";
 import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import { decodeParameters } from "@/app/utility.js";
-import configuration from "@dictionary/application/configuration";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 interface Props extends PageProps {

@@ -1,6 +1,6 @@
+import configuration from "@dictionary/application/configuration";
 import { type MetadataRoute } from "next";
 import words from "@/../data/words.json";
-import configuration from "@dictionary/application/configuration";
 
 const lastModified = new Date();
 

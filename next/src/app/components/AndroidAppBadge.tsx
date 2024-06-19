@@ -1,6 +1,6 @@
+import configuration from "@dictionary/application/configuration";
 import { FaAndroid } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.jsx";
-import configuration from "@dictionary/application/configuration";
 
 export const AndroidAppBadge = (): JSX.Element => (
   <AppBadge
