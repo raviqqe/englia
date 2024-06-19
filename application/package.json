@@ -12,7 +12,10 @@
     "./infrastructure": {
       "types": "./dist/infrastructure.d.ts",
       "default": "./dist/infrastructure.js"
-    }
+    },
+    "./configuration": {
+      "default": "./src/configuration.json"
+    },
   },
   "scripts": {
     "build": "tsc",
