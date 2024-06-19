@@ -1,10 +1,10 @@
-import { beforeEach, describe, bench } from "vitest";
-import * as environment from "@/environment.js";
 import {
   AwsS3Bucket,
   AwsS3Cache,
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
+import { beforeEach, describe, bench } from "vitest";
+import * as environment from "@/environment.js";
 
 const getKey = "foo";
 const setKey = "bar";
