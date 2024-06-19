@@ -1,5 +1,5 @@
 import { string, parse } from "valibot";
-import configuration from "./configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 const getEnvironmentVariable = (name: string): string =>
   parse(string(), process.env[name]);

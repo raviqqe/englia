@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { Suspense } from "react";
-import configuration from "../../../configuration.json";
+import configuration from "@dictionary/application/configuration";
 import systemStyles from "../../system.module.css";
 import styles from "./SideBar.module.css";
 import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import configuration from "../src/configuration.json" with { type: "json" };
+import configuration from "@dictionary/application/configuration";
 import { waitForInteraction } from "./utility.js";
 
 test("has a title", async ({ baseURL, page }) => {
