@@ -17,8 +17,9 @@ import type * as suggestionApi from "@/app/api/suggestions/route.js";
 import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 import * as application from "@dictionary/application/application";
+import * as infrastructure from "@dictionary/application/infrastructure";
 
-export class ClientApiClient implements application.ClientApiClient {
+export class ClientApiClient implements infrastructure.ClientApiClient {
   private readonly client: Client = new Client(async () => ({
     headers: await this.getHeaders(),
   }));
