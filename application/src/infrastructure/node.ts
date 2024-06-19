@@ -8,3 +8,4 @@ export * from "./firebase/firestore-word-event-repository.js";
 export * from "./google-play-purchase-manager.js";
 export * from "./google-service-account-initializer.js";
 export * from "./http-request-authorizer.js";
+export * from "./screenshot-capturer.js";

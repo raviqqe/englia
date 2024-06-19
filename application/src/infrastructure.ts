@@ -31,7 +31,6 @@ export * from "./infrastructure/logger.js";
 export * from "./infrastructure/open-ai.js";
 export * from "./infrastructure/proxy-dictionary-service.js";
 export * from "./infrastructure/purchase-controller.js";
-export * from "./infrastructure/screenshot-capturer.js";
 export * from "./infrastructure/search-history-repository.js";
 export * from "./infrastructure/server-api-client.js";
 export * from "./infrastructure/stream-cached-thesaurus-service.js";
