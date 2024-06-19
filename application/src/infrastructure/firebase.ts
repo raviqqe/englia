@@ -3,7 +3,6 @@ export * from "./firebase/firebase-authentication-controller.js";
 export * from "./firebase/firebase-initializer.js";
 export * from "./firebase/firebase-storage-cache.js";
 export * from "./firebase/firebase-storage-stream-cache.js";
-export * from "./firebase/firestore-cache.js";
 export * from "./firebase/firestore-current-user-repository.js";
 export * from "./firebase/firestore-search-history-repository.js";
 export * from "./firebase/firestore-subscription-repository.js";
