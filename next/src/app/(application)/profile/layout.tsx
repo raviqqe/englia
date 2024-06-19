@@ -9,7 +9,7 @@ import { ExternalLink } from "@/app/components/ExternalLink.jsx";
 import { Footer } from "@/app/components/Footer.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 interface Props {
   children?: ReactNode;

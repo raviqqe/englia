@@ -9,7 +9,7 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 const maxDescriptionLength = 150;
 

@@ -7,7 +7,7 @@ import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.jsx";
 import { useAutomaticAsyncIterable } from "@/app/hooks/async-iterable.js";
 import systemStyles from "@/app/system.module.css";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 import { clientApiClient } from "@/main/client/client-api-client.js";
 
 interface Props {

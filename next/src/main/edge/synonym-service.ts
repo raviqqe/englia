@@ -1,7 +1,7 @@
 import { AwsS3Bucket , AwsS3StreamCache , CachedThesaurusService , CloudflareKvCache , IterableCache , OpenAiThesaurusService , StreamCachedThesaurusService , ThesaurusWordStreamCache } from "@dictionary/application/infrastructure";
 import { type ThesaurusService } from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 import * as environment from "@/environment.js";
 
 export const synonymService: ThesaurusService = new CachedThesaurusService(

@@ -6,7 +6,7 @@ import { Section } from "@/app/components/Section.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 interface Props {
   pluralTitle: string;

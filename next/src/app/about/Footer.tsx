@@ -1,6 +1,6 @@
 import styles from "./Footer.module.css";
 import { LegalLinkList } from "@/app/components/LegalLinkList.jsx";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 export const Footer = (): JSX.Element => (
   <footer className={styles.container}>

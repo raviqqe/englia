@@ -3,7 +3,7 @@ import styles from "./loading.module.css";
 import { Loading } from "@/app/components/Loading.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import systemStyles from "@/app/system.module.css";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
 
 export default async (): Promise<JSX.Element> => {

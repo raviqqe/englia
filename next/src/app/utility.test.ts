@@ -9,7 +9,7 @@ import {
   generateWordDefinitionDescription,
   sanitizeInput,
 } from "./utility.js";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 describe(createTitle.name, () => {
   it("creates a title", () => {

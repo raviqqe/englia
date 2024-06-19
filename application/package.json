@@ -14,7 +14,8 @@
       "default": "./dist/infrastructure.js"
     },
     "./configuration": {
-      "default": "./src/configuration.json"
+      "types": "./dist/configuration.d.ts",
+      "default": "./dist/configuration.js"
     },
   },
   "scripts": {

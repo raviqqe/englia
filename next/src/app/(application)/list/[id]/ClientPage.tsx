@@ -9,7 +9,7 @@ import { Title } from "@/app/components/Title.jsx";
 import { WordList } from "@/app/components/client/WordList.jsx";
 import { useFake } from "@/app/hooks/fake.js";
 import { emptyName } from "@/app/utility.js";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 import { wordListFinder } from "@/main/client/word-list-finder.js";
 
 const fakeList = {

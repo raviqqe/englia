@@ -1,7 +1,7 @@
 import { AwsS3Bucket , AwsS3Cache , CachedDictionaryService , CloudflareKvCache , CachedJsonHttpClient , WiktionaryDictionaryService , WiktionaryPageFetcher } from "@dictionary/application/infrastructure";
 import { type DictionaryService } from "@dictionary/application/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 import * as environment from "@/environment.js";
 
 export const dictionaryService: DictionaryService = new CachedDictionaryService(

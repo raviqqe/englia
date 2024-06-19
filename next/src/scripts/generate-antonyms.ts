@@ -1,7 +1,7 @@
 import { OpenAiChatCompleter , OpenAiThesaurusService } from "@dictionary/application/infrastructure";
 import { OpenAI } from "openai";
 import { minLength, parse, pipe, string, tuple } from "valibot";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 // TODO Share logic with `generate-synonyms.ts`?
 

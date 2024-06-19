@@ -8,7 +8,7 @@ import { startTransition, useCallback, useId, useState } from "react";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { decodeParameters, sanitizeInput } from "@/app/utility.js";
-import configuration from "@/configuration.json";
+import configuration from "@dictionary/application/configuration";
 
 interface Props {
   className?: string;
