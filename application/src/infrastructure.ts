@@ -20,6 +20,7 @@ export * from "./infrastructure/logger.js";
 export * from "./infrastructure/open-ai.js";
 export * from "./infrastructure/search-history-repository.js";
 export * from "./infrastructure/server-api-client.js";
+export * from "./infrastructure/server-api-client.js";
 export * from "./infrastructure/subscription-repository.js";
 export * from "./infrastructure/thesaurus-service.js";
 export * from "./infrastructure/user-repository.js";
