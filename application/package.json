@@ -13,6 +13,10 @@
       "types": "./dist/infrastructure.d.ts",
       "default": "./dist/infrastructure.js"
     },
+    "./infrastructure/node": {
+      "types": "./dist/infrastructure/node.d.ts",
+      "default": "./dist/infrastructure/node.js"
+    },
     "./configuration": {
       "types": "./dist/configuration.d.ts",
       "default": "./dist/configuration.js"
