@@ -40,7 +40,6 @@ export * from "./infrastructure/server-api-client.js";
 export * from "./infrastructure/stream-cached-thesaurus-service.js";
 export * from "./infrastructure/subscription-repository.js";
 export * from "./infrastructure/thesaurus-service.js";
-export * from "./infrastructure/thesaurus-service.js";
 export * from "./infrastructure/thesaurus-word-stream-cache.js";
 export * from "./infrastructure/user-repository.js";
 export * from "./infrastructure/valid-word-lister.js";
