@@ -9,6 +9,7 @@ export * from "./infrastructure/cloudflare.js";
 export * from "./infrastructure/deletable-cache.js";
 export * from "./infrastructure/dictionary-service.js";
 export * from "./infrastructure/error-reporter.js";
+export * from "./infrastructure/example-cache.js";
 export * from "./infrastructure/example-generation-service.js";
 export * from "./infrastructure/firebase.js";
 export * from "./infrastructure/frequent-word-lister.js";
