@@ -1,5 +1,5 @@
 import { wordSuggestionService } from "./word-suggestion-service.js";
-import { SimilarWordLister } from "@/application/similar-word-lister.js";
+import { SimilarWordLister } from "@dictionary/application/application";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
 import { CloudflareKvCache } from "@dictionary/application/infrastructure";

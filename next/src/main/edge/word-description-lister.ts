@@ -1,5 +1,5 @@
 import { dictionaryService } from "./dictionary-service.js";
-import { WordDescriptionLister } from "@/application/word-description-lister.js";
+import { WordDescriptionLister } from "@dictionary/application/application";
 
 export const wordDescriptionLister = new WordDescriptionLister(
   dictionaryService,

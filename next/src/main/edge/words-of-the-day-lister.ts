@@ -1,6 +1,6 @@
 import { errorReporter } from "./error-reporter.js";
 import { textHttpClient } from "./text-http-client.js";
-import { WordsOfTheDayLister } from "@/application/words-of-the-day-lister.js";
+import { WordsOfTheDayLister } from "@dictionary/application/application";
 import * as environment from "@/environment.js";
 import { AwsS3Bucket } from "@dictionary/application/infrastructure";
 import { AwsS3Cache } from "@dictionary/application/infrastructure";
