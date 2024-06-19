@@ -1,13 +1,7 @@
+import { FirebaseAdminInitializer , FirestoreSubscriptionRepository , FirestoreUserRepository , GooglePlayPurchaseManager , GoogleServiceAccountInitializer , HttpRequestAuthorizer } from "@dictionary/application/infrastructure";
+import { type SubscriptionRepository , type UserRepository } from "@dictionary/application/infrastructure";
 import { errorReporter } from "./edge/error-reporter.js";
 import configuration from "@/configuration.json";
-import { FirebaseAdminInitializer } from "@dictionary/application/infrastructure";
-import { FirestoreSubscriptionRepository } from "@dictionary/application/infrastructure";
-import { FirestoreUserRepository } from "@dictionary/application/infrastructure";
-import { GooglePlayPurchaseManager } from "@dictionary/application/infrastructure";
-import { GoogleServiceAccountInitializer } from "@dictionary/application/infrastructure";
-import { HttpRequestAuthorizer } from "@dictionary/application/infrastructure";
-import { type SubscriptionRepository } from "@dictionary/application/infrastructure";
-import { type UserRepository } from "@dictionary/application/infrastructure";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";

@@ -1,12 +1,8 @@
+import { AwsS3Bucket , AwsS3StreamCache , CachedExampleGenerationService , ExampleCache , OpenAiExampleGenerationService } from "@dictionary/application/infrastructure";
+import { type ExampleGenerationService } from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import configuration from "@/configuration.json";
 import * as environment from "@/environment.js";
-import { AwsS3Bucket } from "@dictionary/application/infrastructure";
-import { AwsS3StreamCache } from "@dictionary/application/infrastructure";
-import { CachedExampleGenerationService } from "@dictionary/application/infrastructure";
-import { ExampleCache } from "@dictionary/application/infrastructure";
-import { OpenAiExampleGenerationService } from "@dictionary/application/infrastructure";
-import { type ExampleGenerationService } from "@dictionary/application/infrastructure";
 
 export const exampleGenerationService: ExampleGenerationService =
   new CachedExampleGenerationService(

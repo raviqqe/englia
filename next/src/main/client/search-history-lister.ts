@@ -1,8 +1,8 @@
+import { SearchHistoryLister } from "@dictionary/application/application";
 import { authenticationController } from "./authentication-controller.js";
 import { localSearchHistoryRepository } from "./local-search-history-repository.js";
 import { remoteSearchHistoryRepository } from "./remote-search-history-repository.js";
 import { subscriptionChecker } from "./subscription-checker.js";
-import { SearchHistoryLister } from "@dictionary/application/application";
 import configuration from "@/configuration.json";
 
 export const searchHistoryLister = new SearchHistoryLister(

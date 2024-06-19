@@ -1,7 +1,7 @@
 import { rmdir, mkdir } from "node:fs/promises";
+import { ScreenshotCapturer } from "@dictionary/application/infrastructure";
 import screenshotConfiguration from "@/../screenshots.json";
 import configuration from "@/configuration.json";
-import { ScreenshotCapturer } from "@dictionary/application/infrastructure";
 
 for (const [platform, options] of Object.entries(
   screenshotConfiguration.landing.sizes,

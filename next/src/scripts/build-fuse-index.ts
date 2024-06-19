@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { array, parse, string } from "valibot";
 import { FuseWordSuggestionService } from "@dictionary/application/infrastructure";
+import { array, parse, string } from "valibot";
 
 const dataDirectory = "data";
 

@@ -37,7 +37,6 @@ export * from "./infrastructure/purchase-controller.js";
 export * from "./infrastructure/screenshot-capturer.js";
 export * from "./infrastructure/search-history-repository.js";
 export * from "./infrastructure/server-api-client.js";
-export * from "./infrastructure/server-api-client.js";
 export * from "./infrastructure/stream-cached-thesaurus-service.js";
 export * from "./infrastructure/subscription-repository.js";
 export * from "./infrastructure/thesaurus-service.js";

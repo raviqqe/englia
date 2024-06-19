@@ -1,9 +1,8 @@
+import { BrowserPurchaseController , GooglePlayPurchaseCancellationController } from "@dictionary/application/infrastructure";
+import { type PurchaseController } from "@dictionary/application/infrastructure";
 import { clientApiClient } from "./client-api-client.js";
 import { errorReporter } from "./error-reporter.js";
 import configuration from "@/configuration.json";
-import { BrowserPurchaseController } from "@dictionary/application/infrastructure";
-import { GooglePlayPurchaseCancellationController } from "@dictionary/application/infrastructure";
-import { type PurchaseController } from "@dictionary/application/infrastructure";
 
 export const purchaseController: PurchaseController =
   new BrowserPurchaseController(

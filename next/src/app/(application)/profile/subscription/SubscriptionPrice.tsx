@@ -1,11 +1,11 @@
 "use client";
 
+import { type Price } from "@dictionary/application/infrastructure";
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.css";
 import { LoadingPlaceholder } from "@/app/components/LoadingPlaceholder.jsx";
 import { useLocale } from "@/app/hooks/locale.js";
 import configuration from "@/configuration.json";
-import { type Price } from "@dictionary/application/infrastructure";
 import { purchaseController } from "@/main/client/purchase-controller.js";
 
 const defaultPrice: Price = {
