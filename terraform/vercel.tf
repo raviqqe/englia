@@ -2,7 +2,6 @@ locals {
   serverless_function_region = "iad1"
   team_id                    = "team_CtXFKulhRPYZlIl3yKDuVQ5l"
   framework                  = "nextjs"
-  root_directory             = "next"
   build_command              = "cd .. && npm -ws run build"
 
   git_repository = {
@@ -18,10 +17,10 @@ locals {
 
 resource "vercel_project" "main" {
   name                       = "dictionary"
+  root_directory             = "next"
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
   framework                  = local.framework
-  root_directory             = local.root_directory
   build_command              = local.build_command
   git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
@@ -42,10 +41,10 @@ resource "vercel_project_domain" "deprecated" {
 
 resource "vercel_project" "node" {
   name                       = "dictionary-node"
+  root_directory             = "next-node"
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
   framework                  = local.framework
-  root_directory             = local.root_directory
   build_command              = local.build_command
   git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
