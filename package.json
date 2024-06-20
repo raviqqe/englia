@@ -1,7 +1,7 @@
 {
   "name": "dictionary",
   "type": "module",
-  "workspaces": ["domain", "wiktionary", "application", "next", "next-node"],
+  "workspaces": ["domain", "wiktionary", "application", "next-node", "next"],
   "devDependencies": {
     "cspell": "^8.8.4",
     "eslint": "^8.57.0"
