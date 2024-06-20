@@ -23,7 +23,7 @@ resource "vercel_project" "main" {
   framework                  = local.framework
   root_directory             = local.root_directory
   build_command              = local.build_command
-  git_repository             = local.github_repository
+  git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
 }
 
@@ -47,7 +47,7 @@ resource "vercel_project" "node" {
   framework                  = local.framework
   root_directory             = local.root_directory
   build_command              = local.build_command
-  git_repository             = local.github_repository
+  git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
 }
 
