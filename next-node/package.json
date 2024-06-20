@@ -13,7 +13,7 @@
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,ts}'",
     "format": "prettier --write 'src/**/*.ts'",
-    "test": "echo"
+    "test": "echo No test found"
   },
   "dependencies": {
     "@dictionary/application": "file:../application",
