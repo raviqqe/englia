@@ -7,8 +7,6 @@ import {
   subscriptionRepository,
 } from "@/main/server.js";
 
-export const runtime = "nodejs";
-
 export const GET = rpcServer.query(
   validateToken,
   valibot(object({ used: boolean() })),
