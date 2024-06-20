@@ -51,7 +51,7 @@ resource "vercel_project" "node" {
   vercel_authentication      = local.vercel_authentication
 }
 
-resource "vercel_project_domain" "main" {
-  project_id = vercel_project.main.id
+resource "vercel_project_domain" "node" {
+  project_id = vercel_project.node.id
   domain     = "node.englia.app"
 }
