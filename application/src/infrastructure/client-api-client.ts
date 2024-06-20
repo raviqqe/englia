@@ -16,8 +16,4 @@ export interface ClientApiClient {
   listSynonyms(word: string): AsyncIterable<ThesaurusWord>;
   listAntonyms(word: string): AsyncIterable<ThesaurusWord>;
   listExamples(word: string, options: ExampleOptions): AsyncIterable<string>;
-  isPurchaseTokenUsed(token: string): Promise<boolean>;
-  verifySubscription(token: string): Promise<boolean>;
-  acknowledgeSubscription(token: string): Promise<void>;
-  updateSubscriptionStatus(): Promise<void>;
 }

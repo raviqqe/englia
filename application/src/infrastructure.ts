@@ -29,6 +29,7 @@ export * from "./infrastructure/iterable-cache.js";
 export * from "./infrastructure/local-search-history-repository.js";
 export * from "./infrastructure/logger.js";
 export * from "./infrastructure/open-ai.js";
+export * from "./infrastructure/payment-api-client.js";
 export * from "./infrastructure/proxy-dictionary-service.js";
 export * from "./infrastructure/purchase-controller.js";
 export * from "./infrastructure/search-history-repository.js";
