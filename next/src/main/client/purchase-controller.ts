@@ -4,14 +4,14 @@ import {
   GooglePlayPurchaseCancellationController,
   type PurchaseController,
 } from "@dictionary/application/infrastructure";
-import { clientApiClient } from "./client-api-client.js";
 import { errorReporter } from "./error-reporter.js";
+import { paymentApiClient } from "./payment-api-client.js";
 
 export const purchaseController: PurchaseController =
   new BrowserPurchaseController(
     configuration.googlePlay.serviceUrl,
     configuration.googlePlay.subscriptionId,
-    clientApiClient,
+    paymentApiClient,
     new GooglePlayPurchaseCancellationController(
       configuration.googlePlay.packageName,
       configuration.googlePlay.subscriptionId,

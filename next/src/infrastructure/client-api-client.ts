@@ -15,8 +15,6 @@ import type * as synonymApi from "@/app/api/synonyms/route.js";
 import type * as variantApi from "@/app/api/variants/route.js";
 
 export class ClientApiClient implements infrastructure.ClientApiClient {
-  constructor() {}
-
   public async findSimpleWordDefinition(
     word: string,
   ): Promise<SimpleWordDefinition | null> {
