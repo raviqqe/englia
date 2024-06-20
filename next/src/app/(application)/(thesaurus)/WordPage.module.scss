@@ -1,3 +1,8 @@
 .container {
   composes: container from "./TopPage.module.css";
 }
+
+.titleContainer {
+  display: flex;
+  justify-content: space-between;
+}

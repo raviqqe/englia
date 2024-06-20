@@ -6,6 +6,7 @@ import styles from "./WordPage.module.css";
 import { AiBadge } from "@/app/components/AiBadge.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
+import { ShareButton } from "@/app/components/client/ShareButton.jsx";
 
 interface Props {
   word: string;
@@ -21,9 +22,12 @@ export const WordPage = async ({
   (await wordExistenceChecker.check(word)) ? (
     <>
       <div className={styles.container}>
-        <Title badge={<AiBadge />}>
-          {capitalize(pluralTitle)} of "{word}"
-        </Title>
+        <div className={styles.titleContainer}>
+          <Title badge={<AiBadge />}>
+            {capitalize(pluralTitle)} of "{word}"
+          </Title>
+          <ShareButton />
+        </div>
         {children}
       </div>
       <SideBar word={word} />
