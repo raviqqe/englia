@@ -24,6 +24,7 @@ const googlePlayDeveloperApiKeyPath =
 const firebaseKeyPath =
   await serviceAccountInitializer.initialize(firebaseKeyName);
 
+// TODO Move in configuration into this project.
 const firebaseApp = new FirebaseAdminInitializer(
   configuration.firebase.app.storageBucket,
   firebaseKeyPath,
