@@ -1,28 +1,15 @@
 {
-  "extends": "@raviqqe/react-tsconfig/tsconfig.json",
+  "extends": "@raviqqe/tsconfig/tsconfig.json",
   "compilerOptions": {
     "baseUrl": ".",
-    "jsx": "preserve",
     "paths": {
       "@/*": ["./src/*"]
-    },
-    "plugins": [
-      { "name": "next" },
-      {
-        "name": "typescript-plugin-css-modules",
-        "options": {
-          "goToDefinition": true,
-          "noUncheckedIndexedAccess": true
-        }
-      }
-    ]
+    }
   },
   "include": [
     ".next/types/**/*.ts",
     "next-env.d.ts",
     "src",
-    "bench",
-    "playwright"
   ],
   "exclude": ["node_modules"]
 }
