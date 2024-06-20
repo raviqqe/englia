@@ -18,7 +18,7 @@ locals {
 resource "vercel_project" "main" {
   name                       = "dictionary"
   root_directory             = "next"
-  build_command              = "cd .. && npm --workspace @dictionary/domain --workspace @dictionary/wiktionary --workspace @dictionary/application --workspace @dictionary/next run build"
+  build_command              = "cd .. && npm -ws run build"
   install_command            = local.install_command
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
