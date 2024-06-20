@@ -1,6 +1,6 @@
 import { object, parse, string } from "valibot";
-import { type ClientApiClient } from "./client-api-client.js";
 import { type ErrorReporter } from "./error-reporter.js";
+import { type PaymentApiClient } from "./payment-api-client.js";
 import { type PurchaseCancellationController } from "./purchase-cancellation-controller.js";
 import { type Price, type PurchaseController } from "./purchase-controller.js";
 
@@ -37,7 +37,7 @@ export class BrowserPurchaseController implements PurchaseController {
   constructor(
     private readonly serviceUrl: string,
     private readonly itemId: string,
-    private readonly clientApiClient: ClientApiClient,
+    private readonly paymentApiClient: PaymentApiClient,
     private readonly purchaseCancellationController: PurchaseCancellationController,
     private readonly errorReporter: ErrorReporter,
   ) {}
@@ -66,7 +66,7 @@ export class BrowserPurchaseController implements PurchaseController {
 
     try {
       token = parse(responseDetailsType, response.details).purchaseToken;
-      const verified = await this.clientApiClient.verifySubscription(token);
+      const verified = await this.paymentApiClient.verifySubscription(token);
 
       await response.complete(verified ? "success" : "fail");
     } catch (error) {
@@ -78,7 +78,7 @@ export class BrowserPurchaseController implements PurchaseController {
       return;
     }
 
-    await this.clientApiClient.acknowledgeSubscription(token);
+    await this.paymentApiClient.acknowledgeSubscription(token);
   }
 
   public async cancelSubscription(): Promise<void> {
@@ -96,7 +96,7 @@ export class BrowserPurchaseController implements PurchaseController {
 
     return (
       !!purchase &&
-      this.clientApiClient.isPurchaseTokenUsed(purchase.purchaseToken)
+      this.paymentApiClient.isPurchaseTokenUsed(purchase.purchaseToken)
     );
   }
 
