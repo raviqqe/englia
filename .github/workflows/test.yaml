@@ -16,7 +16,7 @@ jobs:
         with:
           cache: npm
       - run: npm ci
-      - run: npm --workspace @dictionary/domain --workspace @dictionary/wiktionary --workspace @dictionary/application run build
+      - run: npm --workspace @dictionary/domain --workspace @dictionary/wiktionary --workspace @dictionary/application --workspace @dictionary/next-node run build
       - run: npm run build:suggestion-index
         working-directory: next
       - run: npm run build:scss

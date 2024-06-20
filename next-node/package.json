@@ -4,11 +4,17 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    }
+  },
   "scripts": {
     "dev": "next dev",
     "start": "next start",
-    "build": "next build",
-    "build:tsc": "tsc",
+    "build": "npm run build:tsc && next build",
+    "build:tsc": "tsc --project tsconfig.library.json",
     "lint": "npm run lint:js && npm run lint:spell",
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,ts}'",
