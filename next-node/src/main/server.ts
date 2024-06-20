@@ -25,10 +25,7 @@ const firebaseKeyPath =
   await serviceAccountInitializer.initialize(firebaseKeyName);
 
 // TODO Move in configuration into this project.
-const firebaseApp = new FirebaseAdminInitializer(
-  configuration.firebase.app.storageBucket,
-  firebaseKeyPath,
-).initialize();
+const firebaseApp = new FirebaseAdminInitializer(firebaseKeyPath).initialize();
 
 // Infrastructure
 
