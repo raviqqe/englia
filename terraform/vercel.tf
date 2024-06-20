@@ -53,13 +53,5 @@ resource "vercel_project" "node" {
 
 resource "vercel_project_domain" "main" {
   project_id = vercel_project.main.id
-  domain     = "englia.app"
-}
-
-
-resource "vercel_project_domain" "deprecated" {
-  for_each   = toset(["www.englia.app", "code2d.org", "dictionary.code2d.org"])
-  project_id = vercel_project.main.id
-  domain     = each.value
-  redirect   = vercel_project_domain.main.domain
+  domain     = "node.englia.app"
 }
