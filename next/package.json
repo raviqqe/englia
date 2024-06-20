@@ -37,6 +37,7 @@
   "dependencies": {
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
+    "@dictionary/next-node": "file:../next-node",
     "@dictionary/wiktionary": "file:../wiktionary",
     "@mdx-js/loader": "^3.0.1",
     "@next/mdx": "^14.2.4",
