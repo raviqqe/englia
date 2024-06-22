@@ -1,0 +1,12 @@
+.container {
+  composes: container from "./WordDefinitionPreview.module.css";
+}
+
+.title {
+  color: var(--secondary-text-color);
+  margin-left: 0.2rem;
+}
+
+.content {
+  margin-top: 1rem;
+}

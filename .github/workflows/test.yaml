@@ -8,29 +8,6 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  next:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-      - run: npm ci
-      - run: npm run build:scss
-      - run: npm run build:svg
-      - run: npm run build:suggestion-index
-      - run: npm run build:tsc
-      - run: npm test
-      - run: npm run fixture:update
-  remix:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
-      - run: npm ci
-      - run: npm run build:remix
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -39,8 +16,12 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: tools/build_libraries.sh
       - run: npm run build:suggestion-index
-      - run: npm run lint
+        working-directory: next
+      - run: npm run build:scss
+        working-directory: next
+      - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
     steps:
@@ -49,21 +30,27 @@ jobs:
         with:
           cache: npm
       - run: npm ci
+      - run: tools/build_libraries.sh
       - run: npm run build:scss
-      - run: npm test
+        working-directory: next
+      - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
           cache: npm
       - run: npm ci
+      - run: tools/build_libraries.sh
       - run: npx playwright install --with-deps
+        working-directory: next
       - run: npm run build:suggestion-index
+        working-directory: next
       - run: npm run build:tsc
-      - run: npm run test:e2e
+        working-directory: next
+      - run: npm run test:integration
+        working-directory: next
   spell_check:
     runs-on: ubuntu-latest
     steps:
@@ -76,8 +63,6 @@ jobs:
       - uses: raviqqe/markdown-link-check@main
   test:
     needs:
-      - next
-      - remix
       - lint
       - unit_test
       - spell_check
