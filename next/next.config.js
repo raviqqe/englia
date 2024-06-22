@@ -16,7 +16,7 @@ const contentSecurityPolicy = builder({
     frameAncestors: [
       "'self'",
       "localhost:*",
-      configuration.domain,
+      configuration.domain.main,
       "*.vercel.app",
     ],
     mediaSrc: ["'none'"],
