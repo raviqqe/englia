@@ -8,6 +8,7 @@
     "dev": "next dev",
     "start": "next dev",
     "build": "src/scripts/build.sh",
+    "build:cloudflare": "src/scripts/build_cloudflare.sh",
     "build:tsc": "tsc",
     "build:scss": "sass src",
     "build:watch": "watchexec next build",
