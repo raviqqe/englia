@@ -6,7 +6,7 @@ export default defineConfig({
   expect: { timeout: 60000 },
   forbidOnly: !!process.env.CI,
   use: {
-    baseURL: `https://${configuration.domain}`,
+    baseURL: `https://${configuration.domain.main}`,
   },
   projects: [
     {
