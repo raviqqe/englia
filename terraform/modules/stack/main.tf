@@ -96,39 +96,3 @@ locals {
     CLOUDFLARE_R2_SECRET_ACCESS_KEY = sha256(cloudflare_api_token.main.value)
   }
 }
-
-resource "cloudflare_pages_project" "main" {
-  account_id        = var.cloudflare_account_id
-  name              = "dictionary"
-  production_branch = "main"
-
-  source {
-    type = "github"
-
-    config {
-      owner                         = "raviqqe"
-      repo_name                     = "dictionary"
-      production_branch             = "main"
-      pr_comments_enabled           = true
-      deployments_enabled           = true
-      production_deployment_enabled = true
-    }
-  }
-
-  build_config {
-    build_command   = "npm -ws run build"
-    destination_dir = "next/.next"
-  }
-
-  deployment_configs {
-    preview {
-      environment_variables = local.cloudflare_environment_variables
-      secrets               = local.cloudflare_secrets
-    }
-
-    production {
-      environment_variables = local.cloudflare_environment_variables
-      secrets               = local.cloudflare_secrets
-    }
-  }
-}
