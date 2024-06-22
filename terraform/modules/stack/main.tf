@@ -84,31 +84,26 @@ resource "vercel_project_environment_variable" "cloudflare_r2_secret_access_key"
 }
 
 resource "cloudflare_pages_project" "main" {
-  account_id        = "f037e56e89293a057740de681ac9abbe"
-  name              = "this-is-my-project-01"
+  account_id        = var.cloudflare_account_id
+  name              = "dictionary"
   production_branch = "main"
 
   source {
     type = "github"
+
     config {
-      owner                         = "cloudflare"
-      repo_name                     = "ninjakittens"
+      owner                         = "raviqqe"
+      repo_name                     = "dictionary"
       production_branch             = "main"
       pr_comments_enabled           = true
       deployments_enabled           = true
       production_deployment_enabled = true
-      preview_deployment_setting    = "custom"
-      preview_branch_includes       = ["dev", "preview"]
-      preview_branch_excludes       = ["main", "prod"]
     }
   }
 
   build_config {
-    build_command       = "npm run build"
-    destination_dir     = "build"
-    root_dir            = ""
-    web_analytics_tag   = "cee1c73f6e4743d0b5e6bb1a0bcaabcc"
-    web_analytics_token = "021e1057c18547eca7b79f2516f06o7x"
+    build_command   = "npm -ws run build"
+    destination_dir = "next/.next"
   }
 
   deployment_configs {
