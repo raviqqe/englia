@@ -14,7 +14,7 @@ export class PaymentApiClient implements infrastructure.PaymentApiClient {
     baseUrl: string,
   ) {
     this.client = new Client(async () => ({
-      baseUrl: baseUrl,
+      baseUrl,
       headers: await this.getHeaders(),
     }));
   }
