@@ -45,7 +45,7 @@
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/prompt-engine": "^0.2.1",
-    "@raviqqe/tsconfig": "^1.0.9",
+    "@raviqqe/tsconfig": "^1.1.0",
     "capture-website": "^4.1.0",
     "dayjs": "^1.11.11",
     "fastest-levenshtein": "^1.0.16",
@@ -62,7 +62,7 @@
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^2.0.14",
-    "@types/node": "^20.14.2",
+    "@types/node": "^20.14.8",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
     "eslint": "^8.57.0",
