@@ -23,7 +23,7 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm -ws run build"
+    build_command   = "npm ci && npm -ws run build && cd next && npx @cloudflare/next-on-pages@1"
     destination_dir = "next/.next"
   }
 
