@@ -28,7 +28,7 @@
     "cspell": "^8.9.1",
     "next": "^14.2.3",
     "onerpc": "^0.5.1",
-    "valibot": "^0.32.0"
+    "valibot": "^0.33.3"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^2.0.14",
