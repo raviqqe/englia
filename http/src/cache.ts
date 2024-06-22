@@ -1,3 +1,4 @@
+// TODO Create a `@dictionary/cache` package.
 export abstract class Cache<T> {
   public async getOrSet(key: string, getValue: () => Promise<T>): Promise<T> {
     const cached = await this.get(key);
