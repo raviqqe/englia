@@ -7,11 +7,17 @@ import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/up
 import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route.js";
 
 export class PaymentApiClient implements infrastructure.PaymentApiClient {
-  private readonly client: Client = new Client(async () => ({
-    headers: await this.getHeaders(),
-  }));
+  private readonly client: Client;
 
-  constructor(private readonly auth: Auth) {}
+  constructor(
+    private readonly auth: Auth,
+    baseUrl: string,
+  ) {
+    this.client = new Client(async () => ({
+      baseUrl,
+      headers: await this.getHeaders(),
+    }));
+  }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
     return (

@@ -8,7 +8,7 @@ for (const [platform, options] of Object.entries(
 )) {
   const directory = `asset/screenshots/landing/${platform}`;
 
-  const capturer = new ScreenshotCapturer(configuration.domain, directory);
+  const capturer = new ScreenshotCapturer(configuration.domain.main, directory);
 
   await mkdir(directory, { recursive: true });
   await rmdir(directory, { recursive: true });

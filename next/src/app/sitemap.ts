@@ -17,5 +17,5 @@ export default (): MetadataRoute.Sitemap =>
     ...words.map((word) => `/definition/${encodeURIComponent(word)}`),
   ].map((path) => ({
     lastModified,
-    url: new URL(path, `https://${configuration.domain}`).toString(),
+    url: new URL(path, `https://${configuration.domain.main}`).toString(),
   }));
