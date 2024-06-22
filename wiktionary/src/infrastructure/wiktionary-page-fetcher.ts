@@ -1,5 +1,5 @@
+import { type JsonHttpClient } from "@dictionary/http";
 import { object, parse, string, union } from "valibot";
-import { type JsonHttpClient } from "./http/json-http-client.js";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
 // spell-checker: disable-next-line

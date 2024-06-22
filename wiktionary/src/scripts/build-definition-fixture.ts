@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { WiktionaryPageFetcher } from "@dictionary/application/infrastructure";
+import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { minLength, parse, pipe, string, tuple } from "valibot";
-import { jsonHttpClient } from "@/main/edge/json-http-client.js";
 
 const fixtureDirectory = "test/wiktionary/definition";
 const [word] = parse(
@@ -10,7 +10,9 @@ const [word] = parse(
   process.argv.slice(2),
 );
 
-const page = await new WiktionaryPageFetcher(jsonHttpClient).fetch(word);
+const page = await new WiktionaryPageFetcher(
+  new DefaultJsonHttpClient(new FetchHttpClient()),
+).fetch(word);
 
 if (!page) {
   throw new Error("Page not found for: " + word);
