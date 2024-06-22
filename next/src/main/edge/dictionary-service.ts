@@ -1,6 +1,6 @@
 import {
-  ProxyDictionaryService,
   type DictionaryService,
+  ProxyDictionaryService,
 } from "@dictionary/application/infrastructure";
 import { serverApiClient } from "./server-api-client.js";
 
