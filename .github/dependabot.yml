@@ -8,8 +8,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    ignore:
-      - dependency-name: next
     open-pull-requests-limit: 20
   - package-ecosystem: terraform
     directory: /terraform
