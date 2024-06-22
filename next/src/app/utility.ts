@@ -65,7 +65,7 @@ export const buildAntonymUrl = (word: string): string =>
   buildWordLink("/antonym", word);
 
 export const buildCanonicalUrl = (path: string): string =>
-  `https://${configuration.domain}${path}`;
+  `https://${configuration.domain.main}${path}`;
 
 export const buildCanonicalWordUrl = (
   definition: WordDefinition | null,

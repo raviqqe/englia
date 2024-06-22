@@ -1,0 +1,12 @@
+{
+  "extends": "@raviqqe/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "dist",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [".next/types/**/*.ts", "next-env.d.ts", "src"],
+  "exclude": ["node_modules"]
+}

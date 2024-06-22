@@ -60,7 +60,7 @@ describe(buildCanonicalWordUrl.name, () => {
           },
         ],
       }),
-    ).toBe(`https://${configuration.domain}/definition/foo`);
+    ).toBe(`https://${configuration.domain.main}/definition/foo`);
   });
 
   it("builds a canonical word URL for a capitalized word", () => {
@@ -74,7 +74,7 @@ describe(buildCanonicalWordUrl.name, () => {
           },
         ],
       }),
-    ).toBe(`https://${configuration.domain}/definition/Foo`);
+    ).toBe(`https://${configuration.domain.main}/definition/Foo`);
   });
 });
 

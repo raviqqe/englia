@@ -18,14 +18,14 @@ export const GET = async (): Promise<Response> => {
     limit;
 
   const body = JSON.stringify({
-    host: configuration.domain,
+    host: configuration.domain.main,
     key: configuration.bing.indexNowKey,
-    keyLocation: `https://${configuration.domain}/${configuration.bing.indexNowKey}.txt`,
+    keyLocation: `https://${configuration.domain.main}/${configuration.bing.indexNowKey}.txt`,
     urlList: words
       .slice(start, start + limit)
       .map(
         (word) =>
-          `https://${configuration.domain}/definition/${encodeURIComponent(
+          `https://${configuration.domain.main}/definition/${encodeURIComponent(
             word,
           )}`,
       ),

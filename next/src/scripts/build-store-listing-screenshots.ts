@@ -9,7 +9,10 @@ for (const [platform, { sizes }] of Object.entries(
   for (const options of sizes) {
     const directory = `asset/screenshots/${platform}/${options.width}x${options.height}`;
 
-    const capturer = new ScreenshotCapturer(configuration.domain, directory);
+    const capturer = new ScreenshotCapturer(
+      configuration.domain.main,
+      directory,
+    );
 
     await mkdir(directory, { recursive: true });
     await rmdir(directory, { recursive: true });

@@ -7,8 +7,6 @@ import {
   httpRequestAuthorizer,
 } from "@/main/server.js";
 
-export const runtime = "nodejs";
-
 export const POST = rpcServer.mutate(
   validateToken,
   valibot(void_()),

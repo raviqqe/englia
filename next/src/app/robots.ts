@@ -39,5 +39,5 @@ export default (): MetadataRoute.Robots => ({
       userAgent: ["Bytespider", "DotBot", "MJ12bot", "SemrushBot"],
     },
   ],
-  sitemap: `https://${configuration.domain}/sitemap.xml`,
+  sitemap: `https://${configuration.domain.main}/sitemap.xml`,
 });
