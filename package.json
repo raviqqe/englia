@@ -11,6 +11,6 @@
   ],
   "devDependencies": {
     "cspell": "^8.9.1",
-    "eslint": "^8.57.0"
+    "eslint": "^9.5.0"
   }
 }
