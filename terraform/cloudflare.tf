@@ -31,11 +31,13 @@ resource "cloudflare_pages_project" "main" {
     preview {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = module.staging_stack.cloudflare_secrets
+      compatibility_flags   = ["nodejs_compat"]
     }
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = module.production_stack.cloudflare_secrets
+      compatibility_flags   = ["nodejs_compat"]
     }
   }
 }
