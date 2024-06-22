@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, it } from "vitest";
 import { textHttpClient } from "@dictionary/http/test";
+import { expect, it } from "vitest";
 import { WiktionaryWordsOfTheDayService } from "./wiktionary-words-of-the-day-service.js";
 
 const service = new WiktionaryWordsOfTheDayService(textHttpClient);
