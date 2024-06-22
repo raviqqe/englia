@@ -8,6 +8,6 @@ export const cacheInitializer = new CacheInitializer(
   frequentWordLister,
   httpClient,
   logger,
-  configuration.domain,
+  configuration.domain.main,
   configuration.cache.initialization.concurrency,
 );
