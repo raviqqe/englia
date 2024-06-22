@@ -83,6 +83,20 @@ resource "vercel_project_environment_variable" "cloudflare_r2_secret_access_key"
   value      = sha256(cloudflare_api_token.main.value)
 }
 
+locals {
+  cloudflare_environment_variables = {
+    CLOUDFLARE_ACCOUNT_ID       = var.cloudflare_account_id
+    CLOUDFLARE_KV_NAMESPACE_ID  = cloudflare_workers_kv_namespace.main.id
+    CLOUDFLARE_R2_BUCKET        = cloudflare_r2_bucket.main.name
+    CLOUDFLARE_R2_ACCESS_KEY_ID = cloudflare_api_token.main.id
+  }
+
+  cloudflare_secrets = {
+    CLOUDFLARE_API_TOKEN            = cloudflare_api_token.main.value
+    CLOUDFLARE_R2_SECRET_ACCESS_KEY = sha256(cloudflare_api_token.main.value)
+  }
+}
+
 resource "cloudflare_pages_project" "main" {
   account_id        = var.cloudflare_account_id
   name              = "dictionary"
@@ -108,25 +122,13 @@ resource "cloudflare_pages_project" "main" {
 
   deployment_configs {
     preview {
-      environment_variables = {
-        ENVIRONMENT = "preview"
-      }
-
-      secrets = {
-        TURNSTILE_SECRET = "1x0000000000000000000000000000000AA"
-      }
+      environment_variables = cloudflare_environment_variables
+      secrets               = cloudflare_secrets
     }
 
     production {
-      environment_variables = {
-        ENVIRONMENT = "production"
-        OTHER_VALUE = "other value"
-      }
-
-      secrets = {
-        TURNSTILE_SECRET       = "1x0000000000000000000000000000000AA"
-        TURNSTILE_INVIS_SECRET = "2x0000000000000000000000000000000AA"
-      }
+      environment_variables = cloudflare_environment_variables
+      secrets               = cloudflare_secrets
     }
   }
 }
