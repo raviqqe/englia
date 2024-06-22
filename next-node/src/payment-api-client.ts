@@ -20,31 +20,19 @@ export class PaymentApiClient implements infrastructure.PaymentApiClient {
   }
 
   public async isPurchaseTokenUsed(token: string): Promise<boolean> {
-    try {
-      return (
-        await this.client.query<typeof purchaseTokenApi.GET>(
-          "/api/payments/purchase-tokens",
-          token,
-        )
-      ).used;
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error(error);
-      throw error;
-    }
+    return (
+      await this.client.query<typeof purchaseTokenApi.GET>(
+        "/api/payments/purchase-tokens",
+        token,
+      )
+    ).used;
   }
 
   public async verifySubscription(token: string): Promise<boolean> {
-    try {
-      return this.client.mutate<typeof subscriptionVerificationApi.POST>(
-        "/api/payments/subscriptions/verifications",
-        token,
-      );
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error(error);
-      throw error;
-    }
+    return this.client.mutate<typeof subscriptionVerificationApi.POST>(
+      "/api/payments/subscriptions/verifications",
+      token,
+    );
   }
 
   public async acknowledgeSubscription(token: string): Promise<void> {
@@ -55,16 +43,10 @@ export class PaymentApiClient implements infrastructure.PaymentApiClient {
   }
 
   public async updateSubscriptionStatus(): Promise<void> {
-    try {
-      return this.client.mutate<typeof subscriptionUpdateApi.POST>(
-        "/api/payments/subscriptions/updates",
-        undefined,
-      );
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error(error);
-      throw error;
-    }
+    return this.client.mutate<typeof subscriptionUpdateApi.POST>(
+      "/api/payments/subscriptions/updates",
+      undefined,
+    );
   }
 
   private async getHeaders(): Promise<Record<string, string>> {

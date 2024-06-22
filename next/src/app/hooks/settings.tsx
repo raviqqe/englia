@@ -64,16 +64,8 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   const subscriptionState = useAsyncRetry(async () => {
     const signedIn = await authenticationController.isSignedIn();
 
-    // eslint-disable-next-line no-console
-    console.log({ signedIn });
-
     if (signedIn) {
-      try {
-        await paymentApiClient.updateSubscriptionStatus();
-      } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error(error);
-      }
+      await paymentApiClient.updateSubscriptionStatus();
     }
 
     return subscriptionChecker.check();
