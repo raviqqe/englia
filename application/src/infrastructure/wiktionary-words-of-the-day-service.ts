@@ -1,5 +1,5 @@
+import { type TextHttpClient } from "@dictionary/http";
 import { parseWordsOfTheDay } from "@dictionary/wiktionary";
-import { type TextHttpClient } from "./http/text-http-client.js";
 import { type WordsOfTheDayService } from "./words-of-the-day-service.js";
 
 const url =

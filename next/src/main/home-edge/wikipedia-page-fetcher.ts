@@ -1,4 +1,10 @@
-import { AwsS3Bucket , AwsS3Cache , CloudflareKvCache , CachedJsonHttpClient , WikipediaPageFetcher } from "@dictionary/application/infrastructure";
+import {
+  AwsS3Bucket,
+  AwsS3Cache,
+  CloudflareKvCache,
+  WikipediaPageFetcher,
+} from "@dictionary/application/infrastructure";
+import { CachedJsonHttpClient } from "@dictionary/http";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "@/environment.js";
 

@@ -1,6 +1,3 @@
-import {
-  FetchHttpClient,
-  type HttpClient,
-} from "@dictionary/application/infrastructure";
+import { FetchHttpClient, type HttpClient } from "@dictionary/http";
 
 export const httpClient: HttpClient = new FetchHttpClient();

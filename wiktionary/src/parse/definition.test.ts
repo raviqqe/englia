@@ -49,9 +49,7 @@ for (const page of [
 ]) {
   it(`parses a page of ${page}`, async () => {
     expect(
-      parseDefinition(
-        await readFile(`test/wiktionary/definition/${page}.html`, "utf-8"),
-      ),
+      parseDefinition(await readFile(`test/definition/${page}.html`, "utf-8")),
     ).toMatchSnapshot();
   });
 }

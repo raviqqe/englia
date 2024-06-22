@@ -43,7 +43,7 @@ resource "vercel_project_domain" "deprecated" {
 resource "vercel_project" "node" {
   name                       = "dictionary-node"
   root_directory             = "next-node"
-  build_command              = "cd .. && npm --workspace @dictionary/domain --workspace @dictionary/wiktionary --workspace @dictionary/application --workspace @dictionary/next-node run build"
+  build_command              = "cd .. && npm --workspace @dictionary/domain --workspace @dictionary/http --workspace @dictionary/wiktionary --workspace @dictionary/application --workspace @dictionary/next-node run build"
   install_command            = local.install_command
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id

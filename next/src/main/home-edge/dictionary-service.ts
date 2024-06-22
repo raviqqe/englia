@@ -4,11 +4,11 @@ import {
   AwsS3Cache,
   CachedDictionaryService,
   CloudflareKvCache,
-  CachedJsonHttpClient,
   WiktionaryDictionaryService,
-  WiktionaryPageFetcher,
   type DictionaryService,
 } from "@dictionary/application/infrastructure";
+import { CachedJsonHttpClient } from "@dictionary/http";
+import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "@/environment.js";
 

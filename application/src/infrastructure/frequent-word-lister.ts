@@ -1,6 +1,6 @@
+import { type TextHttpClient } from "@dictionary/http";
 import { parseFrequencyList } from "@dictionary/wiktionary";
 import { isLowerCase, range } from "@raviqqe/loscore";
-import { type TextHttpClient } from "./http/text-http-client.js";
 
 const url =
   "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";
