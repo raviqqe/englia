@@ -4,7 +4,7 @@ import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { minLength, parse, pipe, string, tuple } from "valibot";
 import { WiktionaryPageFetcher } from "../infrastructure.js";
 
-const fixtureDirectory = "test/wiktionary/definition";
+const fixtureDirectory = "test/definition";
 const [word] = parse(
   tuple([pipe(string(), minLength(1))]),
   process.argv.slice(2),

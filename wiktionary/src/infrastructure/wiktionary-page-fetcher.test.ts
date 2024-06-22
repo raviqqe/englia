@@ -1,7 +1,7 @@
 import { jsonHttpClient } from "@dictionary/http/test";
 import { expect, it } from "vitest";
-import appleJson from "../../test/json/apple.json";
-import applePenJson from "../../test/json/applePen.json";
+import appleJson from "../../test/definition/json/apple.json";
+import applePenJson from "../../test/definition/json/applePen.json";
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 
 const fetcher = new WiktionaryPageFetcher(jsonHttpClient);

@@ -4,7 +4,7 @@ import { DefaultTextHttpClient, FetchHttpClient } from "@dictionary/http";
 
 const url =
   "https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/Wikipedia_(2016)";
-const directory = "test/wiktionary/frequency-list";
+const directory = "test/frequency-list";
 
 const textHttpClient = new DefaultTextHttpClient(new FetchHttpClient());
 
