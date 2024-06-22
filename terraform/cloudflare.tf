@@ -23,8 +23,8 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm ci && npm -ws run build && cd next && npx @cloudflare/next-on-pages@1"
-    destination_dir = "next/.next"
+    build_command   = "npm -ws run build && cd next && npm run build:cloudflare"
+    destination_dir = "next/.vercel/output/static"
   }
 
   deployment_configs {
