@@ -2,6 +2,10 @@ data "cloudflare_accounts" "main" {}
 
 locals {
   cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+
+  cloudflare_secrets = {
+    OPENAI_API_KEY = var.openai_api_key
+  }
 }
 
 resource "cloudflare_pages_project" "main" {
@@ -30,13 +34,13 @@ resource "cloudflare_pages_project" "main" {
   deployment_configs {
     preview {
       environment_variables = module.staging_stack.cloudflare_environment_variables
-      secrets               = module.staging_stack.cloudflare_secrets
+      secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
     }
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
-      secrets               = module.production_stack.cloudflare_secrets
+      secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
     }
   }
