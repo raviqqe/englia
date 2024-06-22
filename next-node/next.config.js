@@ -1,4 +1,10 @@
+import configuration from "@dictionary/application/configuration"
+
 const headers = [
+  {
+    key: "access-control-allow-origin",
+    value: configuration.domain.main,
+  },
   {
     key: "referrer-policy",
     value: "same-origin",
