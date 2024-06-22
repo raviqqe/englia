@@ -22,10 +22,7 @@
     "format": "prettier --write '{src,test}/**/*.{json,ts}'",
     "test": "vitest"
   },
-  "dependencies": {
-    "@raviqqe/hidash": "^2.0.2",
-    "@raviqqe/loscore": "^0.2.4"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@raviqqe/eslint-config": "^2.0.14",
     "@raviqqe/tsconfig": "^1.0.9",
