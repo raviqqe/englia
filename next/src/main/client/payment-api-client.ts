@@ -4,5 +4,5 @@ import { firebaseAuth } from "./firebase-auth.js";
 
 export const paymentApiClient = new PaymentApiClient(
   firebaseAuth,
-  configuration.domain.node,
+  `https://${configuration.domain.node}`,
 );
