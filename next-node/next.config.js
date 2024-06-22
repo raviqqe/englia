@@ -6,6 +6,10 @@ const headers = [
     value: `https://${configuration.domain.main}`,
   },
   {
+    key: "access-control-allow-headers",
+    value: "authorization,content-type",
+  },
+  {
     key: "referrer-policy",
     value: "same-origin",
   },
