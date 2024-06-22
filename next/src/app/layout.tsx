@@ -39,7 +39,7 @@ export default ({ children }: Props): JSX.Element => (
     <head>
       <meta content="en" httpEquiv="content-language" />
       <Script
-        data-domain={configuration.domain}
+        data-domain={configuration.domain.main}
         defer
         src="https://plausible.io/js/script.js"
         strategy="afterInteractive"
