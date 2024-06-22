@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { WiktionaryPageFetcher } from "@dictionary/application/infrastructure";
+import { WiktionaryPageFetcher } from "../infrastructure.js";
 import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { minLength, parse, pipe, string, tuple } from "valibot";
 
