@@ -122,13 +122,13 @@ resource "cloudflare_pages_project" "main" {
 
   deployment_configs {
     preview {
-      environment_variables = cloudflare_environment_variables
-      secrets               = cloudflare_secrets
+      environment_variables = local.cloudflare_environment_variables
+      secrets               = local.cloudflare_secrets
     }
 
     production {
-      environment_variables = cloudflare_environment_variables
-      secrets               = cloudflare_secrets
+      environment_variables = local.cloudflare_environment_variables
+      secrets               = local.cloudflare_secrets
     }
   }
 }
