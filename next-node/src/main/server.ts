@@ -11,7 +11,7 @@ import {
   GoogleServiceAccountInitializer,
   HttpRequestAuthorizer,
 } from "@dictionary/application/infrastructure/node";
-import { errorReporter } from "./edge/error-reporter.js";
+import { errorReporter } from "./error-reporter.js";
 
 const googlePlayDeveloperApiKeyName =
   "GOOGLE_PLAY_DEVELOPER_API_SERVICE_ACCOUNT";
