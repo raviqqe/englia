@@ -6,9 +6,4 @@ npm run build:svg
 npm run build:suggestion-index
 npm run build:scss
 
-for path in $(git ls-files next.config.js 'src/**/*.ts' 'src/**/*.tsx'); do
-  cat $path | sed s/nodejs/edge/ >$path.tmp
-  mv $path.tmp $path
-done
-
 npx @cloudflare/next-on-pages

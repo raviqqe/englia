@@ -1,13 +1,13 @@
 import { validateToken } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { boolean } from "valibot";
-import { rpcServer } from "@/main/edge/rpc-server.js";
+import { rpcServer } from "../../../../../main/rpc-server.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
   subscriptionRepository,
   userRepository,
-} from "@/main/server.js";
+} from "../../../../../main/server.js";
 
 export const POST = rpcServer.mutate(
   validateToken,

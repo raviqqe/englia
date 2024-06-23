@@ -8,8 +8,6 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 import { synonymLister } from "@/main/edge/synonym-lister.js";
 
-export const runtime = "nodejs";
-
 export const GET = rpcServer.queryStream(
   validateWord,
   validateThesaurusWord,

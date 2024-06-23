@@ -4,9 +4,6 @@
     "baseUrl": ".",
     "noEmit": true,
     "jsx": "preserve",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
     "plugins": [{ "name": "next" }]
   },
   "include": [".next/types/**/*.ts", "next-env.d.ts", "src"],
