@@ -58,9 +58,7 @@ export const Menu = (): JSX.Element => (
         icon={<FaArrowRightArrowLeft />}
         name="Antonyms"
       />
-      {configuration.example.enabled && (
-        <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
-      )}
+      <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
         href="/history"

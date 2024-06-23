@@ -50,9 +50,6 @@
       "idea"
     ]
   },
-  "example": {
-    "enabled": false
-  },
   "wordList": {
     "listBatchSize": 10,
     "wordBatchSize": 50
