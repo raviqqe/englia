@@ -16,9 +16,7 @@
   },
   "ai": {
     "temperature": 0.1,
-    "example": {
-      "temperature": 1
-    }
+    "example": { "temperature": 1 }
   },
   "wordsOfTheDay": {
     "age": 86400
@@ -49,9 +47,6 @@
       "person",
       "idea"
     ]
-  },
-  "example": {
-    "enabled": false
   },
   "wordList": {
     "listBatchSize": 10,
