@@ -1,10 +1,10 @@
 import type * as infrastructure from "@dictionary/application/infrastructure";
 import { type Auth } from "firebase/auth";
 import { Client } from "onerpc/client";
-import type * as purchaseTokenApi from "@/app/api/payments/purchase-tokens/route.js";
-import type * as subscriptionAcknowledgmentApi from "@/app/api/payments/subscriptions/acknowledgments/route.js";
-import type * as subscriptionUpdateApi from "@/app/api/payments/subscriptions/updates/route.js";
-import type * as subscriptionVerificationApi from "@/app/api/payments/subscriptions/verifications/route.js";
+import type * as purchaseTokenApi from "./app/api/payments/purchase-tokens/route.js";
+import type * as subscriptionAcknowledgmentApi from "./app/api/payments/subscriptions/acknowledgments/route.js";
+import type * as subscriptionUpdateApi from "./app/api/payments/subscriptions/updates/route.js";
+import type * as subscriptionVerificationApi from "./app/api/payments/subscriptions/verifications/route.js";
 
 export class PaymentApiClient implements infrastructure.PaymentApiClient {
   private readonly client: Client;

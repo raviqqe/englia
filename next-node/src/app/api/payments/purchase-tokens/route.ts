@@ -5,7 +5,7 @@ import { rpcServer } from "../../../../main/rpc-server.js";
 import {
   httpRequestAuthorizer,
   subscriptionRepository,
-} from "@/main/server.js";
+} from "../../../../main/server.js";
 
 export const GET = rpcServer.query(
   validateToken,

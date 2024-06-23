@@ -7,7 +7,7 @@ import {
   httpRequestAuthorizer,
   subscriptionRepository,
   userRepository,
-} from "@/main/server.js";
+} from "../../../../../main/server.js";
 
 export const POST = rpcServer.mutate(
   validateToken,

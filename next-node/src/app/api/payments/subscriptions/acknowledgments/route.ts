@@ -5,7 +5,7 @@ import { rpcServer } from "../../../../../main/rpc-server.js";
 import {
   googlePlayPurchaseManager,
   httpRequestAuthorizer,
-} from "@/main/server.js";
+} from "../../../../../main/server.js";
 
 export const POST = rpcServer.mutate(
   validateToken,
