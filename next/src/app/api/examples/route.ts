@@ -9,8 +9,6 @@ import { queryRouteHeaders } from "@/app/utility.js";
 import { exampleLister } from "@/main/edge/example-lister.js";
 import { rpcServer } from "@/main/edge/rpc-server.js";
 
-export const runtime = "nodejs";
-
 export const GET = rpcServer.queryStream(
   valibot(
     object({
