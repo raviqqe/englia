@@ -16,7 +16,7 @@ export const FoldedDetails = ({
   summary,
   children,
 }: Props): JSX.Element => {
-  const narrow = useMedia(`(max-width: ${laptopWidth}px)`);
+  const narrow = useMedia(`(max-width: ${laptopWidth}px)`, false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
