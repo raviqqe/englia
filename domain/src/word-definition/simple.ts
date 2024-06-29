@@ -5,6 +5,7 @@ import {
   filterCommonDefinitions,
 } from "../word-definition.js";
 import { formatDescription } from "./utility.js";
+import { unique } from "@raviqqe/loscore";
 
 const simpleWordDefinitionType = object({
   description: pipe(string(), minLength(1)),
