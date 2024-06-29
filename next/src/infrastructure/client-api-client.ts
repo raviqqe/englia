@@ -6,7 +6,7 @@ import {
 } from "@dictionary/domain";
 import { query, queryStream } from "onerpc/client";
 import type * as antonymApi from "@/app/api/antonyms/route.js";
-import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v3/route.js";
+import type * as simpleDefinitionApi from "@/app/api/definitions/simple/v4/route.js";
 import type * as descriptionApi from "@/app/api/descriptions/route.js";
 import type * as exampleApi from "@/app/api/examples/route.js";
 import type * as partOfSpeechApi from "@/app/api/parts-of-speech/v2/route.js";
@@ -19,7 +19,7 @@ export class ClientApiClient implements infrastructure.ClientApiClient {
     word: string,
   ): Promise<SimpleWordDefinition | null> {
     return query<typeof simpleDefinitionApi.GET>(
-      "/api/definitions/simple/v3",
+      "/api/definitions/simple/v4",
       word,
     );
   }

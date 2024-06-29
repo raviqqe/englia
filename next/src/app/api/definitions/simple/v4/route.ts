@@ -10,6 +10,6 @@ export const GET = rpcServer.query(
   (word) => simpleWordDefinitionFinder.find(word),
   {
     headers: queryRouteHeaders,
-    path: "/api/definitions/simple/v3",
+    path: "/api/definitions/simple/v4",
   },
 );
