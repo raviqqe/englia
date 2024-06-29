@@ -7,7 +7,7 @@ import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-f
 export const GET = rpcServer.query(
   validateWord,
   validateSimpleWordDefinition,
-  (word: string) => simpleWordDefinitionFinder.find(word),
+  (word) => simpleWordDefinitionFinder.find(word),
   {
     headers: queryRouteHeaders,
     path: "/api/definitions/simple/v3",
