@@ -26,15 +26,6 @@ export const getCanonicalForm = (definition: WordDefinition): string => {
   return word;
 };
 
-export const getPartsOfSpeech = (definition: WordDefinition): string[] => [
-  ...unique(
-    filterCommonDefinitions(definition).etymologies.flatMap(
-      ({ partsOfSpeech }) =>
-        partsOfSpeech.flatMap(({ partOfSpeech }) => partOfSpeech),
-    ),
-  ),
-];
-
 export const getDescriptions = (
   definition: WordDefinition,
   partOfSpeech?: string,
