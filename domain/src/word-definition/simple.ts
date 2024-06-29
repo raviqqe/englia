@@ -1,4 +1,12 @@
-import { InferInput, minLength, object, parse, pipe, string } from "valibot";
+import {
+  array,
+  InferInput,
+  minLength,
+  object,
+  parse,
+  pipe,
+  string,
+} from "valibot";
 import { type PartOfSpeechDefinition } from "../part-of-speech-definition.js";
 import {
   type WordDefinition,
@@ -7,9 +15,12 @@ import {
 import { formatDescription } from "./utility.js";
 import { unique } from "@raviqqe/loscore";
 
+const partOfSpeechType = pipe(string(), minLength(1));
+
 const simpleWordDefinitionType = object({
   description: pipe(string(), minLength(1)),
   partOfSpeech: pipe(string(), minLength(1)),
+  partsOfSpeech: pipe(array(partOfSpeechType), minLength(1)),
 });
 
 export type SimpleWordDefinition = InferInput<typeof simpleWordDefinitionType>;
@@ -45,6 +56,7 @@ const convertDefinition = (
     ? {
         description: formatDescription(partOfSpeechDefinition),
         partOfSpeech: partOfSpeech.partOfSpeech,
+        partsOfSpeech: getPartsOfSpeech(definition),
       }
     : null;
 };
@@ -59,7 +71,7 @@ const findPartOfSpeechDefinition = (
     )
     .find(Boolean) ?? null;
 
-export const getPartsOfSpeech = (definition: WordDefinition): string[] => [
+const getPartsOfSpeech = (definition: WordDefinition): string[] => [
   ...unique(
     filterCommonDefinitions(definition).etymologies.flatMap(
       ({ partsOfSpeech }) =>
