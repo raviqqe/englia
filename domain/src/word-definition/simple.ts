@@ -9,6 +9,7 @@ import { formatDescription } from "./utility.js";
 export interface SimpleWordDefinition {
   description: string;
   partOfSpeech: string;
+  partsOfSpeech: string[];
 }
 
 export const convertToSimpleDefinition = (
