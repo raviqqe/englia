@@ -41,20 +41,20 @@ export const Menu = (): JSX.Element => (
     </div>
     <div className={styles.items}>
       <MenuItem
-        href="/definition"
+        href="/definitions"
         icon={<FaSearch />}
         longName="Word Definitions"
         name="Definitions"
       />
       <MenuItem
         className={styles.synonyms}
-        href="/synonym"
+        href="/synonyms"
         icon={<FaProjectDiagram />}
         name="Synonyms"
       />
       <MenuItem
         className={styles.antonyms}
-        href="/antonym"
+        href="/antonyms"
         icon={<FaArrowRightArrowLeft />}
         name="Antonyms"
       />
@@ -67,12 +67,12 @@ export const Menu = (): JSX.Element => (
         name="History"
       />
       <MenuItem
-        href="/list"
+        href="/lists"
         icon={<FaList />}
         longName="Word Lists"
         name="Lists"
       />
-      <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
+      <MenuItem href="/flashcards" icon={<IoMdFlash />} name="Flashcards" />
       <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
     </div>
   </nav>
