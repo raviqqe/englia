@@ -101,7 +101,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   ) : (
     <Message>
       There is no search history yet. Start searching words in{" "}
-      <Link href="/definition">a definitions page</Link>!
+      <Link href="/definitions">a definitions page</Link>!
     </Message>
   );
 };
