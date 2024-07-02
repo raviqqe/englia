@@ -16,7 +16,9 @@ const paths = [
 ];
 
 export const generateSitemaps = (): { id: number }[] =>
-  [...range(paths.length / configuration.sitemap.size)].map((id) => ({ id }));
+  [...range(Math.ceil(paths.length / configuration.sitemap.size))].map(
+    (id) => ({ id }),
+  );
 
 export default ({ id }: { id: number }): MetadataRoute.Sitemap =>
   paths
