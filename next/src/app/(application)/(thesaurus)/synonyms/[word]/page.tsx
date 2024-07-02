@@ -17,7 +17,7 @@ export const generateMetadata = ({ params }: Props): Metadata => ({
 export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
 
-  await redirectToCanonicalForm("/synonym", word);
+  await redirectToCanonicalForm("/synonyms", word);
 
   return (
     <WordPage pluralTitle="synonyms" word={word}>
