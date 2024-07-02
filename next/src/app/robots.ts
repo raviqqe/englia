@@ -25,11 +25,11 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
-      allow: "/definition",
+      allow: "/definitions",
       userAgent: "*",
     },
     {
-      disallow: "/definition",
+      disallow: "/definitions",
       // spell-checker: disable-next-line
       userAgent: "Googlebot",
     },

@@ -12,7 +12,7 @@ export default ({ searchParams }: Props): JSX.Element => (
       Find word meanings with our <Highlight>lightning-fast search</Highlight>!
     </Headline>
     <Screenshot
-      path="/definition/infinity?fake=true"
+      path="/definitions/infinity?fake=true"
       width={Number(searchParams?.width)}
     />
   </>
