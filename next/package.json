@@ -61,7 +61,7 @@
     "react-infinite-scroll-hook": "^4.1.1",
     "react-use": "^17.5.0",
     "use-window-focus": "^1.4.3",
-    "valibot": "^0.33.3"
+    "valibot": "^0.35.0"
   },
   "devDependencies": {
     "@axe-core/react": "^4.9.1",
