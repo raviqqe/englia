@@ -10,5 +10,5 @@ interface Props {
 }
 
 export default ({ children }: Props): JSX.Element => (
-  <Layout basePath="/antonym">{children}</Layout>
+  <Layout basePath="/antonyms">{children}</Layout>
 );

@@ -17,7 +17,7 @@ export const generateMetadata = ({ params }: Props): Metadata => ({
 export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
 
-  await redirectToCanonicalForm("/antonym", word);
+  await redirectToCanonicalForm("/antonyms", word);
 
   return (
     <WordPage pluralTitle="Antonyms" word={word}>
