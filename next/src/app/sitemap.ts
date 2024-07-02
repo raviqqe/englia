@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import words from "@/../data/words.json";
 import { range } from "@raviqqe/loscore";
 import { type MetadataRoute } from "next";
+import words from "@/../data/words.json";
 
 const paths = [
   "/about",
@@ -15,7 +15,7 @@ const paths = [
   ...words.map((word) => `/definition/${encodeURIComponent(word)}`),
 ];
 
-export const generateSitemaps = () =>
+export const generateSitemaps = (): { id: number }[] =>
   [...range(paths.length / configuration.sitemap.size)].map((id) => ({ id }));
 
 export default ({ id }: { id: number }): MetadataRoute.Sitemap =>
