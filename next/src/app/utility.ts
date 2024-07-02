@@ -56,13 +56,13 @@ const buildWordLink = (basePath: string, word: string): string =>
   `${basePath}/${encodeURIComponent(word)}`;
 
 export const buildDefinitionUrl = (word: string): string =>
-  buildWordLink("/definition", word);
+  buildWordLink("/definitions", word);
 
 export const buildSynonymUrl = (word: string): string =>
-  buildWordLink("/synonym", word);
+  buildWordLink("/synonyms", word);
 
 export const buildAntonymUrl = (word: string): string =>
-  buildWordLink("/antonym", word);
+  buildWordLink("/antonyms", word);
 
 export const buildCanonicalUrl = (path: string): string =>
   `https://${configuration.domain.main}${path}`;
