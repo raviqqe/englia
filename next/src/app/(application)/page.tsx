@@ -4,8 +4,8 @@ import { buildCanonicalUrl } from "@/app/utility.js";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: buildCanonicalUrl("/definition"),
+    canonical: buildCanonicalUrl("/definitions"),
   },
 };
 
-export default (): never => redirect("/definition");
+export default (): never => redirect("/definitions");

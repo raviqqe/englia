@@ -44,8 +44,8 @@ describe(generateWordDefinitionDescription.name, () => {
 });
 
 it("builds a definition URL", () => {
-  expect(buildDefinitionUrl("foo")).toBe("/definition/foo");
-  expect(buildDefinitionUrl("foo bar")).toBe("/definition/foo%20bar");
+  expect(buildDefinitionUrl("foo")).toBe("/definitions/foo");
+  expect(buildDefinitionUrl("foo bar")).toBe("/definitions/foo%20bar");
 });
 
 describe(buildCanonicalWordUrl.name, () => {
@@ -60,7 +60,7 @@ describe(buildCanonicalWordUrl.name, () => {
           },
         ],
       }),
-    ).toBe(`https://${configuration.domain.main}/definition/foo`);
+    ).toBe(`https://${configuration.domain.main}/definitions/foo`);
   });
 
   it("builds a canonical word URL for a capitalized word", () => {
@@ -74,7 +74,7 @@ describe(buildCanonicalWordUrl.name, () => {
           },
         ],
       }),
-    ).toBe(`https://${configuration.domain.main}/definition/Foo`);
+    ).toBe(`https://${configuration.domain.main}/definitions/Foo`);
   });
 });
 

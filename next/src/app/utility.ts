@@ -73,7 +73,7 @@ export const buildCanonicalWordUrl = (
   const definitionWord = definition?.etymologies[0]?.word;
 
   return definitionWord
-    ? buildCanonicalUrl(`/definition/${definitionWord}`)
+    ? buildCanonicalUrl(`/definitions/${definitionWord}`)
     : null;
 };
 
