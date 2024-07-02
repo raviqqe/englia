@@ -1,6 +1,6 @@
 locals {
   serverless_function_region = "iad1"
-  team_id                    = "team_CtXFKulhRPYZlIl3yKDuVQ5l"
+  team_id                    = "team_ClFWxfDnm3kxpzyLlltcE5Ut"
   framework                  = "nextjs"
   install_command            = "cd .. && npm ci"
 
