@@ -23,7 +23,7 @@ export const GET = async (): Promise<Response> => {
       .slice(start, start + limit)
       .map(
         (word) =>
-          `https://${configuration.domain.main}/definition/${encodeURIComponent(
+          `https://${configuration.domain.main}/definitions/${encodeURIComponent(
             word,
           )}`,
       ),

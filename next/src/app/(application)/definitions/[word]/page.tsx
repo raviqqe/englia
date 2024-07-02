@@ -31,7 +31,7 @@ export interface Props {
 export default async ({ params }: Props): Promise<null> => {
   const word = decodeParameters(params).word ?? "";
 
-  await redirectToCanonicalForm("/definition", word);
+  await redirectToCanonicalForm("/definitions", word);
 
   return null;
 };

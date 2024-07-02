@@ -8,7 +8,7 @@ interface Props {
 
 export default ({ children }: Props): JSX.Element => (
   <main className={styles.container}>
-    <SearchBar basePath="/definition" className={styles.searchBar} />
+    <SearchBar basePath="/definitions" className={styles.searchBar} />
     {children}
   </main>
 );
