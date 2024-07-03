@@ -30,5 +30,5 @@ provider "github" {}
 provider "cloudflare" {}
 
 provider "vercel" {
-  team = "code2d"
+  team = "raviqqe-playground"
 }

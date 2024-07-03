@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { type MetadataRoute } from "next";
+import { generateSitemaps } from "./sitemap.js";
 
 export default (): MetadataRoute.Robots => ({
   rules: [
@@ -39,5 +40,7 @@ export default (): MetadataRoute.Robots => ({
       userAgent: ["Bytespider", "DotBot", "MJ12bot", "SemrushBot"],
     },
   ],
-  sitemap: `https://${configuration.domain.main}/sitemap.xml`,
+  sitemap: generateSitemaps().map(
+    ({ id }) => `https://${configuration.domain.main}/sitemap/${id}.xml`,
+  ),
 });
