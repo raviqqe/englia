@@ -9,6 +9,9 @@
     "main": "englia.app",
     "node": "node.englia.app"
   },
+  "sitemap": {
+    "size": 10000
+  },
   "inputPrefetchDelay": 100,
   "loaderWord": "loader",
   "limit": {
