@@ -465,9 +465,10 @@ const textLike = (): Parser<ChildNode, string> => extractText(textLikeNodes());
 const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
   map(
     many1(
-      choice<ChildNode, [null, ChildNode[], ChildNode]>(
+      choice<ChildNode, [null, null, null, ChildNode[], ChildNode]>(
         map(wikipediaLink(), () => null),
         map(mathAnnotation(), () => null),
+        map(superscript(), () => null),
         inner(
           element((element) => !isBlock(element)),
           lazy(() => textLikeNodes()),
@@ -494,6 +495,15 @@ const wikipediaLink = () =>
 
 const mathAnnotation = () =>
   element((element) => hasTag(element, "annotation"));
+
+const superscript = () =>
+  element((element) => {
+    const string = domutils.textContent(element);
+
+    return (
+      hasTag(element, "sup") && string.startsWith("[") && string.endsWith("]")
+    );
+  });
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
