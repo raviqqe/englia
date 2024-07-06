@@ -7,6 +7,7 @@ import {
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
+import configuration from "@dictionary/application/configuration";
 
 export const generateMetadata = async ({
   params,
@@ -14,13 +15,18 @@ export const generateMetadata = async ({
   const word = decodeParameters(params).word ?? "";
   const definition = await wordDefinitionFinder.find(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
-
-  return {
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
+  const content = {
     description: generateWordDefinitionDescription(word, definition),
     title: createTitle(word + " - Definition & Meaning"),
+  };
+
+  return {
+    ...content,
+    alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
     openGraph: {
+      ...content,
       images: [`/api/og/${encodeURIComponent(word)}`],
+      siteName: configuration.title,
     },
   };
 };
