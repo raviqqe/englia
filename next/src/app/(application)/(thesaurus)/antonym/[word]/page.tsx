@@ -19,8 +19,8 @@ export const generateMetadata = ({ params }: Props): Metadata => {
   const title = createTitle(`Antonyms of "${word}"`);
 
   return {
-    title,
     openGraph: generateOpenGraph({ title, word }),
+    title,
   };
 };
 

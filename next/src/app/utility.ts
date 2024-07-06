@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
+import { type Metadata } from "next";
 import {
   isAndroid,
   isChrome,
@@ -129,7 +130,7 @@ export const generateOpenGraph = ({
   word: string;
   title: string;
   description?: string;
-}) => ({
+}): Metadata["openGraph"] => ({
   ...rest,
   images: [`/api/og/${encodeURIComponent(word)}`],
   siteName: configuration.title,

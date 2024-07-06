@@ -1,4 +1,3 @@
-import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
