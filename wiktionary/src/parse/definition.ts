@@ -465,16 +465,16 @@ const textLike = (): Parser<ChildNode, string> => extractText(textLikeNodes());
 const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
   map(
     many1(
-      choice<ChildNode, [null, ChildNode[]]>(
+      choice<ChildNode, [null, ChildNode[], ChildNode]>(
         map(wikipediaLink(), () => null),
         inner(
           element((element) => !isBlock(element)),
           lazy(() => textLikeNodes()),
         ),
-        token((node) => !isBlock(node)),
+        token((node: ChildNode) => !isBlock(node)),
       ),
     ),
-    (values) => [...compact(values.flat())],
+    (values) => [...compact(values)].flat(),
   );
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
