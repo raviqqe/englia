@@ -17,8 +17,8 @@ export const OpenGraphWordDefinition = ({
 }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     <h1>{word}</h1>
-    <div>
-      <div>
+    <div className={styles.content}>
+      <div className={styles.partsOfSpeech}>
         <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
       </div>
       {description}
