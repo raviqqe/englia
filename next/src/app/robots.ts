@@ -17,6 +17,10 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
+      allow: "/api/og/*",
+      userAgent: "*",
+    },
+    {
       allow: "/ads.txt",
       userAgent: "*",
     },
