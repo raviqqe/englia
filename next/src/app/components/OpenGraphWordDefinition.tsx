@@ -59,7 +59,7 @@ export const OpenGraphWordDefinition = ({
         display: "flex",
         flexDirection: "column",
         fontFamily: "sans-serif",
-        gap: "0.7rem",
+        gap: "0.8rem",
         justifyContent: "center",
       }}
     >
