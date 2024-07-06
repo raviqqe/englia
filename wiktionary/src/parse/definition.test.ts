@@ -37,6 +37,7 @@ for (const page of [
   "hiking",
   "idiomatic",
   "intense",
+  "major",
   "possess",
   "read",
   "rectangular",
