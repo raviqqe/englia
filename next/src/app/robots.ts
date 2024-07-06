@@ -9,6 +9,10 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
+      allow: "/icon.svg",
+      userAgent: "*",
+    },
+    {
       allow: "/sitemap*.xml",
       userAgent: "*",
     },
