@@ -3,9 +3,11 @@ import { join } from "node:path";
 import { ValidWordLister } from "@dictionary/application/infrastructure";
 import { last } from "@raviqqe/loscore";
 import { cloudflare } from "@/environment.js";
+import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
 
 const dataDirectory = "data";
 const lister = new ValidWordLister(
+  wordExistenceChecker,
   cloudflare.accountId,
   cloudflare.apiToken,
   cloudflare.kv.namespaceId,
