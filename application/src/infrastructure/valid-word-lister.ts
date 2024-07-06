@@ -1,3 +1,4 @@
+import { WordExistenceChecker } from "@/application.js";
 import { last } from "@raviqqe/loscore";
 import { array, boolean, number, object, parse, string } from "valibot";
 
@@ -15,6 +16,7 @@ const responseSchema = object({
 
 export class ValidWordLister {
   constructor(
+    private readonly wordExistenceChecker: WordExistenceChecker,
     private readonly accountId: string,
     private readonly token: string,
     private readonly namespaceId: string,
@@ -43,7 +45,9 @@ export class ValidWordLister {
       .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
       .filter(Boolean);
 
-    const words = await Promise.all(words.map((word) => foo));
+    const words = await Promise.all(
+      words.map((word) => this.wordExistenceChecker.check(word)),
+    );
 
     return {
       cursor: body.result_info.cursor || null,
