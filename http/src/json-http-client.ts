@@ -1,7 +1,7 @@
 import { type HttpRequestOptions } from "./http-client.js";
 
 export interface JsonHttpRequestOptions
-  extends Pick<HttpRequestOptions, "method"> {
+  extends Omit<HttpRequestOptions, "body"> {
   body?: unknown;
 }
 

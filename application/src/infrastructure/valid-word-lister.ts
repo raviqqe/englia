@@ -1,5 +1,11 @@
+import { type JsonHttpClient } from "@dictionary/http";
 import { last } from "@raviqqe/loscore";
+import { toArray } from "@raviqqe/loscore/async";
+import asyncPool from "tiny-async-pool";
 import { array, boolean, number, object, parse, string } from "valibot";
+import { type WordExistenceChecker } from "@/application.js";
+
+const concurrency = 1;
 
 const responseSchema = object({
   errors: array(object({})),
@@ -15,6 +21,8 @@ const responseSchema = object({
 
 export class ValidWordLister {
   constructor(
+    private readonly jsonHttpClient: JsonHttpClient,
+    private readonly wordExistenceChecker: WordExistenceChecker,
     private readonly accountId: string,
     private readonly token: string,
     private readonly namespaceId: string,
@@ -31,20 +39,33 @@ export class ValidWordLister {
     url.searchParams.set("prefix", "word-definitions:v1:");
     url.searchParams.set("limit", "1000");
 
-    const response = await fetch(url, {
-      headers: {
-        authorization: `Bearer ${this.token}`,
-        // eslint-disable-next-line @typescript-eslint/naming-convention
-        "content-type": "application/json",
-      },
-    });
-    const body = parse(responseSchema, await response.json());
+    const body = parse(
+      responseSchema,
+      await this.jsonHttpClient.fetch(url.toString(), {
+        headers: {
+          authorization: `Bearer ${this.token}`,
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          "content-type": "application/json",
+        },
+      }),
+    );
 
     return {
       cursor: body.result_info.cursor || null,
-      words: body.result
-        .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
-        .filter(Boolean),
+      words: (
+        await toArray(
+          asyncPool(
+            concurrency,
+            body.result
+              .map(({ name }) =>
+                (last(name.split(":")) ?? "").replace("_", " "),
+              )
+              .filter(Boolean),
+            async (word) =>
+              (await this.wordExistenceChecker.check(word)) ? word : null,
+          ),
+        )
+      ).filter((word) => typeof word === "string"),
     };
   }
 }
