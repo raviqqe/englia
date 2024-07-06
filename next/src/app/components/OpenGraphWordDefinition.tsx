@@ -22,7 +22,7 @@ export const OpenGraphWordDefinition = ({
       flexDirection: "column",
       fontFamily: "sans-serif",
       fontSize: "24px",
-      gap: "1rem",
+      gap: "1.5rem",
       height: "100%",
       justifyContent: "center",
       padding: "1.5rem 2rem",
@@ -35,10 +35,10 @@ export const OpenGraphWordDefinition = ({
         src="https://englia.app/icon.png"
         width={logoSize}
       />
-      <div style={{ fontFamily: "Teka" }}>{configuration.name}</div>
+      <div style={{ fontFamily: "serif" }}>{configuration.name}</div>
     </div>
-    <h1 style={{ fontSize: "1.5em", margin: 0 }}>{word}</h1>
-    <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+    <h1 style={{ fontSize: "2em", margin: 0 }}>{word}</h1>
+    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
       <div style={{ display: "flex", fontWeight: "bold" }}>
         <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
       </div>
