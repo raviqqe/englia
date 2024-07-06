@@ -467,6 +467,7 @@ const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
     many1(
       choice<ChildNode, [null, ChildNode[], ChildNode]>(
         map(wikipediaLink(), () => null),
+        map(mathAnnotation(), () => null),
         inner(
           element((element) => !isBlock(element)),
           lazy(() => textLikeNodes()),
@@ -490,6 +491,9 @@ const wikipediaLink = () =>
     // spell-checker: disable-next-line
     element((element) => hasTag(element, "a") && hasClass(element, "extiw")),
   );
+
+const mathAnnotation = () =>
+  element((element) => hasTag(element, "annotation"));
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
