@@ -5,13 +5,14 @@ import words from "@/../data/words.json";
 
 const paths = [
   "/about",
+  "/antonym",
   "/definition",
-  "/synonym",
   "/example",
+  "/flashcard",
   "/history",
   "/list",
-  "/flashcard",
   "/profile",
+  "/synonym",
   ...words.map((word) => `/definition/${encodeURIComponent(word)}`),
 ];
 
