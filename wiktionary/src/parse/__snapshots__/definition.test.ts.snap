@@ -236,7 +236,7 @@ exports[`parses a page of about 1`] = `
                 },
                 {
                   "material": "2016, VOA Learning English (public domain)",
-                  "quotation": "Well, let’s not talk about yesterday. Audio (US):(file)",
+                  "quotation": "Well, let’s not talk about yesterday. Audio (US): (file)",
                 },
               ],
               "subDefinitions": [],
