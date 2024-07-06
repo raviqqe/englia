@@ -3,7 +3,7 @@ import { range } from "@raviqqe/loscore";
 import { type MetadataRoute } from "next";
 import words from "@/../data/words.json";
 
-const paths = [
+const paths: string[] = [
   "/about",
   "/antonym",
   "/definition",
@@ -13,7 +13,9 @@ const paths = [
   "/list",
   "/profile",
   "/synonym",
-  ...words.map((word) => `/definition/${encodeURIComponent(word)}`),
+  ...["definition", "synonym", "antonym"].flatMap((path) =>
+    words.map((word) => `/${path}/${encodeURIComponent(word)}`),
+  ),
 ];
 
 export const generateSitemaps = (): { id: number }[] =>
