@@ -5,17 +5,15 @@ import words from "@/../data/words.json";
 
 const paths: string[] = [
   "/about",
-  "/antonym",
-  "/definition",
   "/example",
   "/flashcard",
   "/history",
   "/list",
   "/profile",
-  "/synonym",
-  ...["definition", "synonym", "antonym"].flatMap((path) =>
-    words.map((word) => `/${path}/${encodeURIComponent(word)}`),
-  ),
+  ...["definition", "synonym", "antonym"].flatMap((path) => [
+    `/${path}`,
+    ...words.map((word) => `/${path}/${encodeURIComponent(word)}`),
+  ]),
 ];
 
 export const generateSitemaps = (): { id: number }[] =>
