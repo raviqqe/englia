@@ -21,6 +21,7 @@ const createInput = (html: string): Input<ChildNode> =>
   nodeInput(parseDocument(html).firstChild);
 
 for (const page of [
+  "about",
   "apple",
   "billy",
   "Commonwealth",

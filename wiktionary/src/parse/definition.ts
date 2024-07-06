@@ -460,17 +460,24 @@ const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
 
-const textLike = (): Parser<ChildNode, string> =>
-  extractText(
-    map(
-      many1(
-        choice<ChildNode, [null, ChildNode]>(
-          map(wikipediaLink(), () => null),
-          not(block()),
+const textLike = (): Parser<ChildNode, string> => extractText(textLikeNodes());
+
+const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
+  map(
+    many1(
+      choice<ChildNode, [null, ChildNode[], ChildNode]>(
+        map(
+          choice(wikipediaLink(), mathAnnotation(), superscript()),
+          () => null,
         ),
+        inner(
+          element((element) => !isBlock(element)),
+          lazy(() => textLikeNodes()),
+        ),
+        token((node: ChildNode) => !isBlock(node)),
       ),
-      (values) => [...compact(values)],
     ),
+    (values) => [...compact(values)].flat(),
   );
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
@@ -478,8 +485,7 @@ const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
     convertNodesToText(Array.isArray(nodes) ? nodes : [nodes]),
   );
 
-const block = () =>
-  token((node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]));
+const isBlock = (node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]);
 
 const wikipediaLink = () =>
   inner(
@@ -487,6 +493,18 @@ const wikipediaLink = () =>
     // spell-checker: disable-next-line
     element((element) => hasTag(element, "a") && hasClass(element, "extiw")),
   );
+
+const mathAnnotation = () =>
+  element((element) => hasTag(element, "annotation"));
+
+const superscript = () =>
+  element((element) => {
+    const string = domutils.textContent(element);
+
+    return (
+      hasTag(element, "sup") && string.startsWith("[") && string.endsWith("]")
+    );
+  });
 
 const blank = (): Parser<ChildNode, unknown> =>
   choice(
