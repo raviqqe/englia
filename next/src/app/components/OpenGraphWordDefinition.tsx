@@ -3,6 +3,9 @@ import configuration from "@dictionary/application/configuration";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
+const subContainerStyle: CSSStyle = {
+  padding: "1.5rem 2rem",
+};
 
 interface Props {
   word: string;
@@ -17,21 +20,14 @@ export const OpenGraphWordDefinition = ({
 }: Props): JSX.Element => (
   <div
     style={{
-      backgroundColor: "white",
-      color: "black",
-      display: "flex",
-      flexDirection: "column",
-      fontFamily: "sans-serif",
       fontSize: "24px",
-      gap: "1.5rem",
       height: "100%",
-      justifyContent: "center",
-      padding: "1.5rem 2rem",
       width: "100%",
     }}
   >
     <div
       style={{
+        ...subContainerStyle,
         alignItems: "center",
         backgroundColor: primaryColor,
         color: "white",
@@ -49,12 +45,26 @@ export const OpenGraphWordDefinition = ({
         {configuration.name}
       </div>
     </div>
-    <h1 style={{ fontSize: "2.2em", margin: 0 }}>{word}</h1>
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <div style={{ display: "flex", fontWeight: "bold" }}>
-        <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
+    <div
+      style={{
+        ...subContainerStyle,
+        backgroundColor: "white",
+        color: "black",
+        display: "flex",
+        flexDirection: "column",
+        fontFamily: "sans-serif",
+        gap: "0.7rem",
+        justifyContent: "center",
+        padding: "1rem",
+      }}
+    >
+      <h1 style={{ fontSize: "2.2em", margin: 0 }}>{word}</h1>
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div style={{ display: "flex", fontWeight: "bold" }}>
+          <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
+        </div>
+        <div style={{ fontSize: "1.2em" }}>{description}</div>
       </div>
-      <div style={{ fontSize: "1.2em" }}>{description}</div>
     </div>
   </div>
 );
