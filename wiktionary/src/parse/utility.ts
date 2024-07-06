@@ -19,9 +19,7 @@ export const element = (
   test: (element: Element) => boolean,
 ): Parser<ChildNode, Element> =>
   map(anyElement(), (node) => {
-    if (!isElement(node)) {
-      throw new Error("Not element");
-    } else if (!test(node)) {
+    if (!test(node)) {
       throw new Error("Invalid element");
     }
 

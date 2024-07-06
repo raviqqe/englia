@@ -461,26 +461,17 @@ const rightParenthesis = () => text(")");
 
 const comma = () => text(",");
 
-const textLike = (): Parser<ChildNode, string> =>
-  extractText(
-    map(
-      many1(
-        choice<ChildNode, [null, ChildNode]>(
-          map(wikipediaLink(), () => null),
-          not(block()),
-        ),
-      ),
-      (values) => [...compact(values)],
-    ),
-  );
+const textLike = (): Parser<ChildNode, string> => extractText(textLikeNodes());
 
 const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
   map(
     many1(
-      choice<ChildNode, [null, ChildNode[], ChildNode]>(
+      choice<ChildNode, [null, ChildNode[]]>(
         map(wikipediaLink(), () => null),
-        inner(anyElement(), textLikeNodes()),
-        not(block()),
+        inner(
+          nonBlock(),
+          lazy(() => textLikeNodes()),
+        ),
       ),
     ),
     (values) => [...compact(values.flat())],
@@ -491,8 +482,8 @@ const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
     convertNodesToText(Array.isArray(nodes) ? nodes : [nodes]),
   );
 
-const block = () =>
-  token((node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]));
+const nonBlock = () =>
+  element((node: ChildNode) => !hasAnyTag(node, ["div", "dl", "ul", "ol"]));
 
 const wikipediaLink = () =>
   inner(
