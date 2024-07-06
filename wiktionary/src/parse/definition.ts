@@ -482,8 +482,7 @@ const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
     convertNodesToText(Array.isArray(nodes) ? nodes : [nodes]),
   );
 
-const isBlock = (node: ChildNode) =>
-  !hasAnyTag(node, ["div", "dl", "ul", "ol"]);
+const isBlock = (node: ChildNode) => hasAnyTag(node, ["div", "dl", "ul", "ol"]);
 
 const wikipediaLink = () =>
   inner(
