@@ -39,12 +39,15 @@ export class ValidWordLister {
       },
     });
     const body = parse(responseSchema, await response.json());
+    const words = body.result
+      .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
+      .filter(Boolean);
+
+    const words = await Promise.all(words.map((word) => foo));
 
     return {
       cursor: body.result_info.cursor || null,
-      words: body.result
-        .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
-        .filter(Boolean),
+      words: words,
     };
   }
 }
