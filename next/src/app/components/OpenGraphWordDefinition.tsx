@@ -1,9 +1,10 @@
+import { CSSProperties } from "react";
 import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 import configuration from "@dictionary/application/configuration";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
-const subContainerStyle: CSSStyle = {
+const subContainerStyle: CSSProperties = {
   padding: "1.5rem 2rem",
 };
 
@@ -20,6 +21,8 @@ export const OpenGraphWordDefinition = ({
 }: Props): JSX.Element => (
   <div
     style={{
+      display: "flex",
+      flexDirection: "column",
       fontSize: "24px",
       height: "100%",
       width: "100%",
@@ -28,7 +31,6 @@ export const OpenGraphWordDefinition = ({
     <div
       style={{
         ...subContainerStyle,
-        alignItems: "center",
         backgroundColor: primaryColor,
         color: "white",
         display: "flex",
@@ -41,7 +43,9 @@ export const OpenGraphWordDefinition = ({
         src="https://englia.app/icon.png"
         width={logoSize}
       />
-      <div style={{ fontFamily: "monospace", fontSize: "1.3em" }}>
+      <div
+        style={{ display: "flex", fontFamily: "monospace", fontSize: "1.3em" }}
+      >
         {configuration.name}
       </div>
     </div>
