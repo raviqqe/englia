@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import styles from "./OpenGraphWordDefinition.module.scss";
+import styles from "./OpenGraphWordDefinition.module.css";
 import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 
 interface Props {
@@ -15,7 +15,7 @@ export const OpenGraphWordDefinition = ({
   partsOfSpeech,
   description,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.conatiner, className)}>
+  <div className={classNames(styles.container, className)}>
     <h1>{word}</h1>
     <div>
       <div>
