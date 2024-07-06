@@ -31,6 +31,7 @@ export const OpenGraphWordDefinition = ({
     <div
       style={{
         ...subContainerStyle,
+        alignItems: "center",
         backgroundColor: primaryColor,
         color: "white",
         display: "flex",
