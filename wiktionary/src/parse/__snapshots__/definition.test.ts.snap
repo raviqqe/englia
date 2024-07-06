@@ -4956,6 +4956,509 @@ exports[`parses a page of intense 1`] = `
 }
 `;
 
+exports[`parses a page of major 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "more major",
+                },
+              ],
+            },
+            {
+              "name": "superlative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "most major",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "attributive",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Greater in dignity, rank, importance, significance, or interest.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "2013 June 13, Karen McVeigh, “US supreme court rules human genes cannot be patented”, in The Guardian Weekly‎, volume 189, number 2, page 10",
+                      "quotation": "The US supreme court has ruled unanimously that natural human genes cannot be patented, a decision that scientists and civil rights campaigners said removed a major barrier to patient care and medical innovation.",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Greater in number, quantity, or extent.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Notable or conspicuous in effect or scope.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Prominent or significant in size, amount, or degree.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "medicine",
+                      "values": [],
+                    },
+                  ],
+                  "description": "Involving great risk, serious, life-threatening.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [],
+              "description": "Of full legal age, having attained majority.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "education",
+                  "values": [],
+                },
+              ],
+              "description": "Of or relating to a subject of academic study chosen as a field of specialization.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "music",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Having intervals of a semitone between the third and fourth, and seventh and eighth degrees. (of a scale)",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Equivalent to that between the tonic and another note of a major scale, and greater by a semitone than the corresponding minor interval. (of an interval)",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [
+                    {
+                      "attributes": [],
+                      "description": "Having a major third above the root.",
+                      "examples": [],
+                      "quotations": [],
+                      "subDefinitions": [],
+                    },
+                  ],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "postpositive",
+                      "values": [],
+                    },
+                  ],
+                  "description": "(of a key) Based on a major scale, tending to produce a bright or joyful effect.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "campanology",
+                      "values": [],
+                    },
+                  ],
+                  "description": "Bell changes rung on eight bells.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "UK",
+                  "values": [],
+                },
+                {
+                  "name": "dated",
+                  "values": [],
+                },
+              ],
+              "description": "Indicating the elder of two brothers, appended to a surname in public schools.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "logic",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Occurring as the predicate in the conclusion of a categorical syllogism. (of a term)",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Containing the major term in a categorical syllogism. (of a premise)",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "majors",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "military",
+                  "values": [],
+                },
+              ],
+              "description": "A rank of officer in the army and the US air force, between captain and lieutenant colonel.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "An officer in charge of a section of band instruments, used with a modifier.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [],
+              "description": "A person of legal age.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "music",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Ellipsis of major key.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Ellipsis of major interval.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Ellipsis of major scale.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "campanology",
+                      "values": [],
+                    },
+                  ],
+                  "description": "A system of change-ringing using eight bells.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [],
+              "description": "A large, commercially successful company, especially a record label that is bigger than an indie.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1997, Dominic Pride, “U.S. success caps global impact of XL's prodigy”, in Billboard‎, volume 109, number 30, page 86",
+                  "quotation": "At the end of last year, the band re-signed to XL for another three albums, despite being chased by majors that included Island, says manager Mike Champion of Midi Management.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "education",
+                  "values": [],
+                },
+                {
+                  "name": "Canada",
+                  "values": [],
+                },
+                {
+                  "name": "US",
+                  "values": [],
+                },
+                {
+                  "name": "Australia",
+                  "values": [],
+                },
+                {
+                  "name": "New Zealand",
+                  "values": [],
+                },
+              ],
+              "description": "The principal subject or course of a student working toward a degree at a college or university.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "A student at a college or university specializing on a given area of study.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "logic",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [],
+                  "description": "Ellipsis of major term.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [],
+                  "description": "Ellipsis of major premise.",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "bridge",
+                  "values": [],
+                },
+              ],
+              "description": "Ellipsis of major suit.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Canadian football",
+                  "values": [],
+                },
+              ],
+              "description": "A touchdown, or major score.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "Australian rules football",
+                  "values": [],
+                },
+              ],
+              "description": "A goal.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "British slang",
+                  "values": [],
+                },
+                {
+                  "name": "dated",
+                  "values": [],
+                },
+              ],
+              "description": "An elder brother (especially at a public school).",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "entomology",
+                  "values": [],
+                },
+              ],
+              "description": "A large leaf-cutter ant that acts as a soldier, defending the nest.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "values": [],
+                },
+              ],
+              "description": "Alternative form of mayor and mair.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "majors",
+                },
+              ],
+            },
+            {
+              "name": "present participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "majoring",
+                },
+              ],
+            },
+            {
+              "name": "simple past and past participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "majored",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+              ],
+              "description": "Used in a phrasal verb: major in.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/ˈmeɪ.d͡ʒə(ɹ)/",
+      "word": "major",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of possess 1`] = `
 {
   "etymologies": [
