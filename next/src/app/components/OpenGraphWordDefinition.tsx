@@ -15,10 +15,13 @@ export const OpenGraphWordDefinition = ({
   partsOfSpeech,
   description,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
+  <div
+    className={classNames(styles.container, className)}
+    style={{ display: "flex" }}
+  >
     <h1>{word}</h1>
-    <div className={styles.content}>
-      <div className={styles.partsOfSpeech}>
+    <div className={styles.content} style={{ display: "flex" }}>
+      <div className={styles.partOfSpeechList} style={{ display: "flex" }}>
         <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
       </div>
       {description}
