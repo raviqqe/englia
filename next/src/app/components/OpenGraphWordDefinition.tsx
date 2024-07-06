@@ -41,6 +41,7 @@ export const OpenGraphWordDefinition = ({
       }}
     >
       <img
+        alt="Logo"
         height={logoSize}
         src="https://englia.app/icon.png"
         width={logoSize}

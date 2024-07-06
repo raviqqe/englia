@@ -7,7 +7,7 @@ import { wordDescriptionLister } from "@/main/edge/word-description-lister.js";
 export const GET = async (
   _: Request,
   { params: { word } }: { params: { word: string } },
-) => {
+): Promise<Response> => {
   const [description] = await wordDescriptionLister.list(word);
   const partsOfSpeech = await partOfSpeechLister.list(word);
 
@@ -24,8 +24,8 @@ export const GET = async (
       />
     ),
     {
-      width: 1200,
       height: 630,
+      width: 1200,
     },
   );
 };
