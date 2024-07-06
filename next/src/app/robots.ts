@@ -13,7 +13,7 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
-      allow: "/sitemap*.xml",
+      allow: "/sitemap/*.xml",
       userAgent: "*",
     },
     {
