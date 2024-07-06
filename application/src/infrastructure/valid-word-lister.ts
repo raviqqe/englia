@@ -5,8 +5,6 @@ import asyncPool from "tiny-async-pool";
 import { array, boolean, number, object, parse, string } from "valibot";
 import { type WordExistenceChecker } from "@/application.js";
 
-const concurrency = 1;
-
 const responseSchema = object({
   errors: array(object({})),
   messages: array(object({})),
@@ -26,6 +24,7 @@ export class ValidWordLister {
     private readonly accountId: string,
     private readonly token: string,
     private readonly namespaceId: string,
+    private readonly concurrency: number,
   ) {}
 
   public async list(
@@ -55,7 +54,7 @@ export class ValidWordLister {
       words: (
         await toArray(
           asyncPool(
-            concurrency,
+            this.concurrency,
             body.result
               .map(({ name }) =>
                 (last(name.split(":")) ?? "").replace("_", " "),
