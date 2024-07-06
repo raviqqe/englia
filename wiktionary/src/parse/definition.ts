@@ -469,9 +469,10 @@ const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
       choice<ChildNode, [null, ChildNode[]]>(
         map(wikipediaLink(), () => null),
         inner(
-          nonBlock(),
+          element((element) => !isBlock(element)),
           lazy(() => textLikeNodes()),
         ),
+        token((node) => !isBlock(node)),
       ),
     ),
     (values) => [...compact(values.flat())],
@@ -482,8 +483,8 @@ const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
     convertNodesToText(Array.isArray(nodes) ? nodes : [nodes]),
   );
 
-const nonBlock = () =>
-  element((node: ChildNode) => !hasAnyTag(node, ["div", "dl", "ul", "ol"]));
+const isBlock = (node: ChildNode) =>
+  !hasAnyTag(node, ["div", "dl", "ul", "ol"]);
 
 const wikipediaLink = () =>
   inner(
