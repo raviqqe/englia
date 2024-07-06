@@ -41,17 +41,19 @@ export class ValidWordLister {
       },
     });
     const body = parse(responseSchema, await response.json());
-    const words = body.result
-      .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
-      .filter(Boolean);
-
-    const words = await Promise.all(
-      words.map((word) => this.wordExistenceChecker.check(word)),
-    );
 
     return {
       cursor: body.result_info.cursor || null,
-      words: words,
+      words: (
+        await Promise.all(
+          body.result
+            .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
+            .filter(Boolean)
+            .map(async (word) =>
+              (await this.wordExistenceChecker.check(word)) ? word : null,
+            ),
+        )
+      ).filter(Boolean),
     };
   }
 }
