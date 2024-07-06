@@ -5,6 +5,7 @@ import {
   buildCanonicalWordUrl,
   createTitle,
   decodeParameters,
+  generateOpenGraph,
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
@@ -23,11 +24,7 @@ export const generateMetadata = async ({
   return {
     ...content,
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
-    openGraph: {
-      ...content,
-      images: [`/api/og/${encodeURIComponent(word)}`],
-      siteName: configuration.title,
-    },
+    openGraph: generateOpenGraph({ word, ...content }),
   };
 };
 

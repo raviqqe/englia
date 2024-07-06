@@ -121,3 +121,16 @@ export const decodeParameters = (
 
 const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
+
+export const generateOpenGraph = ({
+  word,
+  ...rest
+}: {
+  word: string;
+  title: string;
+  description?: string;
+}) => ({
+  ...rest,
+  images: [`/api/og/${encodeURIComponent(word)}`],
+  siteName: configuration.title,
+});
