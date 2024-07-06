@@ -9,13 +9,13 @@ export class DefaultJsonHttpClient implements JsonHttpClient {
 
   public async fetch(
     url: string,
-    { body, ...rest }: JsonHttpRequestOptions = {},
+    { body, headers, ...rest }: JsonHttpRequestOptions = {},
   ): Promise<unknown> {
     return (
       await this.client.fetch(url, {
         ...rest,
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        headers: { contentType: "application/json" },
+        headers: { ...headers, contentType: "application/json" },
       })
     ).json();
   }
