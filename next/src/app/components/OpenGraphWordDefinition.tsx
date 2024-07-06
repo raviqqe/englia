@@ -5,7 +5,7 @@ import configuration from "@dictionary/application/configuration";
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
 const subContainerStyle: CSSProperties = {
-  padding: "1.5rem 2rem",
+  padding: "2rem 3rem",
 };
 
 interface Props {
@@ -21,10 +21,12 @@ export const OpenGraphWordDefinition = ({
 }: Props): JSX.Element => (
   <div
     style={{
+      background: `linear-gradient(0deg, white 50%, ${primaryColor} 50%)`,
       display: "flex",
       flexDirection: "column",
       fontSize: "24px",
       height: "100%",
+      justifyContent: "center",
       width: "100%",
     }}
   >
@@ -32,12 +34,10 @@ export const OpenGraphWordDefinition = ({
       style={{
         ...subContainerStyle,
         alignItems: "center",
-        justifyContent: "center",
         backgroundColor: primaryColor,
         color: "white",
         display: "flex",
         gap: "0.7rem",
-        padding: "1rem",
       }}
     >
       <img
@@ -55,13 +55,12 @@ export const OpenGraphWordDefinition = ({
       style={{
         ...subContainerStyle,
         backgroundColor: "white",
-        color: "black",
+        color: "#333",
         display: "flex",
         flexDirection: "column",
         fontFamily: "sans-serif",
         gap: "0.7rem",
         justifyContent: "center",
-        padding: "1rem",
       }}
     >
       <h1 style={{ fontSize: "2.2em", margin: 0 }}>{word}</h1>
