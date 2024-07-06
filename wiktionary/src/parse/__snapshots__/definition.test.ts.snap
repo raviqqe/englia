@@ -306,7 +306,7 @@ exports[`parses a page of about 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "On all sides; around. ]",
+              "description": "On all sides; around.",
               "examples": [],
               "quotations": [
                 {
@@ -318,7 +318,7 @@ exports[`parses a page of about 1`] = `
             },
             {
               "attributes": [],
-              "description": "Here and there; around; in one place and another; up and down. ]",
+              "description": "Here and there; around; in one place and another; up and down.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -348,7 +348,7 @@ exports[`parses a page of about 1`] = `
             },
             {
               "attributes": [],
-              "description": "Nearly; approximately; with close correspondence in quality, manner, degree, quantity, or time; almost. ]",
+              "description": "Nearly; approximately; with close correspondence in quality, manner, degree, quantity, or time; almost.",
               "examples": [],
               "quotations": [
                 {
@@ -384,14 +384,14 @@ exports[`parses a page of about 1`] = `
             },
             {
               "attributes": [],
-              "description": "Near; in the vicinity. ]",
+              "description": "Near; in the vicinity.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "To a reversed order; half round; facing in the opposite direction; from a contrary point of view. ]",
+              "description": "To a reversed order; half round; facing in the opposite direction; from a contrary point of view.",
               "examples": [],
               "quotations": [
                 {
@@ -421,7 +421,7 @@ exports[`parses a page of about 1`] = `
                   "values": [],
                 },
               ],
-              "description": "In succession; one after another; in the course of events. ]",
+              "description": "In succession; one after another; in the course of events.",
               "examples": [],
               "quotations": [
                 {
@@ -438,7 +438,7 @@ exports[`parses a page of about 1`] = `
                   "values": [],
                 },
               ],
-              "description": "In circuit; circularly; by a circuitous way; around the outside; in circumference. ]",
+              "description": "In circuit; circularly; by a circuitous way; around the outside; in circumference.",
               "examples": [],
               "quotations": [
                 {
