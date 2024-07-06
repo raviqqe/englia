@@ -1,7 +1,7 @@
-import { WordExistenceChecker } from "@/application.js";
+import { type JsonHttpClient } from "@dictionary/http";
 import { last } from "@raviqqe/loscore";
 import { array, boolean, number, object, parse, string } from "valibot";
-import { JsonHttpClient } from "@dictionary/http";
+import { type WordExistenceChecker } from "@/application.js";
 
 const responseSchema = object({
   errors: array(object({})),
