@@ -5,7 +5,7 @@ import { type WordExistenceChecker } from "@/application.js";
 import asyncPool from "tiny-async-pool";
 import { toArray } from "@raviqqe/loscore/async";
 
-const concurrency = 20;
+const concurrency = 10;
 
 const responseSchema = object({
   errors: array(object({})),
