@@ -1,9 +1,9 @@
 import { type JsonHttpClient } from "@dictionary/http";
 import { last } from "@raviqqe/loscore";
+import { toArray } from "@raviqqe/loscore/async";
+import asyncPool from "tiny-async-pool";
 import { array, boolean, number, object, parse, string } from "valibot";
 import { type WordExistenceChecker } from "@/application.js";
-import asyncPool from "tiny-async-pool";
-import { toArray } from "@raviqqe/loscore/async";
 
 const concurrency = 1;
 
