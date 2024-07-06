@@ -13,7 +13,7 @@ const lister = new ValidWordLister(
   cloudflare.accountId,
   cloudflare.apiToken,
   cloudflare.kv.namespaceId,
-  5,
+  2,
 );
 
 await mkdir(dataDirectory, { recursive: true });
