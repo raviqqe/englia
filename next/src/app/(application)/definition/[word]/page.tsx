@@ -19,6 +19,9 @@ export const generateMetadata = async ({
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
     description: generateWordDefinitionDescription(word, definition),
     title: createTitle(word + " - Definition & Meaning"),
+    openGraph: {
+      images: [`/api/og/${encodeURIComponent(word)}`],
+    },
   };
 };
 
