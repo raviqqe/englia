@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
@@ -7,7 +8,6 @@ import {
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
-import configuration from "@dictionary/application/configuration";
 
 export const generateMetadata = async ({
   params,

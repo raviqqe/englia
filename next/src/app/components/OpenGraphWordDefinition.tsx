@@ -1,6 +1,6 @@
-import { CSSProperties } from "react";
-import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 import configuration from "@dictionary/application/configuration";
+import { type CSSProperties } from "react";
+import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
