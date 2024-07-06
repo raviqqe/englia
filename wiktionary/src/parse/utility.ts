@@ -18,13 +18,22 @@ import { removeAnnotations } from "../normalization.js";
 export const element = (
   test: (element: Element) => boolean,
 ): Parser<ChildNode, Element> =>
+  map(anyElement(), (node) => {
+    if (!isElement(node)) {
+      throw new Error("Not element");
+    } else if (!test(node)) {
+      throw new Error("Invalid element");
+    }
+
+    return node;
+  });
+
+export const anyElement = (): Parser<ChildNode, Element> =>
   map(
     token((node: ChildNode) => isElement(node)),
     (node) => {
       if (!isElement(node)) {
         throw new Error("Not element");
-      } else if (!test(node)) {
-        throw new Error("Invalid element");
       }
 
       return node;

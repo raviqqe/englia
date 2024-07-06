@@ -32,6 +32,7 @@ import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { removeCitationLinks } from "../normalization.js";
 import {
+  anyElement,
   convertNodesToText,
   element,
   hasAnyTag,
@@ -471,6 +472,18 @@ const textLike = (): Parser<ChildNode, string> =>
       ),
       (values) => [...compact(values)],
     ),
+  );
+
+const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
+  map(
+    many1(
+      choice<ChildNode, [null, ChildNode[], ChildNode]>(
+        map(wikipediaLink(), () => null),
+        inner(anyElement(), textLikeNodes()),
+        not(block()),
+      ),
+    ),
+    (values) => [...compact(values.flat())],
   );
 
 const extractText = (parser: Parser<ChildNode, ChildNode | ChildNode[]>) =>
