@@ -465,10 +465,11 @@ const textLike = (): Parser<ChildNode, string> => extractText(textLikeNodes());
 const textLikeNodes = (): Parser<ChildNode, ChildNode[]> =>
   map(
     many1(
-      choice<ChildNode, [null, null, null, ChildNode[], ChildNode]>(
-        map(wikipediaLink(), () => null),
-        map(mathAnnotation(), () => null),
-        map(superscript(), () => null),
+      choice<ChildNode, [null, ChildNode[], ChildNode]>(
+        map(
+          choice(wikipediaLink(), mathAnnotation(), superscript()),
+          () => null,
+        ),
         inner(
           element((element) => !isBlock(element)),
           lazy(() => textLikeNodes()),
