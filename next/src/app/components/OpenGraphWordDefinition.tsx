@@ -35,7 +35,7 @@ export const OpenGraphWordDefinition = ({
         src="https://englia.app/icon.png"
         width={logoSize}
       />
-      <div style={{ fontFamily: "serif" }}>{configuration.name}</div>
+      <div style={{ fontFamily: "monospace" }}>{configuration.name}</div>
     </div>
     <h1 style={{ fontSize: "2em", margin: 0 }}>{word}</h1>
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
