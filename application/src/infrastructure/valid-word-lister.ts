@@ -2,6 +2,10 @@ import { type JsonHttpClient } from "@dictionary/http";
 import { last } from "@raviqqe/loscore";
 import { array, boolean, number, object, parse, string } from "valibot";
 import { type WordExistenceChecker } from "@/application.js";
+import asyncPool from "tiny-async-pool";
+import { toArray } from "@raviqqe/loscore/async";
+
+const concurrency = 10;
 
 const responseSchema = object({
   errors: array(object({})),
@@ -49,13 +53,17 @@ export class ValidWordLister {
     return {
       cursor: body.result_info.cursor || null,
       words: (
-        await Promise.all(
-          body.result
-            .map(({ name }) => (last(name.split(":")) ?? "").replace("_", " "))
-            .filter(Boolean)
-            .map(async (word) =>
+        await toArray(
+          asyncPool(
+            concurrency,
+            body.result
+              .map(({ name }) =>
+                (last(name.split(":")) ?? "").replace("_", " "),
+              )
+              .filter(Boolean),
+            async (word) =>
               (await this.wordExistenceChecker.check(word)) ? word : null,
-            ),
+          ),
         )
       ).filter((word) => typeof word === "string"),
     };
