@@ -53,7 +53,7 @@ export class ValidWordLister {
               (await this.wordExistenceChecker.check(word)) ? word : null,
             ),
         )
-      ).filter(Boolean),
+      ).filter((word) => typeof word === "string"),
     };
   }
 }
