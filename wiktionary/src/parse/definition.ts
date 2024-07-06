@@ -32,7 +32,6 @@ import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { removeCitationLinks } from "../normalization.js";
 import {
-  anyElement,
   convertNodesToText,
   element,
   hasAnyTag,
