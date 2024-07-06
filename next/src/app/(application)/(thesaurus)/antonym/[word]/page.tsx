@@ -2,7 +2,11 @@ import { type Metadata } from "next";
 import { WordPage } from "../../WordPage.jsx";
 import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
-import { createTitle, decodeParameters } from "@/app/utility.js";
+import {
+  createTitle,
+  decodeParameters,
+  generateOpenGraph,
+} from "@/app/utility.js";
 
 interface Props {
   params: {
@@ -10,9 +14,15 @@ interface Props {
   };
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => ({
-  title: createTitle(`Antonyms of "${decodeParameters(params).word ?? ""}"`),
-});
+export const generateMetadata = ({ params }: Props): Metadata => {
+  const word = decodeParameters(params).word ?? "";
+  const title = createTitle(`Antonyms of "${word}"`);
+
+  return {
+    title,
+    openGraph: generateOpenGraph({ title, word }),
+  };
+};
 
 export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
