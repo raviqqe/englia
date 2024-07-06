@@ -2,7 +2,7 @@ import { OpenGraphWordDefinition } from "@/app/components/OpenGraphWordDefinitio
 import { ImageResponse } from "@vercel/og";
 import styles from "./route.module.scss";
 
-export const GET = async (request) => {
+export const GET = async (request: Request) => {
   const { word } = request.params;
 
   return new ImageResponse(
