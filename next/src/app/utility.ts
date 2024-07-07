@@ -11,7 +11,6 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
-import { baseUrl } from "@/environment.js";
 
 const maxDescriptionLength = 150;
 
@@ -134,6 +133,11 @@ export const generateOpenGraph = ({
   url: string;
 }): Metadata["openGraph"] => ({
   ...rest,
-  images: [new URL(`/api/og/${encodeURIComponent(word)}`, baseUrl)],
+  images: [
+    new URL(
+      `/api/og/${encodeURIComponent(word)}`,
+      `https://${configuration.domain.main}`,
+    ),
+  ],
   siteName: configuration.title,
 });
