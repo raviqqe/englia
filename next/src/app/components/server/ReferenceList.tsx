@@ -24,7 +24,7 @@ export const ReferenceList = async ({
   const page = await wikipediaPageFetcher.fetch(word);
 
   return (
-    <Card className={className} title="See more...">
+    <Card className={className} title="Learn more...">
       <ul className={classNames(styles.links, styles.special)}>
         <li>
           <ReferenceLink
