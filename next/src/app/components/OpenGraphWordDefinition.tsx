@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { interleave } from "@raviqqe/loscore";
-import { ReactNode, type CSSProperties } from "react";
+import { type ReactNode, type CSSProperties } from "react";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
