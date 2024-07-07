@@ -27,19 +27,6 @@ resource "vercel_project" "main" {
   vercel_authentication      = local.vercel_authentication
 }
 
-resource "vercel_project_domain" "main" {
-  project_id = vercel_project.main.id
-  domain     = "englia.app"
-}
-
-
-resource "vercel_project_domain" "deprecated" {
-  for_each   = toset(["www.englia.app", "code2d.org", "dictionary.code2d.org"])
-  project_id = vercel_project.main.id
-  domain     = each.value
-  redirect   = vercel_project_domain.main.domain
-}
-
 resource "vercel_project" "node" {
   name                       = "dictionary-node"
   root_directory             = "next-node"
