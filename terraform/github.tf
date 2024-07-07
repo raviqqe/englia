@@ -10,7 +10,7 @@ resource "github_actions_secret" "cloudflare" {
     ),
   )
 
-  repository      = data.github_repository.main.name
+  repository      = "dictionary"
   secret_name     = each.value
   plaintext_value = "DEADBEEF"
 }
