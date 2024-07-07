@@ -1,9 +1,9 @@
-data "github_repository" "main" {
-  name = "dictionary"
+locals {
+  github_repository_name = "dictionary"
 }
 
-locals {
-  github_repository = data.github_repository.main.repo_id
+data "github_repository" "main" {
+  name = local.github_repository_name
 }
 
 resource "github_actions_secret" "cloudflare" {
@@ -14,7 +14,7 @@ resource "github_actions_secret" "cloudflare" {
     ),
   )
 
-  repository      = local.github_repository
+  repository      = local.github_repository_name
   secret_name     = each.value
   plaintext_value = "DEADBEEF"
 }
