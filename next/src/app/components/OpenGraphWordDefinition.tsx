@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import { interleave } from "@raviqqe/loscore";
 import { ReactNode, type CSSProperties } from "react";
 
 const logoSize = 70;
@@ -89,7 +90,19 @@ export const OpenGraphWordDefinition = ({
       <h1 style={{ fontSize: "1.6em", margin: 0 }}>{word}</h1>
       <Block style={{ flexDirection: "column", gap: "1rem" }}>
         <Block style={{ fontWeight: "bold" }}>
-          {partsOfSpeech.join(" / ")}
+          {[
+            ...interleave(partsOfSpeech, (index) => (
+              <span
+                key={index}
+                style={{
+                  color: "darkgray",
+                  margin: "0 0.3em",
+                }}
+              >
+                /
+              </span>
+            )),
+          ]}
         </Block>
         <Block style={{ fontSize: "1.2em" }}>{description}</Block>
       </Block>
