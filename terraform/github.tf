@@ -3,14 +3,14 @@ data "github_repository" "main" {
 }
 
 resource "github_actions_secret" "example_secret" {
-  for_each = [
+  for_each = toset([
     "CLOUDFLARE_ACCOUNT_ID",
     "CLOUDFLARE_API_TOKEN",
     "CLOUDFLARE_KV_NAMESPACE_ID",
     "CLOUDFLARE_R2_ACCESS_KEY_ID",
     "CLOUDFLARE_R2_BUCKET",
     "CLOUDFLARE_R2_SECRET_ACCESS_KEY",
-  ]
+  ])
 
   repository      = data.github_repository.main.name
   secret_name     = each.value
