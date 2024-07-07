@@ -1,7 +1,3 @@
-locals {
-  fake_secret = "DEADBEEF"
-}
-
 data "github_repository" "main" {
   name = "dictionary"
 }
@@ -18,5 +14,5 @@ resource "github_actions_secret" "example_secret" {
 
   repository      = data.github_repository.main.name
   secret_name     = each.value
-  plaintext_value = local.fake_secret
+  plaintext_value = "DEADBEEF"
 }
