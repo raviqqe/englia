@@ -6,15 +6,22 @@ data "github_repository" "main" {
   name = local.github_repository_name
 }
 
-resource "github_actions_secret" "cloudflare" {
-  for_each = toset(
-    concat(
-      keys(module.staging_stack.cloudflare_environment_variables),
-      keys(module.staging_stack.cloudflare_secrets),
-    ),
-  )
-
-  repository      = local.github_repository_name
-  secret_name     = each.value
-  plaintext_value = "DEADBEEF"
-}
+# TODO Enable this when the Terraform Cloud integration is fixed.
+# https://github.com/integrations/terraform-provider-github/issues/667
+#
+#data "github_actions_public_key" "main" {
+#  repository = local.github_repository_name
+#}
+#
+#resource "github_actions_secret" "cloudflare" {
+#  for_each = toset(
+#    concat(
+#      keys(module.staging_stack.cloudflare_environment_variables),
+#      keys(module.staging_stack.cloudflare_secrets),
+#    ),
+#  )
+#
+#  repository      = local.github_repository_name
+#  secret_name     = each.value
+#  plaintext_value = "DEADBEEF"
+#}
