@@ -64,7 +64,7 @@ export const OpenGraphWordDefinition = ({
         justifyContent: "center",
       }}
     >
-      <h1 style={{ fontSize: "2.2em", margin: 0 }}>{word}</h1>
+      <h1 style={{ fontSize: "1.6em", margin: 0 }}>{word}</h1>
       <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <div style={{ display: "flex", fontWeight: "bold" }}>
           <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
