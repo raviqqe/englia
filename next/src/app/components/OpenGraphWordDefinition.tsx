@@ -40,16 +40,25 @@ export const OpenGraphWordDefinition = ({
         gap: "0.7rem",
       }}
     >
-      <img
-        alt="Logo"
-        height={logoSize}
-        src="https://englia.app/icon.png"
-        width={logoSize}
-      />
-      <div
-        style={{ display: "flex", fontFamily: "monospace", fontSize: "1.3em" }}
-      >
-        {configuration.name}
+      <div style={{ display: "flex" }}>
+        <img
+          alt="Logo"
+          height={logoSize}
+          src="https://englia.app/icon.png"
+          width={logoSize}
+        />
+        <div
+          style={{
+            display: "flex",
+            fontFamily: "monospace",
+            fontSize: "1.3em",
+          }}
+        >
+          {configuration.name}
+        </div>
+      </div>
+      <div style={{ color: "#ddd", display: "flex", fontSize: "0.8em" }}>
+        Definitions, Synonyms, Antonyms, and Examples
       </div>
     </div>
     <div
