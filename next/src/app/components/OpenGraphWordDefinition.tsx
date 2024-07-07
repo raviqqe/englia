@@ -67,10 +67,11 @@ export const OpenGraphWordDefinition = ({
           color: "#ddd",
           flexDirection: "column",
           fontSize: "0.6em",
+          gap: "0.5em",
         }}
       >
         <Block>The AI-powered English Dictionary</Block>
-        <Block style={{ fontSize: "0.8em" }}>
+        <Block style={{ fontSize: "0.85em" }}>
           Definitions, Synonyms, Antonyms, and Examples
         </Block>
       </Block>
