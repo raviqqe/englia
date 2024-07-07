@@ -134,6 +134,6 @@ export const generateOpenGraph = ({
   url: string;
 }): Metadata["openGraph"] => ({
   ...rest,
-  images: [`https://${baseUrl}/api/og/${encodeURIComponent(word)}`],
+  images: [new URL(`/api/og/${encodeURIComponent(word)}`, baseUrl)],
   siteName: configuration.title,
 });
