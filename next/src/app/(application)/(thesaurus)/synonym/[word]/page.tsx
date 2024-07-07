@@ -3,6 +3,7 @@ import { WordPage } from "../../WordPage.jsx";
 import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
+  buildSynonymUrl,
   createTitle,
   decodeParameters,
   generateOpenGraph,
@@ -19,7 +20,11 @@ export const generateMetadata = ({ params }: Props): Metadata => {
   const title = createTitle(`Synonyms of "${word}"`);
 
   return {
-    openGraph: generateOpenGraph({ title, word }),
+    openGraph: generateOpenGraph({
+      title,
+      url: buildSynonymUrl(word),
+      word,
+    }),
     title,
   };
 };
