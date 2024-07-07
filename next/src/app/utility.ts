@@ -1,3 +1,4 @@
+import { baseUrl } from "@/environment.js";
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
@@ -132,6 +133,6 @@ export const generateOpenGraph = ({
   description?: string;
 }): Metadata["openGraph"] => ({
   ...rest,
-  images: [`/api/og/${encodeURIComponent(word)}`],
+  images: [`https://${baseUrl}/api/og/${encodeURIComponent(word)}`],
   siteName: configuration.title,
 });
