@@ -1,4 +1,3 @@
-import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as application from "@dictionary/application/infrastructure";
 import { type WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
@@ -16,7 +15,9 @@ export class ServerApiClient implements application.ServerApiClient {
     );
   }
 
-  public findWikipediaPage(word: string): Promise<WikipediaPage | null> {
+  public findWikipediaPage(
+    word: string,
+  ): Promise<application.WikipediaPage | null> {
     return this.client.query<typeof wikipediaPageApi.GET>(
       "/api/wikipedia/pages",
       word,
