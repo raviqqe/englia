@@ -37,10 +37,10 @@ export const OpenGraphWordDefinition = ({
         backgroundColor: primaryColor,
         color: "white",
         display: "flex",
-        gap: "0.7rem",
+        justifyContent: "space-between",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
         <img
           alt="Logo"
           height={logoSize}
