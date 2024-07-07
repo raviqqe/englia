@@ -1,6 +1,5 @@
 import configuration from "@dictionary/application/configuration";
 import { ReactNode, type CSSProperties } from "react";
-import { PartOfSpeechList } from "./WordDefinitionPreview/PartOfSpeechList.jsx";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
@@ -90,7 +89,7 @@ export const OpenGraphWordDefinition = ({
       <h1 style={{ fontSize: "1.6em", margin: 0 }}>{word}</h1>
       <Block style={{ flexDirection: "column", gap: "1rem" }}>
         <Block style={{ fontWeight: "bold" }}>
-          <PartOfSpeechList partsOfSpeech={partsOfSpeech} />
+          {partsOfSpeech.join(" / ")}
         </Block>
         <Block style={{ fontSize: "1.2em" }}>{description}</Block>
       </Block>
