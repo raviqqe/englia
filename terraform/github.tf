@@ -6,6 +6,10 @@ data "github_repository" "main" {
   name = local.github_repository_name
 }
 
+data "github_actions_public_key" "main" {
+  repository = local.github_repository_name
+}
+
 resource "github_actions_secret" "cloudflare" {
   for_each = toset(
     concat(
