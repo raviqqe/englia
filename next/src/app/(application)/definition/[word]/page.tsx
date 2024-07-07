@@ -2,6 +2,7 @@ import { type Metadata } from "next";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
+  buildDefinitionUrl,
   createTitle,
   decodeParameters,
   generateOpenGraph,
@@ -23,7 +24,11 @@ export const generateMetadata = async ({
   return {
     ...content,
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
-    openGraph: generateOpenGraph({ word, ...content }),
+    openGraph: generateOpenGraph({
+      url: buildDefinitionUrl(word),
+      word,
+      ...content,
+    }),
   };
 };
 

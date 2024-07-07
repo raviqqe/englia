@@ -130,8 +130,15 @@ export const generateOpenGraph = ({
   word: string;
   title: string;
   description?: string;
+  url: string;
 }): Metadata["openGraph"] => ({
   ...rest,
-  images: [`/api/og/${encodeURIComponent(word)}`],
+  images: [
+    new URL(
+      `/api/og/${encodeURIComponent(word)}`,
+      // TODO use `baseUrl` from `environment.ts`.
+      `https://${configuration.domain.main}`,
+    ),
+  ],
   siteName: configuration.title,
 });
