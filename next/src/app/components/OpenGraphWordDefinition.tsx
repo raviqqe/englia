@@ -70,7 +70,9 @@ export const OpenGraphWordDefinition = ({
         }}
       >
         <Block>The AI-powered English Dictionary</Block>
-        <Block>Definitions, Synonyms, Antonyms, and Examples</Block>
+        <Block style={{ fontSize: "0.8em" }}>
+          Definitions, Synonyms, Antonyms, and Examples
+        </Block>
       </Block>
     </Block>
     <Block
