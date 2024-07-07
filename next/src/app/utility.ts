@@ -136,6 +136,7 @@ export const generateOpenGraph = ({
   images: [
     new URL(
       `/api/og/${encodeURIComponent(word)}`,
+      // TODO use `baseUrl` from `environment.ts`.
       `https://${configuration.domain.main}`,
     ),
   ],
