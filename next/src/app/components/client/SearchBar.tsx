@@ -25,6 +25,7 @@ export const SearchBar = ({
   const router = useRouter();
   const { word: defaultWord = "" } = decodeParameters(useParams());
   const [word, setWord] = useState(decodeURIComponent(defaultWord));
+  const [interacted, setInteracted] = useState(false);
 
   const createLink = useCallback(
     (word: string): string =>
@@ -36,9 +37,11 @@ export const SearchBar = ({
 
   useDebounce(
     () => {
-      startTransition(() => {
-        router.push(word.trim() ? createLink(word) : basePath);
-      });
+      if (interacted) {
+        startTransition(() => {
+          router.push(word.trim() ? createLink(word) : basePath);
+        });
+      }
     },
     configuration.inputPrefetchDelay,
     [basePath, word],
@@ -59,7 +62,10 @@ export const SearchBar = ({
         className={styles.input}
         list={listId}
         maxLength={configuration.limit.wordLength}
-        onChange={(event) => setWord(event.target.value)}
+        onChange={(event) => {
+          setWord(event.target.value);
+          setInteracted(true);
+        }}
         placeholder="Type in a word..."
         required
         size={8}
