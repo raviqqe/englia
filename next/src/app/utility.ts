@@ -1,4 +1,3 @@
-import { baseUrl } from "@/environment.js";
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
@@ -12,6 +11,7 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
+import { baseUrl } from "@/environment.js";
 
 const maxDescriptionLength = 150;
 
