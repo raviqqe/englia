@@ -40,7 +40,7 @@ export const OpenGraphWordDefinition = ({
         gap: "0.7rem",
       }}
     >
-      <div style={{ display: "flex" }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
         <img
           alt="Logo"
           height={logoSize}
@@ -57,7 +57,7 @@ export const OpenGraphWordDefinition = ({
           {configuration.name}
         </div>
       </div>
-      <div style={{ color: "#ddd", display: "flex", fontSize: "0.8em" }}>
+      <div style={{ color: "#ddd", display: "flex", fontSize: "0.6em" }}>
         Definitions, Synonyms, Antonyms, and Examples
       </div>
     </div>
