@@ -57,7 +57,7 @@
     "onerpc": "^0.5.1",
     "openai": "^4.52.3",
     "tiny-async-pool": "^2.1.0",
-    "valibot": "^0.35.0"
+    "valibot": "^0.36.0"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.1",
