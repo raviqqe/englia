@@ -101,10 +101,11 @@ const getQueryRouteHeaders = (
 ): Record<string, string> => ({
   // eslint-disable-next-line @typescript-eslint/naming-convention
   "cache-control": [
+    "public",
     `max-age=${cacheAge}`,
     `s-maxage=${cacheAge}`,
     `stale-while-revalidate=${revalidationAge}`,
-  ].join(" "),
+  ].join(", "),
 });
 
 export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
