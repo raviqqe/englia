@@ -55,8 +55,3 @@ resource "cloudflare_tiered_cache" "main" {
   zone_id    = cloudflare_zone.main.id
   cache_type = "smart"
 }
-
-resource "cloudflare_regional_tiered_cache" "main" {
-  zone_id = cloudflare_zone.main.id
-  value   = "on"
-}
