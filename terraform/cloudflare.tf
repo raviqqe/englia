@@ -19,21 +19,21 @@ resource "cloudflare_tiered_cache" "main" {
 }
 
 resource "cloudflare_bot_management" "main" {
-  zone_id           = cloudflare_zone.id
+  zone_id           = cloudflare_zone.main.id
   auto_update_model = true
   enable_js         = true
   fight_mode        = true
 }
 
 resource "cloudflare_record" "main" {
-  zone_id = cloudflare_zone.id
+  zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "englia.app"
   value   = cloudflare_pages_project.subdomain
 }
 
 resource "cloudflare_record" "node" {
-  zone_id = cloudflare_zone.id
+  zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "node.englia.app"
   value   = "cname.vercel-dns.com"
