@@ -93,17 +93,15 @@ resource "cloudflare_ruleset" "cache" {
   phase       = "http_request_cache_settings"
 
   rules {
-    action     = "set_cache_settings"
-    enabled    = true
-    expression = <<-EOT
-      starts_with(http.request.uri.path, "/api/antonyms") or
+    action      = "set_cache_settings"
+    description = "API routes"
+    enabled     = true
+    expression  = <<-EOT
       starts_with(http.request.uri.path, "/api/definitions") or
       starts_with(http.request.uri.path, "/api/descriptions") or
-      starts_with(http.request.uri.path, "/api/examples") or
       starts_with(http.request.uri.path, "/api/og") or
       starts_with(http.request.uri.path, "/api/parts-of-speech") or
       starts_with(http.request.uri.path, "/api/suggestions") or
-      starts_with(http.request.uri.path, "/api/synonyms") or
       starts_with(http.request.uri.path, "/api/variants") or
       starts_with(http.request.uri.path, "/api/wikipedia")
     EOT
@@ -116,7 +114,10 @@ resource "cloudflare_ruleset" "cache" {
         mode = "respect_origin"
       }
 
-      cache_key {}
+      cache_key {
+        cache_deception_armor      = true
+        ignore_query_strings_order = true
+      }
 
       edge_ttl {
         mode = "respect_origin"
