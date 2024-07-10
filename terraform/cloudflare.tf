@@ -93,7 +93,8 @@ resource "cloudflare_ruleset" "cache" {
   phase       = "http_request_cache_settings"
 
   rules {
-    action     = "set_cache_settings"
+    action = "set_cache_settings"
+    action_parameters {}
     cache      = true
     enabled    = true
     expression = <<-EOT
