@@ -93,9 +93,7 @@ resource "cloudflare_ruleset" "cache" {
   phase       = "http_request_cache_settings"
 
   rules {
-    action = "set_cache_settings"
-    action_parameters {}
-    cache      = true
+    action     = "set_cache_settings"
     enabled    = true
     expression = <<-EOT
       starts_with(http.request.uri.path, "/api/antonyms") or
