@@ -93,9 +93,10 @@ resource "cloudflare_ruleset" "cache" {
   phase       = "http_request_cache_settings"
 
   rules {
-    action     = "set_cache_settings"
-    enabled    = true
-    expression = <<-EOT
+    action      = "set_cache_settings"
+    description = "API routes"
+    enabled     = true
+    expression  = <<-EOT
       starts_with(http.request.uri.path, "/api/antonyms") or
       starts_with(http.request.uri.path, "/api/definitions") or
       starts_with(http.request.uri.path, "/api/descriptions") or
