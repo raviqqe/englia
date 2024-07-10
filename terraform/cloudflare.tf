@@ -30,13 +30,15 @@ resource "cloudflare_record" "main" {
   type    = "CNAME"
   name    = "englia.app"
   value   = cloudflare_pages_project.main.subdomain
+  proxied = true
 }
 
 resource "cloudflare_record" "node" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = "node.englia.app"
+  name    = "node"
   value   = "cname.vercel-dns.com"
+  proxied = true
 }
 
 resource "cloudflare_pages_domain" "main" {
