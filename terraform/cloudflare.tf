@@ -8,6 +8,43 @@ locals {
   }
 }
 
+resource "cloudflare_zone" "main" {
+  account_id = local.cloudflare_account.id
+  zone       = "englia.app"
+}
+
+resource "cloudflare_tiered_cache" "main" {
+  zone_id    = cloudflare_zone.main.id
+  cache_type = "smart"
+}
+
+resource "cloudflare_bot_management" "main" {
+  zone_id           = cloudflare_zone.id
+  auto_update_model = true
+  enable_js         = true
+  fight_mode        = true
+}
+
+resource "cloudflare_record" "main" {
+  zone_id = cloudflare_zone.id
+  type    = "CNAME"
+  name    = "englia.app"
+  value   = cloudflare_pages_project.subdomain
+}
+
+resource "cloudflare_record" "node" {
+  zone_id = cloudflare_zone.id
+  type    = "CNAME"
+  name    = "node.englia.app"
+  value   = "cname.vercel-dns.com"
+}
+
+resource "cloudflare_pages_domain" "my-domain" {
+  account_id   = "f037e56e89293a057740de681ac9abbe"
+  project_name = cloudflare_pages_project.name
+  domain       = "example.com"
+}
+
 resource "cloudflare_pages_project" "main" {
   account_id        = local.cloudflare_account.id
   name              = "dictionary"
@@ -44,21 +81,4 @@ resource "cloudflare_pages_project" "main" {
       compatibility_flags   = ["nodejs_compat"]
     }
   }
-}
-
-resource "cloudflare_zone" "main" {
-  account_id = local.cloudflare_account.id
-  zone       = "englia.app"
-}
-
-resource "cloudflare_tiered_cache" "main" {
-  zone_id    = cloudflare_zone.main.id
-  cache_type = "smart"
-}
-
-resource "cloudflare_bot_management" "main" {
-  zone_id           = local.cloudflare_zone.id
-  auto_update_model = true
-  enable_js         = true
-  fight_mode        = true
 }
