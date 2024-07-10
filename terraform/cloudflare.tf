@@ -122,7 +122,9 @@ resource "cloudflare_ruleset" "cache" {
         mode = "respect_origin"
       }
 
-      serve_stale {}
+      serve_stale {
+        disable_stale_while_updating = false
+      }
     }
   }
 }
