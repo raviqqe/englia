@@ -29,7 +29,7 @@ resource "cloudflare_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "englia.app"
-  value   = cloudflare_pages_project.subdomain
+  value   = cloudflare_pages_project.main.subdomain
 }
 
 resource "cloudflare_record" "node" {
@@ -41,7 +41,7 @@ resource "cloudflare_record" "node" {
 
 resource "cloudflare_pages_domain" "my-domain" {
   account_id   = "f037e56e89293a057740de681ac9abbe"
-  project_name = cloudflare_pages_project.name
+  project_name = cloudflare_pages_project.main.name
   domain       = "example.com"
 }
 
