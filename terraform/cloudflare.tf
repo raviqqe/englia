@@ -107,5 +107,7 @@ resource "cloudflare_ruleset" "cache" {
       starts_with(http.request.uri.path, "/api/variants") or
       starts_with(http.request.uri.path, "/api/wikipedia")
     EOT
+
+    action_parameters {}
   }
 }
