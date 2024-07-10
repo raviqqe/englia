@@ -55,3 +55,10 @@ resource "cloudflare_tiered_cache" "main" {
   zone_id    = cloudflare_zone.main.id
   cache_type = "smart"
 }
+
+resource "cloudflare_bot_management" "main" {
+  zone_id           = local.cloudflare_zone.id
+  auto_update_model = true
+  enable_js         = true
+  fight_mode        = true
+}
