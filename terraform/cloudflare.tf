@@ -108,6 +108,21 @@ resource "cloudflare_ruleset" "cache" {
       starts_with(http.request.uri.path, "/api/wikipedia")
     EOT
 
-    action_parameters {}
+    action_parameters {
+      origin_error_page_passthru = true
+      respect_strong_etags       = true
+
+      browser_ttl {
+        mode = "respect_origin"
+      }
+
+      cache_key {}
+
+      edge_ttl {
+        mode = "respect_origin"
+      }
+
+      serve_stale {}
+    }
   }
 }
