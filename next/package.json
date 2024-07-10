@@ -50,7 +50,7 @@
     "domutils": "^3.1.0",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^10.12.3",
-    "next": "^14.2.4",
+    "next": "^14.2.5",
     "noop-tag": "^2.0.0",
     "onerpc": "^0.5.1",
     "openai": "^4.52.3",
