@@ -39,10 +39,10 @@ resource "cloudflare_record" "node" {
   value   = "cname.vercel-dns.com"
 }
 
-resource "cloudflare_pages_domain" "my-domain" {
-  account_id   = "f037e56e89293a057740de681ac9abbe"
+resource "cloudflare_pages_domain" "main" {
+  account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = "example.com"
+  domain       = cloudflare_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
