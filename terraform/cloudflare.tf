@@ -84,3 +84,29 @@ resource "cloudflare_pages_project" "main" {
     }
   }
 }
+
+resource "cloudflare_ruleset" "cache" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "cache"
+  description = "Cache rules for API routes"
+  kind        = "zone"
+  phase       = "http_request_cache_settings"
+
+  rules {
+    action     = "set_cache_settings"
+    cache      = true
+    enabled    = true
+    expression = <<-EOT
+      starts_with(http.request.uri.path, "/api/antonyms") or
+      starts_with(http.request.uri.path, "/api/definitions") or
+      starts_with(http.request.uri.path, "/api/descriptions") or
+      starts_with(http.request.uri.path, "/api/examples") or
+      starts_with(http.request.uri.path, "/api/og") or
+      starts_with(http.request.uri.path, "/api/parts-of-speech") or
+      starts_with(http.request.uri.path, "/api/suggestions") or
+      starts_with(http.request.uri.path, "/api/synonyms") or
+      starts_with(http.request.uri.path, "/api/variants") or
+      starts_with(http.request.uri.path, "/api/wikipedia")
+    EOT
+  }
+}
