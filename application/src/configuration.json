@@ -131,11 +131,10 @@
     }
   },
   "http": {
-    "cacheAge": 86400,
-    "revalidationAge": 2592000
+    "cacheAge": 604800,
+    "revalidationAge": 7257600
   },
   "cache": {
-    "age": 2592000,
     "initialization": {
       "concurrency": 10
     }
