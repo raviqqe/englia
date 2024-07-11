@@ -5,6 +5,7 @@ import { generateSitemaps } from "./sitemap.js";
 export default (): MetadataRoute.Robots => ({
   rules: [
     {
+      allow: [],
       disallow: "/",
       userAgent: "*",
     },
@@ -39,13 +40,11 @@ export default (): MetadataRoute.Robots => ({
     },
     {
       disallow: "/definition",
-      // spell-checker: disable-next-line
-      userAgent: "Googlebot",
+      userAgent: "GoogleBot",
     },
     {
       disallow: "/",
-      // spell-checker: disable-next-line
-      userAgent: ["Bytespider", "DotBot", "MJ12bot", "SemrushBot"],
+      userAgent: ["ByteSpider", "DotBot", "Mj12Bot", "SemrushBot"],
     },
   ],
   sitemap: generateSitemaps().map(
