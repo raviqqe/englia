@@ -8,6 +8,7 @@ const commonAllowRules = [
   "/sitemap",
   "/api/og/*",
   "/ads.txt",
+  // spell-checker: disable-next-line
   "/seobilityverify_*.html",
 ];
 
