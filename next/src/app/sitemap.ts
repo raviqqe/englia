@@ -28,6 +28,5 @@ export default ({ id }: { id: number }): MetadataRoute.Sitemap =>
       (id + 1) * configuration.sitemap.size,
     )
     .map((path) => ({
-      lastModified: new Date(),
       url: new URL(path, `https://${configuration.domain.main}`).toString(),
     }));
