@@ -10,7 +10,7 @@
     "node": "node.englia.app"
   },
   "sitemap": {
-    "size": 10000
+    "size": 50000
   },
   "inputPrefetchDelay": 100,
   "loaderWord": "loader",
