@@ -19,9 +19,9 @@ export default (): MetadataRoute.Robots => ({
       userAgent: "*",
     },
     {
-      userAgent: "GoogleBot",
       allow: commonAllowRules,
       disallow: "/",
+      userAgent: "GoogleBot",
     },
     {
       disallow: "/",
