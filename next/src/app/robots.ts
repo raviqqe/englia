@@ -2,26 +2,25 @@ import configuration from "@dictionary/application/configuration";
 import { type MetadataRoute } from "next";
 import { generateSitemaps } from "./sitemap.js";
 
+const commonAllowRules = [
+  "/about",
+  "/icon.svg",
+  "/sitemap",
+  "/api/og/*",
+  "/ads.txt",
+  "/seobilityverify_*.html",
+];
+
 export default (): MetadataRoute.Robots => ({
   rules: [
     {
-      allow: [
-        "/about",
-        "/antonym",
-        "/definition",
-        "/icon.svg",
-        "/sitemap",
-        "/synonym",
-        "/api/og/*",
-        "/ads.txt",
-        "/seobilityverify_*.html",
-      ],
+      allow: [...commonAllowRules, "/antonym", "/definition", "/synonym"],
       disallow: "/",
       userAgent: "*",
     },
     {
       userAgent: "GoogleBot",
-      allow: "/about",
+      allow: commonAllowRules,
       disallow: "/",
     },
     {
