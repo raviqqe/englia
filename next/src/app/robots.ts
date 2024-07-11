@@ -26,6 +26,7 @@ export default (): MetadataRoute.Robots => ({
     },
     {
       disallow: "/",
+      // spell-checker: disable-next-line
       userAgent: ["ByteSpider", "DotBot", "Mj12Bot", "SemrushBot"],
     },
   ],
