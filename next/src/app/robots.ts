@@ -5,37 +5,18 @@ import { generateSitemaps } from "./sitemap.js";
 export default (): MetadataRoute.Robots => ({
   rules: [
     {
-      allow: [],
+      allow: [
+        "/about",
+        "/antonym",
+        "/definition",
+        "/icon.svg",
+        "/sitemap",
+        "/synonym",
+        "/api/og/*",
+        "/ads.txt",
+        "/seobilityverify_*.html",
+      ],
       disallow: "/",
-      userAgent: "*",
-    },
-    {
-      allow: "/icon.svg",
-      userAgent: "*",
-    },
-    {
-      allow: "/sitemap/*.xml",
-      userAgent: "*",
-    },
-    {
-      allow: "/api/og/*",
-      userAgent: "*",
-    },
-    {
-      allow: "/ads.txt",
-      userAgent: "*",
-    },
-    {
-      // spell-checker: disable-next-line
-      allow: "/seobilityverify_*.html",
-      userAgent: "*",
-    },
-    {
-      allow: "/about",
-      userAgent: "*",
-    },
-    {
-      allow: "/definition",
       userAgent: "*",
     },
     {
