@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
-import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 import systemStyles from "@/app/system.module.css";
+import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 
 const limit = 10;
 
@@ -35,8 +35,8 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
         fallback={[
           ...map(range(limit), (index) => (
             <Item
-              key={index}
               className={systemStyles.loading}
+              key={index}
               word={configuration.loaderWord}
             />
           )),
