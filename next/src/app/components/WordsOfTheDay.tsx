@@ -9,6 +9,16 @@ import configuration from "@dictionary/application/configuration";
 
 const limit = 10;
 
+const Item = ({ key, word }: { key?: string; word: string }): JSX.Element => (
+  <li key={key}>
+    <WordDefinitionPreview
+      antonymLinkDisabled
+      synonymLinkDisabled
+      word={word}
+    />
+  </li>
+);
+
 export const WordsOfTheDay = async (): Promise<JSX.Element> => (
   <Section title="Words of the day">
     <WordDefinitionPreviewList>
@@ -18,13 +28,7 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
             {[
               map(range(limit), (index) => (
                 <LoadingPlaceholder key={index}>
-                  <li>
-                    <WordDefinitionPreview
-                      antonymLinkDisabled
-                      synonymLinkDisabled
-                      word={configuration.loaderWord}
-                    />
-                  </li>
+                  <Item word={configuration.loaderWord} />
                 </LoadingPlaceholder>
               )),
             ]}
@@ -35,13 +39,7 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
           .reverse()
           .slice(0, limit)
           .map((word) => (
-            <li key={word}>
-              <WordDefinitionPreview
-                antonymLinkDisabled
-                synonymLinkDisabled
-                word={word}
-              />
-            </li>
+            <Item key={word} word={word} />
           ))}
       </Suspense>
     </WordDefinitionPreviewList>
