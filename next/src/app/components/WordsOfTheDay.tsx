@@ -1,18 +1,27 @@
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import { Suspense } from "react";
-import { LoadingPlaceholder } from "./LoadingPlaceholder.jsx";
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
 import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
+import systemStyles from "@/app/system.module.css";
 
 const limit = 10;
 
-const Item = ({ key, word }: { key?: string; word: string }): JSX.Element => (
+const Item = ({
+  className,
+  key,
+  word,
+}: {
+  className?: string;
+  key?: number | string;
+  word: string;
+}): JSX.Element => (
   <li key={key}>
     <WordDefinitionPreview
       antonymLinkDisabled
+      className={className}
       synonymLinkDisabled
       word={word}
     />
@@ -25,9 +34,11 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
       <Suspense
         fallback={[
           ...map(range(limit), (index) => (
-            <LoadingPlaceholder key={index}>
-              <Item word={configuration.loaderWord} />
-            </LoadingPlaceholder>
+            <Item
+              key={index}
+              className={systemStyles.loading}
+              word={configuration.loaderWord}
+            />
           )),
         ]}
       >
