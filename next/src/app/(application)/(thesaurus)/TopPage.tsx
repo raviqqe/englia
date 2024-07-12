@@ -7,7 +7,7 @@ import { Section } from "@/app/components/Section.jsx";
 import { Title } from "@/app/components/Title.jsx";
 import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
-import systemStyles from "@/app/styles/system.module.css";
+import systemStyles from "@/app/system.module.css";
 
 interface Props {
   pluralTitle: string;
@@ -31,8 +31,8 @@ export const TopPage = ({
               <Suspense
                 fallback={
                   <WordDefinitionPreview
-                    className={systemStyles.loading}
                     antonymLinkDisabled={!antonyms}
+                    className={systemStyles.loading}
                     synonymLinkDisabled={antonyms}
                     word={configuration.loaderWord}
                   />
