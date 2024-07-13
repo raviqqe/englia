@@ -4,7 +4,7 @@ export default [
   ...configurations,
   {
     files: [
-      "src/app/**/{error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
+      "src/app/**/{default,error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
     ],
     rules: {
       "import-x/no-anonymous-default-export": "off",
