@@ -40,7 +40,7 @@ export interface Props {
   modal?: ReactNode;
 }
 
-export default async ({ params, modal }: Props): Promise<null> => {
+export default async ({ params, modal }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
 
   await redirectToCanonicalForm("/definition", word);
