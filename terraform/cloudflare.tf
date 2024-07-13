@@ -22,7 +22,7 @@ resource "cloudflare_bot_management" "main" {
   zone_id           = cloudflare_zone.main.id
   auto_update_model = true
   enable_js         = true
-  fight_mode        = true
+  fight_mode        = false
 }
 
 resource "cloudflare_record" "main" {
@@ -128,4 +128,9 @@ resource "cloudflare_ruleset" "cache" {
       }
     }
   }
+}
+
+resource "cloudflare_zone_cache_reserve" "example" {
+  zone_id = cloudflare_zone.main.id
+  enabled = true
 }
