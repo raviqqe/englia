@@ -1,7 +1,8 @@
 import configuration from "@dictionary/application/configuration";
+import { type Metadata } from "next";
 import { Suspense } from "react";
 import systemStyles from "../../../system.module.css";
-import { WordDefinitionContainer } from "../WordDefinitionContainer.jsx";
+import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
 import styles from "./layout.module.css";
 import { Footer } from "@/app/components/Footer.jsx";
 import { WiktionaryNotice } from "@/app/components/WiktionaryNotice.jsx";
@@ -10,7 +11,6 @@ import { GoogleAd } from "@/app/components/client/GoogleAd.jsx";
 import { ReferenceList } from "@/app/components/server/ReferenceList.jsx";
 import { SimilarWordList } from "@/app/components/server/SimilarWordList.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
-import { type Metadata } from "next";
 import { redirectToCanonicalForm } from "@/app/utility/server.js";
 import {
   buildCanonicalWordUrl,

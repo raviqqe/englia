@@ -6,11 +6,9 @@ interface Props extends PageProps {
   modal: ReactNode;
 }
 
-export default async ({ children, modal }: Props): Promise<JSX.Element> => {
-  return (
-    <>
-      {children}
-      {modal}
-    </>
-  );
-};
+export default ({ children, modal }: Props): JSX.Element => (
+  <>
+    {children}
+    {modal}
+  </>
+);
