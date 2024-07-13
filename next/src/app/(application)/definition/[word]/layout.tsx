@@ -16,9 +16,14 @@ import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
 
 interface Props extends PageProps {
   children: ReactNode;
+  modal: ReactNode;
 }
 
-export default async ({ params, children }: Props): Promise<JSX.Element> => {
+export default async ({
+  params,
+  children,
+  modal,
+}: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
   const definition = await wordDefinitionFinder.find(word);
 
@@ -58,6 +63,7 @@ export default async ({ params, children }: Props): Promise<JSX.Element> => {
         </Suspense>
       </aside>
       {children}
+      {modal}
     </>
   );
 };
