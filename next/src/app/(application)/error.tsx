@@ -8,10 +8,11 @@ import { errorReporter } from "@/main/client/error-reporter.js";
 
 interface Props {
   error: Error;
+  // TODO Use this `reset` function instead of full reload when it is fixed.
   reset: () => void;
 }
 
-export default ({ error, reset }: Props): JSX.Element => {
+export default ({ error }: Props): JSX.Element => {
   useAsync(async () => {
     await errorReporter.report(error);
   }, [error]);
@@ -19,7 +20,7 @@ export default ({ error, reset }: Props): JSX.Element => {
   return (
     <div className={styles.container}>
       <ErrorMessage error={error} />
-      <Button onClick={reset}>Try again</Button>
+      <Button onClick={() => window.location.reload()}>Try again</Button>
     </div>
   );
 };
