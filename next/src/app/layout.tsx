@@ -5,7 +5,6 @@ import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
-import { GoogleAnalytics } from "./GoogleAnalytics.jsx";
 import { ServiceWorker } from "./ServiceWorker.jsx";
 import "./global.css";
 
@@ -43,9 +42,6 @@ export default ({ children }: Props): JSX.Element => (
         defer
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
         strategy="afterInteractive"
-      />
-      <GoogleAnalytics
-        measurementId={configuration.googleAnalytics.measurementId}
       />
     </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
