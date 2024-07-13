@@ -9,6 +9,7 @@ import {
   generateWordDefinitionDescription,
 } from "@/app/utility.js";
 import { wordDefinitionFinder } from "@/main/edge/word-definition-finder.js";
+import { ReactNode } from "react";
 
 export const generateMetadata = async ({
   params,
@@ -36,12 +37,13 @@ export interface Props {
   params: {
     word: string;
   };
+  modal?: ReactNode;
 }
 
-export default async ({ params }: Props): Promise<null> => {
+export default async ({ params, modal }: Props): Promise<null> => {
   const word = decodeParameters(params).word ?? "";
 
   await redirectToCanonicalForm("/definition", word);
 
-  return null;
+  return <>{modal}</>;
 };
