@@ -1,4 +1,3 @@
 .container {
-  composes: content from "../../search.module.css";
-  gap: 2rem;
+  composes: container from "./page.module.css";
 }
