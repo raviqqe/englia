@@ -23,8 +23,8 @@ for file in asset/*.jpg; do
 done
 
 for file in \
-  asset/screenshots/landing/phone/dictionary.png \
-  asset/screenshots/landing/desktop/dictionary.png; do
+  asset/screenshots/landing/phone/dictionary.webp \
+  asset/screenshots/landing/desktop/dictionary.webp; do
   destination=$(echo $file | sed s/asset/public/)
 
   mkdir -p $(dirname $destination)
