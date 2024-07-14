@@ -37,8 +37,8 @@ export default ({ children }: Props): JSX.Element => (
           <Screenshot
             alt="Desktop screenshot"
             height={720}
-            phoneSrc="/screenshots/landing/phone/dictionary.png"
-            src="/screenshots/landing/desktop/dictionary.png"
+            phoneSrc="/screenshots/landing/phone/dictionary.webp"
+            src="/screenshots/landing/desktop/dictionary.webp"
             width={1280}
           />
         }
