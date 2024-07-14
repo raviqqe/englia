@@ -19,7 +19,7 @@ convert public/icon.png -strip -resize 180x180 public/apple-touch-icon.png
 convert public/icon.png -strip -resize 300x300 public/microsoft-app-tile-icon.png
 
 for file in asset/*.jpg; do
-  convert $file -strip -colorspace gray -quality 1 public/$(basename ${file%.*}.webp)
+  convert $file -strip -colorspace gray -define webp:target-size=100KB public/$(basename ${file%.*}.webp)
 done
 
 for file in \
