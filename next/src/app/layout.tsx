@@ -1,14 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
-import { defaultImport } from "default-import";
 import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
-import defaultScript from "next/script.js";
 import { type ReactNode } from "react";
 import { ServiceWorker } from "./ServiceWorker.jsx";
 import "./global.css";
-
-const Script = defaultImport(defaultScript);
 
 export const runtime = "edge";
 
@@ -37,12 +33,6 @@ export default ({ children }: Props): JSX.Element => (
   <html lang="en">
     <head>
       <meta content="en" httpEquiv="content-language" />
-      <Script
-        crossOrigin="anonymous"
-        defer
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
-        strategy="afterInteractive"
-      />
     </head>
     <body className={classNames(defaultFont.className, monospaceFont.variable)}>
       {children}
