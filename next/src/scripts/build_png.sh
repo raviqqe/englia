@@ -19,12 +19,12 @@ convert public/icon.png -strip -resize 180x180 public/apple-touch-icon.png
 convert public/icon.png -strip -resize 300x300 public/microsoft-app-tile-icon.png
 
 for file in asset/*.jpg; do
-  convert $file -strip -colorspace gray -define jpeg:extent=100KB public/$(basename $file)
+  convert $file -strip -colorspace gray -define webp:target-size=100KB public/$(basename ${file%.*}.webp)
 done
 
 for file in \
-  asset/screenshots/landing/phone/dictionary.png \
-  asset/screenshots/landing/desktop/dictionary.png; do
+  asset/screenshots/landing/phone/dictionary.webp \
+  asset/screenshots/landing/desktop/dictionary.webp; do
   destination=$(echo $file | sed s/asset/public/)
 
   mkdir -p $(dirname $destination)
