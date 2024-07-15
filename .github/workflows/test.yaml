@@ -8,6 +8,16 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  remix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+      - run: npm ci
+      - run: npm run build:remix
+        working-directory: next
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -63,6 +73,7 @@ jobs:
       - uses: raviqqe/markdown-link-check@main
   test:
     needs:
+      - remix
       - lint
       - unit_test
       - spell_check
