@@ -1,1 +1,0 @@
-../../about/Splash.tsx

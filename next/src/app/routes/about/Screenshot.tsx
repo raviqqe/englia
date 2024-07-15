@@ -1,1 +1,0 @@
-../../about/Screenshot.tsx

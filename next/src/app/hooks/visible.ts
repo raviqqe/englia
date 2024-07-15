@@ -1,7 +1,9 @@
 "use client";
 
 import { type Ref, useEffect, useRef, useState } from "react";
-import { useIntersection } from "react-use";
+import reactUse from "react-use";
+
+const { useIntersection } = reactUse;
 
 export const useVisible = (
   threshold?: number,

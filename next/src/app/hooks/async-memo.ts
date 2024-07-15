@@ -1,7 +1,9 @@
 "use client";
 
 import { type DependencyList } from "react";
-import { useAsync } from "react-use";
+import reactUse from "react-use";
+
+const { useAsync } = reactUse;
 
 // TODO Replace with `use` and `cache` after the future release of React 18.
 export const useAsyncMemo = <T>(

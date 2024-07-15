@@ -1,1 +1,0 @@
-../../about/Headline.tsx

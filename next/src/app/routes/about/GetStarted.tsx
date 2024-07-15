@@ -1,1 +1,0 @@
-../../about/GetStarted.tsx
