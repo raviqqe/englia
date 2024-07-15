@@ -3,9 +3,9 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
 import { useEffect, useMemo, useState } from "react";
-import readtUse from "react-use";
+import reactUse from "react-use";
 
-const { useAsync } = readtUse;
+const { useAsync } = reactUse;
 
 interface AsyncIterableState<T> {
   value: T[] | null;
