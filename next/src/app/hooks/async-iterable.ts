@@ -3,7 +3,9 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
 import { useEffect, useMemo, useState } from "react";
-import { useAsync } from "react-use";
+import readtUse from "react-use";
+
+const { useAsync } = readtUse;
 
 interface AsyncIterableState<T> {
   value: T[] | null;
@@ -62,7 +64,7 @@ const usePreprocessedAsyncIterable = <T, S>(
 
         setValue((value) =>
           result.done
-            ? value ?? []
+            ? (value ?? [])
             : [...(value ?? []), ...preprocess(result.value)],
         );
         setDone(result.done ?? false);

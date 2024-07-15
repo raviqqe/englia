@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useSearchParams } from "next/navigation.js";
-import { type ReactNode, createContext, use, useState } from "react";
+import { type ReactNode, createContext, useContext, useState } from "react";
 import { decodeParameters } from "@/app/utility.js";
 
 interface ExampleForm {
@@ -28,7 +28,7 @@ const FormContext = createContext<ExampleForm>({
   word: "",
 });
 
-export const useExampleForm = (): ExampleForm => use(FormContext);
+export const useExampleForm = (): ExampleForm => useContext(FormContext);
 
 interface Props {
   children: ReactNode;

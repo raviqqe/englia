@@ -1,8 +1,10 @@
 "use client";
 
 import configuration from "@dictionary/application/configuration";
-import { useDebounce } from "react-use";
+import reactUse from "react-use";
 import { searchHistorySaver } from "@/main/client/search-history-saver.js";
+
+const { useDebounce } = reactUse;
 
 interface Props {
   word: string;

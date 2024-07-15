@@ -1,8 +1,8 @@
 "use client";
 
 import { defaultImport } from "default-import";
-import { createContext, type ReactNode, use, useEffect } from "react";
-import { useAsyncRetry } from "react-use";
+import { createContext, type ReactNode, useContext, useEffect } from "react";
+import reactUse from "react-use";
 import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "@/main/client/authentication-controller.js";
@@ -10,6 +10,7 @@ import { paymentApiClient } from "@/main/client/payment-api-client.js";
 import { subscriptionAvailabilityChecker } from "@/main/client/subscription-availability-checker.js";
 import { subscriptionChecker } from "@/main/client/subscription-checker.js";
 
+const { useAsyncRetry } = reactUse;
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
 interface Settings {
@@ -46,7 +47,7 @@ const initialSettings: Settings = {
 
 const Context = createContext(initialSettings);
 
-export const useSettings = (): Settings => use(Context);
+export const useSettings = (): Settings => useContext(Context);
 
 interface Props {
   children: ReactNode;

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useEffectOnce } from "react-use";
+import reactUse from "react-use";
+
+const { useEffectOnce } = reactUse;
 
 type ShareFunction = (url: string) => Promise<void>;
 

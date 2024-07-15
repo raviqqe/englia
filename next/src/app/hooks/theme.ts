@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocalStorage } from "react-use";
+import reactUse from "react-use";
+
+const { useLocalStorage } = reactUse;
 
 export type Theme = "light" | "dark";
 
