@@ -10,7 +10,7 @@ const contentSecurityPolicy = builder({
     manifestSrc: ["'self'"],
     imgSrc: ["'self'", "data:", "https:"],
     fontSrc: ["'self'", "data:", "https:"],
-    styleSrc: ["'self'", "'unsafe-inline'"],
+    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
     scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
     frameSrc: ["'self'", "https:"],
     frameAncestors: [
