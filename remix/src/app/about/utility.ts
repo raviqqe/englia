@@ -1,2 +1,2 @@
-// TODO Use Teko.
-export const headlineFont = "";
+// TODO Use Montserrat.
+export const headlineFont = { className: "" };
