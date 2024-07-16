@@ -1,0 +1,27 @@
+.card {
+  background: var(--primary-surface-color);
+  box-shadow: var(--box-shadow);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  color: var(--primary-text-color);
+  max-width: var(--max-component-width);
+  box-sizing: border-box;
+  padding: 1.5rem;
+}
+
+.container {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--large-title-font-size);
+  margin: 0;
+}
