@@ -1,0 +1,8 @@
+.container {
+  position: sticky;
+
+  > * {
+    position: sticky;
+    top: 0;
+  }
+}

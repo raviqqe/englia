@@ -1,0 +1,9 @@
+.container {
+  composes: container from "./TopPage.module.css";
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
