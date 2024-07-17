@@ -16,7 +16,8 @@ jobs:
         with:
           cache: npm
       - run: npm ci
-      - run: npm -ws run build
+      - run: tools/build_libraries.sh
+      - run: npm run build
         working-directory: remix
   lint:
     runs-on: ubuntu-latest
