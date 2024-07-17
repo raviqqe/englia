@@ -45,7 +45,7 @@
     "@raviqqe/react-hooks": "^0.1.0",
     "@remix-run/node": "^2.9.2",
     "@remix-run/react": "^2.9.2",
-    "@remix-run/serve": "^2.9.2",
+    "@remix-run/serve": "^2.10.3",
     "@vercel/og": "^0.6.2",
     "classnames": "^2.5.1",
     "cspell": "^8.10.4",
