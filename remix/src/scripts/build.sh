@@ -6,4 +6,4 @@ npm run build:svg
 npm run build:suggestion-index
 npm run build:scss
 
-npx next build
+npx remix vite:build

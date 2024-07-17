@@ -18,7 +18,6 @@
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
-    "build:remix": "remix vite:build",
     "analyze": "ANALYZE=true npm run build",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:spell",
     "lint:js": "eslint --cache src bench playwright",
