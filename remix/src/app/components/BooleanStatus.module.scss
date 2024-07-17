@@ -1,0 +1,16 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--small-font-size);
+  color: var(--inactive-text-color);
+
+  &.enabled {
+    color: var(--active-text-color);
+  }
+}
+
+.icon {
+  font-size: 1.1rem;
+  line-height: 0;
+}

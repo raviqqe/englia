@@ -1,0 +1,13 @@
+.container {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow: auto;
+  padding: var(--page-padding);
+  margin: 0;
+  background: var(--primary-surface-color);
+  border: none;
+  border-radius: var(--largest-border-radius);
+  box-sizing: border-box;
+}

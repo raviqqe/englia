@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  box-shadow: var(--box-shadow);
+  flex-shrink: 0;
+  font-size: var(--large-font-size);
+  overflow: hidden;
+  border-radius: var(--border-radius);
+
+  > * {
+    font-size: inherit;
+    padding: 0.5em 1em;
+  }
+}
+
+.input {
+  composes: input from "../../../app/system.module.css";
+  border: var(--border);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+  flex: 1;
+
+  &::placeholder {
+    color: var(--secondary-text-color);
+    opacity: 1;
+  }
+}
+
+.button {
+  composes: clickButtonEffect from "../../../app/system.module.css";
+  background: var(--primary-interactive-color);
+  color: var(--inverted-text-color);
+  border: none;
+}
