@@ -1,0 +1,15 @@
+.container {
+  --vertical-padding: 2rem;
+
+  display: flex;
+  flex-direction: column;
+
+  > :not(:first-child) {
+    padding-top: var(--vertical-padding);
+    border-top: var(--border);
+  }
+
+  > :not(:last-child) {
+    padding-bottom: var(--vertical-padding);
+  }
+}

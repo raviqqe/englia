@@ -1,0 +1,10 @@
+.container {
+  composes: tooltip from "../system.module.css";
+  line-height: 0;
+}
+
+.icon {
+  color: var(--secondary-text-color);
+  font-size: 1.2rem;
+  line-height: 0;
+}

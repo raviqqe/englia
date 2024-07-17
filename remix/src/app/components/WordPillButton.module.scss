@@ -1,0 +1,20 @@
+.container {
+  composes: clickButtonEffect from "../system.module.css";
+  composes: hoverButtonEffect from "../system.module.css";
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--small-box-shadow);
+  border: var(--border);
+  border-radius: 1.5rem;
+  font-size: inherit;
+  color: var(--primary-text-color);
+  background: var(--primary-surface-color);
+}
+
+.disabled {
+  composes: disabled from "../system.module.css";
+  opacity: 0.5;
+}

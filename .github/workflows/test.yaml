@@ -8,7 +8,7 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  remix:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,8 +16,9 @@ jobs:
         with:
           cache: npm
       - run: npm ci
-      - run: npm run build:remix
-        working-directory: next
+      - run: tools/build_libraries.sh
+      - run: npm run build
+        working-directory: remix
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -31,6 +32,10 @@ jobs:
         working-directory: next
       - run: npm run build:scss
         working-directory: next
+      - run: npm run build:suggestion-index
+        working-directory: remix
+      - run: npm run build:scss
+        working-directory: remix
       - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
@@ -43,6 +48,8 @@ jobs:
       - run: tools/build_libraries.sh
       - run: npm run build:scss
         working-directory: next
+      - run: npm run build:scss
+        working-directory: remix
       - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
@@ -61,6 +68,14 @@ jobs:
         working-directory: next
       - run: npm run test:integration
         working-directory: next
+      - run: npx playwright install --with-deps
+        working-directory: remix
+      - run: npm run build:suggestion-index
+        working-directory: remix
+      - run: npm run build:tsc
+        working-directory: remix
+      - run: npm run test:integration
+        working-directory: remix
   spell_check:
     runs-on: ubuntu-latest
     steps:
@@ -73,7 +88,7 @@ jobs:
       - uses: raviqqe/markdown-link-check@main
   test:
     needs:
-      - remix
+      - build
       - lint
       - unit_test
       - spell_check
