@@ -1,7 +1,7 @@
+import words from "@/../data/words.json";
 import configuration from "@dictionary/application/configuration";
 import { range } from "@raviqqe/loscore";
 import { type MetadataRoute } from "next";
-import words from "@/../data/words.json";
 
 const paths: string[] = [
   "/about",
