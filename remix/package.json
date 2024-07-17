@@ -47,7 +47,7 @@
     "@remix-run/serve": "^2.9.2",
     "@vercel/og": "^0.6.2",
     "classnames": "^2.5.1",
-    "cspell": "^8.10.4",
+    "cspell": "^8.11.0",
     "default-import": "^1.1.5",
     "domhandler": "^5.0.3",
     "domutils": "^3.1.0",
