@@ -1,9 +1,9 @@
 import { normalizeText } from "@dictionary/domain";
 import { type ReactNode } from "react";
 import styles from "./layout.module.css";
-import { WordNotFoundMessage } from "@/app/components/WordNotFoundMessage.jsx";
-import { decodeParameters } from "@/app/utility.js";
-import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
+import { decodeParameters } from "~/app/utility.js";
+import { wordExistenceChecker } from "~/main/edge/word-existence-checker.js";
 
 interface Props {
   params: {

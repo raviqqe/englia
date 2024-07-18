@@ -1,6 +1,6 @@
 import { size } from "@raviqqe/loscore";
 import { redirect } from "next/navigation.js";
-import { canonicalFormFinder } from "@/main/edge/canonical-form-finder.js";
+import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,

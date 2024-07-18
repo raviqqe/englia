@@ -11,7 +11,7 @@ import {
   type ThesaurusService,
 } from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
-import * as environment from "@/environment.js";
+import * as environment from "~/environment.js";
 
 export const antonymService: ThesaurusService = new CachedThesaurusService(
   new StreamCachedThesaurusService(

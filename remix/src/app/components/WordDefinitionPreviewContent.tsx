@@ -9,7 +9,7 @@ import {
   buildDefinitionUrl,
   buildSynonymLinkTitle,
   buildSynonymUrl,
-} from "@/app/utility.js";
+} from "~/app/utility.js";
 
 export interface Props {
   className?: string;

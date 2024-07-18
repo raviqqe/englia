@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { validateWord, validateWords } from "@dictionary/domain/validation";
-import { queryRouteHeaders } from "@/app/utility.js";
-import { rpcServer } from "@/main/edge/rpc-server.js";
-import { wordSuggester } from "@/main/edge/word-suggester.js";
+import { queryRouteHeaders } from "~/app/utility.js";
+import { rpcServer } from "~/main/edge/rpc-server.js";
+import { wordSuggester } from "~/main/edge/word-suggester.js";
 
 export const GET = rpcServer.query(
   validateWord,

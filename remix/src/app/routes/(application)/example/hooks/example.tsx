@@ -2,7 +2,7 @@
 
 import { useParams, useSearchParams } from "next/navigation.js";
 import { type ReactNode, createContext, use, useState } from "react";
-import { decodeParameters } from "@/app/utility.js";
+import { decodeParameters } from "~/app/utility.js";
 
 interface ExampleForm {
   description: string;

@@ -1,7 +1,7 @@
-import words from "@/../data/words.json";
 import configuration from "@dictionary/application/configuration";
 import { headers } from "next/headers.js";
-import { httpClient } from "@/main/edge/http-client.js";
+import words from "~/../data/words.json";
+import { httpClient } from "~/main/edge/http-client.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];

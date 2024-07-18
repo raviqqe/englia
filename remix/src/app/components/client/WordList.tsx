@@ -19,12 +19,12 @@ import { WordPillList } from "../WordPillList.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { DeleteIcon } from "../icons/DeleteIcon.jsx";
 import styles from "./WordList.module.css";
-import { useFlatAsyncIterable } from "@/app/hooks/async-iterable.js";
-import { useFake } from "@/app/hooks/fake.js";
-import { useMemoRetry } from "@/app/hooks/memo-retry.js";
-import { wordListRepository } from "@/main/client/word-list-repository.js";
-import { wordListUpdater } from "@/main/client/word-list-updater.js";
-import { wordListWordLister } from "@/main/client/word-list-word-lister.js";
+import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFake } from "~/app/hooks/fake.js";
+import { useMemoRetry } from "~/app/hooks/memo-retry.js";
+import { wordListRepository } from "~/main/client/word-list-repository.js";
+import { wordListUpdater } from "~/main/client/word-list-updater.js";
+import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

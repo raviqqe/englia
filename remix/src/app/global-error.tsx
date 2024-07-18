@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import defaultError from "next/error.js";
 import { useAsync } from "react-use";
-import { errorReporter } from "@/main/client/error-reporter.js";
+import { errorReporter } from "~/main/client/error-reporter.js";
 
 const Error = defaultImport(defaultError);
 

@@ -12,9 +12,9 @@ import {
   useEffect,
 } from "react";
 import { useSessionStorage } from "react-use";
-import { useAsyncMemo } from "@/app/hooks/async-memo.js";
-import { wordListFinder } from "@/main/client/word-list-finder.js";
-import { wordListRepository } from "@/main/client/word-list-repository.js";
+import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { wordListFinder } from "~/main/client/word-list-finder.js";
+import { wordListRepository } from "~/main/client/word-list-repository.js";
 
 interface State {
   list: WordList | null;

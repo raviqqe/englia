@@ -2,12 +2,12 @@ import configuration from "@dictionary/application/configuration";
 import { capitalize } from "@raviqqe/loscore";
 import { Suspense, type ReactNode } from "react";
 import styles from "./TopPage.module.css";
-import { AiBadge } from "@/app/components/AiBadge.jsx";
-import { Section } from "@/app/components/Section.jsx";
-import { Title } from "@/app/components/Title.jsx";
-import { WordDefinitionPreviewList } from "@/app/components/WordDefinitionPreviewList.jsx";
-import { WordDefinitionPreview } from "@/app/components/server/WordDefinitionPreview.jsx";
-import systemStyles from "@/app/system.module.css";
+import { AiBadge } from "~/app/components/AiBadge.jsx";
+import { Section } from "~/app/components/Section.jsx";
+import { Title } from "~/app/components/Title.jsx";
+import { WordDefinitionPreviewList } from "~/app/components/WordDefinitionPreviewList.jsx";
+import { WordDefinitionPreview } from "~/app/components/server/WordDefinitionPreview.jsx";
+import systemStyles from "~/app/system.module.css";
 
 interface Props {
   pluralTitle: string;

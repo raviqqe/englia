@@ -2,10 +2,10 @@
 
 import { useLocation } from "react-use";
 import { SettingItem } from "./SettingItem.jsx";
-import { Button } from "@/app/components/Button.jsx";
-import { LinkIcon } from "@/app/components/icons/LinkIcon.jsx";
-import { ShareIcon } from "@/app/components/icons/ShareIcon.jsx";
-import { useShare } from "@/app/hooks/share.js";
+import { Button } from "~/app/components/Button.jsx";
+import { LinkIcon } from "~/app/components/icons/LinkIcon.jsx";
+import { ShareIcon } from "~/app/components/icons/ShareIcon.jsx";
+import { useShare } from "~/app/hooks/share.js";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();

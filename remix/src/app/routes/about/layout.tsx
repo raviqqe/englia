@@ -13,7 +13,7 @@ import { Image } from "./Image.jsx";
 import { Screenshot } from "./Screenshot.jsx";
 import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.css";
-import { buildCanonicalUrl } from "@/app/utility.js";
+import { buildCanonicalUrl } from "~/app/utility.js";
 
 const imageHeight = 250;
 

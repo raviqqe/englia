@@ -1,4 +1,4 @@
-import { cacheInitializer } from "@/main/edge/cache-initializer.js";
+import { cacheInitializer } from "~/main/edge/cache-initializer.js";
 
 const total = 70000;
 const step = 10;

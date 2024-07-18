@@ -1,7 +1,7 @@
 import { Card } from "../Card.jsx";
 import { WordPillLink } from "../WordPillLink.jsx";
 import { WordPillList } from "../WordPillList.jsx";
-import { similarWordLister } from "@/main/edge/similar-word-lister.js";
+import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 
 interface Props {
   className?: string;
