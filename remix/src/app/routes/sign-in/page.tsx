@@ -1,5 +1,5 @@
 import { type Metadata } from "next";
-import { createTitle } from "../utility.js";
+import { createTitle } from "@/app/utility.js";
 import { SignInRedirect } from "./SignInRedirect.jsx";
 import styles from "./page.module.css";
 import { AppleSignInButton } from "@/app/components/AppleSignInButton.jsx";

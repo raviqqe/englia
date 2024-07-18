@@ -13,9 +13,9 @@ import {
 } from "react-icons/fa";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
-import { ApplicationName } from "../components/ApplicationName.jsx";
-import { HorizontalSeparator } from "../components/HorizontalSeparator.jsx";
-import { Image } from "../components/Image.jsx";
+import { ApplicationName } from "@/app/components/ApplicationName.jsx";
+import { HorizontalSeparator } from "@/app/components/HorizontalSeparator.jsx";
+import { Image } from "@/app/components/Image.jsx";
 import styles from "./Menu.module.css";
 import { MenuItem } from "./MenuItem.jsx";
 

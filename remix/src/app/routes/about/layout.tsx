@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { buildCanonicalUrl } from "../utility.js";
+import { buildCanonicalUrl } from "@/app/utility.js";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Feature } from "./Feature.jsx";

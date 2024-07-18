@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import { SearchBar } from "../components/client/SearchBar.jsx";
+import { SearchBar } from "@/app/components/client/SearchBar.jsx";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Headline } from "./Headline.jsx";
