@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [
     remix({
       appDirectory: "src/app",
+      ignoredRouteFiles: ["**/*.{css,map,scss,test.ts{,x}}"],
     }),
     tsconfigPaths(),
   ],

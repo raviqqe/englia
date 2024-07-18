@@ -4,7 +4,7 @@ import { type Metadata } from "next";
 import { Inter, Ubuntu_Mono } from "next/font/google";
 import { type ReactNode } from "react";
 import { ServiceWorker } from "./ServiceWorker.jsx";
-import "./global.css";
+import "../global.css";
 
 export const runtime = "edge";
 
