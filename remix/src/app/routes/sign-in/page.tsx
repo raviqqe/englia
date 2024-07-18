@@ -1,11 +1,11 @@
 import { type Metadata } from "next";
-import { createTitle } from "@/app/utility.js";
 import { SignInRedirect } from "./SignInRedirect.jsx";
 import styles from "./page.module.css";
 import { AppleSignInButton } from "@/app/components/AppleSignInButton.jsx";
 import { GoogleSignInButton } from "@/app/components/GoogleSignInButton.jsx";
 import { MicrosoftSignInButton } from "@/app/components/MicrosoftSignInButton.jsx";
 import { SignInDescription } from "@/app/components/SignInDescription.jsx";
+import { createTitle } from "@/app/utility.js";
 
 export const metadata: Metadata = {
   title: createTitle("Sign In"),

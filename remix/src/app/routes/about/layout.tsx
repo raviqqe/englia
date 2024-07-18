@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
-import { buildCanonicalUrl } from "@/app/utility.js";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Feature } from "./Feature.jsx";
@@ -14,6 +13,7 @@ import { Image } from "./Image.jsx";
 import { Screenshot } from "./Screenshot.jsx";
 import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.css";
+import { buildCanonicalUrl } from "@/app/utility.js";
 
 const imageHeight = 250;
 
