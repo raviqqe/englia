@@ -7,11 +7,10 @@ import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescri
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "@/main/edge/simple-word-definition-finder.js";
 
-interface Props
-  extends Pick<
-    PreviewProps,
-    "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
-  > {}
+type Props = Pick<
+  PreviewProps,
+  "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
+>;
 
 export const FoldableWordDefinitionPreview = async ({
   word,
