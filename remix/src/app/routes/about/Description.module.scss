@@ -1,0 +1,12 @@
+@use "../../system.module.scss" as *;
+
+.container {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  margin: 0;
+
+  @media (max-width: $phone-width) {
+    font-size: 1.1rem;
+  }
+}

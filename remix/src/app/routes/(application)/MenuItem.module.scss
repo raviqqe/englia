@@ -1,0 +1,27 @@
+@use "../../system.module.scss" as *;
+
+.content {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @media (max-width: $tablet-width) {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+.name {
+  @media (max-width: $tablet-width) {
+    font-size: var(--smallest-font-size);
+  }
+}
+
+.badge {
+  @media (max-width: $tablet-width) {
+    margin-top: -0.5rem;
+    margin-left: -1rem;
+  }
+}
