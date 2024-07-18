@@ -11,7 +11,7 @@ export default defineConfig({
       appDirectory: "src/app",
       ignoredRouteFiles: [
         "**/*.{css,map,scss,snap,test.ts{,x}}",
-        "src/app/**/{default,error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
+        "**/{default,error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
       ],
     }),
     tsconfigPaths(),
