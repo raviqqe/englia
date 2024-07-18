@@ -5,8 +5,9 @@ import {
 } from "firebase/app";
 import { isBrowser } from "../utility.js";
 
-interface FirebaseConfiguration
-  extends Required<Pick<FirebaseOptions, "apiKey" | "projectId">> {}
+type FirebaseConfiguration = Required<
+  Pick<FirebaseOptions, "apiKey" | "projectId">
+>;
 
 export class FirebaseInitializer {
   constructor(private readonly configuration: FirebaseConfiguration) {}

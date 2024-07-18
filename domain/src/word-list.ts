@@ -3,7 +3,7 @@ export interface WordListInput {
   time: Date;
 }
 
-export interface WordListUpdate extends WordListInput {}
+export type WordListUpdate = WordListInput;
 
 export interface WordList extends WordListUpdate {
   id: string;

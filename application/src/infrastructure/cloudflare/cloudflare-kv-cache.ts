@@ -1,4 +1,4 @@
-import { parse, literal, object, tuple, is, array, string } from "valibot";
+import { literal, object, tuple, is, array, string } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";
@@ -38,14 +38,11 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
 
     if (is(notFoundBodyType, body)) {
       return undefined;
+    } else if (is(errorBodyType, body)) {
+      throw new Error(body.errors[0]?.message, { cause: body });
     }
 
-    try {
-      const errorBody = parse(errorBodyType, body);
-      throw new Error(errorBody.errors[0]?.message, { cause: errorBody });
-    } catch (_) {
-      return body as T;
-    }
+    return body as T;
   }
 
   public async set(key: string, value: T): Promise<void> {
