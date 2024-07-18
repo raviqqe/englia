@@ -10,7 +10,7 @@ import {
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
-import * as environment from "@/environment.js";
+import * as environment from "~/environment.js";
 
 export const dictionaryService: DictionaryService = new CachedDictionaryService(
   new WiktionaryDictionaryService(

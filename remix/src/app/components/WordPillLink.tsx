@@ -6,7 +6,7 @@ import { LinkIcon } from "./icons/LinkIcon.jsx";
 import {
   buildDefinitionLinkTitle,
   buildDefinitionUrl,
-} from "@//app/utility.js";
+} from "~//app/utility.js";
 
 const Link = defaultImport(defaultLink);
 

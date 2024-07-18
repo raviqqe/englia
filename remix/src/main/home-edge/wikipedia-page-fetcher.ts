@@ -6,7 +6,7 @@ import {
 } from "@dictionary/application/infrastructure";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { jsonHttpClient } from "../edge/json-http-client.js";
-import * as environment from "@/environment.js";
+import * as environment from "~/environment.js";
 
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(

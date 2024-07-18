@@ -5,9 +5,9 @@ import {
 } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { object, optional, string } from "valibot";
-import { queryRouteHeaders } from "@/app/utility.js";
-import { exampleLister } from "@/main/edge/example-lister.js";
-import { rpcServer } from "@/main/edge/rpc-server.js";
+import { queryRouteHeaders } from "~/app/utility.js";
+import { exampleLister } from "~/main/edge/example-lister.js";
+import { rpcServer } from "~/main/edge/rpc-server.js";
 
 export const GET = rpcServer.queryStream(
   valibot(

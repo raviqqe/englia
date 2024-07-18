@@ -1,5 +1,5 @@
 import { measureTime , CloudflareKvCache } from "@dictionary/application/infrastructure";
-import * as environment from "@/environment.js";
+import * as environment from "~/environment.js";
 
 const key = "foo";
 

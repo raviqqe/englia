@@ -1,13 +1,13 @@
 import { type Metadata } from "next";
 import { WordPage } from "../../WordPage.jsx";
-import { ThesaurusWordSet } from "@/app/components/client/ThesaurusWordSet.jsx";
-import { redirectToCanonicalForm } from "@/app/utility/server.js";
+import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.jsx";
+import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {
   buildAntonymUrl,
   createTitle,
   decodeParameters,
   generateOpenGraph,
-} from "@/app/utility.js";
+} from "~/app/utility.js";
 
 interface Props {
   params: {

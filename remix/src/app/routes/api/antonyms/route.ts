@@ -4,9 +4,9 @@ import {
   validateThesaurusWord,
 } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import { queryRouteHeaders } from "@/app/utility.js";
-import { antonymLister } from "@/main/edge/antonym-lister.js";
-import { rpcServer } from "@/main/edge/rpc-server.js";
+import { queryRouteHeaders } from "~/app/utility.js";
+import { antonymLister } from "~/main/edge/antonym-lister.js";
+import { rpcServer } from "~/main/edge/rpc-server.js";
 
 export const GET = rpcServer.queryStream(
   validateWord,

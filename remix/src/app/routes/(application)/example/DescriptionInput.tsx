@@ -2,8 +2,8 @@
 
 import { Suspense, cache, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
-import { Select } from "@/app/components/Select.jsx";
-import { clientApiClient } from "@/main/client/client-api-client.js";
+import { Select } from "~/app/components/Select.jsx";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 
 const listDescriptions = cache(
   async (word: string, partOfSpeech: string): Promise<string[]> =>

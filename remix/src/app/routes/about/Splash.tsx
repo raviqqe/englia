@@ -7,8 +7,8 @@ import { Description } from "./Description.jsx";
 import { Headline } from "./Headline.jsx";
 import styles from "./Splash.module.css";
 import { headlineFont } from "./utility.js";
-import { ApplicationBadgeSet } from "@/app/components/ApplicationBadgeSet.jsx";
-import { SearchBar } from "@/app/components/client/SearchBar.jsx";
+import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.jsx";
+import { SearchBar } from "~/app/components/client/SearchBar.jsx";
 
 const pageCount = 5;
 

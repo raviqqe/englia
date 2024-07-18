@@ -8,8 +8,8 @@ import {
   buildAntonymUrl,
   buildSynonymLinkTitle,
   buildSynonymUrl,
-} from "@/app/utility.js";
-import { serverApiClient } from "@/main/edge/server-api-client.js";
+} from "~/app/utility.js";
+import { serverApiClient } from "~/main/edge/server-api-client.js";
 
 interface Props {
   className?: string;

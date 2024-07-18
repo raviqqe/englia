@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
-import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
-import systemStyles from "@/app/system.module.css";
-import { wordDefinitionFinder } from "@/main/home-edge/word-definition-finder.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
+import systemStyles from "~/app/system.module.css";
+import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
 
 export default async (): Promise<JSX.Element | null> => {
   const definition = await wordDefinitionFinder.find(configuration.loaderWord);

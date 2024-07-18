@@ -3,10 +3,10 @@ import { type ReactNode } from "react";
 import { NotFound } from "./NotFound.jsx";
 import { SideBar } from "./SideBar.jsx";
 import styles from "./WordPage.module.css";
-import { AiBadge } from "@/app/components/AiBadge.jsx";
-import { Title } from "@/app/components/Title.jsx";
-import { ShareButton } from "@/app/components/client/ShareButton.jsx";
-import { wordExistenceChecker } from "@/main/edge/word-existence-checker.js";
+import { AiBadge } from "~/app/components/AiBadge.jsx";
+import { Title } from "~/app/components/Title.jsx";
+import { ShareButton } from "~/app/components/client/ShareButton.jsx";
+import { wordExistenceChecker } from "~/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;

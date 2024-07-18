@@ -1,5 +1,5 @@
 import { TopPage } from "../TopPage.jsx";
-import { WelcomeMessage } from "@/app/components/WelcomeMessage.jsx";
+import { WelcomeMessage } from "~/app/components/WelcomeMessage.jsx";
 
 export default (): JSX.Element => (
   <TopPage

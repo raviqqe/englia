@@ -8,7 +8,7 @@ import {
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.jsx";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
-import { clientApiClient } from "@/main/client/client-api-client.js";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>
   clientApiClient.listPartsOfSpeech(word),
