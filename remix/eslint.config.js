@@ -3,7 +3,12 @@ import configurations from "@raviqqe/eslint-config";
 export default [
   ...configurations,
   {
-    files: ["src/app/**/{root,route,_index}.ts{,x}"],
+    files: [
+      // Next.js
+      "src/app/**/{default,error,global-error,head,layout,loading,not-found,page,robots,sitemap}.ts{,x}",
+      // Remix
+      "src/app/**/{root,route,_index}.ts{,x}",
+    ],
     rules: {
       "import-x/no-anonymous-default-export": "off",
       "import-x/no-default-export": "off",
