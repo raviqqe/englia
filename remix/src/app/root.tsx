@@ -1,5 +1,6 @@
 import "@fontsource-variable/ubuntu-sans-mono";
 import "@fontsource-variable/inter";
+import "./global.scss";
 import {
   Links,
   Meta,
@@ -8,7 +9,6 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import { type ReactNode } from "react";
-import "./global.css";
 import { ServiceWorker } from "./routes/ServiceWorker.jsx";
 
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
