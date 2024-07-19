@@ -11,6 +11,6 @@ export interface Props
     >,
     Pick<ImgHTMLAttributes<HTMLImageElement>, "className" | "loading"> {}
 
-export const Image = ({ className, ...props }: Props): JSX.Element => (
-  <img className={classNames(styles.image, className)} {...props} />
+export const Image = ({ alt, className, ...props }: Props): JSX.Element => (
+  <img alt={alt} className={classNames(styles.image, className)} {...props} />
 );
