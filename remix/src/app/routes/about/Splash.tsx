@@ -1,12 +1,11 @@
+import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import classNames from "classnames";
 import { type ReactNode } from "react";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Headline } from "./Headline.jsx";
 import styles from "./Splash.module.css";
-import { headlineFont } from "./utility.js";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.jsx";
 import { SearchBar } from "~/app/components/client/SearchBar.jsx";
 
@@ -19,7 +18,7 @@ interface Props {
 export const Splash = ({ children }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.headlineContainer}>
-      <Headline className={classNames(styles.headline, headlineFont.className)}>
+      <Headline className={styles.headline}>
         <ColorText color="green">Discover</ColorText>,{" "}
         <ColorText color="blue">Grasp</ColorText>,{" "}
         <ColorText color="red">Expand</ColorText> Vocabulary

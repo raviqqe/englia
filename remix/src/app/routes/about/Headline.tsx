@@ -1,7 +1,7 @@
+import "@fontsource-variable/montserrat";
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import styles from "./Headline.module.css";
-import { headlineFont } from "./utility.js";
 
 interface Props {
   className?: string;
@@ -9,9 +9,5 @@ interface Props {
 }
 
 export const Headline = ({ className, children }: Props): JSX.Element => (
-  <h2
-    className={classNames(styles.container, headlineFont.className, className)}
-  >
-    {children}
-  </h2>
+  <h2 className={classNames(styles.container, className)}>{children}</h2>
 );

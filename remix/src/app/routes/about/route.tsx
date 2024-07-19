@@ -1,4 +1,3 @@
-import "@fontsource/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { ColorText } from "./ColorText.jsx";
