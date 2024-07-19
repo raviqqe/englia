@@ -1,14 +1,16 @@
 import classNames from "classnames";
-import { defaultImport } from "default-import";
-import defaultImage, { type ImageProps } from "next/image.js";
 import styles from "./Image.module.css";
-
-const Component = defaultImport(defaultImage);
+import { AllHTMLAttributes } from "react";
 
 export interface Props
-  extends Required<Pick<ImageProps, "alt" | "height" | "src" | "width">>,
-    Pick<ImageProps, "className" | "loading"> {}
+  extends Required<
+      Pick<
+        AllHTMLAttributes<HTMLImageElement>,
+        "alt" | "height" | "src" | "width"
+      >
+    >,
+    Pick<AllHTMLAttributes<HTMLImageElement>, "className"> {}
 
 export const Image = ({ className, ...props }: Props): JSX.Element => (
-  <Component className={classNames(styles.image, className)} {...props} />
+  <img className={classNames(styles.image, className)} {...props} />
 );
