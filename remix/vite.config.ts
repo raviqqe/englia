@@ -6,6 +6,9 @@ import tsconfigPaths from "vite-tsconfig-paths";
 installGlobals();
 
 export default defineConfig({
+  optimizeDeps: {
+    include: ["react-use"],
+  },
   plugins: [
     remix({
       appDirectory: "src/app",
@@ -16,4 +19,7 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
+  ssr: {
+    noExternal: ["react-use"],
+  },
 });

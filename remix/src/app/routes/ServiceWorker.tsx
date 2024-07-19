@@ -1,5 +1,3 @@
-"use client";
-
 import { useAsync } from "react-use";
 
 export const ServiceWorker = (): null => {
