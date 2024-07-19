@@ -49,14 +49,14 @@ export const ReferenceList = async ({
         {page && (
           <li>
             <ExternalLink
-              href={`https://en.wikipedia.org/w/index.php?search=${encodedWord}`}
+              to={`https://en.wikipedia.org/w/index.php?search=${encodedWord}`}
             >
               {page.title} - Wikipedia
             </ExternalLink>
           </li>
         )}
         <li>
-          <ExternalLink href={`https://en.wiktionary.org/wiki/${encodedWord}`}>
+          <ExternalLink to={`https://en.wiktionary.org/wiki/${encodedWord}`}>
             {word} - Wiktionary
           </ExternalLink>
         </li>

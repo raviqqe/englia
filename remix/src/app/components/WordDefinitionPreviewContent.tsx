@@ -36,7 +36,7 @@ export const WordDefinitionPreviewContent = ({
     </div>
     <div className={styles.links}>
       <Link
-        href={buildDefinitionUrl(word)}
+        to={buildDefinitionUrl(word)}
         title={buildDefinitionLinkTitle(word)}
       >
         Definition
@@ -44,10 +44,7 @@ export const WordDefinitionPreviewContent = ({
       {!synonymLinkDisabled && (
         <>
           ・
-          <Link
-            href={buildSynonymUrl(word)}
-            title={buildSynonymLinkTitle(word)}
-          >
+          <Link to={buildSynonymUrl(word)} title={buildSynonymLinkTitle(word)}>
             Synonyms
           </Link>
         </>
@@ -55,10 +52,7 @@ export const WordDefinitionPreviewContent = ({
       {!antonymLinkDisabled && (
         <>
           ・
-          <Link
-            href={buildAntonymUrl(word)}
-            title={buildAntonymLinkTitle(word)}
-          >
+          <Link to={buildAntonymUrl(word)} title={buildAntonymLinkTitle(word)}>
             Antonyms
           </Link>
         </>

@@ -15,7 +15,6 @@ export const LimitMessage = ({
 }: Props): JSX.Element => (
   <>
     The {size} of {subject} is limited to {limit} {unit} for a guest account.
-    Sign in for infinite {subject} in{" "}
-    <Link href="/profile">a profile page</Link>!
+    Sign in for infinite {subject} in <Link to="/profile">a profile page</Link>!
   </>
 );

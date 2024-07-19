@@ -59,7 +59,7 @@ export default (): JSX.Element => {
             )}
           </div>
           <div className={definitionStyles.linkContainer}>
-            <Link href={buildDefinitionUrl(word)}>View in Web App</Link>
+            <Link to={buildDefinitionUrl(word)}>View in Web App</Link>
           </div>
         </div>
       </Splash>
