@@ -36,6 +36,7 @@
     "@dictionary/http": "file:../http",
     "@dictionary/next-node": "file:../next-node",
     "@dictionary/wiktionary": "file:../wiktionary",
+    "@fontsource/montserrat": "^5.0.18",
     "@mdx-js/loader": "^3.0.1",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/react-hooks": "^0.1.0",
