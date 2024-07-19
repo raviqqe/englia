@@ -8,6 +8,7 @@ import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { sanitizeInput } from "~/app/utility.js";
 import { useLocation, useNavigate } from "@remix-run/react";
 
+// TODO Pass down `onSubmit`?
 interface Props {
   className?: string;
   basePath: string;
