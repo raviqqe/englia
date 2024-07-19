@@ -1,15 +1,15 @@
 import classNames from "classnames";
 import styles from "./Image.module.css";
-import { AllHTMLAttributes } from "react";
+import { ImgHTMLAttributes } from "react";
 
 export interface Props
   extends Required<
       Pick<
-        AllHTMLAttributes<HTMLImageElement>,
+        ImgHTMLAttributes<HTMLImageElement>,
         "alt" | "height" | "src" | "width"
       >
     >,
-    Pick<AllHTMLAttributes<HTMLImageElement>, "className"> {}
+    Pick<ImgHTMLAttributes<HTMLImageElement>, "className" | "loading"> {}
 
 export const Image = ({ className, ...props }: Props): JSX.Element => (
   <img className={classNames(styles.image, className)} {...props} />

@@ -2,6 +2,9 @@
 
 :root {
   @include light-theme;
+
+  font-family: "Inter Variable", sans-serif;
+  --monospace-font: "Ubuntu Sans Mono Variable", monospace;
 }
 
 body {
