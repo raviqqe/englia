@@ -19,7 +19,7 @@ import definitionStyles from "./page.module.css";
 import { Link } from "~/app/components/Link.jsx";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
 import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
-import { buildCanonicalUrl , buildDefinitionUrl } from "~/app/utility.js";
+import { buildCanonicalUrl, buildDefinitionUrl } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 const defaultWord = "infinity";
