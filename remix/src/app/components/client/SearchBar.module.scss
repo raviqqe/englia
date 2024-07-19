@@ -13,19 +13,19 @@
 }
 
 .input {
-  composes: input from "../../../app/system.module.css";
+  composes: input from "../../../app/system.module";
   border: var(--border);
   border-radius: var(--border-radius) 0 0 var(--border-radius);
   flex: 1;
 
   &::placeholder {
-    color: var(--secondary-text-color);
+    color: var(--secondary-text-color) !important;
     opacity: 1;
   }
 }
 
 .button {
-  composes: clickButtonEffect from "../../../app/system.module.css";
+  composes: clickButtonEffect from "../../../app/system.module";
   background: var(--primary-interactive-color);
   color: var(--inverted-text-color);
   border: none;

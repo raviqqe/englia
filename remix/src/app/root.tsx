@@ -1,5 +1,5 @@
-import "@fontsource-variable/ubuntu-sans-mono";
 import "@fontsource-variable/inter";
+import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import {
   Links,

@@ -3,7 +3,7 @@ import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { startTransition, useCallback, useId, useState } from "react";
-import styles from "./SearchBar.module.css";
+import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
 import { sanitizeInput } from "~/app/utility.js";
 import { useLocation, useNavigate } from "@remix-run/react";

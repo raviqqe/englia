@@ -39,7 +39,7 @@
     "@fontsource-variable/inter": "^5.0.19",
     "@fontsource-variable/montserrat": "^5.0.19",
     "@fontsource-variable/teko": "^5.0.5",
-    "@fontsource-variable/ubuntu-sans-mono": "^5.0.1",
+    "@fontsource/ubuntu-mono": "^5.0.20",
     "@mdx-js/loader": "^3.0.1",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/react-hooks": "^0.1.0",
