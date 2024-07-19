@@ -17,9 +17,9 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
       <meta charSet="utf-8" />
       <meta content="width=device-width, initial-scale=1" name="viewport" />
       <meta content="en" httpEquiv="content-language" />
-      <link rel="icon" href="/icon.svg" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      <link rel="manifest" href="/manifest.json" />
+      <link href="/icon.svg" rel="icon" />
+      <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+      <link href="/manifest.json" rel="manifest" />
       <Meta />
       <Links />
     </head>

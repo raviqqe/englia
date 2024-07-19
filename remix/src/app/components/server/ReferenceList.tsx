@@ -29,8 +29,8 @@ export const ReferenceList = async ({
         <li>
           <ReferenceLink
             className={styles.synonyms}
-            to={buildSynonymUrl(word)}
             title={buildSynonymLinkTitle(word)}
+            to={buildSynonymUrl(word)}
           >
             <b>Synonyms</b> of "{word}"
           </ReferenceLink>
@@ -38,8 +38,8 @@ export const ReferenceList = async ({
         <li>
           <ReferenceLink
             className={styles.antonyms}
-            to={buildAntonymUrl(word)}
             title={buildAntonymLinkTitle(word)}
+            to={buildAntonymUrl(word)}
           >
             <b>Antonyms</b> of "{word}"
           </ReferenceLink>

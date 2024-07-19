@@ -1,4 +1,7 @@
 import configuration from "@dictionary/application/configuration";
+import type * as domain from "@dictionary/domain";
+import { type LoaderFunctionArgs } from "@remix-run/node";
+import { useLoaderData, useSearchParams } from "@remix-run/react";
 import { type Metadata } from "next";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
@@ -12,16 +15,12 @@ import { Image } from "./Image.jsx";
 import { Screenshot } from "./Screenshot.jsx";
 import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.css";
-import { buildCanonicalUrl } from "~/app/utility.js";
 import definitionStyles from "./page.module.css";
 import { Link } from "~/app/components/Link.jsx";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
 import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
-import { buildDefinitionUrl } from "~/app/utility.js";
+import { buildCanonicalUrl , buildDefinitionUrl } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import * as domain from "@dictionary/domain";
-import { LoaderFunctionArgs } from "@remix-run/node";
-import { useLoaderData, useSearchParams } from "@remix-run/react";
 
 const defaultWord = "infinity";
 

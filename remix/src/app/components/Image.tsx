@@ -1,6 +1,6 @@
 import classNames from "classnames";
+import { type ImgHTMLAttributes } from "react";
 import styles from "./Image.module.css";
-import { ImgHTMLAttributes } from "react";
 
 export interface Props
   extends Required<
