@@ -1,5 +1,3 @@
-"use client";
-
 import { type WordList } from "@dictionary/domain";
 import classNames from "classnames";
 import { defaultImport } from "default-import";
