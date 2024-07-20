@@ -12,6 +12,7 @@ export default [
     rules: {
       "import-x/no-anonymous-default-export": "off",
       "import-x/no-default-export": "off",
+      "import-x/no-unresolved": "off",
       "react/display-name": "off",
     },
   },
