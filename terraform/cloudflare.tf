@@ -149,8 +149,9 @@ resource "cloudflare_pages_project" "remix" {
   }
 
   build_config {
-    build_command   = "npm -ws run build && cd remix && npm run build"
-    destination_dir = "remix/build/client"
+    build_command   = "(cd .. && npm ci && npm -ws run build) && npm run build"
+    root_dir        = "remix"
+    destination_dir = "build/client"
   }
 
   deployment_configs {
