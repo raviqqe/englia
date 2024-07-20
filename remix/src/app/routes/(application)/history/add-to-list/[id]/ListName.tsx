@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { emptyName } from "~/app/utility.js";

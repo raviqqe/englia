@@ -1,15 +1,14 @@
-"use client";
-
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
+import { useLocation, useNavigate } from "@remix-run/react";
 import classNames from "classnames";
-import { useParams, useRouter } from "next/navigation.js";
 import { startTransition, useCallback, useId, useState } from "react";
-import styles from "./SearchBar.module.css";
+import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";
-import { decodeParameters, sanitizeInput } from "~/app/utility.js";
+import { sanitizeInput } from "~/app/utility.js";
 
+// TODO Pass down `onSubmit`?
 interface Props {
   className?: string;
   basePath: string;
@@ -22,9 +21,11 @@ export const SearchBar = ({
   searchParameter,
 }: Props): JSX.Element => {
   const listId = useId();
-  const router = useRouter();
-  const { word: defaultWord = "" } = decodeParameters(useParams());
-  const [word, setWord] = useState(decodeURIComponent(defaultWord));
+  const navigate = useNavigate();
+  const parameters = new URLSearchParams(useLocation().search);
+  const [word, setWord] = useState(
+    decodeURIComponent(parameters.get("word") ?? ""),
+  );
   const [interacted, setInteracted] = useState(false);
 
   const createLink = useCallback(
@@ -39,7 +40,7 @@ export const SearchBar = ({
     () => {
       if (interacted) {
         startTransition(() => {
-          router.push(word.trim() ? createLink(word) : basePath);
+          navigate(word.trim() ? createLink(word) : basePath);
         });
       }
     },
@@ -54,7 +55,7 @@ export const SearchBar = ({
         event.preventDefault();
 
         if (normalizeText(word)) {
-          router.push(createLink(word));
+          navigate(createLink(word));
         }
       }}
     >

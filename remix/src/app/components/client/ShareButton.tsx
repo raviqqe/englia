@@ -1,5 +1,3 @@
-"use client";
-
 import { useLocation } from "react-use";
 import { CircleButton } from "../CircleButton.jsx";
 import { ShareIcon } from "../icons/ShareIcon.jsx";

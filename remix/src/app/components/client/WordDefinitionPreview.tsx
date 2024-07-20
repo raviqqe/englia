@@ -1,4 +1,4 @@
-"use client";
+
 
 import { use, cache, Suspense } from "react";
 import { LoadingText } from "../LoadingText.jsx";

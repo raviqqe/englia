@@ -118,7 +118,7 @@ export const decodeParameters = (
   parameters: Record<string, string | string[]>,
 ): Record<string, string> =>
   mapValues(parameters, (slug) =>
-    Array.isArray(slug) ? (slug.map(decodeSlug)[0] ?? "") : decodeSlug(slug),
+    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug),
   );
 
 const decodeSlug = (slug: string): string =>

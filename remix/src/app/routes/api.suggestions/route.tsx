@@ -1,10 +1,11 @@
 import configuration from "@dictionary/application/configuration";
 import { validateWord, validateWords } from "@dictionary/domain/validation";
+import { type LoaderFunctionArgs } from "@remix-run/node";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordSuggester } from "~/main/edge/word-suggester.js";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   validateWord,
   validateWords,
   (word) =>
@@ -16,3 +17,8 @@ export const GET = rpcServer.query(
     path: "/api/suggestions",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);

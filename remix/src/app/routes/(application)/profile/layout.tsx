@@ -27,9 +27,9 @@ export default ({ children }: Props): JSX.Element => (
     </div>
     <Footer className={styles.footer}>
       <div>
-        <ExternalLink href="/terms-of-use">Terms of Use</ExternalLink>・
-        <ExternalLink href="/privacy-policy">Privacy Policy</ExternalLink>・
-        <ExternalLink href={configuration.feedbackUrl}>Feedback</ExternalLink>
+        <ExternalLink to="/terms-of-use">Terms of Use</ExternalLink>・
+        <ExternalLink to="/privacy-policy">Privacy Policy</ExternalLink>・
+        <ExternalLink to={configuration.feedbackUrl}>Feedback</ExternalLink>
       </div>
       <WiktionaryNotice />
     </Footer>

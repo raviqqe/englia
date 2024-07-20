@@ -1,4 +1,4 @@
-"use client";
+
 
 import { defaultImport } from "default-import";
 import defaultError from "next/error.js";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useEffectOnce } from "react-use";
 import { toast } from "~/app/utility/client.js";

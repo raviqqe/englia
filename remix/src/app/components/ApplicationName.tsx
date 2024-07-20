@@ -1,15 +1,14 @@
+import "@fontsource-variable/teko";
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
-import { Teko } from "next/font/google";
-
-const font = Teko({ subsets: ["latin"], weight: "300" });
+import styles from "./ApplicationName.module.scss";
 
 interface Props {
   className?: string;
 }
 
 export const ApplicationName = ({ className }: Props): JSX.Element => (
-  <span className={classNames(font.className, className)}>
+  <span className={classNames(styles.container, className)}>
     {configuration.name}
   </span>
 );

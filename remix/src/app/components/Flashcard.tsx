@@ -25,7 +25,7 @@ export const Flashcard = ({
         <h3 className={styles.partOfSpeech}>{partOfSpeech}</h3>
         <div className={styles.descriptionContainer}>
           <p className={styles.description}>{description}</p>
-          <Link className={styles.link} href={buildDefinitionUrl(word)}>
+          <Link className={styles.link} to={buildDefinitionUrl(word)}>
             Learn more...
           </Link>
         </div>

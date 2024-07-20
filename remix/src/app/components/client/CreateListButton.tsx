@@ -1,4 +1,4 @@
-"use client";
+
 
 import { AddIcon } from "../icons/AddIcon.jsx";
 import styles from "./CreateListButton.module.css";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useRouter } from "next/navigation.js";
 import { CloseIconButton } from "~/app/components/CloseIconButton.jsx";

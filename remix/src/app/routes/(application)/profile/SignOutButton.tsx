@@ -1,4 +1,4 @@
-"use client";
+
 
 import { MdLogout } from "react-icons/md";
 import { Button } from "~/app/components/Button.jsx";

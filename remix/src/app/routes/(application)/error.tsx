@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useAsync } from "react-use";
 import styles from "./error.module.css";

@@ -1,9 +1,10 @@
+import configuration from "@dictionary/application/configuration";
 import type { MetaFunction } from "@remix-run/node";
 
 export const meta: MetaFunction = () => [
-  { title: "New Remix App" },
+  { title: configuration.title },
   {
-    content: "Welcome to Remix!",
+    content: configuration.description,
     name: "description",
   },
 ];

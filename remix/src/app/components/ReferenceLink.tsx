@@ -1,16 +1,9 @@
+import { Link, type LinkProps } from "@remix-run/react";
 import classNames from "classnames";
-import { defaultImport } from "default-import";
-import defaultLink, { type LinkProps } from "next/link.js";
-import { type HTMLProps, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "./ReferenceLink.module.css";
 
-const Link = defaultImport(defaultLink);
-
-interface Props
-  extends Pick<
-    LinkProps & HTMLProps<HTMLAnchorElement>,
-    "className" | "href" | "title"
-  > {
+interface Props extends Pick<LinkProps, "className" | "to" | "title"> {
   children: ReactNode;
 }
 

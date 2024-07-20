@@ -1,5 +1,3 @@
-"use client";
-
 import { PillSwitch } from "../../PillSwitch.jsx";
 import { useQuotation } from "./hooks/quotation.jsx";
 

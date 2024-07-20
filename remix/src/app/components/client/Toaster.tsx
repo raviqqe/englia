@@ -1,4 +1,4 @@
-"use client";
+
 
 import { Toaster as HotToaster } from "react-hot-toast";
 import { useEffectOnce } from "react-use";

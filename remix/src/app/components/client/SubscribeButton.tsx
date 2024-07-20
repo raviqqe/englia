@@ -1,4 +1,4 @@
-"use client";
+
 
 import { RiHeartAddFill } from "react-icons/ri";
 import { Button } from "../Button.jsx";

@@ -1,5 +1,8 @@
 import configuration from "@dictionary/application/configuration";
-import { OpenAiChatCompleter , OpenAiExampleGenerationService } from "@dictionary/application/infrastructure";
+import {
+  OpenAiChatCompleter,
+  OpenAiExampleGenerationService,
+} from "@dictionary/application/infrastructure";
 import { OpenAI } from "openai";
 import { tuple, parse, string, minLength, pipe } from "valibot";
 

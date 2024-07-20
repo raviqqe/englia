@@ -1,5 +1,9 @@
 import { WordsOfTheDayLister } from "@dictionary/application/application";
-import { AwsS3Bucket , AwsS3Cache , WiktionaryWordsOfTheDayService } from "@dictionary/application/infrastructure";
+import {
+  AwsS3Bucket,
+  AwsS3Cache,
+  WiktionaryWordsOfTheDayService,
+} from "@dictionary/application/infrastructure";
 import { errorReporter } from "./error-reporter.js";
 import { textHttpClient } from "./text-http-client.js";
 import * as environment from "~/environment.js";

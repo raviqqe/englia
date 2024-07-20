@@ -1,5 +1,3 @@
-"use client";
-
 import { useRouter } from "next/navigation.js";
 import { useCallback, useEffect } from "react";
 

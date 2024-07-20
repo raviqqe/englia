@@ -1,5 +1,3 @@
-"use client";
-
 import configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
@@ -101,7 +99,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   ) : (
     <Message>
       There is no search history yet. Start searching words in{" "}
-      <Link href="/definition">a definitions page</Link>!
+      <Link to="/definition">a definitions page</Link>!
     </Message>
   );
 };

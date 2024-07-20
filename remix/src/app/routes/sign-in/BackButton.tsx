@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useRouter } from "next/navigation.js";
 import { TbArrowBack } from "react-icons/tb";

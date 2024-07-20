@@ -1,11 +1,8 @@
 import configuration from "@dictionary/application/configuration";
-import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
+import { Link } from "@remix-run/react";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
 import styles from "./WordLink.module.css";
-
-const Link = defaultImport(defaultLink);
 
 const ignoredWords = new Set(configuration.seo.ignoredLinkWords);
 
@@ -26,9 +23,8 @@ export const WordLink = memo(
     ) : (
       <Link
         className={styles.link}
-        href={buildDefinitionUrl(children)}
-        prefetch={false}
         title={buildDefinitionLinkTitle(children)}
+        to={buildDefinitionUrl(children)}
       >
         {children}
       </Link>

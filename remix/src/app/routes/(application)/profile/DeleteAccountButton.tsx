@@ -1,4 +1,4 @@
-"use client";
+
 
 import { Button } from "~/app/components/Button.jsx";
 import { DeleteIcon } from "~/app/components/icons/DeleteIcon.jsx";

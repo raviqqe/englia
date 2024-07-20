@@ -1,4 +1,4 @@
-"use client";
+
 
 import { SubscribeButton as Button } from "~/app/components/client/SubscribeButton.jsx";
 import { useSettings } from "~/app/hooks/settings.jsx";

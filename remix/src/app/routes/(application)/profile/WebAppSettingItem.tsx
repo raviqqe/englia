@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useLocation } from "react-use";
 import { SettingItem } from "./SettingItem.jsx";

@@ -1,5 +1,3 @@
-"use client";
-
 import { CircleButton } from "../CircleButton.jsx";
 import { StarIcon } from "../icons/StarIcon.jsx";
 import { useLinkClick } from "~/app/hooks/link-click.js";

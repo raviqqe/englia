@@ -1,12 +1,9 @@
-import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
+import { Link } from "@remix-run/react";
 import { type ReactNode } from "react";
 import styles from "./ExternalLink.module.css";
 
-const Link = defaultImport(defaultLink);
-
 interface Props {
-  href: string;
+  to: string;
   children?: ReactNode;
 }
 

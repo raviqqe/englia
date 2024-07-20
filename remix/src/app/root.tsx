@@ -1,3 +1,6 @@
+import "@fontsource-variable/inter";
+import "@fontsource/ubuntu-mono";
+import "./global.scss";
 import {
   Links,
   Meta,
@@ -6,12 +9,18 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import { type ReactNode } from "react";
+import { Axe } from "./Axe.js";
+import { ServiceWorker } from "./ServiceWorker.js";
 
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html lang="en">
     <head>
       <meta charSet="utf-8" />
       <meta content="width=device-width, initial-scale=1" name="viewport" />
+      <meta content="en" httpEquiv="content-language" />
+      <link href="/icon.svg" rel="icon" />
+      <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+      <link href="/manifest.json" rel="manifest" />
       <Meta />
       <Links />
     </head>
@@ -19,6 +28,8 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
       {children}
       <ScrollRestoration />
       <Scripts />
+      <ServiceWorker />
+      <Axe />
     </body>
   </html>
 );

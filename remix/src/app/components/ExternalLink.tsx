@@ -3,7 +3,7 @@ import { Link } from "./Link.jsx";
 
 interface Props {
   className?: string;
-  href: string;
+  to: string;
   children?: ReactNode;
 }
 
