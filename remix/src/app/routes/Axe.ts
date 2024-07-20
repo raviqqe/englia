@@ -1,5 +1,3 @@
-"use client";
-
 import { useAsync } from "react-use";
 import { production } from "~/environment.js";
 
