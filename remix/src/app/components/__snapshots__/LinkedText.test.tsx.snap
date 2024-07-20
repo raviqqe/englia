@@ -34,6 +34,7 @@ exports[`renders a highlighted phrase in sentence 1`] = `
 <div>
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/apple"
     title="Definition of "apple""
   >
@@ -48,6 +49,7 @@ exports[`renders a highlighted phrase in sentence 1`] = `
    
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/pen"
     title="Definition of "pen""
   >
@@ -90,6 +92,7 @@ exports[`renders a link and a non-link 1`] = `
 <div>
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/infinity"
     title="Definition of "infinity""
   >
@@ -109,6 +112,7 @@ exports[`renders a variant not highlighted 1`] = `
 <div>
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/apples"
     title="Definition of "apples""
   >
@@ -121,6 +125,7 @@ exports[`renders a word 1`] = `
 <div>
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/infinity"
     title="Definition of "infinity""
   >
@@ -149,6 +154,7 @@ exports[`renders two words 1`] = `
 <div>
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/infinity"
     title="Definition of "infinity""
   >
@@ -157,6 +163,7 @@ exports[`renders two words 1`] = `
    
   <a
     class="_link_dcadd4"
+    data-discover="true"
     href="/definition/dictionary"
     title="Definition of "dictionary""
   >
