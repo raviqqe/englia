@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useEffect } from "react";
 import { useWordList } from "./hooks/word-list.jsx";

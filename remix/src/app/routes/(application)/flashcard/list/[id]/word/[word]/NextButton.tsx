@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useWordList } from "../../hooks/word-list.jsx";
 import { Button } from "~/app/components/Button.jsx";

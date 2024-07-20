@@ -1,4 +1,4 @@
-"use client";
+
 
 import { CancelButton as Button } from "~/app/components/CancelButton.jsx";
 import { useLinkClick } from "~/app/hooks/link-click.js";

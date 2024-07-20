@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useExampleForm } from "./hooks/example.jsx";
 import { WordInput as Component } from "~/app/components/client/WordInput.jsx";

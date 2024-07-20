@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useRouter } from "next/navigation.js";
 import { Button } from "~/app/components/Button.jsx";

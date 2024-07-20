@@ -1,4 +1,4 @@
-"use client";
+
 
 import { cache, use, useMemo } from "react";
 import { AiExampleList } from "~/app/components/AiExampleList.jsx";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useCallback } from "react";
 import { WordPill } from "./WordPill.jsx";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { type AuthenticationProvider } from "@dictionary/domain";
 import { type ReactNode } from "react";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton.jsx";
 import { SettingItem } from "./SettingItem.jsx";

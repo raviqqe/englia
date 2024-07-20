@@ -1,4 +1,4 @@
-"use client";
+
 
 import styles from "./AccountSettingItem.module.css";
 import { SettingItem } from "./SettingItem.jsx";

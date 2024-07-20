@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useParams } from "next/navigation.js";
 import { AiBadge } from "~/app/components/AiBadge.jsx";

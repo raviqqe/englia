@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useMeasure } from "react-use";
 import styles from "./Screenshot.module.css";

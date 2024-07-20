@@ -1,4 +1,4 @@
-"use client";
+
 
 import { SubscribeButton as Button } from "~/app/components/client/SubscribeButton.jsx";
 import { useLinkClick } from "~/app/hooks/link-click.js";

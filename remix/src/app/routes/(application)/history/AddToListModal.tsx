@@ -1,4 +1,4 @@
-"use client";
+
 
 import { defaultImport } from "default-import";
 import { useMemo } from "react";

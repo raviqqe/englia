@@ -1,4 +1,4 @@
-"use client";
+
 
 import classNames from "classnames/bind.js";
 import { defaultImport } from "default-import";

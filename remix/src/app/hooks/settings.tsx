@@ -1,5 +1,3 @@
-"use client";
-
 import { defaultImport } from "default-import";
 import { createContext, type ReactNode, useContext, useEffect } from "react";
 import { useAsyncRetry } from "react-use";

@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useState } from "react";
 import { AddToListModal } from "./AddToListModal.jsx";

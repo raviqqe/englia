@@ -1,4 +1,4 @@
-"use client";
+
 
 import { literal, parse, union } from "valibot";
 import styles from "./ThemeInput.module.css";

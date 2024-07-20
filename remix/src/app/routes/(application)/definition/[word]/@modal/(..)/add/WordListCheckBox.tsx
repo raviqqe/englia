@@ -1,4 +1,4 @@
-"use client";
+
 
 import { type WordList } from "@dictionary/domain";
 import { useEffect, useId, useState } from "react";

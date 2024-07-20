@@ -1,4 +1,4 @@
-"use client";
+
 
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";

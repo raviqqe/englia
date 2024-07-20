@@ -1,4 +1,4 @@
-"use client";
+
 
 import { Suspense, cache, use, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.jsx";
