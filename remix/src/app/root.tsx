@@ -9,8 +9,8 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import { type ReactNode } from "react";
-import { ServiceWorker } from "./ServiceWorker.jsx";
-import { Axe } from "./Axe.jsx";
+import { ServiceWorker } from "./ServiceWorker.js";
+import { Axe } from "./Axe.js";
 
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html lang="en">
