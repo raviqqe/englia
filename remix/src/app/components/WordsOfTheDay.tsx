@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Section } from "./Section.jsx";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
 import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
-import systemStyles from "~/app/system.module.css";
+import systemStyles from "~/app/system.module.scss";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
 const limit = 10;

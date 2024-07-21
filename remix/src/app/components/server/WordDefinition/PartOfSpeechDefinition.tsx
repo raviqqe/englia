@@ -3,7 +3,7 @@ import { LinkedText } from "../../LinkedText.jsx";
 import { DefinitionAttributeList } from "./DefinitionAttributeList.jsx";
 import { ExampleList } from "./ExampleList.jsx";
 import { ExampleSwitch } from "./ExampleSwitch.jsx";
-import styles from "./PartOfSpeechDefinition.module.css";
+import styles from "./PartOfSpeechDefinition.module.scss";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.jsx";
 import { QuotationList } from "./QuotationList.jsx";
 import { QuotationListContent } from "./QuotationListContent.jsx";

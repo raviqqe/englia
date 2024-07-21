@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import { Suspense, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.css";
+import styles from "./AddToListModal.module.scss";
 import { CloseButton } from "./CloseButton.jsx";
 import { WordListCheckBox } from "./WordListCheckBox.jsx";
 import { Dialog } from "~/app/components/Dialog.jsx";

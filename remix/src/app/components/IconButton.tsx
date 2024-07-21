@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./IconButton.module.css";
+import styles from "./IconButton.module.scss";
 
 interface Props {
   children: ReactNode;

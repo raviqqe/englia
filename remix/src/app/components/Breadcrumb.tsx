@@ -1,7 +1,7 @@
 import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { type ReactNode } from "react";
-import styles from "./Breadcrumb.module.css";
+import styles from "./Breadcrumb.module.scss";
 
 const Link = defaultImport(defaultLink);
 

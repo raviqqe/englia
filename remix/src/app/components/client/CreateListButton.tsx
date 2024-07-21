@@ -1,7 +1,7 @@
 
 
 import { AddIcon } from "../icons/AddIcon.jsx";
-import styles from "./CreateListButton.module.css";
+import styles from "./CreateListButton.module.scss";
 import { wordListCreator } from "~/main/client/word-list-creator.js";
 
 const label = "Create a list";

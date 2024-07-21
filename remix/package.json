@@ -9,7 +9,6 @@
     "start": "remix vite:dev",
     "build": "src/scripts/build.sh",
     "build:tsc": "tsc",
-    "build:scss": "sass src",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
@@ -102,6 +101,7 @@
     "typescript": "^5.5.3",
     "typescript-plugin-css-modules": "^5.1.0",
     "vite": "^5.3.4",
+    "vite-css-modules": "^1.4.2",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "^2.0.3"
   }

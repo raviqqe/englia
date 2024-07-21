@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./Notification.module.css";
+import styles from "./Notification.module.scss";
 
 interface Props {
   children: ReactNode;

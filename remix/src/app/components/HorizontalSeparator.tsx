@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import styles from "./HorizontalSeparator.module.css";
+import styles from "./HorizontalSeparator.module.scss";
 
 interface Props {
   className?: string;

@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Headline } from "./Headline.jsx";
-import styles from "./Splash.module.css";
+import styles from "./Splash.module.scss";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.jsx";
 import { SearchBar } from "~/app/components/client/SearchBar.jsx";
 

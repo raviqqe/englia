@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { ExampleForm } from "./ExampleForm.jsx";
 import { ExampleTitle } from "./ExampleTitle.jsx";
-import styles from "./layout.module.css";
+import styles from "./layout.module.scss";
 import { Loading } from "~/app/components/Loading.jsx";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.jsx";
 import { GoogleAd } from "~/app/components/client/GoogleAd.jsx";

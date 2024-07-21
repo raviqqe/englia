@@ -3,7 +3,7 @@
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.css";
+import styles from "./AddToListModal.module.scss";
 import { CloseIconButton } from "~/app/components/CloseIconButton.jsx";
 import { Dialog } from "~/app/components/Dialog.jsx";
 import { Loading } from "~/app/components/Loading.jsx";

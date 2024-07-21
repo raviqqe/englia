@@ -1,5 +1,5 @@
 import { interleave } from "@raviqqe/loscore";
-import styles from "./PartOfSpeechList.module.css";
+import styles from "./PartOfSpeechList.module.scss";
 
 interface Props {
   partsOfSpeech: string[];
