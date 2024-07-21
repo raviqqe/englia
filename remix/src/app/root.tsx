@@ -11,11 +11,11 @@ import {
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
-import builder from "content-security-policy-builder";
+import buildeCsp from "content-security-policy-builder";
 import configuration from "@dictionary/application/configuration";
 import { HeadersFunction, LinksFunction } from "@remix-run/cloudflare";
 
-const contentSecurityPolicy = builder({
+const contentSecurityPolicy = buildeCsp({
   directives: {
     defaultSrc: ["'self'", "https:"],
     manifestSrc: ["'self'"],
