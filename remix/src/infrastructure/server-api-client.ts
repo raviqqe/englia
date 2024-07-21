@@ -3,10 +3,9 @@ import { type WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
 import type * as definitionApi from "~/app/routes/api/definitions/route.js";
 import type * as wikipediaPageApi from "~/app/routes/api/wikipedia/pages/route.js";
-import { baseUrl } from "~/environment.js";
 
 export class ServerApiClient implements application.ServerApiClient {
-  private readonly client: Client = new Client({ baseUrl });
+  private readonly client: Client = new Client();
 
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<typeof definitionApi.GET>(
