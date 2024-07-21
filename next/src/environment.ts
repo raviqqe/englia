@@ -22,7 +22,7 @@ export const cloudflare = {
     accessKeyId: getEnvironmentVariable("CLOUDFLARE_R2_ACCESS_KEY_ID"),
     bucket: getEnvironmentVariable("CLOUDFLARE_R2_BUCKET"),
     // spell-checker: disable-next-line
-    endpoint: `https:${cloudflareAccountId}.r2.cloudflarestorage.com`,
+    endpoint: `https://${cloudflareAccountId}.r2.cloudflarestorage.com`,
     secretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
   },
 };
