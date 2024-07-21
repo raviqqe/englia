@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 
 const getEnvironmentVariable = (value: unknown): string => {
   if (typeof value !== "string") {
-    throw new Error(`${name} is not defined`);
+    throw new Error(`A required environment variable is not defined`);
   }
 
   return value;
