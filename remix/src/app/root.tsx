@@ -21,23 +21,23 @@ import { ServiceWorker } from "./ServiceWorker.js";
 
 const contentSecurityPolicy = buildCsp({
   directives: {
+    baseUri: ["'none'"],
     defaultSrc: ["'self'", "https:"],
-    manifestSrc: ["'self'"],
-    imgSrc: ["'self'", "data:", "https:"],
     fontSrc: ["'self'", "data:", "https:"],
-    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
-    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
-    frameSrc: ["'self'", "https:"],
     frameAncestors: [
       "'self'",
       "localhost:*",
       configuration.domain.main,
       "*.vercel.app",
     ],
+    frameSrc: ["'self'", "https:"],
+    imgSrc: ["'self'", "data:", "https:"],
+    manifestSrc: ["'self'"],
     mediaSrc: ["'none'"],
     objectSrc: ["'none'"],
-    baseUri: ["'none'"],
     reportUri: [configuration.sentry.csp.reportUri],
+    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
+    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
   },
 });
 
