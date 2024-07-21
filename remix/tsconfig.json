@@ -18,12 +18,6 @@
     ],
     "types": ["vite/client"]
   },
-  "include": [
-    ".next/types/**/*.ts",
-    "next-env.d.ts",
-    "src",
-    "bench",
-    "playwright"
-  ],
+  "include": ["src", "bench", "playwright"],
   "exclude": ["node_modules"]
 }
