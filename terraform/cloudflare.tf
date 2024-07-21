@@ -66,7 +66,8 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm -ws run build && cd next && npm run build:cloudflare"
+    build_command   = "npm -ws run build && cd next && npm run build"
+    build_caching   = true
     destination_dir = "next/.vercel/output/static"
   }
 
@@ -75,12 +76,20 @@ resource "cloudflare_pages_project" "main" {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
+
+      placement {
+        mode = "smart"
+      }
     }
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
+
+      placement {
+        mode = "smart"
+      }
     }
   }
 }
@@ -150,6 +159,7 @@ resource "cloudflare_pages_project" "remix" {
 
   build_config {
     build_command   = "(cd .. && npm ci && npm -ws run build) && npm run build"
+    build_caching   = true
     root_dir        = "remix"
     destination_dir = "build/client"
   }
@@ -159,12 +169,20 @@ resource "cloudflare_pages_project" "remix" {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
+
+      placement {
+        mode = "smart"
+      }
     }
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_flags   = ["nodejs_compat"]
+
+      placement {
+        mode = "smart"
+      }
     }
   }
 }
