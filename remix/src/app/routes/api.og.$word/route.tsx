@@ -1,4 +1,4 @@
-import { LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.jsx";
