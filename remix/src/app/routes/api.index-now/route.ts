@@ -1,15 +1,11 @@
 import configuration from "@dictionary/application/configuration";
-import { headers } from "next/headers.js";
 import words from "~/../data/words.json";
 import { httpClient } from "~/main/edge/http-client.js";
 
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
-export const GET = async (): Promise<Response> => {
-  // Mark this endpoint as dynamic.
-  headers();
-
+const post = async (): Promise<Response> => {
   const start =
     (Math.floor(Date.now() / (24 * 60 * 60 * 1000)) %
       Math.floor(words.length / limit)) *
@@ -41,3 +37,5 @@ export const GET = async (): Promise<Response> => {
 
   return new Response(null, { status: 204 });
 };
+
+export const action = (): Promise<Response> => post();
