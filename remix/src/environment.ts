@@ -1,10 +1,13 @@
 import configuration from "@dictionary/application/configuration";
 import { string, parse } from "valibot";
 
-const getEnvironmentVariable = (name: string): string =>
-  parse(string(), process.env[name]);
+export const environmentVariables = import.meta.env;
 
-export const production: boolean = process.env.NODE_ENV === "production";
+const getEnvironmentVariable = (name: string): string =>
+  parse(string(), environmentVariables[name]);
+
+export const production: boolean =
+  environmentVariables.NODE_ENV === "production";
 
 // TODO Set different base URLs depending on `NODE_ENV` and `VERCEL_ENV` environment variables
 // when server-to-server fetch calls on SSG are fixed in Next.js.

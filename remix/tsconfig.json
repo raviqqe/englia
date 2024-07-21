@@ -15,7 +15,8 @@
           "noUncheckedIndexedAccess": true
         }
       }
-    ]
+    ],
+    "types": ["vite/client"]
   },
   "include": [
     ".next/types/**/*.ts",
