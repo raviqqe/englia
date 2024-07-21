@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import {
-  LinksFunction,
-  MetaFunction,
+  type LinksFunction,
+  type MetaFunction,
   type LoaderFunctionArgs,
 } from "@remix-run/cloudflare";
 import { useLoaderData, useSearchParams } from "@remix-run/react";
