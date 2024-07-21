@@ -1,4 +1,7 @@
-import { vitePlugin as remix } from "@remix-run/dev";
+import {
+  vitePlugin as remix,
+  cloudflareDevProxyVitePlugin as cloudflareDevProxy,
+} from "@remix-run/dev";
 import { defineConfig } from "vite";
 import { patchCssModules } from "vite-css-modules";
 import tsconfigPaths from "vite-tsconfig-paths";
@@ -8,6 +11,7 @@ export default defineConfig({
     include: ["react-use"],
   },
   plugins: [
+    cloudflareDevProxy(),
     remix({
       appDirectory: "src/app",
       ignoredRouteFiles: [
