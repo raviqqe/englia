@@ -6,7 +6,7 @@ import { httpClient } from "~/main/edge/http-client.js";
 const limit = 10000;
 const domains = ["www.bing.com", "yandex.com"];
 
-export const GET = async (): Promise<Response> => {
+const post = async (): Promise<Response> => {
   // Mark this endpoint as dynamic.
   headers();
 
@@ -41,3 +41,5 @@ export const GET = async (): Promise<Response> => {
 
   return new Response(null, { status: 204 });
 };
+
+export const action = (): Promise<Response> => post();
