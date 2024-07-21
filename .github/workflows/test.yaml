@@ -34,8 +34,6 @@ jobs:
         working-directory: next
       - run: npm run build:suggestion-index
         working-directory: remix
-      - run: npm run build:scss
-        working-directory: remix
       - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
@@ -48,8 +46,6 @@ jobs:
       - run: tools/build_libraries.sh
       - run: npm run build:scss
         working-directory: next
-      - run: npm run build:scss
-        working-directory: remix
       - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
