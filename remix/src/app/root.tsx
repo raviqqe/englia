@@ -1,6 +1,12 @@
 import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
+import configuration from "@dictionary/application/configuration";
+import {
+  type HeadersFunction,
+  type LinksFunction,
+  type MetaFunction,
+} from "@remix-run/cloudflare";
 import {
   Links,
   Meta,
@@ -8,16 +14,10 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
-import buildCsp from "content-security-policy-builder";
-import configuration from "@dictionary/application/configuration";
-import {
-  HeadersFunction,
-  LinksFunction,
-  MetaFunction,
-} from "@remix-run/cloudflare";
 
 const contentSecurityPolicy = buildCsp({
   directives: {
