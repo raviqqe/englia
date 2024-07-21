@@ -3,13 +3,14 @@ import {
   partOfSpeechType,
   wordType,
 } from "@dictionary/domain/validation";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { valibot } from "onerpc/validation";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { exampleLister } from "~/main/edge/example-lister.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 
-export const GET = rpcServer.queryStream(
+const get = rpcServer.queryStream(
   valibot(
     object({
       description: optional(descriptionType),
@@ -41,3 +42,8 @@ export const GET = rpcServer.queryStream(
     path: "/api/examples",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);

@@ -1,11 +1,12 @@
 import { wordType } from "@dictionary/domain/validation";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { valibot } from "onerpc/validation";
 import { array, object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   valibot(
     object({
       partOfSpeech: optional(wordType),
@@ -20,3 +21,8 @@ export const GET = rpcServer.query(
     path: "/api/descriptions",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);

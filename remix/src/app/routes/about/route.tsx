@@ -1,8 +1,11 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import {
+  type LinksFunction,
+  type MetaFunction,
+  type LoaderFunctionArgs,
+} from "@remix-run/cloudflare";
 import { useLoaderData, useSearchParams } from "@remix-run/react";
-import { type Metadata } from "next";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Feature } from "./Feature.jsx";
@@ -33,11 +36,20 @@ export const loader = async ({
 
 const imageHeight = 250;
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: buildCanonicalUrl("/about"),
+export const meta: MetaFunction = () => [
+  { title: configuration.title },
+  {
+    content: configuration.description,
+    name: "description",
   },
-};
+];
+
+export const links: LinksFunction = () => [
+  {
+    href: buildCanonicalUrl("/about"),
+    rel: "canonical",
+  },
+];
 
 export default (): JSX.Element => {
   const [parameters] = useSearchParams();

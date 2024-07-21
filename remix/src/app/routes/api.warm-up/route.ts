@@ -4,10 +4,7 @@ const total = 70000;
 const step = 10;
 const interval = 60_000; // in milliseconds
 
-// Mark this endpoint as dynamic.
-export const revalidate = 0;
-
-export const GET = async (): Promise<Response> => {
+const post = async (): Promise<Response> => {
   await cacheInitializer.initialize({
     limit: step,
     offset: ((Date.now() / interval) % (total / step)) * step,
@@ -15,3 +12,5 @@ export const GET = async (): Promise<Response> => {
 
   return new Response(null, { status: 204 });
 };
+
+export const action = (): Promise<Response> => post();

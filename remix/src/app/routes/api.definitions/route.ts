@@ -1,12 +1,13 @@
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
 
 export const preferredRegion = "home";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   validateWord,
   // We skip validation because this object is built from scratch by a Wiktionary
   // parser and known to be safe.
@@ -17,3 +18,8 @@ export const GET = rpcServer.query(
     path: "/api/definitions",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
