@@ -45,7 +45,10 @@ export const meta: MetaFunction = () => [
 ];
 
 export const links: LinksFunction = () => [
-  { rel: "canonical", href: buildCanonicalUrl("/about") },
+  {
+    href: buildCanonicalUrl("/about"),
+    rel: "canonical",
+  },
 ];
 
 export default (): JSX.Element => {
