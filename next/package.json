@@ -8,7 +8,7 @@
     "dev": "next dev",
     "start": "next dev",
     "build": "src/scripts/build.sh",
-    "build:cloudflare": "@cloudflare/next-on-pages",
+    "build:cloudflare": "npx @cloudflare/next-on-pages",
     "build:tsc": "tsc",
     "build:scss": "sass src",
     "build:watch": "watchexec next build",
