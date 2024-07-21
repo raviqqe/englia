@@ -1,7 +1,7 @@
 import type * as application from "@dictionary/application/infrastructure";
 import { type WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
-import type * as definitionApi from "~/app/routes/api/definitions/route.js";
+import type * as definitionApi from "~/app/routes/api.definitions/route.js";
 import type * as wikipediaPageApi from "~/app/routes/api/wikipedia/pages/route.js";
 import { baseUrl } from "~/environment.js";
 
@@ -9,10 +9,7 @@ export class ServerApiClient implements application.ServerApiClient {
   private readonly client: Client = new Client({ baseUrl });
 
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
-    return this.client.query<typeof definitionApi.GET>(
-      "/api/definitions",
-      word,
-    );
+    return this.client.query<definitionApi.Get>("/api/definitions", word);
   }
 
   public findWikipediaPage(

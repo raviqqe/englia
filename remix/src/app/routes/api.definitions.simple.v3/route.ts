@@ -1,10 +1,11 @@
 import { validateSimpleWordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
+import { LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   validateWord,
   validateSimpleWordDefinition,
   (word: string) => simpleWordDefinitionFinder.find(word),
@@ -13,3 +14,8 @@ export const GET = rpcServer.query(
     path: "/api/definitions/simple/v3",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
