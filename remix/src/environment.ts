@@ -8,6 +8,8 @@ const getEnvironmentVariable = (value: unknown): string => {
 
 export const production: boolean = import.meta.env.PROD;
 
+export const baseUrl: string = import.meta.env.VITE_CF_PAGES_URL;
+
 const cloudflareAccountId = getEnvironmentVariable(
   import.meta.env.VITE_CLOUDFLARE_ACCOUNT_ID,
 );

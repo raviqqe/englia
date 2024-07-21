@@ -5,7 +5,11 @@ import type * as definitionApi from "~/app/routes/api.definitions/route.js";
 import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.js";
 
 export class ServerApiClient implements application.ServerApiClient {
-  private readonly client: Client = new Client();
+  private readonly client: Client;
+
+  constructor(baseUrl: string) {
+    this.client = new Client({ baseUrl });
+  }
 
   public findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<definitionApi.Get>("/api/definitions", word);
