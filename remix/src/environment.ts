@@ -29,3 +29,5 @@ export const cloudflare = {
     secretAccessKey: getEnvironmentVariable("CLOUDFLARE_R2_SECRET_ACCESS_KEY"),
   },
 };
+
+export const openAiApiKey = getEnvironmentVariable("OPENAI_API_KEY");
