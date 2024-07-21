@@ -1,6 +1,12 @@
 import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
+import configuration from "@dictionary/application/configuration";
+import {
+  type HeadersFunction,
+  type LinksFunction,
+  type MetaFunction,
+} from "@remix-run/cloudflare";
 import {
   Links,
   Meta,
@@ -8,19 +14,79 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 
+const contentSecurityPolicy = buildCsp({
+  directives: {
+    baseUri: ["'none'"],
+    defaultSrc: ["'self'", "https:"],
+    fontSrc: ["'self'", "data:", "https:"],
+    frameAncestors: [
+      "'self'",
+      "localhost:*",
+      configuration.domain.main,
+      "*.vercel.app",
+    ],
+    frameSrc: ["'self'", "https:"],
+    imgSrc: ["'self'", "data:", "https:"],
+    manifestSrc: ["'self'"],
+    mediaSrc: ["'none'"],
+    objectSrc: ["'none'"],
+    reportUri: [configuration.sentry.csp.reportUri],
+    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
+    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
+  },
+});
+
+export const headers: HeadersFunction = () =>
+  new Headers([
+    ["content-security-policy", contentSecurityPolicy],
+    ["referrer-policy", "same-origin"],
+    [
+      "strict-transport-security",
+      "max-age=63072000; includeSubDomains; preload",
+    ],
+    ["x-content-type-options", "nosniff"],
+    ["x-dns-prefetch-control", "on"],
+    ["x-frame-options", "DENY"],
+    ["document-policy", "js-profiling"],
+  ]);
+
+export const meta: MetaFunction = () => [
+  {
+    charSet: "utf-8",
+  },
+  {
+    content: "width:device-width,initial-scale:1",
+    name: "viewport",
+  },
+  {
+    content: "en",
+    httpEquiv: "content-language",
+  },
+];
+
+export const links: LinksFunction = () => [
+  {
+    href: "/icon.svg",
+    rel: "icon",
+  },
+  {
+    href: "/apple-touch-icon.png",
+    rel: "apple-touch-icon",
+  },
+  {
+    href: "/manifest.json",
+    rel: "manifest",
+  },
+];
+
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html lang="en">
     <head>
-      <meta charSet="utf-8" />
-      <meta content="width=device-width, initial-scale=1" name="viewport" />
-      <meta content="en" httpEquiv="content-language" />
-      <link href="/icon.svg" rel="icon" />
-      <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
-      <link href="/manifest.json" rel="manifest" />
       <Meta />
       <Links />
     </head>

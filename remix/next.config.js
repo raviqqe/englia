@@ -1,58 +1,4 @@
-import builder from "content-security-policy-builder";
 import configuration from "@dictionary/application/configuration";
-
-const contentSecurityPolicy = builder({
-  directives: {
-    defaultSrc: ["'self'", "https:"],
-    manifestSrc: ["'self'"],
-    imgSrc: ["'self'", "data:", "https:"],
-    fontSrc: ["'self'", "data:", "https:"],
-    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
-    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
-    frameSrc: ["'self'", "https:"],
-    frameAncestors: [
-      "'self'",
-      "localhost:*",
-      configuration.domain.main,
-      "*.vercel.app",
-    ],
-    mediaSrc: ["'none'"],
-    objectSrc: ["'none'"],
-    baseUri: ["'none'"],
-    reportUri: [configuration.sentry.csp.reportUri],
-  },
-});
-
-const headers = [
-  {
-    key: "content-security-policy",
-    value: contentSecurityPolicy,
-  },
-  {
-    key: "referrer-policy",
-    value: "same-origin",
-  },
-  {
-    key: "strict-transport-security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
-  {
-    key: "x-content-type-options",
-    value: "nosniff",
-  },
-  {
-    key: "x-dns-prefetch-control",
-    value: "on",
-  },
-  {
-    key: "x-frame-options",
-    value: "DENY",
-  },
-  {
-    key: "document-policy",
-    value: "js-profiling",
-  },
-];
 
 /** @type {import('next').NextConfig} */
 const nextConfiguration = {
@@ -62,7 +8,6 @@ const nextConfiguration = {
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
-  headers: () => [{ source: "/:path*", headers }],
   images: {
     remotePatterns: [
       {
