@@ -13,7 +13,11 @@ import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import buildCsp from "content-security-policy-builder";
 import configuration from "@dictionary/application/configuration";
-import { HeadersFunction, LinksFunction } from "@remix-run/cloudflare";
+import {
+  HeadersFunction,
+  LinksFunction,
+  MetaFunction,
+} from "@remix-run/cloudflare";
 
 const contentSecurityPolicy = buildCsp({
   directives: {
@@ -51,6 +55,20 @@ export const headers: HeadersFunction = () =>
     ["document-policy", "js-profiling"],
   ]);
 
+export const meta: MetaFunction = () => [
+  {
+    charSet: "utf-8",
+  },
+  {
+    content: "width:device-width,initial-scale:1",
+    name: "viewport",
+  },
+  {
+    content: "en",
+    httpEquiv: "content-language",
+  },
+];
+
 export const links: LinksFunction = () => [
   {
     href: "/icon.svg",
@@ -69,9 +87,6 @@ export const links: LinksFunction = () => [
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html lang="en">
     <head>
-      <meta charSet="utf-8" />
-      <meta content="width=device-width, initial-scale=1" name="viewport" />
-      <meta content="en" httpEquiv="content-language" />
       <Meta />
       <Links />
     </head>
