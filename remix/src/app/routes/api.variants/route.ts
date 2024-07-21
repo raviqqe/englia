@@ -1,9 +1,10 @@
 import { validateWord, validateWords } from "@dictionary/domain/validation";
+import { LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordVariantLister } from "~/main/edge/word-variant-lister.js";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   validateWord,
   validateWords,
   (word) => wordVariantLister.list(word),
@@ -12,3 +13,8 @@ export const GET = rpcServer.query(
     path: "/api/variants",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
