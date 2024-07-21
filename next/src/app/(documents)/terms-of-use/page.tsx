@@ -1,10 +1,7 @@
 import { type Metadata } from "next";
-// TODO
-//import Page from "./page.mdx";
+import Page from "./page.mdx";
 import styles from "./page.module.css";
 import { createTitle } from "@/app/utility.js";
-
-const Page = (): null => null;
 
 export const metadata: Metadata = { title: createTitle("Terms of Use") };
 
