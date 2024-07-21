@@ -1,5 +1,5 @@
 .container {
-  composes: content from "../../search.module.css";
+  composes: content from "../../search.module.scss";
   gap: 2rem;
 }
 

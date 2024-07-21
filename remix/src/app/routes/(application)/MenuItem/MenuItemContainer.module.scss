@@ -30,7 +30,7 @@
 }
 
 .disabled {
-  composes: tooltip from "../../system.module.css";
+  composes: tooltip from "../../system.module.scss";
 
   > * {
     opacity: 0.5;

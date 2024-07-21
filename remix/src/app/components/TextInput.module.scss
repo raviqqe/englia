@@ -1,5 +1,5 @@
 .container {
-  composes: input from "../system.module.css";
+  composes: input from "../system.module.scss";
   border: var(--strong-border);
   border-radius: var(--border-radius);
   box-shadow: var(--small-box-shadow);
