@@ -60,6 +60,10 @@ export const links: LinksFunction = () => [
     href: "/apple-touch-icon.png",
     rel: "apple-touch-icon",
   },
+  {
+    href: "/manifest.json",
+    rel: "manifest",
+  },
 ];
 
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
@@ -68,9 +72,6 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
       <meta charSet="utf-8" />
       <meta content="width=device-width, initial-scale=1" name="viewport" />
       <meta content="en" httpEquiv="content-language" />
-      <link href="/icon.svg" rel="icon" />
-      <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
-      <link href="/manifest.json" rel="manifest" />
       <Meta />
       <Links />
     </head>
