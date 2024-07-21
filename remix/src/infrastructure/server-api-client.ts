@@ -2,7 +2,7 @@ import type * as application from "@dictionary/application/infrastructure";
 import { type WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
 import type * as definitionApi from "~/app/routes/api.definitions/route.js";
-import type * as wikipediaPageApi from "~/app/routes/api/wikipedia/pages/route.js";
+import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.js";
 import { baseUrl } from "~/environment.js";
 
 export class ServerApiClient implements application.ServerApiClient {
@@ -15,7 +15,7 @@ export class ServerApiClient implements application.ServerApiClient {
   public findWikipediaPage(
     word: string,
   ): Promise<application.WikipediaPage | null> {
-    return this.client.query<typeof wikipediaPageApi.GET>(
+    return this.client.query<wikipediaPageApi.Get>(
       "/api/wikipedia/pages",
       word,
     );

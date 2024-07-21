@@ -1,4 +1,5 @@
 import { validateWord } from "@dictionary/domain/validation";
+import { LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { valibot } from "onerpc/validation";
 import { object, string, nullable } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
@@ -7,7 +8,7 @@ import { wikipediaPageFetcher } from "~/main/home-edge/wikipedia-page-fetcher.js
 
 export const preferredRegion = "home";
 
-export const GET = rpcServer.query(
+const get = rpcServer.query(
   validateWord,
   valibot(nullable(object({ title: string() }))),
   (word) => wikipediaPageFetcher.fetch(word),
@@ -16,3 +17,8 @@ export const GET = rpcServer.query(
     path: "/api/wikipedia/pages",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
