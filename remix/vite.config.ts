@@ -1,6 +1,7 @@
 import { vitePlugin as remix } from "@remix-run/dev";
 import { defineConfig } from "vite";
 import { patchCssModules } from "vite-css-modules";
+import wasm from "vite-plugin-wasm";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
@@ -17,6 +18,7 @@ export default defineConfig({
     }),
     tsconfigPaths(),
     patchCssModules(),
+    wasm(),
   ],
   ssr: {
     noExternal: ["react-use"],
