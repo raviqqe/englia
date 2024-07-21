@@ -1,5 +1,5 @@
 import { validateWord } from "@dictionary/domain/validation";
-import { LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { valibot } from "onerpc/validation";
 import { array, nullable, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
