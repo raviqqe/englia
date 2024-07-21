@@ -6,4 +6,4 @@ npm run build:svg
 npm run build:suggestion-index
 npm run build:scss
 
-npx @cloudflare/next-on-pages
+npx next build
