@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./Description.module.css";
+import styles from "./Description.module.scss";
 
 interface Props {
   className?: string;

@@ -1,4 +1,4 @@
-import styles from "./AiLoading.module.css";
+import styles from "./AiLoading.module.scss";
 import { LoadingEllipsis } from "./LoadingEllipsis.jsx";
 
 export const AiLoading = (): JSX.Element => (

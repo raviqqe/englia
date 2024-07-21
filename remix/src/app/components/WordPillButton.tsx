@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./WordPillButton.module.css";
+import styles from "./WordPillButton.module.scss";
 
 const classes = classNames.bind(styles);
 

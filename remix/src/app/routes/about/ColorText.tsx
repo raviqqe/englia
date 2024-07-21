@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./ColorText.module.css";
+import styles from "./ColorText.module.scss";
 
 const classes = classNames.bind(styles);
 

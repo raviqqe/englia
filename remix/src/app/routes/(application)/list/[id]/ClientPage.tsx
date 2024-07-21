@@ -2,7 +2,7 @@
 
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "react-use";
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 import { Breadcrumb } from "~/app/components/Breadcrumb.jsx";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.jsx";
 import { Loading } from "~/app/components/Loading.jsx";

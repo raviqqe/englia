@@ -1,5 +1,5 @@
 import { type SelectHTMLAttributes } from "react";
-import styles from "./Select.module.css";
+import styles from "./Select.module.scss";
 
 interface Props
   extends Pick<

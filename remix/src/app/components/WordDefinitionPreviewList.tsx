@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./WordDefinitionPreviewList.module.css";
+import styles from "./WordDefinitionPreviewList.module.scss";
 
 interface Props {
   children: ReactNode;

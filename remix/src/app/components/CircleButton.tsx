@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./CircleButton.module.css";
+import styles from "./CircleButton.module.scss";
 
 interface Props {
   children: ReactNode;

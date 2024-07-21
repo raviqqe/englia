@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { SignInRedirect } from "./SignInRedirect.jsx";
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 import { AppleSignInButton } from "~/app/components/AppleSignInButton.jsx";
 import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.jsx";
 import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.jsx";

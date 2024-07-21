@@ -1,7 +1,7 @@
 import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { memo } from "react";
-import styles from "./WordPillLink.module.css";
+import styles from "./WordPillLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon.jsx";
 import {
   buildDefinitionLinkTitle,

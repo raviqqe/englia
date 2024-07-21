@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import styles from "./Footer.module.css";
+import styles from "./Footer.module.scss";
 import { LegalLinkList } from "~/app/components/LegalLinkList.jsx";
 
 export const Footer = (): JSX.Element => (

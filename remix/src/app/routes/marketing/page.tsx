@@ -1,4 +1,4 @@
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 import { Link } from "~/app/components/Link.jsx";
 
 export default (): JSX.Element => (

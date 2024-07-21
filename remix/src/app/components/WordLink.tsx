@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { Link } from "@remix-run/react";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
-import styles from "./WordLink.module.css";
+import styles from "./WordLink.module.scss";
 
 const ignoredWords = new Set(configuration.seo.ignoredLinkWords);
 

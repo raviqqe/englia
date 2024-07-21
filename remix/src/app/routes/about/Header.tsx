@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { AppLink } from "./AppLink.jsx";
-import styles from "./Header.module.css";
+import styles from "./Header.module.scss";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.jsx";
 import { ApplicationName } from "~/app/components/ApplicationName.jsx";
 

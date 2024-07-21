@@ -1,7 +1,7 @@
 
 
 import { literal, parse, union } from "valibot";
-import styles from "./ThemeInput.module.css";
+import styles from "./ThemeInput.module.scss";
 import { useSettings } from "~/app/hooks/settings.jsx";
 
 export const ThemeInput = (): JSX.Element => {

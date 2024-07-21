@@ -5,7 +5,7 @@ import { defaultImport } from "default-import";
 import defaultLink from "next/link.js";
 import { usePathname } from "next/navigation.js";
 import { type ReactNode } from "react";
-import styles from "./MenuItemContainer.module.css";
+import styles from "./MenuItemContainer.module.scss";
 
 const Link = defaultImport(defaultLink);
 
