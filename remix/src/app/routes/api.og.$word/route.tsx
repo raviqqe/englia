@@ -1,13 +1,13 @@
+import { LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.jsx";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
-export const GET = async (
-  _: Request,
-  { params: { word } }: { params: { word: string } },
-): Promise<Response> => {
+export const loader = async ({
+  params: { word = "" },
+}: LoaderFunctionArgs): Promise<Response> => {
   const [description] = await wordDescriptionLister.list(word);
   const partsOfSpeech = await partOfSpeechLister.list(word);
 
