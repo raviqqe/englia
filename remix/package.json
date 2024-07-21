@@ -48,7 +48,6 @@
     "@remix-run/react": "^2.9.2",
     "@remix-run/serve": "^2.9.2",
     "@remix-run/testing": "^2.10.3",
-    "@vercel/og": "^0.6.2",
     "classnames": "^2.5.1",
     "cspell": "^8.11.0",
     "default-import": "^1.1.5",
@@ -69,6 +68,7 @@
     "react-infinite-scroll-hook": "^4.1.1",
     "react-router-dom": "^6.25.1",
     "react-use": "^17.5.0",
+    "satori": "^0.10.14",
     "use-window-focus": "^1.4.3",
     "valibot": "^0.36.0"
   },
