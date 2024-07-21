@@ -66,7 +66,7 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm -ws run build && cd next && npm run build:cloudflare"
+    build_command   = "npm -ws run build && cd next && npm run build"
     build_caching   = true
     destination_dir = "next/.vercel/output/static"
   }
