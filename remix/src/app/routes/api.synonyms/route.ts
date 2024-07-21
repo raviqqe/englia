@@ -4,11 +4,12 @@ import {
   validateThesaurusWord,
 } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
+import { LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { synonymLister } from "~/main/edge/synonym-lister.js";
 
-export const GET = rpcServer.queryStream(
+const get = rpcServer.queryStream(
   validateWord,
   validateThesaurusWord,
   async function* (word: string): AsyncIterable<ThesaurusWord> {
@@ -25,3 +26,8 @@ export const GET = rpcServer.queryStream(
     path: "/api/synonyms",
   },
 );
+
+export type Get = typeof get;
+
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
