@@ -1,9 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 
-const getEnvironmentVariable = (name: string): string => {
-  const value = import.meta.env[name];
-
-  if (value === "undefined") {
+const getEnvironmentVariable = (value: unknown): string => {
+  if (typeof value !== "string") {
     throw new Error(`${name} is not defined`);
   }
 
@@ -16,7 +14,9 @@ export const production: boolean = import.meta.env.PROD;
 // when server-to-server fetch calls on SSG are fixed in Next.js.
 export const baseUrl = `https://${configuration.domain.main}`;
 
-const cloudflareAccountId = import.meta.env.CLOUDFLARE_ACCOUNT_ID;
+const cloudflareAccountId = getEnvironmentVariable(
+  import.meta.env.CLOUDFLARE_ACCOUNT_ID,
+);
 
 export const cloudflare = {
   accountId: cloudflareAccountId,
