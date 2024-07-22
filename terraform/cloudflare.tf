@@ -189,58 +189,6 @@ resource "cloudflare_ruleset" "cache" {
   }
 }
 
-resource "cloudflare_ruleset" "request_header" {
-  zone_id     = cloudflare_zone.main.id
-  name        = "request_header"
-  description = "Disable compression"
-  kind        = "zone"
-  phase       = "http_request_late_transform"
-
-  rules {
-    action      = "rewrite"
-    description = "Disable compression"
-    expression  = local.api_expression
-    enabled     = true
-
-    action_parameters {
-      headers {
-        name      = "accept-encoding"
-        operation = "set"
-        value     = "identity"
-      }
-    }
-  }
-}
-
-resource "cloudflare_ruleset" "response_compression" {
-  zone_id     = cloudflare_zone.main.id
-  name        = "response_compression"
-  description = "Compress response"
-  kind        = "zone"
-  phase       = "http_response_compression"
-
-  rules {
-    action      = "compress_response"
-    description = "Compress response"
-    expression  = local.api_expression
-    enabled     = true
-
-    action_parameters {
-      algorithms {
-        name = "brotli"
-      }
-
-      algorithms {
-        name = "gzip"
-      }
-
-      algorithms {
-        name = "auto"
-      }
-    }
-  }
-}
-
 resource "cloudflare_zone_cache_reserve" "example" {
   zone_id = cloudflare_zone.main.id
   enabled = true
