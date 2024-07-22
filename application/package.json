@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.1",
-    "@raviqqe/eslint-config": "^3.0.0",
+    "@raviqqe/eslint-config": "^3.0.4",
     "@types/node": "^20.14.11",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
