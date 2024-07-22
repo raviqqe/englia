@@ -222,7 +222,7 @@ resource "cloudflare_ruleset" "response_compression" {
   rules {
     action      = "compress_response"
     description = "Compress response"
-    expression  = api_expression
+    expression  = local.api_expression
     enabled     = true
 
     action_parameters {
