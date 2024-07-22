@@ -67,7 +67,7 @@
     "react-icons": "^5.2.1",
     "react-infinite-scroll-hook": "^4.1.1",
     "react-router-dom": "^6.25.1",
-    "react-use": "^17.5.0",
+    "react-use": "^17.5.1",
     "satori": "^0.10.14",
     "use-window-focus": "^1.4.3",
     "valibot": "^0.36.0"
