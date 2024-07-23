@@ -1,5 +1,8 @@
 {
   "name": "dictionary",
+  "engines": {
+    "node": ">=22.5.1"
+  },
   "type": "module",
   "workspaces": [
     "domain",

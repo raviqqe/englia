@@ -7,5 +7,5 @@ runs:
   steps:
     - uses: actions/setup-node@v4
       with:
-        node-version: latest
+        node-version-file: package.json
         cache: npm
