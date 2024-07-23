@@ -12,9 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
+      - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
       - run: npm run build
@@ -23,9 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
+      - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
       - run: npm run build:suggestion-index
@@ -39,9 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
+      - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
       - run: npm run build:scss
@@ -51,9 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          cache: npm
+      - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
       - run: npx playwright install --with-deps
