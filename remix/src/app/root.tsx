@@ -56,11 +56,9 @@ export const headers: HeadersFunction = () => {
     ["document-policy", "js-profiling"],
   ]);
 
-  for (const [key, value] of Object.entries(
-    buildQueryRouteHeaders(
-      configuration.http.page.cacheAge,
-      configuration.http.page.revalidationAge,
-    ),
+  for (const [key, value] of buildQueryRouteHeaders(
+    configuration.http.page.cacheAge,
+    configuration.http.page.revalidationAge,
   )) {
     headers.set(key, value);
   }
