@@ -95,7 +95,7 @@ export const isBrowser = typeof window === "object";
 export const isIdleCallbackAvailable = (): boolean =>
   isBrowser && "requestIdleCallback" in window && !isSafari;
 
-const getQueryRouteHeaders = (
+const buildQueryRouteHeaders = (
   cacheAge: number,
   revalidationAge: number,
 ): Record<string, string> => ({
@@ -108,9 +108,9 @@ const getQueryRouteHeaders = (
   ].join(", "),
 });
 
-export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
-  configuration.http.cacheAge,
-  configuration.http.revalidationAge,
+export const queryRouteHeaders: Record<string, string> = buildQueryRouteHeaders(
+  configuration.http.query.cacheAge,
+  configuration.http.query.revalidationAge,
 );
 
 // On SSG, Next.js passes a slug of `[foo]`.
@@ -118,7 +118,7 @@ export const decodeParameters = (
   parameters: Record<string, string | string[]>,
 ): Record<string, string> =>
   mapValues(parameters, (slug) =>
-    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug),
+    Array.isArray(slug) ? (slug.map(decodeSlug)[0] ?? "") : decodeSlug(slug),
   );
 
 const decodeSlug = (slug: string): string =>

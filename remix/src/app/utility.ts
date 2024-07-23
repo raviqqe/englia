@@ -111,8 +111,8 @@ export const buildQueryRouteHeaders = (
 });
 
 export const queryRouteHeaders: Record<string, string> = buildQueryRouteHeaders(
-  configuration.http.cacheAge,
-  configuration.http.revalidationAge,
+  configuration.http.query.cacheAge,
+  configuration.http.query.revalidationAge,
 );
 
 // On SSG, Next.js passes a slug of `[foo]`.
