@@ -2,11 +2,10 @@ import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import {
   type LinksFunction,
-  type MetaFunction,
   type LoaderFunctionArgs,
   TypedResponse,
-} from "@remix-run/cloudflare";
-import { useLoaderData, useSearchParams } from "@remix-run/react";
+} from "@remix-run/server-runtime";
+import { MetaFunction, useLoaderData, useSearchParams } from "@remix-run/react";
 import { ColorText } from "./ColorText.jsx";
 import { Description } from "./Description.jsx";
 import { Feature } from "./Feature.jsx";
