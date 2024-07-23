@@ -1,0 +1,11 @@
+name: setup-node
+description: Sets up Node.js
+inputs: {}
+outputs: {}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: package.json
+        cache: npm

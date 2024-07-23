@@ -8,6 +8,7 @@ import {
   createTitle,
   decodeParameters,
   generateWordDefinitionDescription,
+  mergeMeta,
   sanitizeInput,
 } from "./utility.js";
 
@@ -89,5 +90,31 @@ describe(decodeParameters.name, () => {
 
   it("decodes a placeholder", () => {
     expect(decodeParameters({ foo: "[foo]" })).toEqual({ foo: "" });
+  });
+});
+
+describe(mergeMeta.name, () => {
+  it("merges descriptors", () => {
+    expect(
+      mergeMeta(
+        [{ meta: [{ title: "foo" }] }],
+        [{ content: "bar", name: "description" }],
+      ),
+    ).toEqual([{ content: "bar", name: "description" }, { title: "foo" }]);
+  });
+
+  it("merges titles", () => {
+    expect(
+      mergeMeta([{ meta: [{ title: "foo" }] }], [{ title: "bar" }]),
+    ).toEqual([{ title: "bar" }]);
+  });
+
+  it("merges descriptions", () => {
+    expect(
+      mergeMeta(
+        [{ meta: [{ content: "bar", name: "description" }] }],
+        [{ content: "baz", name: "description" }],
+      ),
+    ).toEqual([{ content: "baz", name: "description" }]);
   });
 });
