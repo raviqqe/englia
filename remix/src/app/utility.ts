@@ -1,7 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
-import { mapValues } from "@raviqqe/loscore";
+import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { MetaDescriptor } from "@remix-run/cloudflare";
+import { ServerRuntimeMetaDescriptor } from "@remix-run/server-runtime";
 import { type Metadata } from "next";
 import {
   isAndroid,
@@ -146,6 +147,8 @@ export const generateOpenGraph = ({
 });
 
 export const mergeMeta = (
-  matches: MetaDescriptor[],
-  meta: MetaDescriptor,
-) => [];
+  matches: { meta: ServerRuntimeMetaDescriptor[] }[],
+  meta: MetaDescriptor[],
+): ServerRuntimeMetaDescriptor[] => [
+  ...uniqueBy([...matches.flatMap(({ meta }) => meta), ...meta], (foo) => foo),
+];

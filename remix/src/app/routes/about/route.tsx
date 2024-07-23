@@ -41,16 +41,13 @@ export const loader = async ({
 const imageHeight = 250;
 
 export const meta: MetaFunction = ({ matches }) =>
-  mergeMeta(
-    matches.flatMap(({ meta }) => meta),
-    [
-      { title: configuration.title },
-      {
-        content: configuration.description,
-        name: "description",
-      },
-    ],
-  );
+  mergeMeta(matches, [
+    { title: configuration.title },
+    {
+      content: configuration.description,
+      name: "description",
+    },
+  ]);
 
 export const links: LinksFunction = () => [
   {
