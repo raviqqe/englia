@@ -4,7 +4,7 @@ import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/cloudflare";
 import {
   json,
-  TypedResponse,
+  type TypedResponse,
   type ServerRuntimeMetaDescriptor,
 } from "@remix-run/server-runtime";
 import { type Metadata } from "next";
