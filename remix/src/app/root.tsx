@@ -1,4 +1,4 @@
-import "@fontsource-variable/inter/standard.css";
+import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
