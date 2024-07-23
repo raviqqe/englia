@@ -107,7 +107,7 @@ const getQueryRouteHeaders = (
     `max-age=${cacheAge}`,
     `s-maxage=${cacheAge}`,
     `stale-while-revalidate=${revalidationAge}`,
-  ].join(", "),
+  ].join(","),
 });
 
 export const queryRouteHeaders: Record<string, string> = getQueryRouteHeaders(
