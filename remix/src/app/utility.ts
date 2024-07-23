@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
+import { MetaDescriptor } from "@remix-run/cloudflare";
 import { type Metadata } from "next";
 import {
   isAndroid,
@@ -118,7 +119,7 @@ export const decodeParameters = (
   parameters: Record<string, string | string[]>,
 ): Record<string, string> =>
   mapValues(parameters, (slug) =>
-    Array.isArray(slug) ? slug.map(decodeSlug)[0] ?? "" : decodeSlug(slug),
+    Array.isArray(slug) ? (slug.map(decodeSlug)[0] ?? "") : decodeSlug(slug),
   );
 
 const decodeSlug = (slug: string): string =>
@@ -143,3 +144,8 @@ export const generateOpenGraph = ({
   ],
   siteName: configuration.title,
 });
+
+export const mergeMeta = (
+  matches: MetaDescriptor[],
+  meta: MetaDescriptor,
+) => [];

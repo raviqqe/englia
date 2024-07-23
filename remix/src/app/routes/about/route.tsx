@@ -22,7 +22,11 @@ import definitionStyles from "./page.module.scss";
 import { Link } from "~/app/components/Link.jsx";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
 import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
-import { buildCanonicalUrl, buildDefinitionUrl } from "~/app/utility.js";
+import {
+  buildCanonicalUrl,
+  buildDefinitionUrl,
+  mergeMeta,
+} from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 const defaultWord = "infinity";
@@ -36,13 +40,17 @@ export const loader = async ({
 
 const imageHeight = 250;
 
-export const meta: MetaFunction = () => [
-  { title: configuration.title },
-  {
-    content: configuration.description,
-    name: "description",
-  },
-];
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(
+    matches.flatMap(({ meta }) => meta),
+    [
+      { title: configuration.title },
+      {
+        content: configuration.description,
+        name: "description",
+      },
+    ],
+  );
 
 export const links: LinksFunction = () => [
   {
