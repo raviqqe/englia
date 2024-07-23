@@ -128,8 +128,14 @@
     }
   },
   "http": {
-    "cacheAge": 604800,
-    "revalidationAge": 7257600
+    "page": {
+      "cacheAge": 14400,
+      "revalidationAge": 86400
+    },
+    "query": {
+      "cacheAge": 604800,
+      "revalidationAge": 7257600
+    }
   },
   "cache": {
     "initialization": {
