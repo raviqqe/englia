@@ -2,7 +2,11 @@ import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/cloudflare";
-import { type ServerRuntimeMetaDescriptor } from "@remix-run/server-runtime";
+import {
+  json,
+  type TypedResponse,
+  type ServerRuntimeMetaDescriptor,
+} from "@remix-run/server-runtime";
 import { type Metadata } from "next";
 import {
   isAndroid,
@@ -100,20 +104,31 @@ export const isIdleCallbackAvailable = (): boolean =>
 export const buildQueryRouteHeaders = (
   cacheAge: number,
   revalidationAge: number,
-): Record<string, string> => ({
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  "cache-control": [
-    "public",
-    `max-age=${cacheAge}`,
-    `s-maxage=${cacheAge}`,
-    `stale-while-revalidate=${revalidationAge}`,
-  ].join(","),
-});
+): Headers =>
+  new Headers([
+    [
+      "cache-control",
+      [
+        "public",
+        `max-age=${cacheAge}`,
+        `s-maxage=${cacheAge}`,
+        `stale-while-revalidate=${revalidationAge}`,
+      ].join(","),
+    ],
+  ]);
 
-export const queryRouteHeaders: Record<string, string> = buildQueryRouteHeaders(
+export const pageRouteHeaders: Headers = buildQueryRouteHeaders(
+  configuration.http.page.cacheAge,
+  configuration.http.page.revalidationAge,
+);
+
+export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.cacheAge,
   configuration.http.query.revalidationAge,
 );
+
+export const loaderJson = <T>(value: T): TypedResponse<T> =>
+  json(value, { headers: pageRouteHeaders });
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
