@@ -18,6 +18,7 @@ import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
+import { buildQueryRouteHeaders } from "./utility.js";
 
 const contentSecurityPolicy = buildCsp({
   directives: {
@@ -41,8 +42,8 @@ const contentSecurityPolicy = buildCsp({
   },
 });
 
-export const headers: HeadersFunction = () =>
-  new Headers([
+export const headers: HeadersFunction = () => {
+  const headers = new Headers([
     ["content-security-policy", contentSecurityPolicy],
     ["referrer-policy", "same-origin"],
     [
@@ -54,6 +55,12 @@ export const headers: HeadersFunction = () =>
     ["x-frame-options", "DENY"],
     ["document-policy", "js-profiling"],
   ]);
+
+  for (const [key, value] of Object.entries(buildQueryRouteHeaders())) {
+  }
+
+  return headers;
+};
 
 export const meta: MetaFunction = () => [
   {
