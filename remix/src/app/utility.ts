@@ -153,12 +153,16 @@ export const mergeMeta = (
   ...uniqueBy(
     [...matches.flatMap(({ meta }) => meta), ...meta],
     (descriptor) =>
-      "title" in descriptor
-        ? "title"
-        : "name" in descriptor
-          ? descriptor.name
+      "charSet" in descriptor
+        ? "charSet"
+        : "title" in descriptor
+          ? "title"
           : "name" in descriptor
             ? descriptor.name
-            : null,
+            : "property" in descriptor
+              ? descriptor.property
+              : "httpEquiv" in descriptor
+                ? descriptor.httpEquiv
+                : descriptor,
   ),
 ];
