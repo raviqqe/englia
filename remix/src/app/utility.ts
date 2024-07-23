@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "@remix-run/cloudflare";
+import { json, type MetaDescriptor } from "@remix-run/cloudflare";
 import { type ServerRuntimeMetaDescriptor } from "@remix-run/server-runtime";
 import { type Metadata } from "next";
 import {
@@ -122,6 +122,9 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.cacheAge,
   configuration.http.query.revalidationAge,
 );
+
+export const loaderJson = <T>(value: T): TypedResponse<T> =>
+  json(value, { headers: pageRouteHeaders });
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (

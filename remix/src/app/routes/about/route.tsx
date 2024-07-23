@@ -4,7 +4,6 @@ import {
   type LinksFunction,
   type MetaFunction,
   type LoaderFunctionArgs,
-  json,
   TypedResponse,
 } from "@remix-run/cloudflare";
 import { useLoaderData, useSearchParams } from "@remix-run/react";
@@ -27,6 +26,7 @@ import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
+  loaderJson,
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
@@ -36,11 +36,10 @@ const defaultWord = "infinity";
 export const loader = async ({
   request,
 }: LoaderFunctionArgs): Promise<TypedResponse<domain.WordDefinition | null>> =>
-  json(
+  loaderJson(
     await wordDefinitionFinder.find(
       new URL(request.url).searchParams.get("word") ?? defaultWord,
     ),
-    { headers: pageRouteHeaders },
   );
 
 const imageHeight = 250;
