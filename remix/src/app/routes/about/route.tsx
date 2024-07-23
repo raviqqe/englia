@@ -4,6 +4,8 @@ import {
   type LinksFunction,
   type MetaFunction,
   type LoaderFunctionArgs,
+  json,
+  TypedResponse,
 } from "@remix-run/cloudflare";
 import { useLoaderData, useSearchParams } from "@remix-run/react";
 import { ColorText } from "./ColorText.jsx";
@@ -33,9 +35,12 @@ const defaultWord = "infinity";
 
 export const loader = async ({
   request,
-}: LoaderFunctionArgs): Promise<domain.WordDefinition | null> =>
-  wordDefinitionFinder.find(
-    new URL(request.url).searchParams.get("word") ?? defaultWord,
+}: LoaderFunctionArgs): Promise<TypedResponse<domain.WordDefinition | null>> =>
+  json(
+    await wordDefinitionFinder.find(
+      new URL(request.url).searchParams.get("word") ?? defaultWord,
+    ),
+    { headers: pageRouteHeaders },
   );
 
 const imageHeight = 250;
