@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { MetaDescriptor } from "@remix-run/cloudflare";
-import { ServerRuntimeMetaDescriptor } from "@remix-run/server-runtime";
+import { type MetaDescriptor } from "@remix-run/cloudflare";
+import { type ServerRuntimeMetaDescriptor } from "@remix-run/server-runtime";
 import { type Metadata } from "next";
 import {
   isAndroid,
