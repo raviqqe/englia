@@ -151,7 +151,7 @@ export const mergeMeta = (
   meta: MetaDescriptor[],
 ): ServerRuntimeMetaDescriptor[] => [
   ...uniqueBy(
-    [...matches.flatMap(({ meta }) => meta), ...meta],
+    [...matches.flatMap(({ meta }) => meta), ...meta].toReversed(),
     (descriptor) =>
       "charSet" in descriptor
         ? "charSet"
