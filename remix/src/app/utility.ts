@@ -150,5 +150,15 @@ export const mergeMeta = (
   matches: { meta: ServerRuntimeMetaDescriptor[] }[],
   meta: MetaDescriptor[],
 ): ServerRuntimeMetaDescriptor[] => [
-  ...uniqueBy([...matches.flatMap(({ meta }) => meta), ...meta], (foo) => foo),
+  ...uniqueBy(
+    [...matches.flatMap(({ meta }) => meta), ...meta],
+    (descriptor) =>
+      "title" in descriptor
+        ? "title"
+        : "name" in descriptor
+          ? descriptor.name
+          : "name" in descriptor
+            ? descriptor.name
+            : null,
+  ),
 ];
