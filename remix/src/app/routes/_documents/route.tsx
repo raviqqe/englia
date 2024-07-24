@@ -1,10 +1,8 @@
-import { type ReactNode } from "react";
-import styles from "./layout.module.scss";
+import styles from "./route.module.scss";
+import { Outlet } from "@remix-run/react";
 
-interface Props {
-  children: ReactNode;
-}
-
-export default ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+export default (): JSX.Element => (
+  <div className={styles.container}>
+    <Outlet />
+  </div>
 );
