@@ -38,12 +38,14 @@ const defaultWord = "infinity";
 
 export const loader = async ({
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<domain.WordDefinition | null>> =>
-  loaderJson(
-    await wordDefinitionFinder.find(
+}: LoaderFunctionArgs): Promise<
+  TypedResponse<{ definition: domain.WordDefinition | null }>
+> =>
+  loaderJson({
+    definition: await wordDefinitionFinder.find(
       new URL(request.url).searchParams.get("word") ?? defaultWord,
     ),
-  );
+  });
 
 const imageHeight = 250;
 
@@ -65,7 +67,7 @@ export const links: LinksFunction = () => [
 
 export default (): JSX.Element => {
   const [parameters] = useSearchParams();
-  const definition = useLoaderData<typeof loader>();
+  const { definition } = useLoaderData<typeof loader>();
 
   const word = parameters.get("word") ?? defaultWord;
 
