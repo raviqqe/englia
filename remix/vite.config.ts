@@ -12,6 +12,7 @@ export default defineConfig({
     include: ["react-use"],
   },
   plugins: [
+    mdx(),
     cloudflareDevProxy(),
     remix({
       appDirectory: "src/app",
@@ -22,7 +23,6 @@ export default defineConfig({
     }),
     tsconfigPaths(),
     patchCssModules(),
-    mdx(),
   ],
   ssr: {
     noExternal: ["react-use"],
