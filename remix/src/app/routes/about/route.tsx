@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import type * as domain from "@dictionary/domain";
 import {
   Await,
   type MetaFunction,
@@ -7,6 +8,7 @@ import {
 } from "@remix-run/react";
 import {
   defer,
+  type TypedDeferredData,
   type LinksFunction,
   type LoaderFunctionArgs,
 } from "@remix-run/server-runtime";
@@ -33,10 +35,15 @@ import {
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { Loading } from "~/app/components/Loading.js";
 
 const defaultWord = "infinity";
 
-export const loader = ({ request }: LoaderFunctionArgs) =>
+export const loader = ({
+  request,
+}: LoaderFunctionArgs): TypedDeferredData<{
+  definition: Promise<domain.WordDefinition | null>;
+}> =>
   defer({
     definition: wordDefinitionFinder.find(
       new URL(request.url).searchParams.get("word") ?? defaultWord,
@@ -73,7 +80,7 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            <Suspense fallback={null}>
+            <Suspense fallback={<Loading />}>
               <Await resolve={definition}>
                 {(definition) =>
                   definition ? (
