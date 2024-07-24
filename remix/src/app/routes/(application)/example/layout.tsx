@@ -1,10 +1,10 @@
 import { Suspense, type ReactNode } from "react";
-import { ExampleForm } from "./ExampleForm.jsx";
-import { ExampleTitle } from "./ExampleTitle.jsx";
+import { ExampleForm } from "./ExampleForm.js";
+import { ExampleTitle } from "./ExampleTitle.js";
 import styles from "./layout.module.scss";
-import { Loading } from "~/app/components/Loading.jsx";
-import { WelcomeMessage } from "~/app/components/WelcomeMessage.jsx";
-import { GoogleAd } from "~/app/components/client/GoogleAd.jsx";
+import { Loading } from "~/app/components/Loading.js";
+import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
+import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 
 interface Props {
   children?: ReactNode;

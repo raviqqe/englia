@@ -1,7 +1,7 @@
 
 
 import configuration from "@dictionary/application/configuration";
-import { useWordList } from "./hooks/word-list.jsx";
+import { useWordList } from "./hooks/word-list.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";
 

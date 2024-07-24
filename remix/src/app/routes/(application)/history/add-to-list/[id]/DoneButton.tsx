@@ -1,7 +1,7 @@
 
 
 import { useRouter } from "next/navigation.js";
-import { Button } from "~/app/components/Button.jsx";
+import { Button } from "~/app/components/Button.js";
 
 export const DoneButton = (): JSX.Element => {
   const router = useRouter();

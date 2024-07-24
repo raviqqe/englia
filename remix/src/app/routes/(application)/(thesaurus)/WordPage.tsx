@@ -1,11 +1,11 @@
 import { capitalize } from "@raviqqe/loscore";
 import { type ReactNode } from "react";
-import { NotFound } from "./NotFound.jsx";
-import { SideBar } from "./SideBar.jsx";
+import { NotFound } from "./NotFound.js";
+import { SideBar } from "./SideBar.js";
 import styles from "./WordPage.module.scss";
-import { AiBadge } from "~/app/components/AiBadge.jsx";
-import { Title } from "~/app/components/Title.jsx";
-import { ShareButton } from "~/app/components/client/ShareButton.jsx";
+import { AiBadge } from "~/app/components/AiBadge.js";
+import { Title } from "~/app/components/Title.js";
+import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { wordExistenceChecker } from "~/main/edge/word-existence-checker.js";
 
 interface Props {

@@ -1,9 +1,9 @@
-import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
+import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
-} from "../WordDefinitionPreview.jsx";
-import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
+} from "../WordDefinitionPreview.js";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
 

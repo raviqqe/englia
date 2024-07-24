@@ -1,13 +1,13 @@
 
 
 import { use, cache, Suspense } from "react";
-import { LoadingText } from "../LoadingText.jsx";
-import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
+import { LoadingText } from "../LoadingText.js";
+import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {
   WordDefinitionPreview as Preview,
   type Props as PreviewProps,
-} from "../WordDefinitionPreview.jsx";
-import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
+} from "../WordDefinitionPreview.js";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 const listPartsOfSpeech = cache((word: string) =>

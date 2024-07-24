@@ -1,15 +1,15 @@
 import configuration from "@dictionary/application/configuration";
 import { type ReactNode } from "react";
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.jsx";
-import { AccountSettingItem } from "./AccountSettingItem.jsx";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem.jsx";
-import { ThemeSettingItem } from "./ThemeSettingItem.jsx";
-import { WebAppSettingItem } from "./WebAppSettingItem.jsx";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
+import { AccountSettingItem } from "./AccountSettingItem.js";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
+import { ThemeSettingItem } from "./ThemeSettingItem.js";
+import { WebAppSettingItem } from "./WebAppSettingItem.js";
 import styles from "./layout.module.scss";
-import { ExternalLink } from "~/app/components/ExternalLink.jsx";
-import { Footer } from "~/app/components/Footer.jsx";
-import { Title } from "~/app/components/Title.jsx";
-import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.jsx";
+import { ExternalLink } from "~/app/components/ExternalLink.js";
+import { Footer } from "~/app/components/Footer.js";
+import { Title } from "~/app/components/Title.js";
+import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 
 interface Props {
   children?: ReactNode;

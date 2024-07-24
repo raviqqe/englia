@@ -10,22 +10,22 @@ import {
   type LoaderFunctionArgs,
   type TypedResponse,
 } from "@remix-run/server-runtime";
-import { ColorText } from "./ColorText.jsx";
-import { Description } from "./Description.jsx";
-import { Feature } from "./Feature.jsx";
-import { FeatureList } from "./FeatureList.jsx";
-import { Footer } from "./Footer.jsx";
-import { GetStarted } from "./GetStarted.jsx";
-import { Header } from "./Header.jsx";
-import { Headline } from "./Headline.jsx";
-import { Image } from "./Image.jsx";
-import { Screenshot } from "./Screenshot.jsx";
-import { Splash } from "./Splash.jsx";
+import { ColorText } from "./ColorText.js";
+import { Description } from "./Description.js";
+import { Feature } from "./Feature.js";
+import { FeatureList } from "./FeatureList.js";
+import { Footer } from "./Footer.js";
+import { GetStarted } from "./GetStarted.js";
+import { Header } from "./Header.js";
+import { Headline } from "./Headline.js";
+import { Image } from "./Image.js";
+import { Screenshot } from "./Screenshot.js";
+import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
-import { Link } from "~/app/components/Link.jsx";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
-import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
+import { Link } from "~/app/components/Link.js";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,

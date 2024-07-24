@@ -1,6 +1,6 @@
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import satori from "satori";
-import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.jsx";
+import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";

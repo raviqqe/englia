@@ -1,14 +1,14 @@
 import { normalizeText } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
 import { redirect } from "next/navigation.js";
-import { DescriptionInput } from "./DescriptionInput.jsx";
-import { PartOfSpeechInput } from "./PartOfSpeechInput.jsx";
-import { WordInput } from "./WordInput.jsx";
-import { ExampleFormProvider } from "./hooks/example.jsx";
-import { Button } from "~/app/components/Button.jsx";
-import { Field } from "~/app/components/Field.jsx";
-import { Form } from "~/app/components/Form.jsx";
-import { Label } from "~/app/components/Label.jsx";
+import { DescriptionInput } from "./DescriptionInput.js";
+import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
+import { WordInput } from "./WordInput.js";
+import { ExampleFormProvider } from "./hooks/example.js";
+import { Button } from "~/app/components/Button.js";
+import { Field } from "~/app/components/Field.js";
+import { Form } from "~/app/components/Form.js";
+import { Label } from "~/app/components/Label.js";
 
 interface Props {
   className?: string;

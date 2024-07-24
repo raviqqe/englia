@@ -1,10 +1,10 @@
 import { type Metadata } from "next";
-import { SignInRedirect } from "./SignInRedirect.jsx";
+import { SignInRedirect } from "./SignInRedirect.js";
 import styles from "./page.module.scss";
-import { AppleSignInButton } from "~/app/components/AppleSignInButton.jsx";
-import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.jsx";
-import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.jsx";
-import { SignInDescription } from "~/app/components/SignInDescription.jsx";
+import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
+import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.js";
+import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.js";
+import { SignInDescription } from "~/app/components/SignInDescription.js";
 import { createTitle } from "~/app/utility.js";
 
 export const metadata: Metadata = {

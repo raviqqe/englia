@@ -3,16 +3,16 @@
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
-import { Loading } from "~/app/components/Loading.jsx";
-import { NoWordListMessage } from "~/app/components/NoWordListMessage.jsx";
-import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.jsx";
-import { Title } from "~/app/components/Title.jsx";
-import { WordListList } from "~/app/components/WordListList.jsx";
-import { CreateListButton } from "~/app/components/client/CreateListButton.jsx";
-import { WordListLink } from "~/app/components/client/WordListLink.jsx";
+import { Loading } from "~/app/components/Loading.js";
+import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
+import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js";
+import { Title } from "~/app/components/Title.js";
+import { WordListList } from "~/app/components/WordListList.js";
+import { CreateListButton } from "~/app/components/client/CreateListButton.js";
+import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useMemoRetry } from "~/app/hooks/memo-retry.js";
-import { useSettings } from "~/app/hooks/settings.jsx";
+import { useSettings } from "~/app/hooks/settings.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);

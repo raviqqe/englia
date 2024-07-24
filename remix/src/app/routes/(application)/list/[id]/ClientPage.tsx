@@ -3,11 +3,11 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
-import { Breadcrumb } from "~/app/components/Breadcrumb.jsx";
-import { BreadcrumbList } from "~/app/components/BreadcrumbList.jsx";
-import { Loading } from "~/app/components/Loading.jsx";
-import { Title } from "~/app/components/Title.jsx";
-import { WordList } from "~/app/components/client/WordList.jsx";
+import { Breadcrumb } from "~/app/components/Breadcrumb.js";
+import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
+import { Loading } from "~/app/components/Loading.js";
+import { Title } from "~/app/components/Title.js";
+import { WordList } from "~/app/components/client/WordList.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
-import { WordAttributeList } from "./WordAttributeList.jsx";
+import { WordAttributeList } from "./WordAttributeList.js";
 
 it("renders no attribute", () => {
   expect(

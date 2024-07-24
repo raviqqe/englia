@@ -1,5 +1,5 @@
 import { toast, ToastBar, type Toast as ToastValue } from "react-hot-toast";
-import { CloseIcon } from "../icons/CloseIcon.jsx";
+import { CloseIcon } from "../icons/CloseIcon.js";
 import styles from "./Toast.module.scss";
 
 interface Props {

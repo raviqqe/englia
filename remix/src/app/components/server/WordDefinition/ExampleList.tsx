@@ -4,12 +4,12 @@ import {
   parseList,
 } from "@dictionary/domain";
 import { useMemo } from "react";
-import { AiBadge } from "../../AiBadge.jsx";
-import { LinkedText } from "../../LinkedText.jsx";
-import { Loading } from "../../Loading.jsx";
-import { DefinitionComplement } from "./DefinitionComplement.jsx";
+import { AiBadge } from "../../AiBadge.js";
+import { LinkedText } from "../../LinkedText.js";
+import { Loading } from "../../Loading.js";
+import { DefinitionComplement } from "./DefinitionComplement.js";
 import styles from "./ExampleList.module.scss";
-import { useExample } from "./hooks/example.jsx";
+import { useExample } from "./hooks/example.js";
 import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

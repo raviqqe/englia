@@ -1,15 +1,15 @@
 import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { Suspense } from "react";
-import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
+import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./layout.module.scss";
-import { Footer } from "~/app/components/Footer.jsx";
-import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.jsx";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
-import { GoogleAd } from "~/app/components/client/GoogleAd.jsx";
-import { ReferenceList } from "~/app/components/server/ReferenceList.jsx";
-import { SimilarWordList } from "~/app/components/server/SimilarWordList.jsx";
-import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
+import { Footer } from "~/app/components/Footer.js";
+import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
+import { GoogleAd } from "~/app/components/client/GoogleAd.js";
+import { ReferenceList } from "~/app/components/server/ReferenceList.js";
+import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import systemStyles from "~/app/system.module.scss";
 import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {

@@ -1,9 +1,9 @@
 import classNames from "classnames";
-import { AndroidAppBadge } from "./AndroidAppBadge.jsx";
+import { AndroidAppBadge } from "./AndroidAppBadge.js";
 import styles from "./ApplicationBadgeSet.module.scss";
-import { IOsAppBadge } from "./IOsAppBadge.jsx";
-import { WebAppBadge } from "./WebAppBadge.jsx";
-import { WindowsAppBadge } from "./WindowsAppBadge.jsx";
+import { IOsAppBadge } from "./IOsAppBadge.js";
+import { WebAppBadge } from "./WebAppBadge.js";
+import { WindowsAppBadge } from "./WindowsAppBadge.js";
 
 interface Props {
   className?: string;

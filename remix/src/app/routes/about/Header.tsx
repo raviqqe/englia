@@ -1,8 +1,8 @@
 import { Link } from "@remix-run/react";
-import { AppLink } from "./AppLink.jsx";
+import { AppLink } from "./AppLink.js";
 import styles from "./Header.module.scss";
-import { ApplicationLogo } from "~/app/components/ApplicationLogo.jsx";
-import { ApplicationName } from "~/app/components/ApplicationName.jsx";
+import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
+import { ApplicationName } from "~/app/components/ApplicationName.js";
 
 const logoSize = 42;
 

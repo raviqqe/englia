@@ -2,7 +2,7 @@
 
 import configuration from "@dictionary/application/configuration";
 import { useAsync, useMedia } from "react-use";
-import { useSettings } from "~/app/hooks/settings.jsx";
+import { useSettings } from "~/app/hooks/settings.js";
 import { isBrowser } from "~/app/utility.js";
 import { errorReporter } from "~/main/client/error-reporter.js";
 

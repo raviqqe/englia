@@ -1,7 +1,7 @@
 
 
-import { useWordList } from "../hooks/word-list.jsx";
-import { Button } from "~/app/components/Button.jsx";
+import { useWordList } from "../hooks/word-list.js";
+import { Button } from "~/app/components/Button.js";
 
 export const RetryButton = (): JSX.Element => {
   const { next } = useWordList();

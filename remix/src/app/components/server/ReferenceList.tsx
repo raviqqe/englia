@@ -1,7 +1,7 @@
 import classNames from "classnames";
-import { Card } from "../Card.jsx";
-import { ExternalLink } from "../ExternalLink.jsx";
-import { ReferenceLink } from "../ReferenceLink.jsx";
+import { Card } from "../Card.js";
+import { ExternalLink } from "../ExternalLink.js";
+import { ReferenceLink } from "../ReferenceLink.js";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymLinkTitle,

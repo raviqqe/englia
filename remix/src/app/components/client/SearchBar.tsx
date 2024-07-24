@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from "@remix-run/react";
 import classNames from "classnames";
 import { startTransition, useCallback, useId, useState } from "react";
 import styles from "./SearchBar.module.scss";
-import { WordSuggestionList } from "./WordSuggestionList.jsx";
+import { WordSuggestionList } from "./WordSuggestionList.js";
 import { sanitizeInput } from "~/app/utility.js";
 
 // TODO Pass down `onSubmit`?
