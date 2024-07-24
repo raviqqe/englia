@@ -28,6 +28,11 @@ resource "cloudflare_tiered_cache" "main" {
   cache_type = "smart"
 }
 
+resource "cloudflare_zone_cache_reserve" "main" {
+  zone_id = cloudflare_zone.main.id
+  enabled = true
+}
+
 resource "cloudflare_bot_management" "main" {
   zone_id           = cloudflare_zone.main.id
   auto_update_model = true
@@ -139,9 +144,4 @@ resource "cloudflare_ruleset" "cache" {
       }
     }
   }
-}
-
-resource "cloudflare_zone_cache_reserve" "main" {
-  zone_id = cloudflare_zone.main.id
-  enabled = true
 }

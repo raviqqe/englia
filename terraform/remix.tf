@@ -12,6 +12,11 @@ resource "cloudflare_tiered_cache" "remix" {
   cache_type = "smart"
 }
 
+resource "cloudflare_zone_cache_reserve" "remix" {
+  zone_id = cloudflare_zone.main.id
+  enabled = true
+}
+
 resource "cloudflare_bot_management" "remix" {
   zone_id           = cloudflare_zone.remix.id
   auto_update_model = true
@@ -157,9 +162,4 @@ resource "cloudflare_ruleset" "asset_cache" {
       }
     }
   }
-}
-
-resource "cloudflare_zone_cache_reserve" "remix" {
-  zone_id = cloudflare_zone.main.id
-  enabled = true
 }
