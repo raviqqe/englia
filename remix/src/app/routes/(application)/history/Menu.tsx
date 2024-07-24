@@ -1,14 +1,14 @@
 
 
 import { useState } from "react";
-import { AddToListModal } from "./AddToListModal.jsx";
-import { FlatButton } from "~/app/components/FlatButton.jsx";
-import { MenuBox } from "~/app/components/MenuBox.jsx";
-import { Modal } from "~/app/components/Modal.jsx";
-import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.jsx";
-import { AddIcon } from "~/app/components/icons/AddIcon.jsx";
-import { CloseIcon } from "~/app/components/icons/CloseIcon.jsx";
-import { useSettings } from "~/app/hooks/settings.jsx";
+import { AddToListModal } from "./AddToListModal.js";
+import { FlatButton } from "~/app/components/FlatButton.js";
+import { MenuBox } from "~/app/components/MenuBox.js";
+import { Modal } from "~/app/components/Modal.js";
+import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.js";
+import { AddIcon } from "~/app/components/icons/AddIcon.js";
+import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
+import { useSettings } from "~/app/hooks/settings.js";
 
 export const Menu = (): JSX.Element => {
   const { signedIn } = useSettings();

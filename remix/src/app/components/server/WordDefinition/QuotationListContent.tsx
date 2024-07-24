@@ -1,5 +1,5 @@
 import type * as domain from "@dictionary/domain";
-import { Quotation } from "./Quotation.jsx";
+import { Quotation } from "./Quotation.js";
 import styles from "./QuotationList.module.scss";
 
 interface Props {

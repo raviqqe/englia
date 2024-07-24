@@ -1,8 +1,8 @@
 import { type Metadata } from "next";
-import { Menu } from "./Menu.jsx";
+import { Menu } from "./Menu.js";
 import styles from "./page.module.scss";
-import { Title } from "~/app/components/Title.jsx";
-import { SearchHistory } from "~/app/components/client/SearchHistory.jsx";
+import { Title } from "~/app/components/Title.js";
+import { SearchHistory } from "~/app/components/client/SearchHistory.js";
 import { createTitle } from "~/app/utility.js";
 
 export const metadata: Metadata = { title: createTitle("Search History") };

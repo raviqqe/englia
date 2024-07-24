@@ -1,8 +1,8 @@
 
 
 import { useParams } from "next/navigation.js";
-import { AiBadge } from "~/app/components/AiBadge.jsx";
-import { Title } from "~/app/components/Title.jsx";
+import { AiBadge } from "~/app/components/AiBadge.js";
+import { Title } from "~/app/components/Title.js";
 import { decodeParameters } from "~/app/utility.js";
 
 export const ExampleTitle = (): JSX.Element => {

@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
-import { DefinitionComplement } from "./DefinitionComplement.jsx";
-import { useQuotation } from "./hooks/quotation.jsx";
+import { DefinitionComplement } from "./DefinitionComplement.js";
+import { useQuotation } from "./hooks/quotation.js";
 
 interface Props {
   children: ReactNode;

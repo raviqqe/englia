@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
-import { Loading } from "./Loading.jsx";
+import { Loading } from "./Loading.js";
 
 it("renders", () => {
   expect(render(<Loading />).container.firstChild).toMatchSnapshot();

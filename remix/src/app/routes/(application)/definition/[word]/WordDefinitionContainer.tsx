@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
 import styles from "./WordDefinitionContainer.module.scss";
-import { Title } from "~/app/components/Title.jsx";
+import { Title } from "~/app/components/Title.js";
 
 interface Props {
   children: ReactNode;

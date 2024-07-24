@@ -1,5 +1,5 @@
 import styles from "./loading.module.scss";
-import { Loading } from "~/app/components/Loading.jsx";
+import { Loading } from "~/app/components/Loading.js";
 
 export default (): JSX.Element => (
   <div className={styles.container}>

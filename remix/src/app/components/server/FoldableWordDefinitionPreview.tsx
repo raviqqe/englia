@@ -1,9 +1,9 @@
 import {
   FoldableWordDefinitionPreview as Preview,
   type Props as PreviewProps,
-} from "../FoldableWordDefinitionPreview.jsx";
-import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.jsx";
-import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.jsx";
+} from "../FoldableWordDefinitionPreview.js";
+import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
+import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
 

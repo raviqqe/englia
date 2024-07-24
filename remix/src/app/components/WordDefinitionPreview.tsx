@@ -3,7 +3,7 @@ import styles from "./WordDefinitionPreview.module.scss";
 import {
   type Props as ContentProps,
   WordDefinitionPreviewContent,
-} from "./WordDefinitionPreviewContent.jsx";
+} from "./WordDefinitionPreviewContent.js";
 
 const classes = classNames.bind(styles);
 

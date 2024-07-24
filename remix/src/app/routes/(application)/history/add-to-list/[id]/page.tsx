@@ -1,10 +1,10 @@
-import { DoneButton } from "./DoneButton.jsx";
-import { ListName } from "./ListName.jsx";
-import { SearchHistory } from "./SearchHistory.jsx";
+import { DoneButton } from "./DoneButton.js";
+import { ListName } from "./ListName.js";
+import { SearchHistory } from "./SearchHistory.js";
 import styles from "./page.module.scss";
-import { Breadcrumb } from "~/app/components/Breadcrumb.jsx";
-import { BreadcrumbList } from "~/app/components/BreadcrumbList.jsx";
-import { Title } from "~/app/components/Title.jsx";
+import { Breadcrumb } from "~/app/components/Breadcrumb.js";
+import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
+import { Title } from "~/app/components/Title.js";
 
 interface Props {
   params: {

@@ -1,4 +1,4 @@
-import { Page } from "./ClientPage.jsx";
+import { Page } from "./ClientPage.js";
 
 interface Props {
   params: { id: string };

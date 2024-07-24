@@ -1,7 +1,7 @@
 
 
 import { cache, use, useMemo } from "react";
-import { AiExampleList } from "~/app/components/AiExampleList.jsx";
+import { AiExampleList } from "~/app/components/AiExampleList.js";
 import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

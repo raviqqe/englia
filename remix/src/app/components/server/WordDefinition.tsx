@@ -1,7 +1,7 @@
 import type * as domain from "@dictionary/domain";
 import classNames from "classnames";
-import { Etymology } from "./WordDefinition/Etymology.jsx";
-import { SaveSearchHistory } from "./WordDefinition/SaveSearchHistory.jsx";
+import { Etymology } from "./WordDefinition/Etymology.js";
+import { SaveSearchHistory } from "./WordDefinition/SaveSearchHistory.js";
 import styles from "./WordDefinition.module.scss";
 
 interface Props {

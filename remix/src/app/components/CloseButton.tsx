@@ -1,5 +1,5 @@
-import { Button } from "./Button.jsx";
-import { CloseIcon } from "./icons/CloseIcon.jsx";
+import { Button } from "./Button.js";
+import { CloseIcon } from "./icons/CloseIcon.js";
 
 interface Props {
   disabled?: boolean;

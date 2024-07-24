@@ -1,9 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import { Suspense } from "react";
-import { Section } from "./Section.jsx";
-import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.jsx";
-import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
+import { Section } from "./Section.js";
+import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.js";
+import { WordDefinitionPreview } from "./server/WordDefinitionPreview.js";
 import systemStyles from "~/app/system.module.scss";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 

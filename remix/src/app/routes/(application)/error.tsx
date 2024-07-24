@@ -2,8 +2,8 @@
 
 import { useAsync } from "react-use";
 import styles from "./error.module.scss";
-import { Button } from "~/app/components/Button.jsx";
-import { ErrorMessage } from "~/app/components/ErrorMessage.jsx";
+import { Button } from "~/app/components/Button.js";
+import { ErrorMessage } from "~/app/components/ErrorMessage.js";
 import { errorReporter } from "~/main/client/error-reporter.js";
 
 interface Props {

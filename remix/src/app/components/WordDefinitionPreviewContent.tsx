@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import { Link } from "./Link.jsx";
+import { Link } from "./Link.js";
 import styles from "./WordDefinitionPreviewContent.module.scss";
 import {
   buildAntonymLinkTitle,

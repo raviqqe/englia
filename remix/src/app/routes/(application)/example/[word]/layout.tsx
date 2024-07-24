@@ -1,7 +1,7 @@
 import { normalizeText } from "@dictionary/domain";
 import { type ReactNode } from "react";
 import styles from "./layout.module.scss";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { decodeParameters } from "~/app/utility.js";
 import { wordExistenceChecker } from "~/main/edge/word-existence-checker.js";
 

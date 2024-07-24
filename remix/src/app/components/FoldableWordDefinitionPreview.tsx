@@ -3,8 +3,8 @@ import styles from "./FoldableWordDefinitionPreview.module.scss";
 import {
   type Props as ContentProps,
   WordDefinitionPreviewContent,
-} from "./WordDefinitionPreviewContent.jsx";
-import { FoldedDetails } from "./client/FoldedDetails.jsx";
+} from "./WordDefinitionPreviewContent.js";
+import { FoldedDetails } from "./client/FoldedDetails.js";
 
 const classes = classNames.bind(styles);
 

@@ -4,12 +4,12 @@ import { defaultImport } from "default-import";
 import { Suspense, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.scss";
-import { CloseButton } from "./CloseButton.jsx";
-import { WordListCheckBox } from "./WordListCheckBox.jsx";
-import { Dialog } from "~/app/components/Dialog.jsx";
-import { Loading } from "~/app/components/Loading.jsx";
-import { NoWordListMessage } from "~/app/components/NoWordListMessage.jsx";
-import { Title } from "~/app/components/Title.jsx";
+import { CloseButton } from "./CloseButton.js";
+import { WordListCheckBox } from "./WordListCheckBox.js";
+import { Dialog } from "~/app/components/Dialog.js";
+import { Loading } from "~/app/components/Loading.js";
+import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
+import { Title } from "~/app/components/Title.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
