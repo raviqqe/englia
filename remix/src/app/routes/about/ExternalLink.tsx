@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { type ReactNode } from "react";
-import styles from "./ExternalLink.module.scss";
+import styles from "./ExternalLink.module.css";
 
 interface Props {
   to: string;
