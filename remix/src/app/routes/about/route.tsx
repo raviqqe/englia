@@ -1,14 +1,14 @@
 import configuration from "@dictionary/application/configuration";
-import type * as domain from "@dictionary/domain";
 import {
+  Await,
   type MetaFunction,
   useLoaderData,
   useSearchParams,
 } from "@remix-run/react";
 import {
+  defer,
   type LinksFunction,
   type LoaderFunctionArgs,
-  type TypedResponse,
 } from "@remix-run/server-runtime";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
@@ -29,20 +29,16 @@ import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
-  loaderJson,
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { Suspense } from "react";
 
 const defaultWord = "infinity";
 
-export const loader = async ({
-  request,
-}: LoaderFunctionArgs): Promise<
-  TypedResponse<{ definition: domain.WordDefinition | null }>
-> =>
-  loaderJson({
-    definition: await wordDefinitionFinder.find(
+export const loader = ({ request }: LoaderFunctionArgs) =>
+  defer({
+    definition: wordDefinitionFinder.find(
       new URL(request.url).searchParams.get("word") ?? defaultWord,
     ),
   });
@@ -77,11 +73,17 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            {definition ? (
-              <WordDefinition definition={definition} />
-            ) : (
-              <WordNotFoundMessage word={word} />
-            )}
+            <Suspense fallback={null}>
+              <Await resolve={definition}>
+                {(definition) =>
+                  definition ? (
+                    <WordDefinition definition={definition} />
+                  ) : (
+                    <WordNotFoundMessage word={word} />
+                  )
+                }
+              </Await>
+            </Suspense>
           </div>
           <div className={definitionStyles.linkContainer}>
             <Link to={buildDefinitionUrl(word)}>View in Web App</Link>
