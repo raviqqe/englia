@@ -10,6 +10,7 @@ import {
   type LinksFunction,
   type LoaderFunctionArgs,
 } from "@remix-run/server-runtime";
+import { Suspense } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -32,7 +33,6 @@ import {
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { Suspense } from "react";
 
 const defaultWord = "infinity";
 
