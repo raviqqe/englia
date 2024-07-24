@@ -172,7 +172,8 @@ resource "cloudflare_pages_project" "remix" {
 }
 
 resource "cloudflare_ruleset" "cache" {
-  zone_id     = cloudflare_zone.main.id
+  for_each    = toset([cloudflare_zone.main.id, cloudflare_zone.remix.id])
+  zone_id     = each.key
   name        = "cache"
   description = "API routes"
   kind        = "zone"
