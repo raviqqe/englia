@@ -5,6 +5,7 @@ import {
 import { defineConfig } from "vite";
 import { patchCssModules } from "vite-css-modules";
 import tsconfigPaths from "vite-tsconfig-paths";
+import mdx from "@mdx-js/rollup";
 
 export default defineConfig({
   optimizeDeps: {
@@ -21,6 +22,7 @@ export default defineConfig({
     }),
     tsconfigPaths(),
     patchCssModules(),
+    mdx(),
   ],
   ssr: {
     noExternal: ["react-use"],
