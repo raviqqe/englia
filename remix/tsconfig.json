@@ -15,7 +15,7 @@
         }
       }
     ],
-    "types": ["vite/client"]
+    "types": ["@types/mdx", "vite/client"]
   },
   "include": ["src", "bench", "playwright"],
   "exclude": ["node_modules"]
