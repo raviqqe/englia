@@ -114,13 +114,13 @@ resource "cloudflare_pages_project" "main" {
 resource "cloudflare_ruleset" "cache" {
   zone_id     = cloudflare_zone.main.id
   name        = "cache"
-  description = "API routes"
+  description = "Cache rules"
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
   rules {
     action      = "set_cache_settings"
-    description = "API routes"
+    description = "Query API"
     enabled     = true
     expression  = local.api_expression
 
@@ -146,18 +146,10 @@ resource "cloudflare_ruleset" "cache" {
       }
     }
   }
-}
-
-resource "cloudflare_ruleset" "asset_cache" {
-  zone_id     = cloudflare_zone.main.id
-  name        = "asset_cache"
-  description = "Asset routes"
-  kind        = "zone"
-  phase       = "http_request_cache_settings"
 
   rules {
     action      = "set_cache_settings"
-    description = "Asset routes"
+    description = "Assets"
     enabled     = true
     expression  = <<-EOT
       http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
