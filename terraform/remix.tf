@@ -13,7 +13,7 @@ resource "cloudflare_tiered_cache" "remix" {
 }
 
 resource "cloudflare_zone_cache_reserve" "remix" {
-  zone_id = cloudflare_zone.main.id
+  zone_id = cloudflare_zone.remix.id
   enabled = true
 }
 
@@ -124,7 +124,7 @@ resource "cloudflare_ruleset" "api" {
 }
 
 resource "cloudflare_ruleset" "asset_cache" {
-  zone_id     = cloudflare_zone.main.id
+  zone_id     = cloudflare_zone.remix.id
   name        = "asset_cache"
   description = "Asset routes"
   kind        = "zone"
