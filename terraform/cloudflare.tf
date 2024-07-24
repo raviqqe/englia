@@ -23,6 +23,11 @@ resource "cloudflare_zone" "main" {
   zone       = "englia.app"
 }
 
+resource "cloudflare_zone" "remix" {
+  account_id = local.cloudflare_account.id
+  zone       = "remix.englia.app"
+}
+
 resource "cloudflare_tiered_cache" "main" {
   zone_id    = cloudflare_zone.main.id
   cache_type = "smart"
@@ -38,8 +43,16 @@ resource "cloudflare_bot_management" "main" {
 resource "cloudflare_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = "englia.app"
+  name    = cloudflare_zone.remix.zone
   value   = cloudflare_pages_project.main.subdomain
+  proxied = true
+}
+
+resource "cloudflare_record" "remix" {
+  zone_id = cloudflare_zone.remix.id
+  type    = "CNAME"
+  name    = cloudflare_zone.remix.zone
+  value   = cloudflare_pages_project.remix.subdoremix
   proxied = true
 }
 
