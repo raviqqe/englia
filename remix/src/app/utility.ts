@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "@remix-run/cloudflare";
+import { type MetaDescriptor } from "@remix-run/react";
 import {
   json,
   type TypedResponse,
