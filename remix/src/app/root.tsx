@@ -2,10 +2,10 @@ import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
-import { type MetaFunction } from "@remix-run/react";
 import {
   Links,
   Meta,
+  type MetaFunction,
   Outlet,
   Scripts,
   ScrollRestoration,
