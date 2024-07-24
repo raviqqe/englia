@@ -1,6 +1,6 @@
 .container {
-  composes: clickButtonEffect from "../utility.module.scss";
-  composes: hoverButtonEffect from "../utility.module.scss";
+  composes: clickButtonEffect from "../utility.module.css";
+  composes: hoverButtonEffect from "../utility.module.css";
   display: flex;
   align-items: center;
   gap: 0.7rem;
