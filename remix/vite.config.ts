@@ -3,7 +3,6 @@ import {
   cloudflareDevProxyVitePlugin as cloudflareDevProxy,
 } from "@remix-run/dev";
 import { defineConfig } from "vite";
-import { patchCssModules } from "vite-css-modules";
 import tsconfigPaths from "vite-tsconfig-paths";
 import mdx from "@mdx-js/rollup";
 
@@ -22,7 +21,6 @@ export default defineConfig({
       ],
     }),
     tsconfigPaths(),
-    patchCssModules(),
   ],
   ssr: {
     noExternal: ["react-use"],

@@ -1,6 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { type MetaFunction, useLoaderData, useSearchParams } from "@remix-run/react";
+import {
+  type MetaFunction,
+  useLoaderData,
+  useSearchParams,
+} from "@remix-run/react";
 import {
   type LinksFunction,
   type LoaderFunctionArgs,
@@ -18,7 +22,7 @@ import { Image } from "./Image.jsx";
 import { Screenshot } from "./Screenshot.jsx";
 import { Splash } from "./Splash.jsx";
 import styles from "./layout.module.scss";
-import definitionStyles from "./page.module.scss";
+import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.jsx";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.jsx";
 import { WordDefinition } from "~/app/components/server/WordDefinition.jsx";
@@ -34,12 +38,14 @@ const defaultWord = "infinity";
 
 export const loader = async ({
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<domain.WordDefinition | null>> =>
-  loaderJson(
-    await wordDefinitionFinder.find(
+}: LoaderFunctionArgs): Promise<
+  TypedResponse<{ definition: domain.WordDefinition | null }>
+> =>
+  loaderJson({
+    definition: await wordDefinitionFinder.find(
       new URL(request.url).searchParams.get("word") ?? defaultWord,
     ),
-  );
+  });
 
 const imageHeight = 250;
 
@@ -61,7 +67,7 @@ export const links: LinksFunction = () => [
 
 export default (): JSX.Element => {
   const [parameters] = useSearchParams();
-  const definition = useLoaderData<typeof loader>();
+  const { definition } = useLoaderData<typeof loader>();
 
   const word = parameters.get("word") ?? defaultWord;
 
