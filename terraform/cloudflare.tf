@@ -8,7 +8,7 @@ locals {
   }
 
   next_compatibility_flags  = ["nodejs_compat"]
-  remix_compatibility_flags = ["no_nodejs_compat", "streams_enable_constructors"]
+  remix_compatibility_flags = ["no_nodejs_compat"]
 
   cache_age = 604800
 
