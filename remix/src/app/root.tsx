@@ -2,11 +2,11 @@ import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
+import { type MetaFunction } from "@remix-run/react";
 import {
   type HeadersFunction,
   type LinksFunction,
-  type MetaFunction,
-} from "@remix-run/cloudflare";
+} from "@remix-run/server-runtime";
 import {
   Links,
   Meta,
