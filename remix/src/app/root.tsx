@@ -4,16 +4,16 @@ import "./global.scss";
 import configuration from "@dictionary/application/configuration";
 import { type MetaFunction } from "@remix-run/react";
 import {
-  type HeadersFunction,
-  type LinksFunction,
-} from "@remix-run/server-runtime";
-import {
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import {
+  type HeadersFunction,
+  type LinksFunction,
+} from "@remix-run/server-runtime";
 import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";

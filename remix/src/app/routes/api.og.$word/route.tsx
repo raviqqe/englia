@@ -1,4 +1,4 @@
-import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import satori from "satori";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.jsx";
 import { queryRouteHeaders } from "~/app/utility.js";
