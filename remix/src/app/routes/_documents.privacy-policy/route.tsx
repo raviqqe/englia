@@ -1,6 +1,6 @@
 import { MetaFunction } from "@remix-run/react";
 import Page from "./page.mdx";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 
 export const meta: MetaFunction = ({ matches }) =>
