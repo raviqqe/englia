@@ -117,6 +117,12 @@ resource "cloudflare_pages_project" "main" {
   }
 }
 
+resource "cloudflare_pages_domain" "remix" {
+  account_id   = local.cloudflare_account.id
+  project_name = cloudflare_pages_project.remix.name
+  domain       = cloudflare_record.remix.name
+}
+
 resource "cloudflare_pages_project" "remix" {
   account_id        = local.cloudflare_account.id
   name              = "dictionary-remix"
