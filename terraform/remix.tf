@@ -28,7 +28,7 @@ resource "cloudflare_record" "remix" {
   zone_id = cloudflare_zone.remix.id
   type    = "CNAME"
   name    = cloudflare_zone.remix.zone
-  value   = cloudflare_pages_project.remix.subdoremix
+  value   = cloudflare_pages_project.remix.subdomain
   proxied = true
 }
 
