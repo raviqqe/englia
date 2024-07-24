@@ -1,9 +1,9 @@
-@mixin common-button-effect {
+.buttonEffect {
   transition: all 0.1s;
 }
 
 .hoverButtonEffect {
-  @include common-button-effect;
+  composes: buttonEffect;
 
   &:hover {
     @media not all and (pointer: coarse) {
@@ -17,7 +17,7 @@
 }
 
 .clickButtonEffect {
-  @include common-button-effect;
+  composes: buttonEffect;
 
   overflow: hidden;
   position: relative;
