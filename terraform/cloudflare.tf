@@ -30,6 +30,11 @@ resource "cloudflare_tiered_cache" "main" {
   cache_type = "smart"
 }
 
+resource "cloudflare_zone_cache_reserve" "main" {
+  zone_id = cloudflare_zone.main.id
+  enabled = true
+}
+
 resource "cloudflare_bot_management" "main" {
   zone_id           = cloudflare_zone.main.id
   auto_update_model = true
@@ -40,7 +45,7 @@ resource "cloudflare_bot_management" "main" {
 resource "cloudflare_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = "englia.app"
+  name    = cloudflare_zone.main.zone
   value   = cloudflare_pages_project.main.subdomain
   proxied = true
 }
@@ -81,54 +86,6 @@ resource "cloudflare_pages_project" "main" {
     build_command   = "npm -ws run build && cd next && npm run build:cloudflare"
     build_caching   = true
     destination_dir = "next/.vercel/output/static"
-  }
-
-  deployment_configs {
-    preview {
-      environment_variables = module.staging_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_flags   = ["nodejs_compat"]
-
-      placement {
-        mode = "smart"
-      }
-    }
-
-    production {
-      environment_variables = module.production_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_flags   = ["nodejs_compat"]
-
-      placement {
-        mode = "smart"
-      }
-    }
-  }
-}
-
-resource "cloudflare_pages_project" "remix" {
-  account_id        = local.cloudflare_account.id
-  name              = "dictionary-remix"
-  production_branch = "main"
-
-  source {
-    type = "github"
-
-    config {
-      owner                         = "raviqqe"
-      repo_name                     = "dictionary"
-      production_branch             = "main"
-      pr_comments_enabled           = true
-      deployments_enabled           = true
-      production_deployment_enabled = true
-    }
-  }
-
-  build_config {
-    build_command   = "(cd .. && npm ci && npm -ws run build) && npm run build"
-    build_caching   = true
-    root_dir        = "remix"
-    destination_dir = "build/client"
   }
 
   deployment_configs {
@@ -230,9 +187,4 @@ resource "cloudflare_ruleset" "asset_cache" {
       }
     }
   }
-}
-
-resource "cloudflare_zone_cache_reserve" "example" {
-  zone_id = cloudflare_zone.main.id
-  enabled = true
 }
