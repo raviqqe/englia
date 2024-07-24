@@ -1,4 +1,4 @@
-import styles from "./route.module.scss";
+import styles from "./route.module.css";
 import { Outlet } from "@remix-run/react";
 
 export default (): JSX.Element => (
