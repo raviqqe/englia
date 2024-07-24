@@ -40,6 +40,7 @@
     "@fontsource-variable/teko": "^5.0.5",
     "@fontsource/ubuntu-mono": "^5.0.20",
     "@mdx-js/loader": "^3.0.1",
+    "@mdx-js/rollup": "^3.0.1",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/react-hooks": "^0.1.0",
     "@remix-run/cloudflare": "^2.10.3",
