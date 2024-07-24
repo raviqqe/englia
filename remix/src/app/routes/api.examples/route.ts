@@ -3,7 +3,7 @@ import {
   partOfSpeechType,
   wordType,
 } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { valibot } from "onerpc/validation";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";

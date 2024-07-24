@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import type { MetaFunction } from "@remix-run/cloudflare";
+import type { MetaFunction } from "@remix-run/react";
 
 export const meta: MetaFunction = () => [
   { title: configuration.title },

@@ -5,12 +5,14 @@ import {
 import { defineConfig } from "vite";
 import { patchCssModules } from "vite-css-modules";
 import tsconfigPaths from "vite-tsconfig-paths";
+import mdx from "@mdx-js/rollup";
 
 export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
   plugins: [
+    mdx(),
     cloudflareDevProxy(),
     remix({
       appDirectory: "src/app",

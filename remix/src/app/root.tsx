@@ -3,17 +3,17 @@ import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
 import {
-  type HeadersFunction,
-  type LinksFunction,
-  type MetaFunction,
-} from "@remix-run/cloudflare";
-import {
   Links,
   Meta,
+  type MetaFunction,
   Outlet,
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import {
+  type HeadersFunction,
+  type LinksFunction,
+} from "@remix-run/server-runtime";
 import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
