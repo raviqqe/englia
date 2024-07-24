@@ -27,6 +27,7 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
+import { Loading } from "~/app/components/Loading.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
@@ -35,7 +36,6 @@ import {
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { Loading } from "~/app/components/Loading.js";
 
 const defaultWord = "infinity";
 
