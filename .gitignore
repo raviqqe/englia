@@ -1,5 +1,4 @@
 *.bin
-*.css
 *.map
 *.tsbuildinfo
 .env.*
