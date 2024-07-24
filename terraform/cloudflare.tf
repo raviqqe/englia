@@ -145,3 +145,44 @@ resource "cloudflare_ruleset" "cache" {
     }
   }
 }
+
+resource "cloudflare_ruleset" "asset_cache" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "asset_cache"
+  description = "Asset routes"
+  kind        = "zone"
+  phase       = "http_request_cache_settings"
+
+  rules {
+    action      = "set_cache_settings"
+    description = "Asset routes"
+    enabled     = true
+    expression  = <<-EOT
+      http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
+    EOT
+
+    action_parameters {
+      origin_error_page_passthru = true
+      respect_strong_etags       = true
+
+      browser_ttl {
+        mode    = "override_origin"
+        default = local.cache_age
+      }
+
+      cache_key {
+        cache_deception_armor      = true
+        ignore_query_strings_order = true
+      }
+
+      edge_ttl {
+        mode    = "override_origin"
+        default = local.cache_age
+      }
+
+      serve_stale {
+        disable_stale_while_updating = false
+      }
+    }
+  }
+}
