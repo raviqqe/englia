@@ -7,6 +7,8 @@ locals {
     OPENAI_API_KEY = var.openai_api_key
   }
 
+  cache_age = 604800
+
   api_expression = <<-EOT
     starts_with(http.request.uri.path, "/api/definitions") or
     starts_with(http.request.uri.path, "/api/descriptions") or

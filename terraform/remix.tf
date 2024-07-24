@@ -1,7 +1,3 @@
-locals {
-  cache_age = 604800
-}
-
 resource "cloudflare_record" "remix" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
