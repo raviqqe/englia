@@ -3,14 +3,14 @@ import type * as domain from "@dictionary/domain";
 import {
   Await,
   type MetaFunction,
+  Outlet,
   useLoaderData,
-  useSearchParams,
+  useParams,
 } from "@remix-run/react";
 import {
   defer,
   type TypedDeferredData,
   type LinksFunction,
-  type LoaderFunctionArgs,
 } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { ColorText } from "./ColorText.js";
@@ -37,20 +37,12 @@ import {
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
+const imageHeight = 250;
 const defaultWord = "infinity";
 
-export const loader = ({
-  request,
-}: LoaderFunctionArgs): TypedDeferredData<{
+export const loader = (): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null>;
-}> =>
-  defer({
-    definition: wordDefinitionFinder.find(
-      new URL(request.url).searchParams.get("word") ?? defaultWord,
-    ),
-  });
-
-const imageHeight = 250;
+}> => defer({ definition: wordDefinitionFinder.find(defaultWord) });
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
@@ -61,6 +53,7 @@ export const meta: MetaFunction = ({ matches }) =>
     },
   ]);
 
+// TODO Merge links.
 export const links: LinksFunction = () => [
   {
     href: buildCanonicalUrl("/about"),
@@ -69,10 +62,8 @@ export const links: LinksFunction = () => [
 ];
 
 export default (): JSX.Element => {
-  const [parameters] = useSearchParams();
+  const { word } = useParams();
   const { definition } = useLoaderData<typeof loader>();
-
-  const word = parameters.get("word") ?? defaultWord;
 
   return (
     <main className={styles.container}>
@@ -83,7 +74,9 @@ export default (): JSX.Element => {
             <Suspense fallback={<Loading />}>
               <Await resolve={definition}>
                 {(definition) =>
-                  definition ? (
+                  word ? (
+                    <Outlet />
+                  ) : definition ? (
                     <WordDefinition definition={definition} />
                   ) : (
                     <WordNotFoundMessage word={word} />
@@ -93,7 +86,9 @@ export default (): JSX.Element => {
             </Suspense>
           </div>
           <div className={definitionStyles.linkContainer}>
-            <Link to={buildDefinitionUrl(word)}>View in Web App</Link>
+            <Link to={buildDefinitionUrl(word ?? defaultWord)}>
+              View in Web App
+            </Link>
           </div>
         </div>
       </Splash>
