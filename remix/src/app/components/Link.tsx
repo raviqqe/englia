@@ -4,7 +4,10 @@ import { type ReactNode } from "react";
 import styles from "./Link.module.scss";
 
 interface Props
-  extends Pick<LinkProps, "className" | "to" | "target" | "title"> {
+  extends Pick<
+    LinkProps,
+    "className" | "prefetch" | "to" | "target" | "title"
+  > {
   children?: ReactNode;
 }
 
