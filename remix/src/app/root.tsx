@@ -71,7 +71,7 @@ export const meta: MetaFunction = () => [
     charSet: "utf-8",
   },
   {
-    content: "width:device-width,initial-scale:1",
+    content: "width=device-width,initial-scale=1",
     name: "viewport",
   },
   {
