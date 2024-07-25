@@ -5,15 +5,14 @@ import {
   type MetaFunction,
   Outlet,
   useLoaderData,
-  useMatches,
   useParams,
-  useSearchParams,
 } from "@remix-run/react";
 import {
   defer,
   type TypedDeferredData,
   type LinksFunction,
 } from "@remix-run/server-runtime";
+import { Suspense } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -28,16 +27,15 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
+import { Loading } from "~/app/components/Loading.js";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
-import { Suspense } from "react";
-import { Loading } from "~/app/components/Loading.js";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 
 const imageHeight = 250;
 const defaultWord = "infinity";
@@ -76,7 +74,7 @@ export default (): JSX.Element => {
             <Suspense fallback={<Loading />}>
               <Await resolve={definition}>
                 {(definition) =>
-                  !word ? (
+                  word ? (
                     <Outlet />
                   ) : definition ? (
                     <WordDefinition definition={definition} />

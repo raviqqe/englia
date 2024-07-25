@@ -15,11 +15,9 @@ export const loader = ({
   params: { word },
 }: LoaderFunctionArgs): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null> | null;
-}> => {
-  return defer({
+}> => defer({
     definition: word ? wordDefinitionFinder.find(word) : null,
   });
-};
 
 export default (): JSX.Element | null => {
   const { word } = useParams();
