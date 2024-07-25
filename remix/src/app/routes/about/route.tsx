@@ -1,18 +1,11 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import {
-  Await,
-  type MetaFunction,
-  useLoaderData,
-  useSearchParams,
-} from "@remix-run/react";
+import { type MetaFunction, Outlet, useSearchParams } from "@remix-run/react";
 import {
   defer,
   type TypedDeferredData,
   type LinksFunction,
-  type LoaderFunctionArgs,
 } from "@remix-run/server-runtime";
-import { Suspense } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -27,9 +20,6 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
@@ -37,20 +27,12 @@ import {
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
+const imageHeight = 250;
 const defaultWord = "infinity";
 
-export const loader = ({
-  request,
-}: LoaderFunctionArgs): TypedDeferredData<{
+export const loader = (): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null>;
-}> =>
-  defer({
-    definition: wordDefinitionFinder.find(
-      new URL(request.url).searchParams.get("word") ?? defaultWord,
-    ),
-  });
-
-const imageHeight = 250;
+}> => defer({ definition: wordDefinitionFinder.find(defaultWord) });
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
@@ -61,6 +43,7 @@ export const meta: MetaFunction = ({ matches }) =>
     },
   ]);
 
+// TODO Merge links.
 export const links: LinksFunction = () => [
   {
     href: buildCanonicalUrl("/about"),
@@ -70,8 +53,7 @@ export const links: LinksFunction = () => [
 
 export default (): JSX.Element => {
   const [parameters] = useSearchParams();
-  const { definition } = useLoaderData<typeof loader>();
-
+  //const { definition } = useLoaderData<typeof loader>();
   const word = parameters.get("word") ?? defaultWord;
 
   return (
@@ -80,17 +62,7 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            <Suspense fallback={<Loading />}>
-              <Await resolve={definition}>
-                {(definition) =>
-                  definition ? (
-                    <WordDefinition definition={definition} />
-                  ) : (
-                    <WordNotFoundMessage word={word} />
-                  )
-                }
-              </Await>
-            </Suspense>
+            <Outlet />
           </div>
           <div className={definitionStyles.linkContainer}>
             <Link to={buildDefinitionUrl(word)}>View in Web App</Link>
