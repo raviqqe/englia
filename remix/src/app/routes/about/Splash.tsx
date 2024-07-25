@@ -37,11 +37,7 @@ export const Splash = ({ children }: Props): JSX.Element => (
           <div className={styles.paper} key={index} />
         )),
       ]}
-      <SearchBar
-        basePath="/about"
-        className={styles.searchBar}
-        searchParameter
-      />
+      <SearchBar basePath="/about" className={styles.searchBar} />
       <div className={styles.wordDefinition}>{children}</div>
     </div>
   </section>
