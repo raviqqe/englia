@@ -1,6 +1,14 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { type MetaFunction, Outlet, useSearchParams } from "@remix-run/react";
+import {
+  Await,
+  type MetaFunction,
+  Outlet,
+  useLoaderData,
+  useMatches,
+  useParams,
+  useSearchParams,
+} from "@remix-run/react";
 import {
   defer,
   type TypedDeferredData,
@@ -26,6 +34,10 @@ import {
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
+import { Suspense } from "react";
+import { Loading } from "~/app/components/Loading.js";
+import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 
 const imageHeight = 250;
 const defaultWord = "infinity";
@@ -52,9 +64,8 @@ export const links: LinksFunction = () => [
 ];
 
 export default (): JSX.Element => {
-  const [parameters] = useSearchParams();
-  //const { definition } = useLoaderData<typeof loader>();
-  const word = parameters.get("word") ?? defaultWord;
+  const { word } = useParams();
+  const { definition } = useLoaderData<typeof loader>();
 
   return (
     <main className={styles.container}>
@@ -62,10 +73,24 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            <Outlet />
+            <Suspense fallback={<Loading />}>
+              <Await resolve={definition}>
+                {(definition) =>
+                  !word ? (
+                    <Outlet />
+                  ) : definition ? (
+                    <WordDefinition definition={definition} />
+                  ) : (
+                    <WordNotFoundMessage word={word} />
+                  )
+                }
+              </Await>
+            </Suspense>
           </div>
           <div className={definitionStyles.linkContainer}>
-            <Link to={buildDefinitionUrl(word)}>View in Web App</Link>
+            <Link to={buildDefinitionUrl(word ?? defaultWord)}>
+              View in Web App
+            </Link>
           </div>
         </div>
       </Splash>

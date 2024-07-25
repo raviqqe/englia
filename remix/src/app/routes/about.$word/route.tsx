@@ -1,5 +1,5 @@
 import type * as domain from "@dictionary/domain";
-import { Await, useLoaderData, useSearchParams } from "@remix-run/react";
+import { Await, useLoaderData, useParams } from "@remix-run/react";
 import {
   defer,
   type TypedDeferredData,
@@ -12,20 +12,17 @@ import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const loader = ({
-  request,
+  params: { word },
 }: LoaderFunctionArgs): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null> | null;
 }> => {
-  const word = new URL(request.url).searchParams.get("word");
-
   return defer({
     definition: word ? wordDefinitionFinder.find(word) : null,
   });
 };
 
 export default (): JSX.Element | null => {
-  const [parameters] = useSearchParams();
-  const word = parameters.get("word");
+  const { word } = useParams();
   const { definition } = useLoaderData<typeof loader>();
 
   return word ? (
