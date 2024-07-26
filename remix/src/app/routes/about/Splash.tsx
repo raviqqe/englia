@@ -8,7 +8,7 @@ import { Headline } from "./Headline.js";
 import styles from "./Splash.module.scss";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@remix-run/react";
 
 const pageCount = 5;
 
