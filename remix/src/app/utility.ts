@@ -6,6 +6,8 @@ import {
   json,
   type TypedResponse,
   type ServerRuntimeMetaDescriptor,
+  defer,
+  type TypedDeferredData,
 } from "@remix-run/server-runtime";
 import { type Metadata } from "next";
 import {
@@ -127,8 +129,12 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const loaderJson = <T>(value: T): TypedResponse<T> =>
+export const cachedJson = <T>(value: T): TypedResponse<T> =>
   json(value, { headers: pageRouteHeaders });
+
+export const cachedDefer = <T extends Record<string, unknown>>(
+  value: T,
+): TypedDeferredData<T> => defer(value, { headers: pageRouteHeaders });
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
