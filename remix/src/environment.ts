@@ -1,3 +1,5 @@
+import { parse, optional, string } from "valibot";
+
 const validateVariable = (value: unknown): string => {
   if (typeof value !== "string") {
     throw new Error("A required environment variable is not defined");
@@ -8,9 +10,9 @@ const validateVariable = (value: unknown): string => {
 
 export const production: boolean = import.meta.env.PROD;
 
-export const baseUrl: string = validateVariable(
-  import.meta.env.VITE_CF_PAGES_URL,
-);
+export const baseUrl: string =
+  parse(optional(string()), import.meta.env.VITE_CF_PAGES_URL) ??
+  import.meta.env.BASE_URL;
 
 const cloudflareAccountId = validateVariable(
   import.meta.env.VITE_CLOUDFLARE_ACCOUNT_ID,
