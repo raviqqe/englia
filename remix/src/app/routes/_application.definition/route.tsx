@@ -29,7 +29,7 @@ export default (): JSX.Element => {
         className={styles.searchBar}
         onSubmit={(word) => navigate(`/definition/${word}`)}
       />
-      {matches.length < 3 ? (
+      {matches.length < 4 ? (
         <div className={styles.content}>
           <Title>Word Definitions</Title>
           <div className={styles.wordsOfTheDay}>
