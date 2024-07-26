@@ -1,6 +1,5 @@
+import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
-import classNames from "classnames/bind.js";
-import { Roboto_Slab } from "next/font/google";
 import {
   FaBoxes,
   FaHistory,
@@ -19,12 +18,10 @@ import { Image } from "~/app/components/Image.js";
 import { Link } from "@remix-run/react";
 
 const iconHeight = 30;
-const classes = classNames.bind(styles);
-const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <div className={classes("titleContainer", subtitleFont.className)}>
+    <div className={styles.titleContainer}>
       <Link className={styles.title} to="/about">
         <Image
           alt="Logo"
