@@ -12,10 +12,7 @@ export default (): JSX.Element => {
         Create and organize <Highlight>word lists</Highlight> for easy
         reference.
       </Headline>
-      <Screenshot
-        path="/list/-?fake=true"
-        width={width ? Number(width) : undefined}
-      />
+      <Screenshot path="/list/-?fake=true" width={width} />
     </>
   );
 };
