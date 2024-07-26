@@ -69,7 +69,6 @@
     "@builder.io/partytown": "^0.10.2",
     "@cloudflare/next-on-pages": "^1.12.1",
     "@next/bundle-analyzer": "^14.2.5",
-    "@playwright/test": "^1.45.2",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^3.0.4",
     "@raviqqe/react-tsconfig": "^1.1.0",
