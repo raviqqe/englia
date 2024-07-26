@@ -53,7 +53,6 @@ export const meta: MetaFunction = ({ matches }) =>
     },
   ]);
 
-// TODO Merge links.
 export const links: LinksFunction = () => [
   {
     href: buildCanonicalUrl("/about"),
