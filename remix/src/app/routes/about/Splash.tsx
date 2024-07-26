@@ -1,7 +1,7 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import { useCallback, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
@@ -18,18 +18,6 @@ interface Props {
 
 export const Splash = ({ children }: Props): JSX.Element => {
   const navigate = useNavigate();
-  const handleSubmit = useCallback(
-    (word: string): void => {
-      word = word.trim();
-
-      if (!word) {
-        return;
-      }
-
-      navigate(`/about/${decodeURIComponent(word)}`);
-    },
-    [navigate],
-  );
 
   return (
     <section className={styles.container}>
@@ -53,7 +41,10 @@ export const Splash = ({ children }: Props): JSX.Element => {
             <div className={styles.paper} key={index} />
           )),
         ]}
-        <SearchBar className={styles.searchBar} onSubmit={handleSubmit} />
+        <SearchBar
+          className={styles.searchBar}
+          onSubmit={(word) => navigate(`/about/${decodeURIComponent(word)}`)}
+        />
         <div className={styles.wordDefinition}>{children}</div>
       </div>
     </section>

@@ -6,6 +6,10 @@ import classNames from "classnames";
 import { startTransition, useId, useState } from "react";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.js";
+import { sanitizeInput } from "~/app/utility.js";
+
+const normalizeWord = (word: string): string =>
+  normalizeText(sanitizeInput(word)).toLocaleLowerCase();
 
 interface Props {
   className?: string;
@@ -19,11 +23,12 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
     decodeURIComponent(parameters.get("word") ?? ""),
   );
   const [interacted, setInteracted] = useState(false);
+  const handleSubmit = (word: string): void => onSubmit(normalizeWord(word));
 
   useDebounce(
     () => {
       if (interacted) {
-        startTransition(() => onSubmit(word));
+        startTransition(() => handleSubmit(word));
       }
     },
     configuration.inputPrefetchDelay,
@@ -37,7 +42,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
         event.preventDefault();
 
         if (normalizeText(word)) {
-          onSubmit(word);
+          handleSubmit(word);
         }
       }}
     >
