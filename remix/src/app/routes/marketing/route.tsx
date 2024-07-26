@@ -7,7 +7,7 @@ export default (): JSX.Element => {
 
   return (
     <main className={styles.container}>
-      {matches.length === 1 ? (
+      {matches.length <= 2 ? (
         <main className={styles.content}>
           <ul className={styles.list}>
             <li>
