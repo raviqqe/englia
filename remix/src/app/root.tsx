@@ -78,6 +78,13 @@ export const meta: MetaFunction = () => [
     content: "en",
     httpEquiv: "content-language",
   },
+  {
+    title: configuration.title,
+  },
+  {
+    content: configuration.description,
+    name: "description",
+  },
 ];
 
 export const links: LinksFunction = () => [

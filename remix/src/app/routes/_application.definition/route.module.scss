@@ -1,0 +1,27 @@
+@use "../search.module.scss";
+
+.container {
+  // TODO Use `composes` and CSS modules when Vite is fixed.
+  @extend .container;
+}
+
+.searchBar {
+  @extend .searchBar;
+}
+
+.content {
+  @extend .content;
+
+  gap: 2rem;
+}
+
+.wordsOfTheDay {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2rem;
+
+  > * {
+    max-width: 100%;
+  }
+}

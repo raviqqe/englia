@@ -1,9 +1,7 @@
+import "@fontsource-variable/roboto-slab";
 import classNames from "classnames";
-import { Roboto_Slab } from "next/font/google";
 import { type ReactNode } from "react";
-import styles from "./Title.module.scss";
-
-const font = Roboto_Slab({ subsets: ["latin"] });
+import styles from "./Title.module.css";
 
 interface Props {
   className?: string;
@@ -13,7 +11,7 @@ interface Props {
 
 export const Title = ({ className, badge, children }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
-    <h1 className={classNames(styles.title, font.className)}>{children}</h1>
+    <h1 className={styles.title}>{children}</h1>
     {badge}
   </div>
 );

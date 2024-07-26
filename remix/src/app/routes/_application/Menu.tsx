@@ -1,8 +1,6 @@
+import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
-import classNames from "classnames/bind.js";
-import { defaultImport } from "default-import";
-import { Roboto_Slab } from "next/font/google";
-import defaultLink from "next/link.js";
+import { Link } from "@remix-run/react";
 import {
   FaBoxes,
   FaHistory,
@@ -19,16 +17,12 @@ import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { HorizontalSeparator } from "~/app/components/HorizontalSeparator.js";
 import { Image } from "~/app/components/Image.js";
 
-const Link = defaultImport(defaultLink);
-
 const iconHeight = 30;
-const classes = classNames.bind(styles);
-const subtitleFont = Roboto_Slab({ subsets: ["latin"] });
 
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
-    <div className={classes("titleContainer", subtitleFont.className)}>
-      <Link className={styles.title} href="/about" prefetch={false}>
+    <div className={styles.titleContainer}>
+      <Link className={styles.title} to="/about">
         <Image
           alt="Logo"
           height={iconHeight}
@@ -41,39 +35,39 @@ export const Menu = (): JSX.Element => (
     </div>
     <div className={styles.items}>
       <MenuItem
-        href="/definition"
         icon={<FaSearch />}
         longName="Word Definitions"
         name="Definitions"
+        to="/definition"
       />
       <MenuItem
         className={styles.synonyms}
-        href="/synonym"
         icon={<FaProjectDiagram />}
         name="Synonyms"
+        to="/synonym"
       />
       <MenuItem
         className={styles.antonyms}
-        href="/antonym"
         icon={<FaArrowRightArrowLeft />}
         name="Antonyms"
+        to="/antonym"
       />
-      <MenuItem href="/example" icon={<FaBoxes />} name="Examples" />
+      <MenuItem icon={<FaBoxes />} name="Examples" to="/example" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
-        href="/history"
         icon={<FaHistory />}
         longName="Search History"
         name="History"
+        to="/history"
       />
       <MenuItem
-        href="/list"
         icon={<FaList />}
         longName="Word Lists"
         name="Lists"
+        to="/list"
       />
-      <MenuItem href="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
-      <MenuItem href="/profile" icon={<FaUser />} name="Profile" />
+      <MenuItem icon={<IoMdFlash />} name="Flashcards" to="/flashcard" />
+      <MenuItem icon={<FaUser />} name="Profile" to="/profile" />
     </div>
   </nav>
 );

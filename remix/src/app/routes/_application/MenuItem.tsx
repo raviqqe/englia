@@ -6,7 +6,7 @@ interface Props {
   icon: ReactNode;
   name: string;
   longName?: string;
-  href: string;
+  to: string;
   disabled?: boolean;
   className?: string;
 }
