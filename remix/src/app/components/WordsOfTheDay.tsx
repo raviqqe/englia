@@ -9,7 +9,7 @@ interface Props {
 export const WordsOfTheDay = ({ words }: Props): JSX.Element => (
   <Section title="Words of the day">
     <WordDefinitionPreviewList>
-      {words.reverse().map((word) => (
+      {words.toReversed().map((word) => (
         <li key={word}>
           <WordDefinitionPreview
             antonymLinkDisabled
