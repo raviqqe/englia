@@ -8,7 +8,6 @@ import {
   useParams,
 } from "@remix-run/react";
 import {
-  defer,
   type TypedDeferredData,
   type LinksFunction,
 } from "@remix-run/server-runtime";
@@ -33,6 +32,7 @@ import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
+  cachedDefer,
   mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
@@ -42,7 +42,7 @@ const defaultWord = "infinity";
 
 export const loader = (): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null>;
-}> => defer({ definition: wordDefinitionFinder.find(defaultWord) });
+}> => cachedDefer({ definition: wordDefinitionFinder.find(defaultWord) });
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
