@@ -1,6 +1,7 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
+import { useNavigate } from "@remix-run/react";
 import { type ReactNode } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
@@ -8,7 +9,6 @@ import { Headline } from "./Headline.js";
 import styles from "./Splash.module.scss";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
-import { useNavigate } from "@remix-run/react";
 
 const pageCount = 5;
 
@@ -43,7 +43,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
         ]}
         <SearchBar
           className={styles.searchBar}
-          onSubmit={(word) => navigate(`/about/${decodeURIComponent(word)}`)}
+          onSubmit={(word) => navigate(`/about/${word}`)}
         />
         <div className={styles.wordDefinition}>{children}</div>
       </div>

@@ -1,7 +1,7 @@
+import { useNavigate } from "@remix-run/react";
 import { type ReactNode } from "react";
 import styles from "./Layout.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
-import { useNavigate } from "@remix-run/react";
 
 interface Props {
   basePath: string;
