@@ -1,8 +1,7 @@
 import classNames from "classnames/bind.js";
-import { usePathname } from "next/navigation.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
-import { Link } from "@remix-run/react";
+import { Link, useLocation } from "@remix-run/react";
 
 const classes = classNames.bind(styles);
 
@@ -23,7 +22,7 @@ export const MenuItemContainer = ({
   children,
   className,
 }: Props): JSX.Element => {
-  const path = usePathname();
+  const { pathname } = useLocation();
 
   return (
     <Link
@@ -32,13 +31,13 @@ export const MenuItemContainer = ({
       className={classes(
         "container",
         {
-          current: path.startsWith(to),
+          current: pathname.startsWith(to),
           disabled,
         },
         className,
       )}
       data-tooltip="This feature will be available soon."
-      to={disabled ? path : to}
+      to={disabled ? pathname : to}
       title={longName ?? name}
     >
       {children}
