@@ -5,7 +5,7 @@ import {
   useMatches,
   useNavigate,
 } from "@remix-run/react";
-import styles from "./route.module.css";
+import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";

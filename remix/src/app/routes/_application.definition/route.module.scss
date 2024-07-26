@@ -1,13 +1,15 @@
+@use "../search.module.scss" as *;
+
 .container {
-  composes: container from "../search.module.scss";
+  @extend .container;
 }
 
 .searchBar {
-  composes: searchBar from "../search.module.scss";
+  @extend .searchBar;
 }
 
 .content {
-  composes: content from "../search.module.scss";
+  @extend .content;
   gap: 2rem;
 }
 
