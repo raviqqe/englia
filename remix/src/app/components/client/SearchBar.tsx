@@ -9,15 +9,10 @@ import { WordSuggestionList } from "./WordSuggestionList.js";
 
 interface Props {
   className?: string;
-  onInput?: (word: string) => void;
   onSubmit: (word: string) => void;
 }
 
-export const SearchBar = ({
-  className,
-  onInput,
-  onSubmit,
-}: Props): JSX.Element => {
+export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   const listId = useId();
   const parameters = new URLSearchParams(useLocation().search);
   const [word, setWord] = useState(
@@ -28,7 +23,7 @@ export const SearchBar = ({
   useDebounce(
     () => {
       if (interacted) {
-        startTransition(() => onInput?.(word));
+        startTransition(() => onSubmit(word));
       }
     },
     configuration.inputPrefetchDelay,

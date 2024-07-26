@@ -1,7 +1,7 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import { type ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
@@ -53,11 +53,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
             <div className={styles.paper} key={index} />
           )),
         ]}
-        <SearchBar
-          className={styles.searchBar}
-          onSubmit={handleSubmit}
-          onInput={handleSubmit}
-        />
+        <SearchBar className={styles.searchBar} onSubmit={handleSubmit} />
         <div className={styles.wordDefinition}>{children}</div>
       </div>
     </section>
