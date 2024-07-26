@@ -1,6 +1,7 @@
 @use "../search.module.scss";
 
 .container {
+  // TODO Use `composes` and CSS modules when Vite is fixed.
   @extend .container;
 }
 
