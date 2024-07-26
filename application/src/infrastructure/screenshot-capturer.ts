@@ -36,7 +36,7 @@ export class ScreenshotCapturer {
       width,
     });
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call @typescript-eslint/no-unsafe-member-access
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     await captureWebsite.file(url.toString(), file, {
       delay: 4,
       height: Math.round(height / scale),
