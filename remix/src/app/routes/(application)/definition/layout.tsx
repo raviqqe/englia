@@ -8,7 +8,10 @@ interface Props {
 
 export default ({ children }: Props): JSX.Element => (
   <main className={styles.container}>
-    <SearchBar basePath="/definition" className={styles.searchBar} />
+    <SearchBar
+      className={styles.searchBar}
+      onSubmit={(word) => `/definition/${word}`}
+    />
     {children}
   </main>
 );
