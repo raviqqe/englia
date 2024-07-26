@@ -13,7 +13,7 @@ export default (): JSX.Element => {
       </Headline>
       <Screenshot
         path="/flashcard/list/-/word/astound?fake=true"
-        width={width ? Number(width) : undefined}
+        width={width}
       />
     </>
   );

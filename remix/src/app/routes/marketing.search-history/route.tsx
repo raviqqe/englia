@@ -1,11 +1,10 @@
-import { useSearchParams } from "@remix-run/react";
 import { Headline } from "../marketing/Headline.js";
 import { Highlight } from "../marketing/Highlight.js";
 import { Screenshot } from "../marketing/Screenshot.js";
+import { useScreenshotWidth } from "../marketing/hooks/screenshot.js";
 
 export default (): JSX.Element => {
-  const [parameters] = useSearchParams();
-  const width = parameters.get("width");
+  const width = useScreenshotWidth();
 
   return (
     <>
@@ -13,10 +12,7 @@ export default (): JSX.Element => {
         Never lose track of your learning with{" "}
         <Highlight>automatic search history</Highlight>.
       </Headline>
-      <Screenshot
-        path="/history?fake=true"
-        width={width ? Number(width) : undefined}
-      />
+      <Screenshot path="/history?fake=true" width={width} />
     </>
   );
 };
