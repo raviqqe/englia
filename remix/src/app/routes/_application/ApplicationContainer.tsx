@@ -1,5 +1,3 @@
-
-
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
