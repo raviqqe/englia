@@ -1,8 +1,6 @@
 import { execFile } from "node:child_process";
 import { basename, join } from "node:path";
 import { promisify } from "node:util";
-// @ts-expect-error slow capture-website install
-import captureWebsite from "capture-website"; // eslint-disable-line import-x/no-unresolved
 
 interface ScreenshotConfiguration {
   width: number;
@@ -36,8 +34,11 @@ export class ScreenshotCapturer {
       width,
     });
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-    await captureWebsite.file(url.toString(), file, {
+    await (
+      {} as {
+        file: (url: string, file: unknown, options: unknown) => Promise<void>;
+      }
+    ).file(url.toString(), file, {
       delay: 4,
       height: Math.round(height / scale),
       scaleFactor: scale,
