@@ -76,7 +76,7 @@
   "devDependencies": {
     "@axe-core/react": "^4.9.1",
     "@builder.io/partytown": "^0.10.2",
-    "@playwright/test": "^1.45.2",
+    "@playwright/test": "^1.45.3",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^3.0.4",
     "@raviqqe/react-tsconfig": "^1.1.0",
@@ -104,5 +104,8 @@
     "vite": "^5.3.4",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "^2.0.3"
+  },
+  "optionalDependencies": {
+    "@playwright/test": "^1.45.3"
   }
 }
