@@ -1,6 +1,5 @@
-import styles from "./route.module.css";
+import styles from "./route.module.scss";
 import { Link } from "~/app/components/Link.js";
-import styles from "./layout.module.scss";
 import { Outlet, useMatches } from "@remix-run/react";
 
 export default (): JSX.Element => {
@@ -9,7 +8,7 @@ export default (): JSX.Element => {
   return (
     <main className={styles.container}>
       {matches.length === 1 ? (
-        <main className={styles.container}>
+        <main className={styles.content}>
           <ul className={styles.list}>
             <li>
               <Link to="/marketing/word-search">Word search</Link>
