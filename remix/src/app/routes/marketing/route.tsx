@@ -1,6 +1,6 @@
+import { Outlet, useMatches } from "@remix-run/react";
 import styles from "./route.module.scss";
 import { Link } from "~/app/components/Link.js";
-import { Outlet, useMatches } from "@remix-run/react";
 
 export default (): JSX.Element => {
   const matches = useMatches();
