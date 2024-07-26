@@ -1,51 +1,38 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation } from "@remix-run/react";
 import classNames from "classnames";
-import { startTransition, useCallback, useId, useState } from "react";
+import { startTransition, useId, useState } from "react";
 import styles from "./SearchBar.module.scss";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 import { sanitizeInput } from "~/app/utility.js";
 
-// TODO Pass down `onSubmit`?
+const normalizeWord = (word: string): string =>
+  normalizeText(sanitizeInput(word)).toLocaleLowerCase();
+
 interface Props {
   className?: string;
-  basePath: string;
-  searchParameter?: boolean;
+  onSubmit: (word: string) => void;
 }
 
-export const SearchBar = ({
-  className,
-  basePath,
-  searchParameter,
-}: Props): JSX.Element => {
+export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   const listId = useId();
-  const navigate = useNavigate();
   const parameters = new URLSearchParams(useLocation().search);
   const [word, setWord] = useState(
     decodeURIComponent(parameters.get("word") ?? ""),
   );
   const [interacted, setInteracted] = useState(false);
-
-  const createLink = useCallback(
-    (word: string): string =>
-      basePath +
-      (searchParameter ? "?word=" : "/") +
-      normalizeText(sanitizeInput(word)).toLocaleLowerCase(),
-    [basePath, searchParameter],
-  );
+  const handleSubmit = (word: string): void => onSubmit(normalizeWord(word));
 
   useDebounce(
     () => {
       if (interacted) {
-        startTransition(() => {
-          navigate(word.trim() ? createLink(word) : basePath);
-        });
+        startTransition(() => handleSubmit(word));
       }
     },
     configuration.inputPrefetchDelay,
-    [basePath, word],
+    [word],
   );
 
   return (
@@ -55,7 +42,7 @@ export const SearchBar = ({
         event.preventDefault();
 
         if (normalizeText(word)) {
-          navigate(createLink(word));
+          handleSubmit(word);
         }
       }}
     >
