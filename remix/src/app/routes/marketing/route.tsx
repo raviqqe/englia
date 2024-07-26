@@ -1,4 +1,4 @@
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
 
 export default (): JSX.Element => (
