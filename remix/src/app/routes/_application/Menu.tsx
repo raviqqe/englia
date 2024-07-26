@@ -1,5 +1,6 @@
 import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
+import { Link } from "@remix-run/react";
 import {
   FaBoxes,
   FaHistory,
@@ -15,7 +16,6 @@ import { MenuItem } from "./MenuItem.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { HorizontalSeparator } from "~/app/components/HorizontalSeparator.js";
 import { Image } from "~/app/components/Image.js";
-import { Link } from "@remix-run/react";
 
 const iconHeight = 30;
 
@@ -35,39 +35,39 @@ export const Menu = (): JSX.Element => (
     </div>
     <div className={styles.items}>
       <MenuItem
-        to="/definition"
         icon={<FaSearch />}
         longName="Word Definitions"
         name="Definitions"
+        to="/definition"
       />
       <MenuItem
         className={styles.synonyms}
-        to="/synonym"
         icon={<FaProjectDiagram />}
         name="Synonyms"
+        to="/synonym"
       />
       <MenuItem
         className={styles.antonyms}
-        to="/antonym"
         icon={<FaArrowRightArrowLeft />}
         name="Antonyms"
+        to="/antonym"
       />
-      <MenuItem to="/example" icon={<FaBoxes />} name="Examples" />
+      <MenuItem icon={<FaBoxes />} name="Examples" to="/example" />
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
-        to="/history"
         icon={<FaHistory />}
         longName="Search History"
         name="History"
+        to="/history"
       />
       <MenuItem
-        to="/list"
         icon={<FaList />}
         longName="Word Lists"
         name="Lists"
+        to="/list"
       />
-      <MenuItem to="/flashcard" icon={<IoMdFlash />} name="Flashcards" />
-      <MenuItem to="/profile" icon={<FaUser />} name="Profile" />
+      <MenuItem icon={<IoMdFlash />} name="Flashcards" to="/flashcard" />
+      <MenuItem icon={<FaUser />} name="Profile" to="/profile" />
     </div>
   </nav>
 );

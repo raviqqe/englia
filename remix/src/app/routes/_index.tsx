@@ -1,3 +1,3 @@
-import { redirect } from "@remix-run/server-runtime";
+import { redirect, type TypedResponse } from "@remix-run/server-runtime";
 
-export const loader = () => redirect("/definition");
+export const loader = (): TypedResponse<never> => redirect("/definition");

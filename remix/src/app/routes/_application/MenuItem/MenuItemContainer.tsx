@@ -1,7 +1,7 @@
+import { Link, useLocation } from "@remix-run/react";
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
-import { Link, useLocation } from "@remix-run/react";
 
 const classes = classNames.bind(styles);
 
@@ -37,8 +37,8 @@ export const MenuItemContainer = ({
         className,
       )}
       data-tooltip="This feature will be available soon."
-      to={disabled ? pathname : to}
       title={longName ?? name}
+      to={disabled ? pathname : to}
     >
       {children}
     </Link>

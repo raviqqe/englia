@@ -1,4 +1,4 @@
-@use "../search.module.scss" as *;
+@use "../search.module.scss";
 
 .container {
   @extend .container;
@@ -10,6 +10,7 @@
 
 .content {
   @extend .content;
+
   gap: 2rem;
 }
 

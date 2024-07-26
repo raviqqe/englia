@@ -1,3 +1,4 @@
+import { Await } from "@remix-run/react";
 import { Suspense, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
@@ -7,7 +8,6 @@ import {
 } from "../WordDefinitionPreview.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
-import { Await } from "@remix-run/react";
 
 type Props = Pick<
   PreviewProps,

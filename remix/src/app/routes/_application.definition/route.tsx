@@ -1,22 +1,32 @@
 import {
-  MetaFunction,
+  type MetaFunction,
   Outlet,
   useLoaderData,
   useMatches,
   useNavigate,
 } from "@remix-run/react";
+import { json, type TypedResponse } from "@remix-run/server-runtime";
 import styles from "./route.module.scss";
-import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
-import { createTitle, mergeMeta } from "~/app/utility.js";
+import { SearchBar } from "~/app/components/client/SearchBar.js";
+import {
+  buildQueryRouteHeaders,
+  createTitle,
+  mergeMeta,
+} from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
+
+const day = 60 * 60 * 24;
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Definitions") }]);
 
-export const loader = () => wordsOfTheDayLister.list();
+export const loader = async (): Promise<TypedResponse<string[]>> =>
+  json(await wordsOfTheDayLister.list(), {
+    headers: buildQueryRouteHeaders(day, day),
+  });
 
 export default (): JSX.Element => {
   const matches = useMatches();
