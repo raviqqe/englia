@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
-import styles from "./layout.module.scss";
+import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
