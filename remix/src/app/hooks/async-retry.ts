@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useToggle } from "react-use";
 
 interface AsyncRetry<T> {
   error: unknown;
@@ -18,7 +19,7 @@ export const useAsyncRetry = <T>(
 ): AsyncRetry<T> => {
   const [value, setValue] = useState<T | undefined>(undefined);
   const [count, setCount] = useState(0);
-  const [on, setOn] = useState(false);
+  const [on, retry] = useToggle(false);
   const [error, setError] = useState<unknown>(undefined);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export const useAsyncRetry = <T>(
   return {
     error,
     loading: !!count,
-    retry: () => setOn((on) => !on),
+    retry,
     value,
   };
 };
