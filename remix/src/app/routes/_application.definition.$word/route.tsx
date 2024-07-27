@@ -39,11 +39,7 @@ export const meta: MetaFunction<typeof loader> = ({
   matches,
   params: { word = "" },
 }) => {
-  if (!data) {
-    throw new Error("Empty loader data");
-  }
-
-  const { definition } = data;
+  const { definition = null } = data ?? {};
   const canonicalUrl = buildCanonicalWordUrl(definition);
   const title = createTitle(word + " - Definition & Meaning");
   const description = generateWordDefinitionDescription(word, definition);
