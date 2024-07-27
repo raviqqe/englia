@@ -20,7 +20,7 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { Outlet, useLoaderData, useParams } from "@remix-run/react";
+import { Await, Outlet, useLoaderData, useParams } from "@remix-run/react";
 import { LoaderFunctionArgs } from "react-router";
 import { TypedDeferredData } from "@remix-run/server-runtime";
 import * as domain from "@dictionary/domain";
@@ -72,11 +72,17 @@ export default (): JSX.Element => {
   return (
     <>
       <WordDefinitionContainer word={word}>
-        {definition ? (
-          <WordDefinition actionable definition={definition} />
-        ) : (
-          <WordNotFoundMessage word={word} />
-        )}
+        <Suspense fallback={null}>
+          <Await resolve={definition}>
+            {(definition) =>
+              definition ? (
+                <WordDefinition actionable definition={definition} />
+              ) : (
+                <WordNotFoundMessage word={word} />
+              )
+            }
+          </Await>
+        </Suspense>
       </WordDefinitionContainer>
       <aside className={styles.sideBar}>
         <Suspense
@@ -96,7 +102,9 @@ export default (): JSX.Element => {
               />
             }
           >
-            {definition && <ReferenceList word={word} />}
+            <Await resolve={definition}>
+              {(definition) => definition && <ReferenceList word={word} />}
+            </Await>
             <Footer className={styles.footer}>
               <WiktionaryNotice />
             </Footer>
