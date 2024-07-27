@@ -21,6 +21,7 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { Outlet, useParams } from "@remix-run/react";
 
 export const generateMetadata = async ({
   params,
@@ -50,8 +51,8 @@ export interface Props {
   };
 }
 
-export default async ({ params }: Props): Promise<JSX.Element> => {
-  const word = decodeParameters(params).word ?? "";
+export default (): JSX.Element => {
+  const { word } = useParams();
   const promise = wordDefinitionFinder.find(word);
 
   await redirectToCanonicalForm("/definition", word);
@@ -93,6 +94,7 @@ export default async ({ params }: Props): Promise<JSX.Element> => {
           </Suspense>
         </Suspense>
       </aside>
+      <Outlet />
     </>
   );
 };
