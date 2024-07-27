@@ -35,11 +35,10 @@ import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const meta: MetaFunction<typeof loader> = ({
-  data = {},
+  data: { definition = null } = {},
   matches,
   params: { word = "" },
 }) => {
-  const { definition = null } = data;
   const canonicalUrl = buildCanonicalWordUrl(definition);
   const title = createTitle(word + " - Definition & Meaning");
   const description = generateWordDefinitionDescription(word, definition);
