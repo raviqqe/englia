@@ -15,6 +15,7 @@ import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
+  cachedDefer,
   createTitle,
   decodeParameters,
   generateOpenGraph,
@@ -22,6 +23,9 @@ import {
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import { Outlet, useParams } from "@remix-run/react";
+import { LoaderFunctionArgs } from "react-router";
+import { TypedDeferredData } from "@remix-run/server-runtime";
+import { WordDefinition } from "@dictionary/domain";
 
 export const generateMetadata = async ({
   params,
@@ -51,9 +55,16 @@ export interface Props {
   };
 }
 
+export const loader = async ({
+  params: { word = "" },
+}: LoaderFunctionArgs): Promise<
+  TypedDeferredData<{ definition: Promise<WordDefinition> }>
+> => {
+  return cachedDefer({ definition: wordDefinitionFinder.find(word) });
+};
+
 export default (): JSX.Element => {
   const { word } = useParams();
-  const promise = wordDefinitionFinder.find(word);
 
   await redirectToCanonicalForm("/definition", word);
 
