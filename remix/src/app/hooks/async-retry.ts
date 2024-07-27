@@ -1,4 +1,3 @@
-import { sleep } from "@raviqqe/loscore/async";
 import { DependencyList, startTransition, useEffect, useState } from "react";
 
 export const useAsyncRetry = <T>(
@@ -11,7 +10,6 @@ export const useAsyncRetry = <T>(
 
   useEffect(() => {
     startTransition(async () => {
-      await sleep(100);
       setCount((count) => count + 1);
 
       const value = await callback();
