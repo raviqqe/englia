@@ -93,17 +93,11 @@ export default (): JSX.Element => {
   return (
     <>
       <WordDefinitionContainer word={word}>
-        <Suspense fallback={null}>
-          <Await resolve={definition}>
-            {(definition) =>
-              definition ? (
-                <WordDefinition actionable definition={definition} />
-              ) : (
-                <WordNotFoundMessage word={word} />
-              )
-            }
-          </Await>
-        </Suspense>
+        {definition ? (
+          <WordDefinition actionable definition={definition} />
+        ) : (
+          <WordNotFoundMessage word={word} />
+        )}
       </WordDefinitionContainer>
       <aside className={styles.sideBar}>
         <Suspense
