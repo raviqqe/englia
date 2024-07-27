@@ -1,7 +1,7 @@
 import { json, useLoaderData } from "@remix-run/react";
-import { TypedResponse } from "@remix-run/server-runtime";
-import { Title } from "~/app/components/Title.js";
+import { type TypedResponse } from "@remix-run/server-runtime";
 import styles from "./route.module.scss";
+import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
@@ -14,7 +14,7 @@ export const loader = async (): Promise<TypedResponse<string[]>> =>
     headers: buildQueryRouteHeaders(day, day),
   });
 
-export default () => {
+export default (): JSX.Element => {
   const words = useLoaderData<typeof loader>();
 
   return (
