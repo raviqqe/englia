@@ -1,17 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import type * as domain from "@dictionary/domain";
-import {
-  Await,
-  type MetaFunction,
-  Outlet,
-  useLoaderData,
-  useParams,
-} from "@remix-run/react";
-import {
-  type TypedDeferredData,
-  type LinksFunction,
-} from "@remix-run/server-runtime";
-import { Suspense } from "react";
+import { type MetaFunction, Outlet, useParams } from "@remix-run/react";
+import { type LinksFunction } from "@remix-run/server-runtime";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -26,23 +15,13 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
-import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
-  cachedDefer,
   mergeMeta,
 } from "~/app/utility.js";
-import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 const imageHeight = 250;
-const defaultWord = "infinity";
-
-export const loader = (): TypedDeferredData<{
-  definition: Promise<domain.WordDefinition | null>;
-}> => cachedDefer({ definition: wordDefinitionFinder.find(defaultWord) });
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
@@ -62,7 +41,6 @@ export const links: LinksFunction = () => [
 
 export default (): JSX.Element => {
   const { word } = useParams();
-  const { definition } = useLoaderData<typeof loader>();
 
   return (
     <main className={styles.container}>
@@ -70,22 +48,10 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            <Suspense fallback={<Loading />}>
-              <Await resolve={definition}>
-                {(definition) =>
-                  word ? (
-                    <Outlet />
-                  ) : definition ? (
-                    <WordDefinition definition={definition} />
-                  ) : (
-                    <WordNotFoundMessage word={word} />
-                  )
-                }
-              </Await>
-            </Suspense>
+            <Outlet />
           </div>
           <div className={definitionStyles.linkContainer}>
-            <Link to={buildDefinitionUrl(word ?? defaultWord)}>
+            <Link to={buildDefinitionUrl(word ?? configuration.defaultWord)}>
               View in Web App
             </Link>
           </div>
