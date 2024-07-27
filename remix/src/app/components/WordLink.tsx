@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { Link } from "@remix-run/react";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
-import styles from "./WordLink.module.scss";
+import styles from "./WordLink.module.css";
 
 const ignoredWords = new Set(configuration.seo.ignoredLinkWords);
 
@@ -23,6 +23,7 @@ export const WordLink = memo(
     ) : (
       <Link
         className={styles.link}
+        prefetch="viewport"
         title={buildDefinitionLinkTitle(children)}
         to={buildDefinitionUrl(children)}
       >

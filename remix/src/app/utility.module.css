@@ -88,14 +88,14 @@
   }
 }
 
+@keyframes loading {
+  to {
+    filter: blur(0.8rem);
+  }
+}
+
 .loading {
   pointer-events: none;
   filter: blur(0.6rem);
   animation: loading 4s ease-in-out infinite alternate;
-
-  @keyframes loading {
-    to {
-      filter: blur(0.8rem);
-    }
-  }
 }

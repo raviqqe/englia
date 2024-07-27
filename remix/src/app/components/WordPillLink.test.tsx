@@ -1,15 +1,15 @@
-import { render } from "@testing-library/react";
 import { it, expect } from "vitest";
+import { renderRemix } from "../utility/test.js";
 import { WordPillLink } from "./WordPillLink.js";
 
 it("renders", () => {
   expect(
-    render(<WordPillLink word="foo" />).container.firstChild,
+    renderRemix(<WordPillLink word="foo" />).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders with a word containing a space", () => {
   expect(
-    render(<WordPillLink word="foo bar" />).container.firstChild,
+    renderRemix(<WordPillLink word="foo bar" />).container.firstChild,
   ).toMatchSnapshot();
 });

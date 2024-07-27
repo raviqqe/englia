@@ -1,3 +1,4 @@
+import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import classNames from "classnames";
 import { Card } from "../Card.js";
 import { ExternalLink } from "../ExternalLink.js";
@@ -9,19 +10,19 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "~/app/utility.js";
-import { serverApiClient } from "~/main/edge/server-api-client.js";
 
 interface Props {
   className?: string;
+  page: WikipediaPage | null;
   word: string;
 }
 
-export const ReferenceList = async ({
+export const ReferenceList = ({
   className,
+  page,
   word,
-}: Props): Promise<JSX.Element> => {
+}: Props): JSX.Element => {
   const encodedWord = encodeURIComponent(word);
-  const page = await serverApiClient.findWikipediaPage(word);
 
   return (
     <Card className={className} title="Learn more...">
