@@ -15,7 +15,6 @@ export default (): JSX.Element => (
     <NetworkStatus />
     <CookieConsent />
     <script
-      async
       crossOrigin="anonymous"
       defer
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
