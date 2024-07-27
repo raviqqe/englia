@@ -4,8 +4,8 @@ import { AppBadge } from "./AppBadge.js";
 
 export const AndroidAppBadge = (): JSX.Element => (
   <AppBadge
-    to={configuration.applicationLinks.android}
     icons={<FaAndroid color="#3DDC84" />}
+    to={configuration.applicationLinks.android}
   >
     Android
   </AppBadge>

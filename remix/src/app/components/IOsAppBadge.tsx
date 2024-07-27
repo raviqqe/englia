@@ -4,8 +4,8 @@ import { AppBadge } from "./AppBadge.js";
 
 export const IOsAppBadge = (): JSX.Element => (
   <AppBadge
-    to={configuration.applicationLinks.ios}
     icons={<FaApple color="black" />}
+    to={configuration.applicationLinks.ios}
   >
     iOS
   </AppBadge>

@@ -4,8 +4,8 @@ import { AppBadge } from "./AppBadge.js";
 
 export const WindowsAppBadge = (): JSX.Element => (
   <AppBadge
-    to={configuration.applicationLinks.windows}
     icons={<FaWindows color="#00A4EF" />}
+    to={configuration.applicationLinks.windows}
   >
     Windows
   </AppBadge>
