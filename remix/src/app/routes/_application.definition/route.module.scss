@@ -8,20 +8,3 @@
 .searchBar {
   @extend .searchBar;
 }
-
-.content {
-  @extend .content;
-
-  gap: 2rem;
-}
-
-.wordsOfTheDay {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 2rem;
-
-  > * {
-    max-width: 100%;
-  }
-}
