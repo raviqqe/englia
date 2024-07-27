@@ -11,8 +11,10 @@ const validateVariable = (value: unknown): string => {
 export const production: boolean = import.meta.env.PROD;
 
 export const baseUrl: string | undefined =
-  parse(optional(string()), import.meta.env.VITE_CF_PAGES_URL) ??
-  import.meta.env.BASE_URL;
+  typeof window === "object"
+    ? undefined
+    : (parse(optional(string()), import.meta.env.VITE_CF_PAGES_URL) ??
+      import.meta.env.BASE_URL);
 
 const cloudflareAccountId = validateVariable(
   import.meta.env.VITE_CLOUDFLARE_ACCOUNT_ID,
