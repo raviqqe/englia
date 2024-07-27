@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import styles from "./SideBar.module.scss";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { FoldableWordDefinitionPreview } from "~/app/components/server/FoldableWordDefinitionPreview.js";
-import systemStyles from "~/app/system.module.scss";
+import utilityStyles from "~/app/utility.module.css";
 
 interface Props {
   word: string;
@@ -13,7 +13,7 @@ interface Props {
 export const SideBar = ({ word }: Props): JSX.Element => (
   <Suspense
     fallback={
-      <aside className={classNames(styles.container, systemStyles.loading)}>
+      <aside className={classNames(styles.container, utilityStyles.loading)}>
         <FoldableWordDefinitionPreview word={configuration.loaderWord} />
       </aside>
     }

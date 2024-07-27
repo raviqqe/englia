@@ -7,6 +7,7 @@ import {
   Outlet,
   useLoaderData,
   useParams,
+  useNavigation,
 } from "@remix-run/react";
 import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
@@ -20,7 +21,7 @@ import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
-import systemStyles from "~/app/system.module.scss";
+import utilityStyles from "~/app/utility.module.css";
 import { generateOpenGraph } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
@@ -72,18 +73,25 @@ export const loader = async ({
 }: LoaderFunctionArgs): Promise<
   TypedDeferredData<{
     definition: domain.WordDefinition | null;
+    loaderDefinition: domain.WordDefinition;
     loaderSimilarWords: string[];
     similarWords: Promise<string[]>;
     wikipediaPage: Promise<WikipediaPage | null>;
   }>
 > => {
-  const [definition, loaderSimilarWords] = await Promise.all([
+  const [definition, loaderDefinition, loaderSimilarWords] = await Promise.all([
     wordDefinitionFinder.find(word),
+    wordDefinitionFinder.find(configuration.loaderWord),
     similarWordLister.list(configuration.loaderWord),
   ]);
 
+  if (!loaderDefinition) {
+    throw new Error("Empty loader word definition");
+  }
+
   return cachedDefer({
     definition,
+    loaderDefinition,
     loaderSimilarWords,
     similarWords: similarWordLister.list(word),
     wikipediaPage: serverApiClient.findWikipediaPage(word),
@@ -92,10 +100,23 @@ export const loader = async ({
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
-  const { definition, loaderSimilarWords, similarWords, wikipediaPage } =
-    useLoaderData<typeof loader>();
+  const {
+    definition,
+    loaderDefinition,
+    loaderSimilarWords,
+    similarWords,
+    wikipediaPage,
+  } = useLoaderData<typeof loader>();
+  const { state } = useNavigation();
 
-  return (
+  return state === "loading" ? (
+    <WordDefinitionContainer
+      className={utilityStyles.loading}
+      word={configuration.loaderWord}
+    >
+      <WordDefinition actionable definition={loaderDefinition} />
+    </WordDefinitionContainer>
+  ) : (
     <>
       <WordDefinitionContainer word={word}>
         {definition ? (
@@ -108,7 +129,7 @@ export default (): JSX.Element => {
         <Suspense
           fallback={
             <SimilarWordList
-              className={systemStyles.loading}
+              className={utilityStyles.loading}
               words={loaderSimilarWords}
             />
           }
@@ -119,7 +140,7 @@ export default (): JSX.Element => {
           <Suspense
             fallback={
               <ReferenceList
-                className={systemStyles.loading}
+                className={utilityStyles.loading}
                 page={null}
                 word={configuration.loaderWord}
               />
