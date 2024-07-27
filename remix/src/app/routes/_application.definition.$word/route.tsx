@@ -9,7 +9,6 @@ import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import systemStyles from "~/app/system.module.scss";
 import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {
@@ -22,10 +21,10 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { Outlet, useParams } from "@remix-run/react";
+import { Outlet, useLoaderData, useParams } from "@remix-run/react";
 import { LoaderFunctionArgs } from "react-router";
 import { TypedDeferredData } from "@remix-run/server-runtime";
-import { WordDefinition } from "@dictionary/domain";
+import * as domain from "@dictionary/domain";
 
 export const generateMetadata = async ({
   params,
@@ -58,17 +57,17 @@ export interface Props {
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{ definition: Promise<WordDefinition> }>
+  TypedDeferredData<{ definition: Promise<domain.WordDefinition | null> }>
 > => {
   return cachedDefer({ definition: wordDefinitionFinder.find(word) });
 };
 
 export default (): JSX.Element => {
   const { word } = useParams();
+  const { definition } = useLoaderData<typeof loader>();
 
-  await redirectToCanonicalForm("/definition", word);
-
-  const definition = await promise;
+  // TODO
+  //await redirectToCanonicalForm("/definition", word);
 
   return (
     <>
