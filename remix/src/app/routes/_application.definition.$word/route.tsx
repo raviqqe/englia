@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import {
-  Await,
   type MetaFunction,
   Outlet,
   useLoaderData,
@@ -117,9 +116,7 @@ export default (): JSX.Element => {
               />
             }
           >
-            <Await resolve={definition}>
-              {(definition) => definition && <ReferenceList word={word} />}
-            </Await>
+            {definition && <ReferenceList word={word} />}
             <Footer className={styles.footer}>
               <WiktionaryNotice />
             </Footer>
