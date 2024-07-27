@@ -10,7 +10,6 @@ import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
 import systemStyles from "~/app/system.module.scss";
-import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
@@ -25,6 +24,7 @@ import { Outlet, useLoaderData, useParams } from "@remix-run/react";
 import { LoaderFunctionArgs } from "react-router";
 import { TypedDeferredData } from "@remix-run/server-runtime";
 import * as domain from "@dictionary/domain";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 
 export const generateMetadata = async ({
   params,
@@ -63,7 +63,7 @@ export const loader = async ({
 };
 
 export default (): JSX.Element => {
-  const { word } = useParams();
+  const { word = "" } = useParams();
   const { definition } = useLoaderData<typeof loader>();
 
   // TODO
