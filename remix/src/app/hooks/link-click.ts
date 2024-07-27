@@ -1,12 +1,10 @@
-import { useRouter } from "next/navigation.js";
-import { useCallback, useEffect } from "react";
+import { useNavigate } from "@remix-run/react";
+import { useCallback } from "react";
 
 export const useLinkClick = (href: string): (() => void) => {
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    router.prefetch(href);
-  }, [href, router]);
+  // TODO Trigger a prefetch.
 
-  return useCallback(() => router.push(href), [href, router]);
+  return useCallback(() => navigate(href), [href, navigate]);
 };
