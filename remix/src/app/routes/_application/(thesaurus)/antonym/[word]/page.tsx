@@ -1,3 +1,4 @@
+import { type MetaFunction } from "@remix-run/react";
 import { WordPage } from "../../WordPage.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import {
@@ -9,7 +10,6 @@ import {
   createTitle,
   decodeParameters,
 } from "~/app/utility.js";
-import { MetaFunction } from "@remix-run/react";
 
 interface Props {
   params: {
