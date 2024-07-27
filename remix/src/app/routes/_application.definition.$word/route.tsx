@@ -25,10 +25,10 @@ import {
   buildDefinitionUrl,
   cachedDefer,
   createTitle,
-  generateOpenGraph,
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { generateOpenGraph } from "~/app/utility/server.js";
 
 export const meta: MetaFunction = async ({ params: { word = "" } }) => {
   const definition = await wordDefinitionFinder.find(word);
@@ -37,6 +37,7 @@ export const meta: MetaFunction = async ({ params: { word = "" } }) => {
   const description = generateWordDefinitionDescription(word, definition);
 
   return [
+    ...generateOpenGraph({ url: canonicalUrl, title, description }),
     {
       alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
     },

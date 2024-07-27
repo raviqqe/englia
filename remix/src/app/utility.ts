@@ -9,7 +9,6 @@ import {
   defer,
   type TypedDeferredData,
 } from "@remix-run/server-runtime";
-import { type Metadata } from "next";
 import {
   isAndroid,
   isChrome,
@@ -146,26 +145,6 @@ export const decodeParameters = (
 
 const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
-
-export const generateOpenGraph = ({
-  word,
-  ...rest
-}: {
-  word: string;
-  title: string;
-  description?: string;
-  url: string;
-}): Metadata["openGraph"] => ({
-  ...rest,
-  images: [
-    new URL(
-      `/api/og/${encodeURIComponent(word)}`,
-      // TODO use `baseUrl` from `environment.ts`.
-      `https://${configuration.domain.main}`,
-    ),
-  ],
-  siteName: configuration.title,
-});
 
 export const mergeMeta = (
   matches: { meta: ServerRuntimeMetaDescriptor[] }[],
