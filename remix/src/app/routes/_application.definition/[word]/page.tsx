@@ -14,10 +14,8 @@ import systemStyles from "~/app/system.module.scss";
 import { redirectToCanonicalForm } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
-  buildDefinitionUrl,
   createTitle,
   decodeParameters,
-  generateOpenGraph,
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
@@ -36,11 +34,6 @@ export const generateMetadata = async ({
   return {
     ...content,
     alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
-    openGraph: generateOpenGraph({
-      url: buildDefinitionUrl(word),
-      word,
-      ...content,
-    }),
   };
 };
 
