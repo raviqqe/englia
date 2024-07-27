@@ -37,7 +37,14 @@ export const meta: MetaFunction = async ({ params: { word = "" } }) => {
   const description = generateWordDefinitionDescription(word, definition);
 
   return [
-    ...generateOpenGraph({ url: canonicalUrl, title, description }),
+    ...(canonicalUrl
+      ? generateOpenGraph({
+          description,
+          title,
+          url: canonicalUrl,
+          word,
+        })
+      : []),
     {
       alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
     },
