@@ -19,5 +19,5 @@ export const useAsyncRetry = <T>(
     });
   }, [...(dependencies ?? []), on]);
 
-  return { loading: count !== 0, retry: () => setOn((on) => !on), value };
+  return { loading: !!count, retry: () => setOn((on) => !on), value };
 };
