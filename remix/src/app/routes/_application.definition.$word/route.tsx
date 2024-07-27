@@ -70,12 +70,6 @@ export const meta: MetaFunction<typeof loader> = ({
   ];
 };
 
-export interface Props {
-  params: {
-    word: string;
-  };
-}
-
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
@@ -85,9 +79,6 @@ export const loader = async ({
 export default (): JSX.Element => {
   const { word = "" } = useParams();
   const { definition } = useLoaderData<typeof loader>();
-
-  // TODO
-  //await redirectToCanonicalForm("/definition", word);
 
   return (
     <>
