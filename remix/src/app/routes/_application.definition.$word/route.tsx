@@ -30,9 +30,16 @@ import {
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import { generateOpenGraph } from "~/app/utility/server.js";
 
-export const meta: MetaFunction = async ({ params: { word = "" } }) => {
-  const definition = await wordDefinitionFinder.find(word);
-  const canonicalUrl = buildCanonicalWordUrl(definition);
+export const meta: MetaFunction<typeof loader> = ({
+  params: { word = "" },
+  data,
+}) => {
+  if (!data) {
+    throw new Error("Empty loader data");
+  }
+
+  const { definition } = data;
+  const canonicalUrl = definition ? buildCanonicalWordUrl(definition) : null;
   const title = createTitle(word + " - Definition & Meaning");
   const description = generateWordDefinitionDescription(word, definition);
 
@@ -73,8 +80,8 @@ export interface Props {
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{ definition: Promise<domain.WordDefinition | null> }>
-> => cachedDefer({ definition: wordDefinitionFinder.find(word) });
+  TypedDeferredData<{ definition: domain.WordDefinition | null }>
+> => cachedDefer({ definition: await wordDefinitionFinder.find(word) });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
