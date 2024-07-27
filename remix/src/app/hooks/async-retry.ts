@@ -1,4 +1,4 @@
-import { DependencyList, startTransition, useEffect, useState } from "react";
+import { type DependencyList, startTransition, useEffect, useState } from "react";
 
 export const useAsyncRetry = <T>(
   callback: () => Promise<T>,
