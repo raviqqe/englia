@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import {
+  Await,
   type MetaFunction,
   Outlet,
   useLoaderData,
@@ -28,6 +29,8 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { serverApiClient } from "~/main/edge/server-api-client.js";
+import { WikipediaPage } from "@dictionary/application/infrastructure";
 
 export const meta: MetaFunction<typeof loader> = ({
   params: { word = "" },
@@ -69,12 +72,19 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{ definition: domain.WordDefinition | null }>
-> => cachedDefer({ definition: await wordDefinitionFinder.find(word) });
+  TypedDeferredData<{
+    definition: domain.WordDefinition | null;
+    wikipediaPage: Promise<WikipediaPage | null>;
+  }>
+> =>
+  cachedDefer({
+    definition: await wordDefinitionFinder.find(word),
+    wikipediaPage: serverApiClient.findWikipediaPage(word),
+  });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
-  const { definition } = useLoaderData<typeof loader>();
+  const { definition, wikipediaPage } = useLoaderData<typeof loader>();
 
   return (
     <>
@@ -100,10 +110,15 @@ export default (): JSX.Element => {
               <ReferenceList
                 className={systemStyles.loading}
                 word={configuration.loaderWord}
+                page={null}
               />
             }
           >
-            {definition && <ReferenceList word={word} />}
+            {definition && (
+              <Await resolve={wikipediaPage}>
+                {(page) => <ReferenceList page={page} word={word} />}
+              </Await>
+            )}
             <Footer className={styles.footer}>
               <WiktionaryNotice />
             </Footer>

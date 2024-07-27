@@ -9,19 +9,20 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "~/app/utility.js";
-import { serverApiClient } from "~/main/edge/server-api-client.js";
+import { WikipediaPage } from "@dictionary/application/infrastructure";
 
 interface Props {
   className?: string;
+  page: WikipediaPage | null;
   word: string;
 }
 
-export const ReferenceList = async ({
+export const ReferenceList = ({
   className,
+  page,
   word,
-}: Props): Promise<JSX.Element> => {
+}: Props): JSX.Element => {
   const encodedWord = encodeURIComponent(word);
-  const page = await serverApiClient.findWikipediaPage(word);
 
   return (
     <Card className={className} title="Learn more...">
