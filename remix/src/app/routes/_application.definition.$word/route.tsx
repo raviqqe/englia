@@ -1,5 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import { type Metadata } from "next";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
@@ -15,37 +14,46 @@ import {
   buildDefinitionUrl,
   cachedDefer,
   createTitle,
-  decodeParameters,
   generateOpenGraph,
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { Await, Outlet, useLoaderData, useParams } from "@remix-run/react";
+import {
+  Await,
+  MetaFunction,
+  Outlet,
+  useLoaderData,
+  useParams,
+} from "@remix-run/react";
 import { LoaderFunctionArgs } from "react-router";
 import { TypedDeferredData } from "@remix-run/server-runtime";
 import * as domain from "@dictionary/domain";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 
-export const generateMetadata = async ({
-  params,
-}: Props): Promise<Metadata> => {
-  const word = decodeParameters(params).word ?? "";
+export const meta: MetaFunction = async ({ params: { word = "" } }) => {
   const definition = await wordDefinitionFinder.find(word);
   const canonicalUrl = buildCanonicalWordUrl(definition);
-  const content = {
-    description: generateWordDefinitionDescription(word, definition),
-    title: createTitle(word + " - Definition & Meaning"),
-  };
+  const title = createTitle(word + " - Definition & Meaning");
+  const description = generateWordDefinitionDescription(word, definition);
 
-  return {
-    ...content,
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
-    openGraph: generateOpenGraph({
-      url: buildDefinitionUrl(word),
-      word,
-      ...content,
-    }),
-  };
+  return [
+    {
+      alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
+    },
+    { title },
+    {
+      name: "description",
+      content: description,
+    },
+    {
+      openGraph: generateOpenGraph({
+        description,
+        title,
+        url: buildDefinitionUrl(word),
+        word,
+      }),
+    },
+  ];
 };
 
 export interface Props {
