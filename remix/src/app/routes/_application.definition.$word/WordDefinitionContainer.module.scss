@@ -1,9 +1,9 @@
 @use "../search.module.scss" as *;
 
 // TODO Rename this `container`.
-//
 // Currently, it references the one in `search.module.scss` too when it is named so.
 .content {
   @extend .content;
+
   gap: 1.8rem;
 }
