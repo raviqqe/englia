@@ -3,7 +3,7 @@ import { AppBadge } from "./AppBadge.js";
 
 export const WebAppBadge = (): JSX.Element => (
   <AppBadge
-    href="/"
+    to="/"
     icons={
       <>
         <FaChrome />
