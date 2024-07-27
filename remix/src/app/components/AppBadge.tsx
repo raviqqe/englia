@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./AppBadge.module.scss";
+import styles from "./AppBadge.module.css";
 import { Link } from "@remix-run/react";
 
 interface Props {
