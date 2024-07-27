@@ -51,7 +51,10 @@ export default (): JSX.Element => {
             <Outlet />
           </div>
           <div className={definitionStyles.linkContainer}>
-            <Link to={buildDefinitionUrl(word ?? configuration.defaultWord)}>
+            <Link
+              prefetch="viewport"
+              to={buildDefinitionUrl(word ?? configuration.defaultWord)}
+            >
               View in Web App
             </Link>
           </div>

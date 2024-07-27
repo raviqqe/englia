@@ -3,7 +3,12 @@ import { Link } from "@remix-run/react";
 import styles from "./AppLink.module.css";
 
 export const AppLink = (): JSX.Element => (
-  <Link className={styles.link} title={`${configuration.name} web app`} to="/">
+  <Link
+    className={styles.link}
+    prefetch="viewport"
+    title={`${configuration.name} web app`}
+    to="/"
+  >
     Get Started
   </Link>
 );
