@@ -27,6 +27,7 @@ import {
   cachedDefer,
   createTitle,
   generateWordDefinitionDescription,
+  mergeMeta,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
@@ -34,8 +35,9 @@ import { WikipediaPage } from "@dictionary/application/infrastructure";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 
 export const meta: MetaFunction<typeof loader> = ({
-  params: { word = "" },
   data,
+  matches,
+  params: { word = "" },
 }) => {
   if (!data) {
     throw new Error("Empty loader data");
@@ -46,7 +48,7 @@ export const meta: MetaFunction<typeof loader> = ({
   const title = createTitle(word + " - Definition & Meaning");
   const description = generateWordDefinitionDescription(word, definition);
 
-  return [
+  return mergeMeta(matches, [
     ...generateOpenGraph({
       description,
       title,
@@ -67,7 +69,7 @@ export const meta: MetaFunction<typeof loader> = ({
           },
         ]
       : []),
-  ];
+  ]);
 };
 
 export const loader = async ({
