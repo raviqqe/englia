@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { useLocalStorage } from "react-use";
 
 export type Theme = "light" | "dark";
@@ -10,7 +10,7 @@ export const useTheme = (): [Theme | null, (theme: Theme | null) => void] => {
 
   // Delay setting a theme for SSR.
   useEffect(() => {
-    setTheme(persistedTheme);
+    startTransition(() => setTheme(persistedTheme));
   }, [persistedTheme]);
 
   return [theme, setPersistedTheme];
