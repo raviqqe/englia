@@ -7,6 +7,9 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import mdx from "@mdx-js/rollup";
 
 export default defineConfig({
+  esbuild: {
+    legalComments: "none",
+  },
   optimizeDeps: {
     include: ["react-use"],
   },
