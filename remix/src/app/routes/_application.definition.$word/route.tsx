@@ -19,6 +19,7 @@ import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import systemStyles from "~/app/system.module.scss";
+import { generateOpenGraph } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
@@ -27,7 +28,6 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { generateOpenGraph } from "~/app/utility/server.js";
 
 export const meta: MetaFunction<typeof loader> = ({
   params: { word = "" },
