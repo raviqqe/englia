@@ -43,30 +43,26 @@ export const meta: MetaFunction<typeof loader> = ({
   const description = generateWordDefinitionDescription(word, definition);
 
   return [
-    ...(canonicalUrl
-      ? generateOpenGraph({
-          description,
-          title,
-          url: canonicalUrl,
-          word,
-        })
-      : []),
-    {
-      alternates: canonicalUrl ? { canonical: canonicalUrl } : {},
-    },
+    ...generateOpenGraph({
+      description,
+      title,
+      url: buildDefinitionUrl(word),
+      word,
+    }),
     { title },
     {
-      name: "description",
       content: description,
+      name: "description",
     },
-    {
-      openGraph: generateOpenGraph({
-        description,
-        title,
-        url: buildDefinitionUrl(word),
-        word,
-      }),
-    },
+    ...(canonicalUrl
+      ? [
+          {
+            href: canonicalUrl,
+            rel: "canonical",
+            tagName: "link",
+          },
+        ]
+      : []),
   ];
 };
 
