@@ -1,13 +1,15 @@
-import { type Metadata } from "next";
 import { WordPage } from "../../WordPage.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
-import { redirectToCanonicalForm } from "~/app/utility/server.js";
+import {
+  generateOpenGraph,
+  redirectToCanonicalForm,
+} from "~/app/utility/server.js";
 import {
   buildSynonymUrl,
   createTitle,
   decodeParameters,
-  generateOpenGraph,
 } from "~/app/utility.js";
+import { MetaFunction } from "@remix-run/react";
 
 interface Props {
   params: {
@@ -15,18 +17,17 @@ interface Props {
   };
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  const word = decodeParameters(params).word ?? "";
-  const title = createTitle(`Synonyms of "${word}"`);
+export const meta: MetaFunction = ({ params: { word = "" } }) => {
+  const title = createTitle(`Antonyms of "${word}"`);
 
-  return {
-    openGraph: generateOpenGraph({
+  return [
+    ...generateOpenGraph({
       title,
       url: buildSynonymUrl(word),
       word,
     }),
-    title,
-  };
+    { title },
+  ];
 };
 
 export default async ({ params }: Props): Promise<JSX.Element> => {
