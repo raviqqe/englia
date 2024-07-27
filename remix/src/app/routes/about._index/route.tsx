@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData } from "@remix-run/react";
-import { TypedDeferredData } from "@remix-run/server-runtime";
+import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
