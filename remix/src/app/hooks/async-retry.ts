@@ -29,7 +29,7 @@ export const useAsyncRetry = <T>(
       .catch((error) => startTransition(() => setError(error)))
       .finally(() => startTransition(() => setCount((count) => count - 1)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [callback, on, ...(dependencies ?? [])]);
+  }, [on, ...(dependencies ?? [])]);
 
   return {
     error,
