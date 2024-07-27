@@ -39,7 +39,7 @@ export const meta: MetaFunction<typeof loader> = ({
   }
 
   const { definition } = data;
-  const canonicalUrl = definition ? buildCanonicalWordUrl(definition) : null;
+  const canonicalUrl = buildCanonicalWordUrl(definition);
   const title = createTitle(word + " - Definition & Meaning");
   const description = generateWordDefinitionDescription(word, definition);
 
