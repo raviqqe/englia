@@ -1,6 +1,6 @@
 import { defaultImport } from "default-import";
 import { createContext, type ReactNode, useContext, useEffect } from "react";
-import { useAsyncRetry } from "react-use";
+import { useAsyncRetry } from "./async-retry.js";
 import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
