@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
 import {
   Await,
@@ -29,10 +30,9 @@ import {
   generateWordDefinitionDescription,
   mergeMeta,
 } from "~/app/utility.js";
-import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
-import { WikipediaPage } from "@dictionary/application/infrastructure";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
+import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const meta: MetaFunction<typeof loader> = ({
   data,
@@ -125,8 +125,8 @@ export default (): JSX.Element => {
             fallback={
               <ReferenceList
                 className={systemStyles.loading}
-                word={configuration.loaderWord}
                 page={null}
+                word={configuration.loaderWord}
               />
             }
           >

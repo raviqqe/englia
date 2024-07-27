@@ -1,3 +1,4 @@
+import { Link } from "@remix-run/react";
 import { memo } from "react";
 import styles from "./WordPillLink.module.scss";
 import { LinkIcon } from "./icons/LinkIcon.js";
@@ -5,7 +6,6 @@ import {
   buildDefinitionLinkTitle,
   buildDefinitionUrl,
 } from "~//app/utility.js";
-import { Link } from "@remix-run/react";
 
 interface Props {
   word: string;
@@ -16,9 +16,9 @@ export const WordPillLink = memo(
     <li>
       <Link
         className={styles.container}
-        to={buildDefinitionUrl(word)}
         prefetch="viewport"
         title={buildDefinitionLinkTitle(word)}
+        to={buildDefinitionUrl(word)}
       >
         {word}
         <LinkIcon />

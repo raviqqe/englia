@@ -10,8 +10,7 @@ interface Props {
 export const SimilarWordList = ({
   className,
   words,
-}: Props): JSX.Element | null => {
-  return words.length ? (
+}: Props): JSX.Element | null => words.length ? (
     <Card className={className} title="Similar words">
       <WordPillList>
         {words.map((word) => (
@@ -20,4 +19,3 @@ export const SimilarWordList = ({
       </WordPillList>
     </Card>
   ) : null;
-};

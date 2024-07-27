@@ -1,3 +1,4 @@
+import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import classNames from "classnames";
 import { Card } from "../Card.js";
 import { ExternalLink } from "../ExternalLink.js";
@@ -9,7 +10,6 @@ import {
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "~/app/utility.js";
-import { WikipediaPage } from "@dictionary/application/infrastructure";
 
 interface Props {
   className?: string;
