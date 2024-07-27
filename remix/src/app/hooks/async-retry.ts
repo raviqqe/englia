@@ -14,15 +14,12 @@ export const useAsyncRetry = <T>(
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    startTransition(async () => {
-      setCount((count) => count + 1);
+    startTransition(() => setCount((count) => count + 1));
 
-      const value = await callback();
-
-      setValue(value);
-      setCount((count) => count - 1);
-    });
-  }, [...(dependencies ?? []), on]);
+    void callback()
+      .then((value) => startTransition(() => setValue(value)))
+      .finally(() => startTransition(() => setCount((count) => count - 1)));
+  }, [callback, on, ...(dependencies ?? [])]);
 
   return { loading: !!count, retry: () => setOn((on) => !on), value };
 };
