@@ -1,6 +1,7 @@
-@use "../search.module.scss";
+@use "../search.module.scss" as *;
 
-.container {
+// TODO Rename this `container`.
+.content {
   @extend .content;
   gap: 1.8rem;
 }
