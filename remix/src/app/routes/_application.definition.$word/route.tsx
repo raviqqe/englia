@@ -31,6 +31,7 @@ import {
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { WikipediaPage } from "@dictionary/application/infrastructure";
+import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 
 export const meta: MetaFunction<typeof loader> = ({
   params: { word = "" },
@@ -74,17 +75,28 @@ export const loader = async ({
 }: LoaderFunctionArgs): Promise<
   TypedDeferredData<{
     definition: domain.WordDefinition | null;
+    loaderSimilarWords: string[];
+    similarWords: Promise<string[]>;
     wikipediaPage: Promise<WikipediaPage | null>;
   }>
-> =>
-  cachedDefer({
-    definition: await wordDefinitionFinder.find(word),
+> => {
+  const [definition, loaderSimilarWords] = await Promise.all([
+    wordDefinitionFinder.find(word),
+    similarWordLister.list(configuration.loaderWord),
+  ]);
+
+  return cachedDefer({
+    definition,
+    loaderSimilarWords,
+    similarWords: similarWordLister.list(word),
     wikipediaPage: serverApiClient.findWikipediaPage(word),
   });
+};
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
-  const { definition, wikipediaPage } = useLoaderData<typeof loader>();
+  const { definition, loaderSimilarWords, similarWords, wikipediaPage } =
+    useLoaderData<typeof loader>();
 
   return (
     <>
@@ -100,11 +112,13 @@ export default (): JSX.Element => {
           fallback={
             <SimilarWordList
               className={systemStyles.loading}
-              word={configuration.loaderWord}
+              words={loaderSimilarWords}
             />
           }
         >
-          <SimilarWordList word={word} />
+          <Await resolve={similarWords}>
+            {(words) => <SimilarWordList words={words} />}
+          </Await>
           <Suspense
             fallback={
               <ReferenceList

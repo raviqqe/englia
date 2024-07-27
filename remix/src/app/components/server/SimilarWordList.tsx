@@ -1,19 +1,16 @@
 import { Card } from "../Card.js";
 import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
-import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 
 interface Props {
   className?: string;
-  word: string;
+  words: string[];
 }
 
-export const SimilarWordList = async ({
+export const SimilarWordList = ({
   className,
-  word,
-}: Props): Promise<JSX.Element | null> => {
-  const words = await similarWordLister.list(word);
-
+  words,
+}: Props): JSX.Element | null => {
   return words.length ? (
     <Card className={className} title="Similar words">
       <WordPillList>
