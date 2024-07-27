@@ -1,5 +1,15 @@
 import configuration from "@dictionary/application/configuration";
+import type * as domain from "@dictionary/domain";
+import {
+  Await,
+  type MetaFunction,
+  Outlet,
+  useLoaderData,
+  useParams,
+} from "@remix-run/react";
+import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
+import { type LoaderFunctionArgs } from "react-router";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
@@ -8,6 +18,7 @@ import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import systemStyles from "~/app/system.module.scss";
 import {
   buildCanonicalWordUrl,
@@ -18,17 +29,6 @@ import {
   generateWordDefinitionDescription,
 } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import {
-  Await,
-  MetaFunction,
-  Outlet,
-  useLoaderData,
-  useParams,
-} from "@remix-run/react";
-import { LoaderFunctionArgs } from "react-router";
-import { TypedDeferredData } from "@remix-run/server-runtime";
-import * as domain from "@dictionary/domain";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 
 export const meta: MetaFunction = async ({ params: { word = "" } }) => {
   const definition = await wordDefinitionFinder.find(word);
@@ -66,9 +66,7 @@ export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
   TypedDeferredData<{ definition: Promise<domain.WordDefinition | null> }>
-> => {
-  return cachedDefer({ definition: wordDefinitionFinder.find(word) });
-};
+> => cachedDefer({ definition: wordDefinitionFinder.find(word) });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
