@@ -21,7 +21,6 @@ import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { ReferenceList } from "~/app/components/server/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
-import utilityStyles from "~/app/utility.module.css";
 import { generateOpenGraph } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
@@ -31,6 +30,7 @@ import {
   generateWordDefinitionDescription,
   mergeMeta,
 } from "~/app/utility.js";
+import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
