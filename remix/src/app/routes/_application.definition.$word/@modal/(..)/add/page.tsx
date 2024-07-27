@@ -1,4 +1,4 @@
-import { type Props } from "../../../page.js";
+import { type Props } from "../../../route.js";
 import { AddToListModal } from "./AddToListModal.js";
 import { Modal } from "~/app/components/Modal.js";
 import { decodeParameters } from "~/app/utility.js";

@@ -1,4 +1,6 @@
+@use "../../../search.module.scss";
+
 .container {
-  composes: content from "../../../search.module.scss";
+  @extend .content;
   gap: 1.8rem;
 }
