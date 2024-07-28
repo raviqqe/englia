@@ -6,7 +6,7 @@ import { AiBadge } from "~/app/components/AiBadge.js";
 import { Section } from "~/app/components/Section.js";
 import { Title } from "~/app/components/Title.js";
 import { WordDefinitionPreviewList } from "~/app/components/WordDefinitionPreviewList.js";
-import { WordDefinitionPreview } from "~/app/components/server/WordDefinitionPreview.js";
+import { WordDefinitionPreview } from "~/app/components/client/WordDefinitionPreview.js";
 import systemStyles from "~/app/system.module.scss";
 
 interface Props {
