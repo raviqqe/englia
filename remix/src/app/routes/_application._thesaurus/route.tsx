@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from "@remix-run/react";
-import styles from "./Layout.module.scss";
+import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { buildAntonymUrl, buildSynonymUrl } from "~/app/utility.js";
 
