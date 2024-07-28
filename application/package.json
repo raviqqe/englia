@@ -23,7 +23,9 @@
     }
   },
   "scripts": {
-    "build": "tsc && cp src/configuration.json dist",
+    "build": "npm run build:tsc && npm run build:esbuild",
+    "build:esbuild": "esbuild --minify --format=esm --sourcemap --outdir=dist $(git ls-files src)",
+    "build:tsc": "tsc --emitDeclarationOnly",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
