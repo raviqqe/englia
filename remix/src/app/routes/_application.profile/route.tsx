@@ -10,12 +10,9 @@ import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { Footer } from "~/app/components/Footer.js";
 import { Title } from "~/app/components/Title.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
+import { Outlet } from "@remix-run/react";
 
-interface Props {
-  children?: ReactNode;
-}
-
-export default ({ children }: Props): JSX.Element => (
+export default (): JSX.Element => (
   <main className={styles.container}>
     <Title>Profile</Title>
     <div className={styles.items}>
@@ -33,6 +30,6 @@ export default ({ children }: Props): JSX.Element => (
       </div>
       <WiktionaryNotice />
     </Footer>
-    {children}
+    <Outlet />
   </main>
 );
