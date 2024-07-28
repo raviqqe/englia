@@ -78,7 +78,6 @@ export default (): JSX.Element => {
               <Loading />
             ) : state === "loading" ? (
               <WordDefinition
-                actionable
                 className={utilityStyles.loading}
                 definition={loaderDefinition}
               />
