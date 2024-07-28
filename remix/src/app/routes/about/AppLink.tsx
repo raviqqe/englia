@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { Link } from "@remix-run/react";
 import styles from "./AppLink.module.css";
 

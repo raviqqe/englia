@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { size } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import { redirect } from "next/navigation.js";

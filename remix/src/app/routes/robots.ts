@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type MetadataRoute } from "next";
 import { generateSitemaps } from "./sitemap.js";
 

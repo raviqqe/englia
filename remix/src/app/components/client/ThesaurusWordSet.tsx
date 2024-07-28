@@ -1,6 +1,6 @@
 
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { normalizeThesaurusWordProbabilities } from "@dictionary/domain";
 import { useMemo } from "react";
 import { Message } from "../Message.js";

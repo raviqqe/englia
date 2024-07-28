@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { validateWord, validateWords } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { queryRouteHeaders } from "~/app/utility.js";

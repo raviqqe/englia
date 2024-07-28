@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData } from "@remix-run/react";
 import { type TypedDeferredData } from "@remix-run/server-runtime";

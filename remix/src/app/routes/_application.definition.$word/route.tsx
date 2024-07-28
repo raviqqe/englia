@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
 import {

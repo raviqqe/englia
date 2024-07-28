@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { parseDefinition } from "@dictionary/wiktionary";
 import { describe, expect, it } from "vitest";
 import {

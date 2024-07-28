@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { Outlet } from "@remix-run/react";
 import { ApplicationContainer } from "./ApplicationContainer.js";
 import { Menu } from "./Menu.js";

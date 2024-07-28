@@ -1,6 +1,6 @@
 
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";

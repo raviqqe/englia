@@ -1,5 +1,5 @@
 import "@fontsource-variable/teko";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
 import styles from "./ApplicationName.module.scss";
 

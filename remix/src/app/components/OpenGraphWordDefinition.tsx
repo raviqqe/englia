@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { interleave } from "@raviqqe/loscore";
 import { type ReactNode, type CSSProperties } from "react";
 

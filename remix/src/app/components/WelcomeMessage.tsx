@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { Card } from "./Card.js";
 import styles from "./WelcomeMessage.module.scss";
 

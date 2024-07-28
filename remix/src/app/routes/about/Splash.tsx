@@ -1,5 +1,5 @@
 import "@fontsource-variable/montserrat";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import { useNavigate } from "@remix-run/react";
 import { type ReactNode } from "react";

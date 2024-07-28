@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { range } from "@raviqqe/loscore";
 import { type MetadataRoute } from "next";
 import words from "~/../data/words.json";

@@ -1,6 +1,6 @@
 
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { defaultImport } from "default-import";
 import { useRouter } from "next/navigation.js";

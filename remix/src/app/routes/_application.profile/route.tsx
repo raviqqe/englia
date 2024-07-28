@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type MetaFunction, Outlet } from "@remix-run/react";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
 import { AccountSettingItem } from "./AccountSettingItem.js";

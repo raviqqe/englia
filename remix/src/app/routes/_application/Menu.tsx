@@ -1,5 +1,5 @@
 import "@fontsource-variable/roboto-slab";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { Link } from "@remix-run/react";
 import {
   FaBoxes,
