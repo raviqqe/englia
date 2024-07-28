@@ -2,12 +2,12 @@ import { Await, useLoaderData } from "@remix-run/react";
 import { defer, type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import styles from "./route.module.scss";
+import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
-import { Loading } from "~/app/components/Loading.js";
 
 const day = 60 * 60 * 24;
 
