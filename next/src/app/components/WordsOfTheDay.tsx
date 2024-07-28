@@ -7,8 +7,6 @@ import { WordDefinitionPreview } from "./server/WordDefinitionPreview.jsx";
 import systemStyles from "@/app/system.module.css";
 import { wordsOfTheDayLister } from "@/main/edge/words-of-the-day-lister.js";
 
-const limit = 10;
-
 const Item = ({
   className,
   key,
@@ -33,7 +31,7 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
     <WordDefinitionPreviewList>
       <Suspense
         fallback={[
-          ...map(range(limit), (index) => (
+          ...map(range(configuration.wordsOfTheDay.limit), (index) => (
             <Item
               className={systemStyles.loading}
               key={index}
@@ -44,7 +42,7 @@ export const WordsOfTheDay = async (): Promise<JSX.Element> => (
       >
         {(await wordsOfTheDayLister.list())
           .reverse()
-          .slice(0, limit)
+          .slice(0, configuration.wordsOfTheDay.limit)
           .map((word) => (
             <Item key={word} word={word} />
           ))}
