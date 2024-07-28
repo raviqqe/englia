@@ -56,7 +56,7 @@ export default (): JSX.Element => {
           <div className={styles.definition}>
             {state === "loading" ? <Loading /> : <Outlet />}
           </div>
-          <div className={styles.linkContainer}>
+          <div className={styles.link}>
             <Link
               prefetch="viewport"
               to={buildDefinitionUrl(word ?? configuration.defaultWord)}
