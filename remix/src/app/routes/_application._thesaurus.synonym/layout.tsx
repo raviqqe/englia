@@ -1,14 +1,7 @@
-import { type Metadata } from "next";
-import { type ReactNode } from "react";
-import { Layout } from "../Layout.js";
-import { createTitle } from "~/app/utility.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
+import { MetaFunction, Outlet } from "@remix-run/react";
 
-export const metadata: Metadata = { title: createTitle("Synonyms") };
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Synonyms") }]);
 
-interface Props {
-  children: ReactNode;
-}
-
-export default ({ children }: Props): JSX.Element => (
-  <Layout basePath="/synonym">{children}</Layout>
-);
+export default (): JSX.Element => <Outlet />;

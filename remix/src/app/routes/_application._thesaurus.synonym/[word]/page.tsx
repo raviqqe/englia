@@ -1,5 +1,5 @@
 import { type MetaFunction } from "@remix-run/react";
-import { WordPage } from "../../WordPage.js";
+import { WordPage } from "../../_application._thesaurus/WordPage.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import {
   generateOpenGraph,

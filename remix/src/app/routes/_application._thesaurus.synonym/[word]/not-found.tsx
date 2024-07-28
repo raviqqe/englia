@@ -1,3 +1,3 @@
-import { NotFound } from "../../NotFound.js";
+import { NotFound } from "../../_application._thesaurus/NotFound.js";
 
 export default NotFound;
