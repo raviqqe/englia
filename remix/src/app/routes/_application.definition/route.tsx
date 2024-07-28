@@ -1,7 +1,7 @@
 import { type MetaFunction, Outlet, useNavigate } from "@remix-run/react";
 import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
-import { createTitle, mergeMeta } from "~/app/utility.js";
+import { buildDefinitionUrl, createTitle, mergeMeta } from "~/app/utility.js";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Definitions") }]);
@@ -13,7 +13,7 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <SearchBar
         className={styles.searchBar}
-        onSubmit={(word) => navigate(`/definition/${word}`)}
+        onSubmit={(word) => navigate(buildDefinitionUrl(word))}
       />
       <Outlet />
     </main>
