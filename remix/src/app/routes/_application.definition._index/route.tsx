@@ -11,9 +11,7 @@ import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
 const day = 60 * 60 * 24;
 
-export const loader = async (): Promise<
-  TypedDeferredData<{ words: Promise<string[]> }>
-> =>
+export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
   defer(
     { words: wordsOfTheDayLister.list() },
     { headers: buildQueryRouteHeaders(day, day) },
