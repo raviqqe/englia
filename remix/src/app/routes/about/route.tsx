@@ -20,12 +20,12 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
+import { Loading } from "~/app/components/Loading.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
   mergeMeta,
 } from "~/app/utility.js";
-import { Loading } from "~/app/components/Loading.js";
 
 const imageHeight = 250;
 
