@@ -2,10 +2,15 @@ import configuration from "@dictionary/application/configuration";
 import {
   type MetaFunction,
   Outlet,
+  useLoaderData,
   useNavigation,
   useParams,
 } from "@remix-run/react";
-import { type LinksFunction } from "@remix-run/server-runtime";
+import {
+  LoaderFunctionArgs,
+  TypedResponse,
+  type LinksFunction,
+} from "@remix-run/server-runtime";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -20,12 +25,16 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
+  cachedJson,
   mergeMeta,
 } from "~/app/utility.js";
+import * as domain from "@dictionary/domain";
+import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import utilityStyles from "~/app/utility.module.css";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 
 const imageHeight = 250;
 
@@ -45,7 +54,18 @@ export const links: LinksFunction = () => [
   },
 ];
 
+export const loader = async (): Promise<
+  TypedResponse<{
+    loaderDefinition: domain.WordDefinition | null;
+  }>
+> => {
+  return cachedJson({
+    loaderDefinition: await wordDefinitionFinder.find(configuration.loaderWord),
+  });
+};
+
 export default (): JSX.Element => {
+  const { loaderDefinition } = useLoaderData<typeof loader>();
   const { word } = useParams();
   const { state } = useNavigation();
 
@@ -55,7 +75,15 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            {state === "loading" ? <Loading /> : <Outlet />}
+            {state === "loading" || !loaderDefinition ? (
+              <WordDefinition
+                actionable
+                className={utilityStyles.loading}
+                definition={loaderDefinition}
+              />
+            ) : (
+              <Outlet />
+            )}
           </div>
           <div className={definitionStyles.linkContainer}>
             <Link
