@@ -1,15 +1,11 @@
-import { type ReactNode } from "react";
+import { Outlet } from "@remix-run/react";
 import { BackButton } from "./BackButton.js";
-import styles from "./layout.module.scss";
+import styles from "./route.module.scss";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 
-interface Props {
-  children: ReactNode;
-}
-
-export default ({ children }: Props): JSX.Element => (
+export default (): JSX.Element => (
   <div className={styles.container}>
     <header className={styles.header}>
       <div className={styles.titleContainer}>
@@ -18,7 +14,7 @@ export default ({ children }: Props): JSX.Element => (
       </div>
       <BackButton />
     </header>
-    {children}
+    <Outlet />
     <footer className={styles.footer}>
       <LegalLinkList />
     </footer>
