@@ -1,7 +1,10 @@
+@use "../search.module.scss";
+
 .container {
-  composes: container from "../search.module.scss";
+  // TODO Use `composes` and CSS modules when Vite is fixed.
+  @extend .container;
 }
 
 .searchBar {
-  composes: searchBar from "../search.module.scss";
+  @extend .searchBar;
 }
