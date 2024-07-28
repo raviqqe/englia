@@ -7,6 +7,7 @@ import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
+import { Loading } from "~/app/components/Loading.js";
 
 const day = 60 * 60 * 24;
 
@@ -29,7 +30,7 @@ export default (): JSX.Element => {
           Uncover word meanings instantly with Englia Definitions. Explore the
           power of our AI-driven English dictionary. Start now!
         </WelcomeMessage>
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<Loading />}>
           <Await resolve={words}>
             {(words) => <WordsOfTheDay words={words} />}
           </Await>
