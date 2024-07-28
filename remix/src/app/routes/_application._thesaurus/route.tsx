@@ -14,7 +14,7 @@ export const meta: MetaFunction = ({ location, matches }) =>
     { title: createTitle(isAntonymPage(location) ? "Antonyms" : "Synonyms") },
   ]);
 
-export const Layout = (): JSX.Element => {
+export default (): JSX.Element => {
   const navigate = useNavigate();
   const { antonyms } = useThesaurus();
 

@@ -1,12 +1,12 @@
 @use "../search.module.scss";
 
-.container {
+.content {
   @extend .content;
 
   gap: 2rem;
 }
 
-.content {
+.description {
   display: flex;
   flex-direction: column;
   flex: 1;
