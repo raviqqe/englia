@@ -1,21 +1,21 @@
 import configuration from "@dictionary/application/configuration";
-import { type ReactNode } from "react";
+import { type MetaFunction, Outlet } from "@remix-run/react";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
 import { AccountSettingItem } from "./AccountSettingItem.js";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
 import { ThemeSettingItem } from "./ThemeSettingItem.js";
 import { WebAppSettingItem } from "./WebAppSettingItem.js";
-import styles from "./layout.module.scss";
+import styles from "./route.module.css";
 import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { Footer } from "~/app/components/Footer.js";
 import { Title } from "~/app/components/Title.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 
-interface Props {
-  children?: ReactNode;
-}
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Profile") }]);
 
-export default ({ children }: Props): JSX.Element => (
+export default (): JSX.Element => (
   <main className={styles.container}>
     <Title>Profile</Title>
     <div className={styles.items}>
@@ -33,6 +33,6 @@ export default ({ children }: Props): JSX.Element => (
       </div>
       <WiktionaryNotice />
     </Footer>
-    {children}
+    <Outlet />
   </main>
 );

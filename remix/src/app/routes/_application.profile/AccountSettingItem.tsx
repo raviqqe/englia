@@ -1,6 +1,4 @@
-
-
-import styles from "./AccountSettingItem.module.scss";
+import styles from "./AccountSettingItem.module.css";
 import { SettingItem } from "./SettingItem.js";
 import { SignOutButton } from "./SignOutButton.js";
 import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
