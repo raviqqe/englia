@@ -19,9 +19,7 @@
     }
   },
   "scripts": {
-    "build": "npm run build:tsc && npm run build:esbuild",
-    "build:esbuild": "esbuild --minify --format=esm --sourcemap --outdir=dist $(git ls-files 'src/*.ts')",
-    "build:tsc": "tsc --emitDeclarationOnly",
+    "build": "../tools/build_library.sh",
     "lint": "npm run lint:js && npm run lint:spell",
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,ts}'",
