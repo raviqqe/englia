@@ -1,5 +1,3 @@
-
-
 import { useRouter } from "next/navigation.js";
 import { useEffect } from "react";
 import { useSettings } from "~/app/hooks/settings.js";
