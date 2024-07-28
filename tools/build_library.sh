@@ -6,8 +6,9 @@ tsc --emitDeclarationOnly
 
 esbuild \
   --bundle \
-  --minify \
   --format=esm \
-  --sourcemap \
+  --minify \
   --outdir=dist \
+  --packages=external \
+  --sourcemap \
   $(git ls-files 'src/*.ts')
