@@ -37,6 +37,7 @@ export const MenuItemContainer = ({
         className,
       )}
       data-tooltip="This feature will be available soon."
+      prefetch="viewport"
       title={longName ?? name}
       to={disabled ? pathname : to}
     >
