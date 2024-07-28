@@ -1,12 +1,10 @@
 import { capitalize } from "@raviqqe/loscore";
 import { type ReactNode } from "react";
-import { NotFound } from "./NotFound.js";
 import { SideBar } from "./SideBar.js";
 import styles from "./WordPage.module.scss";
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
-import { wordExistenceChecker } from "~/main/edge/word-existence-checker.js";
 
 interface Props {
   word: string;
@@ -14,24 +12,21 @@ interface Props {
   children: ReactNode;
 }
 
-export const WordPage = async ({
+export const WordPage = ({
   word,
   pluralTitle,
   children,
-}: Props): Promise<JSX.Element> =>
-  (await wordExistenceChecker.check(word)) ? (
-    <>
-      <div className={styles.container}>
-        <div className={styles.titleContainer}>
-          <Title badge={<AiBadge />}>
-            {capitalize(pluralTitle)} of "{word}"
-          </Title>
-          <ShareButton />
-        </div>
-        {children}
+}: Props): JSX.Element => (
+  <>
+    <div className={styles.content}>
+      <div className={styles.titleContainer}>
+        <Title badge={<AiBadge />}>
+          {capitalize(pluralTitle)} of "{word}"
+        </Title>
+        <ShareButton />
       </div>
-      <SideBar word={word} />
-    </>
-  ) : (
-    <NotFound />
-  );
+      {children}
+    </div>
+    <SideBar word={word} />
+  </>
+);

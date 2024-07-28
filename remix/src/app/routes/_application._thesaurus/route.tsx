@@ -1,22 +1,29 @@
-import { Outlet, useLocation, useNavigate } from "@remix-run/react";
+import { type MetaFunction, Outlet, useNavigate } from "@remix-run/react";
+import { isAntonymPage, useThesaurus } from "./hooks/thesaurus.js";
 import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
-import { buildAntonymUrl, buildSynonymUrl } from "~/app/utility.js";
+import {
+  buildAntonymUrl,
+  buildSynonymUrl,
+  createTitle,
+  mergeMeta,
+} from "~/app/utility.js";
 
-export const Layout = (): JSX.Element => {
-  const { pathname } = useLocation();
+export const meta: MetaFunction = ({ location, matches }) =>
+  mergeMeta(matches, [
+    { title: createTitle(isAntonymPage(location) ? "Antonyms" : "Synonyms") },
+  ]);
+
+export default (): JSX.Element => {
   const navigate = useNavigate();
+  const { antonyms } = useThesaurus();
 
   return (
     <main className={styles.container}>
       <SearchBar
         className={styles.searchBar}
         onSubmit={(word) =>
-          navigate(
-            pathname.includes("synonym")
-              ? buildSynonymUrl(word)
-              : buildAntonymUrl(word),
-          )
+          navigate(antonyms ? buildAntonymUrl(word) : buildSynonymUrl(word))
         }
       />
       <Outlet />

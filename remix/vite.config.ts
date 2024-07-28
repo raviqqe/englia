@@ -25,6 +25,9 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
+  resolve: {
+    preserveSymlinks: true,
+  },
   ssr: {
     noExternal: ["react-use"],
   },

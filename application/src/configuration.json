@@ -14,6 +14,10 @@
   },
   "inputPrefetchDelay": 100,
   "defaultWord": "infinity",
+  "default": {
+    "description": "foo bar baz blah",
+    "partsOfSpeech": ["noun", "verb"]
+  },
   "loaderWord": "loader",
   "limit": {
     "wordLength": 64

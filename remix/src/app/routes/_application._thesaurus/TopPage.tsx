@@ -6,7 +6,7 @@ import { AiBadge } from "~/app/components/AiBadge.js";
 import { Section } from "~/app/components/Section.js";
 import { Title } from "~/app/components/Title.js";
 import { WordDefinitionPreviewList } from "~/app/components/WordDefinitionPreviewList.js";
-import { WordDefinitionPreview } from "~/app/components/server/WordDefinitionPreview.js";
+import { WordDefinitionPreview } from "~/app/components/client/WordDefinitionPreview.js";
 import systemStyles from "~/app/system.module.scss";
 
 interface Props {
@@ -20,9 +20,9 @@ export const TopPage = ({
   welcomeMessage,
   antonyms,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.content}>
     <Title badge={<AiBadge />}>{capitalize(pluralTitle)}</Title>
-    <div className={styles.content}>
+    <div className={styles.description}>
       {welcomeMessage}
       <Section title={`Let's look up ${pluralTitle.toLowerCase()} of...`}>
         <WordDefinitionPreviewList>

@@ -1,5 +1,7 @@
-.container {
-  composes: container from "./TopPage.module.scss";
+@use "./TopPage.module.scss";
+
+.content {
+  @extend .content;
 }
 
 .titleContainer {

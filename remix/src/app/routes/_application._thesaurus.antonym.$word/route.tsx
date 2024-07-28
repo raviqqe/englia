@@ -1,0 +1,1 @@
+../_application._thesaurus.synonym.$word/route.tsx
