@@ -13,7 +13,7 @@ export default ({ children }: Props): JSX.Element => (
   <div className={styles.container}>
     <header className={styles.header}>
       <div className={styles.titleContainer}>
-        <ApplicationLogo className={styles.icon} size={32} />
+        <ApplicationLogo size={32} />
         <ApplicationName className={styles.title} />
       </div>
       <BackButton />
