@@ -1,19 +1,15 @@
-
-
-import { useRouter } from "next/navigation.js";
+import { useNavigate } from "@remix-run/react";
 import { useEffect } from "react";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 
-export const SignInRedirect = (): null => {
-  const router = useRouter();
+export const useSignInRedirect = (): void => {
+  const navigate = useNavigate();
   const signedIn = useAsyncMemo(() => authenticationController.isSignedIn());
 
   useEffect(() => {
     if (signedIn) {
-      router.push("/");
+      navigate("/");
     }
-  }, [router, signedIn]);
-
-  return null;
+  }, [navigate, signedIn]);
 };
