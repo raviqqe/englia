@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { test, expect } from "@playwright/test";
 import { waitForInteraction } from "./utility.js";
 

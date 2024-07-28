@@ -2,7 +2,7 @@ import { flow } from "@raviqqe/loscore";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import withMdx from "@next/mdx";
 import builder from "content-security-policy-builder";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 
 const contentSecurityPolicy = builder({
   directives: {
