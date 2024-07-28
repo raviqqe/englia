@@ -17,7 +17,7 @@
     gap: 0;
   }
 
-  &[aria-current="page"]::after {
+  &[aria-current]::after {
     content: "";
     position: absolute;
     top: 0;
