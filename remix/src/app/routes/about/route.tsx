@@ -8,7 +8,6 @@ import {
   useParams,
 } from "@remix-run/react";
 import {
-  LoaderFunctionArgs,
   type TypedResponse,
   type LinksFunction,
 } from "@remix-run/server-runtime";
@@ -59,7 +58,8 @@ export const loader = async (): Promise<
   TypedResponse<{
     loaderDefinition: domain.WordDefinition | null;
   }>
-> => cachedJson({
+> =>
+  cachedJson({
     loaderDefinition: await wordDefinitionFinder.find(configuration.loaderWord),
   });
 
