@@ -1,14 +1,14 @@
-import { MetaFunction } from "@remix-run/react";
+import { type MetaFunction } from "@remix-run/react";
 import { BackButton } from "./BackButton.js";
 import styles from "./route.module.scss";
+import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
-import { LegalLinkList } from "~/app/components/LegalLinkList.js";
-import { createTitle, mergeMeta } from "~/app/utility.js";
 import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.js";
+import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.js";
-import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
 import { SignInDescription } from "~/app/components/SignInDescription.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Sign In") }]);
