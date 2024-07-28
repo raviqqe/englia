@@ -41,11 +41,13 @@ export const Splash = ({ children }: Props): JSX.Element => {
             <div className={styles.paper} key={index} />
           )),
         ]}
-        <SearchBar
-          className={styles.searchBar}
-          onSubmit={(word) => navigate(`/about/${word}`)}
-        />
-        <div className={styles.wordDefinition}>{children}</div>
+        <div className={styles.content}>
+          <SearchBar
+            className={styles.searchBar}
+            onSubmit={(word) => navigate(`/about/${word}`)}
+          />
+          <div className={styles.wordDefinition}>{children}</div>
+        </div>
       </div>
     </section>
   );

@@ -41,16 +41,20 @@
 .demo {
   width: 50%;
   min-width: 20rem;
-  padding: 3rem 4rem;
-  padding-right: 1rem;
-  box-sizing: border-box;
   margin-left: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
   flex: 1;
   position: relative;
   z-index: 1;
+
+  & > .content {
+    padding: 3rem 4rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow: hidden;
+  }
 }
 
 .paper {
