@@ -1,9 +1,7 @@
-
-
 import configuration from "@dictionary/application/configuration";
 import { type Price } from "@dictionary/application/infrastructure";
 import { useAsync } from "react-use";
-import styles from "./SubscriptionPrice.module.scss";
+import styles from "./SubscriptionPrice.module.css";
 import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
 import { useLocale } from "~/app/hooks/locale.js";
 import { purchaseController } from "~/main/client/purchase-controller.js";
