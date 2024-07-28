@@ -16,7 +16,7 @@
   },
   "scripts": {
     "build": "npm run build:tsc && npm run build:esbuild",
-    "build:esbuild": "esbuild --minify --format=esm --sourcemap --outdir=dist $(git ls-files src)",
+    "build:esbuild": "esbuild --minify --format=esm --sourcemap --outdir=dist $(git ls-files 'src/*.ts')",
     "build:tsc": "tsc --emitDeclarationOnly",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
