@@ -18,7 +18,7 @@ export const WordPage = ({
   children,
 }: Props): JSX.Element => (
   <>
-    <div className={styles.container}>
+    <div className={styles.content}>
       <div className={styles.titleContainer}>
         <Title badge={<AiBadge />}>
           {capitalize(pluralTitle)} of "{word}"
