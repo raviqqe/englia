@@ -1,5 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import { type ReactNode } from "react";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
 import { AccountSettingItem } from "./AccountSettingItem.js";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
@@ -10,7 +9,11 @@ import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { Footer } from "~/app/components/Footer.js";
 import { Title } from "~/app/components/Title.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
-import { Outlet } from "@remix-run/react";
+import { MetaFunction, Outlet } from "@remix-run/react";
+import { createTitle, mergeMeta } from "~/app/utility.js";
+
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Profile") }]);
 
 export default (): JSX.Element => (
   <main className={styles.container}>
