@@ -17,7 +17,7 @@
     gap: 0;
   }
 
-  &.current::after {
+  &[aria-current]::after {
     content: "";
     position: absolute;
     top: 0;
