@@ -1,6 +1,8 @@
-import { json, useLoaderData } from "@remix-run/react";
-import { type TypedResponse } from "@remix-run/server-runtime";
+import { Await, useLoaderData } from "@remix-run/react";
+import { defer, type TypedDeferredData } from "@remix-run/server-runtime";
+import { Suspense } from "react";
 import styles from "./route.module.scss";
+import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
@@ -9,13 +11,14 @@ import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
 const day = 60 * 60 * 24;
 
-export const loader = async (): Promise<TypedResponse<string[]>> =>
-  json(await wordsOfTheDayLister.list(), {
-    headers: buildQueryRouteHeaders(day, day),
-  });
+export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
+  defer(
+    { words: wordsOfTheDayLister.list() },
+    { headers: buildQueryRouteHeaders(day, day) },
+  );
 
 export default (): JSX.Element => {
-  const words = useLoaderData<typeof loader>();
+  const { words } = useLoaderData<typeof loader>();
 
   return (
     <div className={styles.content}>
@@ -25,7 +28,11 @@ export default (): JSX.Element => {
           Uncover word meanings instantly with Englia Definitions. Explore the
           power of our AI-driven English dictionary. Start now!
         </WelcomeMessage>
-        <WordsOfTheDay words={words} />
+        <Suspense fallback={<Loading />}>
+          <Await resolve={words}>
+            {(words) => <WordsOfTheDay words={words} />}
+          </Await>
+        </Suspense>
       </div>
     </div>
   );
