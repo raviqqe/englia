@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@remix-run/react";
+import { NavLink } from "@remix-run/react";
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
@@ -22,26 +22,17 @@ export const MenuItemContainer = ({
   children,
   className,
 }: Props): JSX.Element => {
-  const { pathname } = useLocation();
-
   return (
-    <Link
+    <NavLink
       aria-disabled={disabled}
       aria-label={name}
-      className={classes(
-        "container",
-        {
-          current: pathname.startsWith(to),
-          disabled,
-        },
-        className,
-      )}
+      className={classes("container", { disabled }, className)}
       data-tooltip="This feature will be available soon."
       prefetch="viewport"
       title={longName ?? name}
-      to={disabled ? pathname : to}
+      to={disabled ? "." : to}
     >
       {children}
-    </Link>
+    </NavLink>
   );
 };
