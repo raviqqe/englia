@@ -1,12 +1,12 @@
 import { type MetaFunction } from "@remix-run/react";
-import { WordPage } from "../../WordPage.js";
+import { WordPage } from "../../_application._thesaurus/WordPage.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import {
   generateOpenGraph,
   redirectToCanonicalForm,
 } from "~/app/utility/server.js";
 import {
-  buildAntonymUrl,
+  buildSynonymUrl,
   createTitle,
   decodeParameters,
 } from "~/app/utility.js";
@@ -23,7 +23,7 @@ export const meta: MetaFunction = ({ params: { word = "" } }) => {
   return [
     ...generateOpenGraph({
       title,
-      url: buildAntonymUrl(word),
+      url: buildSynonymUrl(word),
       word,
     }),
     { title },
@@ -33,11 +33,11 @@ export const meta: MetaFunction = ({ params: { word = "" } }) => {
 export default async ({ params }: Props): Promise<JSX.Element> => {
   const word = decodeParameters(params).word ?? "";
 
-  await redirectToCanonicalForm("/antonym", word);
+  await redirectToCanonicalForm("/synonym", word);
 
   return (
-    <WordPage pluralTitle="Antonyms" word={word}>
-      <ThesaurusWordSet antonyms word={word} />
+    <WordPage pluralTitle="synonyms" word={word}>
+      <ThesaurusWordSet antonyms={false} word={word} />
     </WordPage>
   );
 };

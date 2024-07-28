@@ -1,4 +1,4 @@
-import { TopPage } from "../TopPage.js";
+import { TopPage } from "../_application._thesaurus/TopPage.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 
 export default (): JSX.Element => (
