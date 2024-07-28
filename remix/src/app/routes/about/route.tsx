@@ -17,8 +17,7 @@ import { Headline } from "./Headline.js";
 import { Image } from "./Image.js";
 import { Screenshot } from "./Screenshot.js";
 import { Splash } from "./Splash.js";
-import styles from "./layout.module.scss";
-import definitionStyles from "./route.module.css";
+import styles from "./route.module.scss";
 import { Link } from "~/app/components/Link.js";
 import { Loading } from "~/app/components/Loading.js";
 import {
@@ -53,11 +52,11 @@ export default (): JSX.Element => {
     <main className={styles.container}>
       <Header />
       <Splash>
-        <div className={definitionStyles.container}>
-          <div className={definitionStyles.definition}>
+        <div className={styles.splash}>
+          <div className={styles.definition}>
             {state === "loading" ? <Loading /> : <Outlet />}
           </div>
-          <div className={definitionStyles.linkContainer}>
+          <div className={styles.linkContainer}>
             <Link
               prefetch="viewport"
               to={buildDefinitionUrl(word ?? configuration.defaultWord)}
