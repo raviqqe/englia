@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import type * as domain from "@dictionary/domain";
 import {
   type MetaFunction,
   Outlet,
@@ -8,7 +9,7 @@ import {
 } from "@remix-run/react";
 import {
   LoaderFunctionArgs,
-  TypedResponse,
+  type TypedResponse,
   type LinksFunction,
 } from "@remix-run/server-runtime";
 import { ColorText } from "./ColorText.js";
@@ -25,17 +26,16 @@ import { Splash } from "./Splash.js";
 import styles from "./layout.module.scss";
 import definitionStyles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
+import { Loading } from "~/app/components/Loading.js";
+import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
   cachedJson,
   mergeMeta,
 } from "~/app/utility.js";
-import * as domain from "@dictionary/domain";
-import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import utilityStyles from "~/app/utility.module.css";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
-import { Loading } from "~/app/components/Loading.js";
+import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 const imageHeight = 250;
 
@@ -59,11 +59,9 @@ export const loader = async (): Promise<
   TypedResponse<{
     loaderDefinition: domain.WordDefinition | null;
   }>
-> => {
-  return cachedJson({
+> => cachedJson({
     loaderDefinition: await wordDefinitionFinder.find(configuration.loaderWord),
   });
-};
 
 export default (): JSX.Element => {
   const { loaderDefinition } = useLoaderData<typeof loader>();
