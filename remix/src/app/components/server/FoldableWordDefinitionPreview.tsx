@@ -10,8 +10,7 @@ import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import utilityStyles from "~/app/utility.module.css";
-import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
-import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 
 type Props = Pick<
   PreviewProps,
@@ -24,10 +23,13 @@ export const FoldableWordDefinitionPreview = ({
   ...props
 }: Props): JSX.Element | null => {
   const definition = useMemo(
-    () => simpleWordDefinitionFinder.find(word),
+    () => clientApiClient.findSimpleWordDefinition(word),
     [word],
   );
-  const partsOfSpeech = useMemo(() => partOfSpeechLister.list(word), [word]);
+  const partsOfSpeech = useMemo(
+    () => clientApiClient.listPartsOfSpeech(word),
+    [word],
+  );
 
   return (
     <Suspense
