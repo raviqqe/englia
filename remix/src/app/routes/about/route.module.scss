@@ -27,3 +27,26 @@
     flex-shrink: 0;
   }
 }
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.definition {
+  flex: 1;
+  overflow: hidden;
+}
+
+.link {
+  display: grid;
+  place-items: center;
+  padding-top: 1rem;
+  box-shadow: 0 -1rem 1rem var(--primary-surface-color);
+}
+
+.loading {
+  padding: 1.5rem 1rem;
+}
