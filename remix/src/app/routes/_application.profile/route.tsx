@@ -4,7 +4,7 @@ import { AccountSettingItem } from "./AccountSettingItem.js";
 import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
 import { ThemeSettingItem } from "./ThemeSettingItem.js";
 import { WebAppSettingItem } from "./WebAppSettingItem.js";
-import styles from "./layout.module.scss";
+import styles from "./route.module.css";
 import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { Footer } from "~/app/components/Footer.js";
 import { Title } from "~/app/components/Title.js";
