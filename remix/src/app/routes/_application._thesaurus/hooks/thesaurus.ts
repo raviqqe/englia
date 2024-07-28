@@ -1,7 +1,10 @@
-import { useLocation } from "@remix-run/react";
+import { Location, useLocation } from "@remix-run/react";
 
 export const useThesaurus = (): { antonyms: boolean } => {
-  const { pathname } = useLocation();
+  const location = useLocation();
 
-  return { antonyms: pathname.includes("antonym") };
+  return { antonyms: isAntonymPage(location) };
 };
+
+export const isAntonymPage = ({ pathname }: Location): boolean =>
+  pathname.includes("antonym");
