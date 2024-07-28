@@ -1,9 +1,17 @@
-import { Outlet } from "@remix-run/react";
+import { MetaFunction } from "@remix-run/react";
 import { BackButton } from "./BackButton.js";
 import styles from "./route.module.scss";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { LegalLinkList } from "~/app/components/LegalLinkList.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
+import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.js";
+import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.js";
+import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
+import { SignInDescription } from "~/app/components/SignInDescription.js";
+
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Sign In") }]);
 
 export default (): JSX.Element => (
   <div className={styles.container}>
@@ -14,7 +22,19 @@ export default (): JSX.Element => (
       </div>
       <BackButton />
     </header>
-    <Outlet />
+    <main className={styles.content}>
+      <div className={styles.descriptionContainer}>
+        <h1 className={styles.title}>Sign In</h1>
+        <p className={styles.description}>
+          <SignInDescription />
+        </p>
+      </div>
+      <div className={styles.buttons}>
+        <GoogleSignInButton />
+        <MicrosoftSignInButton />
+        <AppleSignInButton />
+      </div>
+    </main>
     <footer className={styles.footer}>
       <LegalLinkList />
     </footer>
