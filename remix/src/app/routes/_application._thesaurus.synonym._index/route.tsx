@@ -1,5 +1,5 @@
-import { useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
 import { TopPage } from "../_application._thesaurus/TopPage.js";
+import { useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 
 export default (): JSX.Element => {

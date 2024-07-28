@@ -1,17 +1,17 @@
+import configuration from "@dictionary/application/configuration";
+import { Await } from "@remix-run/react";
+import classNames from "classnames";
 import { Suspense, useMemo } from "react";
 import {
   FoldableWordDefinitionPreview as Preview,
   type Props as PreviewProps,
 } from "../FoldableWordDefinitionPreview.js";
+import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
+import utilityStyles from "~/app/utility.module.css";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
-import { Await } from "@remix-run/react";
-import { LoadingText } from "../LoadingText.js";
-import utilityStyles from "~/app/utility.module.css";
-import configuration from "@dictionary/application/configuration";
-import classNames from "classnames";
 
 type Props = Pick<
   PreviewProps,

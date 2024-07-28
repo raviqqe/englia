@@ -1,5 +1,9 @@
 import { useParams, type MetaFunction } from "@remix-run/react";
 import { WordPage } from "../_application._thesaurus/WordPage.js";
+import {
+  isAntonymPage,
+  useThesaurus,
+} from "../_application._thesaurus/hooks/thesaurus.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import { generateOpenGraph } from "~/app/utility/server.js";
 import {
@@ -8,10 +12,6 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
-import {
-  isAntonymPage,
-  useThesaurus,
-} from "../_application._thesaurus/hooks/thesaurus.js";
 
 export const meta: MetaFunction = ({
   location,

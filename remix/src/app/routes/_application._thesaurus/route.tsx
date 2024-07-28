@@ -1,4 +1,5 @@
-import { MetaFunction, Outlet, useNavigate } from "@remix-run/react";
+import { type MetaFunction, Outlet, useNavigate } from "@remix-run/react";
+import { isAntonymPage, useThesaurus } from "./hooks/thesaurus.js";
 import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import {
@@ -7,7 +8,6 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
-import { isAntonymPage, useThesaurus } from "./hooks/thesaurus.js";
 
 export const meta: MetaFunction = ({ location, matches }) =>
   mergeMeta(matches, [

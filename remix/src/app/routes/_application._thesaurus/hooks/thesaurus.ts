@@ -1,4 +1,4 @@
-import { Location, useLocation } from "@remix-run/react";
+import { type Location, useLocation } from "@remix-run/react";
 
 export const useThesaurus = (): { antonyms: boolean } => {
   const location = useLocation();
