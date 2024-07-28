@@ -5,7 +5,7 @@ import { Message } from "../Message.js";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
-import systemStyles from "~/app/system.module.scss";
+import utilityStyles from "~/app/utility.module.css";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {
@@ -43,7 +43,7 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       ))}
       {!done && (
         <WordDefinitionPreview
-          className={systemStyles.loading}
+          className={utilityStyles.loading}
           word={configuration.loaderWord}
         />
       )}
