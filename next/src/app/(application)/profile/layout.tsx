@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type ReactNode } from "react";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.jsx";
 import { AccountSettingItem } from "./AccountSettingItem.jsx";

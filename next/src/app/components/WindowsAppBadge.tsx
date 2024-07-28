@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { FaWindows } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.jsx";
 

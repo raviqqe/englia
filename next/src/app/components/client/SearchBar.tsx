@@ -1,6 +1,6 @@
 "use client";
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";

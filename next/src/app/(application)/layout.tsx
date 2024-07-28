@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { defaultImport } from "default-import";
 import defaultScript from "next/script.js";
 import { type ReactNode } from "react";

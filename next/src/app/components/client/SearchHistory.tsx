@@ -1,6 +1,6 @@
 "use client";
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { map, zip } from "@raviqqe/loscore";

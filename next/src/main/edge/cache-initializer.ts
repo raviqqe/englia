@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { CacheInitializer } from "@dictionary/application/infrastructure";
 import { frequentWordLister } from "./frequent-word-lister.js";
 import { httpClient } from "./http-client.js";

@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { capitalize } from "@raviqqe/loscore";
 import { Suspense, type ReactNode } from "react";
 import styles from "./TopPage.module.css";

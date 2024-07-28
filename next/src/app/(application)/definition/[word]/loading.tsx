@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.jsx";
 import { WordDefinition } from "@/app/components/server/WordDefinition.jsx";
 import systemStyles from "@/app/system.module.css";

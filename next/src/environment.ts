@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { string, parse } from "valibot";
 
 const getEnvironmentVariable = (name: string): string =>

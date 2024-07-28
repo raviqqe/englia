@@ -1,5 +1,5 @@
 import { rmdir, mkdir } from "node:fs/promises";
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { ScreenshotCapturer } from "@dictionary/application/infrastructure/node";
 import screenshotConfiguration from "@/../screenshots.json";
 

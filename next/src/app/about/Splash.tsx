@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import classNames from "classnames";
 import { type ReactNode } from "react";

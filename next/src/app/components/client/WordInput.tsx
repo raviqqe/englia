@@ -1,6 +1,6 @@
 "use client";
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type SelectHTMLAttributes, useId, useState } from "react";
 import { TextInput } from "../TextInput.jsx";
 import { WordSuggestionList } from "./WordSuggestionList.jsx";

@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import classNames from "classnames/bind.js";
 import { defaultImport } from "default-import";
 import { Roboto_Slab } from "next/font/google";

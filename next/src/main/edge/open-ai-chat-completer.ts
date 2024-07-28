@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { OpenAiChatCompleter } from "@dictionary/application/infrastructure";
 import { OpenAI } from "openai";
 

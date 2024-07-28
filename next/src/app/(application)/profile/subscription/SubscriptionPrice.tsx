@@ -1,6 +1,6 @@
 "use client";
 
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type Price } from "@dictionary/application/infrastructure";
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.css";

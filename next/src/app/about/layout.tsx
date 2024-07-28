@@ -1,4 +1,4 @@
-import configuration from "@dictionary/application/configuration";
+import * as configuration from "@dictionary/application/configuration";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { buildCanonicalUrl } from "../utility.js";
