@@ -39,10 +39,15 @@
   font-size: var(--smallest-font-size);
 }
 
-.content {
+.contentContainer {
   display: grid;
   place-items: center;
   flex: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
   gap: 3rem;
   padding: 1.5rem;
   max-width: 24rem;

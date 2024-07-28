@@ -22,17 +22,19 @@ export default (): JSX.Element => (
       </div>
       <BackButton />
     </header>
-    <main className={styles.content}>
-      <div className={styles.descriptionContainer}>
-        <h1 className={styles.title}>Sign In</h1>
-        <p className={styles.description}>
-          <SignInDescription />
-        </p>
-      </div>
-      <div className={styles.buttons}>
-        <GoogleSignInButton />
-        <MicrosoftSignInButton />
-        <AppleSignInButton />
+    <main className={styles.contentContainer}>
+      <div className={styles.content}>
+        <div className={styles.descriptionContainer}>
+          <h1 className={styles.title}>Sign In</h1>
+          <p className={styles.description}>
+            <SignInDescription />
+          </p>
+        </div>
+        <div className={styles.buttons}>
+          <GoogleSignInButton />
+          <MicrosoftSignInButton />
+          <AppleSignInButton />
+        </div>
       </div>
     </main>
     <footer className={styles.footer}>
