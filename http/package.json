@@ -15,17 +15,17 @@
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "../tools/build_library.sh",
     "lint": "npm run lint:js && npm run lint:spell",
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,ts}'",
     "format": "prettier --write '{src,test}/**/*.{json,ts}'",
     "test": "vitest"
   },
-  "dependencies": {},
   "devDependencies": {
     "@raviqqe/eslint-config": "^3.0.4",
     "@raviqqe/tsconfig": "^1.1.0",
+    "esbuild": "^0.23.0",
     "eslint": "^8.57.0",
     "tsx": "^4.16.2",
     "typescript": "^5.5.3",
