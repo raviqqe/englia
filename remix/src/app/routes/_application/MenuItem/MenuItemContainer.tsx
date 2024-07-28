@@ -21,8 +21,7 @@ export const MenuItemContainer = ({
   to,
   children,
   className,
-}: Props): JSX.Element => {
-  return (
+}: Props): JSX.Element => (
     <NavLink
       aria-disabled={disabled}
       aria-label={name}
@@ -35,4 +34,3 @@ export const MenuItemContainer = ({
       {children}
     </NavLink>
   );
-};
