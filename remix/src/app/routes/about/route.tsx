@@ -35,6 +35,7 @@ import * as domain from "@dictionary/domain";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import utilityStyles from "~/app/utility.module.css";
 import { WordDefinition } from "~/app/components/server/WordDefinition.js";
+import { Loading } from "~/app/components/Loading.js";
 
 const imageHeight = 250;
 
@@ -75,7 +76,9 @@ export default (): JSX.Element => {
       <Splash>
         <div className={definitionStyles.container}>
           <div className={definitionStyles.definition}>
-            {state === "loading" || !loaderDefinition ? (
+            {!loaderDefinition ? (
+              <Loading />
+            ) : state === "loading" ? (
               <WordDefinition
                 actionable
                 className={utilityStyles.loading}
