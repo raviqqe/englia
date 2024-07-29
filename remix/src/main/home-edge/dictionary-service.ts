@@ -6,7 +6,7 @@ import {
   WiktionaryDictionaryService,
   type DictionaryService,
 } from "@dictionary/application/infrastructure";
-import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/node";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
