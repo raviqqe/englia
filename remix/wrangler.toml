@@ -2,7 +2,7 @@ name = "dictionary-remix"
 compatibility_date = "2024-07-18"
 pages_build_output_dir = "./build/client"
 
-[[env.preview.kv_namespaces]]
+[[kv_namespaces]]
 binding = "dictionary"
 id = "5672bdd70e22458ea0436928de59267a"
 
