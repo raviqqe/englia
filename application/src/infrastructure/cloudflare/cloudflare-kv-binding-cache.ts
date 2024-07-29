@@ -10,7 +10,7 @@ export class CloudflareKvBindingCache<T>
 {
   public static storage = new AsyncLocalStorage<KVNamespace>();
 
-  constructor(private namespace: string[]) {
+  constructor(private readonly namespace: string[]) {
     super();
   }
 

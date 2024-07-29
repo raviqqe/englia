@@ -1,4 +1,4 @@
-import { KVNamespace } from "@cloudflare/workers-types";
+import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/node";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
@@ -29,6 +29,6 @@ export const loader = ({
 }: LoaderFunctionArgs): Promise<Response> =>
   CloudflareKvBindingCache.storage.run(
     // TODO Remove this conversion?
-    context.cloudflare.env.dictionary as KVNamespace<string>,
+    context.cloudflare.env.dictionary as KVNamespace,
     () => get(request),
   );
