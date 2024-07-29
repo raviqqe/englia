@@ -11,7 +11,7 @@ import {
 } from "@remix-run/react";
 import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
-import { type LoaderFunctionArgs } from "react-router";
+import { LoaderFunction } from "@remix-run/cloudflare";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
@@ -68,9 +68,10 @@ export const meta: MetaFunction<typeof loader> = ({
   ]);
 };
 
-export const loader = async ({
+export const loader: LoaderFunction = async ({
+  context,
   params: { word = "" },
-}: LoaderFunctionArgs): Promise<
+}): Promise<
   TypedDeferredData<{
     definition: domain.WordDefinition | null;
     loaderDefinition: domain.WordDefinition;
@@ -79,6 +80,7 @@ export const loader = async ({
     wikipediaPage: Promise<WikipediaPage | null>;
   }>
 > => {
+  console.log(context.cloudflare.env.dictionary);
   const [definition, loaderDefinition, loaderSimilarWords] = await Promise.all([
     wordDefinitionFinder.find(word),
     wordDefinitionFinder.find(configuration.loaderWord),
