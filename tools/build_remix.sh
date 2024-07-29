@@ -4,6 +4,7 @@ set -e
 
 npm ci
 
-npm -ws run build
+$(dirname $0)/build_libraries.sh
 
+cd remix
 npm run build
