@@ -79,7 +79,7 @@
     "@builder.io/partytown": "^0.10.2",
     "@playwright/test": "^1.45.3",
     "@prettier/plugin-xml": "^3.4.1",
-    "@raviqqe/eslint-config": "^3.0.4",
+    "@raviqqe/eslint-config": "^3.0.5",
     "@raviqqe/react-tsconfig": "^1.1.0",
     "@remix-run/dev": "^2.10.3",
     "@testing-library/react": "^16.0.0",
