@@ -3,10 +3,10 @@ import {
   AwsS3Bucket,
   AwsS3Cache,
   CachedDictionaryService,
-  CloudflareKvCache,
   WiktionaryDictionaryService,
   type DictionaryService,
 } from "@dictionary/application/infrastructure";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
@@ -29,10 +29,8 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
       ),
     ),
   ),
-  new CloudflareKvCache(
-    environment.cloudflare.accountId,
-    environment.cloudflare.apiToken,
-    environment.cloudflare.kv.namespaceId,
-    ["word-definitions", `v${configuration.wordDefinition.version}`],
-  ),
+  new CloudflareKvBindingCache([
+    "word-definitions",
+    `v${configuration.wordDefinition.version}`,
+  ]),
 );

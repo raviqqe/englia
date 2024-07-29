@@ -1,6 +1,8 @@
+import { type KVNamespace } from "@cloudflare/workers-types";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
@@ -21,5 +23,12 @@ const get = rpcServer.query(
 
 export type Get = typeof get;
 
-export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
-  get(request);
+export const loader = ({
+  context,
+  request,
+}: LoaderFunctionArgs): Promise<Response> =>
+  CloudflareKvBindingCache.storage.run(
+    // TODO Remove this conversion?
+    context.cloudflare.env.dictionary as KVNamespace,
+    () => get(request),
+  );
