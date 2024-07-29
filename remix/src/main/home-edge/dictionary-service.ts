@@ -3,7 +3,7 @@ import {
   AwsS3Bucket,
   AwsS3Cache,
   CachedDictionaryService,
-  CloudflareKvCache,
+  CloudflareKvBindingCache,
   WiktionaryDictionaryService,
   type DictionaryService,
 } from "@dictionary/application/infrastructure";
@@ -29,10 +29,8 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
       ),
     ),
   ),
-  new CloudflareKvCache(
-    environment.cloudflare.accountId,
-    environment.cloudflare.apiToken,
-    environment.cloudflare.kv.namespaceId,
-    ["word-definitions", `v${configuration.wordDefinition.version}`],
-  ),
+  new CloudflareKvBindingCache([
+    "word-definitions",
+    `v${configuration.wordDefinition.version}`,
+  ]),
 );

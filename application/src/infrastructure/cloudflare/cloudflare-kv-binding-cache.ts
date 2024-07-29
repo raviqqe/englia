@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { type KVNamespace } from "@cloudflare/workers-types";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
+import { buildKey } from "../redis/utility.js";
 
 export class CloudflareKvBindingCache<T>
   extends Cache<T>
@@ -9,27 +10,35 @@ export class CloudflareKvBindingCache<T>
 {
   public static storage = new AsyncLocalStorage<KVNamespace>();
 
-  private get store(): KVNamespace {
-    const namespace = CloudflareKvBindingCache.storage.getStore();
+  constructor(private namespace: string[]) {
+    super();
+  }
 
-    if (!namespace) {
+  private get kv(): KVNamespace {
+    const store = CloudflareKvBindingCache.storage.getStore();
+
+    if (!store) {
       throw new Error("KV namespace not initialized");
     }
 
-    return namespace;
+    return store;
   }
 
   public async get(key: string): Promise<T | undefined> {
-    const value = await this.store.get(key);
+    const value = await this.kv.get(this.buildKey(key));
 
     return value ? (JSON.parse(value) as T) : undefined;
   }
 
   public async set(key: string, value: T): Promise<void> {
-    await this.store.put(key, JSON.stringify(value));
+    await this.kv.put(this.buildKey(key), JSON.stringify(value));
   }
 
   public async delete(key: string): Promise<void> {
-    await this.store.delete(key);
+    await this.kv.delete(this.buildKey(key));
+  }
+
+  private buildKey(key: string): string {
+    return buildKey(this.namespace, key);
   }
 }
