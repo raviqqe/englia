@@ -18,6 +18,7 @@ export default [
   {
     rules: {
       "@typescript-eslint/no-unnecessary-condition": "off",
+      "import-x/no-cycle": "off",
       "import-x/no-unresolved": "off",
     },
   },

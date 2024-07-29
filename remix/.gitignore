@@ -1,2 +1,2 @@
-.sentryclirc
-.vercel
+.sentryrc
+cloudflare-worker.d.ts

@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
   Await,
   type MetaFunction,
@@ -11,7 +12,6 @@ import {
 } from "@remix-run/react";
 import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
-import { type LoaderFunctionArgs } from "react-router";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
