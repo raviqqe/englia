@@ -100,6 +100,10 @@ resource "cloudflare_pages_project" "main" {
       placement {
         mode = "smart"
       }
+
+      kv_namespaces = {
+        KV = module.staging_stack.cloudflare_kv_binding.kv_id
+      }
     }
 
     production {
@@ -109,6 +113,10 @@ resource "cloudflare_pages_project" "main" {
 
       placement {
         mode = "smart"
+      }
+
+      kv_namespaces = {
+        KV = module.production_stack.cloudflare_kv_binding.kv_id
       }
     }
   }
