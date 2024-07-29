@@ -5,8 +5,8 @@ import {
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
-import { clientApiClient } from "~/main/client/client-api-client.js";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 
 type Props = Pick<
   PreviewProps,
