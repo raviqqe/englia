@@ -46,6 +46,10 @@ resource "cloudflare_pages_project" "remix" {
       placement {
         mode = "smart"
       }
+
+      kv_namespaces = {
+        KV = module.staging_stack.cloudflare_kv_namespace_id
+      }
     }
 
     production {
@@ -55,6 +59,10 @@ resource "cloudflare_pages_project" "remix" {
 
       placement {
         mode = "smart"
+      }
+
+      kv_namespaces = {
+        KV = module.production_stack.cloudflare_kv_namespace_id
       }
     }
   }
