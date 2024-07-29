@@ -1,5 +1,3 @@
-import { Await } from "@remix-run/react";
-import { Suspense, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {
@@ -8,6 +6,7 @@ import {
 } from "../WordDefinitionPreview.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
+import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 
 type Props = Pick<
   PreviewProps,
@@ -18,12 +17,12 @@ export const WordDefinitionPreview = ({
   word,
   ...props
 }: Props): JSX.Element => {
-  const partsOfSpeech = useMemo(
-    () => clientApiClient.listPartsOfSpeech(word),
+  const definition = useAsyncMemo(
+    () => clientApiClient.findSimpleWordDefinition(word),
     [word],
   );
-  const definition = useMemo(
-    () => clientApiClient.findSimpleWordDefinition(word),
+  const partsOfSpeech = useAsyncMemo(
+    () => clientApiClient.listPartsOfSpeech(word),
     [word],
   );
 
@@ -31,24 +30,20 @@ export const WordDefinitionPreview = ({
     <Preview
       {...props}
       description={
-        <Suspense fallback={<LoadingText />}>
-          <Await resolve={definition}>
-            {(definition) => (
-              <WordDefinitionPreviewDescription>
-                {definition?.description ?? ""}
-              </WordDefinitionPreviewDescription>
-            )}
-          </Await>
-        </Suspense>
+        definition ? (
+          <WordDefinitionPreviewDescription>
+            {definition?.description ?? ""}
+          </WordDefinitionPreviewDescription>
+        ) : (
+          <LoadingText />
+        )
       }
       partsOfSpeech={
-        <Suspense fallback={<LoadingText />}>
-          <Await resolve={partsOfSpeech}>
-            {(partsOfSpeech) => (
-              <PartOfSpeechList partsOfSpeech={partsOfSpeech ?? []} />
-            )}
-          </Await>
-        </Suspense>
+        partsOfSpeech ? (
+          <PartOfSpeechList partsOfSpeech={partsOfSpeech ?? []} />
+        ) : (
+          <LoadingText />
+        )
       }
       word={word}
     />
