@@ -1,5 +1,5 @@
 import { type KVNamespace } from "@cloudflare/workers-types";
-import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/node";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
