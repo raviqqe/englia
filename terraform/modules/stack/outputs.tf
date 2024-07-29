@@ -13,3 +13,7 @@ output "cloudflare_secrets" {
     CLOUDFLARE_R2_SECRET_ACCESS_KEY = sha256(cloudflare_api_token.main.value)
   }
 }
+
+output "cloudflare_kv_namespace_id" {
+  value = cloudflare_workers_kv_namespace.main.id
+}

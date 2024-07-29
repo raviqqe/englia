@@ -102,7 +102,7 @@ resource "cloudflare_pages_project" "main" {
       }
 
       kv_namespaces = {
-        KV = module.staging_stack.cloudflare_kv_binding.kv_id
+        KV = module.staging_stack.cloudflare_kv_namespace_id
       }
     }
 
@@ -116,7 +116,7 @@ resource "cloudflare_pages_project" "main" {
       }
 
       kv_namespaces = {
-        KV = module.production_stack.cloudflare_kv_binding.kv_id
+        KV = module.production_stack.cloudflare_kv_namespace_id
       }
     }
   }
