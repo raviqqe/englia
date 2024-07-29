@@ -9,7 +9,7 @@
     "start": "remix vite:dev",
     "build": "src/scripts/build.sh",
     "build:tsc": "tsc",
-    "build:cloudflare": "wrangler types",
+    "build:cloudflare": "wrangler types src/worker-configuration.d.ts",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
