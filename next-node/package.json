@@ -24,7 +24,7 @@
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
     "@raviqqe/loscore": "^0.2.4",
-    "cspell": "^8.11.0",
+    "cspell": "^8.12.1",
     "next": "^14.2.5",
     "onerpc": "^0.5.2",
     "valibot": "^0.36.0"
