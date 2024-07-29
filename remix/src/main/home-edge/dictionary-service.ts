@@ -3,10 +3,10 @@ import {
   AwsS3Bucket,
   AwsS3Cache,
   CachedDictionaryService,
-  CloudflareKvBindingCache,
   WiktionaryDictionaryService,
   type DictionaryService,
 } from "@dictionary/application/infrastructure";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/node";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { jsonHttpClient } from "../edge/json-http-client.js";
