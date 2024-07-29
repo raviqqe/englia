@@ -2,9 +2,11 @@
 
 set -e
 
+directory=$(dirname $0)
+
 npm ci
 
-$(dirname $0)/build_libraries.sh
+$directory/build_libraries.sh
 
-cd remix
+cd $directory/../remix
 npm run build
