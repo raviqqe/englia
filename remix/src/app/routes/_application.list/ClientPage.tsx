@@ -39,7 +39,7 @@ export const Page = (): JSX.Element => {
               </li>
               {(lists ?? []).map((list) => (
                 <li className={styles.item} key={list.id}>
-                  <WordListLink to={`/list/${list.id}`} list={list} />
+                  <WordListLink list={list} to={`/list/${list.id}`} />
                 </li>
               ))}
             </WordListList>

@@ -33,10 +33,10 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
       <Title>
         <BreadcrumbList>
           {[
-            <Breadcrumb to="/list" key={0}>
+            <Breadcrumb key={0} to="/list">
               Word Lists
             </Breadcrumb>,
-            <Breadcrumb to={`/list/${id}`} key={1}>
+            <Breadcrumb key={1} to={`/list/${id}`}>
               {list?.name ?? emptyName}
             </Breadcrumb>,
           ]}

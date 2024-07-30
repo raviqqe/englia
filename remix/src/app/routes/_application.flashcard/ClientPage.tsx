@@ -38,8 +38,8 @@ export const Page = (): JSX.Element => {
                 {lists.map((list) => (
                   <li key={list.id}>
                     <WordListLink
-                      to={`/flashcard/list/${list.id}`}
                       list={list}
+                      to={`/flashcard/list/${list.id}`}
                     />
                   </li>
                 ))}
