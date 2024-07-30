@@ -1,4 +1,4 @@
-import { MetaFunction } from "@remix-run/react";
+import { type MetaFunction } from "@remix-run/react";
 import { Menu } from "./Menu.js";
 import styles from "./route.module.css";
 import { Title } from "~/app/components/Title.js";
