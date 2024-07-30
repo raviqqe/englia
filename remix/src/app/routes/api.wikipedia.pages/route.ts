@@ -1,3 +1,4 @@
+import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
@@ -25,6 +26,6 @@ export const loader = ({
   context,
   request,
 }: LoaderFunctionArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.dictionary as never).run(() =>
-    get(request),
+  new CloudflareBinder(context.cloudflare.env.dictionary as KVNamespace).run(
+    () => get(request),
   );
