@@ -2,7 +2,7 @@ import { useParams } from "@remix-run/react";
 import { DoneButton } from "./DoneButton.js";
 import { ListName } from "./ListName.js";
 import { SearchHistory } from "./SearchHistory.js";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
 import { Title } from "~/app/components/Title.js";
