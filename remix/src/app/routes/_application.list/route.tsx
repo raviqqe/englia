@@ -1,7 +1,7 @@
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./route.module.scss";
+import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js";
