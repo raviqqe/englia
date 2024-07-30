@@ -20,7 +20,7 @@ const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Lists") }]);
 
-export const Page = (): JSX.Element => {
+export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
   const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
