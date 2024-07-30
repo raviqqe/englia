@@ -1,5 +1,5 @@
 import { type KVNamespace } from "@cloudflare/workers-types";
-import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
+import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
@@ -27,8 +27,6 @@ export const loader = ({
   context,
   request,
 }: LoaderFunctionArgs): Promise<Response> =>
-  CloudflareKvBindingCache.storage.run(
-    // TODO Remove this conversion?
+  new CloudflareBinder(
     context.cloudflare.env.dictionary as KVNamespace,
-    () => get(request),
-  );
+  ).run(() => get(request));

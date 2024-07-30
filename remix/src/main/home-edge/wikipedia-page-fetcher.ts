@@ -1,13 +1,14 @@
 import {
   AwsS3Bucket,
   AwsS3Cache,
-  CloudflareKvCache,
   WikipediaPageFetcher,
 } from "@dictionary/application/infrastructure";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "~/environment.js";
 
+// TODO Rename this to `WikipediaService`?
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(
     jsonHttpClient,
@@ -18,10 +19,5 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
       }),
     ),
   ),
-  new CloudflareKvCache(
-    environment.cloudflare.accountId,
-    environment.cloudflare.apiToken,
-    environment.cloudflare.kv.namespaceId,
-    ["wikipedia-pages", "v1"],
-  ),
+  new CloudflareKvBindingCache(["wikipedia-pages", "v1"]),
 );

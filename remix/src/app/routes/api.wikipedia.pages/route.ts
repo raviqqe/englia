@@ -1,3 +1,5 @@
+import { type KVNamespace } from "@cloudflare/workers-types";
+import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { valibot } from "onerpc/validation";
@@ -20,5 +22,10 @@ const get = rpcServer.query(
 
 export type Get = typeof get;
 
-export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
-  get(request);
+export const loader = ({
+  context,
+  request,
+}: LoaderFunctionArgs): Promise<Response> =>
+  new CloudflareBinder(context.cloudflare.env.dictionary as KVNamespace).run(
+    () => get(request),
+  );
