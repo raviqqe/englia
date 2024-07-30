@@ -14,10 +14,12 @@ import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useMemoRetry } from "~/app/hooks/memo-retry.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
+import { MetaFunction } from "@remix-run/react";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
-export const metadata: Metadata = { title: createTitle("Word Lists") };
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Word Lists") }]);
 
 export const Page = (): JSX.Element => {
   const settings = useSettings();
