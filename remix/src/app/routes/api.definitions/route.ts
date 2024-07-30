@@ -28,5 +28,5 @@ export const loader = ({
   request,
 }: LoaderFunctionArgs): Promise<Response> =>
   new CloudflareBinder(
-    context.cloudflare.env.dictionary as KVNamespace<string>,
+    context.cloudflare.env.dictionary as KVNamespace,
   ).run(() => get(request));
