@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import { AddToListModal } from "./AddToListModal.js";
 import { FlatButton } from "~/app/components/FlatButton.js";
