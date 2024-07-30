@@ -16,10 +16,10 @@ export default (): JSX.Element => {
         <Title>
           <BreadcrumbList>
             {[
-              <Breadcrumb href="/history" key={0}>
+              <Breadcrumb to="/history" key={0}>
                 Add to Word List
               </Breadcrumb>,
-              <Breadcrumb href={`/history/add-to-list/${id}`} key={1}>
+              <Breadcrumb to={`/history/add-to-list/${id}`} key={1}>
                 <ListName id={id} />
               </Breadcrumb>,
             ]}
