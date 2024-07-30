@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { createTitle } from "~/app/utility.js";
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./page.module.scss";
+import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js";
