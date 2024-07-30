@@ -1,5 +1,4 @@
-import { type Metadata } from "next";
-import { createTitle } from "~/app/utility.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./route.module.scss";
