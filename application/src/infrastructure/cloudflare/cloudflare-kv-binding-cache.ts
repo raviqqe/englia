@@ -1,21 +1,19 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import { type KVNamespace } from "@cloudflare/workers-types";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";
+import { CloudflareBinder } from "./cloudflare-binder.js";
 
 export class CloudflareKvBindingCache<T>
   extends Cache<T>
   implements DeletableCache
 {
-  public static storage = new AsyncLocalStorage<KVNamespace>();
-
   constructor(private readonly namespace: string[]) {
     super();
   }
 
   private get kv(): KVNamespace {
-    const store = CloudflareKvBindingCache.storage.getStore();
+    const store = CloudflareBinder.kv;
 
     if (!store) {
       throw new Error("KV namespace not initialized");
