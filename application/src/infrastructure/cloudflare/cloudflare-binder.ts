@@ -1,12 +1,10 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import { type KVNamespace } from "@cloudflare/workers-types";
+import { CloudflareKvBindingCache } from "./cloudflare-kv-binding-cache.js";
 
 export class CloudflareBinder {
-  public static storage = new AsyncLocalStorage<KVNamespace>();
-
-  constructor() {}
+  constructor(private readonly kv: KVNamespace) {}
 
   public run<T>(callback: () => T): T {
-    return callback();
+    return CloudflareKvBindingCache.storage.run(this.kv, callback);
   }
 }
