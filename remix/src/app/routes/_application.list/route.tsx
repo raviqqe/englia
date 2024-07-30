@@ -1,6 +1,7 @@
+import { type MetaFunction } from "@remix-run/react";
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js";
@@ -11,11 +12,15 @@ import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useMemoRetry } from "~/app/hooks/memo-retry.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
-export const Page = (): JSX.Element => {
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Word Lists") }]);
+
+export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
   const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);

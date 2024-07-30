@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
+import { useParams } from "@remix-run/react";
 import { useAsyncRetry } from "react-use";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
 import { Loading } from "~/app/components/Loading.js";
@@ -16,15 +17,9 @@ const fakeList = {
   time: new Date(),
 };
 
-interface Props {
-  params: { id: string };
-}
-
-export const Page = ({ params: { id } }: Props): JSX.Element => {
-  const { value, retry } = useAsyncRetry(
-    async () => wordListFinder.find(id),
-    [],
-  );
+export default (): JSX.Element => {
+  const { id = "" } = useParams();
+  const { value, retry } = useAsyncRetry(() => wordListFinder.find(id), []);
   const fake = useFake();
   const list = fake ? fakeList : value;
 
