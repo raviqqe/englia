@@ -1,5 +1,3 @@
-
-
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -40,8 +38,8 @@ export const Page = (): JSX.Element => {
                 {lists.map((list) => (
                   <li key={list.id}>
                     <WordListLink
-                      href={`/flashcard/list/${list.id}`}
                       list={list}
+                      to={`/flashcard/list/${list.id}`}
                     />
                   </li>
                 ))}

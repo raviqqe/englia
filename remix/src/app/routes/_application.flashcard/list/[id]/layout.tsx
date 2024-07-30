@@ -17,10 +17,10 @@ export default ({ params: { id }, children }: Props): JSX.Element => (
       <Title>
         <BreadcrumbList>
           {[
-            <Breadcrumb href="/flashcard" key={0}>
+            <Breadcrumb key={0} to="/flashcard">
               Flashcards
             </Breadcrumb>,
-            <Breadcrumb href={`/flashcard/list/${id}`} key={1}>
+            <Breadcrumb key={1} to={`/flashcard/list/${id}`}>
               <ListName />
             </Breadcrumb>,
           ]}

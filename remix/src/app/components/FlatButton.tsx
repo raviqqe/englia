@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./FlatButton.module.scss";
+import styles from "./FlatButton.module.css";
 
 const classes = classNames.bind(styles);
 

@@ -1,11 +1,12 @@
-import { type Metadata } from "next";
+import { type MetaFunction } from "@remix-run/react";
 import { Menu } from "./Menu.js";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Title } from "~/app/components/Title.js";
 import { SearchHistory } from "~/app/components/client/SearchHistory.js";
-import { createTitle } from "~/app/utility.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 
-export const metadata: Metadata = { title: createTitle("Search History") };
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Search History") }]);
 
 export default (): JSX.Element => (
   <main className={styles.container}>

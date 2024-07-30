@@ -1,5 +1,3 @@
-
-
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "react-use";
 import styles from "./page.module.scss";
@@ -35,10 +33,10 @@ export const Page = ({ params: { id } }: Props): JSX.Element => {
       <Title>
         <BreadcrumbList>
           {[
-            <Breadcrumb href="/list" key={0}>
+            <Breadcrumb key={0} to="/list">
               Word Lists
             </Breadcrumb>,
-            <Breadcrumb href={`/list/${id}`} key={1}>
+            <Breadcrumb key={1} to={`/list/${id}`}>
               {list?.name ?? emptyName}
             </Breadcrumb>,
           ]}

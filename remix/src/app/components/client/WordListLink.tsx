@@ -1,28 +1,25 @@
 import { type WordList } from "@dictionary/domain";
+import { Link } from "@remix-run/react";
 import classNames from "classnames";
-import { defaultImport } from "default-import";
-import defaultLink from "next/link.js";
 import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.scss";
 import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
-const Link = defaultImport(defaultLink);
-
 interface Props {
   className?: string;
   list: WordList;
-  href: string;
+  to: string;
 }
 
 export const WordListLink = memo(
-  ({ className, list, href }: Props): JSX.Element => {
+  ({ className, list, to }: Props): JSX.Element => {
     const iterable = useMemo(() => wordListWordLister.list(list.id), [list.id]);
     const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (
-      <Link className={classNames(styles.container, className)} href={href}>
+      <Link className={classNames(styles.container, className)} to={to}>
         <h2 className={styles.title}>{list.name}</h2>
         {!words ? (
           <LoadingText />

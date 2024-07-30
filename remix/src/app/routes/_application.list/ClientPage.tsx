@@ -1,5 +1,3 @@
-
-
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./page.module.scss";
@@ -41,7 +39,7 @@ export const Page = (): JSX.Element => {
               </li>
               {(lists ?? []).map((list) => (
                 <li className={styles.item} key={list.id}>
-                  <WordListLink href={`/list/${list.id}`} list={list} />
+                  <WordListLink list={list} to={`/list/${list.id}`} />
                 </li>
               ))}
             </WordListList>

@@ -1,0 +1,7 @@
+.container {
+  composes: container from "../_application.history/route.module.css";
+}
+
+.header {
+  composes: header from "../_application.history/route.module.css";
+}

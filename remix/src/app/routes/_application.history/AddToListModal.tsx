@@ -1,9 +1,7 @@
-
-
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./AddToListModal.module.scss";
+import styles from "./AddToListModal.module.css";
 import { CloseIconButton } from "~/app/components/CloseIconButton.js";
 import { Dialog } from "~/app/components/Dialog.js";
 import { Loading } from "~/app/components/Loading.js";
@@ -41,8 +39,8 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
             {lists.map((list) => (
               <li key={list.id}>
                 <WordListLink
-                  href={`/history/add-to-list/${list.id}`}
                   list={list}
+                  to={`/history/add-to-list/${list.id}`}
                 />
               </li>
             ))}
