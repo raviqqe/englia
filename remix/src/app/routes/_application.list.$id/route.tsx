@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "react-use";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
 import { Loading } from "~/app/components/Loading.js";
@@ -17,7 +17,7 @@ const fakeList = {
   time: new Date(),
 };
 
-export const Page = (): JSX.Element => {
+export default (): JSX.Element => {
   const { id = "" } = useParams();
   const { value, retry } = useAsyncRetry(() => wordListFinder.find(id), []);
   const fake = useFake();
