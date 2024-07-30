@@ -4,9 +4,17 @@ compatibility_date = "2024-07-18"
 pages_build_output_dir = "./build/client"
 
 [[kv_namespaces]]
-binding = "dictionary"
+binding = "kv"
 id = "5672bdd70e22458ea0436928de59267a"
 
+[[r2_buckets]]
+binding = "r2"
+bucket_name = "dictionary-staging"
+
 [[env.production.kv_namespaces]]
-binding = "dictionary"
+binding = "kv"
 id = "c98ed76268fd441cabd707fe0956f4d6"
+
+[[env.production.r2_buckets]]
+binding = "r2"
+bucket_name = "dictionary-production"
