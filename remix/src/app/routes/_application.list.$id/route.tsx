@@ -9,6 +9,7 @@ import { WordList } from "~/app/components/client/WordList.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
+import { useParams } from "@remix-run/react";
 
 const fakeList = {
   id: "",
@@ -16,15 +17,9 @@ const fakeList = {
   time: new Date(),
 };
 
-interface Props {
-  params: { id: string };
-}
-
-export const Page = ({ params: { id } }: Props): JSX.Element => {
-  const { value, retry } = useAsyncRetry(
-    async () => wordListFinder.find(id),
-    [],
-  );
+export const Page = (): JSX.Element => {
+  const { id = "" } = useParams();
+  const { value, retry } = useAsyncRetry(() => wordListFinder.find(id), []);
   const fake = useFake();
   const list = fake ? fakeList : value;
 
