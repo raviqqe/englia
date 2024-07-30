@@ -8,6 +8,7 @@ import { CachedJsonHttpClient } from "@dictionary/http";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "@/environment.js";
 
+// TODO Rename this to `WikipediaService`?
 export const wikipediaPageFetcher = new WikipediaPageFetcher(
   new CachedJsonHttpClient(
     jsonHttpClient,
