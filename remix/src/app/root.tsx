@@ -45,6 +45,8 @@ const contentSecurityPolicy = buildCsp({
 export const headers: HeadersFunction = () => {
   const headers = new Headers([
     ["content-security-policy", contentSecurityPolicy],
+    ["cross-origin-opener-policy", "same-origin-allow-popups"],
+    ["document-policy", "js-profiling"],
     ["referrer-policy", "same-origin"],
     [
       "strict-transport-security",
@@ -53,7 +55,6 @@ export const headers: HeadersFunction = () => {
     ["x-content-type-options", "nosniff"],
     ["x-dns-prefetch-control", "on"],
     ["x-frame-options", "DENY"],
-    ["document-policy", "js-profiling"],
   ]);
 
   for (const [key, value] of buildQueryRouteHeaders(
