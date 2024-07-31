@@ -1,7 +1,5 @@
-
-
 import { useEffect } from "react";
-import { useWordList } from "./hooks/word-list.js";
+import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { Loading } from "~/app/components/Loading.js";
 
 export default (): JSX.Element => {
