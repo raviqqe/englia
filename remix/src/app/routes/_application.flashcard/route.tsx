@@ -1,7 +1,8 @@
+import { createTitle, mergeMeta } from "~/app/utility.js";
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
-import styles from "./page.module.scss";
+import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Section } from "~/app/components/Section.js";
@@ -12,10 +13,14 @@ import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";
+import { MetaFunction } from "@remix-run/react";
+
+export const meta: MetaFunction = ({ matches }) =>
+  mergeMeta(matches, [{ title: createTitle("Flashcards") }]);
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
-export const Page = (): JSX.Element => {
+export default (): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo(() => flashcardWordListLister.list(), []);
   const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
