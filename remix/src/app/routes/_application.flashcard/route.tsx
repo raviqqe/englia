@@ -1,4 +1,4 @@
-import { createTitle, mergeMeta } from "~/app/utility.js";
+import { type MetaFunction } from "@remix-run/react";
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -12,8 +12,8 @@ import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";
-import { MetaFunction } from "@remix-run/react";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Flashcards") }]);
