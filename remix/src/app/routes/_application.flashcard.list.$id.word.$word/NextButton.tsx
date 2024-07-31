@@ -1,14 +1,12 @@
-
-
-import { useWordList } from "../hooks/word-list.js";
+import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { Button } from "~/app/components/Button.js";
 
-export const RetryButton = (): JSX.Element => {
+export const NextButton = (): JSX.Element => {
   const { next } = useWordList();
 
   return (
     <Button onClick={() => next?.()} theme="secondary">
-      Retry
+      Next
     </Button>
   );
 };
