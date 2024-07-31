@@ -202,10 +202,10 @@ resource "cloudflare_ruleset" "firebase_auth_origin" {
   rules {
     action = "route"
     action_parameters {
-      host_header = "some.host"
+      host_header = "englia.app"
+
       origin {
-        host = "some.host"
-        port = 80
+        host = "dictionary-d4b4f.firebaseapp.com"
       }
     }
 
@@ -213,27 +213,6 @@ resource "cloudflare_ruleset" "firebase_auth_origin" {
       starts_with(http.request.uri.path, "/__/auth/")
     EOT
     description = "Firebase authentication origin"
-    enabled     = true
-  }
-}
-resource "cloudflare_ruleset" "http_origin_example" {
-  zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
-  name        = "Change to some origin"
-  description = "Change origin for a route"
-  kind        = "zone"
-  phase       = "http_request_origin"
-
-  rules {
-    action = "route"
-    action_parameters {
-      host_header = "some.host"
-      origin {
-        host = "some.host"
-        port = 80
-      }
-    }
-    expression  = "(http.request.uri.path matches \"^/api/\")"
-    description = "change origin to some.host"
     enabled     = true
   }
 }
