@@ -1,6 +1,4 @@
-
-
-import { useWordList } from "../hooks/word-list.js";
+import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { Button } from "~/app/components/Button.js";
 
 export const RetryButton = (): JSX.Element => {
