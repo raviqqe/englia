@@ -1,4 +1,4 @@
-@use "../search.module.scss";
+@use "../search.module";
 
 .barLessContainer {
   @extend .barLessContainer;
@@ -6,6 +6,7 @@
 
 .content {
   @extend .content;
+
   gap: 2rem;
   max-width: var(--max-component-width);
 }
