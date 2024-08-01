@@ -1,8 +1,8 @@
-import { useRouter } from "next/navigation.js";
+import { useNavigate } from "@remix-run/react";
 import { Button } from "~/app/components/Button.js";
 
 export const DoneButton = (): JSX.Element => {
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  return <Button onClick={() => router.back()}>Done</Button>;
+  return <Button onClick={() => navigate(-1)}>Done</Button>;
 };

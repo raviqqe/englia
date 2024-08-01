@@ -1,15 +1,12 @@
-
-
 import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
-import { useRouter } from "next/navigation.js";
+import { useNavigate } from "@remix-run/react";
 import {
   createContext,
   type ReactNode,
   use,
   useCallback,
   useMemo,
-  useEffect,
 } from "react";
 import { useSessionStorage } from "react-use";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
@@ -36,7 +33,7 @@ interface Props {
 }
 
 export const WordListProvider = ({ id, children }: Props): JSX.Element => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
   const allWords = useAsyncMemo(
     () => wordListRepository.listAllWords(id),
@@ -54,14 +51,10 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     [id, word],
   );
 
-  useEffect(() => {
-    router.prefetch(href);
-  }, [href, router]);
-
   const next = useCallback(() => {
     setWords(word ? restWords : shuffle(allWords ?? []));
-    router.push(href);
-  }, [router, allWords, word, restWords, setWords, href]);
+    navigate(href);
+  }, [allWords, word, restWords, setWords, href, navigate]);
 
   const start = useCallback(() => {
     const [word, ...restWords] = shuffle(allWords ?? []);
@@ -71,8 +64,8 @@ export const WordListProvider = ({ id, children }: Props): JSX.Element => {
     }
 
     setWords(restWords);
-    router.push(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
-  }, [router, id, allWords, setWords]);
+    navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+  }, [id, allWords, setWords, navigate]);
 
   return (
     <Context.Provider
