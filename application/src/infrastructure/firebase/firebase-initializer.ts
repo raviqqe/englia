@@ -3,7 +3,6 @@ import {
   type FirebaseOptions,
   initializeApp,
 } from "firebase/app";
-import { isBrowser } from "../utility.js";
 
 type FirebaseConfiguration = Required<
   Pick<FirebaseOptions, "apiKey" | "projectId">
@@ -14,9 +13,6 @@ export class FirebaseInitializer {
 
   public initialize(): FirebaseApp {
     // TODO Enable Firestore persistence when its lite version supports it.
-    return initializeApp({
-      ...this.configuration,
-      ...(isBrowser ? { authDomain: window.location.hostname } : {}),
-    });
+    return initializeApp({ ...this.configuration });
   }
 }
