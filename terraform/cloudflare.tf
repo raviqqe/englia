@@ -202,8 +202,6 @@ resource "cloudflare_ruleset" "firebase_auth_origin" {
   rules {
     action = "route"
     action_parameters {
-      host_header = "remix.englia.app"
-
       origin {
         host = "dictionary-d4b4f.firebaseapp.com"
       }
