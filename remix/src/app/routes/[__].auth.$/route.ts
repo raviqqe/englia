@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 
-const headerKeys = ["content-type", "content-encoding"];
+const headerKeys = ["content-type"];
 
 export const loader = async ({
   request,
@@ -9,8 +9,9 @@ export const loader = async ({
   const url = new URL(request.url);
 
   url.host = configuration.firebase.proxyAuthDomain;
+  url.port = "";
 
-  const response = await fetch(request);
+  const response = await fetch(url);
   const headers = new Headers();
 
   for (const key of headerKeys) {
