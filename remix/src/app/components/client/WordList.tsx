@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
+import { useNavigate } from "@remix-run/react";
 import { defaultImport } from "default-import";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
@@ -22,7 +23,6 @@ import { useMemoRetry } from "~/app/hooks/memo-retry.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
-import { useNavigate } from "@remix-run/react";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 

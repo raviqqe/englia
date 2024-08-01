@@ -4,8 +4,8 @@ import { useNavigate } from "@remix-run/react";
 import {
   createContext,
   type ReactNode,
-  use,
   useCallback,
+  useContext,
   useMemo,
 } from "react";
 import { useSessionStorage } from "react-use";
@@ -25,7 +25,7 @@ const Context = createContext<State>({
   start: null,
 });
 
-export const useWordList = (): State => use(Context);
+export const useWordList = (): State => useContext(Context);
 
 interface Props {
   id: string;

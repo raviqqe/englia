@@ -1,3 +1,4 @@
+import { type MetaFunction, Outlet } from "@remix-run/react";
 import { Suspense } from "react";
 import { ExampleForm } from "./ExampleForm.js";
 import { ExampleTitle } from "./ExampleTitle.js";
@@ -5,14 +6,12 @@ import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { MetaFunction, Outlet } from "@remix-run/react";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Examples") }]);
 
-export default (): JSX.Element => {
-  return (
+export default (): JSX.Element => (
     <main className={styles.container}>
       <div className={styles.content}>
         <ExampleTitle />
@@ -29,4 +28,3 @@ export default (): JSX.Element => {
       <GoogleAd className={styles.ad} />
     </main>
   );
-};

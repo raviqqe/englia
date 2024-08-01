@@ -1,5 +1,6 @@
 import { normalizeText } from "@dictionary/domain";
 import { mapValues } from "@raviqqe/loscore";
+import { useNavigate } from "@remix-run/react";
 import { DescriptionInput } from "./DescriptionInput.js";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
 import { WordInput } from "./WordInput.js";
@@ -8,7 +9,6 @@ import { Button } from "~/app/components/Button.js";
 import { Field } from "~/app/components/Field.js";
 import { Form } from "~/app/components/Form.js";
 import { Label } from "~/app/components/Label.js";
-import { useNavigate } from "@remix-run/react";
 
 interface Props {
   className?: string;
