@@ -21,16 +21,14 @@ export const DescriptionInput = ({ id }: Props): JSX.Element => {
     }
   }, [descriptions, description, setDescription]);
 
-  return descriptions === undefined ? (
-    <Select disabled id={id} />
-  ) : (
+  return (
     <Select
-      disabled={!descriptions.length}
+      disabled={!descriptions?.length}
       id={id}
       onChange={setDescription}
       value={description}
     >
-      {descriptions.map((description) => (
+      {descriptions?.map((description) => (
         <option key={description} value={description}>
           {description}
         </option>

@@ -21,9 +21,7 @@ export const PartOfSpeechInput = ({ id }: Props): JSX.Element => {
     }
   }, [partsOfSpeech, partOfSpeech, setPartOfSpeech]);
 
-  return partsOfSpeech === undefined ? (
-    <Select disabled id={id} />
-  ) : (
+  return (
     <Select
       disabled={!partsOfSpeech?.length}
       id={id}
