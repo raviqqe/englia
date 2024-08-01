@@ -1,9 +1,11 @@
-.container {
-  composes: barLessContainer from "../../search.module.scss";
+@use "../search.module.scss";
+
+.barLessContainer {
+  @extend .barLessContainer;
 }
 
 .content {
-  composes: content from "../../search.module.scss";
+  @extend .content;
   gap: 2rem;
   max-width: var(--max-component-width);
 }
