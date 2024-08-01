@@ -1,16 +1,25 @@
 import configuration from "@dictionary/application/configuration";
-import {
-  type LoaderFunctionArgs,
-  redirect,
-  type TypedResponse,
-} from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 
-export const loader = ({
+const headerKeys = ["content-type", "content-encoding"];
+
+export const loader = async ({
   request,
-}: LoaderFunctionArgs): TypedResponse<never> => {
+}: LoaderFunctionArgs): Promise<Response> => {
   const url = new URL(request.url);
 
   url.host = configuration.firebase.proxyAuthDomain;
 
-  return redirect(url.toString());
+  const response = await fetch(request);
+  const headers = new Headers();
+
+  for (const key of headerKeys) {
+    const value = response.headers.get(key);
+
+    if (value) {
+      headers.set(key, value);
+    }
+  }
+
+  return new Response(response.body, { headers });
 };
