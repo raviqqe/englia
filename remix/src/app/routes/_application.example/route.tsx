@@ -12,19 +12,19 @@ export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Examples") }]);
 
 export default (): JSX.Element => (
-    <main className={styles.container}>
-      <div className={styles.content}>
-        <ExampleTitle />
-        <WelcomeMessage emoji="📦" title="Examples">
-          Experience Englia Examples! Enhance your understanding with
-          AI-generated real-world context. Perfect for learners and wordsmiths
-          alike. Elevate your language journey today!
-        </WelcomeMessage>
-        <Suspense fallback={<Loading />}>
-          <ExampleForm className={styles.form} />
-        </Suspense>
-        <Outlet />
-      </div>
-      <GoogleAd className={styles.ad} />
-    </main>
-  );
+  <main className={styles.container}>
+    <div className={styles.content}>
+      <ExampleTitle />
+      <WelcomeMessage emoji="📦" title="Examples">
+        Experience Englia Examples! Enhance your understanding with AI-generated
+        real-world context. Perfect for learners and wordsmiths alike. Elevate
+        your language journey today!
+      </WelcomeMessage>
+      <Suspense fallback={<Loading />}>
+        <ExampleForm className={styles.form} />
+      </Suspense>
+      <Outlet />
+    </div>
+    <GoogleAd className={styles.ad} />
+  </main>
+);
