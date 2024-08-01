@@ -191,28 +191,3 @@ resource "cloudflare_ruleset" "cache" {
     }
   }
 }
-
-resource "cloudflare_ruleset" "firebase_auth_origin" {
-  zone_id     = cloudflare_zone.main.id
-  name        = "Firebase authentication origin"
-  description = "Firebase authentication origin"
-  kind        = "zone"
-  phase       = "http_request_origin"
-
-  rules {
-    action = "route"
-    action_parameters {
-      host_header = "remix.englia.app"
-
-      origin {
-        host = "dictionary-d4b4f.firebaseapp.com"
-      }
-    }
-
-    expression  = <<-EOT
-      starts_with(http.request.uri.path, "/__/auth/")
-    EOT
-    description = "Firebase authentication origin"
-    enabled     = true
-  }
-}
