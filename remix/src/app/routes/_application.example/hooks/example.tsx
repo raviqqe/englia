@@ -1,8 +1,5 @@
-
-
-import { useParams, useSearchParams } from "next/navigation.js";
-import { type ReactNode, createContext, use, useState } from "react";
-import { decodeParameters } from "~/app/utility.js";
+import { useParams, useSearchParams } from "@remix-run/react";
+import { type ReactNode, createContext, useContext, useState } from "react";
 
 interface ExampleForm {
   description: string;
@@ -28,15 +25,15 @@ const FormContext = createContext<ExampleForm>({
   word: "",
 });
 
-export const useExampleForm = (): ExampleForm => use(FormContext);
+export const useExampleForm = (): ExampleForm => useContext(FormContext);
 
 interface Props {
   children: ReactNode;
 }
 
 export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
-  const parameters = decodeParameters(useParams());
-  const searchParameters = useSearchParams();
+  const parameters = useParams();
+  const [searchParameters] = useSearchParams();
   const [description, setDescription] = useState(
     searchParameters.get("description") ?? "",
   );

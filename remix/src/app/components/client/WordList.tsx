@@ -1,9 +1,7 @@
-
-
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
+import { useNavigate } from "@remix-run/react";
 import { defaultImport } from "default-import";
-import { useRouter } from "next/navigation.js";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -46,7 +44,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const [deletingWords, setDeletingWords] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const fake = useFake();
   const words = fake ? configuration.fake.words : value;
@@ -98,7 +96,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
 
                   await wordListRepository.delete(list.id);
                   setMenuOpen(false);
-                  router.push("/list");
+                  navigate("/list");
                 }}
                 theme="dangerous"
               >

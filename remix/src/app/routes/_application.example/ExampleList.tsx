@@ -1,13 +1,8 @@
-
-
-import { cache, use, useMemo } from "react";
+import { useMemo } from "react";
 import { AiExampleList } from "~/app/components/AiExampleList.js";
 import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
-
-const listVariants = cache(
-  (word: string): Promise<string[]> => clientApiClient.listWordVariants(word),
-);
 
 interface Props {
   description?: string;
@@ -20,7 +15,10 @@ export const ExampleList = ({
   partOfSpeech,
   word,
 }: Props): JSX.Element => {
-  const variants = use(listVariants(word));
+  const variants = useAsyncMemo(
+    () => clientApiClient.listWordVariants(word),
+    [word],
+  );
   const iterable = useMemo(
     () => clientApiClient.listExamples(word, { description, partOfSpeech }),
     [word, partOfSpeech, description],
@@ -28,6 +26,9 @@ export const ExampleList = ({
   const { value } = useAutomaticAsyncIterable(iterable);
 
   return (
-    <AiExampleList list={value?.join("") ?? ""} words={[word, ...variants]} />
+    <AiExampleList
+      list={value?.join("") ?? ""}
+      words={[word, ...(variants ?? [])]}
+    />
   );
 };

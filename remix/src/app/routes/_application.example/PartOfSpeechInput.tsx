@@ -1,33 +1,34 @@
-
-
-import { Suspense, cache, use, useEffect } from "react";
+import { useEffect } from "react";
 import { useExampleForm } from "./hooks/example.js";
 import { Select } from "~/app/components/Select.js";
+import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
-const listPartsOfSpeech = cache(
-  async (word: string): Promise<string[]> =>
-    word ? (await clientApiClient.listPartsOfSpeech(word)) ?? [] : [],
-);
+interface Props {
+  id: string;
+}
 
-const Input = ({ id }: { id: string }): JSX.Element | null => {
+export const PartOfSpeechInput = ({ id }: Props): JSX.Element => {
   const { partOfSpeech, setPartOfSpeech, word } = useExampleForm();
-  const partsOfSpeech = use(listPartsOfSpeech(word));
+  const partsOfSpeech = useAsyncMemo(
+    () => clientApiClient.listPartsOfSpeech(word),
+    [word],
+  );
 
   useEffect(() => {
-    if (!partsOfSpeech.includes(partOfSpeech) && partsOfSpeech[0]) {
+    if (!partsOfSpeech?.includes(partOfSpeech) && partsOfSpeech?.[0]) {
       setPartOfSpeech(partsOfSpeech[0]);
     }
   }, [partsOfSpeech, partOfSpeech, setPartOfSpeech]);
 
   return (
     <Select
-      disabled={!partsOfSpeech.length}
+      disabled={!partsOfSpeech?.length}
       id={id}
       onChange={setPartOfSpeech}
       value={partOfSpeech}
     >
-      {partsOfSpeech.map((part) => (
+      {partsOfSpeech?.map((part) => (
         <option key={part} value={part}>
           {part}
         </option>
@@ -35,13 +36,3 @@ const Input = ({ id }: { id: string }): JSX.Element | null => {
     </Select>
   );
 };
-
-interface Props {
-  id: string;
-}
-
-export const PartOfSpeechInput = ({ id }: Props): JSX.Element => (
-  <Suspense fallback={<Select disabled id={id} />}>
-    <Input id={id} />
-  </Suspense>
-);

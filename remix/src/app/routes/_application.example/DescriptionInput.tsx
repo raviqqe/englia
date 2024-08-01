@@ -1,35 +1,34 @@
-
-
-import { Suspense, cache, use, useEffect } from "react";
+import { useEffect } from "react";
 import { useExampleForm } from "./hooks/example.js";
 import { Select } from "~/app/components/Select.js";
+import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
-const listDescriptions = cache(
-  async (word: string, partOfSpeech: string): Promise<string[]> =>
-    word && partOfSpeech
-      ? clientApiClient.listDescriptions(word, { partOfSpeech })
-      : [],
-);
+interface Props {
+  id: string;
+}
 
-const Input = ({ id }: { id: string }): JSX.Element => {
+export const DescriptionInput = ({ id }: Props): JSX.Element => {
   const { description, partOfSpeech, word, setDescription } = useExampleForm();
-  const descriptions = use(listDescriptions(word, partOfSpeech));
+  const descriptions = useAsyncMemo(
+    () => clientApiClient.listDescriptions(word, { partOfSpeech }),
+    [word, partOfSpeech],
+  );
 
   useEffect(() => {
-    if (!descriptions.includes(description) && descriptions[0]) {
+    if (!descriptions?.includes(description) && descriptions?.[0]) {
       setDescription(descriptions[0]);
     }
   }, [descriptions, description, setDescription]);
 
   return (
     <Select
-      disabled={!descriptions.length}
+      disabled={!descriptions?.length}
       id={id}
       onChange={setDescription}
       value={description}
     >
-      {descriptions.map((description) => (
+      {descriptions?.map((description) => (
         <option key={description} value={description}>
           {description}
         </option>
@@ -37,13 +36,3 @@ const Input = ({ id }: { id: string }): JSX.Element => {
     </Select>
   );
 };
-
-interface Props {
-  id: string;
-}
-
-export const DescriptionInput = ({ id }: Props): JSX.Element => (
-  <Suspense fallback={<Select disabled id={id} />}>
-    <Input id={id} />
-  </Suspense>
-);
