@@ -20,31 +20,32 @@ import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 
-const contentSecurityPolicy = buildCsp({
-  directives: {
-    baseUri: ["'none'"],
-    defaultSrc: ["'self'", "https:"],
-    fontSrc: ["'self'", "data:", "https:"],
-    frameAncestors: [
-      "'self'",
-      "localhost:*",
-      configuration.domain.main,
-      "*.vercel.app",
-    ],
-    frameSrc: ["'self'", "https:"],
-    imgSrc: ["'self'", "data:", "https:"],
-    manifestSrc: ["'self'"],
-    mediaSrc: ["'none'"],
-    objectSrc: ["'none'"],
-    reportUri: [configuration.sentry.csp.reportUri],
-    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
-    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
-  },
-});
+//const contentSecurityPolicy = buildCsp({
+//  directives: {
+//    baseUri: ["'none'"],
+//    defaultSrc: ["'self'", "https:"],
+//    fontSrc: ["'self'", "data:", "https:"],
+//    frameAncestors: [
+//      "'self'",
+//      "localhost:*",
+//      configuration.domain.main,
+//      "*.vercel.app",
+//    ],
+//    frameSrc: ["'self'", "https:"],
+//    imgSrc: ["'self'", "data:", "https:"],
+//    manifestSrc: ["'self'"],
+//    mediaSrc: ["'none'"],
+//    objectSrc: ["'none'"],
+//    reportUri: [configuration.sentry.csp.reportUri],
+//    scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
+//    styleSrc: ["'self'", "'unsafe-inline'", "https:"],
+//  },
+//});
 
 export const headers: HeadersFunction = () => {
   const headers = new Headers([
-    ["content-security-policy", contentSecurityPolicy],
+    // TODO Re-add CSP.
+    //["content-security-policy", contentSecurityPolicy],
     ["document-policy", "js-profiling"],
     ["referrer-policy", "same-origin"],
     [
