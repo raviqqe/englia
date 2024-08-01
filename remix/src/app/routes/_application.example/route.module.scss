@@ -17,3 +17,24 @@
 .ad {
   grid-area: side;
 }
+
+.exampleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--box-shadow);
+  border: var(--highlight-border);
+  border-radius: var(--border-radius);
+
+  .title {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
