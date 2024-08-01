@@ -1,16 +1,16 @@
 import { type MetaFunction, useSearchParams } from "@remix-run/react";
 import { Suspense } from "react";
 import { ExampleForm } from "./ExampleForm.js";
+import { ExampleList } from "./ExampleList.js";
 import { ExampleTitle } from "./ExampleTitle.js";
 import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
-import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { createTitle, mergeMeta } from "~/app/utility.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { clientApiClient } from "~/main/client/client-api-client.js";
+import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
-import { ExampleList } from "./ExampleList.js";
+import { createTitle, mergeMeta } from "~/app/utility.js";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 
 export const meta: MetaFunction = ({ matches, location }) => {
   const word = new URLSearchParams(location.search).get("word");
