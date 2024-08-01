@@ -14,7 +14,7 @@ import {
   type HeadersFunction,
   type LinksFunction,
 } from "@remix-run/server-runtime";
-import buildCsp from "content-security-policy-builder";
+//import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
 import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
