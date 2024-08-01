@@ -1,6 +1,3 @@
-import { normalizeText } from "@dictionary/domain";
-import { mapValues } from "@raviqqe/loscore";
-import { useNavigate } from "@remix-run/react";
 import { DescriptionInput } from "./DescriptionInput.js";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
 import { WordInput } from "./WordInput.js";
@@ -14,27 +11,9 @@ interface Props {
   className?: string;
 }
 
-export const ExampleForm = ({ className }: Props): JSX.Element => {
-  const navigate = useNavigate();
-
-  return (
+export const ExampleForm = ({ className }: Props): JSX.Element => (
     <ExampleFormProvider>
-      <Form
-        // eslint-disable-next-line @typescript-eslint/require-await
-        action={async (formData: FormData) => {
-          "use server";
-
-          const { word = "", ...data } = mapValues(
-            Object.fromEntries(formData),
-            (value) => (typeof value === "string" ? value : ""),
-          );
-          const parameters = new URLSearchParams(data).toString();
-
-          navigate(`/example/${normalizeText(word)}?${parameters}`);
-        }}
-        buttons={<Button type="submit">View</Button>}
-        className={className}
-      >
+      <Form buttons={<Button type="submit">View</Button>} className={className}>
         <Field
           description="A word or phrase"
           label={<Label htmlFor="word">Word</Label>}
@@ -56,4 +35,3 @@ export const ExampleForm = ({ className }: Props): JSX.Element => {
       </Form>
     </ExampleFormProvider>
   );
-};
