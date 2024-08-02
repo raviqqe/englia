@@ -10,6 +10,7 @@
     "node": "node.englia.app"
   },
   "sitemap": {
+    "age": 604800,
     "size": 50000
   },
   "inputPrefetchDelay": 100,
