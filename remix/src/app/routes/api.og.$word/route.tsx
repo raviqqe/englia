@@ -2,6 +2,7 @@ import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import satori from "satori";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
 import { queryRouteHeaders } from "~/app/utility.js";
+import { baseUrl } from "~/environment.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
@@ -23,7 +24,14 @@ export const loader = async ({
         word={word}
       />,
       {
-        fonts: [],
+        fonts: [
+          {
+            data: await (
+              await fetch(new URL(baseUrl, "/inter.woff2"))
+            ).arrayBuffer(),
+            name: "Inter Variable",
+          },
+        ],
         height: 630,
         width: 1200,
       },
