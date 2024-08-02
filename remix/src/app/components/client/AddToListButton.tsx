@@ -10,7 +10,7 @@ interface Props {
 
 export const AddToListButton = ({ word }: Props): JSX.Element | null => {
   const { signedIn } = useSettings();
-  const onClick = useLinkClick(buildDefinitionUrl(word) + "/add");
+  const onClick = useLinkClick(buildDefinitionUrl(word) + "/add-to-list");
 
   return signedIn ? (
     <CircleButton label="Add to lists" onClick={onClick}>
