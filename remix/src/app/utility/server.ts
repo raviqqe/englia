@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { redirect, type MetaDescriptor } from "@remix-run/react";
-import { TypedResponse } from "@remix-run/server-runtime";
+import { type TypedResponse } from "@remix-run/server-runtime";
 import { baseUrl } from "~/environment.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 

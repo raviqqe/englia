@@ -1,4 +1,6 @@
+import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { useParams, type MetaFunction } from "@remix-run/react";
+import words from "~/../data/words.json";
 import { WordPage } from "../_application._thesaurus/WordPage.js";
 import {
   isAntonymPage,
@@ -12,15 +14,9 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
-import words from "~/../data/words.json";
-import { SEOHandle } from "@nasa-gcn/remix-seo";
 
 export const handle: SEOHandle = {
-  getSitemapEntries: () => {
-    return words.map((word) => {
-      return { route: `/synonym/${word}` };
-    });
-  },
+  getSitemapEntries: () => words.map((word) => ({ route: `/synonym/${word}` })),
 };
 
 export const meta: MetaFunction = ({

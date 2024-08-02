@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
+import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
   Await,
@@ -12,6 +13,7 @@ import {
 } from "@remix-run/react";
 import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
+import words from "~/../data/words.json";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
@@ -33,15 +35,9 @@ import {
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { SEOHandle } from "@nasa-gcn/remix-seo";
-import words from "~/../data/words.json";
 
 export const handle: SEOHandle = {
-  getSitemapEntries: () => {
-    return words.map((word) => {
-      return { route: `/definition/${word}` };
-    });
-  },
+  getSitemapEntries: () => words.map((word) => ({ route: `/definition/${word}` })),
 };
 
 export const meta: MetaFunction<typeof loader> = ({

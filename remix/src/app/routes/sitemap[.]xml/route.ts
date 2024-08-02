@@ -1,16 +1,15 @@
-import { generateSitemap } from "@nasa-gcn/remix-seo";
-import {
-  ServerBuild,
-  type LoaderFunctionArgs,
-} from "@remix-run/server-runtime";
 import configuration from "@dictionary/application/configuration";
-import { baseUrl } from "~/environment.js";
+import { generateSitemap } from "@nasa-gcn/remix-seo";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+// @ts-expect-error Virtual modules not recognized by TypeScript
+import { routes } from "virtual:remix/server-build";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
+import { baseUrl } from "~/environment.js";
 
-export async function loader({ request, context }: LoaderFunctionArgs) {
-  const serverBuild = await context.serverBuild;
-
-  return generateSitemap(request, (serverBuild as ServerBuild).routes, {
+export async function loader({
+  request,
+}: LoaderFunctionArgs): Promise<Response> {
+  return generateSitemap(request, routes, {
     siteUrl: baseUrl,
     headers: buildQueryRouteHeaders(
       configuration.sitemap.age,

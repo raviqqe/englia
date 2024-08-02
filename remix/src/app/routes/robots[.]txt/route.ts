@@ -11,7 +11,7 @@ const commonAllowRules = [
   "/seobilityverify_*.html",
 ];
 
-export const loader = () =>
+export const loader = (): Promise<Response> =>
   generateRobotsTxt([
     {
       type: "userAgent",
