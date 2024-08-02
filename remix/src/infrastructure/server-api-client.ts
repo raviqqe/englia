@@ -2,6 +2,7 @@ import type * as application from "@dictionary/application/infrastructure";
 import { type WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
 import type * as definitionApi from "~/app/routes/api.definitions/route.js";
+import type * as similarWordApi from "~/app/routes/api.similar-words/route.js";
 import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.js";
 
 export class ServerApiClient implements application.ServerApiClient {
@@ -22,5 +23,13 @@ export class ServerApiClient implements application.ServerApiClient {
       "/api/wikipedia/pages",
       word,
     );
+  }
+
+  public listSimilarWords(word: string): Promise<WordDefinition | null> {
+    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
+  }
+
+  public listSimilarWords(word: string): Promise<WordDefinition | null> {
+    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
   }
 }
