@@ -14,7 +14,7 @@ interface Props
 export const Link = ({ className, ...props }: Props): JSX.Element => (
   <Component
     className={classNames(styles.link, className)}
-    prefetch="viewport"
+    prefetch="render"
     {...props}
   />
 );

@@ -23,7 +23,7 @@ export const WordLink = memo(
     ) : (
       <Link
         className={styles.link}
-        prefetch="viewport"
+        prefetch="render"
         title={buildDefinitionLinkTitle(children)}
         to={buildDefinitionUrl(children)}
       >

@@ -11,7 +11,7 @@ interface Props {
 export const AppBadge = ({ to, icons, children }: Props): JSX.Element => (
   <Link
     className={styles.container}
-    prefetch="viewport"
+    prefetch="render"
     rel="noreferrer"
     target="_blank"
     to={to}

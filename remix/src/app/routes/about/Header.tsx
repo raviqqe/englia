@@ -9,7 +9,7 @@ const logoSize = 42;
 export const Header = (): JSX.Element => (
   <header className={styles.container}>
     <div className={styles.leftContainer}>
-      <Link className={styles.titleContainer} prefetch="viewport" to="/about">
+      <Link className={styles.titleContainer} prefetch="render" to="/about">
         <ApplicationLogo className={styles.icon} size={logoSize} />
         <h1 className={styles.title}>
           <ApplicationName />
