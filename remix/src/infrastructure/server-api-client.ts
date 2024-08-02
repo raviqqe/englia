@@ -16,6 +16,10 @@ export class ServerApiClient implements application.ServerApiClient {
     return this.client.query<definitionApi.Get>("/api/definitions", word);
   }
 
+  public listSimilarWords(word: string): Promise<WordDefinition | null> {
+    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
+  }
+
   public findWikipediaPage(
     word: string,
   ): Promise<application.WikipediaPage | null> {
@@ -23,13 +27,5 @@ export class ServerApiClient implements application.ServerApiClient {
       "/api/wikipedia/pages",
       word,
     );
-  }
-
-  public listSimilarWords(word: string): Promise<WordDefinition | null> {
-    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
-  }
-
-  public listSimilarWords(word: string): Promise<WordDefinition | null> {
-    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
   }
 }
