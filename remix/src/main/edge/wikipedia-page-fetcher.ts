@@ -3,7 +3,7 @@ import {
   AwsS3Cache,
   WikipediaPageFetcher,
 } from "@dictionary/application/infrastructure";
-import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
+import { CloudflareBindingKvCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 import * as environment from "~/environment.js";
@@ -19,5 +19,5 @@ export const wikipediaPageFetcher = new WikipediaPageFetcher(
       }),
     ),
   ),
-  new CloudflareKvBindingCache(["wikipedia-pages", "v1"]),
+  new CloudflareBindingKvCache(["wikipedia-pages", "v1"]),
 );
