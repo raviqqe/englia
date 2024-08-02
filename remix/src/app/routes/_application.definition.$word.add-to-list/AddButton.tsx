@@ -1,6 +1,4 @@
-
-
-import { useRouter } from "next/navigation.js";
+import { useNavigate } from "@remix-run/react";
 import { Button } from "~/app/components/Button.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
@@ -12,7 +10,7 @@ interface Props {
 }
 
 export const AddButton = ({ listIds, word, disabled }: Props): JSX.Element => {
-  const router = useRouter();
+  const navigate = useNavigate();
 
   return (
     <Button
@@ -23,7 +21,7 @@ export const AddButton = ({ listIds, word, disabled }: Props): JSX.Element => {
           await wordListWordCreator.create(listId, word);
         }
 
-        router.back();
+        navigate(-1);
       }}
     >
       Add

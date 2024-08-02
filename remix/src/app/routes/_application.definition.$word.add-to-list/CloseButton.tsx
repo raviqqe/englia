@@ -1,10 +1,8 @@
-
-
-import { useRouter } from "next/navigation.js";
+import { useNavigate } from "@remix-run/react";
 import { CloseIconButton } from "~/app/components/CloseIconButton.js";
 
 export const CloseButton = (): JSX.Element => {
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  return <CloseIconButton onClick={() => router.back()} />;
+  return <CloseIconButton onClick={() => navigate(-1)} />;
 };
