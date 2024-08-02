@@ -5,7 +5,7 @@ import styles from "./AppLink.module.css";
 export const AppLink = (): JSX.Element => (
   <Link
     className={styles.link}
-    prefetch="viewport"
+    prefetch="render"
     title={`${configuration.name} web app`}
     to="/"
   >
