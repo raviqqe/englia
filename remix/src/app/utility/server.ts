@@ -1,24 +1,25 @@
 import configuration from "@dictionary/application/configuration";
-import { size } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "@remix-run/react";
-import { redirect } from "next/navigation.js";
+import { redirect, type MetaDescriptor } from "@remix-run/react";
+import { TypedResponse } from "@remix-run/server-runtime";
 import { baseUrl } from "~/environment.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-  searchParameters: Record<string, string> = {},
-): Promise<void> => {
+  searchParameters: URLSearchParams,
+): Promise<TypedResponse<never> | null> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (canonicalForm && word !== canonicalForm) {
-    const searchString = size(searchParameters)
-      ? "?" + new URLSearchParams(searchParameters).toString()
-      : "";
-
-    redirect(`${basePath}/${canonicalForm}${searchString}`);
+  if (!canonicalForm || word === canonicalForm) {
+    return null;
   }
+
+  const searchString = searchParameters.size
+    ? "?" + new URLSearchParams(searchParameters).toString()
+    : "";
+
+  return redirect(`${basePath}/${canonicalForm}${searchString}`);
 };
 
 export const generateOpenGraph = ({
