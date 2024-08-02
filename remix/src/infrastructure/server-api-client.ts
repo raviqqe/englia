@@ -16,7 +16,7 @@ export class ServerApiClient implements application.ServerApiClient {
     return this.client.query<definitionApi.Get>("/api/definitions", word);
   }
 
-  public listSimilarWords(word: string): Promise<WordDefinition | null> {
+  public listSimilarWords(word: string): Promise<string[]> {
     return this.client.query<similarWordApi.Get>("/api/similar-words", word);
   }
 
