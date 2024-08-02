@@ -1,0 +1,51 @@
+import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
+import { baseUrl } from "~/environment.js";
+
+const commonAllowRules = [
+  "/about",
+  "/icon.svg",
+  "/sitemap",
+  "/api/og/",
+  "/ads.txt",
+  // spell-checker: disable-next-line
+  "/seobilityverify_*.html",
+];
+
+export const loader = (): Promise<Response> =>
+  generateRobotsTxt([
+    {
+      type: "userAgent",
+      value: "*",
+    },
+    {
+      type: "disallow",
+      value: "/",
+    },
+    ...[...commonAllowRules, "/antonym", "/definition", "/synonym"].map(
+      (value) => ({ type: "allow", value }) as const,
+    ),
+    {
+      type: "userAgent",
+      value: "GoogleBot",
+    },
+    {
+      type: "disallow",
+      value: "/",
+    },
+    ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
+    ...["ByteSpider", "DotBot", "Mj12Bot", "SemrushBot"].map(
+      (value) =>
+        ({
+          type: "userAgent",
+          value,
+        }) as const,
+    ),
+    {
+      type: "disallow",
+      value: "/",
+    },
+    {
+      type: "sitemap",
+      value: new URL("/sitemap.xml", baseUrl).toString(),
+    },
+  ]);
