@@ -58,7 +58,7 @@ export default (): JSX.Element => {
           </div>
           <div className={styles.link}>
             <Link
-              prefetch="render"
+              prefetch="viewport"
               to={buildDefinitionUrl(word ?? configuration.defaultWord)}
             >
               View in Web App
