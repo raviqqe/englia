@@ -1,16 +1,10 @@
 import { SimilarWordLister } from "@dictionary/application/application";
 import configuration from "@dictionary/application/configuration";
-import { CloudflareKvCache } from "@dictionary/application/infrastructure";
 import { wordSuggestionService } from "./word-suggestion-service.js";
-import * as environment from "~/environment.js";
+import { CloudflareKvBindingCache } from "@dictionary/application/infrastructure/edge";
 
 export const similarWordLister = new SimilarWordLister(
   wordSuggestionService,
-  new CloudflareKvCache(
-    environment.cloudflare.accountId,
-    environment.cloudflare.apiToken,
-    environment.cloudflare.kv.namespaceId,
-    ["similar-words", "v1"],
-  ),
+  new CloudflareKvBindingCache(["similar-words", "v1"]),
   configuration.similarWords.limit,
 );
