@@ -7,14 +7,11 @@ import { routes } from "virtual:remix/server-build";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { baseUrl } from "~/environment.js";
 
-export async function loader({
-  request,
-}: LoaderFunctionArgs): Promise<Response> {
-  return generateSitemap(request, routes as ServerRouteManifest, {
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  generateSitemap(request, routes as ServerRouteManifest, {
     headers: buildQueryRouteHeaders(
       configuration.sitemap.age,
       configuration.sitemap.age,
     ),
     siteUrl: baseUrl,
   });
-}
