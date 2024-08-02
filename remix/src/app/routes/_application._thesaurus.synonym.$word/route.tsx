@@ -12,6 +12,16 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
+import words from "~/../data/words.json";
+import { SEOHandle } from "@nasa-gcn/remix-seo";
+
+export const handle: SEOHandle = {
+  getSitemapEntries: () => {
+    return words.map((word) => {
+      return { route: `/synonym/${word}` };
+    });
+  },
+};
 
 export const meta: MetaFunction = ({
   location,

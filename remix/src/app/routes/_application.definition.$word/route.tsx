@@ -33,6 +33,16 @@ import {
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { SEOHandle } from "@nasa-gcn/remix-seo";
+import words from "~/../data/words.json";
+
+export const handle: SEOHandle = {
+  getSitemapEntries: () => {
+    return words.map((word) => {
+      return { route: `/definition/${word}` };
+    });
+  },
+};
 
 export const meta: MetaFunction<typeof loader> = ({
   data: { definition = null } = {},
