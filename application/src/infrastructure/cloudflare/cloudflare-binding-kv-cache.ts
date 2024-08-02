@@ -3,7 +3,7 @@ import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";
 import { CloudflareBinder } from "./cloudflare-binder.js";
 
-export class CloudflareKvBindingCache<T>
+export class CloudflareBindingKvCache<T>
   extends Cache<T>
   implements DeletableCache
 {
