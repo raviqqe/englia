@@ -6,7 +6,7 @@ asset/screenshots
 data/*
 public/**/*.map
 public/**/*.svg
+public/**/*.woff2
 public/**/*.xml
-public/**/robots.txt
 
 !data/words.json
