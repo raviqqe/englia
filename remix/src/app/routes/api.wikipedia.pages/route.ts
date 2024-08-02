@@ -6,7 +6,7 @@ import { valibot } from "onerpc/validation";
 import { object, string, nullable } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
-import { wikipediaPageFetcher } from "~/main/home-edge/wikipedia-page-fetcher.js";
+import { wikipediaPageFetcher } from "~/main/edge/wikipedia-page-fetcher.js";
 
 export const preferredRegion = "home";
 

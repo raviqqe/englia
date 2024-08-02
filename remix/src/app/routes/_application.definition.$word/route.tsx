@@ -32,7 +32,6 @@ import {
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
-import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const meta: MetaFunction<typeof loader> = ({
@@ -82,7 +81,7 @@ export const loader = async ({
   const [definition, loaderDefinition, loaderSimilarWords] = await Promise.all([
     wordDefinitionFinder.find(word),
     wordDefinitionFinder.find(configuration.loaderWord),
-    similarWordLister.list(configuration.loaderWord),
+    serverApiClient.listSimilarWords(configuration.loaderWord),
   ]);
 
   if (!loaderDefinition) {
@@ -93,7 +92,7 @@ export const loader = async ({
     definition,
     loaderDefinition,
     loaderSimilarWords,
-    similarWords: similarWordLister.list(word),
+    similarWords: serverApiClient.listSimilarWords(word),
     wikipediaPage: serverApiClient.findWikipediaPage(word),
   });
 };
