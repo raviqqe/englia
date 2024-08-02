@@ -1,8 +1,6 @@
-
-
 import { type WordList } from "@dictionary/domain";
 import { useEffect, useId, useState } from "react";
-import styles from "./WordListCheckBox.module.scss";
+import styles from "./WordListCheckBox.module.css";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
