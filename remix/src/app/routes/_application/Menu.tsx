@@ -22,7 +22,7 @@ const iconHeight = 30;
 export const Menu = (): JSX.Element => (
   <nav className={styles.container}>
     <div className={styles.titleContainer}>
-      <Link className={styles.title} prefetch="render" to="/about">
+      <Link className={styles.title} prefetch="viewport" to="/about">
         <Image
           alt="Logo"
           height={iconHeight}
