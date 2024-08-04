@@ -1,4 +1,5 @@
 import { type WordList } from "@dictionary/domain";
+import { slice } from "@raviqqe/loscore/async";
 import { Link } from "@remix-run/react";
 import classNames from "classnames";
 import { memo, useMemo } from "react";
@@ -6,7 +7,6 @@ import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.scss";
 import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
-import { slice } from "@raviqqe/loscore/async";
 
 interface Props {
   className?: string;
