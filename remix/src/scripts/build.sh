@@ -3,7 +3,6 @@
 set -e
 
 npm run build:svg
-npm run build:fonts
 npm run build:suggestion-index
 npm run build:cloudflare
 npm run build:tsc

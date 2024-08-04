@@ -2,9 +2,11 @@ import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import satori from "satori";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
 import { queryRouteHeaders } from "~/app/utility.js";
-import { baseUrl } from "~/environment.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
+
+const fontUrl =
+  "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff";
 
 export const loader = async ({
   params: { word = "" },
@@ -26,9 +28,7 @@ export const loader = async ({
       {
         fonts: [
           {
-            data: await (
-              await fetch(new URL("/inter.woff", baseUrl))
-            ).arrayBuffer(),
+            data: await (await fetch(fontUrl)).arrayBuffer(),
             name: "Inter Variable",
           },
         ],
