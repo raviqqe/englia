@@ -6,8 +6,6 @@ interface Props {
 }
 
 export const PartOfSpeechList = ({ partsOfSpeech }: Props): JSX.Element => (
-  // TODO Enable this rule when the `@vercel/og` package is fixed.
-  // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
     {[
       ...interleave(
