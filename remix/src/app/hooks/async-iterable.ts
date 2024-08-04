@@ -67,7 +67,7 @@ const usePreprocessedAsyncIterable = <T, S>(
 
       setLoading(false);
     }),
-    [preprocess, iterator, value],
+    [preprocess, iterator, value, loading],
   );
 
   return { done, loading, next, value };
