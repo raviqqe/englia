@@ -1,5 +1,3 @@
-
-
 import configuration from "@dictionary/application/configuration";
 import { useEffect } from "react";
 import { useLocalStorage } from "react-use";
