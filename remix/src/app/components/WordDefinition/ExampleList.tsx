@@ -4,9 +4,9 @@ import {
   parseList,
 } from "@dictionary/domain";
 import { useMemo } from "react";
-import { AiBadge } from "../../AiBadge.js";
-import { LinkedText } from "../../LinkedText.js";
-import { Loading } from "../../Loading.js";
+import { AiBadge } from "../AiBadge.js";
+import { LinkedText } from "../LinkedText.js";
+import { Loading } from "../Loading.js";
 import { DefinitionComplement } from "./DefinitionComplement.js";
 import styles from "./ExampleList.module.scss";
 import { useExample } from "./hooks/example.js";

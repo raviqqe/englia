@@ -17,12 +17,12 @@ import words from "~/../data/words.json";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import { Footer } from "~/app/components/Footer.js";
+import { ReferenceList } from "~/app/components/ReferenceList.js";
+import { SimilarWordList } from "~/app/components/SimilarWordList.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
+import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { ReferenceList } from "~/app/components/server/ReferenceList.js";
-import { SimilarWordList } from "~/app/components/server/SimilarWordList.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
 import { generateOpenGraph } from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
@@ -37,7 +37,8 @@ import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const handle: SEOHandle = {
-  getSitemapEntries: () => words.map((word) => ({ route: `/definition/${word}` })),
+  getSitemapEntries: () =>
+    words.map((word) => ({ route: `/definition/${word}` })),
 };
 
 export const meta: MetaFunction<typeof loader> = ({

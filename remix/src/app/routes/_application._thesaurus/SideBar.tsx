@@ -2,8 +2,8 @@ import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
 import { Suspense } from "react";
 import styles from "./SideBar.module.scss";
+import { FoldableWordDefinitionPreview } from "~/app/components/client/FoldableWordDefinitionPreview.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { FoldableWordDefinitionPreview } from "~/app/components/server/FoldableWordDefinitionPreview.js";
 import utilityStyles from "~/app/utility.module.css";
 
 interface Props {

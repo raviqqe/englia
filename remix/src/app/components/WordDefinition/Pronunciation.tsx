@@ -1,5 +1,5 @@
 import { IoMdMegaphone } from "react-icons/io";
-import { CircleButton } from "../../CircleButton.js";
+import { CircleButton } from "../CircleButton.js";
 import styles from "./Pronunciation.module.scss";
 import { isSsmlAvailable } from "~/app/utility.js";
 
