@@ -1,8 +1,8 @@
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import classNames from "classnames";
-import { Card } from "../Card.js";
-import { ExternalLink } from "../ExternalLink.js";
-import { ReferenceLink } from "../ReferenceLink.js";
+import { Card } from "./Card.js";
+import { ExternalLink } from "./ExternalLink.js";
+import { ReferenceLink } from "./ReferenceLink.js";
 import styles from "./ReferenceList.module.scss";
 import {
   buildAntonymLinkTitle,
