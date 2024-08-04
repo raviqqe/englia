@@ -1,6 +1,6 @@
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
-import { OpenGraphWordDefinition } from "@/app/components/OpenGraphWordDefinition.jsx";
+import { OpenGraphWordDefinition } from "@/app/components/WordDefinition.jsx";
 import { partOfSpeechLister } from "@/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "@/main/edge/word-description-lister.js";
 
