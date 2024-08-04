@@ -1,1 +1,5 @@
-export * from "../_application._thesaurus.synonym.$word/route.js";
+export {
+  default,
+  meta,
+  handle,
+} from "../_application._thesaurus.synonym.$word/route.js";
