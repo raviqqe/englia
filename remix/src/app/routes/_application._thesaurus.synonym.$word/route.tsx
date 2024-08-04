@@ -22,7 +22,7 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
-import { TypedResponse } from "@remix-run/server-runtime";
+import { LoaderFunctionArgs, TypedResponse } from "@remix-run/server-runtime";
 
 export const handle: SEOHandle = {
   getSitemapEntries: (request) =>
@@ -54,8 +54,11 @@ export const meta: MetaFunction = ({
 export const loader = ({
   params: { word = "" },
   request,
-}): Promise<TypedResponse<never> | null> => {
-  return redirectToCanonicalForm("/synonym", word);
+}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> => {
+  return redirectToCanonicalForm(
+    isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
+    word,
+  );
 };
 
 export default (): JSX.Element => {
