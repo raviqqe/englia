@@ -19,7 +19,11 @@ export const WordListLink = memo(
     const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (
-      <Link className={classNames(styles.container, className)} to={to}>
+      <Link
+        className={classNames(styles.container, className)}
+        prefetch="viewport"
+        to={to}
+      >
         <h2 className={styles.title}>{list.name}</h2>
         {!words ? (
           <LoadingText />
