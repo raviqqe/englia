@@ -10,7 +10,6 @@
     "build": "src/scripts/build.sh",
     "build:tsc": "tsc",
     "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
-    "build:fonts": "src/scripts/build_fonts.sh",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",

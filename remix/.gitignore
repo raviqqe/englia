@@ -1,4 +1,3 @@
 .sentryrc
 .wrangler
 cloudflare-worker.d.ts
-public/*.woff2
