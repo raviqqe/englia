@@ -1,1 +1,1 @@
-export * from "../_application._thesaurus.antonym.$word/route.js";
+export * from "../_application._thesaurus.synonym.$word/route.js";
