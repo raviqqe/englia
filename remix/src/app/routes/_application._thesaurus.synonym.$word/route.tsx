@@ -1,7 +1,12 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { useParams, type MetaFunction } from "@remix-run/react";
 import words from "~/../data/words.json";
-import { WordPage } from "../_application._thesaurus/WordPage.js";
+import { capitalize } from "@raviqqe/loscore";
+import { SideBar } from "./SideBar.js";
+import styles from "./route.module.scss";
+import { AiBadge } from "~/app/components/AiBadge.js";
+import { Title } from "~/app/components/Title.js";
+import { ShareButton } from "~/app/components/client/ShareButton.js";
 import {
   isAntonymPage,
   useThesaurus,
@@ -45,13 +50,23 @@ export const meta: MetaFunction = ({
 export default (): JSX.Element => {
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
+  const pluralTitle = antonyms ? "antonyms" : "synonyms";
 
   // TODO Redirect to a canonical form.
   //await redirectToCanonicalForm("/synonym", word);
 
   return (
-    <WordPage pluralTitle={antonyms ? "antonyms" : "synonyms"} word={word}>
-      <ThesaurusWordSet antonyms={antonyms} word={word} />
-    </WordPage>
+    <>
+      <div className={styles.content}>
+        <div className={styles.titleContainer}>
+          <Title badge={<AiBadge />}>
+            {capitalize(pluralTitle)} of "{word}"
+          </Title>
+          <ShareButton />
+        </div>
+        <ThesaurusWordSet antonyms={antonyms} word={word} />
+      </div>
+      <SideBar word={word} />
+    </>
   );
 };
