@@ -1,6 +1,6 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 
 interface AsyncIterableState<T> {
@@ -44,30 +44,29 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(false);
   }, [iterable]);
 
-  const next = useMemo(
-    () =>
-      once(async () => {
-        if (!iterator) {
-          return;
-        }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const next = useCallback(
+    once(async () => {
+      if (!iterator || loading) {
+        return;
+      }
 
-        setLoading(true);
+      setLoading(true);
 
-        // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
-        // This probably prevents a loading flag from being set back to false in a synchronous way.
-        await sleep(0);
-        const result = await iterator.next();
+      // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
+      // This probably prevents a loading flag from being set back to false in a synchronous way.
+      await sleep(0);
+      const result = await iterator.next();
 
-        setValue((value) =>
-          result.done
-            ? (value ?? [])
-            : [...(value ?? []), ...preprocess(result.value)],
-        );
-        setDone(result.done ?? false);
+      setValue((value) =>
+        result.done
+          ? (value ?? [])
+          : [...(value ?? []), ...preprocess(result.value)],
+      );
+      setDone(result.done ?? false);
 
-        setLoading(false);
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      setLoading(false);
+    }),
     [preprocess, iterator, value],
   );
 
