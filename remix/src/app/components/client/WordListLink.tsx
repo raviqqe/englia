@@ -6,6 +6,9 @@ import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.scss";
 import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
+import { slice } from "@raviqqe/loscore/async";
+
+const limit = 20;
 
 interface Props {
   className?: string;
@@ -15,7 +18,10 @@ interface Props {
 
 export const WordListLink = memo(
   ({ className, list, to }: Props): JSX.Element => {
-    const iterable = useMemo(() => wordListWordLister.list(list.id), [list.id]);
+    const iterable = useMemo(
+      () => slice(wordListWordLister.list(list.id), 0, limit),
+      [list.id],
+    );
     const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (
