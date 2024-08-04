@@ -30,7 +30,21 @@ export const FoldableWordDefinitionPreview = ({
     [word],
   );
 
-  return definition ? (
+  return definition === undefined ? (
+    <Preview
+      {...props}
+      className={classNames(className, utilityStyles.loading)}
+      description={
+        <WordDefinitionPreviewDescription full>
+          {configuration.default.description}
+        </WordDefinitionPreviewDescription>
+      }
+      partsOfSpeech={
+        <PartOfSpeechList partsOfSpeech={configuration.default.partsOfSpeech} />
+      }
+      word={word}
+    />
+  ) : definition ? (
     <Preview
       {...props}
       className={className}
@@ -48,19 +62,5 @@ export const FoldableWordDefinitionPreview = ({
       }
       word={word}
     />
-  ) : (
-    <Preview
-      {...props}
-      className={classNames(className, utilityStyles.loading)}
-      description={
-        <WordDefinitionPreviewDescription full>
-          {configuration.default.description}
-        </WordDefinitionPreviewDescription>
-      }
-      partsOfSpeech={
-        <PartOfSpeechList partsOfSpeech={configuration.default.partsOfSpeech} />
-      }
-      word={word}
-    />
-  );
+  ) : null;
 };
