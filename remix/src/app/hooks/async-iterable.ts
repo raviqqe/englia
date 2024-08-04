@@ -44,6 +44,7 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(false);
   }, [iterable]);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const next = useCallback(
     once(async () => {
       if (!iterator || loading) {
@@ -66,7 +67,6 @@ const usePreprocessedAsyncIterable = <T, S>(
 
       setLoading(false);
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [preprocess, iterator, value],
   );
 
