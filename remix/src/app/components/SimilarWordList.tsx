@@ -1,6 +1,6 @@
-import { Card } from "../Card.js";
-import { WordPillLink } from "../WordPillLink.js";
-import { WordPillList } from "../WordPillList.js";
+import { Card } from "./Card.js";
+import { WordPillLink } from "./WordPillLink.js";
+import { WordPillList } from "./WordPillList.js";
 
 interface Props {
   className?: string;
@@ -10,7 +10,8 @@ interface Props {
 export const SimilarWordList = ({
   className,
   words,
-}: Props): JSX.Element | null => words.length ? (
+}: Props): JSX.Element | null =>
+  words.length ? (
     <Card className={className} title="Similar words">
       <WordPillList>
         {words.map((word) => (
