@@ -11,10 +11,10 @@ export const GET = async (
   { params: { word } }: { params: { word: string } },
 ): Promise<Response> => {
   const url = new URL("/api/descriptions", baseUrl);
-  url.searchParams.set("input", JSON.stringify(word));
+  url.searchParams.set("input", JSON.stringify({ word }));
   const [description] = parse(array(string()), await (await fetch(url)).json());
 
-  url.pathname = "/api/parts-of-speech";
+  url.pathname = "/api/parts-of-speech/v2";
   url.searchParams.set("input", JSON.stringify(word));
   const partsOfSpeech = parse(array(string()), await (await fetch(url)).json());
 
