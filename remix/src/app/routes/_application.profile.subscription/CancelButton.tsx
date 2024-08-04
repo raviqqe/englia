@@ -1,5 +1,3 @@
-
-
 import { CancelButton as Button } from "~/app/components/CancelButton.js";
 import { useLinkClick } from "~/app/hooks/link-click.js";
 import { useSettings } from "~/app/hooks/settings.js";

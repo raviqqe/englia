@@ -1,5 +1,3 @@
-
-
 import { MdLogout } from "react-icons/md";
 import { Button } from "~/app/components/Button.js";
 import { useSettings } from "~/app/hooks/settings.js";
