@@ -30,14 +30,10 @@ export default {
   headers: () => [{ source: "/:path*", headers }],
   webpack: (configuration) => ({
     ...configuration,
-    experiments: {
-      ...configuration.experiments,
-      topLevelAwait: true,
-    },
     resolve: {
       ...configuration.resolve,
       extensionAlias: {
-        ".js": [".ts", ".js"],
+        ".js": [".ts", ".tsx", ".js"],
       },
     },
   }),
