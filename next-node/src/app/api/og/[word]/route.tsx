@@ -1,15 +1,21 @@
+import configuration from "@dictionary/application/configuration";
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
 import { OpenGraphWordDefinition } from "~/app/components/WordDefinition.jsx";
-import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
-import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
+
+const baseUrl = `https://${configuration.domain}`;
 
 export const GET = async (
   _: Request,
   { params: { word } }: { params: { word: string } },
 ): Promise<Response> => {
-  const [description] = await wordDescriptionLister.list(word);
-  const partsOfSpeech = await partOfSpeechLister.list(word);
+  const url = new URL("/api/descriptions", baseUrl);
+  url.searchParams.set("input", JSON.stringify(word));
+  const [description] = await (await fetch(url)).json();
+
+  url.pathname = "/api/parts-of-speech";
+  url.searchParams.set("input", JSON.stringify(word));
+  const partsOfSpeech = await (await fetch(url)).json();
 
   if (!description || !partsOfSpeech?.length) {
     notFound();
