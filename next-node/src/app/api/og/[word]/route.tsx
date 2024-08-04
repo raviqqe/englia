@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
-import { OpenGraphWordDefinition } from "~/app/components/WordDefinition.jsx";
+import { OpenGraphWordDefinition } from "~/app/components/WordDefinition.js";
 
 const baseUrl = `https://${configuration.domain}`;
 

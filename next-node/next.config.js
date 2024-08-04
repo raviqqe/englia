@@ -37,7 +37,7 @@ export default {
     resolve: {
       ...configuration.resolve,
       extensionAlias: {
-        ".js": [".ts", ".js"],
+        ".js": [".ts", ".tsx", ".js"],
       },
     },
   }),
