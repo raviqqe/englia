@@ -67,14 +67,13 @@ export default (): JSX.Element => {
   useLoaderData<typeof loader>();
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
-  const pluralTitle = antonyms ? "antonyms" : "synonyms";
 
   return (
     <>
       <div className={styles.content}>
         <div className={styles.titleContainer}>
           <Title badge={<AiBadge />}>
-            {capitalize(pluralTitle)} of "{word}"
+            {capitalize(antonyms ? "antonyms" : "synonyms")} of "{word}"
           </Title>
           <ShareButton />
         </div>
