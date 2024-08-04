@@ -1,4 +1,4 @@
-import { PillSwitch } from "../../PillSwitch.js";
+import { PillSwitch } from "../PillSwitch.js";
 import { useQuotation } from "./hooks/quotation.js";
 
 interface Props {

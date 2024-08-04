@@ -7,7 +7,7 @@ import {
 import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { WordDefinition } from "~/app/components/server/WordDefinition.js";
+import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { cachedDefer } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
