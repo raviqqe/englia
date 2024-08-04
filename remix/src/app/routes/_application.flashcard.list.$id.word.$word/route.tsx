@@ -4,12 +4,23 @@ import {
   type LoaderFunctionArgs,
   type TypedDeferredData,
 } from "@remix-run/server-runtime";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";
 import { Loading } from "~/app/components/Loading.js";
 import { cachedDefer } from "~/app/utility.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
+
+const NotFound = (): null => {
+  const { next } = useWordList();
+
+  useEffect(() => {
+    next?.();
+  }, [next]);
+
+  return null;
+};
 
 export const loader = ({
   params: { word = "" },
@@ -21,14 +32,17 @@ export default (): JSX.Element => {
   const { word = "" } = useParams();
   const { definition } = useLoaderData<typeof loader>();
 
-  // TODO Handle a word not found.
   return (
     <>
       <NextButton />
       <Suspense fallback={<Loading />}>
         <Await resolve={definition}>
           {(definition) =>
-            definition && <Flashcard {...definition} word={word} />
+            definition ? (
+              <Flashcard {...definition} word={word} />
+            ) : (
+              <NotFound />
+            )
           }
         </Await>
       </Suspense>
