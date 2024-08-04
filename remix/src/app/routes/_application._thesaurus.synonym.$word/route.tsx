@@ -1,6 +1,6 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
-import { useParams, type MetaFunction } from "@remix-run/react";
+import { useLoaderData, useParams, type MetaFunction } from "@remix-run/react";
 import words from "~/../data/words.json";
 import {
   isAntonymPage,
@@ -12,13 +12,17 @@ import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
-import { generateOpenGraph } from "~/app/utility/server.js";
+import {
+  generateOpenGraph,
+  redirectToCanonicalForm,
+} from "~/app/utility/server.js";
 import {
   buildAntonymUrl,
   buildSynonymUrl,
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
+import { TypedResponse } from "@remix-run/server-runtime";
 
 export const handle: SEOHandle = {
   getSitemapEntries: (request) =>
@@ -47,13 +51,19 @@ export const meta: MetaFunction = ({
   ]);
 };
 
+export const loader = ({
+  params: { word = "" },
+  request,
+}): Promise<TypedResponse<never> | null> => {
+  return redirectToCanonicalForm("/synonym", word);
+};
+
 export default (): JSX.Element => {
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
   const pluralTitle = antonyms ? "antonyms" : "synonyms";
 
-  // TODO Redirect to a canonical form.
-  //await redirectToCanonicalForm("/synonym", word);
+  useLoaderData<typeof loader>();
 
   return (
     <>

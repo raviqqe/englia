@@ -6,7 +6,7 @@ import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-  searchParameters: URLSearchParams,
+  searchParameters?: URLSearchParams,
 ): Promise<TypedResponse<never> | null> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
@@ -14,7 +14,7 @@ export const redirectToCanonicalForm = async (
     return null;
   }
 
-  const searchString = searchParameters.size
+  const searchString = searchParameters?.size
     ? "?" + new URLSearchParams(searchParameters).toString()
     : "";
 
