@@ -12,26 +12,26 @@ interface Props {
 }
 
 export const ExampleForm = ({ className }: Props): JSX.Element => (
-    <ExampleFormProvider>
-      <Form buttons={<Button type="submit">View</Button>} className={className}>
-        <Field
-          description="A word or phrase"
-          label={<Label htmlFor="word">Word</Label>}
-        >
-          <WordInput id="word" />
-        </Field>
-        <Field
-          description="Part of speech of the word as which it is used."
-          label={<Label htmlFor="partOfSpeech">Part of speech</Label>}
-        >
-          <PartOfSpeechInput id="partOfSpeech" />
-        </Field>
-        <Field
-          description="Definition of the word."
-          label={<Label htmlFor="description">Definition</Label>}
-        >
-          <DescriptionInput id="description" />
-        </Field>
-      </Form>
-    </ExampleFormProvider>
-  );
+  <ExampleFormProvider>
+    <Form buttons={<Button type="submit">View</Button>} className={className}>
+      <Field
+        description="A word or phrase"
+        label={<Label htmlFor="word">Word</Label>}
+      >
+        <WordInput id="word" />
+      </Field>
+      <Field
+        description="Part of speech of the word as which it is used."
+        label={<Label htmlFor="partOfSpeech">Part of speech</Label>}
+      >
+        <PartOfSpeechInput id="partOfSpeech" />
+      </Field>
+      <Field
+        description="Definition of the word."
+        label={<Label htmlFor="description">Definition</Label>}
+      >
+        <DescriptionInput id="description" />
+      </Field>
+    </Form>
+  </ExampleFormProvider>
+);

@@ -1,3 +1,4 @@
+import { PrefetchPageLinks } from "@remix-run/react";
 import { CircleButton } from "../CircleButton.js";
 import { StarIcon } from "../icons/StarIcon.js";
 import { useLinkClick } from "~/app/hooks/link-click.js";
@@ -10,11 +11,13 @@ interface Props {
 
 export const AddToListButton = ({ word }: Props): JSX.Element | null => {
   const { signedIn } = useSettings();
-  const onClick = useLinkClick(buildDefinitionUrl(word) + "/add-to-list");
+  const path = buildDefinitionUrl(word) + "/add-to-list";
+  const onClick = useLinkClick(path);
 
   return signedIn ? (
     <CircleButton label="Add to lists" onClick={onClick}>
       <StarIcon />
+      <PrefetchPageLinks page={path} />
     </CircleButton>
   ) : null;
 };

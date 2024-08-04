@@ -1,5 +1,3 @@
-
-
 import configuration from "@dictionary/application/configuration";
 import { useAsync, useMedia } from "react-use";
 import { useSettings } from "~/app/hooks/settings.js";

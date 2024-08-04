@@ -1,6 +1,10 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
-import { useParams, type MetaFunction } from "@remix-run/react";
+import { useLoaderData, useParams, type MetaFunction } from "@remix-run/react";
+import {
+  type LoaderFunctionArgs,
+  type TypedResponse,
+} from "@remix-run/server-runtime";
 import words from "~/../data/words.json";
 import {
   isAntonymPage,
@@ -12,7 +16,10 @@ import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
-import { generateOpenGraph } from "~/app/utility/server.js";
+import {
+  generateOpenGraph,
+  redirectToCanonicalForm,
+} from "~/app/utility/server.js";
 import {
   buildAntonymUrl,
   buildSynonymUrl,
@@ -47,13 +54,20 @@ export const meta: MetaFunction = ({
   ]);
 };
 
+export const loader = ({
+  params: { word = "" },
+  request,
+}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> =>
+  redirectToCanonicalForm(
+    isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
+    word,
+  );
+
 export default (): JSX.Element => {
+  useLoaderData<typeof loader>();
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
   const pluralTitle = antonyms ? "antonyms" : "synonyms";
-
-  // TODO Redirect to a canonical form.
-  //await redirectToCanonicalForm("/synonym", word);
 
   return (
     <>

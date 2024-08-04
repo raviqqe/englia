@@ -6,19 +6,12 @@ import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-  searchParameters: URLSearchParams,
 ): Promise<TypedResponse<never> | null> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
-  if (!canonicalForm || word === canonicalForm) {
-    return null;
-  }
-
-  const searchString = searchParameters.size
-    ? "?" + new URLSearchParams(searchParameters).toString()
-    : "";
-
-  return redirect(`${basePath}/${canonicalForm}${searchString}`);
+  return canonicalForm && word !== canonicalForm
+    ? redirect(`${basePath}/${canonicalForm}`)
+    : null;
 };
 
 export const generateOpenGraph = ({

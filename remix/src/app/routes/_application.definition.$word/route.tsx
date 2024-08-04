@@ -11,7 +11,10 @@ import {
   useParams,
   useNavigation,
 } from "@remix-run/react";
-import { type TypedDeferredData } from "@remix-run/server-runtime";
+import {
+  type TypedResponse,
+  type TypedDeferredData,
+} from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import words from "~/../data/words.json";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
@@ -23,7 +26,10 @@ import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { generateOpenGraph } from "~/app/utility/server.js";
+import {
+  generateOpenGraph,
+  redirectToCanonicalForm,
+} from "~/app/utility/server.js";
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
@@ -77,21 +83,26 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{
-    definition: domain.WordDefinition | null;
-    loaderDefinition: domain.WordDefinition;
-    loaderSimilarWords: string[];
-    similarWords: Promise<string[]>;
-    wikipediaPage: Promise<WikipediaPage | null>;
-  }>
+  | TypedDeferredData<{
+      definition: domain.WordDefinition | null;
+      loaderDefinition: domain.WordDefinition;
+      loaderSimilarWords: string[];
+      similarWords: Promise<string[]>;
+      wikipediaPage: Promise<WikipediaPage | null>;
+    }>
+  | TypedResponse<never>
 > => {
-  const [definition, loaderDefinition, loaderSimilarWords] = await Promise.all([
-    wordDefinitionFinder.find(word),
-    wordDefinitionFinder.find(configuration.loaderWord),
-    serverApiClient.listSimilarWords(configuration.loaderWord),
-  ]);
+  const [redirect, definition, loaderDefinition, loaderSimilarWords] =
+    await Promise.all([
+      redirectToCanonicalForm("/definition", word),
+      wordDefinitionFinder.find(word),
+      wordDefinitionFinder.find(configuration.loaderWord),
+      serverApiClient.listSimilarWords(configuration.loaderWord),
+    ]);
 
-  if (!loaderDefinition) {
+  if (redirect) {
+    return redirect;
+  } else if (!loaderDefinition) {
     throw new Error("Empty loader word definition");
   }
 
