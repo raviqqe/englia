@@ -1,12 +1,12 @@
-import { useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
-import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import configuration from "@dictionary/application/configuration";
 import { capitalize } from "@raviqqe/loscore";
 import { Suspense } from "react";
+import { useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
 import styles from "./route.module.scss";
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { Section } from "~/app/components/Section.js";
 import { Title } from "~/app/components/Title.js";
+import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordDefinitionPreviewList } from "~/app/components/WordDefinitionPreviewList.js";
 import { WordDefinitionPreview } from "~/app/components/client/WordDefinitionPreview.js";
 import systemStyles from "~/app/system.module.scss";

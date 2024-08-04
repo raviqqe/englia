@@ -1,16 +1,16 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
+import { capitalize } from "@raviqqe/loscore";
 import { useParams, type MetaFunction } from "@remix-run/react";
 import words from "~/../data/words.json";
-import { capitalize } from "@raviqqe/loscore";
+import {
+  isAntonymPage,
+  useThesaurus,
+} from "../_application._thesaurus/hooks/thesaurus.js";
 import { SideBar } from "./SideBar.js";
 import styles from "./route.module.scss";
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
-import {
-  isAntonymPage,
-  useThesaurus,
-} from "../_application._thesaurus/hooks/thesaurus.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import { generateOpenGraph } from "~/app/utility/server.js";
 import {
