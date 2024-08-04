@@ -1,6 +1,7 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import { useLoaderData, useParams, type MetaFunction } from "@remix-run/react";
+import { type LoaderFunctionArgs, type TypedResponse } from "@remix-run/server-runtime";
 import words from "~/../data/words.json";
 import {
   isAntonymPage,
@@ -22,7 +23,6 @@ import {
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
-import { LoaderFunctionArgs, TypedResponse } from "@remix-run/server-runtime";
 
 export const handle: SEOHandle = {
   getSitemapEntries: (request) =>
@@ -54,12 +54,10 @@ export const meta: MetaFunction = ({
 export const loader = ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> => {
-  return redirectToCanonicalForm(
+}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> => redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
   );
-};
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();

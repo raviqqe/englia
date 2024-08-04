@@ -12,7 +12,7 @@ import {
   useNavigation,
 } from "@remix-run/react";
 import {
-  TypedResponse,
+  type TypedResponse,
   type TypedDeferredData,
 } from "@remix-run/server-runtime";
 import { Suspense } from "react";
