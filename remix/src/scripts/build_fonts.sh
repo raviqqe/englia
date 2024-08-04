@@ -2,4 +2,4 @@
 
 set -e
 
-curl -fsSL https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2 >public/inter.woff2
+curl -fsSL https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff >public/inter.woff
