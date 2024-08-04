@@ -33,7 +33,9 @@ export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
       Our AI is trying to be more intelligent...
     </Message>
   ) : done && !words?.length ? (
-    <Message>No synonym is found for "{word}".</Message>
+    <Message>
+      No {antonyms ? "antonym" : "synonym"} is found for "{word}".
+    </Message>
   ) : (
     <WordDefinitionPreviewList>
       {(words ?? []).map(({ word }) => (
