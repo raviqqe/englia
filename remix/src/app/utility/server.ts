@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { redirect, type MetaDescriptor } from "@remix-run/react";
 import { type TypedResponse } from "@remix-run/server-runtime";
-import { baseUrl } from "~/environment.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
@@ -50,7 +49,10 @@ export const generateOpenGraph = ({
     property: "og:url",
   },
   {
-    content: new URL(`/api/og/${encodeURIComponent(word)}`, baseUrl),
+    content: new URL(
+      `/api/og/${encodeURIComponent(word)}`,
+      `https://${configuration.domain.node}`,
+    ),
     property: "og:image",
   },
   {
