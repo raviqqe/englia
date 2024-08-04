@@ -56,7 +56,7 @@ const findPartOfSpeechDefinition = (
     )
     .find(Boolean) ?? null;
 
-const simpleWordDefinitionType = object({
+export const simpleWordDefinitionType = object({
   description: pipe(string(), minLength(1)),
   partOfSpeech: pipe(string(), minLength(1)),
 });
