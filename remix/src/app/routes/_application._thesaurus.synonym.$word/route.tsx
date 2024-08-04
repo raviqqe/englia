@@ -16,7 +16,10 @@ import {
 } from "~/app/utility.js";
 
 export const handle: SEOHandle = {
-  getSitemapEntries: () => words.map((word) => ({ route: `/synonym/${word}` })),
+  getSitemapEntries: (request) =>
+    words.map((word) => ({
+      route: `/${isAntonymPage(new URL(request.url)) ? "antonym" : "synonym"}/${word}`,
+    })),
 };
 
 export const meta: MetaFunction = ({
