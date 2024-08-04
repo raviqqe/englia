@@ -27,7 +27,7 @@ export const loader = async ({
         fonts: [
           {
             data: await (
-              await fetch(new URL(baseUrl, "/inter.woff2"))
+              await fetch(new URL("/inter.woff2", baseUrl))
             ).arrayBuffer(),
             name: "Inter Variable",
           },
