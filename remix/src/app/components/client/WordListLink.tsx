@@ -1,4 +1,5 @@
 import { type WordList } from "@dictionary/domain";
+import { slice } from "@raviqqe/loscore/async";
 import { Link } from "@remix-run/react";
 import classNames from "classnames";
 import { memo, useMemo } from "react";
@@ -15,7 +16,10 @@ interface Props {
 
 export const WordListLink = memo(
   ({ className, list, to }: Props): JSX.Element => {
-    const iterable = useMemo(() => wordListWordLister.list(list.id), [list.id]);
+    const iterable = useMemo(
+      () => slice(wordListWordLister.list(list.id), 0, 1),
+      [list.id],
+    );
     const { value: words } = useAutomaticFlatAsyncIterable(iterable);
 
     return (
