@@ -86,37 +86,30 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm -ws run build && cd next && npm run build:cloudflare"
+    build_command   = "(cd .. && npm ci && npm -ws run build) && npm run build"
     build_caching   = true
-    destination_dir = "next/.vercel/output/static"
+    root_dir        = "remix"
+    destination_dir = "build/client"
   }
 
   deployment_configs {
     preview {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_flags   = local.next_compatibility_flags
+      compatibility_flags   = local.remix_compatibility_flags
 
       placement {
         mode = "smart"
-      }
-
-      kv_namespaces = {
-        KV = module.staging_stack.cloudflare_kv_namespace_id
       }
     }
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_flags   = local.next_compatibility_flags
+      compatibility_flags   = local.remix_compatibility_flags
 
       placement {
         mode = "smart"
-      }
-
-      kv_namespaces = {
-        KV = module.production_stack.cloudflare_kv_namespace_id
       }
     }
   }
