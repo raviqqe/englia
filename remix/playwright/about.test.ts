@@ -24,7 +24,7 @@ test("searches a word", async ({ baseURL, page }) => {
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
-  await expect(page).toHaveURL(/\/about\?word=apple/);
+  await expect(page).toHaveURL(/\/about\/apple/);
 });
 
 test("views a searched word in an app", async ({ baseURL, page }) => {
@@ -34,7 +34,7 @@ test("views a searched word in an app", async ({ baseURL, page }) => {
   await page.getByPlaceholder(/Type/).type("apple");
   await page.getByText("Search", { exact: true }).click();
 
-  await expect(page).toHaveURL(/\/about\?word=apple/);
+  await expect(page).toHaveURL(/\/about\/apple/);
 
   await page.getByText(/^view in .*$/i).click();
 
