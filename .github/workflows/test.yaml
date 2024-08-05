@@ -25,10 +25,6 @@ jobs:
       - run: npm ci
       - run: tools/build_libraries.sh
       - run: npm run build:suggestion-index
-        working-directory: next
-      - run: npm run build:scss
-        working-directory: next
-      - run: npm run build:suggestion-index
         working-directory: remix
       - run: npm run build:cloudflare
         working-directory: remix
@@ -40,8 +36,6 @@ jobs:
       - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
-      - run: npm run build:scss
-        working-directory: next
       - run: npm -ws test
   integration_test:
     runs-on: ubuntu-latest
@@ -50,14 +44,6 @@ jobs:
       - uses: ./.github/actions/setup-node
       - run: npm ci
       - run: tools/build_libraries.sh
-      - run: npx playwright install --with-deps
-        working-directory: next
-      - run: npm run build:suggestion-index
-        working-directory: next
-      - run: npm run build:tsc
-        working-directory: next
-      - run: npm run test:integration
-        working-directory: next
       - run: npx playwright install --with-deps
         working-directory: remix
       - run: npm run build:suggestion-index

@@ -1,8 +1,0 @@
-.container {
-  composes: input from "../system.module.css";
-  border: var(--strong-border);
-  border-radius: var(--border-radius);
-  box-shadow: var(--small-box-shadow);
-  font-size: var(--large-font-size);
-  padding: 0.5em 1em;
-}
