@@ -44,7 +44,7 @@ const usePreprocessedAsyncIterable = <T, S>(
     setGeneration((generation) => generation + 1);
     setValue(null);
     setDone(false);
-  }, [iterable]);
+  }, [iterator]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const next = useCallback(
