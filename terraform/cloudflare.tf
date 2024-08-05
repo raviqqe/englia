@@ -132,9 +132,9 @@ resource "cloudflare_pages_project" "remix" {
   }
 
   build_config {
-    build_command   = ":"
+    build_command   = "mkdir tmp"
     build_caching   = false
-    destination_dir = "never"
+    destination_dir = "tmp"
   }
 }
 
