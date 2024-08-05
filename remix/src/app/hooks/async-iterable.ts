@@ -1,7 +1,7 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useAsync } from "react-use";
+import { useAsync, usePrevious } from "react-use";
 
 interface AsyncIterableState<T> {
   value: T[] | null;
@@ -38,6 +38,7 @@ const usePreprocessedAsyncIterable = <T, S>(
   const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  const oldValue = usePrevious(value);
 
   useEffect(() => {
     setValue(null);
@@ -59,14 +60,16 @@ const usePreprocessedAsyncIterable = <T, S>(
       const result = await iterator.next();
 
       setValue((value) =>
-        result.done
-          ? (value ?? [])
-          : [...(value ?? []), ...preprocess(result.value)],
+        value !== oldValue
+          ? value
+          : result.done
+            ? (value ?? [])
+            : [...(value ?? []), ...preprocess(result.value)],
       );
       setDone(result.done ?? false);
       setLoading(false);
     }),
-    [preprocess, iterator, value],
+    [preprocess, iterator, value, oldValue],
   );
 
   return { done, loading, next, value };
