@@ -1,6 +1,6 @@
 import { type Attribute } from "@dictionary/domain";
 import { Fragment } from "react";
-import styles from "./DefinitionAttributeList.module.scss";
+import styles from "./DefinitionAttributeList.module.css";
 
 interface Props {
   attributes: Attribute[];
