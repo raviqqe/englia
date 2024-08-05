@@ -31,8 +31,10 @@ const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
   preprocess: (value: S) => T[],
 ): AsyncIterableState<T> => {
-  const [iterator, setIterator] = useState<AsyncIterator<S> | null>(null);
-  const [value, setValue] = useState<T[] | null>(null);
+  const [state, setState] = useState<{
+    iterator: AsyncIterator<S>;
+    value: T[];
+  } | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -41,15 +43,14 @@ const usePreprocessedAsyncIterable = <T, S>(
       return;
     }
 
-    setIterator(iterable[Symbol.asyncIterator]());
-    setValue(null);
+    setState({ iterator: iterable[Symbol.asyncIterator](), value: [] });
     setDone(false);
   }, [iterable]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const next = useCallback(
     once(async () => {
-      if (!iterator) {
+      if (!state) {
         return;
       }
 
@@ -58,28 +59,27 @@ const usePreprocessedAsyncIterable = <T, S>(
       // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
       // This probably prevents a loading flag from being set back to false in a synchronous way.
       await sleep(0);
-      const result = await iterator.next();
+      const result = await state.iterator.next();
+      const { iterator } = state;
 
-      setIterator((newIterator) => {
-        if (iterator !== newIterator) {
-          return newIterator;
-        }
-
-        setValue((value) =>
-          result.done
-            ? (value ?? [])
-            : [...(value ?? []), ...preprocess(result.value)],
-        );
-        setDone(result.done ?? false);
-        setLoading(false);
-
-        return iterator;
-      });
+      setState((state) =>
+        state?.iterator === iterator
+          ? {
+              ...state,
+              value: [
+                ...(state.value ?? []),
+                ...(result.done ? [] : preprocess(result.value)),
+              ],
+            }
+          : state,
+      );
+      setDone(result.done ?? false);
+      setLoading(false);
     }),
-    [preprocess, iterator, value],
+    [preprocess, state],
   );
 
-  return { done, loading, next, value };
+  return { done, loading, next, value: state?.value ?? null };
 };
 
 export const useAutomaticAsyncIterable = <T>(
