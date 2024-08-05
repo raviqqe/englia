@@ -4,7 +4,7 @@ import { useDebounce } from "@raviqqe/react-hooks";
 import { useLocation } from "@remix-run/react";
 import classNames from "classnames";
 import { startTransition, useId, useState } from "react";
-import styles from "./SearchBar.module.scss";
+import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 import { sanitizeInput } from "~/app/utility.js";
 

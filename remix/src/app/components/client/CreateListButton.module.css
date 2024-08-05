@@ -1,5 +1,5 @@
 .container {
-  composes: card from "./WordList.module.scss";
+  composes: card from "./WordList.module.css";
   composes: clickButtonEffect from "../../utility.module.css";
   composes: hoverButtonEffect from "../../utility.module.css";
 }
