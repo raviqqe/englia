@@ -8,6 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      remix:
+        patterns:
+          - @remix-run/*
     open-pull-requests-limit: 20
   - package-ecosystem: terraform
     directory: /terraform
