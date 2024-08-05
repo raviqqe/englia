@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { type CSSProperties, type ReactNode } from "react";
-import styles from "./DefinitionComplement.module.scss";
+import styles from "./DefinitionComplement.module.css";
 
 interface Props {
   className?: string;

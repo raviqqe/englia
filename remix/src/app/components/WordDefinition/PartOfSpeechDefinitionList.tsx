@@ -1,6 +1,6 @@
 import { type PartOfSpeechDefinition } from "@dictionary/domain";
 import { type ComponentType } from "react";
-import styles from "./PartOfSpeechDefinitionList.module.scss";
+import styles from "./PartOfSpeechDefinitionList.module.css";
 
 interface Props {
   actionable?: boolean;
