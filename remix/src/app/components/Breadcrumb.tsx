@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { type ReactNode } from "react";
-import styles from "./Breadcrumb.module.scss";
+import styles from "./Breadcrumb.module.css";
 
 interface Props {
   to: string;

@@ -12,7 +12,7 @@ import { Loading } from "../Loading.js";
 import { Message } from "../Message.js";
 import { WordGroup } from "../WordGroup.js";
 import { WordPillLink } from "../WordPillLink.js";
-import styles from "./SearchHistory.module.scss";
+import styles from "./SearchHistory.module.css";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";

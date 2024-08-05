@@ -16,7 +16,7 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import { CloseIcon } from "../icons/CloseIcon.js";
 import { DeleteIcon } from "../icons/DeleteIcon.js";
-import styles from "./WordList.module.scss";
+import styles from "./WordList.module.css";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useMemoRetry } from "~/app/hooks/memo-retry.js";

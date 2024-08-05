@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import styles from "./FoldableWordDefinitionPreview.module.scss";
+import styles from "./FoldableWordDefinitionPreview.module.css";
 import {
   type Props as ContentProps,
   WordDefinitionPreviewContent,

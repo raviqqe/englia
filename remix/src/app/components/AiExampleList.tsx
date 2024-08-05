@@ -1,5 +1,5 @@
 import { parseList } from "@dictionary/domain";
-import styles from "./AiExampleList.module.scss";
+import styles from "./AiExampleList.module.css";
 import { LinkedText } from "./LinkedText.js";
 
 interface Props {

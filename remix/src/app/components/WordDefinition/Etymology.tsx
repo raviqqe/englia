@@ -1,7 +1,7 @@
 import type * as domain from "@dictionary/domain";
 import { AddToListButton } from "../client/AddToListButton.js";
 import { ShareButton } from "../client/ShareButton.js";
-import styles from "./Etymology.module.scss";
+import styles from "./Etymology.module.css";
 import { PartOfSpeech } from "./PartOfSpeech.js";
 import { Pronunciation } from "./Pronunciation.js";
 

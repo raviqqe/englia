@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import styles from "./Label.module.scss";
+import styles from "./Label.module.css";
 
 interface Props {
   htmlFor: string;

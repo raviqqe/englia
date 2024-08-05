@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import styles from "./Card.module.scss";
+import styles from "./Card.module.css";
 
 const classes = classNames.bind(styles);
 

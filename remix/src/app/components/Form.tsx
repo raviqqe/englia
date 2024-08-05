@@ -1,7 +1,7 @@
 import { Form as Component } from "@remix-run/react";
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./Form.module.scss";
+import styles from "./Form.module.css";
 
 interface Props {
   className?: string;

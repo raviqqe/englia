@@ -1,6 +1,6 @@
 import type * as domain from "@dictionary/domain";
 import { Quotation } from "./Quotation.js";
-import styles from "./QuotationList.module.scss";
+import styles from "./QuotationListContent.module.css";
 
 interface Props {
   quotations: domain.Quotation[];

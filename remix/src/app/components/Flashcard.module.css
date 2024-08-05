@@ -39,7 +39,7 @@
     color: var(--inverted-text-color);
   }
 
-  // We assume that back sides are always larger than front ones.
+  /* We assume that back sides are always larger than front ones. */
   &.back {
     background: var(--primary-surface-color);
     border: var(--border);
