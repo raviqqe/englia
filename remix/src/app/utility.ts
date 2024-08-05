@@ -3,8 +3,6 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  json,
-  type TypedResponse,
   type ServerRuntimeMetaDescriptor,
   defer,
   type TypedDeferredData,
@@ -127,9 +125,6 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.cacheAge,
   configuration.http.query.revalidationAge,
 );
-
-export const cachedJson = <T>(value: T): TypedResponse<T> =>
-  json(value, { headers: pageRouteHeaders });
 
 export const cachedDefer = <T extends Record<string, unknown>>(
   value: T,
