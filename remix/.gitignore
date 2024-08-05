@@ -6,9 +6,7 @@
 asset/screenshots
 cloudflare-worker.d.ts
 data/*
-public/**/*.map
 public/**/*.svg
-public/**/*.woff2
 public/**/*.xml
 
 !data/words.json
