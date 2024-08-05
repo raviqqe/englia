@@ -1,7 +1,7 @@
 import { Link as Component, type LinkProps } from "@remix-run/react";
 import classNames from "classnames";
 import { type ReactNode } from "react";
-import styles from "./Link.module.scss";
+import styles from "./Link.module.css";
 
 interface Props
   extends Pick<
