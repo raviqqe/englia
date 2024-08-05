@@ -4,7 +4,7 @@ import { Link } from "@remix-run/react";
 import classNames from "classnames";
 import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";
-import styles from "./WordListLink.module.scss";
+import styles from "./WordListLink.module.css";
 import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
