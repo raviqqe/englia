@@ -35,13 +35,11 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
-  const [generation, setGeneration] = useState(0);
   const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setGeneration((generation) => generation + 1);
     setValue(null);
     setDone(false);
   }, [iterator]);
@@ -60,23 +58,15 @@ const usePreprocessedAsyncIterable = <T, S>(
       await sleep(0);
       const result = await iterator.next();
 
-      setGeneration((newGeneration) => {
-        if (generation !== newGeneration) {
-          return newGeneration;
-        }
-
-        setValue((value) =>
-          result.done
-            ? (value ?? [])
-            : [...(value ?? []), ...preprocess(result.value)],
-        );
-        setDone(result.done ?? false);
-        setLoading(false);
-
-        return generation;
-      });
+      setValue((value) =>
+        result.done
+          ? (value ?? [])
+          : [...(value ?? []), ...preprocess(result.value)],
+      );
+      setDone(result.done ?? false);
+      setLoading(false);
     }),
-    [preprocess, iterator, value, generation],
+    [preprocess, iterator, value],
   );
 
   return { done, loading, next, value };
