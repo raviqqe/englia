@@ -54,7 +54,7 @@
     "@remix-run/testing": "^2.10.3",
     "classnames": "^2.5.1",
     "cspell": "^8.12.1",
-    "default-import": "^1.1.5",
+    "default-import": "^1.1.6",
     "isbot": "^5.1.13",
     "onerpc": "^0.5.2",
     "openai": "^4.53.2",
