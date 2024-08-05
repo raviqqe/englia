@@ -35,19 +35,21 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
+  const [generation, setGeneration] = useState(0);
   const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    setGeneration((generation) => generation + 1);
     setValue(null);
     setDone(false);
-  }, [iterable]);
+  }, [iterator]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const next = useCallback(
     once(async () => {
-      if (!iterator || loading) {
+      if (!iterator) {
         return;
       }
 
@@ -58,16 +60,23 @@ const usePreprocessedAsyncIterable = <T, S>(
       await sleep(0);
       const result = await iterator.next();
 
-      setValue((value) =>
-        result.done
-          ? (value ?? [])
-          : [...(value ?? []), ...preprocess(result.value)],
-      );
-      setDone(result.done ?? false);
+      setGeneration((newGeneration) => {
+        if (generation !== newGeneration) {
+          return newGeneration;
+        }
 
-      setLoading(false);
+        setValue((value) =>
+          result.done
+            ? (value ?? [])
+            : [...(value ?? []), ...preprocess(result.value)],
+        );
+        setDone(result.done ?? false);
+        setLoading(false);
+
+        return generation;
+      });
     }),
-    [preprocess, iterator, value, loading],
+    [preprocess, iterator, value, generation],
   );
 
   return { done, loading, next, value };
