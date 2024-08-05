@@ -44,7 +44,7 @@
     "@raviqqe/react-hooks": "^0.1.0",
     "@vercel/og": "^0.6.2",
     "classnames": "^2.5.1",
-    "cspell": "^8.12.1",
+    "cspell": "^8.13.1",
     "default-import": "^1.1.6",
     "domhandler": "^5.0.3",
     "domutils": "^3.1.0",
