@@ -11,7 +11,7 @@ updates:
     groups:
       remix:
         patterns:
-          - @remix-run/*
+          - "@remix-run/*"
     open-pull-requests-limit: 20
   - package-ecosystem: terraform
     directory: /terraform
