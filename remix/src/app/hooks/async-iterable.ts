@@ -1,6 +1,6 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAsync } from "react-use";
 
 interface AsyncIterableState<T> {
@@ -31,30 +31,25 @@ const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
   preprocess: (value: S) => T[],
 ): AsyncIterableState<T> => {
-  const [state, setState] = useState<{
-    iterator: AsyncIterator<S>;
-    value: T[];
-  } | null>(null);
+  const iterator = useMemo(
+    () => iterable?.[Symbol.asyncIterator](),
+    [iterable],
+  );
+  const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!iterable) {
-      return;
-    }
-
-    setState({ iterator: iterable[Symbol.asyncIterator](), value: [] });
+    setValue(null);
     setDone(false);
-  }, [iterable]);
+  }, [iterator]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const next = useCallback(
     once(async () => {
-      if (!state) {
+      if (!iterator) {
         return;
       }
-
-      const { iterator } = state;
 
       setLoading(true);
 
@@ -63,24 +58,18 @@ const usePreprocessedAsyncIterable = <T, S>(
       await sleep(0);
       const result = await iterator.next();
 
-      setState((state) =>
-        state?.iterator === iterator
-          ? {
-              ...state,
-              value: [
-                ...(state.value ?? []),
-                ...(result.done ? [] : preprocess(result.value)),
-              ],
-            }
-          : state,
+      setValue((value) =>
+        result.done
+          ? (value ?? [])
+          : [...(value ?? []), ...preprocess(result.value)],
       );
       setDone(result.done ?? false);
       setLoading(false);
     }),
-    [preprocess, state],
+    [preprocess, iterator, value],
   );
 
-  return { done, loading, next, value: state?.value ?? null };
+  return { done, loading, next, value };
 };
 
 export const useAutomaticAsyncIterable = <T>(
