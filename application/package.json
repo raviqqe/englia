@@ -44,7 +44,7 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.623.0",
+    "@aws-sdk/client-s3": "^3.624.0",
     "@googleapis/androidpublisher": "^18.0.0",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.4",
@@ -65,7 +65,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240729.0",
     "@prettier/plugin-xml": "^3.4.1",
-    "@raviqqe/eslint-config": "^3.0.5",
+    "@raviqqe/eslint-config": "^3.0.6",
     "@types/node": "^22.1.0",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
