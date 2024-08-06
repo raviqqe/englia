@@ -1,9 +1,8 @@
-import { RemixBrowser } from "@remix-run/react";
+import configuration from "@dictionary/application/configuration";
+import { RemixBrowser , useLocation, useMatches } from "@remix-run/react";
+import * as sentry from "@sentry/remix";
 import { startTransition, StrictMode, useEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
-import * as sentry from "@sentry/remix";
-import { useLocation, useMatches } from "@remix-run/react";
-import configuration from "@dictionary/application/configuration";
 
 sentry.init({
   ...configuration.sentry.sdk,
