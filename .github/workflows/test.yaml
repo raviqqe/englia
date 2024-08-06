@@ -13,28 +13,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node
-      - run: npm ci
-      - run: tools/build_libraries.sh
-      - run: npm run build
-        working-directory: remix
+      - run: npm -ws run build
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node
-      - run: npm ci
-      - run: tools/build_libraries.sh
-      - run: npm run build:suggestion-index
-        working-directory: remix
-      - run: npm run build:cloudflare
-        working-directory: remix
+      - run: npm -ws run build
       - run: npm -ws run lint
   unit_test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node
-      - run: npm ci
       - run: npm -ws run build
       - run: npm -ws test
   integration_test:
@@ -42,7 +33,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node
-      - run: npm ci
       - run: npm -ws run build
       - run: npx playwright install --with-deps
         working-directory: remix
