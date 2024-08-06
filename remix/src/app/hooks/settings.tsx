@@ -52,11 +52,11 @@ interface Props {
 
 export const SettingsProvider = ({ children }: Props): JSX.Element => {
   const signInState = useAsyncRetry(
-    async () => authenticationController.isSignedIn(),
+    () => authenticationController.isSignedIn(),
     [],
   );
   const subscriptionAvailabilityState = useAsyncRetry(
-    async () => subscriptionAvailabilityChecker.check(),
+    () => subscriptionAvailabilityChecker.check(),
     [],
   );
   const subscriptionState = useAsyncRetry(async () => {
