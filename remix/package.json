@@ -72,7 +72,7 @@
     "@axe-core/react": "^4.9.1",
     "@playwright/test": "^1.46.0",
     "@prettier/plugin-xml": "^3.4.1",
-    "@raviqqe/eslint-config": "^3.0.5",
+    "@raviqqe/eslint-config": "^3.0.6",
     "@raviqqe/react-tsconfig": "^1.1.0",
     "@remix-run/dev": "^2.11.1",
     "@testing-library/react": "^16.0.0",
