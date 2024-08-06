@@ -35,6 +35,9 @@ test("views a searched word in an app", async ({ baseURL, page }) => {
   await page.getByText("Search", { exact: true }).click();
 
   await expect(page).toHaveURL(/\/about\/apple/);
+  await expect(
+    page.getByRole("heading", { exact: true, name: "apple" }),
+  ).toHaveText("apple");
 
   await page.getByText(/^view in .*$/i).click();
 
