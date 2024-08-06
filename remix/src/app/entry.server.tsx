@@ -2,22 +2,22 @@ import type { EntryContext } from "@remix-run/cloudflare";
 import { RemixServer } from "@remix-run/react";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
+import { errorReporter } from "~/main/edge/error-reporter.js";
 
-export default async function handleRequest(
+export default async (
   request: Request,
   responseStatusCode: number,
   responseHeaders: Headers,
   remixContext: EntryContext,
-) {
+): Promise<Response> => {
   const body = await renderToReadableStream(
     <RemixServer context={remixContext} url={request.url} />,
     {
-      signal: request.signal,
-      onError(error: unknown) {
-        // Log streaming rendering errors from inside the shell
-        console.error(error);
+      onError: (error: unknown) => {
+        void errorReporter.report(error);
         responseStatusCode = 500;
       },
+      signal: request.signal,
     },
   );
 
@@ -31,8 +31,6 @@ export default async function handleRequest(
     headers: responseHeaders,
     status: responseStatusCode,
   });
-}
-
-const isBotRequest = (userAgent: string | null) => {
-  return userAgent && isbot(userAgent);
 };
+
+const isBotRequest = (userAgent: string | null) => userAgent && isbot(userAgent);
