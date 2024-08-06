@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("searches examples", async ({ baseURL, page }) => {
   await page.goto(`${baseURL ?? ""}/example`);
 
-  await page.getByPlaceholder(/type in.*/i).type("apple");
+  await page.getByPlaceholder(/type in.*/i).fill("apple");
 
   await expect(page.getByLabel(/part of speech/i)).toHaveValue("noun");
   await expect(page.getByLabel(/^definition$/i)).toHaveValue(/fruit/);

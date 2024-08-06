@@ -9,3 +9,5 @@ runs:
       with:
         node-version-file: package.json
         cache: npm
+    - run: npm ci
+      shell: bash
