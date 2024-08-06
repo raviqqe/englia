@@ -3,7 +3,7 @@ import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
 import { useLocation } from "@remix-run/react";
 import classNames from "classnames";
-import { startTransition, useMemo, useState } from "react";
+import { startTransition, useState } from "react";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 import { sanitizeInput } from "~/app/utility.js";
@@ -18,7 +18,7 @@ interface Props {
 
 export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   // TODO Use `useId`. https://github.com/gatsbyjs/gatsby/issues/36956
-  const listId = useMemo(() => Date.now().toString(), []);
+  const listId = "search-bar-list";
   const parameters = new URLSearchParams(useLocation().search);
   const [word, setWord] = useState(
     decodeURIComponent(parameters.get("word") ?? ""),
