@@ -1,12 +1,11 @@
-import { useState } from "react";
-import { useEffectOnce } from "react-use";
+import { useEffect, useState } from "react";
 
 type ShareFunction = (url: string) => Promise<void>;
 
 export const useShare = (): ShareFunction | null => {
   const [share, setShare] = useState<ShareFunction | null>(null);
 
-  useEffectOnce(() => {
+  useEffect(() => {
     if (!window.navigator.share) {
       return;
     }
@@ -22,7 +21,7 @@ export const useShare = (): ShareFunction | null => {
         throw error;
       }
     });
-  });
+  }, []);
 
   return share;
 };
