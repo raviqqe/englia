@@ -6,17 +6,21 @@ export const useTimeout = (
   callback: () => void,
   dependencies: DependencyList,
 ): void => {
-  const [, setCallback] = useState({ callback });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    setCount((count) => count + 1);
+  }, dependencies);
 
   useEffect(() => {
     void sleep(time).then(() => {
-      setCallback((state) => {
-        if (callback === state.callback) {
+      setCount((newCount) => {
+        if (count === newCount) {
           callback();
         }
 
-        return state;
+        return count;
       });
     });
-  }, [time, callback, ...(dependencies ?? [])]);
+  }, [time, callback, count]);
 };
