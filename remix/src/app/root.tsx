@@ -42,7 +42,7 @@ const contentSecurityPolicy = buildCsp({
   },
 });
 
-export const headers: HeadersFunction = () => {
+export const headers: HeadersFunction = ({ loaderHeaders, actionHeaders }) => {
   const headers = new Headers([
     ["content-security-policy", contentSecurityPolicy],
     ["document-policy", "js-profiling"],
@@ -61,6 +61,12 @@ export const headers: HeadersFunction = () => {
     configuration.http.page.revalidationAge,
   )) {
     headers.set(key, value);
+  }
+
+  for (const dataHeaders of [loaderHeaders, actionHeaders]) {
+    if (dataHeaders.has("cache-control")) {
+      headers.set("cache-control", dataHeaders.get("cache-control")!);
+    }
   }
 
   return headers;
