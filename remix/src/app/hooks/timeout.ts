@@ -19,8 +19,8 @@ export const useTimeout = (
           callback();
         }
 
-        return count;
+        return newCount;
       });
     });
-  }, [time, callback, count]);
+  }, [time, count]);
 };
