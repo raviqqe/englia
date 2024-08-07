@@ -63,15 +63,15 @@ const usePreprocessedAsyncIterable = <T, S>(
       const { generation } = state;
 
       setState((state) =>
-        generation !== state.generation
-          ? state
-          : {
+        generation === state.generation
+          ? {
               generation,
               value: [
                 ...(state.value ?? []),
                 ...(result.done ? [] : preprocess(result.value)),
               ],
-            },
+            }
+          : state,
       );
       setDone(result.done ?? false);
       setLoading(false);
