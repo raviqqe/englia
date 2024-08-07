@@ -30,7 +30,7 @@
     }
   },
   "wordsOfTheDay": {
-    "age": 86400,
+    "age": 28800,
     "limit": 10
   },
   "searchHistory": {
