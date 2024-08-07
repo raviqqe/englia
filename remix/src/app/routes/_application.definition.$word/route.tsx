@@ -41,6 +41,7 @@ import {
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { useSearchHistorySave } from "~/app/hooks/search-history-save.js";
 
 export const handle: SEOHandle = {
   getSitemapEntries: () =>
@@ -125,6 +126,7 @@ export default (): JSX.Element => {
     wikipediaPage,
   } = useLoaderData<typeof loader>();
   const { state } = useNavigation();
+  useSearchHistorySave(word);
 
   return state === "loading" ? (
     <WordDefinitionContainer
