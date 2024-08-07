@@ -1,7 +1,7 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useAsync, usePrevious } from "react-use";
+import { useAsync } from "react-use";
 
 interface AsyncIterableState<T> {
   value: T[] | null;
