@@ -5,7 +5,7 @@ import { searchHistorySaver } from "~/main/client/search-history-saver.js";
 export const useSearchHistorySave = (word: string): void => {
   useTimeout(
     configuration.searchHistory.saveDelay,
-    () => searchHistorySaver.save(word),
+    () => void searchHistorySaver.save(word),
     [word],
   );
 };

@@ -1,5 +1,5 @@
 import { sleep } from "@raviqqe/loscore/async";
-import { DependencyList, useEffect, useState } from "react";
+import { type DependencyList, useEffect, useState } from "react";
 
 export const useTimeout = (
   time: number,
@@ -10,6 +10,7 @@ export const useTimeout = (
 
   useEffect(() => {
     setCount((count) => count + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, dependencies);
 
   useEffect(() => {
@@ -22,5 +23,6 @@ export const useTimeout = (
         return newCount;
       });
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [time, count]);
 };
