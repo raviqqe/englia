@@ -4,7 +4,7 @@ import { DependencyList, useEffect, useState } from "react";
 export const useTimeout = (
   time: number,
   callback: () => void,
-  dependencies: DependencyList,
+  dependencies?: DependencyList,
 ): void => {
   const [count, setCount] = useState(0);
 
