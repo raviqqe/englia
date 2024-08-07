@@ -31,21 +31,24 @@ const usePreprocessedAsyncIterable = <T, S>(
   iterable: AsyncIterable<S> | undefined,
   preprocess: (value: S) => T[],
 ): AsyncIterableState<T> => {
-  const generation = useMemo(() => Date.now(), [iterable]);
   const iterator = useMemo(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
-  const [state, setState] = useState<{ generation: number; value: T[] | null }>(
-    { generation, value: null },
-  );
+  const [state, setState] = useState<{
+    iterator: AsyncIterator<S> | undefined;
+    value: T[] | null;
+  }>({
+    iterator,
+    value: null,
+  });
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setState({ generation, value: null });
+    setState({ iterator, value: null });
     setDone(false);
-  }, [generation]);
+  }, [iterator]);
 
   const next = useMemo(
     () =>
@@ -60,12 +63,11 @@ const usePreprocessedAsyncIterable = <T, S>(
         // This probably prevents a loading flag from being set back to false in a synchronous way.
         await sleep(0);
         const result = await iterator.next();
-        const { generation } = state;
 
         setState((state) =>
-          generation === state.generation
+          iterator === state.iterator
             ? {
-                generation,
+                iterator,
                 value: [
                   ...(state.value ?? []),
                   ...(result.done ? [] : preprocess(result.value)),
