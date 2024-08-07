@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsync, useMedia } from "react-use";
 import { useSettings } from "~/app/hooks/settings.js";
-import { isBrowser } from "~/app/utility.js";
 import { errorReporter } from "~/main/client/error-reporter.js";
 
 declare global {
@@ -29,7 +28,7 @@ export const GoogleAd = ({ className }: Props): JSX.Element | null => {
     }
   }, [enabled]);
 
-  return isBrowser && enabled ? (
+  return enabled ? (
     <div className={className}>
       <ins
         className="adsbygoogle"
