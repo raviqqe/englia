@@ -47,35 +47,36 @@ const usePreprocessedAsyncIterable = <T, S>(
     setDone(false);
   }, [generation]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const next = useCallback(
-    once(async () => {
-      if (!iterator) {
-        return;
-      }
+  const next = useMemo(
+    () =>
+      once(async () => {
+        if (!iterator) {
+          return;
+        }
 
-      setLoading(true);
+        setLoading(true);
 
-      // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
-      // This probably prevents a loading flag from being set back to false in a synchronous way.
-      await sleep(0);
-      const result = await iterator.next();
-      const { generation } = state;
+        // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
+        // This probably prevents a loading flag from being set back to false in a synchronous way.
+        await sleep(0);
+        const result = await iterator.next();
+        const { generation } = state;
 
-      setState((state) =>
-        generation === state.generation
-          ? {
-              generation,
-              value: [
-                ...(state.value ?? []),
-                ...(result.done ? [] : preprocess(result.value)),
-              ],
-            }
-          : state,
-      );
-      setDone(result.done ?? false);
-      setLoading(false);
-    }),
+        setState((state) =>
+          generation === state.generation
+            ? {
+                generation,
+                value: [
+                  ...(state.value ?? []),
+                  ...(result.done ? [] : preprocess(result.value)),
+                ],
+              }
+            : state,
+        );
+        setDone(result.done ?? false);
+        setLoading(false);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [preprocess, iterator, state],
   );
 
