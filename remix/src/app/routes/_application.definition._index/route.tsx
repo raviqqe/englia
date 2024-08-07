@@ -1,3 +1,4 @@
+import configuration from "@dictionary/application/configuration";
 import { Await, useLoaderData } from "@remix-run/react";
 import { defer, type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
@@ -9,12 +10,15 @@ import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
-const day = 60 * 60 * 24;
-
 export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
   defer(
     { words: wordsOfTheDayLister.list() },
-    { headers: buildQueryRouteHeaders(day, day) },
+    {
+      headers: buildQueryRouteHeaders(
+        configuration.wordsOfTheDay.age,
+        configuration.wordsOfTheDay.age,
+      ),
+    },
   );
 
 export default (): JSX.Element => {
