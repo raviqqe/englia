@@ -8,13 +8,17 @@ import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
-
-const day = 60 * 60 * 24;
+import configuration from "@dictionary/application/configuration";
 
 export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
   defer(
     { words: wordsOfTheDayLister.list() },
-    { headers: buildQueryRouteHeaders(day, day) },
+    {
+      headers: buildQueryRouteHeaders(
+        configuration.wordsOfTheDay.age,
+        configuration.wordsOfTheDay.age,
+      ),
+    },
   );
 
 export default (): JSX.Element => {
