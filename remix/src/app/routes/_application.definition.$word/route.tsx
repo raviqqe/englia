@@ -26,6 +26,7 @@ import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
+import { useSearchHistorySave } from "~/app/hooks/search-history-save.js";
 import {
   generateOpenGraph,
   redirectToCanonicalForm,
@@ -125,6 +126,7 @@ export default (): JSX.Element => {
     wikipediaPage,
   } = useLoaderData<typeof loader>();
   const { state } = useNavigation();
+  useSearchHistorySave(word);
 
   return state === "loading" ? (
     <WordDefinitionContainer
