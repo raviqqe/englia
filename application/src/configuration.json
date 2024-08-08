@@ -136,8 +136,8 @@
   },
   "http": {
     "page": {
-      "cacheAge": 14400,
-      "revalidationAge": 86400
+      "cacheAge": 86400,
+      "revalidationAge": 1209600
     },
     "query": {
       "cacheAge": 604800,
