@@ -3,8 +3,8 @@ import { type Price } from "@dictionary/application/infrastructure";
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.css";
 import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
-import { useLocale } from "~/app/hooks/locale.js";
 import { purchaseController } from "~/main/client/purchase-controller.js";
+import { useLanguage } from "@raviqqe/react-hooks";
 
 const defaultPrice: Price = {
   currency: "usd",
@@ -12,7 +12,7 @@ const defaultPrice: Price = {
 };
 
 export const SubscriptionPrice = (): JSX.Element => {
-  const locale = useLocale();
+  const language = useLanguage();
   const { value: price = defaultPrice, loading } = useAsync(
     async () => purchaseController.getPrice(),
     [],
@@ -23,7 +23,7 @@ export const SubscriptionPrice = (): JSX.Element => {
       <LoadingPlaceholder loading={loading}>
         <div>
           <span className={styles.price}>
-            {new Intl.NumberFormat(locale, {
+            {new Intl.NumberFormat(language, {
               currency: price.currency,
               style: "currency",
             }).format(price.value)}
