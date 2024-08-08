@@ -1,11 +1,36 @@
 import configuration from "@dictionary/application/configuration";
-import { Outlet } from "@remix-run/react";
+import { isRouteErrorResponse, Outlet, useRouteError } from "@remix-run/react";
+import { FaArrowsRotate } from "react-icons/fa6";
 import { ApplicationContainer } from "./ApplicationContainer.js";
 import { Menu } from "./Menu.js";
+import styles from "./route.module.css";
+import { Button } from "~/app/components/Button.js";
 import { CookieConsent } from "~/app/components/client/CookieConsent.js";
 import { NetworkStatus } from "~/app/components/client/NetworkStatus.js";
 import { useBrowser } from "~/app/hooks/browser.js";
 import { SettingsProvider } from "~/app/hooks/settings.js";
+
+export const ErrorBoundary = (): JSX.Element => {
+  const error = useRouteError();
+
+  return (
+    <ApplicationContainer className={styles.container}>
+      <div className={styles.content}>
+        {isRouteErrorResponse(error)
+          ? `${error.status} ${error.statusText}`
+          : error instanceof Error
+            ? error.message
+            : "Something went wrong."}
+        <Button
+          icon={<FaArrowsRotate />}
+          onClick={() => window.location.reload()}
+        >
+          Reload
+        </Button>
+      </div>
+    </ApplicationContainer>
+  );
+};
 
 export default (): JSX.Element => {
   const isBrowser = useBrowser();

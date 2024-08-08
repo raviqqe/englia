@@ -1,7 +1,4 @@
-*.css
-.next
 .sentryclirc
-.vercel
 .wrangler
 asset/screenshots
 cloudflare-worker.d.ts
