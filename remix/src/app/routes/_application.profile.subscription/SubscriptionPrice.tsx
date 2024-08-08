@@ -12,7 +12,7 @@ const defaultPrice: Price = {
 };
 
 export const SubscriptionPrice = (): JSX.Element => {
-  const language = useLanguage();
+  const language = useLanguage("en");
   const { value: price = defaultPrice, loading } = useAsync(
     async () => purchaseController.getPrice(),
     [],

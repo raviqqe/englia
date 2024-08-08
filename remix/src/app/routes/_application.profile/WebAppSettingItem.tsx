@@ -3,7 +3,7 @@ import { SettingItem } from "./SettingItem.js";
 import { Button } from "~/app/components/Button.js";
 import { LinkIcon } from "~/app/components/icons/LinkIcon.js";
 import { ShareIcon } from "~/app/components/icons/ShareIcon.js";
-import { useShare } from "~/app/hooks/share.js";
+import { useShare } from "@raviqqe/react-hooks";
 
 export const WebAppSettingItem = (): JSX.Element => {
   const location = useLocation();
