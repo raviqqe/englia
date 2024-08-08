@@ -20,7 +20,7 @@ export const ErrorBoundary = (): JSX.Element => {
           ? `${error.status} ${error.statusText}`
           : error instanceof Error
             ? error.message
-            : "Something went wrong"}
+            : "Something went wrong."}
         <Button
           icon={<FaArrowsRotate />}
           onClick={() => window.location.reload()}
