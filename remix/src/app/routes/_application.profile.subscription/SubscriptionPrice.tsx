@@ -1,10 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import { type Price } from "@dictionary/application/infrastructure";
+import { useLanguage } from "@raviqqe/react-hooks";
 import { useAsync } from "react-use";
 import styles from "./SubscriptionPrice.module.css";
 import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
 import { purchaseController } from "~/main/client/purchase-controller.js";
-import { useLanguage } from "@raviqqe/react-hooks";
 
 const defaultPrice: Price = {
   currency: "usd",

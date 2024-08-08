@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import { useBrowser } from "@raviqqe/react-hooks";
 import { isRouteErrorResponse, Outlet, useRouteError } from "@remix-run/react";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { ApplicationContainer } from "./ApplicationContainer.js";
@@ -8,7 +9,6 @@ import { Button } from "~/app/components/Button.js";
 import { CookieConsent } from "~/app/components/client/CookieConsent.js";
 import { NetworkStatus } from "~/app/components/client/NetworkStatus.js";
 import { SettingsProvider } from "~/app/hooks/settings.js";
-import { useBrowser } from "@raviqqe/react-hooks";
 
 export const ErrorBoundary = (): JSX.Element => {
   const error = useRouteError();

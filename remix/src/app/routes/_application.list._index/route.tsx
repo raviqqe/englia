@@ -1,3 +1,4 @@
+import { useMemoRetry } from "@raviqqe/react-hooks";
 import { type MetaFunction } from "@remix-run/react";
 import { defaultImport } from "default-import";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -13,7 +14,6 @@ import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
-import { useMemoRetry } from "@raviqqe/react-hooks";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
