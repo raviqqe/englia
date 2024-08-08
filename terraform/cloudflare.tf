@@ -61,6 +61,13 @@ resource "cloudflare_record" "node" {
   proxied = true
 }
 
+resource "cloudflare_record" "google" {
+  zone_id = cloudflare_zone.main.id
+  type    = "TXT"
+  name    = cloudflare_zone.main.zone
+  value   = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
+}
+
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
