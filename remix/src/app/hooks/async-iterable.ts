@@ -79,7 +79,7 @@ const usePreprocessedAsyncIterable = <T, S>(
         setLoading(false);
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [preprocess, iterator],
+    [preprocess, iterator, state.value],
   );
 
   return { done, loading, next, value: state.value };
