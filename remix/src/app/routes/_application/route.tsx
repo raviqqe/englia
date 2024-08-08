@@ -8,21 +8,27 @@ import { CookieConsent } from "~/app/components/client/CookieConsent.js";
 import { NetworkStatus } from "~/app/components/client/NetworkStatus.js";
 import { useBrowser } from "~/app/hooks/browser.js";
 import { SettingsProvider } from "~/app/hooks/settings.js";
+import { FaArrowsRotate } from "react-icons/fa6";
 
 export const ErrorBoundary = (): JSX.Element => {
   const error = useRouteError();
 
   return (
-    <div className={styles.container}>
+    <ApplicationContainer className={styles.container}>
       <div className={styles.content}>
         {isRouteErrorResponse(error)
           ? `${error.status} ${error.statusText}`
           : error instanceof Error
             ? error.message
             : "Something went wrong"}
-        <Button onClick={() => window.location.reload()}>Reload</Button>
+        <Button
+          icon={<FaArrowsRotate />}
+          onClick={() => window.location.reload()}
+        >
+          Reload
+        </Button>
       </div>
-    </div>
+    </ApplicationContainer>
   );
 };
 
