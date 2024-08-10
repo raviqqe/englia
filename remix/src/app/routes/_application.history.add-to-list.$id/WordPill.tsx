@@ -1,7 +1,7 @@
+import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { memo } from "react";
 import { WordPillButton } from "~/app/components/WordPillButton.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
-import { useAsyncRetry } from "~/app/hooks/async-retry.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
 
@@ -11,8 +11,9 @@ interface Props {
 }
 
 export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
-  const { value: added, retry } = useAsyncRetry(() =>
-    wordListRepository.containsWord(listId, word),
+  const { value: added, retry } = useAsyncRetry(
+    () => wordListRepository.containsWord(listId, word),
+    [listId, word],
   );
 
   return (
