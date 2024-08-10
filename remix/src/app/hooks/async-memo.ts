@@ -6,7 +6,7 @@ export const useAsyncMemo = <T>(
   callback: () => Promise<T>,
   dependencies?: DependencyList,
 ): T | undefined => {
-  const state = useAsync(callback, dependencies ?? []);
+  const { value } = useAsync(callback, dependencies ?? []);
 
-  return "value" in state ? state.value : undefined;
+  return value;
 };
