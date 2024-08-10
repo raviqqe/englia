@@ -1,4 +1,4 @@
-import { useAsync } from "react-use";
+import { useAsync } from "@raviqqe/react-hooks";
 import { production } from "~/environment.js";
 
 // Compiling Axe is so expensive that Vercel kills Next.js builds.

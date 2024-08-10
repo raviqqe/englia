@@ -1,10 +1,10 @@
+import { useToggle } from "@raviqqe/react-hooks";
 import {
   type DependencyList,
   startTransition,
   useEffect,
   useState,
 } from "react";
-import { useToggle } from "react-use";
 
 interface AsyncRetry<T> {
   error: unknown;

@@ -1,7 +1,7 @@
 import { identity, once } from "@raviqqe/loscore";
 import { sleep } from "@raviqqe/loscore/async";
+import { useAsync } from "@raviqqe/react-hooks";
 import { useEffect, useMemo, useState } from "react";
-import { useAsync } from "react-use";
 
 interface AsyncIterableState<T> {
   value: T[] | null;
@@ -100,7 +100,9 @@ const useAutomaticAsyncIterableState = <T>({
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
-  const { error } = useAsync(next, [next]);
+  const state = useAsync(next, [next]);
 
-  return { done, error, loading, value };
+  return "error" in state
+    ? { done: true, error: state.error, loading: false, value: null }
+    : { done, error: undefined, loading, value };
 };

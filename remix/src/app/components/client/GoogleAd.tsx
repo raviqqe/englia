@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { useAsync, useMedia } from "react-use";
+import { useAsync } from "@raviqqe/react-hooks";
+import { useMedia } from "react-use";
 import { useSettings } from "~/app/hooks/settings.js";
 import { errorReporter } from "~/main/client/error-reporter.js";
 
