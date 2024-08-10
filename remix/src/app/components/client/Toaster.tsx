@@ -1,7 +1,7 @@
+import { useEffect } from "react";
 import { Toaster as HotToaster } from "react-hot-toast";
 import { Toast } from "./Toast.js";
 import { toast } from "~/app/utility/client.js";
-import { useEffect } from "react";
 
 const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
   toast((event.reason as Error).message);

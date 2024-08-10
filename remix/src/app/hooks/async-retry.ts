@@ -1,4 +1,4 @@
-import { AsyncState, useAsync, useToggle } from "@raviqqe/react-hooks";
+import { type AsyncState, useAsync, useToggle } from "@raviqqe/react-hooks";
 import { type DependencyList } from "react";
 
 export const useAsyncRetry = <T>(
