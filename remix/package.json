@@ -55,7 +55,7 @@
     "@sentry/remix": "^8.25.0",
     "classnames": "^2.5.1",
     "cspell": "^8.13.2",
-    "default-import": "^1.1.6",
+    "default-import": "^2.0.1",
     "isbot": "^5.1.14",
     "onerpc": "^0.5.2",
     "openai": "^4.55.4",
