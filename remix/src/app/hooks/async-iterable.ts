@@ -100,9 +100,9 @@ const useAutomaticAsyncIterableState = <T>({
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {
-  const state = useAsync(next, [next]);
+  const { error } = useAsync(next, [next]);
 
-  return "error" in state
-    ? { done: true, error: state.error, loading: false, value: null }
+  return error
+    ? { done: true, error, loading: false, value: null }
     : { done, error: undefined, loading, value };
 };
