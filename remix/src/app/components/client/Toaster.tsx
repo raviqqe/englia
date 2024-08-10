@@ -1,5 +1,5 @@
+import { useEffect } from "react";
 import { Toaster as HotToaster } from "react-hot-toast";
-import { useEffectOnce } from "react-use";
 import { Toast } from "./Toast.js";
 import { toast } from "~/app/utility/client.js";
 
@@ -7,13 +7,13 @@ const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
   toast((event.reason as Error).message);
 
 export const Toaster = (): JSX.Element => {
-  useEffectOnce(() => {
+  useEffect(() => {
     addEventListener("unhandledrejection", handleUnhandledRejection);
 
     return () => {
       removeEventListener("unhandledrejection", handleUnhandledRejection);
     };
-  });
+  }, []);
 
   return (
     <HotToaster
