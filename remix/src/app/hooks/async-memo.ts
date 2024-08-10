@@ -1,5 +1,5 @@
-import { type DependencyList } from "react";
 import { useAsync } from "@raviqqe/react-hooks";
+import { type DependencyList } from "react";
 
 // TODO Replace with `use` and `cache` after the future release of React 18.
 export const useAsyncMemo = <T>(
