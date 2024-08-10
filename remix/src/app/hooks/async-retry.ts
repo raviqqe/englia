@@ -6,13 +6,6 @@ import {
   useState,
 } from "react";
 
-interface AsyncRetry<T> {
-  error: unknown;
-  value: T | undefined;
-  loading: boolean;
-  retry: () => void;
-}
-
 export const useAsyncRetry = <T>(
   callback: () => Promise<T>,
   dependencies?: DependencyList,
