@@ -27,12 +27,12 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   const handleSubmit = (word: string): void => onSubmit(normalizeWord(word));
 
   useDebounce(
+    configuration.inputPrefetchDelay,
     () => {
       if (interacted) {
         startTransition(() => handleSubmit(word));
       }
     },
-    configuration.inputPrefetchDelay,
     [word],
   );
 
