@@ -7,7 +7,7 @@ export const useAsyncRetry = <T>(
 ): AsyncState<T> & { retry: () => void } => {
   const [on, retry] = useToggle(false);
 
-  useAsync(callback, [on, ...(dependencies ?? [])]);
+  const state = useAsync(callback, [on, ...(dependencies ?? [])]);
 
   return { retry, ...state };
 };
