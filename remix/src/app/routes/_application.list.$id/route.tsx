@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useParams } from "@remix-run/react";
-import { useAsyncRetry } from "react-use";
+import { useAsyncRetry } from "~/app/hooks/async-retry.js";
 import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";

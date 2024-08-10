@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type Price } from "@dictionary/application/infrastructure";
 import { useLanguage } from "@raviqqe/react-hooks";
-import { useAsync } from "react-use";
+import { useAsync } from "@raviqqe/react-hooks";
 import styles from "./SubscriptionPrice.module.css";
 import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
 import { purchaseController } from "~/main/client/purchase-controller.js";
@@ -13,14 +13,12 @@ const defaultPrice: Price = {
 
 export const SubscriptionPrice = (): JSX.Element => {
   const language = useLanguage("en");
-  const { value: price = defaultPrice, loading } = useAsync(
-    async () => purchaseController.getPrice(),
-    [],
-  );
+  const priceState = useAsync(async () => purchaseController.getPrice(), []);
+  const price = "value" in priceState ? priceState.value : defaultPrice;
 
   return (
     <div className={styles.container}>
-      <LoadingPlaceholder loading={loading}>
+      <LoadingPlaceholder loading={priceState.loading}>
         <div>
           <span className={styles.price}>
             {new Intl.NumberFormat(language, {

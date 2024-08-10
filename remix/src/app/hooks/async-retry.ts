@@ -4,7 +4,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import { useToggle } from "react-use";
+import { useToggle } from "@raviqqe/react-hooks";
 
 interface AsyncRetry<T> {
   error: unknown;

@@ -1,4 +1,4 @@
-import { useAsync } from "react-use";
+import { useAsync } from "@raviqqe/react-hooks";
 
 export const ServiceWorker = (): null => {
   useAsync(async () => {
