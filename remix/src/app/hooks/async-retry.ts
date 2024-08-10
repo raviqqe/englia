@@ -1,34 +1,13 @@
-import { useToggle } from "@raviqqe/react-hooks";
-import {
-  type DependencyList,
-  startTransition,
-  useEffect,
-  useState,
-} from "react";
+import { AsyncState, useAsync, useToggle } from "@raviqqe/react-hooks";
+import { type DependencyList } from "react";
 
 export const useAsyncRetry = <T>(
   callback: () => Promise<T>,
   dependencies?: DependencyList,
-): AsyncRetry<T> => {
-  const [value, setValue] = useState<T | undefined>(undefined);
-  const [count, setCount] = useState(0);
+): AsyncState<T> & { retry: () => void } => {
   const [on, retry] = useToggle(false);
-  const [error, setError] = useState<unknown>(undefined);
 
-  useEffect(() => {
-    startTransition(() => setCount((count) => count + 1));
+  useAsync(callback, [on, ...(dependencies ?? [])]);
 
-    void callback()
-      .then((value) => startTransition(() => setValue(value)))
-      .catch((error) => startTransition(() => setError(error)))
-      .finally(() => startTransition(() => setCount((count) => count - 1)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, ...(dependencies ?? [])]);
-
-  return {
-    error,
-    loading: !!count,
-    retry,
-    value,
-  };
+  return { retry, ...state };
 };
