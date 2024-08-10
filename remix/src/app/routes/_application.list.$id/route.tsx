@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { useParams } from "@remix-run/react";
 import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
@@ -9,7 +10,6 @@ import { WordList } from "~/app/components/client/WordList.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
-import { useAsyncRetry } from "@raviqqe/react-hooks";
 
 const fakeList = {
   id: "",
