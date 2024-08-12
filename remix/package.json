@@ -44,7 +44,7 @@
     "@mdx-js/rollup": "^3.0.1",
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.2.4",
-    "@raviqqe/react-hooks": "^0.2.3",
+    "@raviqqe/react-hooks": "^0.2.4",
     "@remix-run/cloudflare": "^2.11.1",
     "@remix-run/cloudflare-pages": "^2.11.1",
     "@remix-run/node": "^2.11.1",
