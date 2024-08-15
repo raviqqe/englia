@@ -31,7 +31,7 @@ export const OpenGraphWordDefinition = ({
     style={{
       background: `linear-gradient(0deg, white 50%, ${primaryColor} 50%)`,
       flexDirection: "column",
-      fontSize: 40,
+      fontSize: 36,
       height: "100%",
       justifyContent: "center",
       width: "100%",
