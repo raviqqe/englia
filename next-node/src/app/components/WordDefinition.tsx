@@ -78,13 +78,16 @@ export const OpenGraphWordDefinition = ({
     </Block>
     <Block
       style={{
-        ...subContainerStyle,
         backgroundColor: "white",
+        boxSizing: "border-box",
         color: "#333",
         flexDirection: "column",
         fontFamily: "sans-serif",
         gap: "0.8rem",
         justifyContent: "center",
+        maxHeight: "50%",
+        overflow: "hidden",
+        padding: "3rem 2rem 0",
       }}
     >
       <h1 style={{ fontSize: "1.6em", margin: 0 }}>{word}</h1>
@@ -104,7 +107,9 @@ export const OpenGraphWordDefinition = ({
             )),
           ]}
         </Block>
-        <Block style={{ fontSize: "1.2em" }}>{description}</Block>
+        <Block style={{ fontSize: "1.2em" }}>
+          {description + description + description}
+        </Block>
       </Block>
     </Block>
   </Block>
