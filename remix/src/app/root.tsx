@@ -97,6 +97,8 @@ export const links: LinksFunction = () => [
   {
     href: "/icon.svg",
     rel: "icon",
+    type: "image/svg+xml",
+    sizes: "any",
   },
   {
     href: "/apple-touch-icon.png",
