@@ -4,6 +4,7 @@ import { baseUrl } from "~/environment.js";
 const commonAllowRules = [
   "/about",
   "/icon.svg",
+  "/assets/",
   "/sitemap",
   "/api/og/",
   "/ads.txt",
