@@ -5,7 +5,7 @@ import { type ReactNode, type CSSProperties } from "react";
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
 const subContainerStyle: CSSProperties = {
-  padding: "2rem 3rem",
+  padding: "2.5rem 3.5rem",
 };
 
 const Block = ({
@@ -66,7 +66,7 @@ export const OpenGraphWordDefinition = ({
         style={{
           color: "#ddd",
           flexDirection: "column",
-          fontSize: "0.6em",
+          fontSize: "0.7em",
           gap: "0.5em",
         }}
       >
