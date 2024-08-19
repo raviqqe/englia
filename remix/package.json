@@ -54,7 +54,7 @@
     "@remix-run/testing": "^2.11.2",
     "@sentry/remix": "^8.26.0",
     "classnames": "^2.5.1",
-    "cspell": "^8.13.2",
+    "cspell": "^8.14.1",
     "default-import": "^2.0.1",
     "isbot": "^5.1.16",
     "onerpc": "^0.5.2",
