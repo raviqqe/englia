@@ -7,7 +7,7 @@ const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
   const reason = event.reason;
 
   if (reason instanceof Error && reason.name !== "AbortError") {
-    toast(event.reason.message);
+    toast(reason.message);
   }
 };
 
