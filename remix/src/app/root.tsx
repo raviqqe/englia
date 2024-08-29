@@ -16,7 +16,6 @@ import {
 } from "@remix-run/server-runtime";
 import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
-import { Axe } from "./Axe.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 
@@ -121,7 +120,6 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
       <ScrollRestoration />
       <Scripts />
       <ServiceWorker />
-      <Axe />
     </body>
   </html>
 );
