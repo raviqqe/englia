@@ -100,6 +100,18 @@ export const links: LinksFunction = () => [
     sizes: "any",
     type: "image/svg+xml",
   },
+  ...[16, 32, 48, 64].map((size) => ({
+    href: `/icon-${size}.png`,
+    rel: "icon",
+    sizes: `${size}x${size}`,
+    type: "image/png",
+  })),
+  {
+    href: "/icon.png",
+    rel: "icon",
+    sizes: "512x512",
+    type: "image/png",
+  },
   {
     href: "/apple-touch-icon.png",
     rel: "apple-touch-icon",
