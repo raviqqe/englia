@@ -4,7 +4,7 @@ import { Toast } from "./Toast.js";
 import { toast } from "~/app/utility/client.js";
 
 const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
-  const reason = event.reason;
+  const reason = event.reason as unknown;
 
   if (reason instanceof Error && reason.name !== "AbortError") {
     toast(reason.message);
