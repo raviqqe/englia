@@ -70,7 +70,6 @@
     "valibot": "^0.39.0"
   },
   "devDependencies": {
-    "@axe-core/react": "^4.10.0",
     "@playwright/test": "^1.46.1",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^3.0.6",
