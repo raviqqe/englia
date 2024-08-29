@@ -3,8 +3,13 @@ import { Toaster as HotToaster } from "react-hot-toast";
 import { Toast } from "./Toast.js";
 import { toast } from "~/app/utility/client.js";
 
-const handleUnhandledRejection = (event: PromiseRejectionEvent) =>
-  toast((event.reason as Error).message);
+const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
+  const reason = event.reason;
+
+  if (reason instanceof Error && reason.name !== "AbortError") {
+    toast(event.reason.message);
+  }
+};
 
 export const Toaster = (): JSX.Element => {
   useEffect(() => {
