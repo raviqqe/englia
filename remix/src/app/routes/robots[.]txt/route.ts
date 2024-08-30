@@ -2,14 +2,15 @@ import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
 import { baseUrl } from "~/environment.js";
 
 const commonAllowRules = [
-  "/about",
-  "/icon.svg",
-  "/assets/",
+  "/*.png$",
   "/*.svg$",
   "/*.webp$",
-  "/*.png$",
-  "/sitemap",
+  "/*.woff$",
+  "/*.woff2$",
+  "/about",
   "/api/og/",
+  "/assets/",
+  "/sitemap",
   "/ads.txt",
   // spell-checker: disable-next-line
   "/seobilityverify_*.html",
