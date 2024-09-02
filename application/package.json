@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.637.0",
-    "@googleapis/androidpublisher": "^21.0.0",
+    "@googleapis/androidpublisher": "^22.0.0",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/prompt-engine": "^0.2.1",
