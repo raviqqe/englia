@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { waitForInteraction } from "./utility.js";
 
 test("has a title", async ({ baseURL, page }) => {
