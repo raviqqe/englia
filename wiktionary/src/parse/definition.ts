@@ -1,30 +1,30 @@
 import {
   type Attribute,
+  type AttributeValue,
   type Etymology,
+  normalizeText,
   type PartOfSpeech,
   type PartOfSpeechDefinition,
-  type WordDefinition,
-  normalizeText,
-  type AttributeValue,
   type Quotation,
+  type WordDefinition,
 } from "@dictionary/domain";
 import { compact } from "@raviqqe/loscore";
 import {
-  map,
-  many,
-  many1,
-  type Parser,
-  sequence,
-  token,
-  not,
-  prefix,
-  section,
-  option,
-  surrounded,
-  separatedBy,
+  any,
   choice,
   lazy,
-  any,
+  many,
+  many1,
+  map,
+  not,
+  option,
+  type Parser,
+  prefix,
+  section,
+  separatedBy,
+  sequence,
+  surrounded,
+  token,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
 import { type ChildNode } from "domhandler";
@@ -44,8 +44,8 @@ import {
 } from "./utility.js";
 
 interface Language {
-  id: string;
   etymologies: Etymology[];
+  id: string;
 }
 
 const multiLineSeparator = " / ";
@@ -134,7 +134,7 @@ const etymologyHead = (): Parser<ChildNode, unknown> =>
 
 export const word = (): Parser<
   ChildNode,
-  { word: string; attributes: Attribute[] }
+  { attributes: Attribute[]; word: string }
 > =>
   map(
     prefix(
@@ -290,14 +290,14 @@ const pronunciationHead = () =>
 
 export const partOfSpeech = (): Parser<
   ChildNode,
-  { word: string; partOfSpeech: PartOfSpeech }
+  { partOfSpeech: PartOfSpeech; word: string }
 > =>
   map(
     prefix(
       many(not(sequence(partOfSpeechHead(), word()))),
       section(partOfSpeechHead(), sequence(word(), definitions())),
     ),
-    ([partOfSpeech, [{ word, attributes }, definitions]]) => ({
+    ([partOfSpeech, [{ attributes, word }, definitions]]) => ({
       partOfSpeech: {
         attributes,
         definitions,
