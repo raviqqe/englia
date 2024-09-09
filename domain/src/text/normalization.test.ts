@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { normalizeText } from "./normalization.js";
 
 it("normalizes inner spaces", () => {

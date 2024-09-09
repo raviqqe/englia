@@ -1,7 +1,7 @@
-import { it, describe, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  normalizeThesaurusWordProbabilities,
   areThesaurusWordsValid,
+  normalizeThesaurusWordProbabilities,
 } from "./thesaurus.js";
 
 describe(normalizeThesaurusWordProbabilities.name, () => {

@@ -1,4 +1,4 @@
-import { type Example, buildPrompt } from "@raviqqe/prompt-engine";
+import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 
 const buildDescription = (limit: number): string =>
   `
@@ -22,7 +22,7 @@ Variants, parts of speech, and definitions may or may not be provided.
 const buildInput = (
   word: string,
   variants: string[],
-  { partOfSpeech, description }: ExampleOptions,
+  { description, partOfSpeech }: ExampleOptions,
 ): string =>
   [
     `Word: ${word}`,
@@ -56,9 +56,9 @@ She was surprised to discover that her favorite author was actually her neighbor
 ];
 
 interface ExampleOptions {
-  partOfSpeech?: string;
   description?: string;
   limit?: number;
+  partOfSpeech?: string;
 }
 
 export const buildExamplePrompt = (

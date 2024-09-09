@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { type Attribute, stringifyAttributes } from "./attribute.js";
 
 for (const [attributes, text] of [

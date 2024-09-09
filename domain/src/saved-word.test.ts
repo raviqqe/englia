@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { groupSavedWords } from "./saved-word.js";
 
 it("groups nothing with no time", () => {

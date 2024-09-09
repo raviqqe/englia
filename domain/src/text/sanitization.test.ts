@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { sanitizeName } from "./sanitization.js";
 
 it("normalizes spaces", () => {

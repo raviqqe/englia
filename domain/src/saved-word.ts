@@ -1,6 +1,6 @@
 export interface SavedWord {
-  word: string;
   time: Date;
+  word: string;
 }
 
 // Words and times need to be sorted by dates in an descending order.
