@@ -10,7 +10,7 @@ import { SignInDescription } from "~/app/components/SignInDescription.js";
 import { useSettings } from "~/app/hooks/settings.js";
 
 export const AccountSettingItem = (): JSX.Element => {
-  const { signedIn, loading } = useSettings();
+  const { loading, signedIn } = useSettings();
 
   return (
     <SettingItem

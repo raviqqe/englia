@@ -3,12 +3,12 @@ import styles from "./Field.module.scss";
 import { InformationButton } from "./InformationButton.js";
 
 interface Props {
-  label: ReactNode;
-  description?: ReactNode;
   children: ReactNode;
+  description?: ReactNode;
+  label: ReactNode;
 }
 
-export const Field = ({ label, description, children }: Props): JSX.Element => (
+export const Field = ({ children, description, label }: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={styles.label}>
       {label}

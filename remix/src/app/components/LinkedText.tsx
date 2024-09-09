@@ -2,14 +2,14 @@ import { highlightWords } from "@dictionary/domain";
 import { WordLink } from "./WordLink.js";
 
 interface Props {
-  words?: string[];
   children: string;
+  words?: string[];
 }
 
-export const LinkedText = ({ words = [], children }: Props): JSX.Element => (
+export const LinkedText = ({ children, words = [] }: Props): JSX.Element => (
   <>
     {highlightWords(children, words).map(
-      ({ value, isWord, highlighted }, index) =>
+      ({ highlighted, isWord, value }, index) =>
         isWord ? (
           <WordLink highlighted={highlighted} key={index}>
             {value}

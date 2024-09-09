@@ -16,15 +16,15 @@ const buildSsml = (word: string, pronunciation: string): string =>
   `.trim();
 
 interface Props {
+  actionable?: boolean;
   pronunciation: string;
   word: string;
-  actionable?: boolean;
 }
 
 export const Pronunciation = ({
-  word,
-  pronunciation,
   actionable,
+  pronunciation,
+  word,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     {pronunciation}

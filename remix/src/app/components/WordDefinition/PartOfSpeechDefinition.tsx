@@ -16,17 +16,17 @@ const SwitchSpace = () => <>&nbsp;&nbsp;</>;
 interface Props {
   actionable?: boolean;
   definition: domain.PartOfSpeechDefinition;
+  partOfSpeech: string;
   variants: string[];
   word: string;
-  partOfSpeech: string;
 }
 
 export const PartOfSpeechDefinition = ({
   actionable,
   definition: { attributes, description, quotations, subDefinitions },
-  word,
   partOfSpeech,
   variants,
+  word,
 }: Props): JSX.Element => (
   <ExampleProvider>
     <QuotationProvider>

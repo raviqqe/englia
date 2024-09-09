@@ -2,13 +2,13 @@ import { Image } from "./Image.js";
 import styles from "./ScreenshotSet.module.css";
 
 interface Props {
-  mobileSrc: string;
   desktopSrc: string;
+  mobileSrc: string;
 }
 
 export const ScreenshotSet = ({
-  mobileSrc,
   desktopSrc,
+  mobileSrc,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <Image

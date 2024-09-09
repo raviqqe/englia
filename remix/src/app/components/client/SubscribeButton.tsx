@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const SubscribeButton = ({ onClick }: Props): JSX.Element => {
-  const { subscribed, subscriptionAvailable, loading } = useSettings();
+  const { loading, subscribed, subscriptionAvailable } = useSettings();
 
   return (
     <Button

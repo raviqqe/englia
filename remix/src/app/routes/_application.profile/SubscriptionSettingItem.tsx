@@ -8,7 +8,7 @@ import { PremiumPlanDescription } from "~/app/components/PremiumPlanDescription.
 import { useSettings } from "~/app/hooks/settings.js";
 
 export const SubscriptionSettingItem = (): JSX.Element => {
-  const { signedIn, subscribed, loading } = useSettings();
+  const { loading, signedIn, subscribed } = useSettings();
 
   return (
     <SettingItem

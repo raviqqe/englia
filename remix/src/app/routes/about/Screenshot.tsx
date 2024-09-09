@@ -6,16 +6,16 @@ const classes = classNames.bind(styles);
 
 interface Props {
   alt: string;
-  src: string;
-  phoneSrc?: string;
-  width: number;
   height: number;
+  phoneSrc?: string;
+  src: string;
+  width: number;
 }
 
 export const Screenshot = ({
   alt,
-  src,
   phoneSrc,
+  src,
   ...props
 }: Props): JSX.Element => (
   <>

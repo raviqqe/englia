@@ -4,19 +4,19 @@ import { type ReactNode } from "react";
 import styles from "./Form.module.css";
 
 interface Props {
-  className?: string;
-  title?: ReactNode;
-  children: ReactNode;
   buttons?: ReactNode;
+  children: ReactNode;
+  className?: string;
   onSubmit?: () => void;
+  title?: ReactNode;
 }
 
 export const Form = ({
-  className,
-  title,
-  children,
   buttons,
+  children,
+  className,
   onSubmit,
+  title,
 }: Props): JSX.Element => (
   <Component
     className={classNames(styles.container, className)}

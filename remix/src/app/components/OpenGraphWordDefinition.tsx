@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { interleave } from "@raviqqe/loscore";
-import { type ReactNode, type CSSProperties } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
@@ -17,15 +17,15 @@ const Block = ({
 }): JSX.Element => <div style={{ display: "flex", ...style }}>{children}</div>;
 
 interface Props {
-  word: string;
-  partsOfSpeech: string[];
   description: string;
+  partsOfSpeech: string[];
+  word: string;
 }
 
 export const OpenGraphWordDefinition = ({
-  word,
-  partsOfSpeech,
   description,
+  partsOfSpeech,
+  word,
 }: Props): JSX.Element => (
   <Block
     style={{

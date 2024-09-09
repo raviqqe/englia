@@ -1,6 +1,6 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
-import { useLoaderData, useParams, type MetaFunction } from "@remix-run/react";
+import { type MetaFunction, useLoaderData, useParams } from "@remix-run/react";
 import {
   type LoaderFunctionArgs,
   type TypedResponse,

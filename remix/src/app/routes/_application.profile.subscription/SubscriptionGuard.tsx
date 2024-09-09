@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useSettings } from "~/app/hooks/settings.js";
 
 export const SubscriptionGuard = (): null => {
-  const { signedIn, subscribed, loading } = useSettings();
+  const { loading, signedIn, subscribed } = useSettings();
   const navigate = useNavigate();
 
   useEffect(() => {

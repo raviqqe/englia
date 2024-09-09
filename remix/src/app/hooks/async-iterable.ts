@@ -4,17 +4,17 @@ import { useAsync } from "@raviqqe/react-hooks";
 import { useEffect, useMemo, useState } from "react";
 
 interface AsyncIterableState<T> {
-  value: T[] | null;
   done: boolean;
   loading: boolean;
   next: () => Promise<void>;
+  value: T[] | null;
 }
 
 interface AutomaticAsyncIterableState<T> {
   done: boolean;
-  value: T[] | null;
-  loading: boolean;
   error: unknown;
+  loading: boolean;
+  value: T[] | null;
 }
 
 const chunk = <T>(value: T) => [value];
@@ -95,8 +95,8 @@ export const useAutomaticFlatAsyncIterable = <T>(
   useAutomaticAsyncIterableState(useFlatAsyncIterable(iterable));
 
 const useAutomaticAsyncIterableState = <T>({
-  loading,
   done,
+  loading,
   next,
   value,
 }: AsyncIterableState<T>): AutomaticAsyncIterableState<T> => {

@@ -6,7 +6,7 @@ import styles from "./Link.module.css";
 interface Props
   extends Pick<
     LinkProps,
-    "className" | "prefetch" | "to" | "target" | "title"
+    "className" | "prefetch" | "target" | "title" | "to"
   > {
   children?: ReactNode;
 }

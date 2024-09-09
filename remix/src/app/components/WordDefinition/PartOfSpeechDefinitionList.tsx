@@ -4,26 +4,26 @@ import styles from "./PartOfSpeechDefinitionList.module.css";
 
 interface Props {
   actionable?: boolean;
-  definitions: PartOfSpeechDefinition[];
   component: ComponentType<{
     actionable?: boolean;
     definition: PartOfSpeechDefinition;
+    partOfSpeech: string;
     variants: string[];
     word: string;
-    partOfSpeech: string;
   }>;
+  definitions: PartOfSpeechDefinition[];
+  partOfSpeech: string;
   variants: string[];
   word: string;
-  partOfSpeech: string;
 }
 
 export const PartOfSpeechDefinitionList = ({
   actionable,
-  definitions,
   component,
+  definitions,
+  partOfSpeech,
   variants,
   word,
-  partOfSpeech,
 }: Props): JSX.Element | null => {
   const Component = component;
 

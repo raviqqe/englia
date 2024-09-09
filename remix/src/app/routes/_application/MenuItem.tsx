@@ -3,18 +3,18 @@ import { MenuItemContainer } from "./MenuItem/MenuItemContainer.js";
 import styles from "./MenuItem.module.scss";
 
 interface Props {
-  icon: ReactNode;
-  name: string;
-  longName?: string;
-  to: string;
-  disabled?: boolean;
   className?: string;
+  disabled?: boolean;
+  icon: ReactNode;
+  longName?: string;
+  name: string;
+  to: string;
 }
 
 export const MenuItem = ({
+  disabled,
   icon,
   name,
-  disabled,
   ...props
 }: Props): JSX.Element => (
   <MenuItemContainer {...props} disabled={disabled} name={name}>

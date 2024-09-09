@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const DescriptionInput = ({ id }: Props): JSX.Element => {
-  const { description, partOfSpeech, word, setDescription } = useExampleForm();
+  const { description, partOfSpeech, setDescription, word } = useExampleForm();
   const descriptions = useAsyncMemo(
     () => clientApiClient.listDescriptions(word, { partOfSpeech }),
     [word, partOfSpeech],

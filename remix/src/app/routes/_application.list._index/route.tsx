@@ -23,7 +23,7 @@ export const meta: MetaFunction = ({ matches }) =>
 export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
-  const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

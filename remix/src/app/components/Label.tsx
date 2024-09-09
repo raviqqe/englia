@@ -2,11 +2,11 @@ import { type ReactNode } from "react";
 import styles from "./Label.module.css";
 
 interface Props {
-  htmlFor: string;
   children: ReactNode;
+  htmlFor: string;
 }
 
-export const Label = ({ htmlFor, children }: Props): JSX.Element => (
+export const Label = ({ children, htmlFor }: Props): JSX.Element => (
   <label className={styles.container} htmlFor={htmlFor}>
     {children}
   </label>

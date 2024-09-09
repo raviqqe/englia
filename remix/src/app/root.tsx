@@ -41,7 +41,7 @@ const contentSecurityPolicy = buildCsp({
   },
 });
 
-export const headers: HeadersFunction = ({ loaderHeaders, actionHeaders }) => {
+export const headers: HeadersFunction = ({ actionHeaders, loaderHeaders }) => {
   const headers = new Headers([
     ["content-security-policy", contentSecurityPolicy],
     ["document-policy", "js-profiling"],

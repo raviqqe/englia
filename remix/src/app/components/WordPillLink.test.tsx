@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { renderRemix } from "../utility/test.js";
 import { WordPillLink } from "./WordPillLink.js";
 

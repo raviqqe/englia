@@ -1,4 +1,4 @@
-import { parse, optional, string } from "valibot";
+import { optional, parse, string } from "valibot";
 
 const validateVariable = (value: unknown): string => {
   if (typeof value !== "string") {

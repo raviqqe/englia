@@ -6,15 +6,15 @@ import { Link } from "./Link.js";
 const classes = classNames.bind(styles);
 
 interface Props {
-  word: string;
-  partOfSpeech: string;
   description: string;
+  partOfSpeech: string;
+  word: string;
 }
 
 export const Flashcard = ({
-  word,
-  partOfSpeech,
   description,
+  partOfSpeech,
+  word,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <div className={classes("card", "front")}>

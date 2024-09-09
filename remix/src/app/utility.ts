@@ -3,8 +3,8 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  type ServerRuntimeMetaDescriptor,
   defer,
+  type ServerRuntimeMetaDescriptor,
   type TypedDeferredData,
 } from "@remix-run/server-runtime";
 import {
@@ -42,7 +42,7 @@ export const generateWordDefinitionDescription = (
           .map(({ partsOfSpeech }) =>
             partsOfSpeech
               .map(
-                ({ partOfSpeech, definitions }) =>
+                ({ definitions, partOfSpeech }) =>
                   partOfSpeech +
                   " " +
                   definitions

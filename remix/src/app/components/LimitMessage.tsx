@@ -1,16 +1,16 @@
 import { Link } from "./Link.js";
 
 interface Props {
+  limit: number;
   size: string;
   subject: string;
-  limit: number;
   unit: string;
 }
 
 export const LimitMessage = ({
+  limit,
   size,
   subject,
-  limit,
   unit,
 }: Props): JSX.Element => (
   <>

@@ -3,11 +3,11 @@ import styles from "./Section.module.css";
 import { SectionTitle } from "./SectionTitle.js";
 
 interface Props {
-  title: ReactNode;
   children: ReactNode;
+  title: ReactNode;
 }
 
-export const Section = ({ title, children }: Props): JSX.Element => (
+export const Section = ({ children, title }: Props): JSX.Element => (
   <section className={styles.container}>
     <SectionTitle>{title}</SectionTitle>
     {children}

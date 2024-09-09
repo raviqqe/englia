@@ -1,6 +1,6 @@
 import {
-  FirebaseAuthenticationController,
   type AuthenticationController,
+  FirebaseAuthenticationController,
 } from "@dictionary/application/infrastructure";
 import { firebaseAuth } from "./firebase-auth.js";
 

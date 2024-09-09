@@ -2,9 +2,9 @@ import { type ReactNode } from "react";
 import { Link } from "./Link.js";
 
 interface Props {
+  children?: ReactNode;
   className?: string;
   to: string;
-  children?: ReactNode;
 }
 
 export const ExternalLink = (props: Props): JSX.Element => (

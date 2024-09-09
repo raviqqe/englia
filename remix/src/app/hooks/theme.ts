@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useState } from "react";
 import { useLocalStorage } from "react-use";
 
-export type Theme = "light" | "dark";
+export type Theme = "dark" | "light";
 
 export const useTheme = (): [Theme | null, (theme: Theme | null) => void] => {
   const [theme, setTheme] = useState<Theme | null>(null);

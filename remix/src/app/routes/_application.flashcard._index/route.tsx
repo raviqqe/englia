@@ -23,7 +23,7 @@ const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 export default (): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo(() => flashcardWordListLister.list(), []);
-  const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

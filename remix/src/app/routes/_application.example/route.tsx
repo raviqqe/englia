@@ -12,7 +12,7 @@ import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
-export const meta: MetaFunction = ({ matches, location }) => {
+export const meta: MetaFunction = ({ location, matches }) => {
   const word = new URLSearchParams(location.search).get("word");
 
   return mergeMeta(matches, [

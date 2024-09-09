@@ -3,10 +3,10 @@ import { type ReactNode } from "react";
 import styles from "./Description.module.scss";
 
 interface Props {
-  className?: string;
   children: ReactNode;
+  className?: string;
 }
 
-export const Description = ({ className, children }: Props): JSX.Element => (
+export const Description = ({ children, className }: Props): JSX.Element => (
   <p className={classNames(styles.container, className)}>{children}</p>
 );

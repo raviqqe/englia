@@ -5,15 +5,15 @@ import styles from "./BooleanStatus.module.css";
 const classes = classNames.bind(styles);
 
 interface Props {
+  disabledText: string;
   enabled: boolean;
   enabledText: string;
-  disabledText: string;
 }
 
 export const BooleanStatus = ({
+  disabledText,
   enabled,
   enabledText,
-  disabledText,
 }: Props): JSX.Element => (
   <div className={classes("container", { enabled })}>
     <div className={styles.icon}>

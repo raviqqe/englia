@@ -1,5 +1,5 @@
 export {
   default,
-  meta,
   handle,
+  meta,
 } from "../_application._thesaurus.synonym.$word/route.js";

@@ -6,14 +6,14 @@ const label = "Open a menu";
 
 interface Props {
   children: ReactNode;
-  open: boolean;
   onOpen: () => void;
+  open: boolean;
 }
 
 export const ThreeDotMenu = ({
   children,
-  open,
   onOpen,
+  open,
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <button aria-label={label} className={styles.button} title={label}>

@@ -4,8 +4,8 @@ import {
   AwsS3StreamCache,
   CachedExampleGenerationService,
   ExampleCache,
-  OpenAiExampleGenerationService,
   type ExampleGenerationService,
+  OpenAiExampleGenerationService,
 } from "@dictionary/application/infrastructure";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 import * as environment from "~/environment.js";

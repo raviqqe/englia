@@ -19,7 +19,7 @@ const fakeList = {
 
 export default (): JSX.Element => {
   const { id = "" } = useParams();
-  const { value, retry } = useAsyncRetry(() => wordListFinder.find(id), [id]);
+  const { retry, value } = useAsyncRetry(() => wordListFinder.find(id), [id]);
   const fake = useFake();
   const list = fake ? fakeList : value;
 

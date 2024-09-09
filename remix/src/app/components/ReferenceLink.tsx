@@ -3,7 +3,7 @@ import classNames from "classnames";
 import { type ReactNode } from "react";
 import styles from "./ReferenceLink.module.css";
 
-interface Props extends Pick<LinkProps, "className" | "to" | "title"> {
+interface Props extends Pick<LinkProps, "className" | "title" | "to"> {
   children: ReactNode;
 }
 

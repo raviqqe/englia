@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { LinkedText } from "./LinkedText.js";
 import { renderRemix } from "~/app/utility/test.js";
 

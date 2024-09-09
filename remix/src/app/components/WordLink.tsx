@@ -7,12 +7,12 @@ import styles from "./WordLink.module.css";
 const ignoredWords = new Set(configuration.seo.ignoredLinkWords);
 
 interface Props {
-  highlighted?: boolean;
   children: string;
+  highlighted?: boolean;
 }
 
 export const WordLink = memo(
-  ({ highlighted, children }: Props): JSX.Element =>
+  ({ children, highlighted }: Props): JSX.Element =>
     highlighted ? (
       <i>
         <b>{children}</b>

@@ -4,14 +4,14 @@ import styles from "./QuotationListContent.module.css";
 
 interface Props {
   quotations: domain.Quotation[];
-  word: string;
   variants: string[];
+  word: string;
 }
 
 export const QuotationListContent = ({
   quotations,
-  word,
   variants,
+  word,
 }: Props): JSX.Element | null => (
   <ul className={styles.list}>
     {quotations.map((quotation) => (

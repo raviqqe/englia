@@ -3,12 +3,12 @@ import { forwardRef, type ReactNode, type Ref } from "react";
 import styles from "./Message.module.css";
 
 interface Props {
-  className?: string;
   children: ReactNode;
+  className?: string;
 }
 
 export const Message = forwardRef(
-  ({ className, children }: Props, ref: Ref<HTMLDivElement>): JSX.Element => (
+  ({ children, className }: Props, ref: Ref<HTMLDivElement>): JSX.Element => (
     <div className={classNames(styles.container, className)} ref={ref}>
       {children}
     </div>

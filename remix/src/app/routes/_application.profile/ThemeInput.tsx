@@ -3,7 +3,7 @@ import styles from "./ThemeInput.module.css";
 import { useSettings } from "~/app/hooks/settings.js";
 
 export const ThemeInput = (): JSX.Element => {
-  const { theme, setTheme } = useSettings();
+  const { setTheme, theme } = useSettings();
 
   return (
     <select

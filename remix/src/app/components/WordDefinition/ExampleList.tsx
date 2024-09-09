@@ -15,18 +15,18 @@ import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {
   attributes: Attribute[];
-  word: string;
-  partOfSpeech: string;
   description: string;
+  partOfSpeech: string;
   variants: string[];
+  word: string;
 }
 
 export const ExampleList = ({
   attributes,
-  word,
-  partOfSpeech,
   description,
+  partOfSpeech,
   variants,
+  word,
 }: Props): JSX.Element | null => {
   const { on } = useExample();
   const iterable = useMemo(
