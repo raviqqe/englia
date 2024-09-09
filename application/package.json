@@ -44,7 +44,7 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.637.0",
+    "@aws-sdk/client-s3": "^3.645.0",
     "@googleapis/androidpublisher": "^22.0.0",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.4",
