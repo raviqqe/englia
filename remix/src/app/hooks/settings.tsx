@@ -84,7 +84,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     if (focused) {
       reload();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused]);
 
   const [theme, setTheme] = useTheme();
