@@ -1,5 +1,5 @@
 import { toArray, toStream } from "@raviqqe/loscore/async";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { CachedExampleGenerationService } from "./cached-example-generation-service.js";
 import { ExampleCache } from "./example-cache.js";
 import { exampleGenerationService, streamCache } from "./test.js";

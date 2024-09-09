@@ -1,5 +1,5 @@
 import { toArray } from "@raviqqe/loscore/async";
-import { it, expect, beforeEach } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 import { FlashcardWordListLister } from "./flashcard-word-list-lister.js";
 import { WordListLister } from "./word-list-lister.js";
 import {

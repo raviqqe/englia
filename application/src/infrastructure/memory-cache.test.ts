@@ -1,4 +1,4 @@
-import { beforeEach, it, expect, vi } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 import { type Cache } from "./cache.js";
 import { MemoryCache } from "./memory-cache.js";
 

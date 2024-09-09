@@ -2,8 +2,8 @@ import { type User } from "@dictionary/domain";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
 import {
-  doc,
   collection,
+  doc,
   type Firestore,
   getDoc,
   getFirestore,

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { textHttpClient } from "@dictionary/http/test";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { FrequentWordLister } from "./frequent-word-lister.js";
 
 const lister = new FrequentWordLister(textHttpClient);

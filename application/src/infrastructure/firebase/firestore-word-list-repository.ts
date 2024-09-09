@@ -7,12 +7,13 @@ import { compact, last } from "@raviqqe/loscore";
 import { type FirebaseApp } from "firebase/app";
 import { type Auth } from "firebase/auth";
 import {
-  type DocumentSnapshot,
   collection,
   type CollectionReference,
   deleteDoc,
   doc,
+  type DocumentSnapshot,
   type Firestore,
+  getCount,
   getDoc,
   getDocs,
   getFirestore,
@@ -21,9 +22,8 @@ import {
   query,
   setDoc,
   startAfter,
-  updateDoc,
   Timestamp,
-  getCount,
+  updateDoc,
   where,
 } from "firebase/firestore/lite";
 import { type WordListRepository } from "../word-list-repository.js";

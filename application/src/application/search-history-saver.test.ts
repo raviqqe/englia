@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { SearchHistorySaver } from "./search-history-saver.js";
 import {
   authenticationController,

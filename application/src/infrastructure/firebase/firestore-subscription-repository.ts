@@ -1,14 +1,14 @@
 import { type App } from "firebase-admin/app";
 import {
+  type CollectionReference,
   type Firestore,
   getFirestore,
   Timestamp,
-  type CollectionReference,
 } from "firebase-admin/firestore";
 import {
   type Subscription,
-  type SubscriptionRepository,
   type SubscriptionInput,
+  type SubscriptionRepository,
   type SubscriptionUpdate,
 } from "../subscription-repository.js";
 

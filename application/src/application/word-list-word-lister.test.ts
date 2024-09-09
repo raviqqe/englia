@@ -1,5 +1,5 @@
 import { toArray } from "@raviqqe/loscore/async";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { WordListWordLister } from "./word-list-word-lister.js";
 import {
   authenticationController,

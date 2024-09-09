@@ -1,7 +1,7 @@
 import { toArray, toStream } from "@raviqqe/loscore/async";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { StreamCachedThesaurusService } from "./stream-cached-thesaurus-service.js";
-import { thesaurusService, streamCache } from "./test.js";
+import { streamCache, thesaurusService } from "./test.js";
 import { ThesaurusWordStreamCache } from "./thesaurus-word-stream-cache.js";
 
 it("lists valid synonyms", async () => {

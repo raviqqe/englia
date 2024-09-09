@@ -1,5 +1,5 @@
 import { toArray } from "@raviqqe/loscore/async";
-import { beforeEach, it, expect, vi } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 import { IterableCache } from "./iterable-cache.js";
 import { MemoryCache } from "./memory-cache.js";
 

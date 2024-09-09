@@ -5,8 +5,8 @@ import { ExampleLister } from "./example-lister.js";
 import { WordVariantLister } from "./word-variant-lister.js";
 import {
   dictionaryService,
-  wordEventRepository,
   exampleGenerationService,
+  wordEventRepository,
 } from "@/infrastructure/test.js";
 
 const lister = new ExampleLister(

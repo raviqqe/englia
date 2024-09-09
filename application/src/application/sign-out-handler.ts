@@ -1,6 +1,6 @@
 import {
-  type CachedRepository,
   type AuthenticationController,
+  type CachedRepository,
 } from "@/infrastructure.js";
 
 export class SignOutHandler {

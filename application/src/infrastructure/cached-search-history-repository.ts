@@ -1,5 +1,5 @@
 import { type SavedWord } from "@dictionary/domain";
-import { flatSlice, filter } from "@raviqqe/loscore/async";
+import { filter, flatSlice } from "@raviqqe/loscore/async";
 import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 

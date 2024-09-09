@@ -1,7 +1,7 @@
 import { buildThesaurusPrompt, type ThesaurusWord } from "@dictionary/domain";
 import { parse as parseCsv } from "@raviqqe/hidash/csv";
 import { map } from "@raviqqe/loscore/async";
-import { minLength, string, tuple, parse, pipe } from "valibot";
+import { minLength, parse, pipe, string, tuple } from "valibot";
 import { type ThesaurusService } from "../thesaurus-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 

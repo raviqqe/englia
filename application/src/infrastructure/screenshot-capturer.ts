@@ -3,9 +3,9 @@ import { basename, join } from "node:path";
 import { promisify } from "node:util";
 
 interface ScreenshotConfiguration {
-  width: number;
   height: number;
   scale: number;
+  width: number;
 }
 
 export class ScreenshotCapturer {
@@ -20,7 +20,7 @@ export class ScreenshotCapturer {
 
   public async capture(
     path: string,
-    { width, height, scale }: ScreenshotConfiguration,
+    { height, scale, width }: ScreenshotConfiguration,
   ): Promise<void> {
     const url = new URL(path, this.baseUrl);
     const file = join(this.directory, basename(url.pathname) + ".webp");
