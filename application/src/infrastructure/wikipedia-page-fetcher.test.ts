@@ -1,5 +1,5 @@
 import { jsonHttpClient } from "@dictionary/http/test";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { MemoryCache } from "./memory-cache.js";
 import { WikipediaPageFetcher } from "./wikipedia-page-fetcher.js";
 import appleJson from "@/../test/wikipedia/apple.json";

@@ -1,5 +1,5 @@
 import { AuthenticationProvider } from "@dictionary/domain";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { SignInHandler } from "./sign-in-handler.js";
 import {
   authenticationController,

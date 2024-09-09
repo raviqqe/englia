@@ -4,15 +4,15 @@ import { Etymology } from "./WordDefinition/Etymology.js";
 import styles from "./WordDefinition.module.css";
 
 interface Props {
+  actionable?: boolean;
   className?: string;
   definition: domain.WordDefinition;
-  actionable?: boolean;
 }
 
 export const WordDefinition = ({
+  actionable,
   className,
   definition,
-  actionable,
 }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     {definition.etymologies.map((etymology, index) => (

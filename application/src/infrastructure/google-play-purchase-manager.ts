@@ -1,6 +1,6 @@
 import {
-  type androidpublisher_v3,
   androidpublisher,
+  type androidpublisher_v3,
   auth,
 } from "@googleapis/androidpublisher";
 import { enum_, nullable, parse } from "valibot";
@@ -20,8 +20,8 @@ enum SubscriptionState {
 const subscriptionStateSchema = enum_(SubscriptionState);
 
 enum AcknowledgeState {
-  Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
   Acknowledged = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED",
+  Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
 }
 
 export class GooglePlayPurchaseManager {

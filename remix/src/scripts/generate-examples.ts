@@ -4,7 +4,7 @@ import {
   OpenAiExampleGenerationService,
 } from "@dictionary/application/infrastructure";
 import { OpenAI } from "openai";
-import { tuple, parse, string, minLength, pipe } from "valibot";
+import { minLength, parse, pipe, string, tuple } from "valibot";
 
 const apiKey = parse(string(), process.env.OPENAI_API_KEY);
 const [, , word] = parse(

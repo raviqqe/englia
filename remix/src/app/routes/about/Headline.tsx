@@ -4,10 +4,10 @@ import { type ReactNode } from "react";
 import styles from "./Headline.module.scss";
 
 interface Props {
-  className?: string;
   children: ReactNode;
+  className?: string;
 }
 
-export const Headline = ({ className, children }: Props): JSX.Element => (
+export const Headline = ({ children, className }: Props): JSX.Element => (
   <h2 className={classNames(styles.container, className)}>{children}</h2>
 );

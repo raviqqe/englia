@@ -3,11 +3,11 @@ import { type ReactNode } from "react";
 import styles from "./Breadcrumb.module.css";
 
 interface Props {
-  to: string;
   children: ReactNode;
+  to: string;
 }
 
-export const Breadcrumb = ({ to, children }: Props): JSX.Element => (
+export const Breadcrumb = ({ children, to }: Props): JSX.Element => (
   <Link className={styles.link} to={to}>
     {children}
   </Link>

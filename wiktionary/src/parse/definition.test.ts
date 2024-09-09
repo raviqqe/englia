@@ -2,18 +2,18 @@ import { readFile } from "node:fs/promises";
 import { type Input, many } from "@raviqqe/parsdown";
 import { type ChildNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
-import { it, expect, describe } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  pronunciation,
-  wordAttribute,
-  wordAttributes,
   etymology,
   parentheses,
   parseDefinition,
   partOfSpeech,
-  word,
-  wordAttributeAttributes,
+  pronunciation,
   quotation,
+  word,
+  wordAttribute,
+  wordAttributeAttributes,
+  wordAttributes,
 } from "./definition.js";
 import { nodeInput } from "./utility.js";
 

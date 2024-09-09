@@ -44,7 +44,7 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     () => searchHistoryLister.list(),
     [],
   );
-  const { value, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { done, loading, next, value } = useFlatAsyncIterable(iterable);
 
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,

@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { highlightWords } from "./highlight.js";
 
 it("highlights no word", () => {

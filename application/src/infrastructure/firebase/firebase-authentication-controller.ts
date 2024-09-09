@@ -1,20 +1,20 @@
 import { AuthenticationProvider } from "@dictionary/domain";
 import { sleep } from "@raviqqe/loscore/async";
-import { FirebaseError, type FirebaseApp } from "firebase/app";
+import { type FirebaseApp, FirebaseError } from "firebase/app";
 import {
   type Auth,
-  deleteUser,
-  GoogleAuthProvider,
-  browserPopupRedirectResolver,
-  OAuthProvider,
   type AuthProvider,
-  signInWithRedirect,
-  getAuth,
-  initializeAuth,
-  indexedDBLocalPersistence,
   browserLocalPersistence,
+  browserPopupRedirectResolver,
   browserSessionPersistence,
+  deleteUser,
+  getAuth,
+  GoogleAuthProvider,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  OAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS, isSafari } from "react-device-detect";
 import { type AuthenticationController } from "../authentication-controller.js";

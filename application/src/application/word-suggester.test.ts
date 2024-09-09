@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { WordSuggester } from "./word-suggester.js";
 import { wordSuggestionService } from "@/infrastructure/test.js";
 

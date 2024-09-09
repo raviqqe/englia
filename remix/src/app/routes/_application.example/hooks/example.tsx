@@ -1,13 +1,13 @@
 import { useParams, useSearchParams } from "@remix-run/react";
-import { type ReactNode, createContext, useContext, useState } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 
 interface ExampleForm {
   description: string;
   partOfSpeech: string;
-  word: string;
   setDescription: (description: string) => void;
   setPartOfSpeech: (partOfSpeech: string) => void;
   setWord: (word: string) => void;
+  word: string;
 }
 
 const FormContext = createContext<ExampleForm>({

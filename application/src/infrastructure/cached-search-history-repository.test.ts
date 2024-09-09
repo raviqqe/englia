@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { CachedSearchHistoryRepository } from "./cached-search-history-repository.js";
 import { searchHistoryRepository } from "./test/search-history-repository.js";
 

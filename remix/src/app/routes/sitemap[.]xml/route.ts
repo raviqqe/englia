@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { generateSitemap } from "@nasa-gcn/remix-seo";
 import {
-  type ServerBuild,
   type LoaderFunctionArgs,
+  type ServerBuild,
 } from "@remix-run/server-runtime";
 // @ts-expect-error Virtual modules not recognized by TypeScript
 import { routes } from "virtual:remix/server-build";

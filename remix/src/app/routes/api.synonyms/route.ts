@@ -1,6 +1,6 @@
 import {
-  type ThesaurusWord,
   normalizeText,
+  type ThesaurusWord,
   validateThesaurusWord,
 } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";

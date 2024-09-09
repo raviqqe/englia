@@ -8,13 +8,13 @@ import { useSettings } from "~/app/hooks/settings.js";
 const classes = classNames.bind(styles);
 
 interface Props {
-  className?: string;
   children: ReactNode;
+  className?: string;
 }
 
 export const ApplicationContainer = ({
-  className,
   children,
+  className,
 }: Props): JSX.Element => {
   const { theme } = useSettings();
   const fake = useFake();

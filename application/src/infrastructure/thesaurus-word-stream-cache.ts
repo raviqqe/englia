@@ -1,13 +1,13 @@
 import {
-  type ThesaurusWord,
-  serializeThesaurusWords,
   deserializeThesaurusWords,
+  serializeThesaurusWords,
+  type ThesaurusWord,
 } from "@dictionary/domain";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
-  constructor(private readonly cache: StreamCache & DeletableCache) {}
+  constructor(private readonly cache: DeletableCache & StreamCache) {}
 
   public async *getOrSet(
     word: string,

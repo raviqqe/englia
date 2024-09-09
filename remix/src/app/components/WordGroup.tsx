@@ -4,11 +4,11 @@ import styles from "./WordGroup.module.css";
 import { WordPillList } from "./WordPillList.js";
 
 interface Props {
-  title: string;
   children: ReactNode;
+  title: string;
 }
 
-export const WordGroup = ({ title, children }: Props): JSX.Element => (
+export const WordGroup = ({ children, title }: Props): JSX.Element => (
   <Section title={title}>
     <div className={styles.words}>
       <WordPillList>{children}</WordPillList>

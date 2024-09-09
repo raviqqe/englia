@@ -20,11 +20,11 @@ declare global {
   }
 
   interface DigitalGoodsItem {
+    description?: string;
     itemId: string;
     itemType?: "product" | "subscription";
-    title: string;
-    description?: string;
     price: { currency: string; value: number };
+    title: string;
   }
 
   interface DigitalGoodsPurchase {

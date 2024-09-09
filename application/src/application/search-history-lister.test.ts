@@ -1,5 +1,5 @@
 import { user } from "@dictionary/domain/test";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { SearchHistoryLister } from "./search-history-lister.js";
 import { SubscriptionChecker } from "./subscription-checker.js";
 import {

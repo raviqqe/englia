@@ -1,8 +1,8 @@
 import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData, useParams } from "@remix-run/react";
 import {
-  type TypedDeferredData,
   type LoaderFunctionArgs,
+  type TypedDeferredData,
 } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";

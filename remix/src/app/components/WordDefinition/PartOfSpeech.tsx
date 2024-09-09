@@ -12,7 +12,7 @@ interface Props {
 
 export const PartOfSpeech = ({
   actionable,
-  partOfSpeech: { attributes, partOfSpeech, definitions },
+  partOfSpeech: { attributes, definitions, partOfSpeech },
   word,
 }: Props): JSX.Element => (
   <div className={styles.container}>

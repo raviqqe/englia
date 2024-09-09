@@ -5,23 +5,23 @@ import styles from "./PillSwitch.module.css";
 const classes = classNames.bind(styles);
 
 interface Props {
-  className?: string;
   children: ReactNode;
-  value: boolean;
-  onChange: (value: boolean) => void;
+  className?: string;
   disabled?: boolean;
   highlighted?: boolean;
+  onChange: (value: boolean) => void;
   title?: string;
+  value: boolean;
 }
 
 export const PillSwitch = ({
-  className,
   children,
-  value,
-  onChange,
+  className,
   disabled,
   highlighted,
+  onChange,
   title,
+  value,
 }: Props): JSX.Element => (
   <button
     className={classes(

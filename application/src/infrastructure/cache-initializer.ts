@@ -5,8 +5,8 @@ import { type FrequentWordLister } from "./frequent-word-lister.js";
 import { type Logger } from "./logger.js";
 
 interface Options {
-  offset?: number;
   limit?: number;
+  offset?: number;
 }
 
 export class CacheInitializer {
@@ -19,7 +19,7 @@ export class CacheInitializer {
   ) {}
 
   public async initialize(options: Options = {}): Promise<void> {
-    const { offset, limit } = { limit: Infinity, offset: 0, ...options };
+    const { limit, offset } = { limit: Infinity, offset: 0, ...options };
     const words = await this.frequentWordLister.list();
 
     for await (const { error, index, word } of asyncPool(

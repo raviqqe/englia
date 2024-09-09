@@ -6,7 +6,7 @@ const classes = classNames.bind(styles);
 
 interface Props {
   children: ReactNode;
-  color: "red" | "green" | "blue";
+  color: "blue" | "green" | "red";
 }
 
 export const ColorText = ({ children, color }: Props): JSX.Element => (

@@ -1,4 +1,4 @@
-import { type HttpRequestOptions, type HttpClient } from "./http-client.js";
+import { type HttpClient, type HttpRequestOptions } from "./http-client.js";
 import { HttpError } from "./http-error.js";
 
 export class FetchHttpClient implements HttpClient {

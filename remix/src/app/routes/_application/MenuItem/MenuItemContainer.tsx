@@ -6,21 +6,21 @@ import styles from "./MenuItemContainer.module.scss";
 const classes = classNames.bind(styles);
 
 interface Props {
-  name: string;
-  longName?: string;
-  disabled?: boolean;
-  to: string;
   children: ReactNode;
   className?: string;
+  disabled?: boolean;
+  longName?: string;
+  name: string;
+  to: string;
 }
 
 export const MenuItemContainer = ({
-  name,
-  longName,
-  disabled,
-  to,
   children,
   className,
+  disabled,
+  longName,
+  name,
+  to,
 }: Props): JSX.Element => (
   <NavLink
     aria-disabled={disabled}

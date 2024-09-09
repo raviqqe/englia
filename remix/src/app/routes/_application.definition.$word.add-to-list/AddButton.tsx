@@ -4,12 +4,12 @@ import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
 
 interface Props {
+  disabled?: boolean;
   listIds: string[];
   word: string;
-  disabled?: boolean;
 }
 
-export const AddButton = ({ listIds, word, disabled }: Props): JSX.Element => {
+export const AddButton = ({ disabled, listIds, word }: Props): JSX.Element => {
   const navigate = useNavigate();
 
   return (

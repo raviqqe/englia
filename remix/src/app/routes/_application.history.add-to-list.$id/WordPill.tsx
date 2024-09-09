@@ -6,12 +6,12 @@ import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
 
 interface Props {
-  word: string;
   listId: string;
+  word: string;
 }
 
-export const WordPill = memo(({ word, listId }: Props): JSX.Element => {
-  const { value: added, retry } = useAsyncRetry(
+export const WordPill = memo(({ listId, word }: Props): JSX.Element => {
+  const { retry, value: added } = useAsyncRetry(
     () => wordListRepository.containsWord(listId, word),
     [listId, word],
   );

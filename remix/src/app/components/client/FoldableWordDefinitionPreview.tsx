@@ -13,7 +13,7 @@ import { clientApiClient } from "~/main/client/client-api-client.js";
 
 type Props = Pick<
   PreviewProps,
-  "className" | "word" | "synonymLinkDisabled" | "antonymLinkDisabled"
+  "antonymLinkDisabled" | "className" | "synonymLinkDisabled" | "word"
 >;
 
 export const FoldableWordDefinitionPreview = ({

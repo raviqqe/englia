@@ -3,7 +3,7 @@ import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { valibot } from "onerpc/validation";
-import { object, string, nullable } from "valibot";
+import { nullable, object, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "~/main/edge/wikipedia-page-fetcher.js";

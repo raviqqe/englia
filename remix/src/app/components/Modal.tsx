@@ -5,10 +5,10 @@ import styles from "./Modal.module.css";
 const classes = classNames.bind(styles);
 
 interface Props {
-  children: ReactNode;
   center?: boolean;
+  children: ReactNode;
 }
 
-export const Modal = ({ children, center }: Props): JSX.Element => (
+export const Modal = ({ center, children }: Props): JSX.Element => (
   <div className={classes("container", { center })}>{children}</div>
 );

@@ -36,7 +36,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     () => wordListWordLister.list(list.id),
     [list.id],
   );
-  const { value, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { done, loading, next, value } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

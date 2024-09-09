@@ -1,6 +1,6 @@
 import {
-  measureTime,
   CloudflareKvCache,
+  measureTime,
 } from "@dictionary/application/infrastructure";
 import * as environment from "~/environment.js";
 

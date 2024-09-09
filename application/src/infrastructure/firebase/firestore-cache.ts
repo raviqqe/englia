@@ -2,8 +2,8 @@ import { join } from "path";
 import { canonicalizeJson } from "@dictionary/domain";
 import { type App } from "firebase-admin/app";
 import {
-  type Firestore,
   type DocumentReference,
+  type Firestore,
   getFirestore,
 } from "firebase-admin/firestore";
 import { Cache } from "../cache.js";
@@ -53,10 +53,10 @@ export class FirestoreCache<T extends object> extends Cache<T> {
 
   private getDocument(
     key: string,
-  ): DocumentReference<T & { [versionField]: number }> {
+  ): DocumentReference<{ [versionField]: number } & T> {
     return this.firestore.doc(
       join(this.collectionPath, this.convertId(key)),
-    ) as DocumentReference<T & { [versionField]: number }>;
+    ) as DocumentReference<{ [versionField]: number } & T>;
   }
 
   private convertId(key: string): string {

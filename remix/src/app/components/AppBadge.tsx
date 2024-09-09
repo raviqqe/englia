@@ -3,12 +3,12 @@ import { type ReactNode } from "react";
 import styles from "./AppBadge.module.css";
 
 interface Props {
-  to: string;
-  icons: ReactNode;
   children: ReactNode;
+  icons: ReactNode;
+  to: string;
 }
 
-export const AppBadge = ({ to, icons, children }: Props): JSX.Element => (
+export const AppBadge = ({ children, icons, to }: Props): JSX.Element => (
   <Link
     className={styles.container}
     prefetch="viewport"

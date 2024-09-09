@@ -6,14 +6,14 @@ import { PartOfSpeech } from "./PartOfSpeech.js";
 import { Pronunciation } from "./Pronunciation.js";
 
 interface Props {
-  etymology: domain.Etymology;
   actionable?: boolean;
+  etymology: domain.Etymology;
   index?: number;
 }
 
 export const Etymology = ({
-  etymology,
   actionable,
+  etymology,
   index,
 }: Props): JSX.Element => (
   <div className={styles.container}>

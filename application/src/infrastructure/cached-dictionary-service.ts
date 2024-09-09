@@ -1,5 +1,5 @@
 import { type WordDefinition } from "@dictionary/domain";
-import { type DictionaryService, type Cache } from "@/infrastructure.js";
+import { type Cache, type DictionaryService } from "@/infrastructure.js";
 
 export class CachedDictionaryService implements DictionaryService {
   constructor(

@@ -6,19 +6,19 @@ import { ImageContainer } from "./ImageContainer.js";
 const classes = classNames.bind(styles);
 
 interface Props {
+  backgroundColor?: "blue" | "green" | "red";
+  children: ReactNode;
   className?: string;
   image: ReactNode;
-  children: ReactNode;
   imagePosition?: "bottom" | "left" | "right";
-  backgroundColor?: "red" | "green" | "blue";
 }
 
 export const Feature = ({
+  backgroundColor,
+  children,
   className,
   image,
-  children,
   imagePosition = "bottom",
-  backgroundColor,
 }: Props): JSX.Element => (
   <div
     className={classes(

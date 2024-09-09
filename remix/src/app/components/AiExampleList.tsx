@@ -3,11 +3,11 @@ import styles from "./AiExampleList.module.css";
 import { LinkedText } from "./LinkedText.js";
 
 interface Props {
-  words?: string[];
   list: string;
+  words?: string[];
 }
 
-export const AiExampleList = ({ words, list }: Props): JSX.Element => (
+export const AiExampleList = ({ list, words }: Props): JSX.Element => (
   <ul className={styles.examples}>
     {parseList(list).map((example) => (
       <li key={example}>

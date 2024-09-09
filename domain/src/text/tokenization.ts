@@ -11,8 +11,8 @@ import {
 } from "@raviqqe/parsdown";
 
 export interface Token {
-  value: string;
   isWord: boolean;
+  value: string;
 }
 
 export const tokenize = (text: string): Token[] =>

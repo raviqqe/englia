@@ -3,7 +3,7 @@ import {
   AwsS3Cache,
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
-import { beforeEach, describe, bench } from "vitest";
+import { beforeEach, bench, describe } from "vitest";
 import * as environment from "~/environment.js";
 
 const getKey = "foo";

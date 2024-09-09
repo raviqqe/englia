@@ -20,7 +20,7 @@ interface Props {
 
 export const AddToListModal = ({ onClose }: Props): JSX.Element => {
   const iterable = useMemo(() => wordListLister.list(), []);
-  const { value: lists, done, next, loading } = useFlatAsyncIterable(iterable);
+  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
   const [ref] = useInfiniteScroll({
     hasNextPage: !done,
     loading,

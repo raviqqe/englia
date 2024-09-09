@@ -1,26 +1,26 @@
 import classNames from "classnames/bind.js";
-import { type ReactNode, type ButtonHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
 import styles from "./Button.module.css";
 
 const classes = classNames.bind(styles);
 
 interface Props {
-  icon?: ReactNode;
-  theme?: "primary" | "secondary" | "dangerous";
-  disabled?: boolean;
-  className?: string;
   children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  icon?: ReactNode;
   onClick?: () => void;
+  theme?: "dangerous" | "primary" | "secondary";
   type?: ButtonHTMLAttributes<unknown>["type"];
 }
 
 export const Button = ({
-  icon,
-  theme,
-  disabled,
-  className,
   children,
+  className,
+  disabled,
+  icon,
   onClick,
+  theme,
   type,
 }: Props): JSX.Element => (
   <button

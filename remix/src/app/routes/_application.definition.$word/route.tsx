@@ -8,12 +8,12 @@ import {
   type MetaFunction,
   Outlet,
   useLoaderData,
-  useParams,
   useNavigation,
+  useParams,
 } from "@remix-run/react";
 import {
-  type TypedResponse,
   type TypedDeferredData,
+  type TypedResponse,
 } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";

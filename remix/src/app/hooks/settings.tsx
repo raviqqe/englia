@@ -11,17 +11,17 @@ import { subscriptionChecker } from "~/main/client/subscription-checker.js";
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
 interface Settings {
-  theme: Theme | null;
   loading: {
     signedIn: boolean;
     subscribed: boolean;
     subscriptionAvailable: boolean;
   };
+  reload: () => void;
   setTheme: (theme: Theme | null) => void;
   signedIn: boolean;
   subscribed: boolean;
   subscriptionAvailable: boolean;
-  reload: () => void;
+  theme: Theme | null;
 }
 
 const initialSettings: Settings = {
@@ -84,7 +84,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     if (focused) {
       reload();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused]);
 
   const [theme, setTheme] = useTheme();

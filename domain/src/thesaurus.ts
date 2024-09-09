@@ -11,8 +11,8 @@ import { number, object, parse, string } from "valibot";
 import { normalizeText } from "./text.js";
 
 export interface ThesaurusWord {
-  word: string;
   probability: number;
+  word: string;
 }
 
 const thesaurusWordType = object({

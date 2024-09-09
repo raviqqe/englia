@@ -2,9 +2,9 @@ import { join } from "path";
 import { type User } from "@dictionary/domain";
 import { type App } from "firebase-admin/app";
 import {
+  type DocumentReference,
   type Firestore,
   getFirestore,
-  type DocumentReference,
 } from "firebase-admin/firestore";
 import { type UserRepository } from "../user-repository.js";
 

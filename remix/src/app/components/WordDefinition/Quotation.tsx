@@ -3,13 +3,13 @@ import { LinkedText } from "../LinkedText.js";
 import styles from "./Quotation.module.css";
 
 interface Props {
-  words?: string[];
   quotation: domain.Quotation;
+  words?: string[];
 }
 
 export const Quotation = ({
+  quotation: { material, quotation },
   words,
-  quotation: { quotation, material },
 }: Props): JSX.Element => (
   <div className={styles.container}>
     <p className={styles.quotation}>

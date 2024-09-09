@@ -15,7 +15,7 @@ interface Props {
 }
 
 export const GoogleAd = ({ className }: Props): JSX.Element | null => {
-  const { subscribed, theme, loading } = useSettings();
+  const { loading, subscribed, theme } = useSettings();
   const light = useMedia("(prefers-color-scheme: light)", true);
   const enabled = !subscribed && !loading.subscribed;
 

@@ -1,4 +1,4 @@
-import { literal, object, tuple, is, array, string } from "valibot";
+import { array, is, literal, object, string, tuple } from "valibot";
 import { Cache } from "../cache.js";
 import { type DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";

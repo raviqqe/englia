@@ -12,21 +12,21 @@ import {
 } from "~/app/utility.js";
 
 export interface Props {
-  className?: string;
-  word: string;
-  partsOfSpeech: ReactNode;
-  description: ReactNode;
-  synonymLinkDisabled?: boolean;
   antonymLinkDisabled?: boolean;
+  className?: string;
+  description: ReactNode;
+  partsOfSpeech: ReactNode;
+  synonymLinkDisabled?: boolean;
+  word: string;
 }
 
 export const WordDefinitionPreviewContent = ({
-  className,
-  word,
-  partsOfSpeech,
-  description,
-  synonymLinkDisabled,
   antonymLinkDisabled,
+  className,
+  description,
+  partsOfSpeech,
+  synonymLinkDisabled,
+  word,
 }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     <h2 className={styles.title}>{word}</h2>

@@ -15,8 +15,8 @@ import { wordListRepository } from "~/main/client/word-list-repository.js";
 
 interface State {
   list: WordList | null;
-  start: (() => void) | null;
   next: (() => void) | null;
+  start: (() => void) | null;
 }
 
 const Context = createContext<State>({
@@ -28,11 +28,11 @@ const Context = createContext<State>({
 export const useWordList = (): State => useContext(Context);
 
 interface Props {
-  id: string;
   children: ReactNode;
+  id: string;
 }
 
-export const WordListProvider = ({ id, children }: Props): JSX.Element => {
+export const WordListProvider = ({ children, id }: Props): JSX.Element => {
   const navigate = useNavigate();
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
   const allWords = useAsyncMemo(

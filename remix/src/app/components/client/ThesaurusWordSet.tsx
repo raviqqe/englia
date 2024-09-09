@@ -9,11 +9,11 @@ import utilityStyles from "~/app/utility.module.css";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {
-  word: string;
   antonyms: boolean;
+  word: string;
 }
 
-export const ThesaurusWordSet = ({ word, antonyms }: Props): JSX.Element => {
+export const ThesaurusWordSet = ({ antonyms, word }: Props): JSX.Element => {
   const iterable = useMemo(
     () =>
       antonyms

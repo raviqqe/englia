@@ -1,8 +1,8 @@
 import { minLength, object, parse, pipe, string } from "valibot";
 import { type PartOfSpeechDefinition } from "../part-of-speech-definition.js";
 import {
-  type WordDefinition,
   filterCommonDefinitions,
+  type WordDefinition,
 } from "../word-definition.js";
 import { formatDescription } from "./utility.js";
 

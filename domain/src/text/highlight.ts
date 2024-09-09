@@ -19,7 +19,7 @@ export const highlightWords = (
   const tokens = [];
 
   while (textWords.length) {
-    for (const { pattern, componentCount } of patterns) {
+    for (const { componentCount, pattern } of patterns) {
       const length = 2 * componentCount - 1;
 
       if (

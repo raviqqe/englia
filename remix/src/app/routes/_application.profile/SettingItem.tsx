@@ -2,17 +2,17 @@ import { type ReactNode } from "react";
 import styles from "./SettingItem.module.css";
 
 interface Props {
-  title: string;
-  status?: ReactNode;
-  description?: ReactNode;
   children: ReactNode;
+  description?: ReactNode;
+  status?: ReactNode;
+  title: string;
 }
 
 export const SettingItem = ({
-  title,
-  status,
-  description,
   children,
+  description,
+  status,
+  title,
 }: Props): JSX.Element => (
   <section className={styles.container}>
     <div className={styles.definition}>

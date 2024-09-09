@@ -1,5 +1,5 @@
 import { user } from "@dictionary/domain/test";
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker.js";
 import {
   authenticationController,

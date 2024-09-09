@@ -6,16 +6,16 @@ const classes = classNames.bind(styles);
 
 interface Props {
   disabled?: boolean;
-  word: string;
   icon: ReactNode;
   onClick: () => void;
+  word: string;
 }
 
 export const WordPillButton = ({
   disabled,
-  word,
   icon,
   onClick,
+  word,
 }: Props): JSX.Element => (
   <li>
     <button

@@ -3,17 +3,17 @@ import { Card } from "./Card.js";
 import styles from "./WelcomeMessage.module.css";
 
 interface Props {
-  className?: string;
-  title: string;
-  emoji: string;
   children: string;
+  className?: string;
+  emoji: string;
+  title: string;
 }
 
 export const WelcomeMessage = ({
-  className,
-  title,
-  emoji,
   children,
+  className,
+  emoji,
+  title,
 }: Props): JSX.Element => (
   <Card
     className={className}

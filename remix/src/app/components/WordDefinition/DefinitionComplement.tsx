@@ -3,19 +3,19 @@ import { type CSSProperties, type ReactNode } from "react";
 import styles from "./DefinitionComplement.module.css";
 
 interface Props {
+  badge?: ReactNode;
+  children: ReactNode;
   className?: string;
   style?: CSSProperties;
   title: ReactNode;
-  badge?: ReactNode;
-  children: ReactNode;
 }
 
 export const DefinitionComplement = ({
+  badge,
+  children,
   className,
   style,
   title,
-  badge,
-  children,
 }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)} style={style}>
     <div className={styles.titleContainer}>

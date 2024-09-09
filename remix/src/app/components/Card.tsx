@@ -5,17 +5,17 @@ import styles from "./Card.module.css";
 const classes = classNames.bind(styles);
 
 interface Props {
-  className?: string;
-  title: ReactNode;
   children: ReactNode;
+  className?: string;
   highlighted?: boolean;
+  title: ReactNode;
 }
 
 export const Card = ({
-  className,
-  title,
   children,
+  className,
   highlighted,
+  title,
 }: Props): JSX.Element => (
   <div className={classes(styles.container, { highlighted }, className)}>
     <h2 className={styles.title}>{title}</h2>

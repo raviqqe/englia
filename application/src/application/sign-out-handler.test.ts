@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
 import { SignOutHandler } from "./sign-out-handler.js";
 import {
   authenticationController,

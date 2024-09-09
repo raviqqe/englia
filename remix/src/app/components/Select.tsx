@@ -11,8 +11,8 @@ interface Props
 }
 
 export const Select = ({
-  id,
   children,
+  id,
   onChange,
   ...props
 }: Props): JSX.Element => (

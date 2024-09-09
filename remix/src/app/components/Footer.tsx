@@ -3,10 +3,10 @@ import { type ReactNode } from "react";
 import styles from "./Footer.module.css";
 
 interface Props {
-  className?: string;
   children: ReactNode;
+  className?: string;
 }
 
-export const Footer = ({ className, children }: Props): JSX.Element => (
+export const Footer = ({ children, className }: Props): JSX.Element => (
   <div className={classNames(styles.container, className)}>{children}</div>
 );

@@ -1,7 +1,7 @@
 import {
   type WordList,
-  type WordListUpdate,
   type WordListInput,
+  type WordListUpdate,
 } from "@dictionary/domain";
 import { sortBy } from "@raviqqe/loscore";
 import { defer, filter } from "@raviqqe/loscore/async";

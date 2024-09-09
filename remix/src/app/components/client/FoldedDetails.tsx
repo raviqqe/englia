@@ -4,15 +4,15 @@ import { useMedia } from "react-use";
 const laptopWidth = 1366;
 
 interface Props {
+  children: React.ReactNode;
   className?: string;
   summary: React.ReactNode;
-  children: React.ReactNode;
 }
 
 export const FoldedDetails = ({
+  children,
   className,
   summary,
-  children,
 }: Props): JSX.Element => {
   const narrow = useMedia(`(max-width: ${laptopWidth}px)`, false);
   const [open, setOpen] = useState(false);
