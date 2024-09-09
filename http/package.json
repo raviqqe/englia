@@ -23,7 +23,7 @@
     "test": "vitest"
   },
   "devDependencies": {
-    "@raviqqe/eslint-config": "^4.0.2",
+    "@raviqqe/eslint-config": "^4.0.3",
     "@raviqqe/tsconfig": "^1.1.0",
     "esbuild": "^0.23.1",
     "eslint": "^9.10.0",
