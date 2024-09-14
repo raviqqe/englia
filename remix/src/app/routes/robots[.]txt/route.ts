@@ -2,6 +2,7 @@ import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
 import { baseUrl } from "~/environment.js";
 
 const commonAllowRules = [
+  "/$",
   "/*.png$",
   "/*.svg$",
   "/*.webp$",
