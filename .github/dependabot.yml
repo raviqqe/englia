@@ -15,7 +15,7 @@ updates:
           - "@remix-run/*"
     ignore:
       - dependency-name: next
-      - dependency-name: @sentry/remix
+      - dependency-name: "@sentry/remix"
   - package-ecosystem: terraform
     directory: /terraform
     schedule:
