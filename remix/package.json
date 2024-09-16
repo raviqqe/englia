@@ -40,7 +40,7 @@
     "@fontsource-variable/montserrat": "^5.0.21",
     "@fontsource-variable/roboto-slab": "^5.0.22",
     "@fontsource-variable/teko": "^5.0.7",
-    "@fontsource/ubuntu-mono": "^5.0.22",
+    "@fontsource/ubuntu-mono": "^5.1.0",
     "@mdx-js/rollup": "^3.0.1",
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.2.4",
