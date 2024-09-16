@@ -38,7 +38,7 @@
     "@dictionary/wiktionary": "file:../wiktionary",
     "@fontsource-variable/inter": "^5.1.0",
     "@fontsource-variable/montserrat": "^5.0.21",
-    "@fontsource-variable/roboto-slab": "^5.0.22",
+    "@fontsource-variable/roboto-slab": "^5.1.0",
     "@fontsource-variable/teko": "^5.0.7",
     "@fontsource/ubuntu-mono": "^5.1.0",
     "@mdx-js/rollup": "^3.0.1",
