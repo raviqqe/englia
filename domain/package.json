@@ -33,7 +33,7 @@
     "@raviqqe/prompt-engine": "^0.2.1",
     "dayjs": "^1.11.13",
     "json-canonicalize": "^1.0.6",
-    "valibot": "^0.42.0"
+    "valibot": "^0.42.1"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.0.5",

@@ -37,7 +37,7 @@
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^9.1.0",
     "json-canonicalize": "^1.0.6",
-    "valibot": "^0.42.0"
+    "valibot": "^0.42.1"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.0.5",
