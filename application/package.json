@@ -60,7 +60,7 @@
     "onerpc": "^0.5.2",
     "openai": "^4.63.0",
     "tiny-async-pool": "^2.1.0",
-    "valibot": "^0.42.0"
+    "valibot": "^0.42.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240919.0",
