@@ -92,7 +92,7 @@ exports[`parses a page of Commonwealth 1`] = `
         },
       ],
       "pronunciation": "/ˈkɒmənˌwɛlθ/",
-      "word": "Commonwealth",
+      "word": "the Commonwealth",
     },
   ],
 }
@@ -146,6 +146,10 @@ exports[`parses a page of about 1`] = `
                   "quotation": "Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:",
                 },
                 {
+                  "material": "1886, Duncan Keith, A history of Scotland: civil and ecclesiastical from the earliest times to the death of David I, 1153, volume 1",
+                  "quotation": "Nothing daunted, the fleet put to sea, and after sailing about the island for some time, a landing was effected in the west of Munster.",
+                },
+                {
                   "material": "1892, James Yoxall, chapter 5, in The Lonely Pyramid",
                   "quotation": "The desert storm was riding in its strength; the travellers lay beneath the mastery of the fell simoom. […] Roaring, leaping, pouncing, the tempest raged about the wanderers, drowning and blotting out their forms with sandy spume.",
                 },
@@ -158,7 +162,7 @@ exports[`parses a page of about 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1671, John Milton, “The First Book”, in Paradise Regain’d. A Poem. In IV Books. To which is Added, Samson Agonistes, London: […] J. M[acock] for John Starkey […], page 3, lines 30–35",
+                  "material": "1671, John Milton, “The First Book”, in Paradise Regain’d. A Poem. In IV Books. To which is Added, Samson Agonistes, London: […] J[ohn] M[acock] for John Starkey […], page 3, lines 30–35",
                   "quotation": "[I]n likeneſs of a Dove / The Spirit deſcended, while the Fathers voice / From Heav'n pronounc'd him his beloved Son. / That heard the Adverſary, who roving ſtill / About the world, at that aſſembly fam'd / Would not be laſt, […]",
                 },
                 {
@@ -252,7 +256,7 @@ exports[`parses a page of about 1`] = `
                 },
                 {
                   "material": "2013 March 14, Parks and Recreation, season 5, episode 16, Bailout",
-                  "quotation": "RON: And I'll have the number 8. / WAITER: That's a party platter, it serves 12 people. / RON: I know what I'm about, son.",
+                  "quotation": "RON: And I’ll have the number 8. / WAITER: That’s a party platter, it serves 12 people. / RON: I know what I’m about, son.",
                 },
               ],
               "subDefinitions": [],
@@ -266,7 +270,7 @@ exports[`parses a page of about 1`] = `
             },
             {
               "attributes": [],
-              "description": "On one's person; nearby the person.",
+              "description": "On one’s person; nearby the person.",
               "examples": [],
               "quotations": [
                 {
@@ -311,7 +315,7 @@ exports[`parses a page of about 1`] = `
               "quotations": [
                 {
                   "material": "1599, Robert Greene, The Comical History of Alphonsus King of Aragon, III-ii",
-                  "quotation": "Why, then, I see, ‘tis time to look about, / When every boy Alphonsus dares control.",
+                  "quotation": "Why, then, I see, ’tis time to look about, / When every boy Alphonsus dares control.",
                 },
               ],
               "subDefinitions": [],
@@ -440,12 +444,7 @@ exports[`parses a page of about 1`] = `
               ],
               "description": "In circuit; circularly; by a circuitous way; around the outside; in circumference.",
               "examples": [],
-              "quotations": [
-                {
-                  "material": "1886, Duncan Keith, A history of Scotland: civil and ecclesiastical from the earliest times to the death of David I, 1153, volume 1",
-                  "quotation": "Nothing daunted, the fleet put to sea, and after sailing about the island for some time, a landing was effected in the west of Munster.",
-                },
-              ],
+              "quotations": [],
               "subDefinitions": [],
             },
           ],
@@ -465,7 +464,7 @@ exports[`parses a page of about 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": ", J[ohn] Meade Falkner, Moonfleet (Arnold’s English Literature Series), London: Edward Arnold & Co.",
+                  "material": ", J[ohn] Meade Falkner, Moonfleet, London; Toronto, Ont.: Jonathan Cape, published 1934",
                   "quotation": "'John, I have observed that you are often out and about of nights, sometimes as late as half past seven or eight. […]'",
                 },
               ],
@@ -1114,7 +1113,7 @@ exports[`parses a page of billy 1`] = `
                   "quotation": "Oh there once was a swagman camped in the billabong, Under the shade of a coolibah tree, And he sang as he looked at the old billy boiling, 'Who'll come a'waltzing Matilda, with me.'",
                 },
                 {
-                  "material": "1942, Emily Carr, “Loyalty”, in The Book of Small",
+                  "material": "1942, Emily Carr, “Loyalty”, in The Book of Small, Toronto, Ont.: Oxford University Press",
                   "quotation": "Mother prepared a splendid picnic. […] Rugs, food and the black billy for making tea, were packed into the old baby buggy and we trundled it straight down Simcoe Street.",
                 },
                 {
@@ -1282,7 +1281,7 @@ exports[`parses a page of conjunction 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1603, Michel de Montaigne, chapter 29, in John Florio, transl., The Essayes […], book 1, London: […] Val[entine] Simmes for Edward Blount […]",
+                  "material": "1603, Michel de Montaigne, chapter 29, in John Florio, transl., The Essayes […], book I, London: […] Val[entine] Simmes for Edward Blount […]",
                   "quotation": "Certaine Nations (and amongst others, the Mahometane) abhorre Conjunction with women great with childe.",
                 },
               ],
@@ -1973,7 +1972,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1631, Francis [Bacon], “(please specify |century=I to X)”, in Sylua Syluarum: Or A Naturall Historie. In Ten Centuries. […], 3rd edition, London: […] William Rawley; [p]rinted by J[ohn] H[aviland] for William Lee […]",
+                  "material": "1627 (indicated as 1626), Francis [Bacon], “(please specify the page, or |century=I to X)”, in Sylua Syluarum: Or A Naturall Historie. In Ten Centuries. […], London: […] William Rawley […]; [p]rinted by J[ohn] H[aviland] for William Lee […]",
                   "quotation": "Flowers have all exquisite figures.",
                 },
                 {
@@ -2534,8 +2533,12 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1711 May, [Alexander Pope], An Essay on Criticism, London: […] W. Lewis […]; and sold by W. Taylor […], T[homas] Osborn[e] […], and J. Graves […]",
+                  "material": "1711 May, [Alexander Pope], An Essay on Criticism, London: […] W[illiam] Lewis […]; and sold by W[illiam] Taylor […], T[homas] Osborn[e] […], and J[ohn] Graves […]",
                   "quotation": "And bless their critic with a poet's fire.",
+                },
+                {
+                  "material": "1991 December 15, Michael Halberstadt, “Queer Proposals?”, in Gay Community News, volume 19, number 22, page 5",
+                  "quotation": "Attendance of QN meetings has been dwindling, and the creative fire drained from the organization by the dead hand of wannabe bureaucrats bend [sic] on thought control. The action has long since been elsewhere.",
                 },
               ],
               "subDefinitions": [],
@@ -2652,7 +2655,7 @@ exports[`parses a page of fire 1`] = `
                   "quotation": "That lamp was the mummy of a woman tied to a stout stake let into the rock, and he had fired her hair.",
                 },
                 {
-                  "material": "1908, Jack London, The Iron Heel‎, New York: The Macmillan Company",
+                  "material": "1908 February 19, Jack London, The Iron Heel, New York, N.Y.: The Macmillan Company; London: Macmillan & Co.",
                   "quotation": "It was long a question of debate, whether the burning of the South Side ghetto was accidental, or whether it was done by the Mercenaries; but it is definitely settled now that the ghetto was fired by the Mercenaries under orders from their chiefs.",
                 },
               ],
@@ -2698,8 +2701,12 @@ exports[`parses a page of fire 1`] = `
                   "name": "transitive",
                   "values": [],
                 },
+                {
+                  "name": "employment",
+                  "values": [],
+                },
               ],
-              "description": "To terminate the employment contract of (an employee), especially for cause (such as misconduct or poor performance).",
+              "description": "To terminate the employment contract of (an employee), especially for cause (such as misconduct, incompetence, or poor performance).",
               "examples": [],
               "quotations": [
                 {
@@ -2970,6 +2977,38 @@ exports[`parses a page of fire 1`] = `
               "quotations": [],
               "subDefinitions": [],
             },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+                {
+                  "name": "dated",
+                  "values": [],
+                },
+              ],
+              "description": "To work as a fireman, one who keeps the fire under a steam boiler on a steam-powered ship or train.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "slang",
+                  "values": [],
+                },
+                {
+                  "name": "usually with "up"",
+                  "values": [],
+                },
+              ],
+              "description": "To start (an engine).",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
           ],
           "partOfSpeech": "verb",
         },
@@ -2978,7 +3017,7 @@ exports[`parses a page of fire 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "command to shoot with firearms",
+              "description": "Command to shoot with firearms.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -3361,7 +3400,7 @@ exports[`parses a page of go 1`] = `
                 {
                   "attributes": [
                     {
-                      "name": "archaic",
+                      "name": "obsolete",
                       "values": [],
                     },
                   ],
@@ -4302,7 +4341,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "a. 1587, Philippe Sidnei [i.e., Philip Sidney], “(please specify the page number)”, in Fulke Greville, Matthew Gwinne, and John Florio, editors, The Countesse of Pembrokes Arcadia [The New Arcadia], London: […] [John Windet] for William Ponsonbie, published 1590; republished in Albert Feuillerat, editor, The Countesse of Pembrokes Arcadia (Cambridge English Classics: The Complete Works of Sir Philip Sidney; I), Cambridge, Cambridgeshire: University Press, 1912,",
+                      "material": "a. 1587, Philippe Sidnei [i.e., Philip Sidney], “(please specify the folio)”, in [Fulke Greville; Matthew Gwinne; John Florio], editors, The Countesse of Pembrokes Arcadia [The New Arcadia], London: […] [John Windet] for William Ponsonbie, published 1590",
                       "quotation": "Seeing himself confronted by so many, like a resolute orator, he went not to denial, but to justify his cruel falsehood.",
                     },
                     {
@@ -4533,7 +4572,7 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "Used to express how some category of things generally is, as a reference for, or contrast to, a particular example.",
+              "description": "Used to express how some category of things generally is, as a reference for, contrast to, or comparison with, a particular example.",
               "examples": [],
               "quotations": [
                 {
@@ -5232,7 +5271,7 @@ exports[`parses a page of intense 1`] = `
                   "quotation": "Nor was I yet able to passe through any of the narrower streets, but kept the widest; the ground and air, smoake and fiery vapour, continu'd so intense that my haire was almost sing'd, and my feete unsufferably surbated.",
                 },
                 {
-                  "material": "1817 December (indicated as 1818), Percy B[ysshe] Shelley, “Canto Third”, in Laon and Cythna; or, The Revolution of the Golden City: A Vision of the Nineteenth Century. […], London: […] [F]or Sherwood, Neely, & Jones, […]; and C[harles] and J[ames] Ollier, […]; by B. M‘Millan, […], stanza III, page 58",
+                  "material": "1817 December (indicated as 1818), Percy B[ysshe] Shelley, “Canto Third”, in Laon and Cythna; or, The Revolution of the Golden City: A Vision of the Nineteenth Century. […], London: […] [F]or Sherwood, Neely, & Jones, […]; and C[harles] and J[ames] Ollier, […]; by B[uchanan] M‘Millan, […], stanza III, page 58",
                   "quotation": "[…] Nature had a robe of glory on, / And the bright air o'er every shape did weave / Intenser hues, so that the herbless stone, / The leafless bough among the leaves alone, / Had being clearer than its own could be, […]",
                 },
                 {
@@ -5260,7 +5299,7 @@ exports[`parses a page of intense 1`] = `
                   "quotation": "These pendent lamps and chandeliers are bright / As earthly fires from dull dross can be cleansed; / Yet could my eyes drink up intenser beams / Undazzled—this is darkness—when I close / These lids, i see far fiercer brilliances,— […]",
                 },
                 {
-                  "material": "1873, William Black, “The Princess Sheila”, in A Princess of Thule. […], New York, N.Y., London: Harper & Brothers, page 463",
+                  "material": "1873, William Black, “The Princess Sheila”, in A Princess of Thule. […], New York, N.Y.; London: Harper & Brothers, page 463",
                   "quotation": "As the night came on the yellow stars grew more intense overhead, but the lambent glow in the north did not pale.",
                 },
               ],
@@ -5901,7 +5940,7 @@ exports[`parses a page of possess 1`] = `
                       "quotation": "For men being generally poſſeſſed before the time of our Saviour, […] of an opinion, that the Souls of men were ſubſtances diſtinct from their Bodies, and therefore that when the Body was dead, the Soule of every man, whether godly, or wicked, muſt ſubſiſt ſomewhere by vertue of its own nature, without acknowledging therein any ſupernaturall gift of Gods; the Doctors of the Church doubted a long time, what was the place, which they were to abide in, till they ſhould be re-united to their Bodies in the Reſurrection; […]",
                     },
                     {
-                      "material": "1818, [Mary Shelley], chapter VII, in Frankenstein; or, The Modern Prometheus. […], volume III, London: […] [Macdonald and Son] for Lackington, Hughes, Harding, Mavor, & Jones, page 162",
+                      "material": "1816 June – 1817 April/May (date written), [Mary Shelley], chapter VII, in Frankenstein; or, The Modern Prometheus. […], volume III, London: […] [Macdonald and Son] for Lackington, Hughes, Harding, Mavor, & Jones, published 1 January 1818, page 162",
                       "quotation": "Even where the affections are not strongly moved by any superior excellence, the companions of our childhood always possess a certain power over our minds, which hardly any later friend can obtain.",
                     },
                     {
@@ -6006,7 +6045,7 @@ exports[`parses a page of possess 1`] = `
                       "quotation": "Take me—mould me to your will, possess my heart and soul to all eternity.",
                     },
                     {
-                      "material": "1915 August–September, John Buchan, “The Adventure of the Bald Archæologist”, in The Thirty-Nine Steps, Edinburgh, London: William Blackwood and Sons, published October 1915, page 137",
+                      "material": "1915 August–September, John Buchan, “The Adventure of the Bald Archæologist”, in The Thirty-Nine Steps, Edinburgh; London: William Blackwood and Sons, published October 1915, page 137",
                       "quotation": "I tried to possess my soul in patience, and to forget how hungry I was.",
                     },
                   ],
@@ -6062,7 +6101,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "Thus hath he deluded many Nations in his Auguriall and Extiſpicious inventions, from caſuall and uncontrived contingences divining events ſucceeding. Which Tuſcan ſuperſtition ſeaſing upon Rome hath ſince poſſeſſed all Europe.",
                         },
                         {
-                          "material": "1678, John Bunyan, The Pilgrim’s Progress from This World, to That which is to Come: […], London: […] Nath[aniel] Ponder […]; reprinted in The Pilgrim’s Progress (The Noel Douglas Replicas), London: Noel Douglas, […], 1928, page 129",
+                          "material": "1678, John Bunyan, The Pilgrim’s Progress from This World, to That which is to Come: […], London: […] Nath[aniel] Ponder […], page 129",
                           "quotation": "He [Envy] neither regardeth Prince nor People, Law nor Cuſtom: but doth all that he can to poſſeſs all men with certain of his diſloyal notions, which he in the general calls Principles of Faith and Holineſs.",
                         },
                         {
@@ -6132,7 +6171,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "And for theſe great affaires do aske ſome charge, / Tovvards our aſsiſtance vve doe ſeaze to vs: / The Plate, coine, reuenevves, and moueables / VVhereof our Vnckle Gaunt did ſtand poſſeſt.",
                         },
                         {
-                          "material": "c. 1606–1607, William Shakespeare, “The Tragedie of Anthonie and Cleopatra”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act III, scene xi], page 355, column 2",
+                          "material": "c. 1606–1607 (date written), William Shakespeare, “The Tragedie of Anthonie and Cleopatra”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act III, scene xi], page 355, column 2",
                           "quotation": "I will poſſeſſe you of that ſhip and Treaſure.",
                         },
                         {
@@ -6144,7 +6183,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "The end then of learning is to repair the ruins of our firſt parents by regaining to knovv God aright, and out of that knovvledge to love him, to imitate him, to be like him, as vve may the neereſt by poſſeſſing our ſouls of true vertue, vvhich being united to the heavenly grace of faith makes up the higheſt perfection.",
                         },
                         {
-                          "material": "1791, Homer, W[illiam] Cowper, transl., “[The Iliad.] Book III.”, in The Iliad and Odyssey of Homer, Translated into Blank Verse, […], volume I, London: […] J[oseph] Johnson, […], page 70, lines 104–109",
+                          "material": "1791, Homer, “[The Iliad.] Book III.”, in W[illiam] Cowper, transl., The Iliad and Odyssey of Homer, Translated into Blank Verse, […], volume I, London: […] J[oseph] Johnson, […], page 70, lines 104–109",
                           "quotation": "[H]e, the hoſts between, / With warlike Menelaus ſhall in fight / Contend for Helen, and for all her wealth. / Who ſtrongest proves, and conquers, he, of her / And her's poſſeſt, ſhall bear them ſafe away, / And oaths of amity ſhall bind the reſt.",
                         },
                       ],
@@ -6217,7 +6256,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "[W]ell thou knowſt / God hath pronounc't it death to taſte that Tree, / The only ſign of our obedience left / Among ſo many ſignes of power and rule / Conferrd upon us, and Dominion giv'n / Over all other Creatures that poſſeſſe Earth, Aire, and Sea.",
                         },
                         {
-                          "material": "1678, John Bunyan, The Pilgrim’s Progress from This World, to That which is to Come: […], London: […] Nath[aniel] Ponder […]; reprinted in The Pilgrim’s Progress (The Noel Douglas Replicas), London: Noel Douglas, […], 1928, page 16",
+                          "material": "1678, John Bunyan, The Pilgrim’s Progress from This World, to That which is to Come: […], London: […] Nath[aniel] Ponder […], page 16",
                           "quotation": "Wherefore getting out again, on that ſide next to his own Houſe; he [Pliable] told me, I ſhould poſſeſs the brave Countrey alone for him: ſo he went his way, and I came mine.",
                         },
                         {
@@ -6237,7 +6276,7 @@ exports[`parses a page of possess 1`] = `
                       "examples": [],
                       "quotations": [
                         {
-                          "material": "1712, Humphry Polesworth [pseudonym; John Arbuthnot], “’’Jack’’’s Charms, or the Method by which He Gain’d ’’Peg’’’s Heart”, in John Bull Still in His Senses: Being the Third Part of Law is a Bottomless-Pit. […], London: […] John Morphew, […], page 12",
+                          "material": "1712, Humphry Polesworth [pseudonym; John Arbuthnot], “Jack’s Charms, or the Method by which He Gain’d Peg’s Heart”, in John Bull Still in His Senses: Being the Third Part of Law is a Bottomless-Pit. […], London: […] John Morphew, […], page 12",
                           "quotation": "By ſuch malicious Inſinuations, he had poſſeſs'd the Lady, that he was the only Man in the World, of a ſound, pure, and untainted Conſtitution: […]",
                         },
                       ],
@@ -6444,7 +6483,7 @@ exports[`parses a page of read 1`] = `
                   "values": [],
                 },
                 {
-                  "name": "frequently humorous",
+                  "name": "often humorous",
                   "values": [],
                 },
               ],
@@ -6454,6 +6493,10 @@ exports[`parses a page of read 1`] = `
                 {
                   "material": "1832, John Lemprière et al., Bibliotheca classica, Seventh Edition, W. E. Dean, page 263",
                   "quotation": "In Livy, it is nearly certain that for Pylleon we should read Pteleon, as this place is mentioned in connection with Antron.",
+                },
+                {
+                  "material": "2023 May 12, Lia Mappoura, “I tried Glossier's brand new G Suit lip crèmes so you don't have to – you're welcome”, in Cosmopolitan‎",
+                  "quotation": "I also did a long-wear test, as y'do and after scoffing my face with some food (read: I am feral when it comes to a midday snack, so what), the striking colour that I was wearing, named 'Jet', had stayed put. Pigment, check ✅.",
                 },
               ],
               "subDefinitions": [],
@@ -7016,7 +7059,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1992, Rudolf M[athias] Schuster, The Hepaticae and Anthocerotae of North America: East of the Hundredth Meridian, volume V, New York, N.Y.: Columbia University Press, page vii",
+                  "material": "1992, Rudolf M[athias] Schuster, The Hepaticae and Anthocerotae of North America: East of the Hundredth Meridian, volume V, Chicago, Ill.: Field Museum of Natural History, page vii",
                   "quotation": "With fresh material, taxonomic conclusions are leavened by recognition that the material examined reflects the site it occupied; a herbarium packet gives one only a small fraction of the data desirable for sound conclusions. Herbarium material does not, indeed, allow one to extrapolate safely: what you see is what you get […]",
                 },
               ],
@@ -7920,29 +7963,6 @@ exports[`parses a page of synapse 1`] = `
   "etymologies": [
     {
       "partsOfSpeech": [
-        {
-          "attributes": [
-            {
-              "name": "plural",
-              "values": [
-                {
-                  "attributes": [],
-                  "value": "synapses",
-                },
-              ],
-            },
-          ],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "The junction between the terminal of a neuron and either another neuron or a muscle or gland cell, over which nerve impulses pass.",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-          ],
-          "partOfSpeech": "noun",
-        },
         {
           "attributes": [
             {
