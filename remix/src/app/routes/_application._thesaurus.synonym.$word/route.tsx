@@ -23,6 +23,7 @@ import {
 import {
   buildAntonymUrl,
   buildSynonymUrl,
+  cachedJson,
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
@@ -54,14 +55,14 @@ export const meta: MetaFunction = ({
   ]);
 };
 
-export const loader = ({
+export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> =>
-  redirectToCanonicalForm(
+}: LoaderFunctionArgs): Promise<TypedResponse> =>
+  (await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
-  );
+  )) ?? cachedJson(null);
 
 export default (): JSX.Element => {
   useLoaderData<typeof loader>();

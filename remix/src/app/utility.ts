@@ -4,8 +4,11 @@ import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
   defer,
+  json,
+  redirect,
   type ServerRuntimeMetaDescriptor,
   type TypedDeferredData,
+  type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
   isAndroid,
@@ -125,6 +128,12 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.cacheAge,
   configuration.http.query.revalidationAge,
 );
+
+export const cachedJson = <T>(value: T): TypedResponse<T> =>
+  json(value, { headers: pageRouteHeaders });
+
+export const cachedRedirect = (path: string): TypedResponse<never> =>
+  redirect(path, { headers: pageRouteHeaders });
 
 export const cachedDefer = <T extends Record<string, unknown>>(
   value: T,

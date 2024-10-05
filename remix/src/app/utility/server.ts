@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import { type MetaDescriptor, redirect } from "@remix-run/react";
+import { type MetaDescriptor } from "@remix-run/react";
 import { type TypedResponse } from "@remix-run/server-runtime";
+import { cachedRedirect } from "../utility.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
@@ -10,7 +11,7 @@ export const redirectToCanonicalForm = async (
   const canonicalForm = await canonicalFormFinder.find(word);
 
   return canonicalForm && word !== canonicalForm
-    ? redirect(`${basePath}/${canonicalForm}`)
+    ? cachedRedirect(`${basePath}/${canonicalForm}`)
     : null;
 };
 
