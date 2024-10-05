@@ -171,6 +171,10 @@ resource "cloudflare_ruleset" "cache" {
         ignore_query_strings_order = true
       }
 
+      cache_reserve {
+        eligible = true
+      }
+
       edge_ttl {
         mode = "respect_origin"
       }
@@ -201,6 +205,10 @@ resource "cloudflare_ruleset" "cache" {
       cache_key {
         cache_deception_armor      = true
         ignore_query_strings_order = true
+      }
+
+      cache_reserve {
+        eligible = true
       }
 
       edge_ttl {
