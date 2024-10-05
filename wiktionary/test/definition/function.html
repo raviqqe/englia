@@ -129,15 +129,7 @@
     >
   </div>
   <div
-    class="sister-wikipedia sister-project noprint floatright"
-    style="
-      border: 1px solid #aaa;
-      font-size: 90%;
-      background: #f9f9f9;
-      width: 250px;
-      padding: 4px;
-      text-align: left;
-    "
+    class="interproject-box sister-wikipedia sister-project noprint floatright"
   >
     <div style="float: left">
       <figure class="mw-halign-none" typeof="mw:File">
@@ -182,6 +174,24 @@
       </a></span
     >
   </div>
+  <style data-mw-deduplicate="TemplateStyles:r81571951">
+    .mw-parser-output .interproject-box {
+      font-size: 90%;
+      width: 250px;
+      padding: 4px;
+      text-align: left;
+      background: var(--wikt-palette-paleblue, #f9f9f9);
+      border: var(--border-color-base, #aaa) 1px solid;
+    }
+    @media screen and (max-width: 719px) {
+      .mw-parser-output .interproject-box {
+        box-sizing: border-box;
+        line-height: 1.5;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
   <div class="mw-heading mw-heading3">
     <h3 id="Etymology">Etymology</h3>
     <span class="mw-editsection"
@@ -432,7 +442,7 @@
   </p>
   <ol>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_role" data-senseid="role">
+    <li class="senseid" id="English:_role">
       What something does or is used for.
       <dl>
         <dd>
@@ -501,7 +511,7 @@
       </ul>
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_position" data-senseid="position">
+    <li class="senseid" id="English:_position">
       A <a href="/wiki/professional" title="professional">professional</a> or
       <a href="/wiki/official" title="official">official</a> position.
       <dl>
@@ -527,11 +537,7 @@
       </dl>
     </li>
     <li class="mw-empty-elt"></li>
-    <li
-      class="senseid"
-      id="English:_official_or_social_occasion"
-      data-senseid="official or social occasion"
-    >
+    <li class="senseid" id="English:_official_or_social_occasion">
       An <a href="/wiki/official" title="official">official</a> or
       <a href="/wiki/social" title="social">social</a>
       <a href="/wiki/occasion" title="occasion">occasion</a>.
@@ -589,7 +595,7 @@
       </ol>
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_result" data-senseid="result">
+    <li class="senseid" id="English:_result">
       Something which is dependent on or stems from another thing; a
       <a href="/wiki/result" title="result">result</a> or
       <a href="/wiki/concomitant" title="concomitant">concomitant</a>.
@@ -627,12 +633,12 @@
       </ul>
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_dependence" data-senseid="dependence">
+    <li class="senseid" id="English:_dependence">
       A relation where one thing is dependent on another for its existence,
       value, or significance.
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_mathematics" data-senseid="mathematics">
+    <li class="senseid" id="English:_mathematics">
       <span class="usage-label-sense"
         ><span class="ib-brac">(</span
         ><span class="ib-content"
@@ -691,7 +697,7 @@
       </dl>
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_computing" data-senseid="computing">
+    <li class="senseid" id="English:_computing">
       <span class="usage-label-sense"
         ><span class="ib-brac">(</span
         ><span class="ib-content"
@@ -734,7 +740,7 @@
       </dl>
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_biology" data-senseid="biology">
+    <li class="senseid" id="English:_biology">
       <span class="usage-label-sense"
         ><span class="ib-brac">(</span
         ><span class="ib-content"
@@ -744,7 +750,7 @@
       The physiological activity of an organ or body part.
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_chemistry" data-senseid="chemistry">
+    <li class="senseid" id="English:_chemistry">
       <span class="usage-label-sense"
         ><span class="ib-brac">(</span
         ><span class="ib-content"
@@ -754,7 +760,7 @@
       The characteristic behavior of a chemical compound.
     </li>
     <li class="mw-empty-elt"></li>
-    <li class="senseid" id="English:_anthropology" data-senseid="anthropology">
+    <li class="senseid" id="English:_anthropology">
       <span class="usage-label-sense"
         ><span class="ib-brac">(</span
         ><span class="ib-content"
@@ -785,7 +791,7 @@
           (senses) of the headword above. Each term should appear in the sense
           for which it is appropriate. For synonyms and antonyms you may use the
           templates
-          <code
+          <code style="white-space: pre-wrap"
             >&#123;&#123;<a
               href="/wiki/Template:synonyms#top"
               title="Template:synonyms"
@@ -793,7 +799,7 @@
             >&#124;en&#124;...&#125;&#125;</code
           >
           or
-          <code
+          <code style="white-space: pre-wrap"
             >&#123;&#123;<a
               href="/wiki/Template:antonyms#top"
               title="Template:antonyms"
@@ -815,11 +821,7 @@
   </ul>
   <div class="term-list-header">astronomy: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -880,11 +882,7 @@
   </ul>
   <div class="term-list-header">computing: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -1086,11 +1084,7 @@
   </div>
   <div class="term-list-header">logic: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -1174,11 +1168,7 @@
   </div>
   <div class="term-list-header">management: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="2"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="2">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -1207,11 +1197,7 @@
   </div>
   <div class="term-list-header">mathematics: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -2675,11 +2661,7 @@
   </div>
   <div class="term-list-header">physics: Hyponyms of <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -2850,13 +2832,11 @@
       ><span class="mw-editsection-bracket">]</span></span
     >
   </div>
-  <div class="term-list-header">terms derived from <i>function</i></div>
+  <div class="term-list-header">
+    terms derived from <i>function</i> (some belong in Hyponyms section above)
+  </div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="4"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="4">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -3659,15 +3639,6 @@
         </li>
         <li>
           <span class="Latn" lang="en"
-            ><a
-              href="/wiki/mathematical_function_program#English"
-              title="mathematical function program"
-              >mathematical function program</a
-            ></span
-          >
-        </li>
-        <li>
-          <span class="Latn" lang="en"
             ><a href="/wiki/member_function#English" title="member function"
               >member function</a
             ></span
@@ -3740,16 +3711,6 @@
               href="/wiki/multifunction_array_radar#English"
               title="multifunction array radar"
               >multifunction array radar</a
-            ></span
-          >
-        </li>
-        <li>
-          <span class="Latn" lang="en"
-            ><a
-              href="/w/index.php?title=nonfunctional_packages_software&amp;action=edit&amp;redlink=1"
-              class="new"
-              title="nonfunctional packages software (page does not exist)"
-              >nonfunctional packages software</a
             ></span
           >
         </li>
@@ -4089,6 +4050,15 @@
         <li>
           <span class="Latn" lang="en"
             ><a
+              href="/wiki/time-constructible_function#English"
+              title="time-constructible function"
+              >time-constructible function</a
+            ></span
+          >
+        </li>
+        <li>
+          <span class="Latn" lang="en"
+            ><a
               href="/w/index.php?title=tool-function_controller&amp;action=edit&amp;redlink=1"
               class="new"
               title="tool-function controller (page does not exist)"
@@ -4236,11 +4206,7 @@
   </div>
   <div class="term-list-header">terms derived from <i>function</i></div>
   <div class="list-switcher" data-toggle-category="derived terms">
-    <div
-      class="derivedterms term-list ul-column-count"
-      data-column-count="2"
-      style="background-color: #f8f8ff"
-    >
+    <div class="columns-bg term-list ul-column-count" data-column-count="2">
       <ul>
         <li>
           <span class="Latn" lang="en"
@@ -4277,7 +4243,7 @@
     >
   </div>
   <div class="NavFrame" id="Translations-what_something_does_or_is_used_for">
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       what something does or is used for
     </div>
     <div class="NavContent">
@@ -4285,19 +4251,20 @@
         class="translations"
         role="presentation"
         data-gloss="what something does or is used for"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <style data-mw-deduplicate="TemplateStyles:r81584270">
+                .mw-parser-output .translations {
+                  width: 100%;
+                }
+                .mw-parser-output .translations-cell {
+                  background-color: var(--wikt-palette-lightyellow, #ffffe0);
+                  vertical-align: top;
+                  text-align: left;
+                }
+              </style>
               <ul>
                 <li>
                   Afrikaans:
@@ -4759,6 +4726,66 @@
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
                   ><span lang="he-Latn" class="tr Latn">tafkíd</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>
+                </li>
+                <li>
+                  Hindi:
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE#Hindi"
+                      title="काम"
+                      >काम</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE"
+                      class="extiw"
+                      title="hi:काम"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">kām</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>,
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%95%E0%A4%BE%E0%A4%9C#Hindi"
+                      title="काज"
+                      >काज</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%9C"
+                      class="extiw"
+                      title="hi:काज"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">kāj</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>,
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97#Hindi"
+                      title="उपयोग"
+                      >उपयोग</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97"
+                      class="extiw"
+                      title="hi:उपयोग"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">upyog</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>
                 </li>
                 <li>
@@ -5475,7 +5502,7 @@
     </div>
   </div>
   <div class="NavFrame" id="Translations-professional_or_official_position">
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       professional or official position
     </div>
     <div class="NavContent">
@@ -5483,19 +5510,14 @@
         class="translations"
         role="presentation"
         data-gloss="professional or official position"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Arabic:
@@ -5858,6 +5880,45 @@
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
                   ><span lang="he-Latn" class="tr Latn">tafkíd</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>
+                </li>
+                <li>
+                  Hindi:
+                  <span class="Deva" lang="hi"
+                    ><a href="/wiki/%E0%A4%AA%E0%A4%A6#Hindi" title="पद"
+                      >पद</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A6"
+                      class="extiw"
+                      title="hi:पद"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">pad</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>,
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%AA%E0%A4%A6%E0%A4%B5%E0%A5%80#Hindi"
+                      title="पदवी"
+                      >पदवी</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A6%E0%A4%B5%E0%A5%80"
+                      class="extiw"
+                      title="hi:पदवी"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="feminine gender">f</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">padvī</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>
                 </li>
                 <li>
@@ -6327,7 +6388,7 @@
     </div>
   </div>
   <div class="NavFrame" id="Translations-official_or_social_occasion">
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       official or social occasion
     </div>
     <div class="NavContent">
@@ -6335,19 +6396,14 @@
         class="translations"
         role="presentation"
         data-gloss="official or social occasion"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Dutch:
@@ -6752,7 +6808,7 @@
     class="NavFrame"
     id="Translations-relation_where_one_thing_is_dependent_on_another"
   >
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       relation where one thing is dependent on another
     </div>
     <div class="NavContent">
@@ -6760,19 +6816,14 @@
         class="translations"
         role="presentation"
         data-gloss="relation where one thing is dependent on another"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Bulgarian:
@@ -7121,7 +7172,7 @@
     class="NavFrame"
     id="Translations-mathematics:_a_relation_between_a_set_of_inputs_and_a_set_of_permissible_outputs"
   >
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       mathematics: a relation between a set of inputs and a set of permissible
       outputs
     </div>
@@ -7130,40 +7181,28 @@
         class="translations"
         role="presentation"
         data-gloss="mathematics: a relation between a set of inputs and a set of permissible outputs"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Arabic:
                   <span class="Arab" lang="ar"
                     ><a
-                      href="/wiki/%D9%88%D8%B8%D9%8A%D9%81%D8%A9#Arabic"
-                      title="وظيفة"
-                      >وَظِيفَة</a
-                    ></span
-                  ><span class="tpos"
-                    >&#160;<a
-                      href="https://ar.wiktionary.org/wiki/%D9%88%D8%B8%D9%8A%D9%81%D8%A9"
-                      class="extiw"
-                      title="ar:وظيفة"
-                      >(ar)</a
+                      href="/wiki/%D8%AF%D8%A7%D9%84%D8%A9#Arabic"
+                      title="دالة"
+                      >دَالَّة</a
                     ></span
                   >&#160;<span class="gender"
                     ><abbr title="feminine gender">f</abbr></span
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
-                  ><span lang="ar-Latn" class="tr Latn">waẓīfa</span
+                  ><span lang="ar-Latn" class="tr Latn">dālla</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>,
                   <span class="Arab" lang="ar"
                     ><a
@@ -7176,18 +7215,6 @@
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
                   ><span lang="ar-Latn" class="tr Latn">tābiʕ</span
-                  ><span class="mention-gloss-paren annotation-paren">)</span>,
-                  <span class="Arab" lang="ar"
-                    ><a
-                      href="/wiki/%D8%AF%D8%A7%D9%84%D8%A9#Arabic"
-                      title="دالة"
-                      >دَالَّة</a
-                    ></span
-                  >&#160;<span class="gender"
-                    ><abbr title="feminine gender">f</abbr></span
-                  >
-                  <span class="mention-gloss-paren annotation-paren">(</span
-                  ><span lang="ar-Latn" class="tr Latn">dālla</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>
                 </li>
                 <li>
@@ -8217,7 +8244,7 @@
     class="NavFrame"
     id="Translations-computing:_routine_that_returns_a_result"
   >
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       computing: routine that returns a result
     </div>
     <div class="NavContent">
@@ -8225,19 +8252,14 @@
         class="translations"
         role="presentation"
         data-gloss="computing: routine that returns a result"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Arabic:
@@ -8608,6 +8630,28 @@
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
                   ><span lang="he-Latn" class="tr Latn">funktsiá</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>
+                </li>
+                <li>
+                  Hindi:
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%AB%E0%A4%B2%E0%A4%A8#Hindi"
+                      title="फलन"
+                      >फलन</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%AB%E0%A4%B2%E0%A4%A8"
+                      class="extiw"
+                      title="hi:फलन"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">phalan</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>
                 </li>
                 <li>
@@ -9200,7 +9244,7 @@
     class="NavFrame"
     id="Translations-biology:_physiological_activity_of_an_organ_or_body_part"
   >
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       biology: physiological activity of an organ or body part
     </div>
     <div class="NavContent">
@@ -9208,19 +9252,14 @@
         class="translations"
         role="presentation"
         data-gloss="biology: physiological activity of an organ or body part"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Belarusian:
@@ -9438,6 +9477,28 @@
                   >
                   <span class="mention-gloss-paren annotation-paren">(</span
                   ><span lang="el-Latn" class="tr Latn">leitourgía</span
+                  ><span class="mention-gloss-paren annotation-paren">)</span>
+                </li>
+                <li>
+                  Hindi:
+                  <span class="Deva" lang="hi"
+                    ><a
+                      href="/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF#Hindi"
+                      title="कार्य"
+                      >कार्य</a
+                    ></span
+                  ><span class="tpos"
+                    >&#160;<a
+                      href="https://hi.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF"
+                      class="extiw"
+                      title="hi:कार्य"
+                      >(hi)</a
+                    ></span
+                  >&#160;<span class="gender"
+                    ><abbr title="masculine gender">m</abbr></span
+                  >
+                  <span class="mention-gloss-paren annotation-paren">(</span
+                  ><span lang="hi-Latn" class="tr Latn">kārya</span
                   ><span class="mention-gloss-paren annotation-paren">)</span>
                 </li>
                 <li>
@@ -9814,7 +9875,7 @@
     class="NavFrame"
     id="Translations-chemistry:_characteristic_behavior_of_a_chemical_compound"
   >
-    <div class="NavHead" style="text-align: left; cursor: pointer">
+    <div class="NavHead" style="text-align: left">
       chemistry: characteristic behavior of a chemical compound
     </div>
     <div class="NavContent">
@@ -9822,19 +9883,14 @@
         class="translations"
         role="presentation"
         data-gloss="chemistry: characteristic behavior of a chemical compound"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Belarusian:
@@ -10349,27 +10405,20 @@
     >
   </div>
   <div class="NavFrame" id="Translations-to_have_a_function">
-    <div class="NavHead" style="text-align: left; cursor: pointer">
-      to have a function
-    </div>
+    <div class="NavHead" style="text-align: left">to have a function</div>
     <div class="NavContent">
       <table
         class="translations"
         role="presentation"
         data-gloss="to have a function"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Czech:
@@ -10706,27 +10755,20 @@
     </div>
   </div>
   <div class="NavFrame" id="Translations-to_carry_on_a_function">
-    <div class="NavHead" style="text-align: left; cursor: pointer">
-      to carry on a function
-    </div>
+    <div class="NavHead" style="text-align: left">to carry on a function</div>
     <div class="NavContent">
       <table
         class="translations"
         role="presentation"
         data-gloss="to carry on a function"
-        style="width: 100%"
       >
         <tbody>
           <tr>
-            <td
-              class="translations-cell multicolumn-list"
-              colspan="3"
-              style="
-                background-color: #ffffe0;
-                vertical-align: top;
-                text-align: left;
-              "
-            >
+            <td class="translations-cell multicolumn-list" colspan="3">
+              <link
+                rel="mw-deduplicated-inline-style"
+                href="mw-data:TemplateStyles:r81584270"
+              />
               <ul>
                 <li>
                   Armenian:
@@ -11754,50 +11796,50 @@
   </ul>
   <!-- 
 NewPP limit report
-Parsed by mw‐web.codfw.main‐5b8f7f4b65‐lkklz
-Cached time: 20240622054558
+Parsed by mw‐web.codfw.main‐6dd9755db7‐smtz2
+Cached time: 20241005064416
 Cache expiry: 2592000
 Reduced expiry: false
 Complications: [vary‐revision‐sha1, show‐toc]
-CPU time usage: 2.420 seconds
-Real time usage: 2.851 seconds
-Preprocessor visited node count: 8397/1000000
-Post‐expand include size: 357723/2097152 bytes
-Template argument size: 2030/2097152 bytes
+CPU time usage: 2.915 seconds
+Real time usage: 3.224 seconds
+Preprocessor visited node count: 8485/1000000
+Post‐expand include size: 361772/2097152 bytes
+Template argument size: 2038/2097152 bytes
 Highest expansion depth: 6/100
-Expensive parser function count: 3/500
+Expensive parser function count: 59/500
 Unstrip recursion depth: 0/20
-Unstrip post‐expand size: 687/5000000 bytes
-Lua time usage: 1.846/10.000 seconds
-Lua memory usage: 39023440/104857600 bytes
+Unstrip post‐expand size: 3872/5000000 bytes
+Lua time usage: 2.276/10.000 seconds
+Lua memory usage: 38476564/104857600 bytes
 Lua Profile:
-    ?                                                                380 ms       21.1%
-    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::gsub      200 ms       11.1%
-    recursiveClone <mwInit.lua:45>                                   180 ms       10.0%
-    <mw.title.lua:50>                                                120 ms        6.7%
-    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::getContent      120 ms        6.7%
-    dataWrapper <mw.lua:672>                                         120 ms        6.7%
-    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::toNFD       80 ms        4.4%
-    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::getAllExpandedArguments       60 ms        3.3%
-    (for generator)                                                   60 ms        3.3%
-    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::match       60 ms        3.3%
-    [others]                                                         420 ms       23.3%
+    ?                                                                400 ms       19.0%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::gsub      180 ms        8.6%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::toNFD      160 ms        7.6%
+    recursiveClone <mwInit.lua:45>                                   160 ms        7.6%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::match      120 ms        5.7%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::newTitle      120 ms        5.7%
+    dataWrapper <mw.lua:672>                                         100 ms        4.8%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::getContent      100 ms        4.8%
+    MediaWiki\Extension\Scribunto\Engines\LuaSandbox\LuaSandboxCallback::getAllExpandedArguments       60 ms        2.9%
+    <mw.title.lua:50>                                                 60 ms        2.9%
+    [others]                                                         640 ms       30.5%
 Number of Wikibase entities loaded: 0/400
 -->
   <!--
 Transclusion expansion time report (%,ms,calls,template)
-100.00% 2459.579      1 -total
- 45.37% 1115.946    308 Template:t+
- 12.89%  317.037    126 Template:t
-  7.58%  186.476      1 Template:root
-  6.17%  151.845      5 Template:col4
-  4.47%  109.849      1 Template:wikipedia
-  4.21%  103.664      1 Template:der4
-  3.31%   81.408      5 Template:no_deprecated_lang_param_usage
-  2.37%   58.188      8 Template:lb
-  2.31%   56.915      2 Template:IPA
+100.00% 2843.358      1 -total
+ 44.84% 1274.981    314 Template:t+
+ 14.67%  417.128    126 Template:t
+  8.63%  245.504      1 Template:wikipedia
+  6.78%  192.842      5 Template:col4
+  4.96%  141.166      1 Template:der4
+  3.00%   85.311      5 Template:no_deprecated_lang_param_usage
+  2.17%   61.760      2 Template:IPA
+  2.05%   58.304      8 Template:lb
+  1.34%   38.179      1 Template:quote-journal
 -->
 
-  <!-- Saved in parser cache with key enwiktionary:pcache:idhash:33279-0!canonical and timestamp 20240622054558 and revision id 80233486. Rendering was triggered because: page-view
+  <!-- Saved in parser cache with key enwiktionary:pcache:idhash:33279-0!canonical and timestamp 20241005064416 and revision id 81970779. Rendering was triggered because: page-view
  -->
 </div>

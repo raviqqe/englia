@@ -46,7 +46,7 @@
           "November",
           "December",
         ],
-        wgRequestId: "c8c392b4-8f36-425e-809d-713aeab10cb9",
+        wgRequestId: "0aecccbc-f782-4908-81b5-09e85e6ad7d8",
         wgCanonicalNamespace: "Project",
         wgCanonicalSpecialPageName: false,
         wgNamespaceNumber: 4,
@@ -119,7 +119,8 @@
       };
       RLSTATE = {
         "ext.gadget.LanguagesAndScripts": "ready",
-        "ext.gadget.column-hacks": "ready",
+        "ext.gadget.Palette": "ready",
+        "ext.gadget.Site": "ready",
         "ext.globalCssJs.user.styles": "ready",
         "site.styles": "ready",
         "user.styles": "ready",
@@ -128,9 +129,6 @@
         "user.options": "loading",
         "ext.cite.styles": "ready",
         "ext.inputBox.styles": "ready",
-        "mediawiki.ui.input": "ready",
-        "mediawiki.ui.checkbox": "ready",
-        "mediawiki.ui.button": "ready",
         "ext.discussionTools.init.styles": "ready",
         "oojs-ui-core.styles": "ready",
         "oojs-ui.styles.indicators": "ready",
@@ -152,19 +150,13 @@
         "ext.centralNotice.geoIP",
         "ext.centralNotice.startUp",
         "ext.gadget.LegacyScripts",
-        "ext.gadget.TargetedTranslations",
-        "ext.gadget.DocTabs",
-        "ext.gadget.BlockInfo",
         "ext.gadget.RevdelInfo",
         "ext.gadget.CodeLinks",
-        "ext.gadget.SpecialSearch",
-        "ext.gadget.TranslationAdder",
-        "ext.gadget.RhymesAdder",
-        "ext.gadget.zhDialMap",
-        "ext.gadget.catfix",
+        "ext.gadget.PagePreviews",
         "ext.gadget.Edittools",
         "ext.gadget.defaultVisibilityToggles",
         "ext.gadget.UnsupportedTitles",
+        "ext.gadget.WiktGadgetPrefs",
         "ext.urlShortener.toolbar",
         "ext.centralauth.centralautologin",
         "ext.visualEditor.desktopArticleTarget.init",
@@ -197,7 +189,7 @@
     </script>
     <link
       rel="stylesheet"
-      href="/w/load.php?lang=en&amp;modules=codex-search-styles%7Cext.cite.styles%7Cext.discussionTools.init.styles%7Cext.inputBox.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.ui.button%2Ccheckbox%2Cinput%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
+      href="/w/load.php?lang=en&amp;modules=codex-search-styles%7Cext.cite.styles%7Cext.discussionTools.init.styles%7Cext.inputBox.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy%7Cwikibase.client.init&amp;only=styles&amp;skin=vector"
     />
     <script
       async=""
@@ -206,13 +198,13 @@
     <meta name="ResourceLoaderDynamicStyles" content="" />
     <link
       rel="stylesheet"
-      href="/w/load.php?lang=en&amp;modules=ext.gadget.LanguagesAndScripts%2Ccolumn-hacks&amp;only=styles&amp;skin=vector"
+      href="/w/load.php?lang=en&amp;modules=ext.gadget.LanguagesAndScripts%2CPalette%2CSite&amp;only=styles&amp;skin=vector"
     />
     <link
       rel="stylesheet"
       href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector"
     />
-    <meta name="generator" content="MediaWiki 1.43.0-wmf.10" />
+    <meta name="generator" content="MediaWiki 1.43.0-wmf.25" />
     <meta name="referrer" content="origin" />
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="robots" content="max-image-preview:standard" />
@@ -272,7 +264,7 @@
     <div id="mw-head-base" class="noprint"></div>
     <div id="content" class="mw-body" role="main">
       <a id="top"></a>
-      <div id="siteNotice" class="notheme"><!-- CentralNotice --></div>
+      <div id="siteNotice"><!-- CentralNotice --></div>
       <div class="mw-indicators"></div>
       <h1 id="firstHeading" class="firstHeading mw-first-heading">
         <span class="mw-page-title-namespace">Wiktionary</span
@@ -323,7 +315,12 @@
               Wissenschaften / InfAI, 2023.<sup
                 id="cite_ref-1"
                 class="reference"
-                ><a href="#cite_note-1">[1]</a></sup
+                ><a href="#cite_note-1"
+                  ><span class="cite-bracket">[</span>1<span
+                    class="cite-bracket"
+                    >]</span
+                  ></a
+                ></sup
               >
             </p>
             <p>
@@ -351,16 +348,19 @@
               <div class="mw-inputbox-centered" style="">
                 <form
                   name="searchbox"
-                  class="searchbox"
+                  class="searchbox mw-inputbox-form-inline"
                   action="/wiki/Special:Search"
                 >
+                  <div class="cdx-text-input">
+                    <input
+                      class="mw-searchInput searchboxInput cdx-text-input__input"
+                      name="search"
+                      placeholder=""
+                      size="22"
+                      dir="ltr"
+                    />
+                  </div>
                   <input
-                    class="mw-searchInput searchboxInput mw-ui-input mw-ui-input-inline"
-                    name="search"
-                    placeholder=""
-                    size="22"
-                    dir="ltr"
-                  /><input
                     type="hidden"
                     value="Wiktionary:Frequency lists/English/Wikipedia (2016)"
                     name="prefix"
@@ -369,7 +369,7 @@
                     type="submit"
                     name="fulltext"
                     value="Search"
-                    class="mw-ui-button"
+                    class="cdx-button"
                   /><input type="hidden" value="Search" name="fulltext" />
                 </form>
               </div>
@@ -2692,10 +2692,7 @@
               <a href="/wiki/conducted#English" title="conducted">conducted</a>
               <a href="/wiki/symbol#English" title="symbol">symbol</a>
               <a href="/wiki/as_one#English" title="as one">as one</a>
-              <a
-                href="/w/index.php?title=at_the_end&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="at the end (page does not exist)"
+              <a href="/wiki/at_the_end#English" title="at the end"
                 >at the end</a
               >
               <a href="/wiki/operate#English" title="operate">operate</a>
@@ -7864,10 +7861,7 @@
               <a href="/wiki/Juan#English" title="Juan">Juan</a>
               <a href="/wiki/beneath#English" title="beneath">beneath</a>
               <a href="/wiki/burn#English" title="burn">burn</a>
-              <a
-                href="/w/index.php?title=compared_with&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="compared with (page does not exist)"
+              <a href="/wiki/compared_with#English" title="compared with"
                 >compared with</a
               >
               <a href="/wiki/favored#English" title="favored">favored</a>
@@ -7940,12 +7934,7 @@
                 title="after which (page does not exist)"
                 >after which</a
               >
-              <a
-                href="/wiki/do_with#English"
-                class="mw-redirect"
-                title="do with"
-                >do with</a
-              >
+              <a href="/wiki/do_with#English" title="do with">do with</a>
               <a href="/wiki/evident#English" title="evident">evident</a>
               <a href="/wiki/gauge#English" title="gauge">gauge</a>
               <a href="/wiki/intelligent#English" title="intelligent"
@@ -10673,10 +10662,7 @@
               <a href="/wiki/subjective#English" title="subjective"
                 >subjective</a
               >
-              <a
-                href="/w/index.php?title=to_the_left&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="to the left (page does not exist)"
+              <a href="/wiki/to_the_left#English" title="to the left"
                 >to the left</a
               >
               <a href="/wiki/Claudius#English" title="Claudius">Claudius</a>
@@ -13915,12 +13901,7 @@
               <a href="/wiki/locks#English" title="locks">locks</a>
               <a href="/wiki/loves#English" title="loves">loves</a>
               <a href="/wiki/mice#English" title="mice">mice</a>
-              <a
-                href="/w/index.php?title=of_use&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="of use (page does not exist)"
-                >of use</a
-              >
+              <a href="/wiki/of_use#English" title="of use">of use</a>
               <a href="/wiki/pixels#English" title="pixels">pixels</a>
               <a href="/wiki/quest#English" title="quest">quest</a>
               <a href="/wiki/reasonably#English" title="reasonably"
@@ -16029,10 +16010,7 @@
               <a href="/wiki/honest#English" title="honest">honest</a>
               <a href="/wiki/hook#English" title="hook">hook</a>
               <a href="/wiki/imminent#English" title="imminent">imminent</a>
-              <a
-                href="/w/index.php?title=in_the_hands_of&amp;action=edit&amp;redlink=1"
-                class="new"
-                title="in the hands of (page does not exist)"
+              <a href="/wiki/in_the_hands_of#English" title="in the hands of"
                 >in the hands of</a
               >
               <a href="/wiki/insect#English" title="insect">insect</a>
@@ -16902,36 +16880,36 @@
             </p>
             <!-- 
 NewPP limit report
-Parsed by mw‐api‐int.eqiad.main‐86c6595cb‐wzn26
-Cached time: 20240606185655
+Parsed by mw‐web.eqiad.canary‐5f4ffd9fb6‐rmpsc
+Cached time: 20240911164920
 Cache expiry: 2592000
 Reduced expiry: false
 Complications: [show‐toc]
-DiscussionTools time usage: 0.697 seconds
-CPU time usage: 3.298 seconds
-Real time usage: 3.633 seconds
-Preprocessor visited node count: 9081/1000000
+DiscussionTools time usage: 0.442 seconds
+CPU time usage: 2.103 seconds
+Real time usage: 2.430 seconds
+Preprocessor visited node count: 9082/1000000
 Post‐expand include size: 2763/2097152 bytes
 Template argument size: 308/2097152 bytes
 Highest expansion depth: 6/100
 Expensive parser function count: 0/500
 Unstrip recursion depth: 0/20
-Unstrip post‐expand size: 2672/5000000 bytes
-Lua time usage: 0.018/10.000 seconds
-Lua memory usage: 893749/104857600 bytes
+Unstrip post‐expand size: 2787/5000000 bytes
+Lua time usage: 0.012/10.000 seconds
+Lua memory usage: 755682/104857600 bytes
 Number of Wikibase entities loaded: 0/400
 -->
             <!--
 Transclusion expansion time report (%,ms,calls,template)
-100.00%   88.752      1 Template:Wortschatz_Leipzig_frequency_list_header
-100.00%   88.752      1 -total
- 34.98%   31.045      1 Template:reflist
-  4.96%    4.406      1 Template:search_box
-  1.95%    1.727      1 Template:top4
-  1.90%    1.682      1 Template:bottom
+100.00%   65.017      1 Template:Wortschatz_Leipzig_frequency_list_header
+100.00%   65.017      1 -total
+ 33.65%   21.880      1 Template:reflist
+  6.32%    4.108      1 Template:search_box
+  2.62%    1.702      1 Template:top4
+  2.04%    1.326      1 Template:bottom
 -->
 
-            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247038-0!canonical and timestamp 20240606185655 and revision id 75202756. Rendering was triggered because: api-parse
+            <!-- Saved in parser cache with key enwiktionary:pcache:idhash:9247038-0!canonical and timestamp 20240911164920 and revision id 75202756. Rendering was triggered because: page-view
  -->
           </div>
           <!--esi <esi:include src="/esitest-fa8a495983347898/content" /> --><noscript
@@ -17035,6 +17013,7 @@ Transclusion expansion time report (%,ms,calls,template)
                   <a
                     href="/w/index.php?title=Wiktionary_talk:Frequency_lists/English/Wikipedia_(2016)&amp;action=edit&amp;redlink=1"
                     rel="discussion"
+                    class="new"
                     title="Discussion about the content page (page does not exist) [t]"
                     accesskey="t"
                     ><span>Discussion</span></a
@@ -17360,6 +17339,19 @@ Transclusion expansion time report (%,ms,calls,template)
         </nav>
 
         <nav
+          id="p-wikibase-otherprojects"
+          class="mw-portlet mw-portlet-wikibase-otherprojects emptyPortlet vector-menu-portal portal vector-menu"
+          aria-labelledby="p-wikibase-otherprojects-label"
+        >
+          <h3 id="p-wikibase-otherprojects-label" class="vector-menu-heading">
+            <span class="vector-menu-heading-label">In other projects</span>
+          </h3>
+          <div class="vector-menu-content">
+            <ul class="vector-menu-content-list"></ul>
+          </div>
+        </nav>
+
+        <nav
           id="p-lang"
           class="mw-portlet mw-portlet-lang vector-menu-portal portal vector-menu"
           aria-labelledby="p-lang-label"
@@ -17452,28 +17444,26 @@ Transclusion expansion time report (%,ms,calls,template)
       <ul id="footer-icons" class="noprint">
         <li id="footer-copyrightico">
           <a
-            class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"
-            style="padding-left: 8px; padding-right: 8px"
             href="https://wikimediafoundation.org/"
-            target="https://wikimediafoundation.org/"
+            class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"
             ><img
               src="/static/images/footer/wikimedia-button.svg"
               width="84"
               height="29"
               alt="Wikimedia Foundation"
+              loading="lazy"
           /></a>
         </li>
         <li id="footer-poweredbyico">
           <a
+            href="https://www.mediawiki.org/"
             class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"
-            style="padding-left: 8px; padding-right: 8px"
-            href="https://www.mediawiki.org"
-            target="https://www.mediawiki.org"
             ><img
-              src="/static/images/footer/poweredby_mediawiki.svg"
-              width="84"
-              height="29"
+              src="/w/resources/assets/poweredby_mediawiki.svg"
               alt="Powered by MediaWiki"
+              width="88"
+              height="31"
+              loading="lazy"
           /></a>
         </li>
       </ul>
@@ -17482,20 +17472,11 @@ Transclusion expansion time report (%,ms,calls,template)
     <script>
       (RLQ = window.RLQ || []).push(function () {
         mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.input".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
-        );
-        mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.checkbox".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
-        );
-        mw.log.warn(
-          'This page is using the deprecated ResourceLoader module "mediawiki.ui.button".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
-        );
-        mw.log.warn(
           'This page is using the deprecated ResourceLoader module "codex-search-styles".\n[1.43] Use a CodexModule with codexComponents to set your specific components used: https://www.mediawiki.org/wiki/Codex#Using_a_limited_subset_of_components',
         );
         mw.config.set({
-          wgHostname: "mw-web.codfw.main-5b8f7f4b65-lkklz",
-          wgBackendResponseTime: 116,
+          wgHostname: "mw-web.codfw.main-6dd9755db7-cm65c",
+          wgBackendResponseTime: 204,
           wgDiscussionToolsPageThreads: [
             {
               headingLevel: 2,
@@ -17595,34 +17576,34 @@ Transclusion expansion time report (%,ms,calls,template)
             },
           ],
           wgPageParseReport: {
-            discussiontools: { "limitreport-timeusage": "0.697" },
+            discussiontools: { "limitreport-timeusage": "0.442" },
             limitreport: {
-              cputime: "3.298",
-              walltime: "3.633",
-              ppvisitednodes: { value: 9081, limit: 1000000 },
+              cputime: "2.103",
+              walltime: "2.430",
+              ppvisitednodes: { value: 9082, limit: 1000000 },
               postexpandincludesize: { value: 2763, limit: 2097152 },
               templateargumentsize: { value: 308, limit: 2097152 },
               expansiondepth: { value: 6, limit: 100 },
               expensivefunctioncount: { value: 0, limit: 500 },
               "unstrip-depth": { value: 0, limit: 20 },
-              "unstrip-size": { value: 2672, limit: 5000000 },
+              "unstrip-size": { value: 2787, limit: 5000000 },
               entityaccesscount: { value: 0, limit: 400 },
               timingprofile: [
-                "100.00%   88.752      1 Template:Wortschatz_Leipzig_frequency_list_header",
-                "100.00%   88.752      1 -total",
-                " 34.98%   31.045      1 Template:reflist",
-                "  4.96%    4.406      1 Template:search_box",
-                "  1.95%    1.727      1 Template:top4",
-                "  1.90%    1.682      1 Template:bottom",
+                "100.00%   65.017      1 Template:Wortschatz_Leipzig_frequency_list_header",
+                "100.00%   65.017      1 -total",
+                " 33.65%   21.880      1 Template:reflist",
+                "  6.32%    4.108      1 Template:search_box",
+                "  2.62%    1.702      1 Template:top4",
+                "  2.04%    1.326      1 Template:bottom",
               ],
             },
             scribunto: {
-              "limitreport-timeusage": { value: "0.018", limit: "10.000" },
-              "limitreport-memusage": { value: 893749, limit: 104857600 },
+              "limitreport-timeusage": { value: "0.012", limit: "10.000" },
+              "limitreport-memusage": { value: 755682, limit: 104857600 },
             },
             cachereport: {
-              origin: "mw-api-int.eqiad.main-86c6595cb-wzn26",
-              timestamp: "20240606185655",
+              origin: "mw-web.eqiad.canary-5f4ffd9fb6-rmpsc",
+              timestamp: "20240911164920",
               ttl: 2592000,
               transientcontent: false,
             },
