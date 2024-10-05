@@ -35,7 +35,7 @@ resource "cloudflare_tiered_cache" "main" {
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  enabled = false
+  enabled = true
 }
 
 resource "cloudflare_bot_management" "main" {
@@ -171,6 +171,10 @@ resource "cloudflare_ruleset" "cache" {
         ignore_query_strings_order = true
       }
 
+      cache_reserve {
+        eligible = true
+      }
+
       edge_ttl {
         mode = "respect_origin"
       }
@@ -201,6 +205,10 @@ resource "cloudflare_ruleset" "cache" {
       cache_key {
         cache_deception_armor      = true
         ignore_query_strings_order = true
+      }
+
+      cache_reserve {
+        eligible = true
       }
 
       edge_ttl {
