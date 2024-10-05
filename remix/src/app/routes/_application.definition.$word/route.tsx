@@ -116,6 +116,12 @@ export const loader = async ({
   });
 };
 
+const SaveSearchHistory = ({ word }: { word: string }): null => {
+  useSearchHistorySave(word);
+
+  return null;
+};
+
 export default (): JSX.Element => {
   const { word = "" } = useParams();
   const {
@@ -126,7 +132,6 @@ export default (): JSX.Element => {
     wikipediaPage,
   } = useLoaderData<typeof loader>();
   const { state } = useNavigation();
-  useSearchHistorySave(word);
 
   return state === "loading" ? (
     <WordDefinitionContainer
@@ -139,7 +144,10 @@ export default (): JSX.Element => {
     <>
       <WordDefinitionContainer word={word}>
         {definition ? (
-          <WordDefinition actionable definition={definition} />
+          <>
+            <WordDefinition actionable definition={definition} />
+            <SaveSearchHistory word={word} />
+          </>
         ) : (
           <WordNotFoundMessage word={word} />
         )}
