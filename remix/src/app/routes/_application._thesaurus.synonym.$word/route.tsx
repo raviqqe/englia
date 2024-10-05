@@ -57,7 +57,7 @@ export const meta: MetaFunction = ({
 export const loader = ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<never> | null> =>
+}: LoaderFunctionArgs): Promise<TypedResponse<unknown>> =>
   redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
