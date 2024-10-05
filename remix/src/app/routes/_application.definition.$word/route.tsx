@@ -91,7 +91,7 @@ export const loader = async ({
       similarWords: Promise<string[]>;
       wikipediaPage: Promise<WikipediaPage | null>;
     }>
-  | TypedResponse<unknown>
+  | TypedResponse<never>
 > => {
   const [redirect, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
