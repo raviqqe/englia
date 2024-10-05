@@ -19,7 +19,8 @@ locals {
     starts_with(http.request.uri.path, "/api/parts-of-speech") or
     starts_with(http.request.uri.path, "/api/suggestions") or
     starts_with(http.request.uri.path, "/api/variants") or
-    starts_with(http.request.uri.path, "/api/wikipedia")
+    starts_with(http.request.uri.path, "/api/wikipedia") or
+    (http.request.uri.query contains "_data=")
   EOT
 }
 
