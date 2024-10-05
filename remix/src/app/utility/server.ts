@@ -1,16 +1,16 @@
 import configuration from "@dictionary/application/configuration";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  TypedDeferredData,
+  type TypedDeferredData,
   type TypedResponse,
 } from "@remix-run/server-runtime";
-import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 import { cachedDefer, cachedRedirect } from "../utility.js";
+import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-): Promise<TypedResponse<never> | TypedDeferredData<{}>> => {
+): Promise<TypedDeferredData<{}> | TypedResponse<never>> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
   return canonicalForm && word !== canonicalForm
