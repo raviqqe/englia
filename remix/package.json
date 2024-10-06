@@ -86,6 +86,7 @@
     "firebase-tools": "^13.24.2",
     "jsdom": "^25.0.1",
     "sass": "^1.80.6",
+    "sharp-cli": "^5.1.0",
     "stylelint": "^16.10.0",
     "stylelint-config-css-modules": "^4.4.0",
     "stylelint-config-standard-scss": "^13.1.0",
