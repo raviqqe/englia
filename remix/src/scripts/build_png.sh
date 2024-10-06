@@ -27,7 +27,7 @@ sharp 180 180 <public/icon.png >public/apple-touch-icon.png
 sharp 300 300 <public/icon.png >public/microsoft-app-tile-icon.png
 
 for file in asset/*.jpg; do
-  magick $file -strip -colorspace gray -define webp:target-size=100KB public/$(basename ${file%.*}.webp)
+  sharp greyscale <$file >public/$(basename ${file%.*}.webp)
 done
 
 for file in \
