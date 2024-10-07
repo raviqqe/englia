@@ -72,7 +72,7 @@
   "devDependencies": {
     "@playwright/test": "^1.47.2",
     "@prettier/plugin-xml": "^3.4.1",
-    "@raviqqe/eslint-config": "^4.0.5",
+    "@raviqqe/eslint-config": "^4.0.6",
     "@raviqqe/react-tsconfig": "^1.1.0",
     "@remix-run/dev": "^2.12.1",
     "@testing-library/react": "^16.0.1",
