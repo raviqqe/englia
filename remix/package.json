@@ -41,7 +41,7 @@
     "@fontsource-variable/roboto-slab": "^5.1.0",
     "@fontsource-variable/teko": "^5.1.0",
     "@fontsource/ubuntu-mono": "^5.1.0",
-    "@mdx-js/rollup": "^3.0.1",
+    "@mdx-js/rollup": "^3.1.0",
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.2.4",
     "@raviqqe/react-hooks": "^0.2.4",
