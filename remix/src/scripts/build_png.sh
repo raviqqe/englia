@@ -23,11 +23,11 @@ for size in 16 32 48 64; do
   build_svg public/icon.svg $size public/icon-$size.png
 done
 
-sharp resize 180 180 <public/icon.png >public/apple-touch-icon.png
-sharp resize 300 300 <public/icon.png >public/microsoft-app-tile-icon.png
+sharp resize --optimize 180 180 <public/icon.png >public/apple-touch-icon.png
+sharp resize --optimize 300 300 <public/icon.png >public/microsoft-app-tile-icon.png
 
 for file in asset/*.jpg; do
-  sharp greyscale <$file >public/$(basename ${file%.*}.webp)
+  sharp greyscale --optimize <$file >public/$(basename ${file%.*}.webp)
 done
 
 for file in \
