@@ -83,7 +83,7 @@
     "@vitejs/plugin-react": "^4.3.3",
     "content-security-policy-builder": "^2.2.0",
     "eslint": "^9.14.0",
-    "firebase-tools": "^13.23.0",
+    "firebase-tools": "^13.23.1",
     "jsdom": "^25.0.1",
     "sass": "^1.80.4",
     "stylelint": "^16.10.0",
