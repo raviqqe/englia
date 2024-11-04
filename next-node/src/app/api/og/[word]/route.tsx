@@ -8,8 +8,9 @@ const baseUrl = `https://${configuration.domain.main}`;
 
 export const GET = async (
   _: Request,
-  { params: { word } }: { params: { word: string } },
+  { params }: { params: Promise<{ word: string }> },
 ): Promise<Response> => {
+  const { word } = await params;
   const url = new URL("/api/descriptions", baseUrl);
   url.searchParams.set("input", JSON.stringify({ word }));
   const [description] = parse(array(string()), await (await fetch(url)).json());
