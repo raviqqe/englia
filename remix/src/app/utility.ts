@@ -105,6 +105,7 @@ export const isIdleCallbackAvailable = (): boolean =>
 
 export const buildQueryRouteHeaders = (
   cacheAge: number,
+  sharedCacheAge: number,
   revalidationAge: number,
 ): Headers =>
   new Headers([
@@ -113,7 +114,7 @@ export const buildQueryRouteHeaders = (
       [
         "public",
         `max-age=${cacheAge}`,
-        `s-maxage=${cacheAge}`,
+        `s-maxage=${sharedCacheAge}`,
         `stale-while-revalidate=${revalidationAge}`,
       ].join(","),
     ],
@@ -121,11 +122,13 @@ export const buildQueryRouteHeaders = (
 
 export const pageRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.page.cacheAge,
+  configuration.http.page.sharedCacheAge,
   configuration.http.page.revalidationAge,
 );
 
 export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.cacheAge,
+  configuration.http.query.sharedCacheAge,
   configuration.http.query.revalidationAge,
 );
 
