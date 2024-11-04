@@ -19,6 +19,7 @@ export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
       headers: buildQueryRouteHeaders(
         configuration.wordsOfTheDay.age,
         configuration.wordsOfTheDay.age,
+        configuration.wordsOfTheDay.age,
       ),
     },
   );

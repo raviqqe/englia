@@ -136,11 +136,13 @@
   },
   "http": {
     "page": {
-      "cacheAge": 86400,
-      "revalidationAge": 1209600
+      "cacheAge": 300,
+      "sharedCacheAge": 1209600,
+      "revalidationAge": 2419200
     },
     "query": {
-      "cacheAge": 604800,
+      "cacheAge": 300,
+      "sharedCacheAge": 1209600,
       "revalidationAge": 7257600
     }
   },

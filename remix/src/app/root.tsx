@@ -57,6 +57,7 @@ export const headers: HeadersFunction = ({ actionHeaders, loaderHeaders }) => {
 
   for (const [key, value] of buildQueryRouteHeaders(
     configuration.http.page.cacheAge,
+    configuration.http.page.sharedCacheAge,
     configuration.http.page.revalidationAge,
   )) {
     headers.set(key, value);
