@@ -14,6 +14,7 @@ export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
     headers: buildQueryRouteHeaders(
       configuration.sitemap.age,
       configuration.sitemap.age,
+      configuration.sitemap.age,
     ),
     siteUrl: baseUrl,
   });
