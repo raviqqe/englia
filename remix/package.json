@@ -52,7 +52,7 @@
     "@remix-run/serve": "^2.13.1",
     "@remix-run/server-runtime": "^2.13.1",
     "@remix-run/testing": "^2.13.1",
-    "@sentry/remix": "^8.36.0",
+    "@sentry/remix": "^8.37.1",
     "classnames": "^2.5.1",
     "cspell": "^8.16.0",
     "default-import": "^2.0.4",
