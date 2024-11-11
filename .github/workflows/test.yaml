@@ -47,7 +47,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: raviqqe/markdown-link-check@main
+      - uses: raviqqe/markdown-link-check@v1
+        with:
+          paths: "**/*.md"
   test:
     needs:
       - build
