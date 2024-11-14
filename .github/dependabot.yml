@@ -13,8 +13,6 @@ updates:
       remix:
         patterns:
           - "@remix-run/*"
-    ignore:
-      - dependency-name: "@aws-sdk/client-s3"
   - package-ecosystem: terraform
     directory: /terraform
     schedule:
