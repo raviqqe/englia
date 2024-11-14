@@ -58,7 +58,7 @@
     "default-import": "^2.0.4",
     "isbot": "^5.1.17",
     "onerpc": "^0.5.3",
-    "openai": "^4.71.1",
+    "openai": "^4.72.0",
     "react": "^18.3.1",
     "react-device-detect": "^2.2.3",
     "react-dom": "^18.3.1",
