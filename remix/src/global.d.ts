@@ -8,7 +8,7 @@ declare module "@remix-run/cloudflare" {
   }
 }
 
-declare module "@remix-run/node" {
+declare module "@remix-run/server-runtime" {
   interface Future {
     v3_singleFetch: true;
   }
