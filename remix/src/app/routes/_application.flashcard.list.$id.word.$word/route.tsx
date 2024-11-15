@@ -5,8 +5,9 @@ import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.
 import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";
 import { Loading } from "~/app/components/Loading.js";
-import { cachedData } from "~/app/utility.js";
+import { cachedData, RemixData } from "~/app/utility.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
+import { SimpleWordDefinition } from "@dictionary/domain";
 
 const NotFound = (): null => {
   const { next } = useWordList();
@@ -18,8 +19,11 @@ const NotFound = (): null => {
   return null;
 };
 
-export const loader = ({ params: { word = "" } }: LoaderFunctionArgs) =>
-  cachedData({ definition: simpleWordDefinitionFinder.find(word) });
+export const loader = ({
+  params: { word = "" },
+}: LoaderFunctionArgs): RemixData<{
+  definition: Promise<SimpleWordDefinition | null>;
+}> => cachedData({ definition: simpleWordDefinitionFinder.find(word) });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
