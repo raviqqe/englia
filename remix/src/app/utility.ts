@@ -18,6 +18,8 @@ import {
   isWindows,
 } from "react-device-detect";
 
+export type RemixData<T> = ReturnType<typeof data<T>>;
+
 const maxDescriptionLength = 150;
 
 export const emptyName = "-";
@@ -130,7 +132,7 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const cachedData = <T>(value: T) =>
+export const cachedData = <T>(value: T): RemixData<T> =>
   data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): TypedResponse<never> =>
