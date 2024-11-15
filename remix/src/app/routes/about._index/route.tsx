@@ -1,11 +1,11 @@
 import configuration from "@dictionary/application/configuration";
-import * as domain from "@dictionary/domain";
+import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData } from "@remix-run/react";
 import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { cachedData, RemixData } from "~/app/utility.js";
+import { cachedData, type RemixData } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const loader = async (): Promise<
