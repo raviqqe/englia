@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
-import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import type * as domain from "@dictionary/domain";
+import { TypedResponse, type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
   Await,
   type MetaFunction,
@@ -32,10 +33,12 @@ import {
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
+  RemixData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import { WikipediaPage } from "@dictionary/application/infrastructure";
 
 export const handle: SEOHandle = {
   getSitemapEntries: () =>
@@ -75,7 +78,18 @@ export const meta: MetaFunction<typeof loader> = ({
   ]);
 };
 
-export const loader = async ({ params: { word = "" } }: LoaderFunctionArgs) => {
+export const loader = async ({
+  params: { word = "" },
+}: LoaderFunctionArgs): Promise<
+  | TypedResponse<never>
+  | RemixData<{
+      definition: domain.WordDefinition | null;
+      loaderDefinition: domain.WordDefinition;
+      loaderSimilarWords: string[];
+      similarWords: Promise<string[]>;
+      wikipediaPage: Promise<WikipediaPage | null>;
+    }>
+> => {
   const [redirect, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
       redirectToCanonicalForm("/definition", word),
