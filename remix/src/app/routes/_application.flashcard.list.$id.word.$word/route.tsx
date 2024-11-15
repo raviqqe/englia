@@ -1,3 +1,4 @@
+import { type SimpleWordDefinition } from "@dictionary/domain";
 import { Await, useLoaderData, useParams } from "@remix-run/react";
 import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { Suspense, useEffect } from "react";
@@ -5,9 +6,8 @@ import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.
 import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";
 import { Loading } from "~/app/components/Loading.js";
-import { cachedData, RemixData } from "~/app/utility.js";
+import { cachedData, type RemixData } from "~/app/utility.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
-import { SimpleWordDefinition } from "@dictionary/domain";
 
 const NotFound = (): null => {
   const { next } = useWordList();
