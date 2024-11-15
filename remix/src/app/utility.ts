@@ -2,11 +2,11 @@ import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
+import { DataWithResponseInit } from "@remix-run/router/dist/utils.js";
 import {
   data,
   redirect,
   type ServerRuntimeMetaDescriptor,
-  type TypedDeferredData,
   type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
@@ -131,7 +131,7 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const cachedData = <T>(value: T) =>
+export const cachedData = <T>(value: T): DataWithResponseInit<T> =>
   data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): TypedResponse<never> =>

@@ -1,10 +1,7 @@
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import { type MetaFunction, useLoaderData, useParams } from "@remix-run/react";
-import {
-  type LoaderFunctionArgs,
-  type TypedResponse,
-} from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import {
   isAntonymPage,
   useThesaurus,
@@ -23,7 +20,7 @@ import {
 import {
   buildAntonymUrl,
   buildSynonymUrl,
-  cachedJson,
+  cachedData,
   createTitle,
   mergeMeta,
 } from "~/app/utility.js";
@@ -58,11 +55,11 @@ export const meta: MetaFunction = ({
 export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse> =>
+}: LoaderFunctionArgs) =>
   (await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
-  )) ?? cachedJson(null);
+  )) ?? cachedData(null);
 
 export default (): JSX.Element => {
   useLoaderData<typeof loader>();
