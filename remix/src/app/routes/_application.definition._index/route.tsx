@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { Await, useLoaderData } from "@remix-run/react";
-import { defer, type TypedDeferredData } from "@remix-run/server-runtime";
+import { data } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
@@ -12,8 +12,8 @@ import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
 export { headers } from "~/app/root.js";
 
-export const loader = (): TypedDeferredData<{ words: Promise<string[]> }> =>
-  defer(
+export const loader = () =>
+  data(
     { words: wordsOfTheDayLister.list() },
     {
       headers: buildQueryRouteHeaders(

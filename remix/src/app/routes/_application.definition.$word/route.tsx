@@ -1,6 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import { type WikipediaPage } from "@dictionary/application/infrastructure";
-import type * as domain from "@dictionary/domain";
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
@@ -11,7 +9,6 @@ import {
   useNavigation,
   useParams,
 } from "@remix-run/react";
-import { type TypedResponse } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
@@ -78,18 +75,7 @@ export const meta: MetaFunction<typeof loader> = ({
   ]);
 };
 
-export const loader = async ({
-  params: { word = "" },
-}: LoaderFunctionArgs): Promise<
-  | TypedDeferredData<{
-      definition: domain.WordDefinition | null;
-      loaderDefinition: domain.WordDefinition;
-      loaderSimilarWords: string[];
-      similarWords: Promise<string[]>;
-      wikipediaPage: Promise<WikipediaPage | null>;
-    }>
-  | TypedResponse<never>
-> => {
+export const loader = async ({ params: { word = "" } }: LoaderFunctionArgs) => {
   const [redirect, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
       redirectToCanonicalForm("/definition", word),

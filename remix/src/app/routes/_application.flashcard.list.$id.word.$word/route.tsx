@@ -1,9 +1,5 @@
-import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData, useParams } from "@remix-run/react";
-import {
-  type LoaderFunctionArgs,
-  type TypedDeferredData,
-} from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { Suspense, useEffect } from "react";
 import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { NextButton } from "./NextButton.js";
@@ -22,11 +18,8 @@ const NotFound = (): null => {
   return null;
 };
 
-export const loader = ({
-  params: { word = "" },
-}: LoaderFunctionArgs): TypedDeferredData<{
-  definition: Promise<domain.SimpleWordDefinition | null>;
-}> => cachedData({ definition: simpleWordDefinitionFinder.find(word) });
+export const loader = ({ params: { word = "" } }: LoaderFunctionArgs) =>
+  cachedData({ definition: simpleWordDefinitionFinder.find(word) });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();
