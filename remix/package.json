@@ -75,6 +75,8 @@
     "@raviqqe/eslint-config": "^4.0.6",
     "@raviqqe/react-tsconfig": "^1.1.0",
     "@remix-run/dev": "^2.14.0",
+    "@remix-run/fs-routes": "^2.14.0",
+    "@remix-run/route-config": "^2.14.0",
     "@testing-library/react": "^16.0.1",
     "@types/mdx": "^2.0.13",
     "@types/node": "^22.9.0",
