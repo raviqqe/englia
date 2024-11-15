@@ -2,8 +2,8 @@ import { type SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import { type MetaFunction, useLoaderData, useParams } from "@remix-run/react";
 import {
-  TypedResponse,
   type LoaderFunctionArgs,
+  type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
   isAntonymPage,
@@ -26,7 +26,7 @@ import {
   cachedData,
   createTitle,
   mergeMeta,
-  RemixData,
+  type RemixData,
 } from "~/app/utility.js";
 
 export const handle: SEOHandle = {
