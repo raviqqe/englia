@@ -9,7 +9,7 @@ import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.
 import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";
 import { Loading } from "~/app/components/Loading.js";
-import { cachedDefer } from "~/app/utility.js";
+import { cachedData } from "~/app/utility.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
 
 const NotFound = (): null => {
@@ -26,7 +26,7 @@ export const loader = ({
   params: { word = "" },
 }: LoaderFunctionArgs): TypedDeferredData<{
   definition: Promise<domain.SimpleWordDefinition | null>;
-}> => cachedDefer({ definition: simpleWordDefinitionFinder.find(word) });
+}> => cachedData({ definition: simpleWordDefinitionFinder.find(word) });
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();

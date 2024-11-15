@@ -3,8 +3,7 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  defer,
-  json,
+  data,
   redirect,
   type ServerRuntimeMetaDescriptor,
   type TypedDeferredData,
@@ -132,15 +131,11 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const cachedJson = <T>(value: T): TypedResponse<T> =>
-  json(value, { headers: pageRouteHeaders });
+export const cachedData = <T>(value: T) =>
+  data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): TypedResponse<never> =>
   redirect(path, { headers: pageRouteHeaders });
-
-export const cachedDefer = <T extends Record<string, unknown>>(
-  value: T,
-): TypedDeferredData<T> => defer(value, { headers: pageRouteHeaders });
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (

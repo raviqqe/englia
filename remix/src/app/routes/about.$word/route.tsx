@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { cachedDefer } from "~/app/utility.js";
+import { cachedData } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const loader = ({
@@ -16,7 +16,7 @@ export const loader = ({
 }: LoaderFunctionArgs): TypedDeferredData<{
   definition: Promise<domain.WordDefinition | null> | null;
 }> =>
-  cachedDefer({
+  cachedData({
     definition: word ? wordDefinitionFinder.find(word) : null,
   });
 

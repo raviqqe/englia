@@ -34,7 +34,7 @@ import {
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
-  cachedDefer,
+  cachedData,
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
@@ -107,7 +107,7 @@ export const loader = async ({
     throw new Error("Empty loader word definition");
   }
 
-  return cachedDefer({
+  return cachedData({
     definition,
     loaderDefinition,
     loaderSimilarWords,
