@@ -1,7 +1,8 @@
 import configuration from "@dictionary/application/configuration";
-import { type SEOHandle } from "@nasa-gcn/remix-seo";
+import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
-import { TypedResponse, type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type SEOHandle } from "@nasa-gcn/remix-seo";
+import { type LoaderFunctionArgs, type TypedResponse } from "@remix-run/cloudflare";
 import {
   Await,
   type MetaFunction,
@@ -33,12 +34,11 @@ import {
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
-  RemixData,
+  type RemixData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
-import { WikipediaPage } from "@dictionary/application/infrastructure";
 
 export const handle: SEOHandle = {
   getSitemapEntries: () =>
@@ -81,7 +81,6 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  | TypedResponse<never>
   | RemixData<{
       definition: domain.WordDefinition | null;
       loaderDefinition: domain.WordDefinition;
@@ -89,6 +88,7 @@ export const loader = async ({
       similarWords: Promise<string[]>;
       wikipediaPage: Promise<WikipediaPage | null>;
     }>
+  | TypedResponse<never>
 > => {
   const [redirect, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
