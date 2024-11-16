@@ -2,10 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
-import {
-  type LoaderFunctionArgs,
-  type TypedResponse,
-} from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
   Await,
   type MetaFunction,
@@ -14,6 +11,10 @@ import {
   useNavigation,
   useParams,
 } from "@remix-run/react";
+import {
+  type TypedDeferredData,
+  type TypedResponse,
+} from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
@@ -33,11 +34,10 @@ import {
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
-  cachedData,
+  cachedDefer,
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
-  type RemixData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
@@ -84,7 +84,7 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  | RemixData<{
+  | TypedDeferredData<{
       definition: domain.WordDefinition | null;
       loaderDefinition: domain.WordDefinition;
       loaderSimilarWords: string[];
@@ -107,7 +107,7 @@ export const loader = async ({
     throw new Error("Empty loader word definition");
   }
 
-  return cachedData({
+  return cachedDefer({
     definition,
     loaderDefinition,
     loaderSimilarWords,
