@@ -9,7 +9,7 @@ import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";
 
 export class CachedWordListRepository
-  implements WordListRepository, CachedRepository
+  implements CachedRepository, WordListRepository
 {
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id),
