@@ -53,10 +53,10 @@ export class FirestoreCache<T extends object> extends Cache<T> {
 
   private getDocument(
     key: string,
-  ): DocumentReference<{ [versionField]: number } & T> {
+  ): DocumentReference<T & { [versionField]: number }> {
     return this.firestore.doc(
       join(this.collectionPath, this.convertId(key)),
-    ) as DocumentReference<{ [versionField]: number } & T>;
+    ) as DocumentReference<T & { [versionField]: number }>;
   }
 
   private convertId(key: string): string {

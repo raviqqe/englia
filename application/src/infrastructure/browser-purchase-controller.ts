@@ -10,15 +10,6 @@ const responseDetailsType = object({
 
 // https://github.com/WICG/digital-goods/blob/main/explainer.md#api-v20
 declare global {
-  interface Window {
-    getDigitalGoodsService?: (url: string) => Promise<DigitalGoodsService>;
-  }
-
-  interface DigitalGoodsService {
-    getDetails(itemIds: string[]): Promise<DigitalGoodsItem[]>;
-    listPurchases(): Promise<DigitalGoodsPurchase[]>;
-  }
-
   interface DigitalGoodsItem {
     description?: string;
     itemId: string;
@@ -30,6 +21,15 @@ declare global {
   interface DigitalGoodsPurchase {
     itemId: string;
     purchaseToken: string;
+  }
+
+  interface DigitalGoodsService {
+    getDetails(itemIds: string[]): Promise<DigitalGoodsItem[]>;
+    listPurchases(): Promise<DigitalGoodsPurchase[]>;
+  }
+
+  interface Window {
+    getDigitalGoodsService?: (url: string) => Promise<DigitalGoodsService>;
   }
 }
 
