@@ -18,4 +18,7 @@ export default [
       "import-x/no-unresolved": "off",
     },
   },
+  {
+    ignores: ["src/cloudflare-worker.d.ts"],
+  },
 ];
