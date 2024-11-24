@@ -10,14 +10,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
-  plugins: [
-    mdx(),
-    reactRouter({
-      appDirectory: "src/app",
-      ignoredRouteFiles: ["**/*.{css,map,scss,snap,test.ts{,x}}"],
-    }),
-    tsconfigPaths(),
-  ],
+  plugins: [mdx(), reactRouter(), tsconfigPaths()],
   ssr: {
     noExternal: ["react-use"],
   },
