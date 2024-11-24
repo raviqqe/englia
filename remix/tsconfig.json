@@ -15,8 +15,9 @@
         }
       }
     ],
-    "types": ["@types/mdx", "vite/client"]
+    "rootDirs": ["src", "./.react-router/types"],
+    "types": ["@react-router/node", "@types/mdx", "vite/client"]
   },
-  "include": ["src", "bench", "playwright"],
+  "include": ["src", "bench", "playwright", "./.react-router/types"],
   "exclude": ["node_modules"]
 }
