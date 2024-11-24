@@ -11,7 +11,15 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
-  plugins: [cloudflareDevProxy(), mdx(), reactRouter(), tsconfigPaths()],
+  plugins: [
+    cloudflareDevProxy(),
+    mdx(),
+    reactRouter({
+      appDirectory: "src/app",
+      ignoredRouteFiles: ["**/*.{css,map,scss,snap,test.ts{,x}}"],
+    }),
+    tsconfigPaths(),
+  ],
   ssr: {
     noExternal: ["react-use"],
   },
