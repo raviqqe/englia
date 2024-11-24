@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "react-router";
-import { data, redirect, type ServerRuntimeMetaDescriptor, type TypedResponse } from "react-router";
+import { data, redirect } from "react-router";
 import {
   isAndroid,
   isChrome,
@@ -130,8 +130,8 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
 export const cachedData = <T>(value: T): RemixData<T> =>
   data(value, { headers: pageRouteHeaders });
 
-export const cachedRedirect = (path: string): TypedResponse<never> =>
-  redirect(path, { headers: pageRouteHeaders });
+export const cachedRedirect = (path: string): never =>
+  redirect(path, { headers: pageRouteHeaders }) as unknown as never;
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (
@@ -145,7 +145,7 @@ const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
 
 export const mergeMeta = (
-  matches: { meta: ServerRuntimeMetaDescriptor[] }[],
+  matches: MetaMatches<MatchLoaders>,
   meta: MetaDescriptor[],
 ): ServerRuntimeMetaDescriptor[] => [
   ...uniqueBy(

@@ -1,4 +1,3 @@
-import { type TypedResponse } from "react-router";
 import { cachedRedirect } from "../utility.js";
 
-export const loader = (): TypedResponse<never> => cachedRedirect("/definition");
+export const loader = (): never => cachedRedirect("/definition");

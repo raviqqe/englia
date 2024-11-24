@@ -6,7 +6,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "react-router dev",
-    "start": "remix vite:dev",
+    "start": "react-router dev",
     "build": "src/scripts/build.sh",
     "build:tsc": "tsc",
     "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
@@ -46,7 +46,6 @@
     "@raviqqe/loscore": "^0.2.7",
     "@raviqqe/react-hooks": "^0.2.4",
     "@react-router/cloudflare": "^7.0.0",
-    "@react-router/cloudflare-pages": "^7.0.0",
     "@react-router/node": "^7.0.0",
     "@react-router/serve": "^7.0.0",
     "@sentry/remix": "^8.38.0",

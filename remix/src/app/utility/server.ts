@@ -1,13 +1,12 @@
 import configuration from "@dictionary/application/configuration";
 import { type MetaDescriptor } from "react-router";
-import { type TypedResponse } from "react-router";
 import { cachedRedirect } from "../utility.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-): Promise<TypedResponse<never> | null> => {
+): Promise<never | null> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
   return canonicalForm && word !== canonicalForm
