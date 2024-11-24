@@ -10,7 +10,12 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
-import { data, type MetaDescriptor, redirect } from "react-router";
+import {
+  data,
+  type MetaDescriptor,
+  MetaFunction,
+  redirect,
+} from "react-router";
 
 export type RemixData<T> = ReturnType<typeof data<T>>;
 
@@ -144,9 +149,9 @@ const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
 
 export const mergeMeta = (
-  matches: MetaMatches<MatchLoaders>,
+  matches: Parameters<MetaFunction>[0]["matches"],
   meta: MetaDescriptor[],
-): ServerRuntimeMetaDescriptor[] => [
+): Parameters<MetaFunction>[0]["matches"][0]["meta"] => [
   ...uniqueBy(
     [...matches.flatMap(({ meta }) => meta), ...meta].toReversed(),
     (descriptor) =>
