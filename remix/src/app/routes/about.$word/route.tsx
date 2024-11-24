@@ -1,6 +1,6 @@
 import type * as domain from "@dictionary/domain";
-import { Await, useLoaderData, useParams } from "@remix-run/react";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { Await, useLoaderData, useParams } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";

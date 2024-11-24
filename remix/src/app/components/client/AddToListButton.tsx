@@ -1,4 +1,4 @@
-import { PrefetchPageLinks } from "@remix-run/react";
+import { PrefetchPageLinks } from "react-router";
 import { CircleButton } from "../CircleButton.js";
 import { StarIcon } from "../icons/StarIcon.js";
 import { useLinkClick } from "~/app/hooks/link-click.js";

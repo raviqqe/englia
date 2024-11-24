@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { useEffect } from "react";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";

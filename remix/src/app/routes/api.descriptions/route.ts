@@ -1,5 +1,5 @@
 import { wordType } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "react-router";
 import { valibot } from "onerpc/validation";
 import { array, object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";

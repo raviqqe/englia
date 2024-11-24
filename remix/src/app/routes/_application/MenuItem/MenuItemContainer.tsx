@@ -1,4 +1,4 @@
-import { NavLink, PrefetchPageLinks } from "@remix-run/react";
+import { NavLink, PrefetchPageLinks } from "react-router";
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";

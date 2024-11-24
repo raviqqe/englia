@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useBrowser } from "@raviqqe/react-hooks";
-import { isRouteErrorResponse, Outlet, useRouteError } from "@remix-run/react";
+import { isRouteErrorResponse, Outlet, useRouteError } from "react-router";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { ApplicationContainer } from "./ApplicationContainer.js";
 import { Menu } from "./Menu.js";

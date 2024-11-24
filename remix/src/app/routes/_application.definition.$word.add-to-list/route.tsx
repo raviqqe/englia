@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { AddToListModal } from "./AddToListModal.js";
 import { Modal } from "~/app/components/Modal.js";
 

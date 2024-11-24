@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import styles from "./AppLink.module.css";
 
 export const AppLink = (): JSX.Element => (

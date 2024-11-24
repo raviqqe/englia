@@ -1,4 +1,4 @@
-import { type MetaFunction, Outlet, useNavigate } from "@remix-run/react";
+import { type MetaFunction, Outlet, useNavigate } from "react-router";
 import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { buildDefinitionUrl, createTitle, mergeMeta } from "~/app/utility.js";

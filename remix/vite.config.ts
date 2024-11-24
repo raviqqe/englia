@@ -1,7 +1,5 @@
-import {
-  vitePlugin as remix,
-  cloudflareDevProxyVitePlugin as cloudflareDevProxy,
-} from "@remix-run/dev";
+import { reactRouter } from "@react-router/dev/vite";
+import { cloudflareDevProxyVitePlugin as cloudflareDevProxy } from "@react-router/dev";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import mdx from "@mdx-js/rollup";
@@ -16,7 +14,7 @@ export default defineConfig({
   plugins: [
     mdx(),
     cloudflareDevProxy(),
-    remix({
+    reactRouter({
       appDirectory: "src/app",
       future: {
         v3_fetcherPersist: true,

@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { Await, useLoaderData } from "@remix-run/react";
-import { data } from "@remix-run/server-runtime";
+import { Await, useLoaderData } from "react-router";
+import { data } from "react-router";
 import { Suspense } from "react";
 import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";

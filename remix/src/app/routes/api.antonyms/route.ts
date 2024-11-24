@@ -4,7 +4,7 @@ import {
   validateThesaurusWord,
 } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "react-router";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { antonymLister } from "~/main/edge/antonym-lister.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";

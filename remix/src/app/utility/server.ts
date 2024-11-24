@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { type MetaDescriptor } from "@remix-run/react";
-import { type TypedResponse } from "@remix-run/server-runtime";
+import { type MetaDescriptor } from "react-router";
+import { type TypedResponse } from "react-router";
 import { cachedRedirect } from "../utility.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 

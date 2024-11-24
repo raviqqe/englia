@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { memo } from "react";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
 import styles from "./WordLink.module.css";
@@ -19,7 +19,7 @@ export const WordLink = memo(
       </i>
     ) : ignoredWords.has(children.toLowerCase()) ? (
       // eslint-disable-next-line react/jsx-no-useless-fragment
-      <>{children}</>
+      (<>{children}</>)
     ) : (
       <Link
         className={styles.link}

@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { memo } from "react";
 import styles from "./WordPillLink.module.css";
 import { LinkIcon } from "./icons/LinkIcon.js";
