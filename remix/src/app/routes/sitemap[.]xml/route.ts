@@ -7,7 +7,7 @@ import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { baseUrl } from "~/environment.js";
 
 export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
-  generateSitemap(request, routes, {
+  generateSitemap(request, routes as Parameters<typeof generateSitemap>[1], {
     headers: buildQueryRouteHeaders(
       configuration.sitemap.age,
       configuration.sitemap.age,
