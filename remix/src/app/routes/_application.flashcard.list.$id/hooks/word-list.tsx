@@ -15,7 +15,7 @@ import { wordListRepository } from "~/main/client/word-list-repository.js";
 
 interface State {
   list: WordList | null;
-  next: (() => void) | null;
+  next: (() => Promise<void>) | null;
   start: (() => void) | null;
 }
 
@@ -51,9 +51,9 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     [id, word],
   );
 
-  const next = useCallback(() => {
+  const next = useCallback(async () => {
     setWords(word ? restWords : shuffle(allWords ?? []));
-    navigate(href);
+    await navigate(href);
   }, [allWords, word, restWords, setWords, href, navigate]);
 
   const start = useCallback(() => {

@@ -13,7 +13,7 @@ import {
 import {
   data,
   type MetaDescriptor,
-  MetaFunction,
+  type MetaFunction,
   redirect,
 } from "react-router";
 

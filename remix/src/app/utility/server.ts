@@ -6,7 +6,7 @@ import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
 export const redirectToCanonicalForm = async (
   basePath: string,
   word: string,
-): Promise<never | null> => {
+): Promise<null> => {
   const canonicalForm = await canonicalFormFinder.find(word);
 
   return canonicalForm && word !== canonicalForm
