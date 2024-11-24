@@ -16,7 +16,7 @@ import { wordListRepository } from "~/main/client/word-list-repository.js";
 interface State {
   list: WordList | null;
   next: (() => Promise<void>) | null;
-  start: (() => void) | null;
+  start: (() => Promise<void>) | null;
 }
 
 const Context = createContext<State>({
@@ -56,7 +56,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     await navigate(href);
   }, [allWords, word, restWords, setWords, href, navigate]);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     const [word, ...restWords] = shuffle(allWords ?? []);
 
     if (!word) {
@@ -64,7 +64,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     }
 
     setWords(restWords);
-    navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+    await navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
   }, [id, allWords, setWords, navigate]);
 
   return (
