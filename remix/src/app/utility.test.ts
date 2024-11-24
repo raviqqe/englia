@@ -93,11 +93,13 @@ describe(decodeParameters.name, () => {
   });
 });
 
+const defaultMatch = { data: {}, id: "", params: {}, pathname: "" };
+
 describe(mergeMeta.name, () => {
   it("merges descriptors", () => {
     expect(
       mergeMeta(
-        [{ meta: [{ title: "foo" }] }],
+        [{ ...defaultMatch, meta: [{ title: "foo" }] }],
         [{ content: "bar", name: "description" }],
       ),
     ).toEqual([{ content: "bar", name: "description" }, { title: "foo" }]);
@@ -105,14 +107,17 @@ describe(mergeMeta.name, () => {
 
   it("merges titles", () => {
     expect(
-      mergeMeta([{ meta: [{ title: "foo" }] }], [{ title: "bar" }]),
+      mergeMeta(
+        [{ ...defaultMatch, meta: [{ title: "foo" }] }],
+        [{ title: "bar" }],
+      ),
     ).toEqual([{ title: "bar" }]);
   });
 
   it("merges descriptions", () => {
     expect(
       mergeMeta(
-        [{ meta: [{ content: "bar", name: "description" }] }],
+        [{ ...defaultMatch, meta: [{ content: "bar", name: "description" }] }],
         [{ content: "baz", name: "description" }],
       ),
     ).toEqual([{ content: "baz", name: "description" }]);
