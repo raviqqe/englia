@@ -4,7 +4,7 @@ import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { type LoaderFunctionArgs } from "react-router";
 import { nullable, object, string } from "valibot";
-import { queryRouteHeaders } from "~/app/utility.js";
+import { type AppLoadContext, queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "~/main/edge/wikipedia-page-fetcher.js";
 
@@ -25,7 +25,7 @@ export type Get = typeof get;
 export const loader = ({
   context,
   request,
-}: LoaderFunctionArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.kv as KVNamespace).run(() =>
+}: LoaderFunctionArgs<AppLoadContext>): Promise<Response> =>
+  new CloudflareBinder(context?.cloudflare.env.kv as KVNamespace).run(() =>
     get(request),
   );

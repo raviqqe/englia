@@ -16,6 +16,11 @@ import {
   type MetaFunction,
   redirect,
 } from "react-router";
+import { type PlatformProxy } from "wrangler";
+
+export interface AppLoadContext {
+  cloudflare: Omit<PlatformProxy<Env>, "dispose">;
+}
 
 export type RemixData<T> = ReturnType<typeof data<T>>;
 
