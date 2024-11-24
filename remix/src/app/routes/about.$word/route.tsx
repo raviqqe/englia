@@ -1,7 +1,7 @@
 import type * as domain from "@dictionary/domain";
+import { Suspense } from "react";
 import { Await, useLoaderData, useParams } from "react-router";
 import { type LoaderFunctionArgs } from "react-router";
-import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";

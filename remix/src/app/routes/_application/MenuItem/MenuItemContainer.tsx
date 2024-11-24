@@ -1,6 +1,6 @@
-import { NavLink, PrefetchPageLinks } from "react-router";
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
+import { NavLink, PrefetchPageLinks } from "react-router";
 import styles from "./MenuItemContainer.module.scss";
 
 const classes = classNames.bind(styles);

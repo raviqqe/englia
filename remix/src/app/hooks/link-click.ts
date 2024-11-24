@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router";
 import { useCallback } from "react";
+import { useNavigate } from "react-router";
 
 export const useLinkClick = (href: string): (() => void) => {
   const navigate = useNavigate();

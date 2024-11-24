@@ -1,8 +1,8 @@
 import { type WordList } from "@dictionary/domain";
 import { filter, slice } from "@raviqqe/loscore/async";
-import { Link } from "react-router";
 import classNames from "classnames";
 import { memo, useMemo } from "react";
+import { Link } from "react-router";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.css";
 import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";

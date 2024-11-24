@@ -1,8 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "react-router";
-import { data, redirect } from "react-router";
 import {
   isAndroid,
   isChrome,
@@ -12,6 +10,7 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
+import { data, type MetaDescriptor, redirect } from "react-router";
 
 export type RemixData<T> = ReturnType<typeof data<T>>;
 
