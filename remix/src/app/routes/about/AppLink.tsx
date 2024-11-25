@@ -7,7 +7,7 @@ export const AppLink = (): JSX.Element => (
     className={styles.link}
     prefetch="viewport"
     title={`${configuration.name} web app`}
-    to="/"
+    to="/definition"
   >
     Get Started
   </Link>
