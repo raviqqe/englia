@@ -9,7 +9,7 @@ export const WebAppBadge = (): JSX.Element => (
         <FaFirefox />
       </>
     }
-    to="/"
+    to="/definition"
   >
     Web
   </AppBadge>
