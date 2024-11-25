@@ -3,7 +3,7 @@ import configurations from "@raviqqe/eslint-config";
 export default [
   ...configurations,
   {
-    files: ["src/app/**/{entry.*,root,route,_index}.ts{,x}"],
+    files: ["src/app/**/{entry.*,root,route,routes,_index}.ts{,x}"],
     rules: {
       "import-x/export": "off",
       "import-x/no-anonymous-default-export": "off",
