@@ -1,5 +1,5 @@
 import { array, maxLength, parse, pipe, string } from "valibot";
-import configuration from "./configuration.json";
+import configuration from "./configuration.json" with { type: "json" };
 
 export const wordType = pipe(
   string(),
