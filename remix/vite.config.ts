@@ -24,7 +24,7 @@ export default defineConfig({
         v3_throwAbortReason: true,
         v3_singleFetch: false,
         v3_lazyRouteDiscovery: true,
-        unstable_routeConfig: true,
+        v3_routeConfig: true,
       },
       ignoredRouteFiles: ["**/*.{css,map,scss,snap,test.ts{,x}}"],
     }),
