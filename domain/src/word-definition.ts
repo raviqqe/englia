@@ -1,6 +1,6 @@
 import { unique } from "@raviqqe/loscore";
 import { type Attribute, stringifyAttributes } from "./attribute.js";
-import configuration from "./configuration.json";
+import configuration from "./configuration.json" with { type: "json" };
 import { type Etymology } from "./etymology.js";
 import { type PartOfSpeechDefinition } from "./part-of-speech-definition.js";
 import { formatDescription } from "./word-definition/utility.js";
