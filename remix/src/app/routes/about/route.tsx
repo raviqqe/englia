@@ -1,10 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import {
-  type MetaFunction,
-  Outlet,
-  useNavigation,
-  useParams,
-} from "@remix-run/react";
+import { type MetaFunction, Outlet, useParams } from "@remix-run/react";
 import { type LinksFunction } from "@remix-run/server-runtime";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
@@ -19,7 +14,6 @@ import { Screenshot } from "./Screenshot.js";
 import { Splash } from "./Splash.js";
 import styles from "./route.module.scss";
 import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
@@ -46,7 +40,6 @@ export const links: LinksFunction = () => [
 
 export default (): JSX.Element => {
   const { word } = useParams();
-  const { state } = useNavigation();
 
   return (
     <main className={styles.container}>
@@ -54,7 +47,7 @@ export default (): JSX.Element => {
       <Splash>
         <div className={styles.splash}>
           <div className={styles.definition}>
-            {state === "loading" ? <Loading /> : <Outlet />}
+            <Outlet />
           </div>
           <div className={styles.link}>
             <Link
