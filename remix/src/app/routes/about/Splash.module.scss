@@ -41,13 +41,12 @@
 .demo {
   width: 50%;
   min-width: 20rem;
-  padding: 3rem 4rem;
-  padding-right: 1rem;
+  padding: 3rem 0;
   box-sizing: border-box;
   margin-left: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   flex: 1;
   position: relative;
   z-index: 1;
@@ -86,6 +85,7 @@
 .searchBar {
   max-width: 30rem;
   box-shadow: var(--small-box-shadow);
+  margin: 0 4rem;
 }
 
 .wordDefinition {
