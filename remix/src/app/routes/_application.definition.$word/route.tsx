@@ -11,10 +11,7 @@ import {
   useNavigation,
   useParams,
 } from "@remix-run/react";
-import {
-  type TypedDeferredData,
-  type TypedResponse,
-} from "@remix-run/server-runtime";
+import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
