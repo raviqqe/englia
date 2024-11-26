@@ -58,11 +58,14 @@ export const meta: MetaFunction = ({
 export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse> =>
-  (await redirectToCanonicalForm(
+}: LoaderFunctionArgs): Promise<TypedResponse<null>> => {
+  await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
-  )) ?? cachedJson(null);
+  );
+
+  return cachedJson(null);
+};
 
 export default (): JSX.Element => {
   useLoaderData<typeof loader>();

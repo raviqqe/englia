@@ -135,8 +135,9 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
 export const cachedJson = <T>(value: T): TypedResponse<T> =>
   json(value, { headers: pageRouteHeaders });
 
-export const cachedRedirect = (path: string): TypedResponse<never> =>
-  redirect(path, { headers: pageRouteHeaders });
+export const cachedRedirect = (path: string): never => {
+  throw redirect(path, { headers: pageRouteHeaders });
+};
 
 export const cachedDefer = <T extends Record<string, unknown>>(
   value: T,

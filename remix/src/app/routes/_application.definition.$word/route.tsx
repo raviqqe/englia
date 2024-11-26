@@ -11,10 +11,7 @@ import {
   useNavigation,
   useParams,
 } from "@remix-run/react";
-import {
-  type TypedDeferredData,
-  type TypedResponse,
-} from "@remix-run/server-runtime";
+import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
@@ -84,16 +81,15 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  | TypedDeferredData<{
-      definition: domain.WordDefinition | null;
-      loaderDefinition: domain.WordDefinition;
-      loaderSimilarWords: string[];
-      similarWords: Promise<string[]>;
-      wikipediaPage: Promise<WikipediaPage | null>;
-    }>
-  | TypedResponse<never>
+  TypedDeferredData<{
+    definition: domain.WordDefinition | null;
+    loaderDefinition: domain.WordDefinition;
+    loaderSimilarWords: string[];
+    similarWords: Promise<string[]>;
+    wikipediaPage: Promise<WikipediaPage | null>;
+  }>
 > => {
-  const [redirect, definition, loaderDefinition, loaderSimilarWords] =
+  const [_, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
       redirectToCanonicalForm("/definition", word),
       wordDefinitionFinder.find(word),
@@ -101,9 +97,7 @@ export const loader = async ({
       serverApiClient.listSimilarWords(configuration.loaderWord),
     ]);
 
-  if (redirect) {
-    return redirect;
-  } else if (!loaderDefinition) {
+  if (!loaderDefinition) {
     throw new Error("Empty loader word definition");
   }
 
