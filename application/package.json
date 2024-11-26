@@ -58,7 +58,7 @@
     "htmlparser2": "^9.1.0",
     "json-canonicalize": "^1.0.6",
     "onerpc": "^0.5.4",
-    "openai": "^4.73.0",
+    "openai": "^4.73.1",
     "tiny-async-pool": "^2.1.0",
     "valibot": "^0.42.1"
   },
