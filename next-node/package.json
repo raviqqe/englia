@@ -27,7 +27,7 @@
     "@vercel/og": "^0.6.3",
     "cspell": "^8.16.0",
     "next": "^15.0.3",
-    "onerpc": "^0.5.4",
+    "onerpc": "^0.5.5",
     "valibot": "^0.42.1"
   },
   "devDependencies": {
