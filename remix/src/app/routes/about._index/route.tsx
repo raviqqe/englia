@@ -9,13 +9,11 @@ import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { cachedDefer } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
-export const loader = async (): Promise<
-  TypedDeferredData<{
-    definition: domain.WordDefinition | null;
-  }>
-> =>
+export const loader = (): TypedDeferredData<{
+  definition: Promise<domain.WordDefinition | null>;
+}> =>
   cachedDefer({
-    definition: await wordDefinitionFinder.find(configuration.defaultWord),
+    definition: wordDefinitionFinder.find(configuration.defaultWord),
   });
 
 export default (): JSX.Element => {
