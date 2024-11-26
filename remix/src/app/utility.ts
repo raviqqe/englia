@@ -6,7 +6,6 @@ import {
   data,
   redirect,
   type ServerRuntimeMetaDescriptor,
-  type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
   isAndroid,
@@ -135,8 +134,9 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
 export const cachedData = <T>(value: T): RemixData<T> =>
   data(value, { headers: pageRouteHeaders });
 
-export const cachedRedirect = (path: string): TypedResponse<never> =>
-  redirect(path, { headers: pageRouteHeaders });
+export const cachedRedirect = (path: string): never => {
+  throw redirect(path, { headers: pageRouteHeaders });
+};
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (

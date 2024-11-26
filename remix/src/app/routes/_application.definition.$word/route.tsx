@@ -2,10 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
-import {
-  type LoaderFunctionArgs,
-  type TypedResponse,
-} from "@remix-run/cloudflare";
+import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
 import {
   Await,
   type MetaFunction,
@@ -84,16 +81,15 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  | RemixData<{
-      definition: domain.WordDefinition | null;
-      loaderDefinition: domain.WordDefinition;
-      loaderSimilarWords: string[];
-      similarWords: Promise<string[]>;
-      wikipediaPage: Promise<WikipediaPage | null>;
-    }>
-  | TypedResponse<never>
+  RemixData<{
+    definition: domain.WordDefinition | null;
+    loaderDefinition: domain.WordDefinition;
+    loaderSimilarWords: string[];
+    similarWords: Promise<string[]>;
+    wikipediaPage: Promise<WikipediaPage | null>;
+  }>
 > => {
-  const [redirect, definition, loaderDefinition, loaderSimilarWords] =
+  const [_, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
       redirectToCanonicalForm("/definition", word),
       wordDefinitionFinder.find(word),
@@ -101,9 +97,7 @@ export const loader = async ({
       serverApiClient.listSimilarWords(configuration.loaderWord),
     ]);
 
-  if (redirect) {
-    return redirect;
-  } else if (!loaderDefinition) {
+  if (!loaderDefinition) {
     throw new Error("Empty loader word definition");
   }
 
