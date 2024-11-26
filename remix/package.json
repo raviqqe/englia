@@ -57,7 +57,7 @@
     "cspell": "^8.16.0",
     "default-import": "^2.0.4",
     "isbot": "^5.1.17",
-    "onerpc": "^0.5.4",
+    "onerpc": "^0.5.5",
     "openai": "^4.73.1",
     "react": "^18.3.1",
     "react-device-detect": "^2.2.3",
