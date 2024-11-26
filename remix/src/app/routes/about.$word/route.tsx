@@ -4,28 +4,42 @@ import {
   type LoaderFunctionArgs,
   type TypedDeferredData,
 } from "@remix-run/server-runtime";
+import utilityStyles from "~/app/utility.module.css";
 import { Suspense } from "react";
-import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { cachedDefer } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import configuration from "@dictionary/application/configuration";
 
-export const loader = ({
+export const loader = async ({
   params: { word },
-}: LoaderFunctionArgs): TypedDeferredData<{
-  definition: Promise<domain.WordDefinition | null> | null;
-}> =>
+}: LoaderFunctionArgs): Promise<
+  TypedDeferredData<{
+    definition: Promise<domain.WordDefinition | null> | null;
+    loaderDefinition: domain.WordDefinition | null;
+  }>
+> =>
   cachedDefer({
     definition: word ? wordDefinitionFinder.find(word) : null,
+    loaderDefinition: await wordDefinitionFinder.find(configuration.loaderWord),
   });
 
 export default (): JSX.Element | null => {
   const { word } = useParams();
-  const { definition } = useLoaderData<typeof loader>();
+  const { definition, loaderDefinition } = useLoaderData<typeof loader>();
 
   return word ? (
-    <Suspense fallback={<Loading />}>
+    <Suspense
+      fallback={
+        loaderDefinition && (
+          <WordDefinition
+            className={utilityStyles.loading}
+            definition={loaderDefinition}
+          />
+        )
+      }
+    >
       <Await resolve={definition}>
         {(definition) =>
           definition ? (
