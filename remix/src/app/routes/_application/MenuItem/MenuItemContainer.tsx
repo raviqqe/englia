@@ -27,10 +27,10 @@ export const MenuItemContainer = ({
     aria-label={name}
     className={classes("container", { disabled }, className)}
     data-tooltip="This feature will be available soon."
-    prefetch="render"
     title={longName ?? name}
     to={disabled ? "." : to}
   >
     {children}
+    {/* TODO <PrefetchPageLinks page={to} /> */}
   </NavLink>
 );
