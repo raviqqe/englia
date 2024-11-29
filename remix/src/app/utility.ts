@@ -3,7 +3,6 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  data,
   redirect,
   type ServerRuntimeMetaDescriptor,
 } from "@remix-run/server-runtime";
@@ -16,8 +15,6 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
-
-export type RouterData<T> = ReturnType<typeof data<T>>;
 
 const maxDescriptionLength = 150;
 
@@ -130,9 +127,6 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.sharedCacheAge,
   configuration.http.query.revalidationAge,
 );
-
-export const cachedData = <T>(value: T): RouterData<T> =>
-  data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): never => {
   throw redirect(path, { headers: pageRouteHeaders });
