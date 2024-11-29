@@ -30,11 +30,9 @@ import {
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
-  cachedData,
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
-  type RouterData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
@@ -80,15 +78,13 @@ export const meta: MetaFunction<typeof loader> = ({
 
 export const loader = async ({
   params: { word = "" },
-}: LoaderFunctionArgs): Promise<
-  RouterData<{
-    definition: domain.WordDefinition | null;
-    loaderDefinition: domain.WordDefinition;
-    loaderSimilarWords: string[];
-    similarWords: Promise<string[]>;
-    wikipediaPage: Promise<WikipediaPage | null>;
-  }>
-> => {
+}: LoaderFunctionArgs): Promise<{
+  definition: domain.WordDefinition | null;
+  loaderDefinition: domain.WordDefinition;
+  loaderSimilarWords: string[];
+  similarWords: Promise<string[]>;
+  wikipediaPage: Promise<WikipediaPage | null>;
+}> => {
   const [_, definition, loaderDefinition, loaderSimilarWords] =
     await Promise.all([
       redirectToCanonicalForm("/definition", word),
@@ -101,13 +97,13 @@ export const loader = async ({
     throw new Error("Empty loader word definition");
   }
 
-  return cachedData({
+  return {
     definition,
     loaderDefinition,
     loaderSimilarWords,
     similarWords: serverApiClient.listSimilarWords(word),
     wikipediaPage: serverApiClient.findWikipediaPage(word),
-  });
+  };
 };
 
 const SaveSearchHistory = ({ word }: { word: string }): null => {
