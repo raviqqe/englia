@@ -11,7 +11,6 @@ import {
   useNavigation,
   useParams,
 } from "@remix-run/react";
-import { type TypedDeferredData } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
@@ -31,10 +30,11 @@ import {
 import {
   buildCanonicalWordUrl,
   buildDefinitionUrl,
-  cachedDefer,
+  cachedData,
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
+  type RemixData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
@@ -81,7 +81,7 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{
+  RemixData<{
     definition: domain.WordDefinition | null;
     loaderDefinition: domain.WordDefinition;
     loaderSimilarWords: string[];
@@ -101,7 +101,7 @@ export const loader = async ({
     throw new Error("Empty loader word definition");
   }
 
-  return cachedDefer({
+  return cachedData({
     definition,
     loaderDefinition,
     loaderSimilarWords,

@@ -3,11 +3,9 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
-  defer,
-  json,
+  data,
   redirect,
   type ServerRuntimeMetaDescriptor,
-  type TypedDeferredData,
   type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
@@ -19,6 +17,8 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
+
+export type RemixData<T> = ReturnType<typeof data<T>>;
 
 const maxDescriptionLength = 150;
 
@@ -132,16 +132,12 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const cachedJson = <T>(value: T): TypedResponse<T> =>
-  json(value, { headers: pageRouteHeaders });
+export const cachedData = <T>(value: T): RemixData<T> =>
+  data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): never => {
   throw redirect(path, { headers: pageRouteHeaders });
 };
-
-export const cachedDefer = <T extends Record<string, unknown>>(
-  value: T,
-): TypedDeferredData<T> => defer(value, { headers: pageRouteHeaders });
 
 // On SSG, Next.js passes a slug of `[foo]`.
 export const decodeParameters = (

@@ -1,26 +1,23 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { Await, useLoaderData, useParams } from "@remix-run/react";
-import {
-  type LoaderFunctionArgs,
-  type TypedDeferredData,
-} from "@remix-run/server-runtime";
+import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { Suspense } from "react";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { cachedDefer } from "~/app/utility.js";
-import utilityStyles from "~/app/utility.module.css";
+import { cachedData, type RemixData } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import utilityStyles from "~/app/utility.module.css";
 
 export const loader = async ({
   params: { word },
 }: LoaderFunctionArgs): Promise<
-  TypedDeferredData<{
+  RemixData<{
     definition: Promise<domain.WordDefinition | null> | null;
     loaderDefinition: domain.WordDefinition | null;
   }>
 > =>
-  cachedDefer({
+  cachedData({
     definition: word ? wordDefinitionFinder.find(word) : null,
     loaderDefinition: await wordDefinitionFinder.find(configuration.loaderWord),
   });

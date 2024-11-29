@@ -23,9 +23,10 @@ import {
 import {
   buildAntonymUrl,
   buildSynonymUrl,
-  cachedJson,
+  cachedData,
   createTitle,
   mergeMeta,
+  type RemixData,
 } from "~/app/utility.js";
 
 export const handle: SEOHandle = {
@@ -58,13 +59,13 @@ export const meta: MetaFunction = ({
 export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<TypedResponse<null>> => {
+}: LoaderFunctionArgs): Promise<RemixData<null>> => {
   await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
   );
 
-  return cachedJson(null);
+  return cachedData(null);
 };
 
 export default (): JSX.Element => {
