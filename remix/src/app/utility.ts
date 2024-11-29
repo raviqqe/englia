@@ -6,7 +6,6 @@ import {
   data,
   redirect,
   type ServerRuntimeMetaDescriptor,
-  type TypedResponse,
 } from "@remix-run/server-runtime";
 import {
   isAndroid,
