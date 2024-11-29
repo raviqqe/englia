@@ -123,29 +123,6 @@ resource "cloudflare_pages_project" "main" {
   }
 }
 
-
-resource "cloudflare_pages_project" "remix" {
-  account_id        = local.cloudflare_account.id
-  name              = "dictionary-remix"
-  production_branch = "main"
-
-  source {
-    type = "github"
-
-    config {
-      owner             = "raviqqe"
-      repo_name         = "dictionary"
-      production_branch = "main"
-    }
-  }
-
-  build_config {
-    build_command   = "mkdir tmp"
-    build_caching   = false
-    destination_dir = "tmp"
-  }
-}
-
 resource "cloudflare_ruleset" "cache" {
   zone_id     = cloudflare_zone.main.id
   name        = "cache"
