@@ -1,4 +1,4 @@
-import { NavLink, PrefetchPageLinks } from "@remix-run/react";
+import { NavLink } from "@remix-run/react";
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
 import styles from "./MenuItemContainer.module.scss";
@@ -27,10 +27,10 @@ export const MenuItemContainer = ({
     aria-label={name}
     className={classes("container", { disabled }, className)}
     data-tooltip="This feature will be available soon."
+    prefetch="render"
     title={longName ?? name}
     to={disabled ? "." : to}
   >
     {children}
-    <PrefetchPageLinks page={to} />
   </NavLink>
 );
