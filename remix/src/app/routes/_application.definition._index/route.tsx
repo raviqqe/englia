@@ -7,12 +7,12 @@ import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
-import { buildQueryRouteHeaders, type RemixData } from "~/app/utility.js";
+import { buildQueryRouteHeaders, type RouterData } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 
 export { headers } from "~/app/root.js";
 
-export const loader = (): RemixData<{ words: Promise<string[]> }> =>
+export const loader = (): RouterData<{ words: Promise<string[]> }> =>
   data(
     { words: wordsOfTheDayLister.list() },
     {

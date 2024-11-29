@@ -34,7 +34,7 @@ import {
   createTitle,
   generateWordDefinitionDescription,
   mergeMeta,
-  type RemixData,
+  type RouterData,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
@@ -81,7 +81,7 @@ export const meta: MetaFunction<typeof loader> = ({
 export const loader = async ({
   params: { word = "" },
 }: LoaderFunctionArgs): Promise<
-  RemixData<{
+  RouterData<{
     definition: domain.WordDefinition | null;
     loaderDefinition: domain.WordDefinition;
     loaderSimilarWords: string[];

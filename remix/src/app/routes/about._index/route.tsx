@@ -5,10 +5,10 @@ import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { cachedData, type RemixData } from "~/app/utility.js";
+import { cachedData, type RouterData } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
-export const loader = (): RemixData<{
+export const loader = (): RouterData<{
   definition: Promise<domain.WordDefinition | null>;
 }> =>
   cachedData({

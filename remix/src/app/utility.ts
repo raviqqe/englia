@@ -17,7 +17,7 @@ import {
   isWindows,
 } from "react-device-detect";
 
-export type RemixData<T> = ReturnType<typeof data<T>>;
+export type RouterData<T> = ReturnType<typeof data<T>>;
 
 const maxDescriptionLength = 150;
 
@@ -131,7 +131,7 @@ export const queryRouteHeaders: Headers = buildQueryRouteHeaders(
   configuration.http.query.revalidationAge,
 );
 
-export const cachedData = <T>(value: T): RemixData<T> =>
+export const cachedData = <T>(value: T): RouterData<T> =>
   data(value, { headers: pageRouteHeaders });
 
 export const cachedRedirect = (path: string): never => {
