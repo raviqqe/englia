@@ -6,8 +6,8 @@ import { Suspense } from "react";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { cachedData, type RemixData } from "~/app/utility.js";
-import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import utilityStyles from "~/app/utility.module.css";
+import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
 export const loader = async ({
   params: { word },
