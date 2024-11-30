@@ -26,7 +26,6 @@ export default defineConfig({
         v3_lazyRouteDiscovery: true,
         v3_routeConfig: true,
       },
-      ignoredRouteFiles: ["**/*.{css,map,scss,snap,test.ts{,x}}"],
     }),
     tsconfigPaths(),
   ],
