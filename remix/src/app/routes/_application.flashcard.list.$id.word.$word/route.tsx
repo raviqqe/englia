@@ -1,7 +1,11 @@
 import { type SimpleWordDefinition } from "@dictionary/domain";
 import { Suspense, useEffect } from "react";
-import { Await, useLoaderData, useParams } from "react-router";
-import { type LoaderFunctionArgs } from "react-router";
+import {
+  Await,
+  type LoaderFunctionArgs,
+  useLoaderData,
+  useParams,
+} from "react-router";
 import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";

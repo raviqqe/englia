@@ -96,7 +96,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
 
                   await wordListRepository.delete(list.id);
                   setMenuOpen(false);
-                  navigate("/list");
+                  await navigate("/list");
                 }}
                 theme="dangerous"
               >

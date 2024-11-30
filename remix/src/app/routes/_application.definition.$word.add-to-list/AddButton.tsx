@@ -21,7 +21,7 @@ export const AddButton = ({ disabled, listIds, word }: Props): JSX.Element => {
           await wordListWordCreator.create(listId, word);
         }
 
-        navigate(-1);
+        await navigate(-1);
       }}
     >
       Add
