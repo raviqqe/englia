@@ -1,12 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
+import { type MetaFunction } from "@remix-run/node";
 import { type MetaDescriptor } from "@remix-run/react";
-import {
-  type data,
-  redirect,
-  type ServerRuntimeMetaDescriptor,
-} from "@remix-run/server-runtime";
+import { type data, redirect } from "@remix-run/server-runtime";
 import {
   isAndroid,
   isChrome,
@@ -147,9 +144,9 @@ const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
 
 export const mergeMeta = (
-  matches: { meta: ServerRuntimeMetaDescriptor[] }[],
+  matches: Parameters<MetaFunction>[0]["matches"],
   meta: MetaDescriptor[],
-): ServerRuntimeMetaDescriptor[] => [
+): Parameters<MetaFunction>[0]["matches"][0]["meta"] => [
   ...uniqueBy(
     [...matches.flatMap(({ meta }) => meta), ...meta].toReversed(),
     (descriptor) =>
