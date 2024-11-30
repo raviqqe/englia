@@ -7,8 +7,8 @@ locals {
     OPENAI_API_KEY = var.openai_api_key
   }
 
-  next_compatibility_flags  = ["nodejs_compat"]
-  remix_compatibility_flags = ["nodejs_compat"]
+  compatibility_date  = "2024-11-29"
+  compatibility_flags = ["nodejs_compat"]
 
   cache_age = 604800
 
@@ -104,7 +104,8 @@ resource "cloudflare_pages_project" "main" {
     preview {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_flags   = local.remix_compatibility_flags
+      compatibility_date    = local.compatibility_date
+      compatibility_flags   = local.compatibility_flags
 
       placement {
         mode = "smart"
@@ -114,7 +115,7 @@ resource "cloudflare_pages_project" "main" {
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_flags   = local.remix_compatibility_flags
+      compatibility_flags   = local.compatibility_flags
 
       placement {
         mode = "smart"
