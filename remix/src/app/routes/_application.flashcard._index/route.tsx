@@ -1,4 +1,4 @@
-import { type MetaFunction } from "@remix-run/react";
+import { type MetaFunction } from "react-router";
 import { defaultImport } from "default-import";
 import { useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";

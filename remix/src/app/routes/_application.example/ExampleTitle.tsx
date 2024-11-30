@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 

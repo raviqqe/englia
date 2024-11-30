@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { TbArrowBack } from "react-icons/tb";
 import { IconButton } from "~/app/components/IconButton.js";
 

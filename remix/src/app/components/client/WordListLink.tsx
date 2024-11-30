@@ -1,6 +1,6 @@
 import { type WordList } from "@dictionary/domain";
 import { filter, slice } from "@raviqqe/loscore/async";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import classNames from "classnames";
 import { memo, useMemo } from "react";
 import { LoadingText } from "../LoadingText.js";

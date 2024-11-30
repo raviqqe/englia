@@ -1,12 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "@remix-run/react";
-import {
-  type data,
-  redirect,
-  type ServerRuntimeMetaDescriptor,
-} from "@remix-run/server-runtime";
+import { type MetaDescriptor } from "react-router";
+import { type data, redirect, type ServerRuntimeMetaDescriptor } from "react-router";
 import {
   isAndroid,
   isChrome,

@@ -1,6 +1,6 @@
 import { type SimpleWordDefinition } from "@dictionary/domain";
-import { Await, useLoaderData, useParams } from "@remix-run/react";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { Await, useLoaderData, useParams } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 import { Suspense, useEffect } from "react";
 import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
 import { NextButton } from "./NextButton.js";

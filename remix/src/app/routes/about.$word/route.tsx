@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { Await, useLoaderData, useParams } from "@remix-run/react";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
+import { Await, useLoaderData, useParams } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 import { Suspense } from "react";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";

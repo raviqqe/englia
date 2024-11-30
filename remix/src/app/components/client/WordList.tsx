@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { useMemoRetry } from "@raviqqe/react-hooks";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { defaultImport } from "default-import";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";

@@ -1,6 +1,6 @@
 import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import {
   createContext,
   type ReactNode,
