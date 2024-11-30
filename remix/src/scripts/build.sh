@@ -15,7 +15,7 @@ npx react-router build
 
 # TODO Don't do this when React Router's depenencies are fixed.
 for directory in node_modules ../node_modules; do
-  for file in $(find $directory -name '*.js'); do
+  for file in $(find $directory -type f -name '*.js'); do
     sed -i s/node:fs/node:stream/g $file
   done
 done
