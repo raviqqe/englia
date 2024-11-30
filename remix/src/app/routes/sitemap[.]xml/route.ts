@@ -1,13 +1,13 @@
 import configuration from "@dictionary/application/configuration";
 import { generateSitemap } from "@nasa-gcn/remix-seo";
-import { type LoaderFunctionArgs, type ServerBuild } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 // @ts-expect-error Virtual modules not recognized by TypeScript
 import { routes } from "virtual:react-router/server-build";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { baseUrl } from "~/environment.js";
 
 export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
-  generateSitemap(request, routes as ServerBuild["routes"], {
+  generateSitemap(request, routes as Parameters<typeof generateSitemap>[1], {
     headers: buildQueryRouteHeaders(
       configuration.sitemap.age,
       configuration.sitemap.age,

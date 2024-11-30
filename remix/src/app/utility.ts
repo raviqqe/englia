@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaDescriptor } from "react-router";
-import { type data, redirect, type ServerRuntimeMetaDescriptor } from "react-router";
+import { MetaFunction, type MetaDescriptor } from "react-router";
+import { type data, redirect } from "react-router";
 import {
   isAndroid,
   isChrome,
@@ -143,9 +143,9 @@ const decodeSlug = (slug: string): string =>
   slug.startsWith("[") && slug.endsWith("]") ? "" : decodeURIComponent(slug);
 
 export const mergeMeta = (
-  matches: { meta: ServerRuntimeMetaDescriptor[] }[],
+  matches: Parameters<MetaFunction>[0]["matches"],
   meta: MetaDescriptor[],
-): ServerRuntimeMetaDescriptor[] => [
+): Parameters<MetaFunction>[0]["matches"][0]["meta"] => [
   ...uniqueBy(
     [...matches.flatMap(({ meta }) => meta), ...meta].toReversed(),
     (descriptor) =>
