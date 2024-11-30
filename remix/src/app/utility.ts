@@ -3,6 +3,7 @@ import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import { type MetaDescriptor } from "@remix-run/react";
 import {
+  type data,
   redirect,
   type ServerRuntimeMetaDescriptor,
 } from "@remix-run/server-runtime";
@@ -15,6 +16,8 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
+
+export type RouterData<T> = ReturnType<typeof data<T>>;
 
 const maxDescriptionLength = 150;
 
