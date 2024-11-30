@@ -11,23 +11,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
-  plugins: [
-    mdx(),
-    cloudflareDevProxy(),
-    reactRouter({
-      appDirectory: "src/app",
-      future: {
-        v3_fetcherPersist: true,
-        v3_relativeSplatPath: true,
-        v3_throwAbortReason: true,
-        v3_singleFetch: true,
-        v3_lazyRouteDiscovery: true,
-        v3_routeConfig: true,
-      },
-      ignoredRouteFiles: ["**/*.{css,map,scss,snap,test.ts{,x}}"],
-    }),
-    tsconfigPaths(),
-  ],
+  plugins: [mdx(), cloudflareDevProxy(), reactRouter(), tsconfigPaths()],
   ssr: {
     noExternal: ["react-use"],
   },
