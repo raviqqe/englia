@@ -1,8 +1,8 @@
 import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "react-router";
 import { valibot } from "onerpc/validation";
+import { type LoaderFunctionArgs } from "react-router";
 import { array, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";

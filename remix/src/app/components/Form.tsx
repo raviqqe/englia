@@ -1,6 +1,6 @@
-import { Form as Component } from "react-router";
 import classNames from "classnames";
 import { type ReactNode } from "react";
+import { Form as Component } from "react-router";
 import styles from "./Form.module.css";
 
 interface Props {

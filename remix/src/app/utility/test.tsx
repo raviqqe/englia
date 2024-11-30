@@ -1,5 +1,5 @@
-import { createRoutesStub } from "react-router";
 import { render, type RenderResult } from "@testing-library/react";
+import { createRoutesStub } from "react-router";
 
 export const renderRemix = (element: JSX.Element): RenderResult => {
   const Remix = createRoutesStub([

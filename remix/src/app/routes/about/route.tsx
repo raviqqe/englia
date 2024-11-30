@@ -1,6 +1,11 @@
 import configuration from "@dictionary/application/configuration";
-import { type MetaFunction, Outlet, useNavigation, useParams } from "react-router";
-import { type LinksFunction } from "react-router";
+import {
+  type LinksFunction,
+  type MetaFunction,
+  Outlet,
+  useNavigation,
+  useParams,
+} from "react-router";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";

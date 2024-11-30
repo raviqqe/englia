@@ -2,9 +2,16 @@ import configuration from "@dictionary/application/configuration";
 import { type WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
 import { type SEOHandle } from "@nasa-gcn/remix-seo";
-import { type LoaderFunctionArgs } from "react-router";
-import { Await, type MetaFunction, Outlet, useLoaderData, useNavigation, useParams } from "react-router";
 import { Suspense } from "react";
+import {
+  Await,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+  Outlet,
+  useLoaderData,
+  useNavigation,
+  useParams,
+} from "react-router";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
 import words from "~/../data/words.json";

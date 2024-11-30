@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { type ReactNode } from "react";
+import { Link } from "react-router";
 import styles from "./AppBadge.module.css";
 
 interface Props {

@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
+import { Suspense } from "react";
 import { Await, useLoaderData, useParams } from "react-router";
 import { type LoaderFunctionArgs } from "react-router";
-import { Suspense } from "react";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import utilityStyles from "~/app/utility.module.css";

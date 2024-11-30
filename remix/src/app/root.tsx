@@ -2,10 +2,18 @@ import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
-import { Links, Meta, type MetaFunction, Outlet, Scripts, ScrollRestoration } from "react-router";
-import { type HeadersFunction, type LinksFunction } from "react-router";
 import buildCsp from "content-security-policy-builder";
 import { type ReactNode } from "react";
+import {
+  type HeadersFunction,
+  Links,
+  type LinksFunction,
+  Meta,
+  type MetaFunction,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+} from "react-router";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 

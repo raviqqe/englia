@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { Await, useLoaderData } from "react-router";
-import { data } from "react-router";
 import { Suspense } from "react";
+import { Await, data, useLoaderData } from "react-router";
 import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";

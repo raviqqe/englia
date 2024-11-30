@@ -1,11 +1,11 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { useMemoRetry } from "@raviqqe/react-hooks";
-import { useNavigate } from "react-router";
 import { defaultImport } from "default-import";
 import { useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import { useNavigate } from "react-router";
 import { Button } from "../Button.js";
 import { FlatButton } from "../FlatButton.js";
 import { Loading } from "../Loading.js";
