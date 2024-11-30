@@ -3,9 +3,9 @@ import type * as domain from "@dictionary/domain";
 import { Suspense } from "react";
 import {
   Await,
+  type LoaderFunctionArgs,
   useLoaderData,
   useParams,
-  type LoaderFunctionArgs,
 } from "react-router";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
