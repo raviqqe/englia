@@ -18,11 +18,11 @@
       }
     ],
     "rootDirs": [".", "./.react-router/types"],
-    "types": ["@react-router/node", "@types/mdx", "vite/client"]
+    "types": ["@types/mdx", "vite/client"]
   },
   "include": [
     "*.ts",
-    ".react-router/types/**/*",
+    ".react-router/types",
     "bench",
     "functions",
     "playwright",
