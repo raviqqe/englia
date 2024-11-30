@@ -12,3 +12,6 @@ for variable in $(env | grep -e ^CF_ -e ^CLOUDFLARE_ -e ^OPENAI_); do
 done
 
 npx react-router build
+
+# TODO Remove this when Wrangler is updated on Cloudflare Pages deployments.
+npm install -g wrangler@latest
