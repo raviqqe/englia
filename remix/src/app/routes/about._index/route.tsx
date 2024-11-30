@@ -5,15 +5,13 @@ import { Suspense } from "react";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { cachedData, type RouterData } from "~/app/utility.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
-export const loader = (): RouterData<{
+export const loader = (): {
   definition: Promise<domain.WordDefinition | null>;
-}> =>
-  cachedData({
-    definition: wordDefinitionFinder.find(configuration.defaultWord),
-  });
+} => ({
+  definition: wordDefinitionFinder.find(configuration.defaultWord),
+});
 
 export default (): JSX.Element => {
   const { definition } = useLoaderData<typeof loader>();
