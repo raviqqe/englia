@@ -3,6 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "paths": {
       "~/*": ["./src/*"]
     },
@@ -15,8 +17,16 @@
         }
       }
     ],
-    "types": ["@types/mdx", "vite/client"]
+    "rootDirs": [".", "./.react-router/types"],
+    "types": ["@react-router/node", "@types/mdx", "vite/client"]
   },
-  "include": ["functions", "src", "bench", "playwright", "*.ts"],
+  "include": [
+    "*.ts",
+    ".react-router/types/**/*",
+    "bench",
+    "functions",
+    "playwright",
+    "src"
+  ],
   "exclude": ["node_modules"]
 }

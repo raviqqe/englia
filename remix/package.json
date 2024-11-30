@@ -8,7 +8,7 @@
     "dev": "react-router dev",
     "start": "remix vite:dev",
     "build": "src/scripts/build.sh",
-    "build:tsc": "tsc",
+    "build:tsc": "react-router typegen && tsc",
     "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",

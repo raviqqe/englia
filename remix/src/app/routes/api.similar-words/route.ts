@@ -2,8 +2,8 @@ import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
-import { type LoaderFunctionArgs } from "react-router";
 import { array, string } from "valibot";
+import { type Route } from "../+types/_index.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
@@ -25,7 +25,7 @@ export type Get = typeof get;
 export const loader = ({
   context,
   request,
-}: LoaderFunctionArgs): Promise<Response> =>
+}: Route.LoaderArgs): Promise<Response> =>
   new CloudflareBinder(context.cloudflare.env.kv as KVNamespace).run(() =>
     get(request),
   );
