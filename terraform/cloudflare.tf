@@ -13,14 +13,11 @@ locals {
   cache_age = 604800
 
   api_expression = <<-EOT
-    starts_with(http.request.uri.path, "/api/antonyms") or
     starts_with(http.request.uri.path, "/api/definitions") or
     starts_with(http.request.uri.path, "/api/descriptions") or
-    starts_with(http.request.uri.path, "/api/examples") or
     starts_with(http.request.uri.path, "/api/og") or
     starts_with(http.request.uri.path, "/api/parts-of-speech") or
     starts_with(http.request.uri.path, "/api/suggestions") or
-    starts_with(http.request.uri.path, "/api/synonyms") or
     starts_with(http.request.uri.path, "/api/variants") or
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
