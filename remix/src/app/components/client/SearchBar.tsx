@@ -1,8 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
-import { useDebounce } from "@raviqqe/react-hooks";
 import classNames from "classnames";
-import { startTransition, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
@@ -26,15 +25,11 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   const [interacted, setInteracted] = useState(false);
   const handleSubmit = (word: string): void => onSubmit(normalizeWord(word));
 
-  useDebounce(
-    configuration.inputPrefetchDelay,
-    () => {
-      if (interacted) {
-        startTransition(() => handleSubmit(word));
-      }
-    },
-    [word],
-  );
+  useEffect(() => {
+    if (interacted) {
+      startTransition(() => handleSubmit(word));
+    }
+  }, [word]);
 
   return (
     <form
