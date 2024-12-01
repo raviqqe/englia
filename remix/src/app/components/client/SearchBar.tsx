@@ -1,9 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import { useDebounce } from "@raviqqe/react-hooks";
-import { useLocation } from "@remix-run/react";
 import classNames from "classnames";
 import { startTransition, useState } from "react";
+import { useLocation } from "react-router";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 import { sanitizeInput } from "~/app/utility.js";

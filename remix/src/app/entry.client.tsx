@@ -1,8 +1,9 @@
 import configuration from "@dictionary/application/configuration";
-import { RemixBrowser, useLocation, useMatches } from "@remix-run/react";
 import * as sentry from "@sentry/remix";
 import { startTransition, StrictMode, useEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
+import { useLocation, useMatches } from "react-router";
+import { HydratedRouter } from "react-router/dom";
 
 sentry.init({
   ...configuration.sentry.sdk,
@@ -20,7 +21,7 @@ startTransition(() => {
   hydrateRoot(
     document,
     <StrictMode>
-      <RemixBrowser />
+      <HydratedRouter />
     </StrictMode>,
   );
 });

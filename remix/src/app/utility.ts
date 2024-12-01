@@ -1,9 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { type WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
-import { type MetaFunction } from "@remix-run/node";
-import { type MetaDescriptor } from "@remix-run/react";
-import { type data, redirect } from "@remix-run/server-runtime";
 import {
   isAndroid,
   isChrome,
@@ -13,6 +10,12 @@ import {
   isSafari,
   isWindows,
 } from "react-device-detect";
+import {
+  type data,
+  type MetaDescriptor,
+  type MetaFunction,
+  redirect,
+} from "react-router";
 
 export type RouterData<T> = ReturnType<typeof data<T>>;
 

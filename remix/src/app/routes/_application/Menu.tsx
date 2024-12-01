@@ -1,6 +1,5 @@
 import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
-import { Link } from "@remix-run/react";
 import {
   FaBoxes,
   FaHistory,
@@ -11,6 +10,7 @@ import {
 } from "react-icons/fa";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
+import { Link } from "react-router";
 import styles from "./Menu.module.scss";
 import { MenuItem } from "./MenuItem.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";

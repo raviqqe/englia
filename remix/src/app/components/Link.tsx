@@ -1,6 +1,6 @@
-import { Link as Component, type LinkProps } from "@remix-run/react";
 import classNames from "classnames";
 import { type ReactNode } from "react";
+import { Link as Component, type LinkProps } from "react-router";
 import styles from "./Link.module.css";
 
 interface Props

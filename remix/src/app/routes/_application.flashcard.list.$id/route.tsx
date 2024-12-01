@@ -1,4 +1,4 @@
-import { Outlet, useParams } from "@remix-run/react";
+import { Outlet, useParams } from "react-router";
 import { ListName } from "./ListName.js";
 import { WordListProvider } from "./hooks/word-list.js";
 import styles from "./route.module.css";

@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { Button } from "~/app/components/Button.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
@@ -21,7 +21,7 @@ export const AddButton = ({ disabled, listIds, word }: Props): JSX.Element => {
           await wordListWordCreator.create(listId, word);
         }
 
-        navigate(-1);
+        await navigate(-1);
       }}
     >
       Add

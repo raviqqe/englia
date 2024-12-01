@@ -2,7 +2,7 @@ import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { type Route } from "../+types/_index.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
@@ -26,7 +26,7 @@ export type Get = typeof get;
 export const loader = ({
   context,
   request,
-}: LoaderFunctionArgs): Promise<Response> =>
+}: Route.LoaderArgs): Promise<Response> =>
   new CloudflareBinder(context.cloudflare.env.kv as KVNamespace).run(() =>
     get(request),
   );

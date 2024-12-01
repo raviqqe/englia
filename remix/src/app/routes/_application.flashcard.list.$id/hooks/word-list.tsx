@@ -1,6 +1,5 @@
 import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
-import { useNavigate } from "@remix-run/react";
 import {
   createContext,
   type ReactNode,
@@ -8,6 +7,7 @@ import {
   useContext,
   useMemo,
 } from "react";
+import { useNavigate } from "react-router";
 import { useSessionStorage } from "react-use";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
@@ -51,12 +51,12 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     [id, word],
   );
 
-  const next = useCallback(() => {
+  const next = useCallback(async () => {
     setWords(word ? restWords : shuffle(allWords ?? []));
-    navigate(href);
+    await navigate(href);
   }, [allWords, word, restWords, setWords, href, navigate]);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     const [word, ...restWords] = shuffle(allWords ?? []);
 
     if (!word) {
@@ -64,7 +64,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     }
 
     setWords(restWords);
-    navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
+    await navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
   }, [id, allWords, setWords, navigate]);
 
   return (

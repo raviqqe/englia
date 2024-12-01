@@ -2,20 +2,18 @@ import "@fontsource-variable/inter";
 import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
+import buildCsp from "content-security-policy-builder";
+import { type ReactNode } from "react";
 import {
+  type HeadersFunction,
   Links,
+  type LinksFunction,
   Meta,
   type MetaFunction,
   Outlet,
   Scripts,
   ScrollRestoration,
-} from "@remix-run/react";
-import {
-  type HeadersFunction,
-  type LinksFunction,
-} from "@remix-run/server-runtime";
-import buildCsp from "content-security-policy-builder";
-import { type ReactNode } from "react";
+} from "react-router";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 

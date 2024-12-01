@@ -1,5 +1,5 @@
-import { useNavigate } from "@remix-run/react";
 import { TbArrowBack } from "react-icons/tb";
+import { useNavigate } from "react-router";
 import { IconButton } from "~/app/components/IconButton.js";
 
 export const BackButton = (): JSX.Element => {

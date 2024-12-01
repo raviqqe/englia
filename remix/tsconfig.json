@@ -3,6 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "paths": {
       "~/*": ["./src/*"]
     },
@@ -15,8 +17,16 @@
         }
       }
     ],
+    "rootDirs": [".", "./.react-router/types"],
     "types": ["@types/mdx", "vite/client"]
   },
-  "include": ["src", "bench", "playwright"],
+  "include": [
+    "*.ts",
+    ".react-router/types",
+    "bench",
+    "functions",
+    "playwright",
+    "src"
+  ],
   "exclude": ["node_modules"]
 }

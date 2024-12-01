@@ -3,8 +3,8 @@ import {
   partOfSpeechType,
   wordType,
 } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { valibot } from "onerpc/validation";
+import { type LoaderFunctionArgs } from "react-router";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { exampleLister } from "~/main/edge/example-lister.js";

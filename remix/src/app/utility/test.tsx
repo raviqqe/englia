@@ -1,8 +1,8 @@
-import { createRemixStub } from "@remix-run/testing";
 import { render, type RenderResult } from "@testing-library/react";
+import { createRoutesStub } from "react-router";
 
 export const renderRemix = (element: JSX.Element): RenderResult => {
-  const Remix = createRemixStub([
+  const Remix = createRoutesStub([
     {
       // eslint-disable-next-line @typescript-eslint/naming-convention
       Component: () => element,

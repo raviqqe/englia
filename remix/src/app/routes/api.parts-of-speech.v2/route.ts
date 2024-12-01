@@ -1,6 +1,6 @@
 import { validateWord } from "@dictionary/domain/validation";
-import { type LoaderFunctionArgs } from "@remix-run/server-runtime";
 import { valibot } from "onerpc/validation";
+import { type LoaderFunctionArgs } from "react-router";
 import { array, nullable, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
