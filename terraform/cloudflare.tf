@@ -97,9 +97,10 @@ resource "cloudflare_pages_project" "main" {
   }
 
   build_config {
-    build_command   = "npm run build"
+    build_command   = "cd .. && npm run build"
     build_caching   = true
-    destination_dir = "remix/build/client"
+    root_dir        = "remix"
+    destination_dir = "build/client"
   }
 
   deployment_configs {
