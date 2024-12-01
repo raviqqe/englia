@@ -15,6 +15,9 @@ npx react-router build
 
 for directory in build node_modules ../node_modules; do
   for file in $(find $directory -type f); do
-    sed -i s/node:fs/node:stream/g $file
+    if grep node:fs $file >/dev/null; then
+      echo node library used: $file
+      sed -i s/node:fs/node:stream/g $file
+    fi
   done
 done
