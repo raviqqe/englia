@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import classNames from "classnames";
-import { startTransition, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
@@ -23,11 +23,11 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
     decodeURIComponent(parameters.get("word") ?? ""),
   );
   const [interacted, setInteracted] = useState(false);
-  const handleSubmit = (word: string): void => onSubmit(normalizeWord(word));
+  const submit = (word: string): void => onSubmit(normalizeWord(word));
 
   useEffect(() => {
     if (interacted) {
-      startTransition(() => handleSubmit(word));
+      submit(word);
     }
   }, [word]);
 
@@ -38,7 +38,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
         event.preventDefault();
 
         if (normalizeText(word)) {
-          handleSubmit(word);
+          submit(word);
         }
       }}
     >
