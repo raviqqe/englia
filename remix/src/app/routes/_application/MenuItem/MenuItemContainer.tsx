@@ -1,6 +1,6 @@
 import classNames from "classnames/bind.js";
 import { type ReactNode } from "react";
-import { NavLink } from "react-router";
+import { NavLink, PrefetchPageLinks } from "react-router";
 import styles from "./MenuItemContainer.module.scss";
 
 const classes = classNames.bind(styles);
@@ -31,6 +31,6 @@ export const MenuItemContainer = ({
     to={disabled ? "." : to}
   >
     {children}
-    {/* TODO <PrefetchPageLinks page={to} /> */}
+    <PrefetchPageLinks page={to} />
   </NavLink>
 );
