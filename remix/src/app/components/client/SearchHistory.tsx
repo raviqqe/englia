@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
-import { map, zip } from "@raviqqe/loscore";
 import { defaultImport } from "default-import";
 import { type JSX, type ReactNode, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
@@ -62,25 +61,23 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     <div className={styles.container}>
       <div className={styles.wordGroups}>
         {[
-          ...map(
-            zip(
-              [...times.map((time) => time.name), restTimeName],
-              groupSavedWords(
-                words,
-                times.map((time) => time.time),
-              ),
+          zip(
+            [...times.map((time) => time.name), restTimeName],
+            groupSavedWords(
+              words,
+              times.map((time) => time.time),
             ),
-            ([name, words]) =>
-              name && words?.length ? (
-                <WordGroup key={name} title={name}>
-                  {words.map(
-                    ({ word }) =>
-                      renderWord?.(word) ?? (
-                        <WordPillLink key={word} word={word} />
-                      ),
-                  )}
-                </WordGroup>
-              ) : null,
+          ).map(([name, words]) =>
+            name && words?.length ? (
+              <WordGroup key={name} title={name}>
+                {words.map(
+                  ({ word }) =>
+                    renderWord?.(word) ?? (
+                      <WordPillLink key={word} word={word} />
+                    ),
+                )}
+              </WordGroup>
+            ) : null,
           ),
         ]}
         {!done && <Loading ref={ref} />}
