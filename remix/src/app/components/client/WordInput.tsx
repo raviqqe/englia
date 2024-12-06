@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type SelectHTMLAttributes, useId, useState } from "react";
+import { type JSX, type SelectHTMLAttributes, useId, useState } from "react";
 import { TextInput } from "../TextInput.js";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { type JSX, useMemo } from "react";
 import { AiExampleList } from "~/app/components/AiExampleList.js";
 import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";

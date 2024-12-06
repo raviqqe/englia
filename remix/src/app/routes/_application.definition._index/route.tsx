@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { Suspense } from "react";
+import { type JSX, Suspense } from "react";
 import { Await, data, useLoaderData } from "react-router";
 import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";

@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import classNames from "classnames";
-import { useEffect, useState } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";

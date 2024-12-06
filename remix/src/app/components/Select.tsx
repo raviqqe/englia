@@ -1,4 +1,4 @@
-import { type SelectHTMLAttributes } from "react";
+import { type JSX, type SelectHTMLAttributes } from "react";
 import styles from "./Select.module.css";
 
 interface Props

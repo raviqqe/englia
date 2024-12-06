@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { memo } from "react";
+import { type JSX, memo } from "react";
 import { Link } from "react-router";
 import { buildDefinitionLinkTitle, buildDefinitionUrl } from "../utility.js";
 import styles from "./WordLink.module.css";

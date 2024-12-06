@@ -1,5 +1,5 @@
 import { type Attribute } from "@dictionary/domain";
-import { Fragment } from "react";
+import { Fragment, type JSX } from "react";
 import styles from "./WordAttributeList.module.css";
 
 interface Props {

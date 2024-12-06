@@ -3,7 +3,7 @@ import {
   getAttributedDescription,
   parseList,
 } from "@dictionary/domain";
-import { useMemo } from "react";
+import { type JSX, useMemo } from "react";
 import { AiBadge } from "../AiBadge.js";
 import { LinkedText } from "../LinkedText.js";
 import { Loading } from "../Loading.js";
