@@ -62,10 +62,10 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
     <div className={styles.container}>
       <div className={styles.wordGroups}>
         {zip(
-          [...times.map((time) => time.name), restTimeName],
+          [...times.map(({ name }) => name), restTimeName],
           groupSavedWords(
             words,
-            times.map((time) => time.time),
+            times.map(({ time }) => time),
           ),
         ).map(([name, words]) =>
           name && words?.length ? (
