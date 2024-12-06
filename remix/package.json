@@ -43,7 +43,7 @@
     "@mdx-js/rollup": "^3.1.0",
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.2.7",
-    "@raviqqe/react-hooks": "^0.2.4",
+    "@raviqqe/react-hooks": "^0.2.5",
     "@react-router/cloudflare": "^7.0.1",
     "@sentry/remix": "^8.42.0",
     "classnames": "^2.5.1",
