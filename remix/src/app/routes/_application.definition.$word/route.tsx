@@ -14,7 +14,7 @@ import {
 } from "react-router";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 import styles from "./route.module.css";
-import words from "~/../data/words.json";
+import words from "~/../data/words.json" with { type: "json" };
 import { Footer } from "~/app/components/Footer.js";
 import { ReferenceList } from "~/app/components/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/SimilarWordList.js";
