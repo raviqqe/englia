@@ -1,9 +1,5 @@
-import configuration from "@dictionary/application/configuration";
-import * as sentry from "@sentry/remix";
 import { renderToReadableStream } from "react-dom/server";
 import { type EntryContext, ServerRouter } from "react-router";
-
-sentry.init(configuration.sentry.sdk);
 
 export default async (
   request: Request,
