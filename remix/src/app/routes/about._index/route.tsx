@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { Suspense } from "react";
+import { type JSX, Suspense } from "react";
 import { Await, useLoaderData } from "react-router";
 import { Loading } from "~/app/components/Loading.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";

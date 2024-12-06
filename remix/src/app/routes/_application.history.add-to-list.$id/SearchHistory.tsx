@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { type JSX, useCallback } from "react";
 import { WordPill } from "./WordPill.js";
 import { SearchHistory as GenericSearchHistory } from "~/app/components/client/SearchHistory.js";
 

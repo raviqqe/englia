@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { type JSX, Suspense } from "react";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

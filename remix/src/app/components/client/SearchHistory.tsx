@@ -3,7 +3,7 @@ import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { map, zip } from "@raviqqe/loscore";
 import { defaultImport } from "default-import";
-import { type ReactNode, useMemo } from "react";
+import { type JSX, type ReactNode, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";

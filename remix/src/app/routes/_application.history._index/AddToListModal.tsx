@@ -1,5 +1,5 @@
 import { defaultImport } from "default-import";
-import { useMemo } from "react";
+import { type JSX, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.css";
 import { CloseIconButton } from "~/app/components/CloseIconButton.js";

@@ -1,5 +1,5 @@
 import { defaultImport } from "default-import";
-import { Suspense, useMemo } from "react";
+import { type JSX, Suspense, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.css";
 import { CloseButton } from "./CloseButton.js";

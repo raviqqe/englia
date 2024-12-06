@@ -1,5 +1,5 @@
 import { type PartOfSpeechDefinition } from "@dictionary/domain";
-import { type ComponentType } from "react";
+import { type ComponentType, type JSX } from "react";
 import styles from "./PartOfSpeechDefinitionList.module.css";
 
 interface Props {

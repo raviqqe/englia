@@ -1,5 +1,5 @@
 import { type SimpleWordDefinition } from "@dictionary/domain";
-import { Suspense, useEffect } from "react";
+import { type JSX, Suspense, useEffect } from "react";
 import {
   Await,
   type LoaderFunctionArgs,

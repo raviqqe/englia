@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { useMedia } from "react-use";
 
 const laptopWidth = 1366;

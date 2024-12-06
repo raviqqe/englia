@@ -2,6 +2,7 @@ import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
 import {
   createContext,
+  type JSX,
   type ReactNode,
   useCallback,
   useContext,

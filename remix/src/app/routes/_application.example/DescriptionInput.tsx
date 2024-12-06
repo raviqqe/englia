@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { type JSX, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.js";
 import { Select } from "~/app/components/Select.js";
 import { useAsyncMemo } from "~/app/hooks/async-memo.js";

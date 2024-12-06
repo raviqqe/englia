@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { type JSX, Suspense } from "react";
 import { type MetaFunction, useSearchParams } from "react-router";
 import { ExampleForm } from "./ExampleForm.js";
 import { ExampleList } from "./ExampleList.js";

@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { useMemoRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
-import { useState } from "react";
+import { type JSX, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { useNavigate } from "react-router";

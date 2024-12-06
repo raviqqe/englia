@@ -3,7 +3,7 @@ import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
 import buildCsp from "content-security-policy-builder";
-import { type ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import {
   type HeadersFunction,
   Links,

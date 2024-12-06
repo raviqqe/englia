@@ -1,5 +1,5 @@
 import { defaultImport } from "default-import";
-import { useMemo } from "react";
+import { type JSX, useMemo } from "react";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";

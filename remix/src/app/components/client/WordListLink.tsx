@@ -1,7 +1,7 @@
 import { type WordList } from "@dictionary/domain";
 import { filter, slice } from "@raviqqe/loscore/async";
 import classNames from "classnames";
-import { memo, useMemo } from "react";
+import { type JSX, memo, useMemo } from "react";
 import { Link } from "react-router";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.css";

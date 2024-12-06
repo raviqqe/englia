@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { capitalize } from "@raviqqe/loscore";
-import { Suspense } from "react";
+import { type JSX, Suspense } from "react";
 import { useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
 import styles from "./route.module.scss";
 import { AiBadge } from "~/app/components/AiBadge.js";

@@ -1,7 +1,7 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import { type ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";

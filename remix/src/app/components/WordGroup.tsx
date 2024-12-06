@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { Section } from "./Section.js";
 import styles from "./WordGroup.module.css";
 import { WordPillList } from "./WordPillList.js";

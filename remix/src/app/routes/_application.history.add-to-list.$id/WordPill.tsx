@@ -1,5 +1,5 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
-import { memo } from "react";
+import { type JSX, memo } from "react";
 import { WordPillButton } from "~/app/components/WordPillButton.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
