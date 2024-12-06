@@ -10,9 +10,10 @@ updates:
       interval: weekly
     open-pull-requests-limit: 20
     groups:
-      remix:
+      react_router:
         patterns:
-          - "@remix-run/*"
+          - react-router
+          - "@react-router/*"
   - package-ecosystem: terraform
     directory: /terraform
     schedule:
