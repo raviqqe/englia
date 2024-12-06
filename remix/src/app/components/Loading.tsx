@@ -6,7 +6,7 @@ import { Message } from "./Message.js";
 
 interface Props {
   className?: string;
-  ref: Ref<HTMLDivElement>;
+  ref?: Ref<HTMLDivElement>;
 }
 
 export const Loading = ({ className, ref }: Props): JSX.Element => (

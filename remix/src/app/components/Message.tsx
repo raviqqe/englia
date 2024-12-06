@@ -5,7 +5,7 @@ import styles from "./Message.module.css";
 interface Props {
   children: ReactNode;
   className?: string;
-  ref: Ref<HTMLDivElement>;
+  ref?: Ref<HTMLDivElement>;
 }
 
 export const Message = ({ children, className, ref }: Props): JSX.Element => (
