@@ -1,4 +1,5 @@
 import type * as domain from "@dictionary/domain";
+import { type JSX } from "react";
 import { Quotation } from "./Quotation.js";
 import styles from "./QuotationListContent.module.css";
 

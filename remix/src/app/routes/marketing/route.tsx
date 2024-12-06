@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Outlet } from "react-router";
 import styles from "./route.module.scss";
 

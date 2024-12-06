@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import styles from "./PremiumPlanDescription.module.css";
 
 export const PremiumPlanDescription = (): JSX.Element => (

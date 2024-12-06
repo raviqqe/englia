@@ -1,4 +1,5 @@
 import classNames from "classnames/bind.js";
+import { type JSX } from "react";
 import styles from "./FoldableWordDefinitionPreview.module.css";
 import {
   type Props as ContentProps,

@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { type MetaFunction } from "react-router";
 import { Menu } from "./Menu.js";
 import styles from "./route.module.css";

@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
+import { type JSX } from "react";
 import {
   FoldableWordDefinitionPreview as Preview,
   type Props as PreviewProps,

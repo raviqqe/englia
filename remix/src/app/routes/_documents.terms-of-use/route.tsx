@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { type MetaFunction } from "react-router";
 import Page from "./page.mdx";
 import styles from "./route.module.css";

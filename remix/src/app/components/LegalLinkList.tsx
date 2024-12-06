@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { ExternalLink } from "./ExternalLink.js";
 
 export const LegalLinkList = (): JSX.Element => (

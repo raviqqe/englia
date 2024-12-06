@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { SettingItem } from "./SettingItem.js";
 import { ThemeInput } from "./ThemeInput.js";
 

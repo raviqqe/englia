@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {
