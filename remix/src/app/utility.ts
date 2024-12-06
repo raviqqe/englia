@@ -17,6 +17,12 @@ import {
   redirect,
 } from "react-router";
 
+export interface CloudflareContext {
+  env: {
+    kv: KVNamespace;
+  };
+}
+
 export type RouterData<T> = ReturnType<typeof data<T>>;
 
 const maxDescriptionLength = 150;
