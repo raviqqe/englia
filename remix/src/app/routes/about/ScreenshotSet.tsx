@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Image } from "./Image.js";
 import styles from "./ScreenshotSet.module.css";
 

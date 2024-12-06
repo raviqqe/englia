@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Section } from "./Section.js";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.js";
 import { WordDefinitionPreview } from "./client/WordDefinitionPreview.js";

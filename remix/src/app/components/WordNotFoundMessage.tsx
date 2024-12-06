@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Message } from "./Message.js";
 
 interface Props {

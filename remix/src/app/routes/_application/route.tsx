@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useBrowser } from "@raviqqe/react-hooks";
+import { type JSX } from "react";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { isRouteErrorResponse, Outlet, useRouteError } from "react-router";
 import { ApplicationContainer } from "./ApplicationContainer.js";

@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Button } from "~/app/components/Button.js";
 import { DeleteIcon } from "~/app/components/icons/DeleteIcon.js";
 import { useSettings } from "~/app/hooks/settings.js";

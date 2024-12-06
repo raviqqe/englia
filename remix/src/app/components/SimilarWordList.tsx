@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { Card } from "./Card.js";
 import { WordPillLink } from "./WordPillLink.js";
 import { WordPillList } from "./WordPillList.js";

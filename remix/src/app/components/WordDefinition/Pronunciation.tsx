@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { IoMdMegaphone } from "react-icons/io";
 import { CircleButton } from "../CircleButton.js";
 import styles from "./Pronunciation.module.css";

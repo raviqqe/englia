@@ -1,5 +1,6 @@
 import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
+import { type JSX } from "react";
 import {
   FaBoxes,
   FaHistory,

@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { PillSwitch } from "../PillSwitch.js";
 import { useQuotation } from "./hooks/quotation.js";
 

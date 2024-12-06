@@ -1,4 +1,5 @@
 import type * as domain from "@dictionary/domain";
+import { type JSX } from "react";
 import { AddToListButton } from "../client/AddToListButton.js";
 import { ShareButton } from "../client/ShareButton.js";
 import styles from "./Etymology.module.css";

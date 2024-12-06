@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { PrefetchPageLinks } from "react-router";
 import { CircleButton } from "../CircleButton.js";
 import { StarIcon } from "../icons/StarIcon.js";

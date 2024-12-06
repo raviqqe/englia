@@ -1,4 +1,5 @@
 import { render, type RenderResult } from "@testing-library/react";
+import { type JSX } from "react";
 import { createRoutesStub } from "react-router";
 
 export const renderRemix = (element: JSX.Element): RenderResult => {

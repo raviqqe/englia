@@ -1,3 +1,4 @@
+import { type JSX } from "react";
 import { useMeasure } from "react-use";
 import styles from "./Screenshot.module.css";
 

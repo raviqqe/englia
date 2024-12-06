@@ -1,4 +1,5 @@
 import type * as domain from "@dictionary/domain";
+import { type JSX } from "react";
 import styles from "./PartOfSpeech.module.css";
 import { PartOfSpeechDefinition } from "./PartOfSpeechDefinition.js";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
