@@ -2,7 +2,7 @@ import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import { type Route } from "../+types/_index.js";
+import { type Route } from "./+types/route.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";

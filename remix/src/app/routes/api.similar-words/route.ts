@@ -3,7 +3,7 @@ import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { array, string } from "valibot";
-import { type Route } from "../+types/_index.js";
+import { type Route } from "./+types/route.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
