@@ -44,7 +44,7 @@
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.2.7",
     "@raviqqe/react-hooks": "^0.2.4",
-    "@react-router/cloudflare": "^7.0.1",
+    "@react-router/cloudflare": "^7.0.2",
     "@sentry/remix": "^8.42.0",
     "classnames": "^2.5.1",
     "cspell": "^8.16.1",
