@@ -10,9 +10,12 @@ import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
 import { Loading } from "../Loading.js";
 import { Message } from "../Message.js";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordGroup } from "../WordGroup.js";
 import { WordPillLink } from "../WordPillLink.js";
+import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
@@ -35,10 +38,11 @@ const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
 }));
 
 interface Props {
+  preview?: boolean;
   renderWord?: (word: string) => ReactNode;
 }
 
-export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
+export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
@@ -70,9 +74,22 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
         ).map(([name, words]) =>
           name && words?.length ? (
             <WordGroup key={name} title={name}>
-              {words.map(
-                ({ word }) =>
-                  renderWord?.(word) ?? <WordPillLink key={word} word={word} />,
+              {renderWord ? (
+                <WordPillList>
+                  {words.map(({ word }) => renderWord(word))}
+                </WordPillList>
+              ) : preview ? (
+                <WordDefinitionPreviewList>
+                  {words.map(({ word }) => (
+                    <WordDefinitionPreview key={word} word={word} />
+                  ))}
+                </WordDefinitionPreviewList>
+              ) : (
+                <WordPillList>
+                  {words.map(({ word }) => (
+                    <WordPillLink key={word} word={word} />
+                  ))}
+                </WordPillList>
               )}
             </WordGroup>
           ) : null,
