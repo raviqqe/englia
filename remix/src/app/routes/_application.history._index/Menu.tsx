@@ -3,11 +3,11 @@ import { AddToListModal } from "./AddToListModal.js";
 import { FlatButton } from "~/app/components/FlatButton.js";
 import { MenuBox } from "~/app/components/MenuBox.js";
 import { Modal } from "~/app/components/Modal.js";
+import { PreviewFlatButton } from "~/app/components/PreviewFlatButton.js";
 import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
 import { useSettings } from "~/app/hooks/settings.js";
-import { PreviewFlatButton } from "~/app/components/PreviewFlatButton.js";
 
 interface Props {
   onPreviewChange: (preview: boolean) => void;
@@ -30,7 +30,7 @@ export const Menu = ({ onPreviewChange, preview }: Props): JSX.Element => {
           >
             Add to list
           </FlatButton>
-          <PreviewFlatButton preview={preview} onChange={onPreviewChange} />
+          <PreviewFlatButton onChange={onPreviewChange} preview={preview} />
           <FlatButton
             icon={<CloseIcon />}
             onClick={() => setMenuOpen(false)}

@@ -1,16 +1,16 @@
-import { JSX } from "react";
-import { PreviewIcon } from "../icons/PreviewIcon";
-import { PillIcon } from "../icons/PillIcon";
+import { type JSX } from "react";
 import { FlatButton } from "../FlatButton";
+import { PillIcon } from "../icons/PillIcon";
+import { PreviewIcon } from "../icons/PreviewIcon";
 
 interface Props {
-  preview: boolean;
   onChange: (preview: boolean) => void;
+  preview: boolean;
 }
 
 export const PreviewFlatButton = ({
-  preview,
   onChange,
+  preview,
 }: Props): JSX.Element => (
   <FlatButton
     icon={preview ? <PillIcon /> : <PreviewIcon />}

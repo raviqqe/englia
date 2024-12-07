@@ -25,6 +25,8 @@ import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 import { PreviewFlatButton } from "../PreviewFlatButton.js";
 import { useLocalStorage } from "react-use";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
@@ -120,26 +122,34 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
           </ThreeDotMenu>
         )}
       </div>
-      {!words ? null : words.length ? (
-        <WordPillList>
-          {words.map((word) =>
-            deletingWords ? (
-              <WordPillButton
-                icon={<DeleteIcon />}
-                key={word}
-                onClick={async () => {
-                  await wordListRepository.deleteWord(list.id, word);
-                  retry();
-                }}
-                word={word}
-              />
-            ) : (
-              <WordPillLink key={word} word={word} />
-            ),
-          )}
-        </WordPillList>
-      ) : (
+      {!words ? null : !words.length ? (
         <Message>No word is in this list.</Message>
+      ) : deletingWords ? (
+        <WordPillList>
+          {words.map((word) => (
+            <WordPillButton
+              icon={<DeleteIcon />}
+              key={word}
+              onClick={async () => {
+                await wordListRepository.deleteWord(list.id, word);
+                retry();
+              }}
+              word={word}
+            />
+          ))}
+        </WordPillList>
+      ) : preview ? (
+        <WordDefinitionPreviewList>
+          {words.map((word) => (
+            <WordDefinitionPreview key={word} word={word} />
+          ))}
+        </WordDefinitionPreviewList>
+      ) : (
+        <WordPillList>
+          {words.map((word) => (
+            <WordPillLink key={word} word={word} />
+          ))}
+        </WordPillList>
       )}
       {!done && <Loading ref={ref} />}
     </div>
