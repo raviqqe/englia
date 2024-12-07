@@ -7,7 +7,7 @@ export const useInfiniteScroll = (
 ): Ref<HTMLDivElement> => {
   const { ref, visible } = useVisible();
 
-  useAsync(() => {
+  useAsync(async () => {
     await callback();
   }, [callback, visible]);
 
