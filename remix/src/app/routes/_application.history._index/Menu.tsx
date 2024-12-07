@@ -6,16 +6,16 @@ import { Modal } from "~/app/components/Modal.js";
 import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
-import { useSettings } from "~/app/hooks/settings.js";
 import { PillIcon } from "~/app/components/icons/PillIcon.js";
 import { PreviewIcon } from "~/app/components/icons/PreviewIcon.js";
+import { useSettings } from "~/app/hooks/settings.js";
 
 interface Props {
-  preview: boolean;
   onPreviewChange: (preview: boolean) => void;
+  preview: boolean;
 }
 
-export const Menu = ({ preview, onPreviewChange }: Props): JSX.Element => {
+export const Menu = ({ onPreviewChange, preview }: Props): JSX.Element => {
   const { signedIn } = useSettings();
   const [menuOpen, setMenuOpen] = useState(false);
   const [addToListModalOpen, setAddToListModalOpen] = useState(false);
