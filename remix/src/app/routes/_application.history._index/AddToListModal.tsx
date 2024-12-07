@@ -1,6 +1,5 @@
-import { defaultImport } from "default-import";
 import { type JSX, useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.css";
 import { CloseIconButton } from "~/app/components/CloseIconButton.js";
 import { Dialog } from "~/app/components/Dialog.js";
@@ -11,8 +10,6 @@ import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   onClose: () => void;

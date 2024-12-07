@@ -1,7 +1,6 @@
 import { useMemoRetry } from "@raviqqe/react-hooks";
-import { defaultImport } from "default-import";
 import { type JSX } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -15,8 +14,6 @@ import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Lists") }]);

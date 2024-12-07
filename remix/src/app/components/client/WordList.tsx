@@ -1,10 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
 import { useMemoRetry } from "@raviqqe/react-hooks";
-import { defaultImport } from "default-import";
 import { type JSX, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { useNavigate } from "react-router";
 import { useLocalStorage } from "react-use";
 import { Button } from "../Button.js";
@@ -27,8 +26,6 @@ import { useFake } from "~/app/hooks/fake.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   list: domain.WordList;
