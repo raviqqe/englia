@@ -17,6 +17,7 @@ import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { searchHistoryLister } from "~/main/client/search-history-lister.js";
+import { WordPillList } from "../WordPillList.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
@@ -35,10 +36,11 @@ const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
 }));
 
 interface Props {
+  preview?: boolean;
   renderWord?: (word: string) => ReactNode;
 }
 
-export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
+export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
@@ -70,9 +72,24 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
         ).map(([name, words]) =>
           name && words?.length ? (
             <WordGroup key={name} title={name}>
-              {words.map(
-                ({ word }) =>
-                  renderWord?.(word) ?? <WordPillLink key={word} word={word} />,
+              {preview ? (
+                <WordPillList>
+                  {words.map(
+                    ({ word }) =>
+                      renderWord?.(word) ?? (
+                        <WordPillLink key={word} word={word} />
+                      ),
+                  )}
+                </WordPillList>
+              ) : (
+                <WordPillList>
+                  {words.map(
+                    ({ word }) =>
+                      renderWord?.(word) ?? (
+                        <WordPillLink key={word} word={word} />
+                      ),
+                  )}
+                </WordPillList>
               )}
             </WordGroup>
           ) : null,
