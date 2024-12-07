@@ -47,9 +47,9 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     onLoadMore: next,
   });
   const [menuOpen, setMenuOpen] = useState(false);
-  const [preview = false, setPreview] = useLocalStorage(
+  const [preview = true, setPreview] = useLocalStorage(
     "word-list-preview",
-    false,
+    true,
   );
   const [deletingWords, setDeletingWords] = useState(false);
   const navigate = useNavigate();
