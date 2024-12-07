@@ -6,9 +6,8 @@ import { Modal } from "~/app/components/Modal.js";
 import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
 import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
-import { PillIcon } from "~/app/components/icons/PillIcon.js";
-import { PreviewIcon } from "~/app/components/icons/PreviewIcon.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import { PreviewFlatButton } from "~/app/components/PreviewFlatButton.js";
 
 interface Props {
   onPreviewChange: (preview: boolean) => void;
@@ -31,12 +30,7 @@ export const Menu = ({ onPreviewChange, preview }: Props): JSX.Element => {
           >
             Add to list
           </FlatButton>
-          <FlatButton
-            icon={preview ? <PillIcon /> : <PreviewIcon />}
-            onClick={() => onPreviewChange(!preview)}
-          >
-            {preview ? "Pill" : "Preview"} mode
-          </FlatButton>
+          <PreviewFlatButton preview={preview} onChange={onPreviewChange} />
           <FlatButton
             icon={<CloseIcon />}
             onClick={() => setMenuOpen(false)}
