@@ -1,6 +1,5 @@
-import { defaultImport } from "default-import";
 import { type JSX, Suspense, useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.css";
 import { CloseButton } from "./CloseButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
@@ -10,8 +9,6 @@ import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Title } from "~/app/components/Title.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 interface Props {
   word: string;
