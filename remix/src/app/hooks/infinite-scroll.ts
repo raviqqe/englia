@@ -8,7 +8,9 @@ export const useInfiniteScroll = (
   const { ref, visible } = useVisible();
 
   useAsync(async () => {
-    await callback();
+    if (visible) {
+      await callback();
+    }
   }, [callback, visible]);
 
   return ref;
