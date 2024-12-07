@@ -1,5 +1,4 @@
-import { identity, once } from "@raviqqe/loscore";
-import { sleep } from "@raviqqe/loscore/async";
+import { delay, identity, once } from "es-toolkit";
 import { useAsync } from "@raviqqe/react-hooks";
 import { useEffect, useMemo, useState } from "react";
 
@@ -7,14 +6,14 @@ interface AsyncIterableState<T> {
   done: boolean;
   loading: boolean;
   next: () => Promise<void>;
-  value: T[] | null;
+  value: T[];
 }
 
 interface AutomaticAsyncIterableState<T> {
   done: boolean;
   error: unknown;
   loading: boolean;
-  value: T[] | null;
+  value: T[];
 }
 
 const chunk = <T>(value: T) => [value];
@@ -35,18 +34,12 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
-  const [state, setState] = useState<{
-    iterator: AsyncIterator<S> | undefined;
-    value: T[] | null;
-  }>({
-    iterator,
-    value: null,
-  });
+  const [value, setValue] = useState<T[]>([]);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setState({ iterator, value: null });
+    setValue([]);
     setDone(false);
   }, [iterator]);
 
@@ -61,26 +54,17 @@ const usePreprocessedAsyncIterable = <T, S>(
 
         // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
         // This probably prevents a loading flag from being set back to false in a synchronous way.
-        await sleep(0);
+        await delay(0);
         const result = await iterator.next();
 
-        setState((state) =>
-          iterator === state.iterator
-            ? {
-                iterator,
-                value: result.done
-                  ? (state.value ?? [])
-                  : [...(state.value ?? []), ...preprocess(result.value)],
-              }
-            : state,
-        );
+        setValue((value) => [...value, ...preprocess(result.value)]);
         setDone(result.done ?? false);
         setLoading(false);
       }),
-    [preprocess, iterator, state.value],
+    [preprocess, iterator],
   );
 
-  return { done, loading, next, value: state.value };
+  return { done, loading, next, value };
 };
 
 export const useAutomaticAsyncIterable = <T>(
@@ -102,6 +86,6 @@ const useAutomaticAsyncIterableState = <T>({
   const { error } = useAsync(next, [next]);
 
   return error
-    ? { done: true, error, loading: false, value: null }
+    ? { done: true, error, loading: false, value: [] }
     : { done, error: undefined, loading, value };
 };
