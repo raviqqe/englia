@@ -6,14 +6,14 @@ interface AsyncIterableState<T> {
   done: boolean;
   loading: boolean;
   next: () => Promise<void>;
-  value: T[];
+  value: T[] | null;
 }
 
 interface AutomaticAsyncIterableState<T> {
   done: boolean;
   error: unknown;
   loading: boolean;
-  value: T[];
+  value: T[] | null;
 }
 
 const chunk = <T>(value: T) => [value];
@@ -34,12 +34,12 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
-  const [value, setValue] = useState<T[]>([]);
+  const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setValue([]);
+    setValue(null);
     setDone(false);
   }, [iterator]);
 
@@ -58,7 +58,7 @@ const usePreprocessedAsyncIterable = <T, S>(
         const result = await iterator.next();
 
         setValue((value) =>
-          result.done ? value : [...value, ...preprocess(result.value)],
+          result.done ? value : [...(value ?? []), ...preprocess(result.value)],
         );
         setDone(result.done ?? false);
         setLoading(false);
@@ -88,6 +88,6 @@ const useAutomaticAsyncIterableState = <T>({
   const { error } = useAsync(next, [next]);
 
   return error
-    ? { done: true, error, loading: false, value: [] }
+    ? { done: true, error, loading: false, value: null }
     : { done, error: undefined, loading, value };
 };
