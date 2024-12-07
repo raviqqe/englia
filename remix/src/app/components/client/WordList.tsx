@@ -23,6 +23,8 @@ import { useFake } from "~/app/hooks/fake.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
+import { PreviewFlatButton } from "../PreviewFlatButton.js";
+import { useLocalStorage } from "react-use";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
@@ -43,6 +45,10 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     onLoadMore: next,
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [preview = false, setPreview] = useLocalStorage(
+    "word-list-preview",
+    false,
+  );
   const [deletingWords, setDeletingWords] = useState(false);
   const navigate = useNavigate();
 
@@ -58,6 +64,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
         ) : (
           <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
             <MenuBox onMouseLeave={() => setMenuOpen(false)}>
+              <PreviewFlatButton preview={preview} onChange={setPreview} />
               <FlatButton
                 icon={<MdDriveFileRenameOutline />}
                 onClick={async () => {
