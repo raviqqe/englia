@@ -1,7 +1,7 @@
 import { type JSX } from "react";
-import { FlatButton } from "../FlatButton";
-import { PillIcon } from "../icons/PillIcon";
-import { PreviewIcon } from "../icons/PreviewIcon";
+import { FlatButton } from "./FlatButton";
+import { PillIcon } from "./icons/PillIcon";
+import { PreviewIcon } from "./icons/PreviewIcon";
 
 interface Props {
   onChange: (preview: boolean) => void;
