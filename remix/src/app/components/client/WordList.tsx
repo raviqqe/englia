@@ -6,27 +6,27 @@ import { type JSX, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { useNavigate } from "react-router";
+import { useLocalStorage } from "react-use";
 import { Button } from "../Button.js";
 import { FlatButton } from "../FlatButton.js";
 import { Loading } from "../Loading.js";
 import { MenuBox } from "../MenuBox.js";
 import { Message } from "../Message.js";
+import { PreviewFlatButton } from "../PreviewFlatButton.js";
 import { ThreeDotMenu } from "../ThreeDotMenu.js";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordPillButton } from "../WordPillButton.js";
 import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import { CloseIcon } from "../icons/CloseIcon.js";
 import { DeleteIcon } from "../icons/DeleteIcon.js";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import styles from "./WordList.module.css";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
-import { PreviewFlatButton } from "../PreviewFlatButton.js";
-import { useLocalStorage } from "react-use";
-import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
-import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 
 const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
@@ -66,7 +66,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
         ) : (
           <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
             <MenuBox onMouseLeave={() => setMenuOpen(false)}>
-              <PreviewFlatButton preview={preview} onChange={setPreview} />
+              <PreviewFlatButton onChange={setPreview} preview={preview} />
               <FlatButton
                 icon={<MdDriveFileRenameOutline />}
                 onClick={async () => {
