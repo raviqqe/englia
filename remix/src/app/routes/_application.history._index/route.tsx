@@ -12,7 +12,7 @@ export const meta: MetaFunction = ({ matches }) =>
 
 export default (): JSX.Element => {
   const [preview = false, setPreview] = useLocalStorage(
-    "search-history-mode",
+    "search-history-preview",
     false,
   );
 
