@@ -1,5 +1,5 @@
-import { delay, identity, once } from "es-toolkit";
 import { useAsync } from "@raviqqe/react-hooks";
+import { delay, identity, once } from "es-toolkit";
 import { useEffect, useMemo, useState } from "react";
 
 interface AsyncIterableState<T> {
@@ -57,7 +57,9 @@ const usePreprocessedAsyncIterable = <T, S>(
         await delay(0);
         const result = await iterator.next();
 
-        setValue((value) => [...value, ...preprocess(result.value)]);
+        setValue((value) =>
+          result.done ? value : [...value, ...preprocess(result.value)],
+        );
         setDone(result.done ?? false);
         setLoading(false);
       }),
