@@ -1,4 +1,4 @@
-import { WordDefinitionFinder } from "@dictionary/application/application";
+import { WordDefinitionFinder } from "@dictionary/application";
 import { dictionaryService } from "./dictionary-service.js";
 
 // TODO Track definition events.

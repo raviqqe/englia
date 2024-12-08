@@ -6,8 +6,8 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/main.d.ts",
-      "default": "./dist/main.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./test": {
       "types": "./dist/test.d.ts",

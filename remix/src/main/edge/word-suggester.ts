@@ -1,4 +1,4 @@
-import { WordSuggester } from "@dictionary/application/application";
+import { WordSuggester } from "@dictionary/application";
 import configuration from "@dictionary/application/configuration";
 import { wordSuggestionService } from "./word-suggestion-service.js";
 
