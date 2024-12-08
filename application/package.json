@@ -75,7 +75,6 @@
     "encoding": "^0.1.13",
     "esbuild": "^0.24.0",
     "eslint": "^9.14.0",
-    "rslib": "^0.0.10",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "typescript-plugin-css-modules": "^5.1.0",
