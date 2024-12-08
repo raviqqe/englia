@@ -20,7 +20,7 @@ import { CloseIcon } from "../icons/CloseIcon.js";
 import { DeleteIcon } from "../icons/DeleteIcon.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import styles from "./WordList.module.css";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { useFake } from "~/app/hooks/fake.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";

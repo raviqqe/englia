@@ -1,7 +1,7 @@
 import { type JSX, useEffect } from "react";
 import { useExampleForm } from "./hooks/example.js";
 import { Select } from "~/app/components/Select.js";
-import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {

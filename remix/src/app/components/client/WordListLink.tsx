@@ -5,7 +5,7 @@ import { type JSX, memo, useMemo } from "react";
 import { Link } from "react-router";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.css";
-import { useAutomaticFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useAutomaticFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
 interface Props {

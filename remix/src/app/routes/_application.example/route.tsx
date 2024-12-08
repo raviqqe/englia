@@ -8,7 +8,7 @@ import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

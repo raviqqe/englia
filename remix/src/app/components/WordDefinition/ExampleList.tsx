@@ -10,7 +10,7 @@ import { Loading } from "../Loading.js";
 import { DefinitionComplement } from "./DefinitionComplement.js";
 import styles from "./ExampleList.module.css";
 import { useExample } from "./hooks/example.js";
-import { useAutomaticAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {

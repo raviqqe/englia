@@ -7,7 +7,7 @@ import { Dialog } from "~/app/components/Dialog.js";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Title } from "~/app/components/Title.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
 interface Props {

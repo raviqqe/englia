@@ -9,7 +9,7 @@ import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js
 import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";

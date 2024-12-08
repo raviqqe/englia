@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { useAsync } from "react-use";
-import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 
 export const useSignInRedirect = (): void => {

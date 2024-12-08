@@ -8,7 +8,7 @@ import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
 interface Props {

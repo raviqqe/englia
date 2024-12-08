@@ -15,7 +15,7 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
+import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { searchHistoryLister } from "~/main/client/search-history-lister.js";

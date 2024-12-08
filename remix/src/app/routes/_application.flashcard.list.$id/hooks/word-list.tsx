@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router";
 import { useSessionStorage } from "react-use";
-import { useAsyncMemo } from "~/app/hooks/async-memo.js";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 
