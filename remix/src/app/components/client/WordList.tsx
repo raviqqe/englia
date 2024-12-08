@@ -22,10 +22,10 @@ import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import styles from "./WordList.module.css";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
+import { useInfiniteScroll } from "~/app/hooks/infinite-scroll.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
-import { useInfiniteScroll } from "~/app/hooks/infinite-scroll.js";
 
 interface Props {
   list: domain.WordList;

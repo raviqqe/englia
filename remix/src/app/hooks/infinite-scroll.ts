@@ -1,9 +1,9 @@
-import { Ref } from "react";
-import { useVisible } from "./visible";
 import { useAsync } from "@raviqqe/react-hooks";
+import { type Ref } from "react";
+import { useVisible } from "./visible";
 
 export const useInfiniteScroll = (
-  callback: () => void | Promise<void>,
+  callback: () => Promise<void> | void,
 ): Ref<HTMLDivElement> => {
   const { ref, visible } = useVisible();
 
