@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 
 interface ExampleForm {
@@ -16,7 +10,7 @@ interface ExampleForm {
   word: string;
 }
 
-const FormContext = createContext<ExampleForm>({
+const Context = createContext<ExampleForm>({
   description: "",
   partOfSpeech: "",
   setDescription: () => {
@@ -31,7 +25,7 @@ const FormContext = createContext<ExampleForm>({
   word: "",
 });
 
-export const useExampleForm = (): ExampleForm => useContext(FormContext);
+export const useExampleForm = (): ExampleForm => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -49,7 +43,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const [word, setWord] = useState(parameters.word ?? "");
 
   return (
-    <FormContext.Provider
+    <Context
       value={{
         description,
         partOfSpeech,
@@ -60,6 +54,6 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
       }}
     >
       {children}
-    </FormContext.Provider>
+    </Context>
   );
 };
