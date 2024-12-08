@@ -3,7 +3,7 @@ import { WordListUpdater } from "./word-list-updater.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const updater = new WordListUpdater(
   authenticationController,

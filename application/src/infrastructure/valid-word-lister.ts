@@ -3,7 +3,7 @@ import { last } from "@raviqqe/loscore";
 import { toArray } from "@raviqqe/loscore/async";
 import asyncPool from "tiny-async-pool";
 import { array, boolean, number, object, parse, string } from "valibot";
-import { type WordExistenceChecker } from "@/application/word-existence-checker.js";
+import { type WordExistenceChecker } from "~/application/word-existence-checker.js";
 
 const responseSchema = object({
   errors: array(object({})),

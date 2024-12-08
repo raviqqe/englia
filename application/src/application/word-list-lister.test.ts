@@ -5,7 +5,7 @@ import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 

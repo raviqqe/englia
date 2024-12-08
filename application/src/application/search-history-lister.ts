@@ -3,7 +3,7 @@ import { flatSlice } from "@raviqqe/loscore/async";
 import {
   type AuthenticationController,
   type SearchHistoryRepository,
-} from "@/infrastructure.js";
+} from "~/infrastructure.js";
 
 export class SearchHistoryLister {
   constructor(

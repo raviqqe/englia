@@ -3,7 +3,7 @@ import { WordListFinder } from "./word-list-finder.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const list = { id: "1", name: "foo", time: new Date() };
 const finder = new WordListFinder(authenticationController, wordListRepository);

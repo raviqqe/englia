@@ -4,7 +4,7 @@ import { WordListWordLister } from "./word-list-word-lister.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const lister = new WordListWordLister(
   authenticationController,

@@ -4,7 +4,7 @@ import { SubscriptionChecker } from "./subscription-checker.js";
 import {
   authenticationController,
   currentUserRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 for (const testCase of [
   {

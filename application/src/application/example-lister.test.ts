@@ -7,7 +7,7 @@ import {
   dictionaryService,
   exampleGenerationService,
   wordEventRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const lister = new ExampleLister(
   exampleGenerationService,
