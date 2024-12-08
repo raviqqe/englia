@@ -17,7 +17,7 @@ export const ErrorBoundary = (): JSX.Element => {
 
   return (
     <ApplicationContainer className={styles.container}>
-      <div className={styles.content}>
+      <div className={classNames(styles.content, styles.error)}>
         {isRouteErrorResponse(error)
           ? `${error.status} ${error.statusText}`
           : error instanceof Error
