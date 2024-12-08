@@ -5,14 +5,14 @@ interface QuotationState {
   setOn: (on: boolean) => void;
 }
 
-const QuotationContext = createContext<QuotationState>({
+const Context = createContext<QuotationState>({
   on: false,
   setOn: () => {
     // Do nothing.
   },
 });
 
-export const useQuotation = (): QuotationState => use(QuotationContext);
+export const useQuotation = (): QuotationState => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -21,5 +21,5 @@ interface Props {
 export const QuotationProvider = ({ children }: Props): JSX.Element => {
   const [on, setOn] = useState(false);
 
-  return <QuotationContext value={{ on, setOn }}>{children}</QuotationContext>;
+  return <Context value={{ on, setOn }}>{children}</Context>;
 };
