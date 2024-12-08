@@ -1,7 +1,6 @@
+import { useAsyncMemo, useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import { type JSX, useMemo } from "react";
 import { AiExampleList } from "~/app/components/AiExampleList.js";
-import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
-import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {

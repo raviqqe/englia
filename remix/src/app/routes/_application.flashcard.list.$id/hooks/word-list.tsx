@@ -1,5 +1,6 @@
 import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import {
   createContext,
   type JSX,
@@ -10,7 +11,6 @@ import {
 } from "react";
 import { useNavigate } from "react-router";
 import { useSessionStorage } from "react-use";
-import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 

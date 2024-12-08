@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
-import { useInfiniteScroll } from "@raviqqe/react-hooks";
+import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo } from "react";
 import { Footer } from "../Footer.js";
@@ -15,7 +15,6 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useFlatAsyncIterable } from "@raviqqe/react-hooks";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { searchHistoryLister } from "~/main/client/search-history-lister.js";

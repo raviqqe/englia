@@ -3,6 +3,7 @@ import {
   getAttributedDescription,
   parseList,
 } from "@dictionary/domain";
+import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import { type JSX, useMemo } from "react";
 import { AiBadge } from "../AiBadge.js";
 import { LinkedText } from "../LinkedText.js";
@@ -10,7 +11,6 @@ import { Loading } from "../Loading.js";
 import { DefinitionComplement } from "./DefinitionComplement.js";
 import styles from "./ExampleList.module.css";
 import { useExample } from "./hooks/example.js";
-import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 interface Props {

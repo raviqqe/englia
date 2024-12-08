@@ -1,3 +1,4 @@
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { type JSX, Suspense } from "react";
 import { type MetaFunction, useSearchParams } from "react-router";
 import { ExampleForm } from "./ExampleForm.js";
@@ -8,7 +9,6 @@ import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { GoogleAd } from "~/app/components/client/GoogleAd.js";
-import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

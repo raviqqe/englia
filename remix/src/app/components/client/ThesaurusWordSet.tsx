@@ -1,10 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeThesaurusWordProbabilities } from "@dictionary/domain";
+import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import { type JSX, useMemo } from "react";
 import { Message } from "../Message.js";
 import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useAutomaticAsyncIterable } from "@raviqqe/react-hooks";
 import utilityStyles from "~/app/utility.module.css";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

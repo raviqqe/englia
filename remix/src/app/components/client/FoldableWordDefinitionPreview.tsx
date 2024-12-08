@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { type JSX } from "react";
 import {
@@ -8,7 +9,6 @@ import {
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
-import { useAsyncMemo } from "@raviqqe/react-hooks";
 import utilityStyles from "~/app/utility.module.css";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 

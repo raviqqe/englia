@@ -1,5 +1,5 @@
-import { type JSX, Suspense } from "react";
 import { useAsyncMemo } from "@raviqqe/react-hooks";
+import { type JSX, Suspense } from "react";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
 const suggestWords = (word: string) => clientApiClient.suggestWords(word);
