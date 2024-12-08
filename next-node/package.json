@@ -23,7 +23,7 @@
   "dependencies": {
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
-    "@raviqqe/loscore": "^0.2.7",
+    "@raviqqe/loscore": "^0.2.10",
     "@vercel/og": "^0.6.3",
     "cspell": "^8.16.1",
     "next": "^15.0.4",
