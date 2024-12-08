@@ -1,4 +1,8 @@
-import { useInfiniteScroll, useMemoRetry } from "@raviqqe/react-hooks";
+import {
+  useFlatAsyncIterable,
+  useInfiniteScroll,
+  useMemoRetry,
+} from "@raviqqe/react-hooks";
 import { type JSX } from "react";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
@@ -9,7 +13,6 @@ import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { CreateListButton } from "~/app/components/client/CreateListButton.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";

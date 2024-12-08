@@ -1,4 +1,4 @@
-import { useInfiniteScroll } from "@raviqqe/react-hooks";
+import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, useMemo } from "react";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
@@ -9,7 +9,6 @@ import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js
 import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";

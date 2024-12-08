@@ -1,4 +1,4 @@
-import { useInfiniteScroll } from "@raviqqe/react-hooks";
+import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, Suspense, useMemo } from "react";
 import styles from "./AddToListModal.module.css";
 import { CloseButton } from "./CloseButton.js";
@@ -7,7 +7,6 @@ import { Dialog } from "~/app/components/Dialog.js";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Title } from "~/app/components/Title.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
 interface Props {
