@@ -14,8 +14,8 @@ export default defineConfig({
     entry: {
       index: "./src/index.ts",
       infrastructure: "./src/infrastructure.ts",
-      edgeIndfrastructure: "./src/infrastructure/edge.ts",
-      nodeIndfrastructure: "./src/infrastructure/node.ts",
+      "infrastructure/edge": "./src/infrastructure/edge.ts",
+      "infrastructure/node": "./src/infrastructure/node.ts",
       configuration: "./src/configuration.ts",
     },
   },
