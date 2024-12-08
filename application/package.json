@@ -50,7 +50,7 @@
     "@dictionary/wiktionary": "file:../wiktionary",
     "@googleapis/androidpublisher": "^22.0.0",
     "@raviqqe/hidash": "^2.0.2",
-    "@raviqqe/loscore": "^0.2.7",
+    "@raviqqe/loscore": "^0.2.10",
     "@raviqqe/prompt-engine": "^0.2.1",
     "@raviqqe/tsconfig": "^1.2.0",
     "dayjs": "^1.11.13",
