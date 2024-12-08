@@ -15,7 +15,7 @@
     }
   },
   "scripts": {
-    "build": "rslib build",
+    "build": "tsc",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
     "fixture:update": "src/scripts/update_fixtures.sh",
