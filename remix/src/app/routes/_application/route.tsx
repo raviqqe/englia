@@ -10,6 +10,7 @@ import { Button } from "~/app/components/Button.js";
 import { CookieConsent } from "~/app/components/client/CookieConsent.js";
 import { NetworkStatus } from "~/app/components/client/NetworkStatus.js";
 import { SettingsProvider } from "~/app/hooks/settings.js";
+import classNames from "classnames";
 
 export const ErrorBoundary = (): JSX.Element => {
   const error = useRouteError();
