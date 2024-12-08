@@ -10,7 +10,7 @@ interface ExampleForm {
   word: string;
 }
 
-const FormContext = createContext<ExampleForm>({
+const Context = createContext<ExampleForm>({
   description: "",
   partOfSpeech: "",
   setDescription: () => {
@@ -25,7 +25,7 @@ const FormContext = createContext<ExampleForm>({
   word: "",
 });
 
-export const useExampleForm = (): ExampleForm => use(FormContext);
+export const useExampleForm = (): ExampleForm => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -43,7 +43,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const [word, setWord] = useState(parameters.word ?? "");
 
   return (
-    <FormContext
+    <Context
       value={{
         description,
         partOfSpeech,
@@ -54,6 +54,6 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
       }}
     >
       {children}
-    </FormContext>
+    </Context>
   );
 };

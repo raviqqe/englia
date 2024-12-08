@@ -5,14 +5,14 @@ interface ExampleState {
   setOn: (on: boolean) => void;
 }
 
-const ExampleContext = createContext<ExampleState>({
+const Context = createContext<ExampleState>({
   on: false,
   setOn: () => {
     // Do nothing.
   },
 });
 
-export const useExample = (): ExampleState => use(ExampleContext);
+export const useExample = (): ExampleState => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -21,5 +21,5 @@ interface Props {
 export const ExampleProvider = ({ children }: Props): JSX.Element => {
   const [on, setOn] = useState(false);
 
-  return <ExampleContext value={{ on, setOn }}>{children}</ExampleContext>;
+  return <Context value={{ on, setOn }}>{children}</Context>;
 };
