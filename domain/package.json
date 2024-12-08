@@ -19,7 +19,7 @@
     }
   },
   "scripts": {
-    "build": "../tools/build_library.sh",
+    "build": "rslib build",
     "lint": "npm run lint:js && npm run lint:spell",
     "lint:js": "eslint --cache src",
     "lint:spell": "cspell '**/*.{md,ts}'",

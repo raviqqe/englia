@@ -27,7 +27,7 @@
     }
   },
   "scripts": {
-    "build": "../tools/build_library.sh",
+    "build": "rslib build",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
