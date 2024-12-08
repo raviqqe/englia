@@ -1,7 +1,5 @@
-import { useMemoRetry } from "@raviqqe/react-hooks";
-import { defaultImport } from "default-import";
+import { useInfiniteScroll, useMemoRetry } from "@raviqqe/react-hooks";
 import { type JSX } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -16,20 +14,14 @@ import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
-
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Lists") }]);
 
 export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
-  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value: lists } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
 
   return (
     <main className={styles.container}>

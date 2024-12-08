@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { minLength, parse, pipe, string, tuple } from "valibot";
-import { parseDefinition } from "../main.js";
+import { parseDefinition } from "../index.js";
 
 const [, , path] = parse(
   tuple([string(), string(), pipe(string(), minLength(1))]),

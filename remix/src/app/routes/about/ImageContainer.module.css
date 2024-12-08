@@ -16,7 +16,7 @@
   max-width: 100%;
   opacity: 0;
 
-  &.visible {
+  &.viewed {
     animation: animation 0.5s ease-out forwards;
   }
 }

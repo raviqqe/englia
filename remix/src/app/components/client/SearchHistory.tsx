@@ -1,24 +1,24 @@
 import configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
-import { map, zip } from "@raviqqe/loscore";
-import { defaultImport } from "default-import";
+import { useInfiniteScroll } from "@raviqqe/react-hooks";
+import { zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
 import { Loading } from "../Loading.js";
 import { Message } from "../Message.js";
+import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordGroup } from "../WordGroup.js";
 import { WordPillLink } from "../WordPillLink.js";
+import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
+import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { searchHistoryLister } from "~/main/client/search-history-lister.js";
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -35,22 +35,18 @@ const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
 }));
 
 interface Props {
+  preview?: boolean;
   renderWord?: (word: string) => ReactNode;
 }
 
-export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
+export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo<AsyncIterable<SavedWord[]> | undefined>(
     () => searchHistoryLister.list(),
     [],
   );
-  const { done, loading, next, value } = useFlatAsyncIterable(iterable);
-
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
   const times = getTimes();
 
   const fake = useFake();
@@ -61,28 +57,35 @@ export const SearchHistory = ({ renderWord }: Props): JSX.Element => {
   ) : words.length ? (
     <div className={styles.container}>
       <div className={styles.wordGroups}>
-        {[
-          ...map(
-            zip(
-              [...times.map((time) => time.name), restTimeName],
-              groupSavedWords(
-                words,
-                times.map((time) => time.time),
-              ),
-            ),
-            ([name, words]) =>
-              name && words?.length ? (
-                <WordGroup key={name} title={name}>
-                  {words.map(
-                    ({ word }) =>
-                      renderWord?.(word) ?? (
-                        <WordPillLink key={word} word={word} />
-                      ),
-                  )}
-                </WordGroup>
-              ) : null,
+        {zip(
+          [...times.map(({ name }) => name), restTimeName],
+          groupSavedWords(
+            words,
+            times.map(({ time }) => time),
           ),
-        ]}
+        ).map(([name, words]) =>
+          name && words?.length ? (
+            <WordGroup key={name} title={name}>
+              {renderWord ? (
+                <WordPillList>
+                  {words.map(({ word }) => renderWord(word))}
+                </WordPillList>
+              ) : preview ? (
+                <WordDefinitionPreviewList>
+                  {words.map(({ word }) => (
+                    <WordDefinitionPreview key={word} word={word} />
+                  ))}
+                </WordDefinitionPreviewList>
+              ) : (
+                <WordPillList>
+                  {words.map(({ word }) => (
+                    <WordPillLink key={word} word={word} />
+                  ))}
+                </WordPillList>
+              )}
+            </WordGroup>
+          ) : null,
+        )}
         {!done && <Loading ref={ref} />}
       </div>
       {!settings.loading.signedIn && !settings.signedIn && (

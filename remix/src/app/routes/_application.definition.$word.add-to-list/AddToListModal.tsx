@@ -1,6 +1,5 @@
-import { defaultImport } from "default-import";
+import { useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, Suspense, useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
 import styles from "./AddToListModal.module.css";
 import { CloseButton } from "./CloseButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
@@ -11,20 +10,14 @@ import { Title } from "~/app/components/Title.js";
 import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
 
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
-
 interface Props {
   word: string;
 }
 
 export const AddToListModal = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => wordListLister.list(), []);
-  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value: lists } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
 
   return (
     <Dialog>

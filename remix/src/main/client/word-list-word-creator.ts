@@ -1,4 +1,4 @@
-import { WordListWordCreator } from "@dictionary/application/application";
+import { WordListWordCreator } from "@dictionary/application";
 import { authenticationController } from "./authentication-controller.js";
 import { wordListRepository } from "./word-list-repository.js";
 

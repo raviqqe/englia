@@ -1,4 +1,4 @@
-import { SimilarWordLister } from "@dictionary/application/application";
+import { SimilarWordLister } from "@dictionary/application";
 import configuration from "@dictionary/application/configuration";
 import { CloudflareBindingKvCache } from "@dictionary/application/infrastructure/edge";
 import { wordSuggestionService } from "./word-suggestion-service.js";
