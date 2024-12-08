@@ -13,6 +13,8 @@ export default defineConfig({
   source: {
     entry: {
       index: "./src/index.ts",
+      test: "./src/test.ts",
+      validation: "./src/validation.ts",
     },
   },
 });
