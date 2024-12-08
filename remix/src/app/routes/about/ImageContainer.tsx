@@ -1,6 +1,6 @@
 import { useVisible } from "@raviqqe/react-hooks";
 import classNames from "classnames/bind.js";
-import { type JSX, type ReactNode } from "react";
+import { type JSX, type ReactNode, useEffect, useState } from "react";
 import styles from "./ImageContainer.module.css";
 
 const classes = classNames.bind(styles);
@@ -11,9 +11,14 @@ interface Props {
 
 export const ImageContainer = ({ children }: Props): JSX.Element => {
   const { ref, visible } = useVisible<HTMLDivElement>();
+  const [viewed, setViewed] = useState(false);
+
+  useEffect(() => {
+    setViewed((viewed) => viewed || visible);
+  }, [visible]);
 
   return (
-    <div className={classes("container", { visible })} ref={ref}>
+    <div className={classes("container", { viewed })} ref={ref}>
       {children}
     </div>
   );
