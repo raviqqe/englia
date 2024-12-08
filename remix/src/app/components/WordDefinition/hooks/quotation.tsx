@@ -28,8 +28,8 @@ export const QuotationProvider = ({ children }: Props): JSX.Element => {
   const [on, setOn] = useState(false);
 
   return (
-    <QuotationContext.Provider value={{ on, setOn }}>
+    <QuotationContext value={{ on, setOn }}>
       {children}
-    </QuotationContext.Provider>
+    </QuotationContext>
   );
 };

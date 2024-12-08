@@ -49,7 +49,7 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
   const [word, setWord] = useState(parameters.word ?? "");
 
   return (
-    <FormContext.Provider
+    <FormContext
       value={{
         description,
         partOfSpeech,
@@ -60,6 +60,6 @@ export const ExampleFormProvider = ({ children }: Props): JSX.Element => {
       }}
     >
       {children}
-    </FormContext.Provider>
+    </FormContext>
   );
 };

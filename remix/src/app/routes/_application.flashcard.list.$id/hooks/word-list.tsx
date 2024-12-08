@@ -69,7 +69,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
   }, [id, allWords, setWords, navigate]);
 
   return (
-    <Context.Provider
+    <Context
       value={{
         list: list ?? null,
         next,
@@ -77,6 +77,6 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
       }}
     >
       {children}
-    </Context.Provider>
+    </Context>
   );
 };

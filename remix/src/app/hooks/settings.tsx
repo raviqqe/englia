@@ -92,7 +92,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   const [theme, setTheme] = useTheme();
 
   return (
-    <Context.Provider
+    <Context
       value={{
         loading: {
           signedIn: signInState.loading,
@@ -109,6 +109,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
       }}
     >
       {children}
-    </Context.Provider>
+    </Context>
   );
 };

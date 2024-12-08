@@ -28,8 +28,8 @@ export const ExampleProvider = ({ children }: Props): JSX.Element => {
   const [on, setOn] = useState(false);
 
   return (
-    <ExampleContext.Provider value={{ on, setOn }}>
+    <ExampleContext value={{ on, setOn }}>
       {children}
-    </ExampleContext.Provider>
+    </ExampleContext>
   );
 };
