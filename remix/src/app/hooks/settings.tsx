@@ -3,7 +3,7 @@ import {
   createContext,
   type JSX,
   type ReactNode,
-  useContext,
+  use,
   useEffect,
 } from "react";
 import useWindowFocus from "use-window-focus";
@@ -47,7 +47,7 @@ const initialSettings: Settings = {
 
 const Context = createContext(initialSettings);
 
-export const useSettings = (): Settings => useContext(Context);
+export const useSettings = (): Settings => use(Context);
 
 interface Props {
   children: ReactNode;

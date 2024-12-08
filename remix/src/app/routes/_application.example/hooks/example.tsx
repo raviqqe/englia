@@ -2,7 +2,7 @@ import {
   createContext,
   type JSX,
   type ReactNode,
-  useContext,
+  use,
   useState,
 } from "react";
 import { useParams, useSearchParams } from "react-router";
@@ -31,7 +31,7 @@ const FormContext = createContext<ExampleForm>({
   word: "",
 });
 
-export const useExampleForm = (): ExampleForm => useContext(FormContext);
+export const useExampleForm = (): ExampleForm => use(FormContext);
 
 interface Props {
   children: ReactNode;

@@ -5,7 +5,7 @@ import {
   type JSX,
   type ReactNode,
   useCallback,
-  useContext,
+  use,
   useMemo,
 } from "react";
 import { useNavigate } from "react-router";
@@ -26,7 +26,7 @@ const Context = createContext<State>({
   start: null,
 });
 
-export const useWordList = (): State => useContext(Context);
+export const useWordList = (): State => use(Context);
 
 interface Props {
   children: ReactNode;

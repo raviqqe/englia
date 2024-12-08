@@ -2,7 +2,7 @@ import {
   createContext,
   type JSX,
   type ReactNode,
-  useContext,
+  use,
   useState,
 } from "react";
 
@@ -18,7 +18,7 @@ const ExampleContext = createContext<ExampleState>({
   },
 });
 
-export const useExample = (): ExampleState => useContext(ExampleContext);
+export const useExample = (): ExampleState => use(ExampleContext);
 
 interface Props {
   children: ReactNode;

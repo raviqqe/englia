@@ -2,7 +2,7 @@ import {
   createContext,
   type JSX,
   type ReactNode,
-  useContext,
+  use,
   useState,
 } from "react";
 
@@ -18,7 +18,7 @@ const QuotationContext = createContext<QuotationState>({
   },
 });
 
-export const useQuotation = (): QuotationState => useContext(QuotationContext);
+export const useQuotation = (): QuotationState => use(QuotationContext);
 
 interface Props {
   children: ReactNode;
