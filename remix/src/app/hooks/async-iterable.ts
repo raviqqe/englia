@@ -1,6 +1,5 @@
-import { identity, once } from "@raviqqe/loscore";
-import { sleep } from "@raviqqe/loscore/async";
 import { useAsync } from "@raviqqe/react-hooks";
+import { delay, identity, once } from "es-toolkit";
 import { useEffect, useMemo, useState } from "react";
 
 interface AsyncIterableState<T> {
@@ -35,18 +34,12 @@ const usePreprocessedAsyncIterable = <T, S>(
     () => iterable?.[Symbol.asyncIterator](),
     [iterable],
   );
-  const [state, setState] = useState<{
-    iterator: AsyncIterator<S> | undefined;
-    value: T[] | null;
-  }>({
-    iterator,
-    value: null,
-  });
+  const [value, setValue] = useState<T[] | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setState({ iterator, value: null });
+    setValue(null);
     setDone(false);
   }, [iterator]);
 
@@ -61,26 +54,19 @@ const usePreprocessedAsyncIterable = <T, S>(
 
         // This is to yield before the first cached batch as a workaround for a bug in react-infinite-scroll-hook.
         // This probably prevents a loading flag from being set back to false in a synchronous way.
-        await sleep(0);
+        await delay(0);
         const result = await iterator.next();
 
-        setState((state) =>
-          iterator === state.iterator
-            ? {
-                iterator,
-                value: result.done
-                  ? (state.value ?? [])
-                  : [...(state.value ?? []), ...preprocess(result.value)],
-              }
-            : state,
+        setValue((value) =>
+          result.done ? value : [...(value ?? []), ...preprocess(result.value)],
         );
         setDone(result.done ?? false);
         setLoading(false);
       }),
-    [preprocess, iterator, state.value],
+    [preprocess, iterator, value],
   );
 
-  return { done, loading, next, value: state.value };
+  return { done, loading, next, value };
 };
 
 export const useAutomaticAsyncIterable = <T>(

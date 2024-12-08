@@ -1,6 +1,5 @@
-import { defaultImport } from "default-import";
 import { type JSX, useMemo } from "react";
-import defaultUseInfiniteScroll from "react-infinite-scroll-hook";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -17,8 +16,6 @@ import { flashcardWordListLister } from "~/main/client/flashcard-word-list-liste
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Flashcards") }]);
-
-const useInfiniteScroll = defaultImport(defaultUseInfiniteScroll);
 
 export default (): JSX.Element => {
   const settings = useSettings();
