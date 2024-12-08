@@ -4,7 +4,7 @@ import { SignInHandler } from "./sign-in-handler.js";
 import {
   authenticationController,
   cachedRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const handler = new SignInHandler(authenticationController, [cachedRepository]);
 

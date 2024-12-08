@@ -1,7 +1,7 @@
 import {
   type AuthenticationController,
   type CachedRepository,
-} from "@/infrastructure.js";
+} from "~/infrastructure.js";
 
 export class SignOutHandler {
   constructor(

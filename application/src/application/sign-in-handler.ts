@@ -2,7 +2,7 @@ import { type AuthenticationProvider } from "@dictionary/domain";
 import {
   type AuthenticationController,
   type CachedRepository,
-} from "@/infrastructure.js";
+} from "~/infrastructure.js";
 
 export class SignInHandler {
   constructor(

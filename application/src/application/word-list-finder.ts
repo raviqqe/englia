@@ -2,7 +2,7 @@ import { type WordList } from "@dictionary/domain";
 import {
   type AuthenticationController,
   type WordListRepository,
-} from "@/infrastructure.js";
+} from "~/infrastructure.js";
 
 export class WordListFinder {
   constructor(

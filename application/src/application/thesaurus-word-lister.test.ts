@@ -3,7 +3,7 @@ import { beforeEach, expect, it } from "vitest";
 import { CanonicalFormFinder } from "./canonical-form-finder.js";
 import { ThesaurusWordLister } from "./thesaurus-word-lister.js";
 import { WordExistenceChecker } from "./word-existence-checker.js";
-import { dictionaryService, thesaurusService } from "@/infrastructure/test.js";
+import { dictionaryService, thesaurusService } from "~/infrastructure/test.js";
 
 const lister = new ThesaurusWordLister(
   thesaurusService,

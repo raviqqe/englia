@@ -4,7 +4,7 @@ import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const buildLister = (limit: number) =>
   new SearchHistoryLister(

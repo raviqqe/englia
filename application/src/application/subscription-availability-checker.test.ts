@@ -5,7 +5,7 @@ import {
   authenticationController,
   currentUserRepository,
   purchaseController,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const token = "foo";
 

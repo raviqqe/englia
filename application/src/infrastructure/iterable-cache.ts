@@ -1,4 +1,4 @@
-import { type Cache } from "@/infrastructure/cache.js";
+import { type Cache } from "~/infrastructure/cache.js";
 
 export class IterableCache<T> {
   constructor(private readonly cache: Cache<T[]>) {}

@@ -4,7 +4,7 @@ import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const creator = new WordListCreator(
   authenticationController,

@@ -7,7 +7,7 @@ import {
 } from "@raviqqe/loscore/async";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
-import { type ExampleOptions } from "@/application/example-lister.js";
+import { type ExampleOptions } from "~/application/example-lister.js";
 
 export class ExampleCache implements DeletableCache {
   constructor(private readonly cache: DeletableCache & StreamCache) {}
