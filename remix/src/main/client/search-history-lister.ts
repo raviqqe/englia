@@ -1,4 +1,4 @@
-import { SearchHistoryLister } from "@dictionary/application/application";
+import { SearchHistoryLister } from "@dictionary/application";
 import configuration from "@dictionary/application/configuration";
 import { authenticationController } from "./authentication-controller.js";
 import { localSearchHistoryRepository } from "./local-search-history-repository.js";

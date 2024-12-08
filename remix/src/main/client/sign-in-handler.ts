@@ -1,4 +1,4 @@
-import { SignInHandler } from "@dictionary/application/application";
+import { SignInHandler } from "@dictionary/application";
 import { authenticationController } from "./authentication-controller.js";
 import { cachedRepositories } from "./cache-repositories.js";
 

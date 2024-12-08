@@ -5,9 +5,9 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./application": {
-      "types": "./dist/application.d.ts",
-      "default": "./dist/application.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./infrastructure": {
       "types": "./dist/infrastructure.d.ts",
@@ -27,7 +27,7 @@
     }
   },
   "scripts": {
-    "build": "../tools/build_library.sh",
+    "build": "rslib build && cp src/configuration.json dist",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
@@ -69,6 +69,7 @@
     "@cloudflare/workers-types": "^4.20241205.0",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^4.1.6",
+    "@rslib/core": "^0.1.3",
     "@types/node": "^22.10.1",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",

@@ -1,4 +1,4 @@
-import { CanonicalFormFinder } from "@dictionary/application/application";
+import { CanonicalFormFinder } from "@dictionary/application";
 import { dictionaryService } from "./dictionary-service.js";
 
 export const canonicalFormFinder = new CanonicalFormFinder(dictionaryService);

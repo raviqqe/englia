@@ -1,4 +1,4 @@
-import { SubscriptionAvailabilityChecker } from "@dictionary/application/application";
+import { SubscriptionAvailabilityChecker } from "@dictionary/application";
 import { authenticationController } from "./authentication-controller.js";
 import { currentUserRepository } from "./current-user-repository.js";
 import { purchaseController } from "./purchase-controller.js";
