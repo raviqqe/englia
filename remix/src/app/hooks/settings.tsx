@@ -1,11 +1,5 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  use,
-  useEffect,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import useWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";

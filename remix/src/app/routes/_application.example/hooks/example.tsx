@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  use,
-  useState,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 
 interface ExampleForm {
