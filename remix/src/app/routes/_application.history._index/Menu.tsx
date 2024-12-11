@@ -23,6 +23,7 @@ export const Menu = ({ onPreviewChange, preview }: Props): JSX.Element => {
     <>
       <ThreeDotMenu onOpen={() => setMenuOpen(true)} open={menuOpen}>
         <MenuBox onMouseLeave={() => setMenuOpen(false)}>
+          <PreviewFlatButton onChange={onPreviewChange} preview={preview} />
           <FlatButton
             disabled={!signedIn}
             icon={<AddIcon />}
@@ -30,7 +31,6 @@ export const Menu = ({ onPreviewChange, preview }: Props): JSX.Element => {
           >
             Add to list
           </FlatButton>
-          <PreviewFlatButton onChange={onPreviewChange} preview={preview} />
           <FlatButton
             icon={<CloseIcon />}
             onClick={() => setMenuOpen(false)}
