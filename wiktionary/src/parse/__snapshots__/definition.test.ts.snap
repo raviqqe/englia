@@ -8299,7 +8299,7 @@ exports[`parses a page of thirteener 1`] = `
               "quotations": [
                 {
                   "material": "1849, Herman Melville, “He is Put into the Larboard Watch; Gets Sea-sick; and Relates Some Other of His Experiences”, in Redburn: His First Voyage. […], 1st American edition, New York, N.Y.: Harper & Brothers, […], page 56",
-                  "quotation": "At last they were all chosen [for the watch] but me; and it was the chief mate's next turn to choose; though there could be little choosing in my case since I was a thirteener, and must, whether or not, go over to the next column, like the odd figure you carry along when you do a sum in addition.A figurative use, referring to the narrator being the last person to be chosen.",
+                  "quotation": "At last they were all chosen [for the watch] but me; and it was the chief mate's next turn to choose; though there could be little choosing in my case since I was a thirteener, and must, whether or not, go over to the next column, like the odd figure you carry along when you do a sum in addition. A figurative use, referring to the narrator being the last person to be chosen.",
                 },
                 {
                   "material": "1870 December 23, “Hash”, in The Harvard Advocate, volume X, number VI, Cambridge, Mass.: Students of Harvard College, page 89, column 1",
@@ -8370,7 +8370,7 @@ exports[`parses a page of thirteener 1`] = `
               "quotations": [
                 {
                   "material": "1910, George Saintsbury, “Origins of Lines and Stanzas”, in Historical Manual of English Prosody, London: Macmillan and Co., […], book IV (Auxiliary Apparatus), page 325",
-                  "quotation": "[T]he peculiar Latin thirteener so popular in the Middle Ages, and best known by the lines attributed to Mapes—Meum est propositum in taberna mori [My purpose is to die in a tavern].The line is from a poem commonly called the Goliardic “Confession” (written c. 1163). Even though it is attributed by Saintsbury to Walter Map (1130 – c. 1209 or 1210), it is now generally thought to be by an anonymous poet known as the Archpoet (c. 1130 – c. 1165).",
+                  "quotation": "[T]he peculiar Latin thirteener so popular in the Middle Ages, and best known by the lines attributed to Mapes—Meum est propositum in taberna mori [My purpose is to die in a tavern]. The line is from a poem commonly called the Goliardic “Confession” (written c. 1163). Even though it is attributed by Saintsbury to Walter Map (1130 – c. 1209 or 1210), it is now generally thought to be by an anonymous poet known as the Archpoet (c. 1130 – c. 1165).",
                 },
                 {
                   "material": "1964, Vladimir Nabokov, “The Origination of Metrical Verse in Russia”, in Notes on Prosody […] (Bollingen Series; LXXIIa), New York, N.Y.: Bollingen Foundation, page 35",
