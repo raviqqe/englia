@@ -48,6 +48,7 @@ for (const page of [
   "sovereign",
   "suffocating",
   "synapse",
+  "thirteener",
 ]) {
   it(`parses a page of ${page}`, async () => {
     expect(
