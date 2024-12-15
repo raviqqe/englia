@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { ImageResponse } from "@vercel/og";
 import { notFound } from "next/navigation.js";
-import { array, nullable, parse, string } from "valibot";
+import { array, parse, string } from "valibot";
 import { OpenGraphWordDefinition } from "~/app/components/WordDefinition.js";
 
 const baseUrl = `https://${configuration.domain.main}`;
@@ -17,12 +17,9 @@ export const GET = async (
 
   url.pathname = "/api/parts-of-speech/v2";
   url.searchParams.set("input", JSON.stringify(word));
-  const partsOfSpeech = parse(
-    nullable(array(string())),
-    await (await fetch(url)).json(),
-  );
+  const partsOfSpeech = parse(array(string()), await (await fetch(url)).json());
 
-  if (!description || !partsOfSpeech?.length) {
+  if (!description || !partsOfSpeech.length) {
     notFound();
   }
 
