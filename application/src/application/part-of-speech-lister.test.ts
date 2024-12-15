@@ -38,9 +38,9 @@ it("lists parts of speech", async () => {
 });
 
 it("lists nothing for an empty word", async () => {
-  expect(await lister.list(" ")).toEqual(null);
+  expect(await lister.list(" ")).toEqual([]);
 });
 
 it("lists nothing for a non-existent word", async () => {
-  expect(await lister.list("jabberwock")).toBe(null);
+  expect(await lister.list("jabberwock")).toEqual([]);
 });
