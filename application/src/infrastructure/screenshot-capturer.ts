@@ -1,7 +1,7 @@
+import { writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import captureWebsite from "capture-website";
 import sharp from "sharp";
-import { writeFile } from "node:fs/promises";
 
 interface ScreenshotConfiguration {
   height: number;
