@@ -1,7 +1,6 @@
-import { execFile } from "node:child_process";
 import { basename, join } from "node:path";
-import { promisify } from "node:util";
 import captureWebsite from "capture-website";
+import sharp from "sharp";
 
 interface ScreenshotConfiguration {
   height: number;
@@ -42,10 +41,6 @@ export class ScreenshotCapturer {
       width: Math.round(width / scale),
     });
 
-    await promisify(execFile)("mogrify", [
-      "-resize",
-      `${width}x${height}!`,
-      file,
-    ]);
+    await sharp(file).resize(width, height).toFile(file);
   }
 }
