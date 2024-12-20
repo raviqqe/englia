@@ -1,6 +1,7 @@
 import { basename, join } from "node:path";
 import captureWebsite from "capture-website";
 import sharp from "sharp";
+import { writeFile } from "node:fs/promises";
 
 interface ScreenshotConfiguration {
   height: number;
@@ -41,6 +42,6 @@ export class ScreenshotCapturer {
       width: Math.round(width / scale),
     });
 
-    await sharp(file).resize(width, height).toFile(file);
+    await writeFile(file, await sharp(file).resize(width, height).toBuffer());
   }
 }
