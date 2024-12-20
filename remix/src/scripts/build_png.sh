@@ -23,11 +23,11 @@ for size in 16 32 48 64; do
   build_svg public/icon.svg $size public/icon-$size.png
 done
 
-magick public/icon.png -strip -resize 180x180 public/apple-touch-icon.png
-magick public/icon.png -strip -resize 300x300 public/microsoft-app-tile-icon.png
+sharp resize --optimize 180 180 <public/icon.png >public/apple-touch-icon.png
+sharp resize --optimize 300 300 <public/icon.png >public/microsoft-app-tile-icon.png
 
 for file in asset/*.jpg; do
-  magick $file -strip -colorspace gray -define webp:target-size=100KB public/$(basename ${file%.*}.webp)
+  sharp greyscale --optimize --quality 1 <$file >public/$(basename ${file%.*}.webp)
 done
 
 for file in \
