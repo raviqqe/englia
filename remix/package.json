@@ -48,7 +48,7 @@
     "@sentry/cloudflare": "^8.47.0",
     "@sentry/react": "^8.47.0",
     "classnames": "^2.5.1",
-    "cspell": "^8.17.0",
+    "cspell": "^8.17.1",
     "es-toolkit": "^1.30.1",
     "isbot": "^5.1.18",
     "onerpc": "^0.5.5",

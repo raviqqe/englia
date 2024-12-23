@@ -16,7 +16,7 @@
     "build": "nx run-many -t build"
   },
   "devDependencies": {
-    "cspell": "^8.17.0",
+    "cspell": "^8.17.1",
     "eslint": "^9.17.0",
     "nx": "^20.2.2"
   }
