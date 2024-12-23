@@ -1,12 +1,12 @@
 import { getPartsOfSpeech } from "@dictionary/domain";
-import { type DictionaryService } from "@/infrastructure.js";
+import { type DictionaryService } from "~/infrastructure.js";
 
 export class PartOfSpeechLister {
   constructor(private readonly dictionaryService: DictionaryService) {}
 
-  public async list(word: string): Promise<string[] | null> {
+  public async list(word: string): Promise<string[]> {
     const definition = await this.dictionaryService.search(word);
 
-    return definition && getPartsOfSpeech(definition);
+    return definition ? getPartsOfSpeech(definition) : [];
   }
 }

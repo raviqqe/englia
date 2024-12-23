@@ -1,6 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
-import { useMemoRetry } from "@raviqqe/react-hooks";
+import {
+  useFlatAsyncIterable,
+  useInfiniteScroll,
+  useMemoRetry,
+} from "@raviqqe/react-hooks";
 import { type JSX, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { useNavigate } from "react-router";
@@ -20,9 +24,7 @@ import { CloseIcon } from "../icons/CloseIcon.js";
 import { DeleteIcon } from "../icons/DeleteIcon.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import styles from "./WordList.module.css";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
-import { useInfiniteScroll } from "~/app/hooks/infinite-scroll.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";
 import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
@@ -38,7 +40,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     [list.id],
   );
   const { done, next, value } = useFlatAsyncIterable(iterable);
-  const ref = useInfiniteScroll(next);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
   const [menuOpen, setMenuOpen] = useState(false);
   const [preview = true, setPreview] = useLocalStorage(
     "word-list-preview",

@@ -6,7 +6,7 @@ import {
   buildCache,
   errorReporter,
   wordsOfTheDayService,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const cache = buildCache<string[]>();
 const finder = new WordsOfTheDayLister(

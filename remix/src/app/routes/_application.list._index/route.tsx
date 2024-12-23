@@ -1,6 +1,9 @@
-import { useMemoRetry } from "@raviqqe/react-hooks";
+import {
+  useFlatAsyncIterable,
+  useInfiniteScroll,
+  useMemoRetry,
+} from "@raviqqe/react-hooks";
 import { type JSX } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -10,7 +13,6 @@ import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { CreateListButton } from "~/app/components/client/CreateListButton.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
@@ -21,12 +23,8 @@ export const meta: MetaFunction = ({ matches }) =>
 export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
-  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value: lists } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
 
   return (
     <main className={styles.container}>

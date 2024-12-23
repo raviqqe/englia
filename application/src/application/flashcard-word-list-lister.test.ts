@@ -5,7 +5,7 @@ import { WordListLister } from "./word-list-lister.js";
 import {
   authenticationController,
   wordListRepository,
-} from "@/infrastructure/test.js";
+} from "~/infrastructure/test.js";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 

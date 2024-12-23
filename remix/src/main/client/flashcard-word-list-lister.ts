@@ -1,4 +1,4 @@
-import { FlashcardWordListLister } from "@dictionary/application/application";
+import { FlashcardWordListLister } from "@dictionary/application";
 import { wordListLister } from "./word-list-lister.js";
 import { wordListRepository } from "./word-list-repository.js";
 

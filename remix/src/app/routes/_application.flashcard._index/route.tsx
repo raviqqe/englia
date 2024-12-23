@@ -1,5 +1,5 @@
+import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -9,7 +9,6 @@ import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js
 import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
 import { WordListLink } from "~/app/components/client/WordListLink.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";
@@ -20,12 +19,8 @@ export const meta: MetaFunction = ({ matches }) =>
 export default (): JSX.Element => {
   const settings = useSettings();
   const iterable = useMemo(() => flashcardWordListLister.list(), []);
-  const { done, loading, next, value: lists } = useFlatAsyncIterable(iterable);
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value: lists } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
 
   return (
     <main className={styles.container}>

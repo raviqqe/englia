@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useBrowser } from "@raviqqe/react-hooks";
+import classNames from "classnames";
 import { type JSX } from "react";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { isRouteErrorResponse, Outlet, useRouteError } from "react-router";
@@ -16,7 +17,7 @@ export const ErrorBoundary = (): JSX.Element => {
 
   return (
     <ApplicationContainer className={styles.container}>
-      <div className={styles.content}>
+      <div className={classNames(styles.content, styles.error)}>
         {isRouteErrorResponse(error)
           ? `${error.status} ${error.statusText}`
           : error instanceof Error

@@ -1,4 +1,4 @@
-import { WordsOfTheDayLister } from "@dictionary/application/application";
+import { WordsOfTheDayLister } from "@dictionary/application";
 import {
   AwsS3Bucket,
   AwsS3Cache,

@@ -1,16 +1,16 @@
 import { type WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
+import { useAsyncMemo } from "@raviqqe/react-hooks";
 import {
   createContext,
   type JSX,
   type ReactNode,
+  use,
   useCallback,
-  useContext,
   useMemo,
 } from "react";
 import { useNavigate } from "react-router";
 import { useSessionStorage } from "react-use";
-import { useAsyncMemo } from "~/app/hooks/async-memo.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 
@@ -26,7 +26,7 @@ const Context = createContext<State>({
   start: null,
 });
 
-export const useWordList = (): State => useContext(Context);
+export const useWordList = (): State => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -69,7 +69,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
   }, [id, allWords, setWords, navigate]);
 
   return (
-    <Context.Provider
+    <Context
       value={{
         list: list ?? null,
         next,
@@ -77,6 +77,6 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
       }}
     >
       {children}
-    </Context.Provider>
+    </Context>
   );
 };

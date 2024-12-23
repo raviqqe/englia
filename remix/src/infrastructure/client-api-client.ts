@@ -1,4 +1,4 @@
-import { type ExampleOptions } from "@dictionary/application/application";
+import { type ExampleOptions } from "@dictionary/application";
 import type * as infrastructure from "@dictionary/application/infrastructure";
 import {
   type SimpleWordDefinition,

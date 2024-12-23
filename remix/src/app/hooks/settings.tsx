@@ -1,11 +1,5 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  useContext,
-  useEffect,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import useWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
@@ -47,7 +41,7 @@ const initialSettings: Settings = {
 
 const Context = createContext(initialSettings);
 
-export const useSettings = (): Settings => useContext(Context);
+export const useSettings = (): Settings => use(Context);
 
 interface Props {
   children: ReactNode;
@@ -92,7 +86,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   const [theme, setTheme] = useTheme();
 
   return (
-    <Context.Provider
+    <Context
       value={{
         loading: {
           signedIn: signInState.loading,
@@ -109,6 +103,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
       }}
     >
       {children}
-    </Context.Provider>
+    </Context>
   );
 };

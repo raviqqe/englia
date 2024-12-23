@@ -1,9 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
+import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo } from "react";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
@@ -15,7 +15,6 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useFlatAsyncIterable } from "~/app/hooks/async-iterable.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { searchHistoryLister } from "~/main/client/search-history-lister.js";
@@ -45,13 +44,8 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
     () => searchHistoryLister.list(),
     [],
   );
-  const { done, loading, next, value } = useFlatAsyncIterable(iterable);
-
-  const [ref] = useInfiniteScroll({
-    hasNextPage: !done,
-    loading,
-    onLoadMore: next,
-  });
+  const { done, next, value } = useFlatAsyncIterable(iterable);
+  const ref = useInfiniteScroll<HTMLDivElement>(next);
   const times = getTimes();
 
   const fake = useFake();

@@ -13,8 +13,8 @@ export default defineConfig({
   },
   plugins: [
     mdx(),
-    cloudflareDevProxy(),
-    reactRouter(),
+    cloudflareDevProxy() as Plugin,
+    reactRouter() as Plugin[],
     tsconfigPaths() as Plugin,
   ],
   ssr: {

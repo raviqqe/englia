@@ -3,7 +3,7 @@ import { type WordVariantLister } from "./word-variant-lister.js";
 import {
   type ExampleGenerationService,
   type WordEventRepository,
-} from "@/infrastructure.js";
+} from "~/infrastructure.js";
 
 export interface ExampleOptions {
   description?: string;

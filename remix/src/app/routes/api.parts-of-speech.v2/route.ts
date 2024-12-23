@@ -1,14 +1,14 @@
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { type LoaderFunctionArgs } from "react-router";
-import { array, nullable, string } from "valibot";
+import { array, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 
 const get = rpcServer.query(
   validateWord,
-  valibot(nullable(array(string()))),
+  valibot(array(string())),
   (word) => partOfSpeechLister.list(word),
   {
     headers: queryRouteHeaders,

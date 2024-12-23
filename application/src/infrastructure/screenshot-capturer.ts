@@ -1,6 +1,7 @@
-import { execFile } from "node:child_process";
+import { writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { promisify } from "node:util";
+import captureWebsite from "capture-website";
+import sharp from "sharp";
 
 interface ScreenshotConfiguration {
   height: number;
@@ -34,21 +35,13 @@ export class ScreenshotCapturer {
       width,
     });
 
-    await (
-      {} as {
-        file: (url: string, file: unknown, options: unknown) => Promise<void>;
-      }
-    ).file(url.toString(), file, {
+    await captureWebsite.file(url.toString(), file, {
       delay: 4,
       height: Math.round(height / scale),
       scaleFactor: scale,
       width: Math.round(width / scale),
     });
 
-    await promisify(execFile)("mogrify", [
-      "-resize",
-      `${width}x${height}!`,
-      file,
-    ]);
+    await writeFile(file, await sharp(file).resize(width, height).toBuffer());
   }
 }
