@@ -7,5 +7,6 @@ for word in $(echo test/definition/* | grep -o '[^/]*\.html' | sed 's/\.html$//'
 done
 
 npm run fixture:build:frequency-list
+npm run fixture:build:words-of-the-day
 
 prettier --write $(find . -name '*.html')
