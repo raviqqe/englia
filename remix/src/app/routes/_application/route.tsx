@@ -47,8 +47,8 @@ export default (): JSX.Element => {
       <CookieConsent />
       {isBrowser && (
         <script
-          crossOrigin=""
-          defer
+          async
+          crossOrigin="anonymous"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
         />
       )}
