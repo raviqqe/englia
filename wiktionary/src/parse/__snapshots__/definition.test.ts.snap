@@ -94,6 +94,33 @@ exports[`parses a page of Commonwealth 1`] = `
           ],
           "partOfSpeech": "proper noun",
         },
+        {
+          "attributes": [],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "A barangay of Quezon City, Metro Manila, Philippines",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A barangay of Rosario, Northern Samar, Philippines",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A barangay of Aurora, Zamboanga del Sur, Philippines",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "proper noun",
+        },
       ],
       "pronunciation": "/ˈkɒmənˌwɛlθ/",
       "word": "the Commonwealth",
@@ -2161,7 +2188,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1849–1861, Thomas Babington Macaulay, chapter 20, in The History of England from the Accession of James the Second, volume (please specify |volume=I to V), London: Longman, Brown, Green, and Longmans",
+                  "material": "1849–1861, Thomas Babington Macaulay, chapter XX, in The History of England from the Accession of James the Second, volume (please specify |volume=I to V), London: Longman, Brown, Green, and Longmans",
                   "quotation": "to represent the imagination under the figure of a wing",
                 },
               ],
@@ -3214,6 +3241,10 @@ exports[`parses a page of function 1`] = `
                   "material": "2013 May-June, Katrina G. Claw, “Rapid Evolution in Eggs and Sperm”, in American Scientist, volume 101, number 3",
                   "quotation": "Many genes with reproductive roles also have antibacterial and immune functions, which indicate that the threat of microbial attack on the sperm or egg may be a major influence on rapid evolution during reproduction.",
                 },
+                {
+                  "material": "2014 May 1, Jenna Pitcher, “Glu Mobile acquires Diner Dash developer PlayFirst”, in Polygon‎, archived from the original on 2023-09-27",
+                  "quotation": "Glu Mobile, who realigned its workforce towards centralized GaaS functions last year, announced earlier this month that it will shut down GameSpy Technology on May 31. The service provides multiplayer functionality for dozens of games on consoles, computers and mobile devices.",
+                },
               ],
               "subDefinitions": [],
             },
@@ -3980,6 +4011,10 @@ exports[`parses a page of go 1`] = `
                   "description": "To become. (The adjective that follows often, but not always, describes a negative state.)",
                   "examples": [],
                   "quotations": [
+                    {
+                      "material": "1984 February 4, Vincent F. Luti, “Mouths Open, Only Singing”, in Gay Community News, volume 11, number 28, page 5",
+                      "quotation": "Male colleges going coed",
+                    },
                     {
                       "material": "2001, Saverio Giovacchini, Hollywood Modernism: Film and Politics, page 18",
                       "quotation": "Referring to the American radicals who went Hollywood in the 1930s, Abraham Polonsky argues that "you can't possibly explain the Hollywood communists away […] "",
