@@ -3,7 +3,7 @@ import {
   useInfiniteScroll,
   useMemoRetry,
 } from "@raviqqe/react-hooks";
-import { useRef, type JSX } from "react";
+import { type JSX, useRef } from "react";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
