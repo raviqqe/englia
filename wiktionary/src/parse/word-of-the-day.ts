@@ -35,19 +35,22 @@ const word = (): Parser<ChildNode, string> =>
           throw new Error("Text node expected");
         }
 
-        let element = parseDocument(node.data).firstChild;
+        const element = parseDocument(node.data).firstChild;
 
         if (!isElement(element)) {
           throw new Error("Invalid HTML summary");
         }
 
-        element = cssSelect.selectOne("a[title]", element);
+        const [span] = cssSelect.selectAll(
+          'span[id="WOTD-rss-title"]',
+          element,
+        );
 
-        if (!element) {
+        if (!span) {
           throw new Error("Word node not found");
         }
 
-        const word = domutils.getAttributeValue(element, "title");
+        const word = domutils.textContent(span);
 
         if (!word) {
           throw new Error("Word not found");

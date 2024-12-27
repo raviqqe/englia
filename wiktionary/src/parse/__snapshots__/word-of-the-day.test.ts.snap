@@ -1,3 +1,16 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`parses words of the day 1`] = `[]`;
+exports[`parses words of the day 1`] = `
+[
+  "Mameluke",
+  "Electric Boogaloo",
+  "condescend",
+  "smoke wagon",
+  "elongate",
+  "double-jointed",
+  "snow",
+  "Christmas tree",
+  "eat away",
+  "reverberate",
+]
+`;
