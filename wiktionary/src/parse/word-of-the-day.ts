@@ -50,7 +50,7 @@ const word = (): Parser<ChildNode, string> =>
           throw new Error("Word node not found");
         }
 
-        const word = domutils.textContent(span);
+        const word = domutils.textContent(span).trim();
 
         if (!word) {
           throw new Error("Word not found");
