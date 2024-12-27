@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router";
 import { useAsync } from "@raviqqe/react-hooks";
+import { useNavigate } from "react-router";
 import { useSettings } from "~/app/hooks/settings.js";
 
 export const SubscriptionGuard = (): null => {
