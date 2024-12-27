@@ -3,7 +3,7 @@ import {
   useInfiniteScroll,
   useMemoRetry,
 } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import { useRef, type JSX } from "react";
 import { type MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
@@ -24,7 +24,8 @@ export default (): JSX.Element => {
   const settings = useSettings();
   const [iterable, retry] = useMemoRetry(() => wordListLister.list(), []);
   const { done, next, value: lists } = useFlatAsyncIterable(iterable);
-  const ref = useInfiniteScroll<HTMLDivElement>(next);
+  const ref = useRef(null);
+  useInfiniteScroll(ref, next);
 
   return (
     <main className={styles.container}>
