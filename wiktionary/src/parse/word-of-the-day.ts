@@ -19,7 +19,13 @@ export const parseWordsOfTheDay = (xml: string): string[] => {
     throw new Error("Not an element");
   }
 
-  return wordsOfTheDay()(nodeInput(node));
+  const words = wordsOfTheDay()(nodeInput(node));
+
+  if (!words.length) {
+    throw new Error("No words parsed");
+  }
+
+  return words;
 };
 
 const wordsOfTheDay = () =>
