@@ -28,7 +28,7 @@ export default (): JSX.Element => {
   useInfiniteScroll(ref, next);
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <Title>Word Lists</Title>
       <div className={styles.content}>
         {settings.loading.signedIn ? (

@@ -20,7 +20,7 @@ export const ApplicationContainer = ({
   const fake = useFake();
 
   return (
-    <div className={classes("container", className, theme)}>
+    <div className={classes("root", className, theme)}>
       <div className={classes("content", { fake })}>{children}</div>
       <Toaster />
     </div>

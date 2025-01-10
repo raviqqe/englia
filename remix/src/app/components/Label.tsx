@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const Label = ({ children, htmlFor }: Props): JSX.Element => (
-  <label className={styles.container} htmlFor={htmlFor}>
+  <label className={styles.root} htmlFor={htmlFor}>
     {children}
   </label>
 );

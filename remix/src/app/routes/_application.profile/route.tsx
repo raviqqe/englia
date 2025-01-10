@@ -17,7 +17,7 @@ export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Profile") }]);
 
 export default (): JSX.Element => (
-  <main className={styles.container}>
+  <main className={styles.root}>
     <Title>Profile</Title>
     <div className={styles.items}>
       <AccountSettingItem />

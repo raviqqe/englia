@@ -8,7 +8,7 @@ import { ApplicationName } from "~/app/components/ApplicationName.js";
 const logoSize = 42;
 
 export const Header = (): JSX.Element => (
-  <header className={styles.container}>
+  <header className={styles.root}>
     <div className={styles.leftContainer}>
       <Link className={styles.titleContainer} prefetch="viewport" to="/about">
         <ApplicationLogo className={styles.icon} size={logoSize} />

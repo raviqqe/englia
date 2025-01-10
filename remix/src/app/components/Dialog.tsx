@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const Dialog = ({ children, className }: Props): JSX.Element => (
-  <dialog className={classNames(styles.container, className)} open>
+  <dialog className={classNames(styles.root, className)} open>
     {children}
   </dialog>
 );

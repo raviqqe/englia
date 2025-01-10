@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const Notification = ({ children }: Props): JSX.Element => (
-  <p className={styles.container}>{children}</p>
+  <p className={styles.root}>{children}</p>
 );

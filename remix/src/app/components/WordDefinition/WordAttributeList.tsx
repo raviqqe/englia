@@ -8,7 +8,7 @@ interface Props {
 
 export const WordAttributeList = ({ attributes }: Props): JSX.Element | null =>
   attributes.length > 0 ? (
-    <p className={styles.container}>
+    <p className={styles.root}>
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>
           <i className={styles.name}>{attribute.name}</i>

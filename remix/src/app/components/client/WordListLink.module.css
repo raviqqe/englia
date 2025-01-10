@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: card from "./WordList.module.css";
   display: flex;
   flex-direction: column;

@@ -28,7 +28,7 @@ export const PartOfSpeechDefinitionList = ({
   const Component = component;
 
   return definitions.length ? (
-    <ol className={styles.container}>
+    <ol className={styles.root}>
       {definitions.map((definition) => (
         <li className={styles.definition} key={definition.description}>
           <Component

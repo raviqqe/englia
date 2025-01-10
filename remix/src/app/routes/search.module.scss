@@ -1,6 +1,6 @@
 @use "../system.module" as *;
 
-.container {
+.root {
   display: grid;
   flex: 1;
   grid-template:

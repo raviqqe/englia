@@ -28,7 +28,7 @@ export const WordDefinitionPreviewContent = ({
   synonymLinkDisabled,
   word,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
+  <div className={classNames(styles.root, className)}>
     <h2 className={styles.title}>{word}</h2>
     <div className={styles.definition}>
       <div>{partsOfSpeech}</div>

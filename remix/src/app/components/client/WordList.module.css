@@ -9,7 +9,7 @@
   padding: 1.5rem;
 }
 
-.container {
+.root {
   composes: card;
   display: flex;
   flex-direction: column;

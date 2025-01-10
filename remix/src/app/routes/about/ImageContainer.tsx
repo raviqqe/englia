@@ -19,7 +19,7 @@ export const ImageContainer = ({ children }: Props): JSX.Element => {
   }, [visible]);
 
   return (
-    <div className={classes("container", { viewed })} ref={ref}>
+    <div className={classes("root", { viewed })} ref={ref}>
       {children}
     </div>
   );

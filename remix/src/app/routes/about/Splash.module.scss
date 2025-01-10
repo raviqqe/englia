@@ -1,7 +1,7 @@
 @use "sass:color";
 @use "../../system.module.scss" as *;
 
-.container {
+.root {
   display: flex;
   align-items: center;
   flex-wrap: wrap;

@@ -2,7 +2,7 @@
 
 exports[`renders 1`] = `
 <div
-  class="_container_527ee2 _container_3020f5"
+  class="_root_527ee2 _root_3020f5"
 >
   <span
     class="_icon_3020f5"

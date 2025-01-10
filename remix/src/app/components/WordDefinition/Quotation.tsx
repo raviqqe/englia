@@ -12,7 +12,7 @@ export const Quotation = ({
   quotation: { material, quotation },
   words,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <p className={styles.quotation}>
       <LinkedText words={words}>{quotation}</LinkedText>
     </p>

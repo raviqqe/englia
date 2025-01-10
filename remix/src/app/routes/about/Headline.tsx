@@ -9,5 +9,5 @@ interface Props {
 }
 
 export const Headline = ({ children, className }: Props): JSX.Element => (
-  <h2 className={classNames(styles.container, className)}>{children}</h2>
+  <h2 className={classNames(styles.root, className)}>{children}</h2>
 );

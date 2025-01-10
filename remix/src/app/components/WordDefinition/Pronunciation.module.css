@@ -1,4 +1,4 @@
-.container {
+.root {
   color: var(--secondary-text-color);
   display: flex;
   align-items: center;

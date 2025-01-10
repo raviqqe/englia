@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: clickButtonEffect from "../utility.module.css";
   composes: hoverButtonEffect from "../utility.module.css";
   display: flex;

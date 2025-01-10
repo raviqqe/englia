@@ -17,7 +17,7 @@ export const Flashcard = ({
   partOfSpeech,
   word,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <div className={classes("card", "front")}>
       <h2 className={styles.word}>{word}</h2>
     </div>

@@ -17,7 +17,7 @@ export const Card = ({
   highlighted,
   title,
 }: Props): JSX.Element => (
-  <div className={classes(styles.container, { highlighted }, className)}>
+  <div className={classes(styles.root, { highlighted }, className)}>
     <h2 className={styles.title}>{title}</h2>
     {children}
   </div>

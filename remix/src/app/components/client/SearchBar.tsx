@@ -33,7 +33,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
 
   return (
     <form
-      className={classNames(styles.container, className)}
+      className={classNames(styles.root, className)}
       onSubmit={(event) => {
         event.preventDefault();
 
