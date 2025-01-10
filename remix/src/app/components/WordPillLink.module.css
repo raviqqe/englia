@@ -1,4 +1,4 @@
 .root {
-  composes: container from "./WordPillButton.module.css";
+  composes: root from "./WordPillButton.module.css";
   text-decoration: none;
 }
