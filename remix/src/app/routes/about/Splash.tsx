@@ -20,7 +20,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
   const navigate = useNavigate();
 
   return (
-    <section className={styles.container}>
+    <section className={styles.root}>
       <div className={styles.headlineContainer}>
         <Headline className={styles.headline}>
           <ColorText color="green">Discover</ColorText>,{" "}

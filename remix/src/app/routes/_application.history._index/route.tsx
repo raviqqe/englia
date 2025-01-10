@@ -17,7 +17,7 @@ export default (): JSX.Element => {
   );
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <div className={styles.header}>
         <Title>Search History</Title>
         <Menu onPreviewChange={setPreview} preview={preview} />

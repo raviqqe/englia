@@ -8,5 +8,5 @@ interface Props {
 }
 
 export const Description = ({ children, className }: Props): JSX.Element => (
-  <p className={classNames(styles.container, className)}>{children}</p>
+  <p className={classNames(styles.root, className)}>{children}</p>
 );

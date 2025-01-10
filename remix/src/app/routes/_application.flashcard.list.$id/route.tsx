@@ -12,7 +12,7 @@ export default (): JSX.Element => {
 
   return (
     <WordListProvider id={id}>
-      <main className={styles.container}>
+      <main className={styles.root}>
         <Title>
           <BreadcrumbList>
             {[

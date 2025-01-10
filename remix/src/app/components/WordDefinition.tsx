@@ -15,7 +15,7 @@ export const WordDefinition = ({
   className,
   definition,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
+  <div className={classNames(styles.root, className)}>
     {definition.etymologies.map((etymology, index) => (
       <Etymology
         actionable={actionable}

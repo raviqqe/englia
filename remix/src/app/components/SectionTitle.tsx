@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const SectionTitle = ({ children }: Props): JSX.Element => (
-  <h2 className={styles.container}>{children}</h2>
+  <h2 className={styles.root}>{children}</h2>
 );

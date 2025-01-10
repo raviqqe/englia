@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const Field = ({ children, description, label }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <div className={styles.label}>
       {label}
       {description && <InformationButton>{description}</InformationButton>}

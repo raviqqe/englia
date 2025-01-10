@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: hoverButtonEffect from "../utility.module.css";
 
   --off-color: var(--interactive-text-color);

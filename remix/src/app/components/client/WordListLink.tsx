@@ -29,7 +29,7 @@ export const WordListLink = memo(
 
     return (
       <Link
-        className={classNames(styles.container, className)}
+        className={classNames(styles.root, className)}
         prefetch="viewport"
         to={to}
       >

@@ -10,7 +10,7 @@ interface Props {
 }
 
 export const Loading = ({ className, ref }: Props): JSX.Element => (
-  <Message className={classNames(styles.container, className)} ref={ref}>
+  <Message className={classNames(styles.root, className)} ref={ref}>
     <span className={styles.icon}>
       <BiLoaderAlt />
     </span>

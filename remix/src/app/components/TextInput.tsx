@@ -21,7 +21,7 @@ export const TextInput = ({ id, onChange, ...props }: Props): JSX.Element => (
   <input
     {...props}
     autoCapitalize="none"
-    className={styles.container}
+    className={styles.root}
     id={id}
     name={id}
     onChange={onChange && ((event) => onChange(event.currentTarget.value))}

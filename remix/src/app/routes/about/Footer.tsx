@@ -4,7 +4,7 @@ import styles from "./Footer.module.css";
 import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 
 export const Footer = (): JSX.Element => (
-  <footer className={styles.container}>
+  <footer className={styles.root}>
     <div>
       Copyright © {new Date().getFullYear()} {configuration.author}. All rights
       reserved.

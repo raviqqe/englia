@@ -1,4 +1,4 @@
-.container {
+.root {
   background: var(--primary-surface-color);
   box-shadow: var(--box-shadow);
   border: var(--border);

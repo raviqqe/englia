@@ -15,7 +15,7 @@ export const ThreeDotMenu = ({
   onOpen,
   open,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <button aria-label={label} className={styles.button} title={label}>
       <BsThreeDots className={styles.icon} onClick={onOpen} />
     </button>

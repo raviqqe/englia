@@ -15,7 +15,7 @@ export const Screenshot = ({
   const scale = (defaultWidth ?? width) / width;
 
   return (
-    <div className={styles.container} ref={ref}>
+    <div className={styles.root} ref={ref}>
       <iframe
         className={styles.frame}
         height={height * scale}

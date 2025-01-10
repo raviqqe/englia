@@ -23,7 +23,7 @@ export const WordListCheckBox = ({ list, word }: Props): JSX.Element => {
   }, [defaultChecked]);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.root}>
       <input
         checked={checked}
         disabled={defaultChecked === undefined}

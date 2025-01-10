@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: container from "../_application.history._index/route.module.css";
 }
 

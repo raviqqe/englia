@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const Message = ({ children, className, ref }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)} ref={ref}>
+  <div className={classNames(styles.root, className)} ref={ref}>
     {children}
   </div>
 );

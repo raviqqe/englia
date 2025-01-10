@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 import styles from "./route.module.scss";
 
 export default (): JSX.Element => (
-  <main className={styles.container}>
+  <main className={styles.root}>
     <Outlet />
   </main>
 );

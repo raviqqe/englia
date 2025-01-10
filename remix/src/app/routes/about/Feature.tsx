@@ -22,7 +22,7 @@ export const Feature = ({
 }: Props): JSX.Element => (
   <div
     className={classes(
-      styles.container,
+      styles.root,
       imagePosition,
       backgroundColor,
       className,

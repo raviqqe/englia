@@ -21,7 +21,7 @@ export const AddToListModal = ({ onClose }: Props): JSX.Element => {
   useInfiniteScroll(ref, next);
 
   return (
-    <Dialog className={styles.container}>
+    <Dialog className={styles.root}>
       <div className={styles.header}>
         <Title>Add to Word List</Title>
         <CloseIconButton onClick={onClose} />

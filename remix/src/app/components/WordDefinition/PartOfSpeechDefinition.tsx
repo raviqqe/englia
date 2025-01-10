@@ -31,7 +31,7 @@ export const PartOfSpeechDefinition = ({
 }: Props): JSX.Element => (
   <ExampleProvider>
     <QuotationProvider>
-      <div className={styles.container}>
+      <div className={styles.root}>
         <p className={styles.definition}>
           {attributes.length > 0 && (
             <>

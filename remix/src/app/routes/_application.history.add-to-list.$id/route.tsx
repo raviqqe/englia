@@ -12,7 +12,7 @@ export default (): JSX.Element => {
   const { id = "" } = useParams();
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <div className={styles.header}>
         <Title>
           <BreadcrumbList>

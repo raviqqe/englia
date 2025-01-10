@@ -14,7 +14,7 @@ export const SettingItem = ({
   status,
   title,
 }: Props): JSX.Element => (
-  <section className={styles.container}>
+  <section className={styles.root}>
     <div className={styles.definition}>
       <div className={styles.header}>
         <h2 className={styles.title}>{title}</h2>

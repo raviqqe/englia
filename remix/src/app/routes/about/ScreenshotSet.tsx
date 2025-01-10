@@ -11,7 +11,7 @@ export const ScreenshotSet = ({
   desktopSrc,
   mobileSrc,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <Image
       alt="Desktop screenshot"
       className={styles.desktop}

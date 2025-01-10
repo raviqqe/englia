@@ -55,7 +55,7 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   return !words ? (
     <Loading ref={ref} />
   ) : words.length ? (
-    <div className={styles.container}>
+    <div className={styles.root}>
       <div className={styles.wordGroups}>
         {zip(
           [...times.map(({ name }) => name), restTimeName],

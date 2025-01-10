@@ -4,36 +4,36 @@ import { WordLink } from "./WordLink.js";
 
 it("renders a link", () => {
   expect(
-    renderRemix(<WordLink>infinity</WordLink>).container.firstChild,
+    renderRemix(<WordLink>infinity</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a link with a word containing a space", () => {
   expect(
-    renderRemix(<WordLink>infinity dictionary</WordLink>).container.firstChild,
+    renderRemix(<WordLink>infinity dictionary</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a common word as a link", () => {
   expect(
-    renderRemix(<WordLink>a</WordLink>).container.firstChild,
+    renderRemix(<WordLink>a</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a capitalized common word as a link", () => {
   expect(
-    renderRemix(<WordLink>A</WordLink>).container.firstChild,
+    renderRemix(<WordLink>A</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });
 
 it("does not render a word not friendly with SEO as a link", () => {
   expect(
-    renderRemix(<WordLink>this</WordLink>).container.firstChild,
+    renderRemix(<WordLink>this</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a highlighted word", () => {
   expect(
-    renderRemix(<WordLink highlighted>foo</WordLink>).container.firstChild,
+    renderRemix(<WordLink highlighted>foo</WordLink>).root.firstChild,
   ).toMatchSnapshot();
 });

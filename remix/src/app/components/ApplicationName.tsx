@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const ApplicationName = ({ className }: Props): JSX.Element => (
-  <span className={classNames(styles.container, className)}>
+  <span className={classNames(styles.root, className)}>
     {configuration.name}
   </span>
 );

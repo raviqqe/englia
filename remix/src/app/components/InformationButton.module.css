@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: tooltip from "../utility.module.css";
   line-height: 0;
 }

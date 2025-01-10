@@ -1,6 +1,6 @@
 @use "../system.module.scss" as *;
 
-.container {
+.root {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   align-items: center;

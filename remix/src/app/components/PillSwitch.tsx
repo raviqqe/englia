@@ -25,7 +25,7 @@ export const PillSwitch = ({
 }: Props): JSX.Element => (
   <button
     className={classes(
-      "container",
+      "root",
       { disabled, highlighted, on: value },
       className,
     )}

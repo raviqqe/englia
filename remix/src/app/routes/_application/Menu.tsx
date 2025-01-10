@@ -21,7 +21,7 @@ import { Image } from "~/app/components/Image.js";
 const iconHeight = 30;
 
 export const Menu = (): JSX.Element => (
-  <nav className={styles.container}>
+  <nav className={styles.root}>
     <div className={styles.titleContainer}>
       <Link className={styles.title} prefetch="viewport" to="/about">
         <Image

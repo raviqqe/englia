@@ -23,14 +23,14 @@ export const Screenshot = ({
     <Image
       {...props}
       alt={alt}
-      className={classes("container", { desktop: !!phoneSrc })}
+      className={classes("root", { desktop: !!phoneSrc })}
       src={src}
     />
     {phoneSrc && (
       <Image
         {...props}
         alt={alt}
-        className={classes("container", "phone")}
+        className={classes("root", "phone")}
         src={phoneSrc}
       />
     )}
