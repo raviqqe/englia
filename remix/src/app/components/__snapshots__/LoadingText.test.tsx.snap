@@ -2,7 +2,7 @@
 
 exports[`renders 1`] = `
 <div
-  class="_container_527ee2 _loading_bcbd6b"
+  class="_root_527ee2 _loading_bcbd6b"
 >
   foo bar baz
 </div>
