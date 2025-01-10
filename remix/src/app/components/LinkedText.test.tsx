@@ -3,9 +3,7 @@ import { LinkedText } from "./LinkedText.js";
 import { renderRemix } from "~/app/utility/test.js";
 
 it("renders a word", () => {
-  expect(
-    renderRemix(<LinkedText>infinity</LinkedText>).root,
-  ).toMatchSnapshot();
+  expect(renderRemix(<LinkedText>infinity</LinkedText>).root).toMatchSnapshot();
 });
 
 it("renders a highlighted word", () => {
