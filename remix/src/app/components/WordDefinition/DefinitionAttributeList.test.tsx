@@ -4,7 +4,7 @@ import { DefinitionAttributeList } from "./DefinitionAttributeList.js";
 
 it("renders no attribute", () => {
   expect(
-    render(<DefinitionAttributeList attributes={[]} />).root.firstChild,
+    render(<DefinitionAttributeList attributes={[]} />).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -12,7 +12,7 @@ it("renders an attribute", () => {
   expect(
     render(
       <DefinitionAttributeList attributes={[{ name: "foo", values: [] }]} />,
-    ).root.firstChild,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -25,7 +25,7 @@ it("renders two attributes", () => {
           { name: "bar", values: [] },
         ]}
       />,
-    ).root.firstChild,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -37,7 +37,7 @@ it("renders an attribute with a value", () => {
           { name: "foo", values: [{ attributes: [], value: "bar" }] },
         ]}
       />,
-    ).root.firstChild,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });
 
@@ -55,6 +55,6 @@ it("renders an attribute with values", () => {
           },
         ]}
       />,
-    ).root.firstChild,
+    ).container.firstChild,
   ).toMatchSnapshot();
 });

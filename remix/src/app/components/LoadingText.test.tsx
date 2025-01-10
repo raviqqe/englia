@@ -3,5 +3,5 @@ import { expect, it } from "vitest";
 import { LoadingText } from "./LoadingText.js";
 
 it("renders", () => {
-  expect(render(<LoadingText />).root.firstChild).toMatchSnapshot();
+  expect(render(<LoadingText />).container.firstChild).toMatchSnapshot();
 });
