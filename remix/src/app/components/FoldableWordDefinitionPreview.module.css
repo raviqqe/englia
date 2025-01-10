@@ -1,5 +1,5 @@
 .root {
-  composes: container from "./WordDefinitionPreview.module.css";
+  composes: root from "./WordDefinitionPreview.module.css";
 }
 
 .title {

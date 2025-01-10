@@ -1,5 +1,5 @@
 .root {
-  composes: container from "../_application.history._index/route.module.css";
+  composes: root from "../_application.history._index/route.module.css";
 }
 
 .header {
