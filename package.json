@@ -13,7 +13,8 @@
     "remix"
   ],
   "scripts": {
-    "build": "nx run-many -t build"
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test"
   },
   "devDependencies": {
     "cspell": "^8.17.1",
