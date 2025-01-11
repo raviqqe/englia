@@ -14,7 +14,7 @@ export const WordDefinitionContainer = ({
   className,
   word,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.content, className)}>
+  <div className={classNames(styles.root, className)}>
     <Title>Definition of "{word}"</Title>
     {children}
   </div>

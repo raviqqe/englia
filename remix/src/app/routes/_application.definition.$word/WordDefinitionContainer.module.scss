@@ -1,9 +1,5 @@
-@use "../search.module";
-
-// TODO Rename this `container`.
-// Currently, it references the one in `search.module.scss` too when it is named so.
-.content {
-  composes: content from "../search.module.css";
+.root {
+  composes: content from "../search.module.scss";
 
   gap: 1.8rem;
 }
