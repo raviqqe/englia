@@ -18,7 +18,6 @@
 
 .clickButtonEffect {
   composes: buttonEffect;
-
   overflow: hidden;
   position: relative;
 
