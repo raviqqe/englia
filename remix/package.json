@@ -79,7 +79,7 @@
     "content-security-policy-builder": "^2.2.0",
     "eslint": "^9.17.0",
     "firebase-tools": "^13.29.1",
-    "jsdom": "^25.0.1",
+    "jsdom": "^26.0.0",
     "sass": "^1.83.1",
     "sharp-cli": "^5.1.0",
     "stylelint": "^16.12.0",
