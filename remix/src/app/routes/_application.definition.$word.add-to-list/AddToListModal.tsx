@@ -26,7 +26,6 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         <CloseButton />
       </div>
       <div className={styles.lists}>
-        {/* TODO Use SuspenseList. */}
         {(lists ?? []).map((list) => (
           <Suspense fallback={<Loading />} key={list.id}>
             <WordListCheckBox list={list} word={word} />
