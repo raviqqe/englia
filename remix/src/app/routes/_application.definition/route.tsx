@@ -1,6 +1,6 @@
 import { type JSX } from "react";
 import { type MetaFunction, Outlet, useNavigate } from "react-router";
-import styles from "./route.module.scss";
+import styles from "./route.module.css";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { buildDefinitionUrl, createTitle, mergeMeta } from "~/app/utility.js";
 
