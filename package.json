@@ -17,7 +17,7 @@
     "test": "nx run-many -t test"
   },
   "devDependencies": {
-    "cspell": "^8.17.1",
+    "cspell": "^8.17.2",
     "eslint": "^9.18.0",
     "nx": "^20.3.2"
   }

@@ -25,7 +25,7 @@
     "@dictionary/domain": "file:../domain",
     "@raviqqe/loscore": "^0.2.12",
     "@vercel/og": "^0.6.3",
-    "cspell": "^8.17.1",
+    "cspell": "^8.17.2",
     "next": "^15.1.5",
     "onerpc": "^0.5.5",
     "valibot": "^0.42.1"
