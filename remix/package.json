@@ -70,7 +70,7 @@
     "@raviqqe/react-tsconfig": "^1.2.0",
     "@react-router/dev": "^7.1.3",
     "@react-router/fs-routes": "^7.1.3",
-    "@testing-library/react": "^16.1.0",
+    "@testing-library/react": "^16.2.0",
     "@types/mdx": "^2.0.13",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.7",
