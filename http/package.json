@@ -25,7 +25,7 @@
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.1.7",
     "@raviqqe/tsconfig": "^1.2.0",
-    "@rslib/core": "^0.3.2",
+    "@rslib/core": "^0.4.0",
     "eslint": "^9.19.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
