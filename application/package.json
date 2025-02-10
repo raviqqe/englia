@@ -71,7 +71,7 @@
     "@cloudflare/workers-types": "^4.20250204.0",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^4.1.7",
-    "@rslib/core": "^0.4.0",
+    "@rslib/core": "^0.4.1",
     "@types/node": "^22.13.0",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
