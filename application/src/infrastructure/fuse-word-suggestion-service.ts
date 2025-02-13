@@ -1,11 +1,11 @@
-import Fuse from "fuse.js";
+import Fuse, { FuseIndexRecords } from "fuse.js";
 import { type WordSuggestionService } from "./word-suggestion-service.js";
 
 const options = { keys: [] };
 
 interface FuseIndex {
-  keys: readonly string[];
-  records: unknown;
+  readonly keys: readonly string[];
+  readonly records: FuseIndexRecords;
 }
 
 export class FuseWordSuggestionService implements WordSuggestionService {
