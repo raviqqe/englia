@@ -13,11 +13,12 @@
     "remix"
   ],
   "scripts": {
-    "build": "nx run-many -t build"
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test"
   },
   "devDependencies": {
-    "cspell": "^8.17.1",
-    "eslint": "^9.17.0",
-    "nx": "^20.3.0"
+    "cspell": "^8.17.3",
+    "eslint": "^9.20.1",
+    "nx": "^20.4.4"
   }
 }

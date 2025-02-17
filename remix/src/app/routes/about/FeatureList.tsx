@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const FeatureList = ({ children }: Props): JSX.Element => (
-  <div className={styles.container}>{children}</div>
+  <div className={styles.root}>{children}</div>
 );

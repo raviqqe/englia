@@ -17,7 +17,7 @@ export const DefinitionComplement = ({
   style,
   title,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)} style={style}>
+  <div className={classNames(styles.root, className)} style={style}>
     <div className={styles.titleContainer}>
       <h3 className={styles.title}>{title}</h3>
       {badge}

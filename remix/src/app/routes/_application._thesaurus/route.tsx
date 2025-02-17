@@ -20,7 +20,7 @@ export default (): JSX.Element => {
   const { antonyms } = useThesaurus();
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <SearchBar
         className={styles.searchBar}
         onSubmit={(word) =>

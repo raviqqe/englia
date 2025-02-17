@@ -12,7 +12,7 @@ interface Props {
 
 export const AiBadge = ({ className, flexible }: Props): JSX.Element => (
   <div
-    className={classes("container", className)}
+    className={classes("root", className)}
     title="This feature is powered⚡ by AI."
   >
     <AiIcon className={styles.icon} />{" "}

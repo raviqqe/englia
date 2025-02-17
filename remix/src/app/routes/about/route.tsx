@@ -50,7 +50,7 @@ export default (): JSX.Element => {
   const { state } = useNavigation();
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <Header />
       <Splash>
         <div className={styles.splash}>

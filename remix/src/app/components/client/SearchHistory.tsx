@@ -3,7 +3,7 @@ import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
-import { type JSX, type ReactNode, useMemo } from "react";
+import { type JSX, type ReactNode, useMemo, useRef } from "react";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
@@ -45,7 +45,8 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
     [],
   );
   const { done, next, value } = useFlatAsyncIterable(iterable);
-  const ref = useInfiniteScroll<HTMLDivElement>(next);
+  const ref = useRef(null);
+  useInfiniteScroll(ref, next);
   const times = getTimes();
 
   const fake = useFake();
@@ -54,7 +55,7 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   return !words ? (
     <Loading ref={ref} />
   ) : words.length ? (
-    <div className={styles.container}>
+    <div className={styles.root}>
       <div className={styles.wordGroups}>
         {zip(
           [...times.map(({ name }) => name), restTimeName],

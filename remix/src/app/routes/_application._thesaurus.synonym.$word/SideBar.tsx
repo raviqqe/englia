@@ -13,12 +13,12 @@ interface Props {
 export const SideBar = ({ word }: Props): JSX.Element => (
   <Suspense
     fallback={
-      <aside className={classNames(styles.container, utilityStyles.loading)}>
+      <aside className={classNames(styles.root, utilityStyles.loading)}>
         <FoldableWordDefinitionPreview word={configuration.loaderWord} />
       </aside>
     }
   >
-    <aside className={styles.container}>
+    <aside className={styles.root}>
       <FoldableWordDefinitionPreview word={word} />
       <GoogleAd />
     </aside>

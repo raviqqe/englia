@@ -14,7 +14,7 @@ export const LoadingPlaceholder = ({
   children,
   loading,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <div className={classes("children", { hidden: loading })}>{children}</div>
     <Loading className={classes("loading", { hidden: !loading })} />
   </div>

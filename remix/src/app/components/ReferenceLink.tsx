@@ -12,7 +12,7 @@ export const ReferenceLink = ({
   className,
   ...rest
 }: Props): JSX.Element => (
-  <Link {...rest} className={classNames(styles.container, className)}>
+  <Link {...rest} className={classNames(styles.root, className)}>
     {children}
   </Link>
 );

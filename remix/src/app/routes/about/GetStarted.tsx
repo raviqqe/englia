@@ -5,7 +5,7 @@ import { Headline } from "./Headline.js";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
 
 export const GetStarted = (): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <div className={styles.content}>
       <Headline>Get Started On Any Device</Headline>
       <Description className={styles.description}>

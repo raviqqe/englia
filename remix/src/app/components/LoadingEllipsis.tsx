@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const LoadingEllipsis = ({ className }: Props): JSX.Element => (
-  <span className={classNames(styles.container, className)}>
+  <span className={classNames(styles.root, className)}>
     <span>.</span>
     <span>.</span>
     <span>.</span>

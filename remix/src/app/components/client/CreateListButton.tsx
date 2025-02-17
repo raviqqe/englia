@@ -12,7 +12,7 @@ interface Props {
 export const CreateListButton = ({ onCreate }: Props): JSX.Element => (
   <button
     aria-label={label}
-    className={styles.container}
+    className={styles.root}
     onClick={async () => {
       const name = window.prompt("List name?");
 

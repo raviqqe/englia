@@ -10,5 +10,5 @@ interface Props {
 }
 
 export const Modal = ({ center, children }: Props): JSX.Element => (
-  <div className={classes("container", { center })}>{children}</div>
+  <div className={classes("root", { center })}>{children}</div>
 );

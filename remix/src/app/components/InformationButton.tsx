@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const InformationButton = ({ children }: Props): JSX.Element => (
-  <div className={styles.container} data-tooltip={children}>
+  <div className={styles.root} data-tooltip={children}>
     <IoMdInformationCircleOutline className={styles.icon} />
   </div>
 );

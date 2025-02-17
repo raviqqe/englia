@@ -9,7 +9,7 @@ export const meta: MetaFunction = ({ matches }) =>
 
 // https://app.termsfeed.com/wizard/privacy-policy
 export default (): JSX.Element => (
-  <main className={styles.container}>
+  <main className={styles.root}>
     <Page />
   </main>
 );

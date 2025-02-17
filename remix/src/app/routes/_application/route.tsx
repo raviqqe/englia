@@ -16,7 +16,7 @@ export const ErrorBoundary = (): JSX.Element => {
   const error = useRouteError();
 
   return (
-    <ApplicationContainer className={styles.container}>
+    <ApplicationContainer className={styles.root}>
       <div className={classNames(styles.content, styles.error)}>
         {isRouteErrorResponse(error)
           ? `${error.status} ${error.statusText}`
@@ -47,8 +47,8 @@ export default (): JSX.Element => {
       <CookieConsent />
       {isBrowser && (
         <script
-          crossOrigin=""
-          defer
+          async
+          crossOrigin="anonymous"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
         />
       )}

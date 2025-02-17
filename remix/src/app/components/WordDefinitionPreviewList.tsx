@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const WordDefinitionPreviewList = ({ children }: Props): JSX.Element => (
-  <ol className={styles.container}>{children}</ol>
+  <ol className={styles.root}>{children}</ol>
 );

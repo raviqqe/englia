@@ -3,7 +3,7 @@
 exports[`renders 1`] = `
 <li>
   <a
-    class="_container_c61061"
+    class="_root_c61061"
     data-discover="true"
     href="/definition/foo"
     title="Definition of "foo""
@@ -32,7 +32,7 @@ exports[`renders 1`] = `
 exports[`renders with a word containing a space 1`] = `
 <li>
   <a
-    class="_container_c61061"
+    class="_root_c61061"
     data-discover="true"
     href="/definition/foo%20bar"
     title="Definition of "foo bar""

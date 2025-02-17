@@ -19,7 +19,7 @@ export const SubscriptionPrice = (): JSX.Element => {
   );
 
   return (
-    <div className={styles.container}>
+    <div className={styles.root}>
       <LoadingPlaceholder loading={loading}>
         <div>
           <span className={styles.price}>

@@ -1,4 +1,4 @@
-.container {
+.root {
   display: flex;
   flex-direction: row-reverse;
   max-width: 100%;

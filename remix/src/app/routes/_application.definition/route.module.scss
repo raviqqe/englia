@@ -1,8 +1,8 @@
 @use "../search.module";
 
-.container {
+.root {
   // TODO Use `composes` and CSS modules when Vite is fixed.
-  @extend .container;
+  @extend .root;
 }
 
 .searchBar {

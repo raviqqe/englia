@@ -8,7 +8,7 @@ interface Props {
 
 export const MenuBox = ({ children, onMouseLeave }: Props): JSX.Element => (
   <div
-    className={styles.container}
+    className={styles.root}
     onMouseLeave={onMouseLeave}
     role="menu"
     tabIndex={0}

@@ -10,7 +10,7 @@ export const DefinitionAttributeList = ({
   attributes,
 }: Props): JSX.Element | null =>
   attributes.length > 0 ? (
-    <span className={styles.container}>
+    <span className={styles.root}>
       (
       {attributes.map((attribute, index) => (
         <Fragment key={attribute.name}>

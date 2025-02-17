@@ -1,7 +1,7 @@
 @use "../../system.module.scss" as *;
 @use "../../colors.module.scss" as *;
 
-.container {
+.root {
   display: flex;
   background: var(--primary-interactive-color);
   flex-direction: column;

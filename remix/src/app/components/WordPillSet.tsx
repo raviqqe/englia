@@ -7,5 +7,5 @@ interface Props {
 }
 
 export const WordPillSet = ({ children }: Props): JSX.Element => (
-  <WordPillList className={styles.container}>{children}</WordPillList>
+  <WordPillList className={styles.root}>{children}</WordPillList>
 );

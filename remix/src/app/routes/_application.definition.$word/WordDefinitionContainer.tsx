@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { type JSX, type ReactNode } from "react";
-import styles from "./WordDefinitionContainer.module.scss";
+import styles from "./WordDefinitionContainer.module.css";
 import { Title } from "~/app/components/Title.js";
 
 interface Props {
@@ -14,7 +14,7 @@ export const WordDefinitionContainer = ({
   className,
   word,
 }: Props): JSX.Element => (
-  <div className={classNames(styles.content, className)}>
+  <div className={classNames(styles.root, className)}>
     <Title>Definition of "{word}"</Title>
     {children}
   </div>

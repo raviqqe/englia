@@ -23,21 +23,21 @@
   "dependencies": {
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
-    "@raviqqe/loscore": "^0.2.10",
-    "@vercel/og": "^0.6.3",
-    "cspell": "^8.17.1",
-    "next": "^15.1.2",
+    "@raviqqe/loscore": "^0.2.12",
+    "@vercel/og": "^0.6.5",
+    "cspell": "^8.17.3",
+    "next": "^15.1.7",
     "onerpc": "^0.5.5",
     "valibot": "^0.42.1"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.1.7",
     "@raviqqe/tsconfig": "^1.2.0",
-    "@types/node": "^22.10.2",
-    "eslint": "^9.17.0",
-    "typescript": "^5.6.3",
-    "vite": "^6.0.5",
+    "@types/node": "^22.13.4",
+    "eslint": "^9.20.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^2.1.8"
+    "vitest": "^3.0.5"
   }
 }

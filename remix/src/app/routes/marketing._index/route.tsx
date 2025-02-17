@@ -3,7 +3,7 @@ import styles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
 
 export default (): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <ul className={styles.list}>
       <li>
         <Link to="/marketing/word-search">Word search</Link>

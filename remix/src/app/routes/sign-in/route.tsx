@@ -15,7 +15,7 @@ export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Sign In") }]);
 
 export default (): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <header className={styles.header}>
       <div className={styles.titleContainer}>
         <ApplicationLogo size={32} />

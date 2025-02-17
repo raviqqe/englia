@@ -19,7 +19,7 @@ export const Form = ({
   title,
 }: Props): JSX.Element => (
   <Component
-    className={classNames(styles.container, className)}
+    className={classNames(styles.root, className)}
     onSubmit={
       onSubmit &&
       ((event) => {

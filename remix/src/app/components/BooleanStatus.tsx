@@ -16,7 +16,7 @@ export const BooleanStatus = ({
   enabled,
   enabledText,
 }: Props): JSX.Element => (
-  <div className={classes("container", { enabled })}>
+  <div className={classes("root", { enabled })}>
     <div className={styles.icon}>
       {enabled ? <FaCheckCircle /> : <FaRegTimesCircle />}
     </div>

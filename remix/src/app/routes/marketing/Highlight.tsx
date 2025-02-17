@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const Highlight = ({ children }: Props): JSX.Element => (
-  <span className={styles.container}>{children}</span>
+  <span className={styles.root}>{children}</span>
 );

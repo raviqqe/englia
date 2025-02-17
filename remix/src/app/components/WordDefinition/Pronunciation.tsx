@@ -27,7 +27,7 @@ export const Pronunciation = ({
   pronunciation,
   word,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     {pronunciation}
     {actionable && (
       <CircleButton

@@ -17,7 +17,7 @@ export const Etymology = ({
   etymology,
   index,
 }: Props): JSX.Element => (
-  <div className={styles.container}>
+  <div className={styles.root}>
     <div className={styles.wordContainer}>
       <div className={styles.literal}>
         <h2 className={styles.word}>

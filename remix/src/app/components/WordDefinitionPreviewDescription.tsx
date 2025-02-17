@@ -13,5 +13,5 @@ export const WordDefinitionPreviewDescription = ({
   children,
   full,
 }: Props): JSX.Element => (
-  <div className={classes("container", { full })}>{children}</div>
+  <div className={classes("root", { full })}>{children}</div>
 );

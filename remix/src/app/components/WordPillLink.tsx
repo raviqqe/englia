@@ -15,7 +15,7 @@ export const WordPillLink = memo(
   ({ word }: Props): JSX.Element => (
     <li>
       <Link
-        className={styles.container}
+        className={styles.root}
         prefetch="viewport"
         title={buildDefinitionLinkTitle(word)}
         to={buildDefinitionUrl(word)}

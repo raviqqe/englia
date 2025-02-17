@@ -18,6 +18,7 @@
     "build": "rslib build",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
+    "fixture:build:words-of-the-day": "src/scripts/build-words-of-the-day-fixture.sh",
     "fixture:update": "src/scripts/update_fixtures.sh",
     "format": "prettier --write '{src,test}/**/*.{html,json,ts}'",
     "lint": "npm run lint:js && npm run lint:spell",
@@ -29,26 +30,26 @@
   "dependencies": {
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
-    "@raviqqe/loscore": "^0.2.10",
+    "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/parsdown": "^1.3.8",
     "css-select": "^5.1.0",
     "domhandler": "^5.0.3",
-    "domutils": "^3.1.0",
+    "domutils": "^3.2.2",
     "fastest-levenshtein": "^1.0.16",
-    "htmlparser2": "^9.1.0",
+    "htmlparser2": "^10.0.0",
     "json-canonicalize": "^1.0.6",
     "valibot": "^0.42.1"
   },
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.1.7",
     "@raviqqe/tsconfig": "^1.2.0",
-    "@rslib/core": "^0.1.5",
-    "cspell": "^8.17.1",
-    "eslint": "^9.17.0",
+    "@rslib/core": "^0.4.1",
+    "cspell": "^8.17.3",
+    "eslint": "^9.20.1",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.3",
-    "vite": "^6.0.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^2.1.8"
+    "vitest": "^3.0.5"
   }
 }

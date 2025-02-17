@@ -149,7 +149,9 @@ $laptop-width: 1366px;
   --inactive-text-color: #{dark-mode-color($inactive-text-color)};
   --highlight-text-color: #{dark-mode-color($highlight-text-color)};
 
-  --secondary-interactive-color: #{dark-mode-color($secondary-interactive-color)};
+  --secondary-interactive-color: #{dark-mode-color(
+      $secondary-interactive-color
+    )};
 
   color-scheme: dark;
 

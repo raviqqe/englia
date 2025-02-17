@@ -1,5 +1,5 @@
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
-import { type JSX, Suspense, useMemo } from "react";
+import { type JSX, Suspense, useMemo, useRef } from "react";
 import styles from "./AddToListModal.module.css";
 import { CloseButton } from "./CloseButton.js";
 import { WordListCheckBox } from "./WordListCheckBox.js";
@@ -16,7 +16,8 @@ interface Props {
 export const AddToListModal = ({ word }: Props): JSX.Element => {
   const iterable = useMemo(() => wordListLister.list(), []);
   const { done, next, value: lists } = useFlatAsyncIterable(iterable);
-  const ref = useInfiniteScroll<HTMLDivElement>(next);
+  const ref = useRef(null);
+  useInfiniteScroll(ref, next);
 
   return (
     <Dialog>
@@ -25,7 +26,6 @@ export const AddToListModal = ({ word }: Props): JSX.Element => {
         <CloseButton />
       </div>
       <div className={styles.lists}>
-        {/* TODO Use SuspenseList. */}
         {(lists ?? []).map((list) => (
           <Suspense fallback={<Loading />} key={list.id}>
             <WordListCheckBox list={list} word={word} />

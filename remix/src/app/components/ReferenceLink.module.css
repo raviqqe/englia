@@ -1,4 +1,4 @@
-.container {
+.root {
   --text-color: var(--inverted-text-color);
 
   color: var(--text-color);

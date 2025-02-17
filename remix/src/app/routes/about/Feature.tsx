@@ -21,12 +21,7 @@ export const Feature = ({
   imagePosition = "bottom",
 }: Props): JSX.Element => (
   <div
-    className={classes(
-      styles.container,
-      imagePosition,
-      backgroundColor,
-      className,
-    )}
+    className={classes(styles.root, imagePosition, backgroundColor, className)}
   >
     <div className={styles.content}>{children}</div>
     <ImageContainer>{image}</ImageContainer>

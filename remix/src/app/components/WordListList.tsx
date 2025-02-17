@@ -6,5 +6,5 @@ interface Props {
 }
 
 export const WordListList = ({ children }: Props): JSX.Element => (
-  <ul className={styles.container}>{children}</ul>
+  <ul className={styles.root}>{children}</ul>
 );

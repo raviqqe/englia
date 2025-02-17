@@ -1,4 +1,4 @@
-.container {
+.root {
   composes: input from "../utility.module.css";
   border: var(--strong-border);
   border-radius: var(--border-radius);

@@ -5,7 +5,7 @@
 // https://github.com/stylelint-scss/stylelint-scss/pull/843
 /* stylelint-disable scss/function-no-unknown */
 
-.container {
+.root {
   @include dark-theme;
 
   display: grid;

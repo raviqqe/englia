@@ -18,7 +18,7 @@ export const Select = ({
 }: Props): JSX.Element => (
   <select
     {...props}
-    className={styles.container}
+    className={styles.root}
     id={id}
     name={id}
     onChange={onChange && ((event) => onChange(event.currentTarget.value))}

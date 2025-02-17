@@ -25,7 +25,7 @@ export const MenuItemContainer = ({
   <NavLink
     aria-disabled={disabled}
     aria-label={name}
-    className={classes("container", { disabled }, className)}
+    className={classes("root", { disabled }, className)}
     data-tooltip="This feature will be available soon."
     title={longName ?? name}
     to={disabled ? "." : to}

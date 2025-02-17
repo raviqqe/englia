@@ -8,5 +8,5 @@ interface Props {
 }
 
 export const Footer = ({ children, className }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>{children}</div>
+  <div className={classNames(styles.root, className)}>{children}</div>
 );

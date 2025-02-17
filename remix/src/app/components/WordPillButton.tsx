@@ -19,7 +19,7 @@ export const WordPillButton = ({
 }: Props): JSX.Element => (
   <li>
     <button
-      className={classes("container", { disabled })}
+      className={classes("root", { disabled })}
       disabled={disabled}
       onClick={onClick}
     >

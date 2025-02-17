@@ -1,4 +1,4 @@
-.container {
+.root {
   color: var(--secondary-text-color);
   white-space: nowrap;
   overflow: hidden;

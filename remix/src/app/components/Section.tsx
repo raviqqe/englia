@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const Section = ({ children, title }: Props): JSX.Element => (
-  <section className={styles.container}>
+  <section className={styles.root}>
     <SectionTitle>{title}</SectionTitle>
     {children}
   </section>

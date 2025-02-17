@@ -34,6 +34,8 @@ export class AwsS3Bucket {
       },
       endpoint,
       region: "auto",
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
     });
   }
 

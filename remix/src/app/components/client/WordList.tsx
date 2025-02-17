@@ -5,7 +5,7 @@ import {
   useInfiniteScroll,
   useMemoRetry,
 } from "@raviqqe/react-hooks";
-import { type JSX, useState } from "react";
+import { type JSX, useRef, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { useNavigate } from "react-router";
 import { useLocalStorage } from "react-use";
@@ -40,7 +40,8 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
     [list.id],
   );
   const { done, next, value } = useFlatAsyncIterable(iterable);
-  const ref = useInfiniteScroll<HTMLDivElement>(next);
+  const ref = useRef(null);
+  useInfiniteScroll(ref, next);
   const [menuOpen, setMenuOpen] = useState(false);
   const [preview = true, setPreview] = useLocalStorage(
     "word-list-preview",
@@ -53,7 +54,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
   const words = fake ? configuration.fake.words : value;
 
   return (
-    <div className={styles.container}>
+    <div className={styles.root}>
       <div className={styles.header}>
         <h2 className={styles.title}>{list.name}</h2>
         {deletingWords ? (

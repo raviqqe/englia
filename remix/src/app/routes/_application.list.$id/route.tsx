@@ -25,7 +25,7 @@ export default (): JSX.Element => {
   const list = fake ? fakeList : value;
 
   return (
-    <main className={styles.container}>
+    <main className={styles.root}>
       <Title>
         <BreadcrumbList>
           {[

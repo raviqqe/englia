@@ -11,7 +11,7 @@ interface Props {
 }
 
 export const ApplicationBadgeSet = ({ className }: Props): JSX.Element => (
-  <div className={classNames(styles.container, className)}>
+  <div className={classNames(styles.root, className)}>
     <WebAppBadge />
     <AndroidAppBadge />
     <IOsAppBadge />
