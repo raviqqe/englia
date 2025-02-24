@@ -44,7 +44,7 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.749.0",
+    "@aws-sdk/client-s3": "^3.750.0",
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
