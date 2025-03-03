@@ -35,7 +35,7 @@
     "@dictionary/http": "file:../http",
     "@dictionary/next-node": "file:../next-node",
     "@dictionary/wiktionary": "file:../wiktionary",
-    "@fontsource-variable/inter": "^5.1.1",
+    "@fontsource-variable/inter": "^5.2.5",
     "@fontsource-variable/montserrat": "^5.1.1",
     "@fontsource-variable/roboto-slab": "^5.1.1",
     "@fontsource-variable/teko": "^5.1.1",
