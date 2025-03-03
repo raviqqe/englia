@@ -31,7 +31,7 @@
     "valibot": "^0.42.1"
   },
   "devDependencies": {
-    "@raviqqe/eslint-config": "^4.1.7",
+    "@raviqqe/eslint-config": "^4.1.9",
     "@raviqqe/tsconfig": "^1.2.0",
     "@types/node": "^22.13.5",
     "eslint": "^9.21.0",
