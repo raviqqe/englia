@@ -45,7 +45,7 @@
     "@raviqqe/tsconfig": "^1.2.0",
     "@rslib/core": "^0.5.3",
     "cspell": "^8.17.5",
-    "eslint": "^9.21.0",
+    "eslint": "^9.22.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vite": "^6.2.1",
