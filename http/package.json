@@ -16,7 +16,7 @@
   },
   "scripts": {
     "build": "rslib build",
-    "lint": "eslint --cache src",
+    "lint": "eslint --cache",
     "format": "prettier --write '{src,test}/**/*.{json,ts}'",
     "test": "vitest"
   },
