@@ -14,9 +14,7 @@
     "start": "next start",
     "build": "npm run build:tsc && next build",
     "build:tsc": "tsc --project tsconfig.library.json",
-    "lint": "npm run lint:js && npm run lint:spell",
-    "lint:js": "eslint --cache src",
-    "lint:spell": "cspell '**/*.{md,ts}'",
+    "lint": "eslint --cache src",
     "format": "prettier --write 'src/**/*.ts'",
     "test": "echo No test found"
   },
@@ -25,7 +23,6 @@
     "@dictionary/domain": "file:../domain",
     "@raviqqe/loscore": "^0.2.12",
     "@vercel/og": "^0.6.5",
-    "cspell": "^8.17.5",
     "next": "^15.2.2",
     "onerpc": "^0.5.5",
     "valibot": "^0.42.1"

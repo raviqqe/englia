@@ -21,9 +21,7 @@
     "fixture:build:words-of-the-day": "src/scripts/build-words-of-the-day-fixture.sh",
     "fixture:update": "src/scripts/update_fixtures.sh",
     "format": "prettier --write '{src,test}/**/*.{html,json,ts}'",
-    "lint": "npm run lint:js && npm run lint:spell",
-    "lint:js": "eslint --cache src",
-    "lint:spell": "cspell '**/*.{md,ts}'",
+    "lint": "eslint --cache src",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts"
   },
@@ -44,7 +42,6 @@
     "@raviqqe/eslint-config": "^4.1.16",
     "@raviqqe/tsconfig": "^1.2.0",
     "@rslib/core": "^0.5.4",
-    "cspell": "^8.17.5",
     "eslint": "^9.22.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
