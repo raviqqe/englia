@@ -31,7 +31,7 @@
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
     "build:remove-node-bundles": "tsx src/scripts/remove-node-bundles.ts",
-    "lint": "eslint --cache src",
+    "lint": "eslint --cache",
     "format": "prettier --write '{src,test}/**/*.{json,ts}'",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
