@@ -21,9 +21,7 @@
     "fixture:build:words-of-the-day": "src/scripts/build-words-of-the-day-fixture.sh",
     "fixture:update": "src/scripts/update_fixtures.sh",
     "format": "prettier --write '{src,test}/**/*.{html,json,ts}'",
-    "lint": "npm run lint:js && npm run lint:spell",
-    "lint:js": "eslint --cache src",
-    "lint:spell": "cspell '**/*.{md,ts}'",
+    "lint": "eslint --cache",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts"
   },
