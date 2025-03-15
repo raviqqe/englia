@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npx cspell --gitignore '**/*.{md,ts,tsx}'
+      - run: npx cspell --gitignore '**/*.{md,css,scss,ts,tsx}'
   readme:
     runs-on: ubuntu-latest
     steps:
