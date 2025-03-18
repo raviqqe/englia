@@ -78,7 +78,7 @@
     "eslint": "^9.22.0",
     "firebase-tools": "^13.34.0",
     "jsdom": "^26.0.0",
-    "sass": "^1.85.1",
+    "sass": "^1.86.0",
     "sharp-cli": "^5.1.0",
     "stylelint": "^16.16.0",
     "stylelint-config-css-modules": "^4.4.0",
