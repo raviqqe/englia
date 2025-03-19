@@ -59,7 +59,7 @@
     "react-router": "^7.3.0",
     "react-use": "^17.6.0",
     "use-window-focus": "^1.4.3",
-    "valibot": "^0.42.1"
+    "valibot": "^1.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
