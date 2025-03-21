@@ -46,7 +46,7 @@
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
-    "@googleapis/androidpublisher": "^25.0.0",
+    "@googleapis/androidpublisher": "^26.0.0",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/prompt-engine": "^0.2.1",
