@@ -1,4 +1,3 @@
-import { type KVNamespace } from "@cloudflare/workers-types";
 import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { type WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
@@ -27,6 +26,4 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.kv as KVNamespace).run(() =>
-    get(request),
-  );
+  new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));
