@@ -1,4 +1,5 @@
 export * from "./test/authentication-controller.js";
+export * from "./test/summary-generation-service.js";
 export * from "./test/cache.js";
 export * from "./test/cached-repository.js";
 export * from "./test/current-user-repository.js";

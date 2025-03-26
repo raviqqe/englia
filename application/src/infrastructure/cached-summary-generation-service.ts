@@ -1,7 +1,6 @@
-import { isSummaryValid } from "@dictionary/domain";
+import { isSummaryValid, WordDefinition } from "@dictionary/domain";
 import { type SummaryCache } from "./summary-cache.js";
 import { type SummaryGenerationService } from "./summary-generation-service.js";
-import { type SummaryOptions } from "~/application/summary-lister.js";
 
 export class CachedSummaryGenerationService
   implements SummaryGenerationService
@@ -9,23 +8,25 @@ export class CachedSummaryGenerationService
   constructor(
     private readonly service: SummaryGenerationService,
     private readonly cache: SummaryCache,
+    private readonly minimumCharacterCount: number,
   ) {}
 
   public async *generate(
-    definition: WordDefinitionf,
-    options: SummaryOptions,
+    word: string,
+    definition: WordDefinition,
+    locale: string,
   ): AsyncIterable<string> {
     let text = "";
 
-    for await (const delta of this.cache.getOrSet(word, options, () =>
-      this.service.generate(word, variants, options),
+    for await (const delta of this.cache.getOrSet(word, locale, () =>
+      this.service.generate(word, definition, locale),
     )) {
       text += delta;
       yield delta;
     }
 
-    if (!isSummaryValid(text, [word, ...variants])) {
-      await this.cache.delete(word, options);
+    if (!isSummaryValid(text, this.minimumCharacterCount)) {
+      await this.cache.delete(word, locale);
     }
   }
 }

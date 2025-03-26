@@ -13,13 +13,13 @@ export class SummaryCache implements DeletableCache {
 
   public async *getOrSet(
     word: string,
-    languageCode: string,
+    locale: string,
     getValue: () => AsyncIterable<string>,
   ): AsyncIterable<string> {
     yield* toIterable(
       toStringStream(
         await this.cache.getOrSet(
-          this.createKey(word, languageCode),
+          this.createKey(word, locale),
           // eslint-disable-next-line @typescript-eslint/require-await
           async () => toByteStream(toStream(getValue())),
         ),
@@ -27,13 +27,13 @@ export class SummaryCache implements DeletableCache {
     );
   }
 
-  public async delete(word: string, languageCode: string): Promise<void> {
-    await this.cache.delete(this.createKey(word, languageCode));
+  public async delete(word: string, locale: string): Promise<void> {
+    await this.cache.delete(this.createKey(word, locale));
   }
 
-  private createKey(word: string, languageCode: string): string {
+  private createKey(word: string, locale: string): string {
     return new URLSearchParams(
-      canonicalizeJson({ word, languageCode }),
+      canonicalizeJson({ word, locale }),
     ).toString();
   }
 }
