@@ -7,6 +7,7 @@ import {
 } from "@raviqqe/loscore/async";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
+import { mapValues } from "es-toolkit";
 
 export class SummaryCache implements DeletableCache {
   constructor(private readonly cache: DeletableCache & StreamCache) {}
@@ -33,7 +34,7 @@ export class SummaryCache implements DeletableCache {
 
   private createKey(word: string, options: SummaryOptions): string {
     return new URLSearchParams(
-      canonicalizeJson({ word, ...options }),
+      mapValues(canonicalizeJson({ word, ...options }), String),
     ).toString();
   }
 }
