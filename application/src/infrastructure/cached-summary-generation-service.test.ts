@@ -49,7 +49,10 @@ it("deletes cache", async () => {
     await toArray(service.generate("foo", fakeWordDefinition, "en-US")),
   ).toEqual([summary]);
 
-  expect(streamCache.delete).toHaveBeenNthCalledWith(1, "word=foo");
+  expect(streamCache.delete).toHaveBeenNthCalledWith(
+    1,
+    "locale=en-US&word=foo",
+  );
 });
 
 //it("deletes cache with part of speech and description", async () => {
