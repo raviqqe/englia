@@ -32,8 +32,6 @@ export class SummaryCache implements DeletableCache {
   }
 
   private createKey(word: string, locale: string): string {
-    return new URLSearchParams(
-      canonicalizeJson({ word, locale }),
-    ).toString();
+    return new URLSearchParams(canonicalizeJson({ locale, word })).toString();
   }
 }

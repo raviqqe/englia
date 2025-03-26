@@ -1,4 +1,4 @@
-import { isSummaryValid, WordDefinition } from "@dictionary/domain";
+import { isSummaryValid, type WordDefinition } from "@dictionary/domain";
 import { type SummaryCache } from "./summary-cache.js";
 import { type SummaryGenerationService } from "./summary-generation-service.js";
 

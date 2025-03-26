@@ -2,7 +2,7 @@ import { toArray, toStream } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
 import { CachedSummaryGenerationService } from "./cached-summary-generation-service.js";
 import { SummaryCache } from "./summary-cache.js";
-import { summaryGenerationService, streamCache } from "./test.js";
+import { streamCache, summaryGenerationService } from "./test.js";
 
 const fakeWordDefinition = { etymologies: [] };
 
