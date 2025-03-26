@@ -54,30 +54,3 @@ it("deletes cache", async () => {
     "locale=en-US&word=foo",
   );
 });
-
-//it("deletes cache with part of speech and description", async () => {
-//  const summary = "bar";
-//
-//  streamCache.getOrSet.mockImplementation(async () =>
-//    toStream(
-//      (async function* () {
-//        yield new TextEncoder().encode(summary);
-//      })(),
-//    ),
-//  );
-//  const service = new CachedSummaryGenerationService(
-//    summaryGenerationService,
-//    new SummaryCache(streamCache),
-//  );
-//
-//  expect(
-//    await toArray(
-//      service.generate("foo", [], { description: "baz", partOfSpeech: "noun" }),
-//    ),
-//  ).toEqual([summary]);
-//
-//  expect(streamCache.delete).toHaveBeenNthCalledWith(
-//    1,
-//    "description=baz&partOfSpeech=noun&word=foo",
-//  );
-//});
