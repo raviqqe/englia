@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds a prompt 1`] = `
+"Summarize the definition of the English word, "{}" in the language represented by the language code of
+\`en-US\` with over 128 characters given a word and its definitions.
+
+"""USER
+Word: apple
+
+"""BOT
+TODO
+
+"""USER
+Word: discover
+
+"""BOT
+TODO
+
+"""USER
+Word: find
+
+"""BOT
+"
+`;
+
+exports[`builds a prompt with options 1`] = `
+"Summarize the definition of the English word, "{}" in the language represented by the language code of
+\`en-GB\` with over 64 characters given a word and its definitions.
+
+"""USER
+Word: apple
+
+"""BOT
+TODO
+
+"""USER
+Word: discover
+
+"""BOT
+TODO
+
+"""USER
+Word: find
+
+"""BOT
+"
+`;

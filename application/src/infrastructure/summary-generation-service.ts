@@ -1,9 +1,9 @@
-import { type WordDefinition } from "@dictionary/domain";
+import { SummaryOptions, type WordDefinition } from "@dictionary/domain";
 
 export interface SummaryGenerationService {
   generate: (
     word: string,
     definition: WordDefinition,
-    locale: string,
+    options: SummaryOptions,
   ) => AsyncIterable<string>;
 }

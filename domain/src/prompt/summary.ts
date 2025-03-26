@@ -2,7 +2,7 @@ import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 import { WordDefinition } from "src/word-definition.js";
 
 const defaultLocale = "en-US";
-const defaultCharacterCount = 128;
+const defaultMinimumCharacterCount = 128;
 
 const buildDescription = (locale: string, characterCount: number): string =>
   `
@@ -25,35 +25,31 @@ const examples: [Example, ...Example[]] = [
   {
     input: buildInput("apple", { etymologies: [] }),
     output: `
-I love to eat apples for a healthy snack.
-The apple pie my grandmother makes is the best.
-The teacher gave each student an apple as a reward.
+TODO
 `.trim(),
   },
   {
     input: buildInput("discover", { etymologies: [] }),
     output: `
-I discovered a new restaurant in town that serves amazing sushi.
-After years of searching, the archaeologist finally discovered the lost city.
-She was surprised to discover that her favorite author was actually her neighbor.
+TODO
 `.trim(),
   },
 ];
 
-interface SummaryOptions {
+export interface SummaryOptions {
   locale?: string;
-  characterCount?: number;
+  minimumCharacterCount?: number;
 }
 
 export const buildSummaryPrompt = (
   word: string,
   definition: WordDefinition,
-  options: SummaryOptions,
+  options: SummaryOptions = {},
 ): string =>
   buildPrompt(
     buildDescription(
       options.locale ?? defaultLocale,
-      options.characterCount ?? defaultCharacterCount,
+      options.minimumCharacterCount ?? defaultMinimumCharacterCount,
     ),
     examples,
     buildInput(word, definition),

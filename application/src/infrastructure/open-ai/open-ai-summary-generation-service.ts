@@ -1,8 +1,10 @@
-import { buildSummaryPrompt, WordDefinition } from "@dictionary/domain";
+import {
+  buildSummaryPrompt,
+  SummaryOptions,
+  WordDefinition,
+} from "@dictionary/domain";
 import { type SummaryGenerationService } from "../summary-generation-service.js";
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-
-const limit = 3;
 
 export class OpenAiSummaryGenerationService
   implements SummaryGenerationService
@@ -15,11 +17,10 @@ export class OpenAiSummaryGenerationService
   public async *generate(
     word: string,
     definition: WordDefinition,
-    locale: string,
-    characterCount: number,
+    options: SummaryOptions,
   ): AsyncIterable<string> {
     yield* this.chatCompleter.complete(
-      buildSummaryPrompt(word, definition, locale, characterCount),
+      buildSummaryPrompt(word, definition, options),
       this.temperature,
     );
   }

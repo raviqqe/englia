@@ -1,4 +1,4 @@
-import { canonicalizeJson } from "@dictionary/domain";
+import { canonicalizeJson, SummaryOptions } from "@dictionary/domain";
 import {
   toByteStream,
   toIterable,
@@ -13,13 +13,13 @@ export class SummaryCache implements DeletableCache {
 
   public async *getOrSet(
     word: string,
-    locale: string,
+    options: SummaryOptions,
     getValue: () => AsyncIterable<string>,
   ): AsyncIterable<string> {
     yield* toIterable(
       toStringStream(
         await this.cache.getOrSet(
-          this.createKey(word, locale),
+          this.createKey(word, options),
           // eslint-disable-next-line @typescript-eslint/require-await
           async () => toByteStream(toStream(getValue())),
         ),
@@ -27,11 +27,13 @@ export class SummaryCache implements DeletableCache {
     );
   }
 
-  public async delete(word: string, locale: string): Promise<void> {
-    await this.cache.delete(this.createKey(word, locale));
+  public async delete(word: string, options: SummaryOptions): Promise<void> {
+    await this.cache.delete(this.createKey(word, options));
   }
 
-  private createKey(word: string, locale: string): string {
-    return new URLSearchParams(canonicalizeJson({ locale, word })).toString();
+  private createKey(word: string, options: SummaryOptions): string {
+    return new URLSearchParams(
+      canonicalizeJson({ word, ...options }),
+    ).toString();
   }
 }
