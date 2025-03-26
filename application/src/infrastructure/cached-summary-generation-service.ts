@@ -12,7 +12,7 @@ export class CachedSummaryGenerationService
   ) {}
 
   public async *generate(
-    definition: WordDefinition,
+    definition: WordDefinitionf,
     options: SummaryOptions,
   ): AsyncIterable<string> {
     let text = "";

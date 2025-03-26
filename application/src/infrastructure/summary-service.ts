@@ -1,4 +1,4 @@
-import { WordDefinition } from "@dictionary/domain";
+import { type WordDefinition } from "@dictionary/domain";
 
 export interface SummaryGenerationService {
   generate: (
