@@ -4,37 +4,43 @@ import { type WordDefinition } from "src/word-definition.js";
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
 
-const buildDescription = (locale: string, characterCount: number): string =>
-  `
-Summarize the definition of the English word, "{}" in the language represented by the language code of
-\`${locale}\` with over ${characterCount} characters given a word and its definitions.
+const description = `
+Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
 `.trim();
 
-const buildInput = (word: string, definition: WordDefinition): string =>
+const buildInput = (
+  word: string,
+  definition: WordDefinition,
+  locale: string,
+  minimumCharacterCount: number,
+): string =>
   [
     `Word: ${word}`,
     ...definition.etymologies.flatMap(({ partsOfSpeech }) =>
       partsOfSpeech.flatMap(({ definitions }) =>
         definitions.map(
-          (definition, index) => `${index + 1}. ${definition.description}`,
+          (definition, index) =>
+            `Definition ${index + 1}: ${definition.description}`,
         ),
       ),
     ),
+    `Language: ${locale}`,
+    `Minimum character count: ${minimumCharacterCount}`,
   ]
     .filter(Boolean)
     .join("\n");
 
 const examples: [Example, ...Example[]] = [
   {
-    input: buildInput("apple", { etymologies: [] }),
+    input: buildInput("apple", { etymologies: [] }, defaultLocale, 100),
     output: `
-TODO
+The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
 `.trim(),
   },
   {
-    input: buildInput("discover", { etymologies: [] }),
+    input: buildInput("discover", { etymologies: [] }, "ja-JP", 80),
     output: `
-TODO
+「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
 `.trim(),
   },
 ];
@@ -50,10 +56,12 @@ export const buildSummaryPrompt = (
   options: SummaryOptions = {},
 ): string =>
   buildPrompt(
-    buildDescription(
+    description,
+    examples,
+    buildInput(
+      word,
+      definition,
       options.locale ?? defaultLocale,
       options.minimumCharacterCount ?? defaultMinimumCharacterCount,
     ),
-    examples,
-    buildInput(word, definition),
   );
