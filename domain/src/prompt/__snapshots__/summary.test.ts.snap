@@ -6,11 +6,27 @@ exports[`builds a prompt 1`] = `
 """USER
 Word: apple
 Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
-Definition 2: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
-Definition 3: Synonym of applewood (“the wood of the apple tree”)
-Definition 4: 
-Definition 1: To make (something) appear like an apple (noun sense 1.1).
-Definition 2: 
+Definition 2: The fruit of the tree Malus domestica, chiefly with a green, red, or yellow skin, cultivated in temperate climates for cidermaking, cooking, and eating.
+Definition 3: Often with a qualifying word: any fruit or vegetable, or any other thing (such as a cone or gall) produced by a plant, especially if from a tree and similar to the fruit of Malus domestica (sense 1.1).
+Definition 4: Something which resembles the fruit of Malus domestica (sense 1.1) in shape (such as a ball, breast, or globe) or colour.
+Definition 5: Short for Adam's apple (“the lump in the throat, usually more noticeable in men than in women; the laryngeal prominence”).
+Definition 6: Short for apple-green (“a bright green colour with a light tint of yellow, like that of a Granny Smith apple”).
+Definition 7: Short for apple of the eye (“the pupil, or pupil and iris, of the eye, originally believed to be spherical; also, the eyeball”).
+Definition 8: The round, fleshy part of a cheek between the eye and the corner of the mouth when a person is smiling.
+Definition 9: The surface of revolution of a circular arc of an angle greater than 180° rotated about the straight line passing through the arc's two endpoints.
+Definition 10: In full apple bowl: a round bowl of a tobacco pipe; also, a tobacco pipe with such a bowl.
+Definition 11: In full old apple: a baseball.
+Definition 12: According to postbiblical Christian tradition, the fruit of the tree of knowledge which was eaten by Adam and Eve despite God commanding them not to do so; the forbidden fruit.
+Definition 13: Synonym of pome (“a type of fruit in which the often edible flesh arises from the swollen base of the flower and not from the carpels”)
+Definition 14: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 15: Synonym of applewood (“the wood of the apple tree”)
+Definition 16: Synonym of CBer (“a CB radio enthusiast”)
+Definition 17: An assist.
+Definition 18: A Native American or redskinned person who acts or thinks like a white (Caucasian) person.
+Definition 19: To make (something) appear like an apple (noun sense 1.1).
+Definition 20: To become like an apple.
+Definition 21: To collect fir-cones.
+Definition 22: Of a flower bud or vegetable (especially a root vegetable): to grow into the shape of an apple.
 Language: en-US
 Minimum character count: 100
 
@@ -48,11 +64,27 @@ exports[`builds a prompt with options 1`] = `
 """USER
 Word: apple
 Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
-Definition 2: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
-Definition 3: Synonym of applewood (“the wood of the apple tree”)
-Definition 4: 
-Definition 1: To make (something) appear like an apple (noun sense 1.1).
-Definition 2: 
+Definition 2: The fruit of the tree Malus domestica, chiefly with a green, red, or yellow skin, cultivated in temperate climates for cidermaking, cooking, and eating.
+Definition 3: Often with a qualifying word: any fruit or vegetable, or any other thing (such as a cone or gall) produced by a plant, especially if from a tree and similar to the fruit of Malus domestica (sense 1.1).
+Definition 4: Something which resembles the fruit of Malus domestica (sense 1.1) in shape (such as a ball, breast, or globe) or colour.
+Definition 5: Short for Adam's apple (“the lump in the throat, usually more noticeable in men than in women; the laryngeal prominence”).
+Definition 6: Short for apple-green (“a bright green colour with a light tint of yellow, like that of a Granny Smith apple”).
+Definition 7: Short for apple of the eye (“the pupil, or pupil and iris, of the eye, originally believed to be spherical; also, the eyeball”).
+Definition 8: The round, fleshy part of a cheek between the eye and the corner of the mouth when a person is smiling.
+Definition 9: The surface of revolution of a circular arc of an angle greater than 180° rotated about the straight line passing through the arc's two endpoints.
+Definition 10: In full apple bowl: a round bowl of a tobacco pipe; also, a tobacco pipe with such a bowl.
+Definition 11: In full old apple: a baseball.
+Definition 12: According to postbiblical Christian tradition, the fruit of the tree of knowledge which was eaten by Adam and Eve despite God commanding them not to do so; the forbidden fruit.
+Definition 13: Synonym of pome (“a type of fruit in which the often edible flesh arises from the swollen base of the flower and not from the carpels”)
+Definition 14: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 15: Synonym of applewood (“the wood of the apple tree”)
+Definition 16: Synonym of CBer (“a CB radio enthusiast”)
+Definition 17: An assist.
+Definition 18: A Native American or redskinned person who acts or thinks like a white (Caucasian) person.
+Definition 19: To make (something) appear like an apple (noun sense 1.1).
+Definition 20: To become like an apple.
+Definition 21: To collect fir-cones.
+Definition 22: Of a flower bud or vegetable (especially a root vegetable): to grow into the shape of an apple.
 Language: en-US
 Minimum character count: 100
 

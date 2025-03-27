@@ -1,6 +1,7 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 import { appleDefinition, discoverDefinition } from "./fixtures.js";
 import { type WordDefinition } from "src/word-definition.js";
+import { PartOfSpeechDefinition } from "src/part-of-speech-definition.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
@@ -8,6 +9,14 @@ const defaultMinimumCharacterCount = 128;
 const description = `
 Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
 `.trim();
+
+const findDefinitionDescriptions = ({
+  description,
+  subDefinitions,
+}: PartOfSpeechDefinition): string[] => [
+  description,
+  ...subDefinitions.flatMap(findDefinitionDescriptions),
+];
 
 const buildInput = (
   word: string,
@@ -17,14 +26,14 @@ const buildInput = (
 ): string =>
   [
     `Word: ${word}`,
-    ...definition.etymologies.flatMap(({ partsOfSpeech }) =>
-      partsOfSpeech.flatMap(({ definitions }) =>
-        definitions.map(
-          (definition, index) =>
-            `Definition ${index + 1}: ${definition.description}`,
+    ...definition.etymologies
+      .flatMap(({ partsOfSpeech }) =>
+        partsOfSpeech.flatMap(({ definitions }) =>
+          definitions.flatMap(findDefinitionDescriptions),
         ),
-      ),
-    ),
+      )
+      .filter(Boolean)
+      .map((description, index) => `Definition ${index + 1}: ${description}`),
     `Language: ${locale}`,
     `Minimum character count: ${minimumCharacterCount}`,
   ]
