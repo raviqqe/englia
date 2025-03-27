@@ -9,7 +9,7 @@ import configuration from "@dictionary/application/configuration";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 
-const minimumCharacterCount = 64;
+const minimumCharacterCount = 128;
 
 const apiKey = parse(string(), process.env.OPENAI_API_KEY);
 const [, , word] = parse(
