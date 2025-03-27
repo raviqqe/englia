@@ -14,7 +14,11 @@ const buildInput = (word: string, definition: WordDefinition): string =>
   [
     `Word: ${word}`,
     ...definition.etymologies.flatMap(({ partsOfSpeech }) =>
-      partsOfSpeech.map(({ definitions }) => definitions),
+      partsOfSpeech.flatMap(({ definitions }) =>
+        definitions.map(
+          (definition, index) => `${index + 1}. ${definition.description}`,
+        ),
+      ),
     ),
   ]
     .filter(Boolean)
