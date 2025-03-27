@@ -1,46 +1,84 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`builds a prompt 1`] = `
-"Summarize the definition of the English word, "{}" in the language represented by the language code of
-\`en-US\` with over 128 characters given a word and its definitions.
+"Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
 
 """USER
 Word: apple
+Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
+Definition 2: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 3: Synonym of applewood (“the wood of the apple tree”)
+Definition 4: 
+Definition 1: To make (something) appear like an apple (noun sense 1.1).
+Definition 2: 
+Language: en-US
+Minimum character count: 100
 
 """BOT
-TODO
+The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
 
 """USER
 Word: discover
+Definition 1: To find or learn something for the first time.
+Definition 2: To remove the cover from; to uncover (a head, building etc.).
+Definition 3: To expose, uncover.
+Definition 4: To create by moving a piece out of another piece's line of attack.
+Definition 5: To question (a person) as part of discovery in a lawsuit.
+Definition 6: To reveal (information); to divulge, make known.
+Definition 7: To reconnoitre, explore (an area).
+Definition 8: To manifest without design; to show; to exhibit.
+Language: ja-JP
+Minimum character count: 80
 
 """BOT
-TODO
+「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
 
 """USER
 Word: find
+Language: en-US
+Minimum character count: 128
 
 """BOT
 "
 `;
 
 exports[`builds a prompt with options 1`] = `
-"Summarize the definition of the English word, "{}" in the language represented by the language code of
-\`en-GB\` with over 64 characters given a word and its definitions.
+"Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
 
 """USER
 Word: apple
+Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
+Definition 2: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 3: Synonym of applewood (“the wood of the apple tree”)
+Definition 4: 
+Definition 1: To make (something) appear like an apple (noun sense 1.1).
+Definition 2: 
+Language: en-US
+Minimum character count: 100
 
 """BOT
-TODO
+The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
 
 """USER
 Word: discover
+Definition 1: To find or learn something for the first time.
+Definition 2: To remove the cover from; to uncover (a head, building etc.).
+Definition 3: To expose, uncover.
+Definition 4: To create by moving a piece out of another piece's line of attack.
+Definition 5: To question (a person) as part of discovery in a lawsuit.
+Definition 6: To reveal (information); to divulge, make known.
+Definition 7: To reconnoitre, explore (an area).
+Definition 8: To manifest without design; to show; to exhibit.
+Language: ja-JP
+Minimum character count: 80
 
 """BOT
-TODO
+「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
 
 """USER
 Word: find
+Language: en-GB
+Minimum character count: 64
 
 """BOT
 "
