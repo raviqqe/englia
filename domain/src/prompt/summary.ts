@@ -1,6 +1,6 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 import { type WordDefinition } from "src/word-definition.js";
-import { appleDefinition } from "./fixtures.js";
+import { appleDefinition, discoverDefinition } from "./fixtures.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
@@ -39,7 +39,7 @@ The word "apple" refers to a round fruit from the Malus tree, especially Malus d
 `.trim(),
   },
   {
-    input: buildInput("discover", { etymologies: [] }, "ja-JP", 80),
+    input: buildInput("discover", discoverDefinition, "ja-JP", 80),
     output: `
 「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
 `.trim(),
