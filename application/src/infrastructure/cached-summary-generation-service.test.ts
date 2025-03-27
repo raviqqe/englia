@@ -22,9 +22,9 @@ it("generates valid summarys", async () => {
     1,
   );
 
-  expect(
-    await toArray(service.generate("foo", fakeWordDefinition, "en-US")),
-  ).toEqual([summary]);
+  expect(await toArray(service.generate("foo", fakeWordDefinition))).toEqual([
+    summary,
+  ]);
 
   expect(streamCache.delete).not.toHaveBeenCalled();
 });
@@ -45,12 +45,40 @@ it("deletes cache", async () => {
     4,
   );
 
+  expect(await toArray(service.generate("foo", fakeWordDefinition))).toEqual([
+    summary,
+  ]);
+
+  expect(streamCache.delete).toHaveBeenNthCalledWith(1, "word=foo");
+});
+
+it("deletes cache with options", async () => {
+  const summary = "foo";
+
+  streamCache.getOrSet.mockImplementation(async () =>
+    toStream(
+      (async function* () {
+        yield new TextEncoder().encode(summary);
+      })(),
+    ),
+  );
+  const service = new CachedSummaryGenerationService(
+    summaryGenerationService,
+    new SummaryCache(streamCache),
+    4,
+  );
+
   expect(
-    await toArray(service.generate("foo", fakeWordDefinition, "en-US")),
+    await toArray(
+      service.generate("foo", fakeWordDefinition, {
+        locale: "en-US",
+        minimumCharacterCount: 42,
+      }),
+    ),
   ).toEqual([summary]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(
     1,
-    "locale=en-US&word=foo",
+    "locale=en-US&minimumCharacterCount=42&word=foo",
   );
 });
