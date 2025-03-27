@@ -1,10 +1,10 @@
 import { OpenAI } from "openai";
 import { minLength, parse, pipe, string, tuple } from "valibot";
-import configuration from "@dictionary/application/configuration";
 import {
   OpenAiChatCompleter,
   OpenAiSummaryGenerationService,
 } from "../infrastructure.js";
+import configuration from "@dictionary/application/configuration";
 
 const minimumCharacterCount = 64;
 
