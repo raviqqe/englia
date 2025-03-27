@@ -1,13 +1,13 @@
-import { canonicalizeJson, SummaryOptions } from "@dictionary/domain";
+import { canonicalizeJson, type SummaryOptions } from "@dictionary/domain";
 import {
   toByteStream,
   toIterable,
   toStream,
   toStringStream,
 } from "@raviqqe/loscore/async";
+import { mapValues } from "es-toolkit";
 import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
-import { mapValues } from "es-toolkit";
 
 export class SummaryCache implements DeletableCache {
   constructor(private readonly cache: DeletableCache & StreamCache) {}

@@ -1,5 +1,5 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
-import { WordDefinition } from "src/word-definition.js";
+import { type WordDefinition } from "src/word-definition.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
@@ -10,8 +10,8 @@ Summarize the definition of the English word, "{}" in the language represented b
 \`${locale}\` with over ${characterCount} characters given a word and its definitions.
 `.trim();
 
-const buildInput = (word: string, definition: WordDefinition): string => {
-  return [
+const buildInput = (word: string, definition: WordDefinition): string =>
+  [
     `Word: ${word}`,
     ...definition.etymologies.flatMap(({ partsOfSpeech }) =>
       partsOfSpeech.map(({ definitions }) => definitions),
@@ -19,7 +19,6 @@ const buildInput = (word: string, definition: WordDefinition): string => {
   ]
     .filter(Boolean)
     .join("\n");
-};
 
 const examples: [Example, ...Example[]] = [
   {

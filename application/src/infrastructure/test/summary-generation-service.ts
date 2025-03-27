@@ -1,4 +1,4 @@
-import { SummaryOptions, type WordDefinition } from "@dictionary/domain";
+import { type SummaryOptions, type WordDefinition } from "@dictionary/domain";
 import { type Mocked, vi } from "vitest";
 import { type SummaryGenerationService } from "../summary-generation-service.js";
 

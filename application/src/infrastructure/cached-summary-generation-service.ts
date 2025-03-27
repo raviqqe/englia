@@ -1,6 +1,6 @@
 import {
   isSummaryValid,
-  SummaryOptions,
+  type SummaryOptions,
   type WordDefinition,
 } from "@dictionary/domain";
 import { type SummaryCache } from "./summary-cache.js";
