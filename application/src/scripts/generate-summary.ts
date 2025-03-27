@@ -3,8 +3,11 @@ import { minLength, parse, pipe, string, tuple } from "valibot";
 import {
   OpenAiChatCompleter,
   OpenAiSummaryGenerationService,
+  WiktionaryDictionaryService,
 } from "../infrastructure.js";
 import configuration from "@dictionary/application/configuration";
+import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
+import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 
 const minimumCharacterCount = 64;
 
@@ -14,13 +17,23 @@ const [, , word] = parse(
   process.argv,
 );
 
-for await (const delta of new OpenAiSummaryGenerationService(
+const dictionaryService = new WiktionaryDictionaryService(
+  new WiktionaryPageFetcher(new DefaultJsonHttpClient(new FetchHttpClient())),
+);
+const summaryService = new OpenAiSummaryGenerationService(
   new OpenAiChatCompleter(new OpenAI({ apiKey }), configuration.ai.temperature),
-).generate(
-  word,
-  { etymologies: [] },
-  { locale: "en-US", minimumCharacterCount },
-)) {
+);
+
+const definition = await dictionaryService.search(word);
+
+if (!definition) {
+  throw new Error(`No word definition found for "${word}"`);
+}
+
+for await (const delta of summaryService.generate(word, definition, {
+  locale: "en-US",
+  minimumCharacterCount,
+})) {
   process.stdout.write(delta);
 }
 
