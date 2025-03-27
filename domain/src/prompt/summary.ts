@@ -5,6 +5,7 @@ import { type WordDefinition } from "src/word-definition.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
+const maximumDefinitionCount = 16;
 
 const description = `
 Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
@@ -33,6 +34,7 @@ const buildInput = (
         ),
       )
       .filter(Boolean)
+      .slice(0, maximumDefinitionCount)
       .map((description, index) => `Definition ${index + 1}: ${description}`),
     `Language: ${locale}`,
     `Minimum character count: ${minimumCharacterCount}`,
