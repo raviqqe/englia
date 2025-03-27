@@ -35,9 +35,7 @@
     "format": "prettier --write '{src,test}/**/*.{json,ts}'",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts",
-    "test:examples": "tsx src/scripts/generate-examples.ts",
-    "test:synonyms": "tsx src/scripts/generate-synonyms.ts",
-    "test:antonyms": "tsx src/scripts/generate-antonyms.ts",
+    "test:summary": "tsx src/scripts/generate-summary.ts",
     "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
