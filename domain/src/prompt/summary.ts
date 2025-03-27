@@ -1,5 +1,6 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
 import { type WordDefinition } from "src/word-definition.js";
+import { appleDefinition } from "./fixtures.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;
@@ -32,7 +33,7 @@ const buildInput = (
 
 const examples: [Example, ...Example[]] = [
   {
-    input: buildInput("apple", { etymologies: [] }, defaultLocale, 100),
+    input: buildInput("apple", appleDefinition, defaultLocale, 100),
     output: `
 The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
 `.trim(),
