@@ -1,7 +1,7 @@
-import { SummaryOptions } from "@dictionary/domain";
+import { type SummaryOptions } from "@dictionary/domain";
 import {
-  DictionaryService,
-  SummaryGenerationService,
+  type DictionaryService,
+  type SummaryGenerationService,
 } from "~/infrastructure.js";
 
 export class SummaryFinder {
@@ -9,10 +9,10 @@ export class SummaryFinder {
   private readonly dictionaryService: DictionaryService;
 
   constructor(
-    SummaryGenerationService: SummaryGenerationService,
+    summaryGenerationService: SummaryGenerationService,
     dictionaryService: DictionaryService,
   ) {
-    this.summaryGenerationService = SummaryGenerationService;
+    this.summaryGenerationService = summaryGenerationService;
     this.dictionaryService = dictionaryService;
   }
 

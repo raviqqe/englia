@@ -1,3 +1,5 @@
+import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
+import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { OpenAI } from "openai";
 import { minLength, parse, pipe, string, tuple } from "valibot";
 import {
@@ -6,8 +8,6 @@ import {
   WiktionaryDictionaryService,
 } from "../infrastructure.js";
 import configuration from "@dictionary/application/configuration";
-import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
-import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 
 const minimumCharacterCount = 128;
 
