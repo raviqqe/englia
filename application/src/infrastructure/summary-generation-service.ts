@@ -4,6 +4,6 @@ export interface SummaryGenerationService {
   generate: (
     word: string,
     definition: WordDefinition,
-    options: SummaryOptions,
+    options?: SummaryOptions,
   ) => AsyncIterable<string>;
 }
