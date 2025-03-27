@@ -8,6 +8,7 @@ import {
   WiktionaryDictionaryService,
 } from "../infrastructure.js";
 import configuration from "@dictionary/application/configuration";
+import { SummaryFinder } from "~/application/summary-finder.js";
 
 const minimumCharacterCount = 128;
 
@@ -17,20 +18,19 @@ const [, , word] = parse(
   process.argv,
 );
 
-const dictionaryService = new WiktionaryDictionaryService(
-  new WiktionaryPageFetcher(new DefaultJsonHttpClient(new FetchHttpClient())),
+const summaryFinder = new SummaryFinder(
+  new OpenAiSummaryGenerationService(
+    new OpenAiChatCompleter(
+      new OpenAI({ apiKey }),
+      configuration.ai.temperature,
+    ),
+  ),
+  new WiktionaryDictionaryService(
+    new WiktionaryPageFetcher(new DefaultJsonHttpClient(new FetchHttpClient())),
+  ),
 );
-const summaryService = new OpenAiSummaryGenerationService(
-  new OpenAiChatCompleter(new OpenAI({ apiKey }), configuration.ai.temperature),
-);
 
-const definition = await dictionaryService.search(word);
-
-if (!definition) {
-  throw new Error(`No word definition found for "${word}"`);
-}
-
-for await (const delta of summaryService.generate(word, definition, {
+for await (const delta of summaryFinder.find(word, {
   locale: "en-US",
   minimumCharacterCount,
 })) {
