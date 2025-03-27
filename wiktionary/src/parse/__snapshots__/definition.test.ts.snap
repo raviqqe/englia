@@ -1815,6 +1815,219 @@ exports[`parses a page of difference 1`] = `
 }
 `;
 
+exports[`parses a page of discover 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "discovers",
+                },
+              ],
+            },
+            {
+              "name": "present participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "discovering",
+                },
+              ],
+            },
+            {
+              "name": "simple past and past participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "discovered",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+              ],
+              "description": "To find or learn something for the first time.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2013 August 10, “Can China clean up fast enough?”, in The Economist, volume 408, number 8848",
+                  "quotation": "All this has led to an explosion of protest across China, including among a middle class that has discovered nimbyism.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "obsolete",
+                  "values": [],
+                },
+              ],
+              "description": "To remove the cover from; to uncover (a head, building etc.).",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1953, Samuel Beckett, Watt, [Paris]: Olympia Press",
+                  "quotation": "He set down his bags beside him, on the beautiful red floor, and he took off his hat, for he had reached his destination, discovering his scant red hair, and laid it on the table beside him.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "now rare",
+                  "values": [],
+                },
+              ],
+              "description": "To expose, uncover.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "chess",
+                  "values": [],
+                },
+              ],
+              "description": "To create by moving a piece out of another piece's line of attack.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "law",
+                  "values": [],
+                },
+              ],
+              "description": "To question (a person) as part of discovery in a lawsuit.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2019 July 2, Ward K. Branch, “Gordon v. Canada, 2017 FC 454”, in CanLII‎, retrieved 13 April 2021",
+                  "quotation": "Indeed, the plaintiffs suggest that they may not need to call Ms. Samji at all if they are allowed to discover the defendant on the new documents before any new trial takes place.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "archaic",
+                  "values": [],
+                },
+              ],
+              "description": "To reveal (information); to divulge, make known.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "c. 1596–1598 (date written), William Shakespeare, “The Merchant of Venice”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act II, scene vii]",
+                  "quotation": "Go, draw aside the curtains, and discover / The several caskets to this noble prince.",
+                },
+                {
+                  "material": "1625, Francis [Bacon], “Of Adversity”, in The Essayes […], 3rd edition, London: […] Iohn Haviland for Hanna Barret",
+                  "quotation": "Prosperity doth best discover vice; but adversity doth best discover virtue.",
+                },
+                {
+                  "material": "1726 October 28, [Jonathan Swift], “The Author’s Love of His Country. […]”, in Travels into Several Remote Nations of the World. […] [Gulliver’s Travels], volume I, London: […] Benj[amin] Motte, […], part II (A Voyage to Brobdingnag), page 269",
+                  "quotation": "It was in vain to diſcover my Reſentments, which were always turned into Ridicule; and I was forced to reſt with Patience while my noble and moſt beloved Country was ſo injuriouſly treated.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "obsolete",
+                  "values": [],
+                },
+              ],
+              "description": "To reconnoitre, explore (an area).",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1470–1485 (date produced), Thomas Malory, “Capitulum ix”, in [Le Morte Darthur], book V, [London: […] by William Caxton], published 31 July 1485; republished as H[einrich] Oskar Sommer, editor, Le Morte Darthur […], London: David Nutt, […], 1889,",
+                  "quotation": "they seyde the same, and were aggreed that Sir Clegis, Sir Claryon, and Sir Clement the noble, that they sholde dyscover the woodys, bothe the dalys and the downys.(please add an English translation of this quotation)",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+                {
+                  "name": "obsolete",
+                  "values": [],
+                },
+              ],
+              "description": "To manifest without design; to show; to exhibit.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1871, Charles John Smith, Synonyms Discriminated",
+                  "quotation": "The youth discovered a taste for sculpture.",
+                },
+                {
+                  "material": "1806, Alexander Hunter, Culina Famulatrix Medicinæ, page 125",
+                  "quotation": "The English Cooks keep all their Spices in separate boxes, but the French Cooks make a spicey mixture that does not discover a predominancy of any one of the spices over the others.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+      ],
+      "pronunciation": "/dɪˈskʌvə/",
+      "word": "discover",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of email 1`] = `
 {
   "etymologies": [
