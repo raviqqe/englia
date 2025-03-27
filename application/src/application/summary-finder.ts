@@ -1,3 +1,4 @@
+import { SummaryOptions } from "@dictionary/domain";
 import {
   DictionaryService,
   SummaryGenerationService,
@@ -15,13 +16,16 @@ export class SummaryFinder {
     this.dictionaryService = dictionaryService;
   }
 
-  public generate(word: string): AsyncIterable<string> {
+  public async *find(
+    word: string,
+    options: SummaryOptions = {},
+  ): AsyncIterable<string> {
     const definition = await this.dictionaryService.search(word);
 
-    if (definition) {
+    if (!definition) {
       throw new Error(`No word definition found for "${word}"`);
     }
 
-    return this.summaryGenerationService.generate(word, definition, options);
+    yield* this.summaryGenerationService.generate(word, definition, options);
   }
 }

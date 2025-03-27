@@ -17,7 +17,7 @@ export class OpenAiSummaryGenerationService
   public async *generate(
     word: string,
     definition: WordDefinition,
-    options: SummaryOptions,
+    options: SummaryOptions = {},
   ): AsyncIterable<string> {
     yield* this.chatCompleter.complete(
       buildSummaryPrompt(word, definition, options),
