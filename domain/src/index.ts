@@ -7,6 +7,7 @@ export type * from "./part-of-speech.js";
 export * from "./prompt.js";
 export type * from "./quotation.js";
 export * from "./saved-word.js";
+export * from "./summary.js";
 export * from "./text.js";
 export * from "./thesaurus.js";
 export * from "./time.js";

@@ -28,6 +28,7 @@ for (const page of [
   "conjunction",
   "destabilise",
   "difference",
+  "discover",
   "email",
   "figure",
   "fire",

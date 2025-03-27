@@ -1,3 +1,3 @@
 export interface DeletableCache {
-  delete(key: string): Promise<void>;
+  delete(...args: unknown[]): Promise<void>;
 }

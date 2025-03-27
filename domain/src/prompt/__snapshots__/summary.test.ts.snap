@@ -1,0 +1,105 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds a prompt 1`] = `
+"Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
+
+"""USER
+Word: apple
+Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
+Definition 2: The fruit of the tree Malus domestica, chiefly with a green, red, or yellow skin, cultivated in temperate climates for cidermaking, cooking, and eating.
+Definition 3: Often with a qualifying word: any fruit or vegetable, or any other thing (such as a cone or gall) produced by a plant, especially if from a tree and similar to the fruit of Malus domestica (sense 1.1).
+Definition 4: Something which resembles the fruit of Malus domestica (sense 1.1) in shape (such as a ball, breast, or globe) or colour.
+Definition 5: Short for Adam's apple (“the lump in the throat, usually more noticeable in men than in women; the laryngeal prominence”).
+Definition 6: Short for apple-green (“a bright green colour with a light tint of yellow, like that of a Granny Smith apple”).
+Definition 7: Short for apple of the eye (“the pupil, or pupil and iris, of the eye, originally believed to be spherical; also, the eyeball”).
+Definition 8: The round, fleshy part of a cheek between the eye and the corner of the mouth when a person is smiling.
+Definition 9: The surface of revolution of a circular arc of an angle greater than 180° rotated about the straight line passing through the arc's two endpoints.
+Definition 10: In full apple bowl: a round bowl of a tobacco pipe; also, a tobacco pipe with such a bowl.
+Definition 11: In full old apple: a baseball.
+Definition 12: According to postbiblical Christian tradition, the fruit of the tree of knowledge which was eaten by Adam and Eve despite God commanding them not to do so; the forbidden fruit.
+Definition 13: Synonym of pome (“a type of fruit in which the often edible flesh arises from the swollen base of the flower and not from the carpels”)
+Definition 14: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 15: Synonym of applewood (“the wood of the apple tree”)
+Definition 16: Synonym of CBer (“a CB radio enthusiast”)
+Language: en-US
+Minimum character count: 100
+
+"""BOT
+The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
+
+"""USER
+Word: discover
+Definition 1: To find or learn something for the first time.
+Definition 2: To remove the cover from; to uncover (a head, building etc.).
+Definition 3: To expose, uncover.
+Definition 4: To create by moving a piece out of another piece's line of attack.
+Definition 5: To question (a person) as part of discovery in a lawsuit.
+Definition 6: To reveal (information); to divulge, make known.
+Definition 7: To reconnoitre, explore (an area).
+Definition 8: To manifest without design; to show; to exhibit.
+Language: ja-JP
+Minimum character count: 80
+
+"""BOT
+「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
+
+"""USER
+Word: find
+Language: en-US
+Minimum character count: 128
+
+"""BOT
+"
+`;
+
+exports[`builds a prompt with options 1`] = `
+"Summarize the definition of a given English word in the language represented by a specified language code given the word's definitions.
+
+"""USER
+Word: apple
+Definition 1: A common, firm, round fruit produced by a tree of the genus Malus.
+Definition 2: The fruit of the tree Malus domestica, chiefly with a green, red, or yellow skin, cultivated in temperate climates for cidermaking, cooking, and eating.
+Definition 3: Often with a qualifying word: any fruit or vegetable, or any other thing (such as a cone or gall) produced by a plant, especially if from a tree and similar to the fruit of Malus domestica (sense 1.1).
+Definition 4: Something which resembles the fruit of Malus domestica (sense 1.1) in shape (such as a ball, breast, or globe) or colour.
+Definition 5: Short for Adam's apple (“the lump in the throat, usually more noticeable in men than in women; the laryngeal prominence”).
+Definition 6: Short for apple-green (“a bright green colour with a light tint of yellow, like that of a Granny Smith apple”).
+Definition 7: Short for apple of the eye (“the pupil, or pupil and iris, of the eye, originally believed to be spherical; also, the eyeball”).
+Definition 8: The round, fleshy part of a cheek between the eye and the corner of the mouth when a person is smiling.
+Definition 9: The surface of revolution of a circular arc of an angle greater than 180° rotated about the straight line passing through the arc's two endpoints.
+Definition 10: In full apple bowl: a round bowl of a tobacco pipe; also, a tobacco pipe with such a bowl.
+Definition 11: In full old apple: a baseball.
+Definition 12: According to postbiblical Christian tradition, the fruit of the tree of knowledge which was eaten by Adam and Eve despite God commanding them not to do so; the forbidden fruit.
+Definition 13: Synonym of pome (“a type of fruit in which the often edible flesh arises from the swollen base of the flower and not from the carpels”)
+Definition 14: A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.
+Definition 15: Synonym of applewood (“the wood of the apple tree”)
+Definition 16: Synonym of CBer (“a CB radio enthusiast”)
+Language: en-US
+Minimum character count: 100
+
+"""BOT
+The word "apple" refers to a round fruit from the Malus tree, especially Malus domestica, and also the tree itself or its wood.
+
+"""USER
+Word: discover
+Definition 1: To find or learn something for the first time.
+Definition 2: To remove the cover from; to uncover (a head, building etc.).
+Definition 3: To expose, uncover.
+Definition 4: To create by moving a piece out of another piece's line of attack.
+Definition 5: To question (a person) as part of discovery in a lawsuit.
+Definition 6: To reveal (information); to divulge, make known.
+Definition 7: To reconnoitre, explore (an area).
+Definition 8: To manifest without design; to show; to exhibit.
+Language: ja-JP
+Minimum character count: 80
+
+"""BOT
+「discover」は、初めて何かを見つけたり学んだりすることを指します。また、覆いを取り除くことや、情報を明らかにすること、訴訟における証拠開示のために人を尋問することも含まれます。
+
+"""USER
+Word: find
+Language: en-GB
+Minimum character count: 64
+
+"""BOT
+"
+`;

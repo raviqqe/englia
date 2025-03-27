@@ -9,6 +9,7 @@ export * from "./test/local-search-history-repository.js";
 export * from "./test/purchase-controller.js";
 export * from "./test/remote-search-history-repository.js";
 export * from "./test/stream-cache.js";
+export * from "./test/summary-generation-service.js";
 export * from "./test/thesaurus-service.js";
 export * from "./test/word-event-repository.js";
 export * from "./test/word-list-repository.js";
