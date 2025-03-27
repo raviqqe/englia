@@ -1,6 +1,6 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
-import { type WordDefinition } from "src/word-definition.js";
 import { appleDefinition, discoverDefinition } from "./fixtures.js";
+import { type WordDefinition } from "src/word-definition.js";
 
 const defaultLocale = "en-US";
 const defaultMinimumCharacterCount = 128;

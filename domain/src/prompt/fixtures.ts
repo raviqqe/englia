@@ -1,4 +1,4 @@
-import { WordDefinition } from "src/word-definition.js";
+import { type WordDefinition } from "src/word-definition.js";
 
 export const appleDefinition: WordDefinition = {
   etymologies: [
