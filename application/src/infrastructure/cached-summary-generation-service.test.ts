@@ -6,7 +6,7 @@ import { streamCache, summaryGenerationService } from "./test.js";
 
 const fakeWordDefinition = { etymologies: [] };
 
-it("generates valid summarys", async () => {
+it("generates valid summaries", async () => {
   const summary = "foo";
 
   streamCache.getOrSet.mockImplementation(async () =>
