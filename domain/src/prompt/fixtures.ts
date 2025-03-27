@@ -1,5 +1,7 @@
 import { type WordDefinition } from "src/word-definition.js";
 
+// spell-checker: disable
+
 export const appleDefinition: WordDefinition = {
   etymologies: [
     {
