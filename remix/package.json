@@ -50,7 +50,7 @@
     "es-toolkit": "^1.33.0",
     "isbot": "^5.1.25",
     "onerpc": "^0.6.0",
-    "openai": "^4.89.1",
+    "openai": "^4.90.0",
     "react": "^19.0.0",
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.0.0",
