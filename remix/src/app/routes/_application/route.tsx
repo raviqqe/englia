@@ -1,5 +1,3 @@
-import configuration from "@dictionary/application/configuration";
-import { useBrowser } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { type JSX } from "react";
 import { FaArrowsRotate } from "react-icons/fa6";
@@ -34,24 +32,13 @@ export const ErrorBoundary = (): JSX.Element => {
   );
 };
 
-export default (): JSX.Element => {
-  const isBrowser = useBrowser();
-
-  return (
-    <SettingsProvider>
-      <ApplicationContainer>
-        <Menu />
-        <Outlet />
-      </ApplicationContainer>
-      <NetworkStatus />
-      <CookieConsent />
-      {isBrowser && (
-        <script
-          async
-          crossOrigin="anonymous"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${configuration.adSense.client}`}
-        />
-      )}
-    </SettingsProvider>
-  );
-};
+export default (): JSX.Element => (
+  <SettingsProvider>
+    <ApplicationContainer>
+      <Menu />
+      <Outlet />
+    </ApplicationContainer>
+    <NetworkStatus />
+    <CookieConsent />
+  </SettingsProvider>
+);
