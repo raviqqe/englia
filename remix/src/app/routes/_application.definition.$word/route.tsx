@@ -21,7 +21,6 @@ import { SimilarWordList } from "~/app/components/SimilarWordList.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { useSearchHistorySave } from "~/app/hooks/search-history-save.js";
 import {
   generateOpenGraph,
@@ -171,7 +170,6 @@ export default (): JSX.Element => {
             <Footer className={styles.footer}>
               <WiktionaryNotice />
             </Footer>
-            <GoogleAd />
           </Suspense>
         </Suspense>
       </aside>

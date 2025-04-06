@@ -8,7 +8,6 @@ import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
-import { GoogleAd } from "~/app/components/client/GoogleAd.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
 
@@ -57,7 +56,6 @@ export default (): JSX.Element => {
           <WordNotFoundMessage word={word} />
         )}
       </div>
-      <GoogleAd className={styles.ad} />
     </main>
   );
 };
