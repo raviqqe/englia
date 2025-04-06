@@ -2,7 +2,6 @@ import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
 import { type JSX } from "react";
 import {
-  FaBoxes,
   FaHistory,
   FaList,
   FaProjectDiagram,
@@ -53,7 +52,7 @@ export const Menu = (): JSX.Element => (
         name="Antonyms"
         to="/antonym"
       />
-      <MenuItem icon={<FaBoxes />} name="Examples" to="/example" />
+      {/* TODO <MenuItem icon={<FaBoxes />} name="Examples" to="/example" /> */}
       <HorizontalSeparator className={styles.separator} />
       <MenuItem
         icon={<FaHistory />}
