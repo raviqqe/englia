@@ -1,4 +1,16 @@
 import { Server } from "onerpc";
 import { etag } from "onerpc/middleware";
+import { isbot } from "isbot";
 
-export const rpcServer = new Server({ middlewares: [etag()] });
+export const rpcServer = new Server({
+  middlewares: [
+    (request, handle) => {
+      if (isbot(request.headers.get("user-agent"))) {
+        throw new Error("Bot not allowed");
+      }
+
+      return handle(request);
+    },
+    etag(),
+  ],
+});
