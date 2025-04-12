@@ -1,6 +1,6 @@
+import { isbot } from "isbot";
 import { RpcError, Server } from "onerpc";
 import { etag } from "onerpc/middleware";
-import { isbot } from "isbot";
 
 const middlewares = [etag()];
 
