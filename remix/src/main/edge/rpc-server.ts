@@ -10,7 +10,7 @@ export const browserOnlyRpcServer = new Server({
   middlewares: [
     (request, handle) => {
       if (isbot(request.headers.get("user-agent"))) {
-        throw new RpcError("Bot not allowed", { status: 418 });
+        throw new RpcError(undefined, { status: 418 });
       }
 
       return handle(request);
