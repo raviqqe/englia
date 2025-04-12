@@ -6,7 +6,7 @@ const middlewares = [etag()];
 
 export const rpcServer = new Server({ middlewares });
 
-export const terminalRpcServer = new Server({
+export const browserOnlyRpcServer = new Server({
   middlewares: [
     (request, handle) => {
       if (isbot(request.headers.get("user-agent"))) {
