@@ -4,12 +4,12 @@ import { valibot } from "onerpc/validation";
 import { array, string } from "valibot";
 import { type Route } from "../+types/_index.js";
 import { queryRouteHeaders } from "~/app/utility.js";
-import { rpcServer } from "~/main/edge/rpc-server.js";
+import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 
 export const preferredRegion = "home";
 
-const get = rpcServer.query(
+const get = browserOnlyRpcServer.query(
   validateWord,
   valibot(array(string())),
   (word) => similarWordLister.list(word),

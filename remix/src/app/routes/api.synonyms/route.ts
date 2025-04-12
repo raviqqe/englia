@@ -6,10 +6,10 @@ import {
 import { validateWord } from "@dictionary/domain/validation";
 import { type LoaderFunctionArgs } from "react-router";
 import { queryRouteHeaders } from "~/app/utility.js";
-import { rpcServer } from "~/main/edge/rpc-server.js";
+import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { synonymLister } from "~/main/edge/synonym-lister.js";
 
-const get = rpcServer.queryStream(
+const get = browserOnlyRpcServer.queryStream(
   validateWord,
   validateThesaurusWord,
   async function* (word: string): AsyncIterable<ThesaurusWord> {

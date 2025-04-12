@@ -8,9 +8,9 @@ import { type LoaderFunctionArgs } from "react-router";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { exampleLister } from "~/main/edge/example-lister.js";
-import { rpcServer } from "~/main/edge/rpc-server.js";
+import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 
-const get = rpcServer.queryStream(
+const get = browserOnlyRpcServer.queryStream(
   valibot(
     object({
       description: optional(descriptionType),
