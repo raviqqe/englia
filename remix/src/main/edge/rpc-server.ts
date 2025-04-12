@@ -1,4 +1,4 @@
-import { Server } from "onerpc";
+import { RpcError, Server } from "onerpc";
 import { etag } from "onerpc/middleware";
 import { isbot } from "isbot";
 
@@ -10,7 +10,7 @@ export const browserOnlyRpcServer = new Server({
   middlewares: [
     (request, handle) => {
       if (isbot(request.headers.get("user-agent"))) {
-        throw new Error("Bot not allowed");
+        throw new RpcError("Bot not allowed", { status: 418 });
       }
 
       return handle(request);
