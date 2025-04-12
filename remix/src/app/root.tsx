@@ -125,6 +125,11 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
     <head>
       <Meta />
       <Links />
+      <script
+        data-domain="englia.app"
+        defer
+        src="https://plausible.io/js/script.outbound-links.js"
+      ></script>
     </head>
     <body>
       {children}
