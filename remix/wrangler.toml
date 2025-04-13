@@ -3,6 +3,9 @@ compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2024-11-13"
 pages_build_output_dir = "./build/client"
 
+[observability]
+enabled = true
+
 [[kv_namespaces]]
 binding = "kv"
 id = "5672bdd70e22458ea0436928de59267a"
