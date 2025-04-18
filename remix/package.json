@@ -62,7 +62,7 @@
     "valibot": "^1.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.51.1",
+    "@playwright/test": "^1.52.0",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^4.1.16",
     "@raviqqe/react-tsconfig": "^1.2.0",
