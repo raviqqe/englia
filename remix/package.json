@@ -48,7 +48,7 @@
     "@sentry/react": "^9.14.0",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.36.0",
-    "isbot": "^5.1.26",
+    "isbot": "^5.1.27",
     "onerpc": "^0.6.1",
     "openai": "^4.96.0",
     "react": "^19.1.0",
