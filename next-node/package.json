@@ -30,7 +30,7 @@
   "devDependencies": {
     "@raviqqe/eslint-config": "^4.1.16",
     "@raviqqe/tsconfig": "^1.2.0",
-    "@types/node": "^22.15.1",
+    "@types/node": "^22.15.2",
     "eslint": "^9.25.1",
     "typescript": "^5.8.3",
     "vite": "^6.3.3",
