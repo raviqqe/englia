@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "cspell": "^8.19.4",
-    "eslint": "^9.25.1",
+    "eslint": "^9.26.0",
     "nx": "^20.8.1"
   }
 }
