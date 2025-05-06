@@ -61,7 +61,7 @@
     "openai": "^4.97.0",
     "sharp": "^0.34.1",
     "tiny-async-pool": "^2.1.0",
-    "valibot": "^1.0.0"
+    "valibot": "^1.1.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250506.0",
