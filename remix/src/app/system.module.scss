@@ -31,10 +31,10 @@ $highlight-text-color: $accent-color;
 
 $secondary-interactive-color: darkgray;
 
-$inverted-focus-color: rgba(255 255 255 / 40%);
+$inverted-focus-color: rgb(255 255 255 / 40%);
 
-$shadow-color: rgba(0 0 0 / 20%);
-$small-shadow-color: rgba(0 0 0 / 10%);
+$shadow-color: rgb(0 0 0 / 20%);
+$small-shadow-color: rgb(0 0 0 / 10%);
 $inverted-shadow-color: white;
 
 $phone-width: 500px; // > iPhone 13
