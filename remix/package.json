@@ -76,7 +76,7 @@
     "@vitejs/plugin-react": "^4.5.0",
     "content-security-policy-builder": "^2.3.0",
     "eslint": "^9.27.0",
-    "firebase-tools": "^14.4.0",
+    "firebase-tools": "^14.5.0",
     "jsdom": "^26.1.0",
     "sass": "^1.89.0",
     "sharp-cli": "^5.1.0",
