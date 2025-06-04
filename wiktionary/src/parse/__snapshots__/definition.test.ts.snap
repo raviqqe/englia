@@ -1987,7 +1987,7 @@ exports[`parses a page of discover 1`] = `
               "quotations": [
                 {
                   "material": "1470–1485 (date produced), Thomas Malory, “Capitulum ix”, in [Le Morte Darthur], book V, [London: […] by William Caxton], published 31 July 1485; republished as H[einrich] Oskar Sommer, editor, Le Morte Darthur […], London: David Nutt, […], 1889,",
-                  "quotation": "they seyde the same, and were aggreed that Sir Clegis, Sir Claryon, and Sir Clement the noble, that they sholde dyscover the woodys, bothe the dalys and the downys.(please add an English translation of this quotation)",
+                  "quotation": "they seyde the same, and were aggreed that Sir Clegis, Sir Claryon, and Sir Clement the noble, that they sholde dyscover the woodys, bothe the dalys and the downys. (please add an English translation of this quotation)",
                 },
               ],
               "subDefinitions": [],
@@ -2023,6 +2023,342 @@ exports[`parses a page of discover 1`] = `
       ],
       "pronunciation": "/dɪˈskʌvə/",
       "word": "discover",
+    },
+  ],
+}
+`;
+
+exports[`parses a page of doff 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "doffs",
+                },
+              ],
+            },
+            {
+              "name": "present participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "doffing",
+                },
+              ],
+            },
+            {
+              "name": "simple past and past participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "doffed",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "transitive",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [
+                    {
+                      "name": "chiefly clothing",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To remove or take off (something worn on the body such as armour or clothing, or something carried).",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "1596, Edmund Spenser, “Book VI, Canto IX”, in The Faerie Queene. […], part II (books IV–VI), London: […] [Richard Field] for William Ponsonby, stanza 36, page 476",
+                      "quotation": "[…] Calidore perceiuing, thought it beſt / To chaunge the manner of his loftie looke; / And doffing his bright armes, himſelfe addreſt / In ſhepheards vveed, and in his hand he tooke, / In ſtead of ſteelehead ſpeare, a ſhepheards hooke, […]",
+                    },
+                    {
+                      "material": "c. 1596 (date written), William Shakespeare, “The Life and Death of King Iohn”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act III, scene i], page 9, column 1",
+                      "quotation": "Thou vveare a Lyons hide, doff it for ſhame, / And hang a Calues skin on thoſe recreant limbes.",
+                    },
+                    {
+                      "material": "c. 1597 (date written), [William Shakespeare], The History of Henrie the Fourth; […], quarto edition, London: […] P[eter] S[hort] for Andrew Wise, […], published 1598, [Act V, scene i], signature I2, recto",
+                      "quotation": "You haue deceiu'd our truſt, / And made vs doffe our eaſie roabes of peace, / To cruſh our old limbs in vngentle ſteele, / This is not vvell my Lord, this is not vvell. A figurative use.",
+                    },
+                    {
+                      "material": "1626, Ovid, “The Thirteenth Booke”, in George Sandys, transl., Ovid’s Metamorphosis Englished […], London: […] William Stansby, page 259",
+                      "quotation": "[T]hen made him d'off thoſe vveeds: / And ſent the Mightie vnto mightie deeds.",
+                    },
+                    {
+                      "material": "1714, J[ohn] Gay, “Thursday; or, The Spell”, in The Shepherd’s Week. In Six Pastorals, London: […] R. Burleigh […], page 32, lines 20–21",
+                      "quotation": "Upon a riſing bank I ſat adovvn, / Then doff'd my ſhoe, […]",
+                    },
+                    {
+                      "material": "1771, James Beattie, The Minstrel; or, The Progress of Genius. A Poem. Book the First, London: […] E[dward] & C[harles] Dilly, […]; Edinburgh: A[lexander] Kincaid and W[illiam] Creech; and J[ohn] Bell, […], stanza XXXVII, page 19",
+                      "quotation": "The little vvarriors doff the targe and ſpear, […]",
+                    },
+                    {
+                      "material": "1778, [Frances Burney], “Letter XXI. Evelina in Continuation.”, in Evelina, or, A Young Lady’s Entrance into the World, volume III, London: […] T[homas] Lowndes, […], page 252",
+                      "quotation": "[J]uſt for fun's ſake, doff your coat and vvaiſtcoat, and ſvvop vvith Monſieur Grinagain here, and I'll vvarrant you'll not knovv yourſelf vvhich is vvhich.",
+                    },
+                    {
+                      "material": "1808 February 22, Walter Scott, “Canto Sixth. The Battle.”, in Marmion; a Tale of Flodden Field, Edinburgh: […] J[ames] Ballantyne and Co. for Archibald Constable and Company, […]; London: William Miller, and John Murray, stanza XI, page 333",
+                      "quotation": "Beside him ancient Angus stood, / Doffed his furred gown, and sable hood; […]",
+                    },
+                    {
+                      "material": "1830 November – 1831 November (date written), Jedadiah Cleishbotham [pseudonym; Walter Scott], chapter XI, in Tales of My Landlord, Fourth and Last Series. […], volume II (Count Robert of Paris), Edinburgh: […] [Ballantyne and Company] for Robert Cadell; London: Whittaker and Co., published 1 December 1831 (indicated as 1832), page 279",
+                      "quotation": "I pray thee to call my slaves to unarm me; and when thou thyself doffest those weapons of an ordinary lifeguard's-man, tell them they never shall above twice more enclose the limbs of one for whom fate has much more fitting garments in store.",
+                    },
+                    {
+                      "material": "1850, Frederic Fysh, “Psalm XXX. A Psalm (a Song at the Dedication of the House) of David.”, in A Lyrical Literal Version of the Psalms. […], volume I, London: Seeleys […], stanza III, verse 11, page 56",
+                      "quotation": "Thou turnedst my mourning to dancing: / Thou doffedst my sackcloth, / And girdedst me round with gladness.",
+                    },
+                    {
+                      "material": "1859, Alfred Tennyson, “Enid”, in Idylls of the King, London: Edward Moxon & Co., […], page 77",
+                      "quotation": "But in the falling afternoon return'd / The huge Earl Doorm with plunder to the hall. / His lusty spearmen follow'd him with noise: / Each hurling down a heap of things that rang / Against the pavement, cast his lance aside, / And doff'd his helm: […]",
+                    },
+                    {
+                      "material": "1867, Ralph Waldo Emerson, “The Adirondacs. A Journal. Dedicated to My Fellow-travellers in August, 1858.”, in May-Day and Other Pieces, Boston, Mass.: Ticknor and Fields, page 47",
+                      "quotation": "[A]t night, or in the rain, / He dons a surcoat which he doffs at morn: […]",
+                    },
+                    {
+                      "material": "1960, P[elham] G[renville] Wodehouse, chapter 7, in Jeeves in the Offing, Harmondsworth, Middlesex [London]: Penguin Books, published 1963 (1975 printing), page 59",
+                      "quotation": "She had doffed the shirt and Bermuda-shorts which she had been wearing and was now dressed for her journey home.",
+                    },
+                  ],
+                  "subDefinitions": [
+                    {
+                      "attributes": [],
+                      "description": "To remove or tip (a hat or other headwear) in greeting or salutation, or as a mark of respect.",
+                      "examples": [],
+                      "quotations": [
+                        {
+                          "material": "1808 February 22, Walter Scott, “Canto Fifth. The Court.”, in Marmion; a Tale of Flodden Field, Edinburgh: […] J[ames] Ballantyne and Co. for Archibald Constable and Company, […]; London: William Miller, and John Murray, stanza VIII, page 252",
+                          "quotation": "[H]is courtesy to show, / He doffed, to Marmion bending low, / His broidered cap and plume.",
+                        },
+                        {
+                          "material": "2010, Jim Burke, “Hail the Chap”, in I Say!, performed by Mr.B The Gentleman Rhymer [pseudonym; Jim Burke]",
+                          "quotation": "Were there really seventy-three ways to doff one's hat? / There were! I'd rather suspected that",
+                        },
+                      ],
+                      "subDefinitions": [],
+                    },
+                  ],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "reflexive",
+                      "values": [],
+                    },
+                    {
+                      "name": "archaic except UK",
+                      "values": [],
+                    },
+                    {
+                      "name": "dialectal",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To undress (oneself); to divest, to strip.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "1646, Richard Crashaw, “Sospetto d’Herode. Libro Primo.”, in Steps to the Temple. Sacred Poems, with Other Delights of the Muses, London: […] T. W. for Humphrey Moseley, […], stanza 65, page 72",
+                      "quotation": "VVhy art thou troubled Herod? vvhat vaine feare / Thy blood-revolving Breſt to rage doth move? / Heavens King, vvho doffs himſelfe vveake fleſh to vveare, / Comes not to rule in vvrath, but ſerve in love. Referring to Jesus figuratively undressing and putting on human form.",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "figurative",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To cast aside or get rid of (something), to throw off.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "c. 1591–1595 (date written), [William Shakespeare], […] Romeo and Iuliet. […] (Second Quarto), London: […] Thomas Creede, for Cuthbert Burby, […], published 1599, [Act II, scene i], signature D2, verso",
+                      "quotation": "[…] Romeo doffe thy name, / And for thy name vvhich is no part of thee, / Take all my ſelfe.",
+                    },
+                    {
+                      "material": "1599 (first performance), B. I. [i.e., Ben Jonson], The Comicall Satyre of Euery Man out of His Humor. […], London: […] [Adam Islip] for William Holme, […], published 1600, Act V, scene iii, signature [P iv], verso",
+                      "quotation": "[H]ee (to requite their courteſie) oftentimes d'offeth off his ovvne Nature, and puts of theirs; as vvhen hee becomes as churliſh as a Hogge, or as drunke as a Sovv: […]",
+                    },
+                    {
+                      "material": "c. 1606 (date written), William Shakespeare, “The Tragedie of Macbeth”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act IV, scene iii], page 147, column 2",
+                      "quotation": "Novv is the time of helpe: your eye in Scotland / VVould create Soldiours, make our vvomen fight, / To doffe their dire diſtreſſes.",
+                    },
+                    {
+                      "material": ", [Charles] Dibdin, “Poor Tom: Or, The Sailor’s Epitaph”, in The Bull-finch. Being a Choice Collection of the Newest and Most Favourite English Songs which have been Sett to Music and Sung at the Public Theatres & Gardens, London: […] G[eorge] Robinson and R[ichards] Baldwin […], and G. & J. Wilkie […], stanza 3, page 199",
+                      "quotation": "Thus death, vvho kings and tars deſpatches, / Tom's life hath vainly doff'd; / For though his body's under hatches, / His ſoul is gone aloft.",
+                    },
+                    {
+                      "material": "1808 February 22, Walter Scott, “Introduction to Canto Sixth: To Richard Heber, Esq.”, in Marmion; a Tale of Flodden Field, Edinburgh: […] J[ames] Ballantyne and Co. for Archibald Constable and Company, […]; London: William Miller, and John Murray, page 301",
+                      "quotation": "Power laid his rod of rule aside, / And Ceremony doffed his pride.",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "textiles",
+                      "values": [],
+                    },
+                  ],
+                  "description": "",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [
+                    {
+                      "attributes": [],
+                      "description": "To remove (a bobbin or spindle which is full of spun yarn) from a spinning frame for replacement with an empty one.",
+                      "examples": [],
+                      "quotations": [],
+                      "subDefinitions": [],
+                    },
+                    {
+                      "attributes": [],
+                      "description": "To remove (small pieces of cotton or other plant fibre, etc.) from a carding cylinder.",
+                      "examples": [],
+                      "quotations": [],
+                      "subDefinitions": [],
+                    },
+                  ],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "obsolete",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To put off or turn away (someone) with an excuse, etc.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "c. 1603–1604 (date written), William Shakespeare, The Tragœdy of Othello, the Moore of Venice. […] (First Quarto), London: […] N[icholas] O[kes] for Thomas Walkley, […], published 1622, [Act IV, scene ii], pages 77–78",
+                      "quotation": "Euery day, thou dofftſt me, vvith ſome deuiſe Iago; / And rather, as it ſeemes to me, thou keepeſt from me, / All conueniency, then ſupplieſt me, vvith the leaſt / Aduantage of hope: […]",
+                    },
+                    {
+                      "material": "a. 1638 (date written), Benjamin Jonson [i.e., Ben Jonson], “The Sad Shepherd: Or, A Tale of Robin-Hood”, in The Workes of Benjamin Jonson. The Second Volume. […] (Second Folio), London: […] Richard Meighen, published 1640, Act I, scene iiii, page 134",
+                      "quotation": "VVhen to one Goat, they reach that prickly vveed, / VVhich maketh all the reſt forbeare to feed; / Or ſtrevv Tods haires, or vvith their tailes do ſvveepe / The devvy graſſe, to d'off the ſimpler ſheepe; […]",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+                {
+                  "name": "rare",
+                  "values": [],
+                },
+              ],
+              "description": "",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [
+                {
+                  "attributes": [
+                    {
+                      "name": "archaic",
+                      "values": [],
+                    },
+                  ],
+                  "description": "To remove or tip a hat or other headwear in greeting or salutation, or as a mark of respect.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "1832, Alfred Tennyson, “The Goose”, in Poems. […], volume I, London: Edward Moxon, […], published 1842, stanza V, page 231",
+                      "quotation": "And [the goose] feeding high, and living soft, / Grew plump and able-bodied; / Until the grave churchwarden doff'd, / The parson smirk'd and nodded.",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "obsolete",
+                      "values": [],
+                    },
+                  ],
+                  "description": "Followed by with: to remove or take off something worn on the body, or something carried.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "1763 June 20 (first performance), Samuel Foote, The Mayor of Garret. A Comedy, […], London: […] P[aul] Vaillant, […], published 1764, Act II, scene [ii], page 45",
+                      "quotation": "VVhy, look'ye, Major Sturgeon, I don't much care for your poppers and ſharpes, becauſe vvhy, they are out of my vvay; but if you vvill doff vvith your boots, and box a couple of bouts.",
+                    },
+                  ],
+                  "subDefinitions": [],
+                },
+              ],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
+        {
+          "attributes": [
+            {
+              "name": "plural",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "doffs",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "obsolete",
+                  "values": [],
+                },
+                {
+                  "name": "rare",
+                  "values": [],
+                },
+              ],
+              "description": "Followed by off: an act of putting off or turning away someone with an excuse, etc.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1606, A Pleasant Comedie, Called Wily Beguilde. […], London: […] H[umphrey] L[ownes] for Clement Knight; […], [scene xi], page 38, lines",
+                  "quotation": "Faith, Lelia has een giuen him the doff off here, and has made hir father almoſt ſtarke mad.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": "/dɒf/",
+      "word": "doff",
     },
   ],
 }
