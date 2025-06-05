@@ -2,7 +2,7 @@
 
 exports[`renders an attribute 1`] = `
 <span
-  class="_root_e36b13"
+  class="_root_9281a3"
 >
   (
   foo
@@ -12,7 +12,7 @@ exports[`renders an attribute 1`] = `
 
 exports[`renders an attribute with a value 1`] = `
 <span
-  class="_root_e36b13"
+  class="_root_9281a3"
 >
   (
   foo
@@ -23,7 +23,7 @@ exports[`renders an attribute with a value 1`] = `
 
 exports[`renders an attribute with values 1`] = `
 <span
-  class="_root_e36b13"
+  class="_root_9281a3"
 >
   (
   foo
@@ -36,7 +36,7 @@ exports[`renders no attribute 1`] = `null`;
 
 exports[`renders two attributes 1`] = `
 <span
-  class="_root_e36b13"
+  class="_root_9281a3"
 >
   (
   foo

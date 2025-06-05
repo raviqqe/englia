@@ -2,10 +2,10 @@
 
 exports[`renders an attribute 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
@@ -14,16 +14,16 @@ exports[`renders an attribute 1`] = `
 
 exports[`renders an attribute with a value 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
    
   <span
-    class="_value_ebca9a"
+    class="_value_a740dc"
   >
     bar
   </span>
@@ -32,16 +32,16 @@ exports[`renders an attribute with a value 1`] = `
 
 exports[`renders an attribute with a value with an attribute 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
    
   <span
-    class="_annotation_ebca9a"
+    class="_annotation_a740dc"
   >
     (
     <i>
@@ -51,7 +51,7 @@ exports[`renders an attribute with a value with an attribute 1`] = `
   </span>
    
   <span
-    class="_value_ebca9a"
+    class="_value_a740dc"
   >
     baz
   </span>
@@ -60,16 +60,16 @@ exports[`renders an attribute with a value with an attribute 1`] = `
 
 exports[`renders an attribute with a value with attributes 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
    
   <span
-    class="_annotation_ebca9a"
+    class="_annotation_a740dc"
   >
     (
     <i>
@@ -83,7 +83,7 @@ exports[`renders an attribute with a value with attributes 1`] = `
   </span>
    
   <span
-    class="_value_ebca9a"
+    class="_value_a740dc"
   >
     blah
   </span>
@@ -92,22 +92,22 @@ exports[`renders an attribute with a value with attributes 1`] = `
 
 exports[`renders an attribute with values 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
    
   <span
-    class="_value_ebca9a"
+    class="_value_a740dc"
   >
     bar
   </span>
    or 
   <span
-    class="_value_ebca9a"
+    class="_value_a740dc"
   >
     baz
   </span>
@@ -118,16 +118,16 @@ exports[`renders no attribute 1`] = `null`;
 
 exports[`renders two attributes 1`] = `
 <p
-  class="_root_ebca9a"
+  class="_root_a740dc"
 >
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     foo
   </i>
   , 
   <i
-    class="_name_ebca9a"
+    class="_name_a740dc"
   >
     bar
   </i>
