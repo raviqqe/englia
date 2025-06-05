@@ -5,7 +5,11 @@ import {
 } from "./json-http-client.js";
 
 export class DefaultJsonHttpClient implements JsonHttpClient {
-  constructor(private readonly client: HttpClient) {}
+  private readonly client: HttpClient;
+
+  constructor(client: HttpClient) {
+    this.client = client;
+  }
 
   public async fetch(
     url: string,
