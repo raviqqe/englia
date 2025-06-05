@@ -4,7 +4,7 @@ exports[`does not render a word not friendly with SEO as a link 1`] = `this`;
 
 exports[`renders a capitalized common word as a link 1`] = `
 <a
-  class="_link_dcadd4"
+  class="_link_41f9ea"
   data-discover="true"
   href="/definition/A"
   title="Definition of "A""
@@ -15,7 +15,7 @@ exports[`renders a capitalized common word as a link 1`] = `
 
 exports[`renders a common word as a link 1`] = `
 <a
-  class="_link_dcadd4"
+  class="_link_41f9ea"
   data-discover="true"
   href="/definition/a"
   title="Definition of "a""
@@ -34,7 +34,7 @@ exports[`renders a highlighted word 1`] = `
 
 exports[`renders a link 1`] = `
 <a
-  class="_link_dcadd4"
+  class="_link_41f9ea"
   data-discover="true"
   href="/definition/infinity"
   title="Definition of "infinity""
@@ -45,7 +45,7 @@ exports[`renders a link 1`] = `
 
 exports[`renders a link with a word containing a space 1`] = `
 <a
-  class="_link_dcadd4"
+  class="_link_41f9ea"
   data-discover="true"
   href="/definition/infinity%20dictionary"
   title="Definition of "infinity dictionary""
