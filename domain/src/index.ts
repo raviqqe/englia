@@ -1,5 +1,5 @@
 export * from "./attribute.js";
-export * from "./authentication-provider.js";
+export type * from "./authentication-provider.js";
 export type * from "./etymology.js";
 export * from "./example.js";
 export type * from "./part-of-speech-definition.js";
