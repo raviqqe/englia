@@ -1,4 +1,4 @@
-import { AuthenticationProvider } from "@dictionary/domain";
+import { type AuthenticationProvider } from "@dictionary/domain";
 import { sleep } from "@raviqqe/loscore/async";
 import { type FirebaseApp, FirebaseError } from "firebase/app";
 import {
