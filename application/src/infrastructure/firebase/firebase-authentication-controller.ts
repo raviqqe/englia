@@ -53,13 +53,13 @@ export class FirebaseAuthenticationController
     let provider: AuthProvider;
 
     switch (providerType) {
-      case AuthenticationProvider.Apple:
+      case "apple":
         provider = new OAuthProvider("apple.com");
         break;
-      case AuthenticationProvider.Google:
+      case "google":
         provider = new GoogleAuthProvider();
         break;
-      case AuthenticationProvider.Microsoft:
+      case "microsoft":
         provider = new OAuthProvider("microsoft.com");
         break;
     }
