@@ -40,11 +40,11 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.823.0",
+    "@aws-sdk/client-s3": "^3.824.0",
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
-    "@googleapis/androidpublisher": "^27.0.0",
+    "@googleapis/androidpublisher": "^28.0.1",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/prompt-engine": "^0.2.1",
@@ -64,7 +64,7 @@
     "valibot": "^1.1.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250603.0",
+    "@cloudflare/workers-types": "^4.20250605.0",
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^4.1.16",
     "@rslib/core": "^0.9.1",
