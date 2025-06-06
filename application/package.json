@@ -52,7 +52,7 @@
     "capture-website": "^4.1.0",
     "dayjs": "^1.11.13",
     "fastest-levenshtein": "^1.0.16",
-    "firebase": "^11.8.1",
+    "firebase": "^11.9.0",
     "firebase-admin": "^13.4.0",
     "fuse.js": "^7.1.0",
     "htmlparser2": "^10.0.0",
