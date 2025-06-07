@@ -1,7 +1,6 @@
 {
   "extends": "@raviqqe/react-tsconfig/tsconfig.json",
   "compilerOptions": {
-    "erasableSyntaxOnly": true,
     "jsx": "react-jsx",
     "paths": {
       "~/*": ["./src/*"]
