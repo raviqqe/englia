@@ -34,13 +34,25 @@ declare global {
 }
 
 export class BrowserPurchaseController implements PurchaseController {
+  private readonly serviceUrl: string;
+  private readonly itemId: string;
+  private readonly paymentApiClient: PaymentApiClient;
+  private readonly purchaseCancellationController: PurchaseCancellationController;
+  private readonly errorReporter: ErrorReporter;
+
   constructor(
-    private readonly serviceUrl: string,
-    private readonly itemId: string,
-    private readonly paymentApiClient: PaymentApiClient,
-    private readonly purchaseCancellationController: PurchaseCancellationController,
-    private readonly errorReporter: ErrorReporter,
-  ) {}
+    serviceUrl: string,
+    itemId: string,
+    paymentApiClient: PaymentApiClient,
+    purchaseCancellationController: PurchaseCancellationController,
+    errorReporter: ErrorReporter,
+  ) {
+    this.serviceUrl = serviceUrl;
+    this.itemId = itemId;
+    this.paymentApiClient = paymentApiClient;
+    this.purchaseCancellationController = purchaseCancellationController;
+    this.errorReporter = errorReporter;
+  }
 
   public async purchaseSubscription(): Promise<void> {
     const service = await this.getService();
