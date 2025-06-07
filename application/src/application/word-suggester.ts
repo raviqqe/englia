@@ -2,10 +2,13 @@ import { normalizeText } from "@dictionary/domain";
 import { type WordSuggestionService } from "~/infrastructure.js";
 
 export class WordSuggester {
-  constructor(
-    private readonly suggestionService: WordSuggestionService,
-    private readonly limit: number,
-  ) {}
+  private readonly suggestionService: WordSuggestionService;
+  private readonly limit: number;
+
+  constructor(suggestionService: WordSuggestionService, limit: number) {
+    this.suggestionService = suggestionService;
+    this.limit = limit;
+  }
 
   public async suggest(input: string): Promise<string[]> {
     input = normalizeText(input);
