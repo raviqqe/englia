@@ -65,12 +65,12 @@ export const meta: MetaFunction<typeof loader> = ({
     },
     ...(canonicalUrl
       ? [
-        {
-          href: canonicalUrl,
-          rel: "canonical",
-          tagName: "link",
-        },
-      ]
+          {
+            href: canonicalUrl,
+            rel: "canonical",
+            tagName: "link",
+          },
+        ]
       : []),
   ]);
 };

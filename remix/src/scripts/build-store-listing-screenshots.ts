@@ -20,10 +20,10 @@ for (const [platform, { sizes }] of Object.entries(
     for (const path of screenshotConfiguration.storeListing.urls) {
       await capturer.capture(
         path +
-        "?" +
-        new URLSearchParams({
-          width: options.device.width.toString(),
-        }).toString(),
+          "?" +
+          new URLSearchParams({
+            width: options.device.width.toString(),
+          }).toString(),
         options,
       );
     }
