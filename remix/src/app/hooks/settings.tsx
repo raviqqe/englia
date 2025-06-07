@@ -1,4 +1,5 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
+import { defaultImport } from "default-import";
 import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
@@ -6,7 +7,6 @@ import { authenticationController } from "~/main/client/authentication-controlle
 import { paymentApiClient } from "~/main/client/payment-api-client.js";
 import { subscriptionAvailabilityChecker } from "~/main/client/subscription-availability-checker.js";
 import { subscriptionChecker } from "~/main/client/subscription-checker.js";
-import { defaultImport } from "default-import";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
