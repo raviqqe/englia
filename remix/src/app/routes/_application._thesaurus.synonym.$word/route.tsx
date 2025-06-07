@@ -13,7 +13,7 @@ import {
 } from "../_application._thesaurus/hooks/thesaurus.js";
 import { SideBar } from "./SideBar.js";
 import styles from "./route.module.scss";
-import words from "~/../data/words.json";
+import words from "~/../data/words.json" with { type: "json" };
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { Title } from "~/app/components/Title.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";

@@ -1,7 +1,7 @@
 import { mkdir, rmdir } from "node:fs/promises";
 import configuration from "@dictionary/application/configuration";
 import { ScreenshotCapturer } from "@dictionary/application/infrastructure/node";
-import screenshotConfiguration from "~/../screenshots.json";
+import screenshotConfiguration from "~/../screenshots.json" with { type: "json" };
 
 for (const [platform, { sizes }] of Object.entries(
   screenshotConfiguration.storeListing.platforms,
@@ -20,10 +20,10 @@ for (const [platform, { sizes }] of Object.entries(
     for (const path of screenshotConfiguration.storeListing.urls) {
       await capturer.capture(
         path +
-          "?" +
-          new URLSearchParams({
-            width: options.device.width.toString(),
-          }).toString(),
+        "?" +
+        new URLSearchParams({
+          width: options.device.width.toString(),
+        }).toString(),
         options,
       );
     }
