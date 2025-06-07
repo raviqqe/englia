@@ -5,10 +5,13 @@ const baseUrl = "https://play.google.com/store/account/subscriptions";
 export class GooglePlayPurchaseCancellationController
   implements PurchaseCancellationController
 {
-  constructor(
-    private readonly packageName: string,
-    private readonly itemId: string,
-  ) {}
+  private readonly packageName: string;
+  private readonly itemId: string;
+
+  constructor(packageName: string, itemId: string) {
+    this.packageName = packageName;
+    this.itemId = itemId;
+  }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async cancel(): Promise<void> {

@@ -12,15 +12,15 @@ const versionField = "__cacheVersion";
 
 export class FirestoreCache<T extends object> extends Cache<T> {
   private readonly firestore: Firestore;
+  private readonly collectionPath: string;
+  private readonly version: number;
 
-  constructor(
-    app: App,
-    private readonly collectionPath: string,
-    private readonly version: number,
-  ) {
+  constructor(app: App, collectionPath: string, version: number) {
     super();
 
     this.firestore = getFirestore(app);
+    this.collectionPath = collectionPath;
+    this.version = version;
   }
 
   public async get(key: string): Promise<T | undefined> {

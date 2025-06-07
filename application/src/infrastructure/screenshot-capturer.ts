@@ -11,12 +11,11 @@ interface ScreenshotConfiguration {
 
 export class ScreenshotCapturer {
   private readonly baseUrl: string;
+  private readonly directory: string;
 
-  constructor(
-    domain: string,
-    private readonly directory: string,
-  ) {
+  constructor(domain: string, directory: string) {
     this.baseUrl = `https://${domain}`;
+    this.directory = directory;
   }
 
   public async capture(

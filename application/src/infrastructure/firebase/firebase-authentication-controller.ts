@@ -24,9 +24,11 @@ const statusCheckDelay = 10;
 export class FirebaseAuthenticationController
   implements AuthenticationController
 {
+  private readonly auth: Auth;
   private signedIn: boolean | null = null;
 
-  constructor(private readonly auth: Auth) {
+  constructor(auth: Auth) {
+    this.auth = auth;
     this.auth.onAuthStateChanged((user) => {
       this.signedIn = !!user;
     });

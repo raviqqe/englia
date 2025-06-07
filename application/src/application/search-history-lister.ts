@@ -6,12 +6,22 @@ import {
 } from "~/infrastructure.js";
 
 export class SearchHistoryLister {
+  private readonly authenticationController: AuthenticationController;
+  private readonly localSearchHistoryRepository: SearchHistoryRepository;
+  private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
+  private readonly limit: number;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly localSearchHistoryRepository: SearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
-    private readonly limit: number,
-  ) {}
+    authenticationController: AuthenticationController,
+    localSearchHistoryRepository: SearchHistoryRepository,
+    remoteSearchHistoryRepository: SearchHistoryRepository,
+    limit: number,
+  ) {
+    this.authenticationController = authenticationController;
+    this.localSearchHistoryRepository = localSearchHistoryRepository;
+    this.remoteSearchHistoryRepository = remoteSearchHistoryRepository;
+    this.limit = limit;
+  }
 
   public async *list(): AsyncIterable<SavedWord[]> {
     const repository = (await this.authenticationController.isSignedIn())

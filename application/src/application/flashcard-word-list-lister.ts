@@ -4,10 +4,16 @@ import { type WordListLister } from "./word-list-lister.js";
 import { type WordListRepository } from "~/infrastructure.js";
 
 export class FlashcardWordListLister {
+  private readonly wordListLister: WordListLister;
+  private readonly wordListRepository: WordListRepository;
+
   constructor(
-    private readonly wordListLister: WordListLister,
-    private readonly wordListRepository: WordListRepository,
-  ) {}
+    wordListLister: WordListLister,
+    wordListRepository: WordListRepository,
+  ) {
+    this.wordListLister = wordListLister;
+    this.wordListRepository = wordListRepository;
+  }
 
   public list(): AsyncIterable<WordList[]> {
     return filter(this.listRaw(), (lists) => lists.length);

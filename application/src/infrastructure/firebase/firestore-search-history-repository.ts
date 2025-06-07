@@ -27,13 +27,13 @@ export class FirestoreSearchHistoryRepository
   implements SearchHistoryRepository
 {
   private readonly firestore: Firestore;
+  private readonly auth: Auth;
+  private readonly batchSize: number;
 
-  constructor(
-    app: FirebaseApp,
-    private readonly auth: Auth,
-    private readonly batchSize: number,
-  ) {
+  constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
     this.firestore = getFirestore(app);
+    this.auth = auth;
+    this.batchSize = batchSize;
   }
 
   public async *list(): AsyncIterable<SavedWord[]> {

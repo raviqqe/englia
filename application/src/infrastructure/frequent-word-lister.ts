@@ -8,7 +8,11 @@ const step = 10000;
 const count = 157000;
 
 export class FrequentWordLister {
-  constructor(private readonly client: TextHttpClient) {}
+  private readonly client: TextHttpClient;
+
+  constructor(client: TextHttpClient) {
+    this.client = client;
+  }
 
   public async list(): Promise<string[]> {
     const words = new Set(parseFrequencyList(await this.client.fetch(url)));

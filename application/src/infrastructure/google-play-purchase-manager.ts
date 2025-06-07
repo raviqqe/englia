@@ -3,36 +3,45 @@ import {
   type androidpublisher_v3,
   auth,
 } from "@googleapis/androidpublisher";
-import { enum_, nullable, parse } from "valibot";
+import { type InferInput, literal, nullable, parse, union } from "valibot";
 import { type ErrorReporter } from "./error-reporter.js";
 
-enum SubscriptionState {
-  Active = "SUBSCRIPTION_STATE_ACTIVE",
-  Cancelled = "SUBSCRIPTION_STATE_CANCELED",
-  Expired = "SUBSCRIPTION_STATE_EXPIRED",
-  InGracePeriod = "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
-  OnHold = "SUBSCRIPTION_STATE_ON_HOLD",
-  Paused = "SUBSCRIPTION_STATE_PAUSED",
-  Pending = "SUBSCRIPTION_STATE_PENDING", // used for cash payment
-  Unspecified = "SUBSCRIPTION_STATE_UNSPECIFIED",
-}
+const subscriptionStateSchema = union([
+  literal("SUBSCRIPTION_STATE_ACTIVE"),
+  literal("SUBSCRIPTION_STATE_CANCELED"),
+  literal("SUBSCRIPTION_STATE_EXPIRED"),
+  literal("SUBSCRIPTION_STATE_IN_GRACE_PERIOD"),
+  literal("SUBSCRIPTION_STATE_ON_HOLD"),
+  literal("SUBSCRIPTION_STATE_PAUSED"),
+  literal("SUBSCRIPTION_STATE_PENDING"), // used for cash payment
+  literal("SUBSCRIPTION_STATE_UNSPECIFIED"),
+]);
 
-const subscriptionStateSchema = enum_(SubscriptionState);
+type SubscriptionState = InferInput<typeof subscriptionStateSchema>;
 
-enum AcknowledgeState {
-  Acknowledged = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED",
-  Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
-}
+const validSubscriptionStates: SubscriptionState[] = [
+  "SUBSCRIPTION_STATE_ACTIVE",
+  "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
+  "SUBSCRIPTION_STATE_PENDING",
+];
+const acknowledgedAcknowledgeState = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
+const pendingAcknowledgeState = "ACKNOWLEDGEMENT_STATE_PENDING";
 
 export class GooglePlayPurchaseManager {
+  private readonly errorReporter: ErrorReporter;
+  private readonly packageName: string;
+  private readonly subscriptionId: string;
   private readonly client: androidpublisher_v3.Androidpublisher;
 
   constructor(
-    private readonly errorReporter: ErrorReporter,
-    private readonly packageName: string,
-    private readonly subscriptionId: string,
+    errorReporter: ErrorReporter,
+    packageName: string,
+    subscriptionId: string,
     keyFile?: string,
   ) {
+    this.errorReporter = errorReporter;
+    this.packageName = packageName;
+    this.subscriptionId = subscriptionId;
     this.client = androidpublisher({
       auth: new auth.GoogleAuth({
         keyFile,
@@ -49,14 +58,12 @@ export class GooglePlayPurchaseManager {
     if (!this.isSubscriptionStateValid(purchase)) {
       await this.errorReporter.report(
         new Error(
-          `Unexpected subscription state: ${String(
-            purchase.subscriptionState,
-          )}`,
+          `Unexpected subscription state: ${String(purchase.subscriptionState)}`,
         ),
       );
 
       return false;
-    } else if (purchase.acknowledgementState !== AcknowledgeState.Pending) {
+    } else if (purchase.acknowledgementState !== pendingAcknowledgeState) {
       await this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(
@@ -73,10 +80,14 @@ export class GooglePlayPurchaseManager {
 
   public async acknowledgeSubscription(token: string): Promise<void> {
     const purchase = await this.getPurchase(token);
+    const subscriptionState = parse(
+      nullable(subscriptionStateSchema),
+      purchase.subscriptionState,
+    );
 
     if (
-      purchase.subscriptionState !== SubscriptionState.Active ||
-      purchase.acknowledgementState !== AcknowledgeState.Pending
+      subscriptionState !== "SUBSCRIPTION_STATE_ACTIVE" ||
+      purchase.acknowledgementState !== pendingAcknowledgeState
     ) {
       return;
     }
@@ -93,7 +104,7 @@ export class GooglePlayPurchaseManager {
 
     return (
       this.isSubscriptionStateValid(purchase) &&
-      purchase.acknowledgementState === AcknowledgeState.Acknowledged
+      purchase.acknowledgementState === acknowledgedAcknowledgeState
     );
   }
 
@@ -105,14 +116,7 @@ export class GooglePlayPurchaseManager {
       purchase.subscriptionState,
     );
 
-    return (
-      !!state &&
-      [
-        SubscriptionState.Active,
-        SubscriptionState.InGracePeriod,
-        SubscriptionState.Pending,
-      ].includes(state)
-    );
+    return !!state && validSubscriptionStates.includes(state);
   }
 
   private async getPurchase(

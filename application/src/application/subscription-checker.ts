@@ -2,10 +2,16 @@ import { type CurrentUserRepository } from "~/infrastructure/current-user-reposi
 import { type AuthenticationController } from "~/infrastructure.js";
 
 export class SubscriptionChecker {
+  private readonly authenticationController: AuthenticationController;
+  private readonly currentUserRepository: CurrentUserRepository;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly currentUserRepository: CurrentUserRepository,
-  ) {}
+    authenticationController: AuthenticationController,
+    currentUserRepository: CurrentUserRepository,
+  ) {
+    this.authenticationController = authenticationController;
+    this.currentUserRepository = currentUserRepository;
+  }
 
   public async check(): Promise<boolean> {
     return (

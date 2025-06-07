@@ -6,10 +6,13 @@ import { type ExampleOptions } from "~/application/example-lister.js";
 export class CachedExampleGenerationService
   implements ExampleGenerationService
 {
-  constructor(
-    private readonly service: ExampleGenerationService,
-    private readonly cache: ExampleCache,
-  ) {}
+  private readonly service: ExampleGenerationService;
+  private readonly cache: ExampleCache;
+
+  constructor(service: ExampleGenerationService, cache: ExampleCache) {
+    this.service = service;
+    this.cache = cache;
+  }
 
   public async *generate(
     word: string,

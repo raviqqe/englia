@@ -7,11 +7,19 @@ const maxDistance = 4;
 const distanceCalculationLimit = 100;
 
 export class SimilarWordLister {
+  private readonly suggestionService: WordSuggestionService;
+  private readonly cache: Cache<string[]>;
+  private readonly limit: number;
+
   constructor(
-    private readonly suggestionService: WordSuggestionService,
-    private readonly cache: Cache<string[]>,
-    private readonly limit: number,
-  ) {}
+    suggestionService: WordSuggestionService,
+    cache: Cache<string[]>,
+    limit: number,
+  ) {
+    this.suggestionService = suggestionService;
+    this.cache = cache;
+    this.limit = limit;
+  }
 
   public async list(word: string): Promise<string[]> {
     return this.cache.getOrSet(word, () => this.findWithoutCache(word));

@@ -10,13 +10,25 @@ interface Options {
 }
 
 export class CacheInitializer {
+  private readonly frequentWordLister: FrequentWordLister;
+  private readonly client: HttpClient;
+  private readonly logger: Logger;
+  private readonly domain: string;
+  private readonly concurrency: number;
+
   constructor(
-    private readonly frequentWordLister: FrequentWordLister,
-    private readonly client: HttpClient,
-    private readonly logger: Logger,
-    private readonly domain: string,
-    private readonly concurrency: number,
-  ) {}
+    frequentWordLister: FrequentWordLister,
+    client: HttpClient,
+    logger: Logger,
+    domain: string,
+    concurrency: number,
+  ) {
+    this.frequentWordLister = frequentWordLister;
+    this.client = client;
+    this.logger = logger;
+    this.domain = domain;
+    this.concurrency = concurrency;
+  }
 
   public async initialize(options: Options = {}): Promise<void> {
     const { limit, offset } = { limit: Infinity, offset: 0, ...options };

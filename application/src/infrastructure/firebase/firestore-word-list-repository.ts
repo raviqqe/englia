@@ -39,14 +39,20 @@ interface WordListWord {
 
 export class FirestoreWordListRepository implements WordListRepository {
   private readonly firestore: Firestore;
+  private readonly auth: Auth;
+  private readonly listBatchSize: number;
+  private readonly wordBatchSize: number;
 
   constructor(
     app: FirebaseApp,
-    private readonly auth: Auth,
-    private readonly listBatchSize: number,
-    private readonly wordBatchSize: number,
+    auth: Auth,
+    listBatchSize: number,
+    wordBatchSize: number,
   ) {
     this.firestore = getFirestore(app);
+    this.auth = auth;
+    this.listBatchSize = listBatchSize;
+    this.wordBatchSize = wordBatchSize;
   }
 
   public async find(id: string): Promise<WordList | null> {

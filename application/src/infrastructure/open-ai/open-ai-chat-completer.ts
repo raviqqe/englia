@@ -3,10 +3,13 @@ import { type OpenAI } from "openai";
 const defaultTemperature = 0.05;
 
 export class OpenAiChatCompleter {
-  constructor(
-    private readonly openAi: OpenAI,
-    private readonly temperature: number = defaultTemperature,
-  ) {}
+  private readonly openAi: OpenAI;
+  private readonly temperature: number = defaultTemperature;
+
+  constructor(openAi: OpenAI, temperature: number = defaultTemperature) {
+    this.openAi = openAi;
+    this.temperature = temperature;
+  }
 
   public async *complete(
     prompt: string,

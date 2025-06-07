@@ -3,11 +3,19 @@ import { type PurchaseController } from "~/infrastructure/purchase-controller.js
 import { type AuthenticationController } from "~/infrastructure.js";
 
 export class SubscriptionAvailabilityChecker {
+  private readonly authenticationController: AuthenticationController;
+  private readonly currentUserRepository: CurrentUserRepository;
+  private readonly purchaseController: PurchaseController;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly currentUserRepository: CurrentUserRepository,
-    private readonly purchaseController: PurchaseController,
-  ) {}
+    authenticationController: AuthenticationController,
+    currentUserRepository: CurrentUserRepository,
+    purchaseController: PurchaseController,
+  ) {
+    this.authenticationController = authenticationController;
+    this.currentUserRepository = currentUserRepository;
+    this.purchaseController = purchaseController;
+  }
 
   public async check(): Promise<boolean> {
     return (

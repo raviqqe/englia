@@ -9,11 +9,19 @@ import { type SummaryGenerationService } from "./summary-generation-service.js";
 export class CachedSummaryGenerationService
   implements SummaryGenerationService
 {
+  private readonly service: SummaryGenerationService;
+  private readonly cache: SummaryCache;
+  private readonly minimumCharacterCount: number;
+
   constructor(
-    private readonly service: SummaryGenerationService,
-    private readonly cache: SummaryCache,
-    private readonly minimumCharacterCount: number,
-  ) {}
+    service: SummaryGenerationService,
+    cache: SummaryCache,
+    minimumCharacterCount: number,
+  ) {
+    this.service = service;
+    this.cache = cache;
+    this.minimumCharacterCount = minimumCharacterCount;
+  }
 
   public async *generate(
     word: string,

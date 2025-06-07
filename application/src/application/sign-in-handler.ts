@@ -5,10 +5,16 @@ import {
 } from "~/infrastructure.js";
 
 export class SignInHandler {
+  private readonly authenticationController: AuthenticationController;
+  private readonly caches: CachedRepository[];
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly caches: CachedRepository[],
-  ) {}
+    authenticationController: AuthenticationController,
+    caches: CachedRepository[],
+  ) {
+    this.authenticationController = authenticationController;
+    this.caches = caches;
+  }
 
   public async signIn(provider: AuthenticationProvider): Promise<void> {
     await Promise.all(this.caches.map((cache) => cache.clearCache()));

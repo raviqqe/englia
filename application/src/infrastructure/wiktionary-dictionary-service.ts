@@ -5,7 +5,11 @@ import { capitalize } from "@raviqqe/loscore";
 import { type DictionaryService } from "./dictionary-service.js";
 
 export class WiktionaryDictionaryService implements DictionaryService {
-  constructor(private readonly wiktionaryPageFetcher: WiktionaryPageFetcher) {}
+  private readonly wiktionaryPageFetcher: WiktionaryPageFetcher;
+
+  constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
+    this.wiktionaryPageFetcher = wiktionaryPageFetcher;
+  }
 
   public async search(word: string): Promise<WordDefinition | null> {
     word = normalizeText(word);

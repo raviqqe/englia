@@ -15,10 +15,13 @@ export class CachedWordListRepository
     (id: string) => this.repository.countWords(id),
   );
 
+  private readonly repository: WordListRepository;
   private lists: Record<string, WordList> = {};
   private words: Record<string, Set<string>> = {};
 
-  constructor(private readonly repository: WordListRepository) {}
+  constructor(repository: WordListRepository) {
+    this.repository = repository;
+  }
 
   public list(): AsyncIterable<WordList[]> {
     return filter(this.listRaw(), (lists) => !!lists.length);

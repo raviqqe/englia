@@ -15,15 +15,21 @@ const notFoundBodyType = object({
 
 export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly headers: Record<string, string>;
+  private readonly accountId: string;
+  private readonly namespaceId: string;
+  private readonly namespace: string[];
 
   constructor(
-    private readonly accountId: string,
+    accountId: string,
     apiToken: string,
-    private readonly namespaceId: string,
-    private readonly namespace: string[],
+    namespaceId: string,
+    namespace: string[],
   ) {
     super();
 
+    this.accountId = accountId;
+    this.namespaceId = namespaceId;
+    this.namespace = namespace;
     this.headers = {
       authorization: `Bearer ${apiToken}`,
       // eslint-disable-next-line @typescript-eslint/naming-convention
