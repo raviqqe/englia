@@ -5,10 +5,16 @@ import {
 } from "~/infrastructure.js";
 
 export class WordListUpdater {
+  private readonly authenticationController: AuthenticationController;
+  private readonly wordListRepository: WordListRepository;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository,
-  ) {}
+    authenticationController: AuthenticationController,
+    wordListRepository: WordListRepository,
+  ) {
+    this.authenticationController = authenticationController;
+    this.wordListRepository = wordListRepository;
+  }
 
   public async update(
     id: string,
