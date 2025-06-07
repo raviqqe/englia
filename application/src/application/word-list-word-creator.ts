@@ -4,10 +4,16 @@ import {
 } from "~/infrastructure.js";
 
 export class WordListWordCreator {
+  private readonly authenticationController: AuthenticationController;
+  private readonly wordListRepository: WordListRepository;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository,
-  ) {}
+    authenticationController: AuthenticationController,
+    wordListRepository: WordListRepository,
+  ) {
+    this.authenticationController = authenticationController;
+    this.wordListRepository = wordListRepository;
+  }
 
   public async create(id: string, word: string): Promise<void> {
     if (!(await this.authenticationController.isSignedIn())) {

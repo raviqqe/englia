@@ -4,7 +4,11 @@ import { type SearchHistoryRepository } from "./search-history-repository.js";
 const key = "search-history-v3";
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  constructor(private readonly limit: number) {}
+  private readonly limit: number;
+
+  constructor(limit: number) {
+    this.limit = limit;
+  }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   public async *list(): AsyncIterable<SavedWord[]> {
