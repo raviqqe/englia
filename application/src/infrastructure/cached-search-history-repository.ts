@@ -4,7 +4,8 @@ import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 
 export class CachedSearchHistoryRepository
-  implements CachedRepository, SearchHistoryRepository {
+  implements CachedRepository, SearchHistoryRepository
+{
   private readonly repository: SearchHistoryRepository;
   private words: SavedWord[] = [];
 
