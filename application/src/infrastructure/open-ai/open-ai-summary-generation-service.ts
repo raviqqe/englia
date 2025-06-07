@@ -7,7 +7,8 @@ import { type SummaryGenerationService } from "../summary-generation-service.js"
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export class OpenAiSummaryGenerationService
-  implements SummaryGenerationService {
+  implements SummaryGenerationService
+{
   private readonly chatCompleter: OpenAiChatCompleter;
   private readonly temperature?: number;
 

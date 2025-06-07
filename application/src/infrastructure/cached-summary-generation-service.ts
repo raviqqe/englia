@@ -7,7 +7,8 @@ import { type SummaryCache } from "./summary-cache.js";
 import { type SummaryGenerationService } from "./summary-generation-service.js";
 
 export class CachedSummaryGenerationService
-  implements SummaryGenerationService {
+  implements SummaryGenerationService
+{
   private readonly service: SummaryGenerationService;
   private readonly cache: SummaryCache;
   private readonly minimumCharacterCount: number;

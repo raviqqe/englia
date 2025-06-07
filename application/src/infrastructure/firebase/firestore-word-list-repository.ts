@@ -150,10 +150,10 @@ export class FirestoreWordListRepository implements WordListRepository {
 
     return snapshot.exists() && data
       ? {
-        ...data,
-        id: snapshot.id,
-        time: data.time?.toDate() ?? new Date(),
-      }
+          ...data,
+          id: snapshot.id,
+          time: data.time?.toDate() ?? new Date(),
+        }
       : null;
   }
 

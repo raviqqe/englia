@@ -5,7 +5,8 @@ import { CloudflareBinder } from "./cloudflare-binder.js";
 
 export class CloudflareBindingKvCache<T>
   extends Cache<T>
-  implements DeletableCache {
+  implements DeletableCache
+{
   private readonly namespace: string[];
 
   constructor(namespace: string[]) {

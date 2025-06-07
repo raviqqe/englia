@@ -4,7 +4,8 @@ import { type ExampleGenerationService } from "./example-generation-service.js";
 import { type ExampleOptions } from "~/application/example-lister.js";
 
 export class CachedExampleGenerationService
-  implements ExampleGenerationService {
+  implements ExampleGenerationService
+{
   private readonly service: ExampleGenerationService;
   private readonly cache: ExampleCache;
 

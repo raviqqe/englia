@@ -3,7 +3,8 @@ import { type PurchaseCancellationController } from "./purchase-cancellation-con
 const baseUrl = "https://play.google.com/store/account/subscriptions";
 
 export class GooglePlayPurchaseCancellationController
-  implements PurchaseCancellationController {
+  implements PurchaseCancellationController
+{
   private readonly packageName: string;
   private readonly itemId: string;
 
@@ -16,11 +17,11 @@ export class GooglePlayPurchaseCancellationController
   public async cancel(): Promise<void> {
     window.open(
       baseUrl +
-      "?" +
-      new URLSearchParams({
-        package: this.packageName,
-        sku: this.itemId,
-      }).toString(),
+        "?" +
+        new URLSearchParams({
+          package: this.packageName,
+          sku: this.itemId,
+        }).toString(),
       "_blank",
     );
   }

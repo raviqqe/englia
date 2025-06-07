@@ -24,7 +24,8 @@ interface SavedWordDocument extends Omit<SavedWord, "time"> {
 }
 
 export class FirestoreSearchHistoryRepository
-  implements SearchHistoryRepository {
+  implements SearchHistoryRepository
+{
   private readonly firestore: Firestore;
   private readonly auth: Auth;
   private readonly batchSize: number;

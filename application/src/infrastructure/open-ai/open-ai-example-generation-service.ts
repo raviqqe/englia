@@ -6,7 +6,8 @@ import { type ExampleOptions } from "~/application/example-lister.js";
 const limit = 3;
 
 export class OpenAiExampleGenerationService
-  implements ExampleGenerationService {
+  implements ExampleGenerationService
+{
   private readonly chatCompleter: OpenAiChatCompleter;
   private readonly temperature?: number;
 

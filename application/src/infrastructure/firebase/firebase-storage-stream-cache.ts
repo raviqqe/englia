@@ -8,7 +8,8 @@ import { StreamCache } from "../stream-cache.js";
 
 export class FirebaseStorageStreamCache
   extends StreamCache
-  implements DeletableCache {
+  implements DeletableCache
+{
   private readonly storage: Storage;
   private readonly directoryName: string;
 

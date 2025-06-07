@@ -6,7 +6,8 @@ import { StreamCache } from "./stream-cache.js";
 
 export class ObjectStorageStreamCache
   extends StreamCache
-  implements DeletableCache {
+  implements DeletableCache
+{
   private readonly cache: Cache<string> & DeletableCache;
   private readonly storage: ObjectStorage;
 
