@@ -4,11 +4,13 @@ import { type CachedRepository } from "./cached-repository.js";
 import { type SearchHistoryRepository } from "./search-history-repository.js";
 
 export class CachedSearchHistoryRepository
-  implements CachedRepository, SearchHistoryRepository
-{
+  implements CachedRepository, SearchHistoryRepository {
+  private readonly repository: SearchHistoryRepository;
   private words: SavedWord[] = [];
 
-  constructor(private readonly repository: SearchHistoryRepository) {}
+  constructor(repository: SearchHistoryRepository) {
+    this.repository = repository;
+  }
 
   public list(): AsyncIterable<SavedWord[]> {
     return filter(this.listRaw(), (words) => words.length);

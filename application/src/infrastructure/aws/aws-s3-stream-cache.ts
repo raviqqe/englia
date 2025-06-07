@@ -4,8 +4,12 @@ import { StreamCache } from "../stream-cache.js";
 import { type AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3StreamCache extends StreamCache {
-  constructor(private readonly bucket: AwsS3Bucket) {
+  private readonly bucket: AwsS3Bucket;
+
+  constructor(bucket: AwsS3Bucket) {
     super();
+
+    this.bucket = bucket;
   }
 
   public async get(key: string): Promise<ByteStream | undefined> {

@@ -10,7 +10,11 @@ import { type StreamCache } from "./stream-cache.js";
 import { type ExampleOptions } from "~/application/example-lister.js";
 
 export class ExampleCache implements DeletableCache {
-  constructor(private readonly cache: DeletableCache & StreamCache) {}
+  private readonly cache: DeletableCache & StreamCache;
+
+  constructor(cache: DeletableCache & StreamCache) {
+    this.cache = cache;
+  }
 
   public async *getOrSet(
     word: string,
