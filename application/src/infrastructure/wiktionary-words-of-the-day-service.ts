@@ -6,7 +6,11 @@ const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";
 
 export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
-  constructor(private readonly httpClient: TextHttpClient) {}
+  private readonly httpClient: TextHttpClient;
+
+  constructor(httpClient: TextHttpClient) {
+    this.httpClient = httpClient;
+  }
 
   public async fetch(): Promise<string[]> {
     return parseWordsOfTheDay(await this.httpClient.fetch(url));

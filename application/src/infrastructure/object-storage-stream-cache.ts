@@ -6,13 +6,15 @@ import { StreamCache } from "./stream-cache.js";
 
 export class ObjectStorageStreamCache
   extends StreamCache
-  implements DeletableCache
-{
-  constructor(
-    private readonly cache: Cache<string> & DeletableCache,
-    private readonly storage: ObjectStorage,
-  ) {
+  implements DeletableCache {
+  private readonly cache: Cache<string> & DeletableCache;
+  private readonly storage: ObjectStorage;
+
+  constructor(cache: Cache<string> & DeletableCache, storage: ObjectStorage) {
     super();
+
+    this.cache = cache;
+    this.storage = storage;
   }
 
   public async get(key: string): Promise<ByteStream | undefined> {

@@ -9,16 +9,18 @@ import { type CachedRepository } from "./cached-repository.js";
 import { type WordListRepository } from "./word-list-repository.js";
 
 export class CachedWordListRepository
-  implements CachedRepository, WordListRepository
-{
+  implements CachedRepository, WordListRepository {
   public readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id),
   );
 
+  private readonly repository: WordListRepository;
   private lists: Record<string, WordList> = {};
   private words: Record<string, Set<string>> = {};
 
-  constructor(private readonly repository: WordListRepository) {}
+  constructor(repository: WordListRepository) {
+    this.repository = repository;
+  }
 
   public list(): AsyncIterable<WordList[]> {
     return filter(this.listRaw(), (lists) => !!lists.length);

@@ -6,12 +6,14 @@ import { type ExampleOptions } from "~/application/example-lister.js";
 const limit = 3;
 
 export class OpenAiExampleGenerationService
-  implements ExampleGenerationService
-{
-  constructor(
-    private readonly chatCompleter: OpenAiChatCompleter,
-    private readonly temperature?: number,
-  ) {}
+  implements ExampleGenerationService {
+  private readonly chatCompleter: OpenAiChatCompleter;
+  private readonly temperature?: number;
+
+  constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
+    this.chatCompleter = chatCompleter;
+    this.temperature = temperature;
+  }
 
   public async *generate(
     word: string,

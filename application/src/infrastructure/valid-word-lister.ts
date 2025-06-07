@@ -18,14 +18,28 @@ const responseSchema = object({
 });
 
 export class ValidWordLister {
+  private readonly jsonHttpClient: JsonHttpClient;
+  private readonly wordExistenceChecker: WordExistenceChecker;
+  private readonly accountId: string;
+  private readonly token: string;
+  private readonly namespaceId: string;
+  private readonly concurrency: number;
+
   constructor(
-    private readonly jsonHttpClient: JsonHttpClient,
-    private readonly wordExistenceChecker: WordExistenceChecker,
-    private readonly accountId: string,
-    private readonly token: string,
-    private readonly namespaceId: string,
-    private readonly concurrency: number,
-  ) {}
+    jsonHttpClient: JsonHttpClient,
+    wordExistenceChecker: WordExistenceChecker,
+    accountId: string,
+    token: string,
+    namespaceId: string,
+    concurrency: number,
+  ) {
+    this.jsonHttpClient = jsonHttpClient;
+    this.wordExistenceChecker = wordExistenceChecker;
+    this.accountId = accountId;
+    this.token = token;
+    this.namespaceId = namespaceId;
+    this.concurrency = concurrency;
+  }
 
   public async list(
     cursor?: string,

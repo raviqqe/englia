@@ -1,7 +1,11 @@
 import { type Cache } from "~/infrastructure/cache.js";
 
 export class IterableCache<T> {
-  constructor(private readonly cache: Cache<T[]>) {}
+  private readonly cache: Cache<T[]>;
+
+  constructor(cache: Cache<T[]>) {
+    this.cache = cache;
+  }
 
   public async *getOrSet(
     key: string,

@@ -4,11 +4,19 @@ import {
 } from "~/infrastructure.js";
 
 export class AccountDeleter {
+  private readonly authenticationController: AuthenticationController;
+  private readonly localSearchHistoryRepository: SearchHistoryRepository;
+  private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly localSearchHistoryRepository: SearchHistoryRepository,
-    private readonly remoteSearchHistoryRepository: SearchHistoryRepository,
-  ) {}
+    authenticationController: AuthenticationController,
+    localSearchHistoryRepository: SearchHistoryRepository,
+    remoteSearchHistoryRepository: SearchHistoryRepository,
+  ) {
+    this.authenticationController = authenticationController;
+    this.localSearchHistoryRepository = localSearchHistoryRepository;
+    this.remoteSearchHistoryRepository = remoteSearchHistoryRepository;
+  }
 
   public async delete(): Promise<void> {
     if (await this.authenticationController.isSignedIn()) {

@@ -11,12 +11,22 @@ export interface ExampleOptions {
 }
 
 export class ExampleLister {
+  private readonly service: ExampleGenerationService;
+  private readonly wordVariantLister: WordVariantLister;
+  private readonly canonicalFormFinder: CanonicalFormFinder;
+  private readonly eventRepository?: WordEventRepository;
+
   constructor(
-    private readonly service: ExampleGenerationService,
-    private readonly wordVariantLister: WordVariantLister,
-    private readonly canonicalFormFinder: CanonicalFormFinder,
-    private readonly eventRepository?: WordEventRepository,
-  ) {}
+    service: ExampleGenerationService,
+    wordVariantLister: WordVariantLister,
+    canonicalFormFinder: CanonicalFormFinder,
+    eventRepository?: WordEventRepository,
+  ) {
+    this.service = service;
+    this.wordVariantLister = wordVariantLister;
+    this.canonicalFormFinder = canonicalFormFinder;
+    this.eventRepository = eventRepository;
+  }
 
   public async *list(
     word: string,

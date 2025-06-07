@@ -3,10 +3,13 @@ import { type ThesaurusService } from "./thesaurus-service.js";
 import { type ThesaurusWordStreamCache } from "./thesaurus-word-stream-cache.js";
 
 export class StreamCachedThesaurusService implements ThesaurusService {
-  constructor(
-    private readonly service: ThesaurusService,
-    private readonly cache: ThesaurusWordStreamCache,
-  ) {}
+  private readonly service: ThesaurusService;
+  private readonly cache: ThesaurusWordStreamCache;
+
+  constructor(service: ThesaurusService, cache: ThesaurusWordStreamCache) {
+    this.service = service;
+    this.cache = cache;
+  }
 
   public async *list(word: string): AsyncIterable<ThesaurusWord> {
     const synonyms = [];

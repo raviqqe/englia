@@ -19,20 +19,24 @@ enum SubscriptionState {
 
 const subscriptionStateSchema = enum_(SubscriptionState);
 
-enum AcknowledgeState {
-  Acknowledged = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED",
-  Pending = "ACKNOWLEDGEMENT_STATE_PENDING",
-}
+const acknowledgedAcknowledgeState = "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
+const pendingAcknowledgeState = "ACKNOWLEDGEMENT_STATE_PENDING";
 
 export class GooglePlayPurchaseManager {
+  private readonly errorReporter: ErrorReporter;
+  private readonly packageName: string;
+  private readonly subscriptionId: string;
   private readonly client: androidpublisher_v3.Androidpublisher;
 
   constructor(
-    private readonly errorReporter: ErrorReporter,
-    private readonly packageName: string,
-    private readonly subscriptionId: string,
+    errorReporter: ErrorReporter,
+    packageName: string,
+    subscriptionId: string,
     keyFile?: string,
   ) {
+    this.errorReporter = errorReporter;
+    this.packageName = packageName;
+    this.subscriptionId = subscriptionId;
     this.client = androidpublisher({
       auth: new auth.GoogleAuth({
         keyFile,
@@ -56,7 +60,7 @@ export class GooglePlayPurchaseManager {
       );
 
       return false;
-    } else if (purchase.acknowledgementState !== AcknowledgeState.Pending) {
+    } else if (purchase.acknowledgementState !== pendingAcknowledgeState) {
       await this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(
@@ -76,7 +80,7 @@ export class GooglePlayPurchaseManager {
 
     if (
       purchase.subscriptionState !== SubscriptionState.Active ||
-      purchase.acknowledgementState !== AcknowledgeState.Pending
+      purchase.acknowledgementState !== pendingAcknowledgeState
     ) {
       return;
     }
@@ -93,7 +97,7 @@ export class GooglePlayPurchaseManager {
 
     return (
       this.isSubscriptionStateValid(purchase) &&
-      purchase.acknowledgementState === AcknowledgeState.Acknowledged
+      purchase.acknowledgementState === acknowledgedAcknowledgeState
     );
   }
 

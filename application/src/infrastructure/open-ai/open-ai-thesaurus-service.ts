@@ -11,11 +11,19 @@ const rowType = tuple([
 ]);
 
 export class OpenAiThesaurusService implements ThesaurusService {
+  private readonly chatCompleter: OpenAiChatCompleter;
+  private readonly limit: number;
+  private readonly antonyms: boolean;
+
   constructor(
-    private readonly chatCompleter: OpenAiChatCompleter,
-    private readonly limit: number,
-    private readonly antonyms: boolean,
-  ) {}
+    chatCompleter: OpenAiChatCompleter,
+    limit: number,
+    antonyms: boolean,
+  ) {
+    this.chatCompleter = chatCompleter;
+    this.limit = limit;
+    this.antonyms = antonyms;
+  }
 
   public async *list(input: string): AsyncIterable<ThesaurusWord> {
     const words = new Set([input]);

@@ -7,7 +7,11 @@ import { type DeletableCache } from "./deletable-cache.js";
 import { type StreamCache } from "./stream-cache.js";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
-  constructor(private readonly cache: DeletableCache & StreamCache) {}
+  private readonly cache: DeletableCache & StreamCache;
+
+  constructor(cache: DeletableCache & StreamCache) {
+    this.cache = cache;
+  }
 
   public async *getOrSet(
     word: string,

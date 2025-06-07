@@ -7,12 +7,14 @@ import { type SummaryGenerationService } from "../summary-generation-service.js"
 import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export class OpenAiSummaryGenerationService
-  implements SummaryGenerationService
-{
-  constructor(
-    private readonly chatCompleter: OpenAiChatCompleter,
-    private readonly temperature?: number,
-  ) {}
+  implements SummaryGenerationService {
+  private readonly chatCompleter: OpenAiChatCompleter;
+  private readonly temperature?: number;
+
+  constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
+    this.chatCompleter = chatCompleter;
+    this.temperature = temperature;
+  }
 
   public async *generate(
     word: string,

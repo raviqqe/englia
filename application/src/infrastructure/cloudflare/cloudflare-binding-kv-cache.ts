@@ -5,10 +5,13 @@ import { CloudflareBinder } from "./cloudflare-binder.js";
 
 export class CloudflareBindingKvCache<T>
   extends Cache<T>
-  implements DeletableCache
-{
-  constructor(private readonly namespace: string[]) {
+  implements DeletableCache {
+  private readonly namespace: string[];
+
+  constructor(namespace: string[]) {
     super();
+
+    this.namespace = namespace;
   }
 
   public async get(key: string): Promise<T | undefined> {

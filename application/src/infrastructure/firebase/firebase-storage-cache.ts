@@ -5,14 +5,13 @@ import { Cache } from "../cache.js";
 
 export class FirebaseStorageCache<T> extends Cache<T> {
   private readonly storage: Storage;
+  private readonly directoryName: string;
 
-  constructor(
-    app: App,
-    private readonly directoryName: string,
-  ) {
+  constructor(app: App, directoryName: string) {
     super();
 
     this.storage = getStorage(app);
+    this.directoryName = directoryName;
   }
 
   public async get(key: string): Promise<T | undefined> {

@@ -12,12 +12,11 @@ import { type CurrentUserRepository } from "../current-user-repository.js";
 
 export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;
+  private readonly auth: Auth;
 
-  constructor(
-    app: FirebaseApp,
-    private readonly auth: Auth,
-  ) {
+  constructor(app: FirebaseApp, auth: Auth) {
     this.firestore = getFirestore(app);
+    this.auth = auth;
   }
 
   public async find(): Promise<User> {
