@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import words from "~/../data/words.json";
+import words from "~/../data/words.json" with { type: "json" };
 import { httpClient } from "~/main/edge/http-client.js";
 
 const limit = 10000;
