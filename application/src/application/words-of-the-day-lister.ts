@@ -4,11 +4,19 @@ import { type Cache, type ErrorReporter } from "~/infrastructure.js";
 
 // TODO Use a singleton cache.
 export class WordsOfTheDayLister {
+  private readonly service: WordsOfTheDayService;
+  private readonly cache: Cache<string[]>;
+  private readonly errorReporter: ErrorReporter;
+
   constructor(
-    private readonly service: WordsOfTheDayService,
-    private readonly cache: Cache<string[]>,
-    private readonly errorReporter: ErrorReporter,
-  ) {}
+    service: WordsOfTheDayService,
+    cache: Cache<string[]>,
+    errorReporter: ErrorReporter,
+  ) {
+    this.service = service;
+    this.cache = cache;
+    this.errorReporter = errorReporter;
+  }
 
   public async list(): Promise<string[]> {
     const today = this.getKey(getToday());

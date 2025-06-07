@@ -4,10 +4,16 @@ import {
 } from "~/infrastructure.js";
 
 export class WordListWordLister {
+  private readonly authenticationController: AuthenticationController;
+  private readonly wordListRepository: WordListRepository;
+
   constructor(
-    private readonly authenticationController: AuthenticationController,
-    private readonly wordListRepository: WordListRepository,
-  ) {}
+    authenticationController: AuthenticationController,
+    wordListRepository: WordListRepository,
+  ) {
+    this.authenticationController = authenticationController;
+    this.wordListRepository = wordListRepository;
+  }
 
   public async *list(id: string): AsyncIterable<string[]> {
     const signedIn = await this.authenticationController.isSignedIn();
