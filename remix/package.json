@@ -35,7 +35,7 @@
     "@dictionary/next-node": "file:../next-node",
     "@dictionary/wiktionary": "file:../wiktionary",
     "@fontsource-variable/inter": "^5.2.6",
-    "@fontsource-variable/montserrat": "^5.2.5",
+    "@fontsource-variable/montserrat": "^5.2.6",
     "@fontsource-variable/roboto-slab": "^5.2.5",
     "@fontsource-variable/teko": "^5.2.6",
     "@fontsource/ubuntu-mono": "^5.2.6",
