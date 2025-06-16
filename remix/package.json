@@ -44,7 +44,7 @@
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/react-hooks": "^0.6.4",
     "@react-router/cloudflare": "^7.6.2",
-    "@sentry/cloudflare": "^9.28.1",
+    "@sentry/cloudflare": "^9.29.0",
     "@sentry/react": "^9.29.0",
     "classnames": "^2.5.1",
     "default-import": "^2.0.8",
