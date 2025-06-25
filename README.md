@@ -32,7 +32,7 @@ An English dictionary for English learners.
 
 ### SEO
 
-- [Seobility](https://www.seobility.net/en/venture/index?id=685082)
+- [Seobility](https://www.seobility.net/)
 
 ## Channels
 
