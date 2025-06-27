@@ -35,7 +35,7 @@
     "domutils": "^3.2.2",
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^10.0.0",
-    "json-canonicalize": "^1.1.0",
+    "json-canonicalize": "^1.1.1",
     "valibot": "^1.1.0"
   },
   "devDependencies": {
