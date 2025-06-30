@@ -76,7 +76,7 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
     "content-security-policy-builder": "^2.3.0",
-    "eslint": "^9.29.0",
+    "eslint": "^9.30.0",
     "firebase-tools": "^14.9.0",
     "jsdom": "^26.1.0",
     "sass": "^1.89.2",
