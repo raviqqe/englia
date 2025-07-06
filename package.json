@@ -1,7 +1,7 @@
 {
   "name": "dictionary",
   "engines": {
-    "node": ">=23.10.0"
+    "node": ">=24.3.0"
   },
   "type": "module",
   "workspaces": [
