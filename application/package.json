@@ -68,7 +68,7 @@
     "@prettier/plugin-xml": "^3.4.1",
     "@raviqqe/eslint-config": "^4.1.16",
     "@rslib/core": "^0.10.4",
-    "@types/node": "^24.0.10",
+    "@types/node": "^24.0.12",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
     "eslint": "^9.30.1",
