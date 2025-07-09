@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.53.2",
-    "@prettier/plugin-xml": "^3.4.1",
+    "@prettier/plugin-xml": "^3.4.2",
     "@raviqqe/eslint-config": "^4.1.16",
     "@raviqqe/react-tsconfig": "^2.0.0",
     "@react-router/dev": "^7.6.3",
