@@ -23,7 +23,7 @@
     "@dictionary/domain": "file:../domain",
     "@raviqqe/loscore": "^0.2.12",
     "@vercel/og": "^0.7.2",
-    "next": "^15.3.5",
+    "next": "^15.4.1",
     "onerpc": "^0.6.1",
     "valibot": "^1.1.0"
   },
