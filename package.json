@@ -20,6 +20,6 @@
   "devDependencies": {
     "cspell": "^9.1.5",
     "eslint": "^9.31.0",
-    "nx": "^21.2.4"
+    "nx": "^21.3.1"
   }
 }
