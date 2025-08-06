@@ -21,7 +21,7 @@
     "test": "vitest"
   },
   "devDependencies": {
-    "@raviqqe/eslint-config": "^4.1.16",
+    "@raviqqe/eslint-config": "^4.1.17",
     "@raviqqe/tsconfig": "^2.0.0",
     "@rslib/core": "^0.11.1",
     "eslint": "^9.32.0",
