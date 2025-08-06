@@ -66,7 +66,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250806.0",
     "@prettier/plugin-xml": "^3.4.2",
-    "@raviqqe/eslint-config": "^4.1.16",
+    "@raviqqe/eslint-config": "^4.1.17",
     "@rslib/core": "^0.11.1",
     "@types/node": "^24.2.0",
     "@types/tiny-async-pool": "^2.0.3",
