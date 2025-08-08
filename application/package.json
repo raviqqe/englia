@@ -40,7 +40,7 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.862.0",
+    "@aws-sdk/client-s3": "^3.863.0",
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
@@ -52,13 +52,13 @@
     "capture-website": "^4.1.0",
     "dayjs": "^1.11.13",
     "fastest-levenshtein": "^1.0.16",
-    "firebase": "^12.0.0",
+    "firebase": "^12.1.0",
     "firebase-admin": "^13.4.0",
     "fuse.js": "^7.1.0",
     "htmlparser2": "^10.0.0",
     "json-canonicalize": "^2.0.0",
     "onerpc": "^0.6.2",
-    "openai": "^5.12.0",
+    "openai": "^5.12.1",
     "sharp": "^0.34.3",
     "tiny-async-pool": "^2.1.0",
     "valibot": "^1.1.0"
@@ -75,7 +75,7 @@
     "tsx": "^4.20.3",
     "typescript": "^5.9.2",
     "typescript-plugin-css-modules": "^5.2.0",
-    "vite": "^7.0.6",
+    "vite": "^7.1.1",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4"
   }
