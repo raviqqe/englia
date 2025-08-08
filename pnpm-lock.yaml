@@ -280,7 +280,7 @@ importers:
         version: link:../http
       '@dictionary/next-node':
         specifier: file:../next-node
-        version: file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
+        version: file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
       '@dictionary/wiktionary':
         specifier: file:../wiktionary
         version: link:../wiktionary
@@ -9892,7 +9892,7 @@ snapshots:
 
   '@dictionary/http@file:http': {}
 
-  '@dictionary/next-node@file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)':
+  '@dictionary/next-node@file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)':
     dependencies:
       '@dictionary/application': file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
       '@dictionary/domain': file:domain(typescript@5.9.2)
@@ -9901,6 +9901,7 @@ snapshots:
       firebase: 12.1.0
       next: 15.4.6(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(sass@1.90.0)
       onerpc: 0.6.2(valibot@1.1.0(typescript@5.9.2))(zod@3.25.76)
+      react: 19.1.1
       valibot: 1.1.0(typescript@5.9.2)
     transitivePeerDependencies:
       - '@babel/core'
@@ -9913,7 +9914,6 @@ snapshots:
       - bare-buffer
       - bufferutil
       - encoding
-      - react
       - react-dom
       - sass
       - supports-color
