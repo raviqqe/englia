@@ -215,10 +215,10 @@ importers:
   next-node:
     dependencies:
       '@dictionary/application':
-        specifier: file:../application
-        version: file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
+        specifier: workspace:*
+        version: link:../application
       '@dictionary/domain':
-        specifier: file:../domain
+        specifier: workspace:*
         version: link:../domain
       '@raviqqe/loscore':
         specifier: ^0.2.12
@@ -283,7 +283,7 @@ importers:
         version: link:../http
       '@dictionary/next-node':
         specifier: file:../next-node
-        version: file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
+        version: file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(zod@3.25.76)
       '@dictionary/wiktionary':
         specifier: file:../wiktionary
         version: link:../wiktionary
@@ -1208,20 +1208,8 @@ packages:
   '@dabh/diagnostics@2.0.3':
     resolution: {integrity: sha512-hrlQOIi7hAfzsMqlGSFyVucrx38O+j6wiGOf//H2ecvIEqYN4ADBSS2iLMh5UFyDunCNniUIPk/q3riFv45xRA==}
 
-  '@dictionary/application@file:application':
-    resolution: {directory: application, type: directory}
-
-  '@dictionary/domain@file:domain':
-    resolution: {directory: domain, type: directory}
-
-  '@dictionary/http@file:http':
-    resolution: {directory: http, type: directory}
-
   '@dictionary/next-node@file:next-node':
     resolution: {directory: next-node, type: directory}
-
-  '@dictionary/wiktionary@file:wiktionary':
-    resolution: {directory: wiktionary, type: directory}
 
   '@dual-bundle/import-meta-resolve@4.1.0':
     resolution: {integrity: sha512-+nxncfwHM5SgAtrVzgpzJOI1ol0PkumhVo469KCf9lUi21IGcY90G98VuHm9VRrUypmAzawAHO9bs6hqeADaVg==}
@@ -9841,64 +9829,10 @@ snapshots:
       enabled: 2.0.0
       kuler: 2.0.0
 
-  '@dictionary/application@file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)':
+  '@dictionary/next-node@file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(zod@3.25.76)':
     dependencies:
-      '@aws-sdk/client-s3': 3.863.0
-      '@dictionary/domain': file:domain(typescript@5.9.2)
-      '@dictionary/http': file:http
-      '@dictionary/wiktionary': file:wiktionary(typescript@5.9.2)
-      '@googleapis/androidpublisher': 29.3.0
-      '@raviqqe/hidash': 2.0.3
-      '@raviqqe/loscore': 0.2.12
-      '@raviqqe/prompt-engine': 0.2.1
-      '@raviqqe/tsconfig': 2.0.0
-      capture-website: 4.2.0(typescript@5.9.2)
-      dayjs: 1.11.13
-      es-toolkit: 1.39.8
-      fastest-levenshtein: 1.0.16
-      firebase: 12.1.0
-      firebase-admin: 13.4.0(encoding@0.1.13)
-      fuse.js: 7.1.0
-      htmlparser2: 10.0.0
-      json-canonicalize: 2.0.0
-      onerpc: 0.6.2(valibot@1.1.0(typescript@5.9.2))(zod@3.25.76)
-      openai: 5.12.1(ws@8.18.3)(zod@3.25.76)
-      react-device-detect: 2.2.3(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
-      sharp: 0.34.3
-      tiny-async-pool: 2.1.0
-      valibot: 1.1.0(typescript@5.9.2)
-    transitivePeerDependencies:
-      - '@react-native-async-storage/async-storage'
-      - aws-crt
-      - bare-buffer
-      - bufferutil
-      - encoding
-      - react
-      - react-dom
-      - supports-color
-      - typescript
-      - utf-8-validate
-      - ws
-      - zod
-
-  '@dictionary/domain@file:domain(typescript@5.9.2)':
-    dependencies:
-      '@raviqqe/hidash': 2.0.3
-      '@raviqqe/loscore': 0.2.12
-      '@raviqqe/parsdown': 1.3.8
-      '@raviqqe/prompt-engine': 0.2.1
-      dayjs: 1.11.13
-      json-canonicalize: 2.0.0
-      valibot: 1.1.0(typescript@5.9.2)
-    transitivePeerDependencies:
-      - typescript
-
-  '@dictionary/http@file:http': {}
-
-  '@dictionary/next-node@file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)':
-    dependencies:
-      '@dictionary/application': file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
-      '@dictionary/domain': file:domain(typescript@5.9.2)
+      '@dictionary/application': link:application
+      '@dictionary/domain': link:domain
       '@raviqqe/loscore': 0.2.12
       '@vercel/og': 0.8.5
       firebase: 12.1.0
@@ -9911,35 +9845,12 @@ snapshots:
       - '@opentelemetry/api'
       - '@playwright/test'
       - '@react-native-async-storage/async-storage'
-      - aws-crt
       - babel-plugin-macros
       - babel-plugin-react-compiler
-      - bare-buffer
-      - bufferutil
-      - encoding
       - react-dom
       - sass
-      - supports-color
       - typescript
-      - utf-8-validate
-      - ws
       - zod
-
-  '@dictionary/wiktionary@file:wiktionary(typescript@5.9.2)':
-    dependencies:
-      '@dictionary/domain': file:domain(typescript@5.9.2)
-      '@dictionary/http': file:http
-      '@raviqqe/loscore': 0.2.12
-      '@raviqqe/parsdown': 1.3.8
-      css-select: 6.0.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      fastest-levenshtein: 1.0.16
-      htmlparser2: 10.0.0
-      json-canonicalize: 2.0.0
-      valibot: 1.1.0(typescript@5.9.2)
-    transitivePeerDependencies:
-      - typescript
 
   '@dual-bundle/import-meta-resolve@4.1.0': {}
 
