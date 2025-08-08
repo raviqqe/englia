@@ -50,7 +50,7 @@ resource "cloudflare_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = cloudflare_zone.main.zone
-  content   = cloudflare_pages_project.main.subdomain
+  content = cloudflare_pages_project.main.subdomain
   proxied = true
 }
 
@@ -58,7 +58,7 @@ resource "cloudflare_record" "node" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "node"
-  content   = "cname.vercel-dns.com"
+  content = "cname.vercel-dns.com"
   proxied = true
 }
 
@@ -66,7 +66,7 @@ resource "cloudflare_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
   name    = cloudflare_zone.main.zone
-  content   = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
+  content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
 }
 
 resource "cloudflare_pages_domain" "main" {
@@ -95,7 +95,7 @@ resource "cloudflare_pages_project" "main" {
 
   build_config {
     build_caching   = true
-    build_command   = "cd .. && npm ci && npm run build"
+    build_command   = "cd .. && pnpm i && pnpm build"
     destination_dir = "build/client"
     root_dir        = "remix"
   }
