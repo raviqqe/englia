@@ -13,9 +13,9 @@
     "remix"
   ],
   "scripts": {
-    "build": "nx run-many -t build",
-    "lint": "nx run-many -t lint",
-    "test": "CI=true nx run-many -t test"
+    "build": "nx run-many --no-tui -t build",
+    "lint": "nx run-many --no-tui -t lint",
+    "test": "CI=true nx run-many --no-tui -t test"
   },
   "devDependencies": {
     "cspell": "^9.2.0",
