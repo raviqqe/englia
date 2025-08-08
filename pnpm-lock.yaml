@@ -53,6 +53,9 @@ importers:
       dayjs:
         specifier: ^1.11.13
         version: 1.11.13
+      es-toolkit:
+        specifier: ^1.39.8
+        version: 1.39.8
       fastest-levenshtein:
         specifier: ^1.0.16
         version: 1.0.16
@@ -77,6 +80,9 @@ importers:
       openai:
         specifier: ^5.12.1
         version: 5.12.1(ws@8.18.3)(zod@3.25.76)
+      react-device-detect:
+        specifier: ^2.2.3
+        version: 2.2.3(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       sharp:
         specifier: ^0.34.3
         version: 0.34.3
@@ -9839,6 +9845,7 @@ snapshots:
       '@raviqqe/tsconfig': 2.0.0
       capture-website: 4.2.0(typescript@5.9.2)
       dayjs: 1.11.13
+      es-toolkit: 1.39.8
       fastest-levenshtein: 1.0.16
       firebase: 12.1.0
       firebase-admin: 13.4.0(encoding@0.1.13)
