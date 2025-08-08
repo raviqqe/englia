@@ -93,7 +93,13 @@ describe(decodeParameters.name, () => {
   });
 });
 
-const defaultMatch = { data: {}, id: "", params: {}, pathname: "" };
+const defaultMatch = {
+  data: {},
+  id: "",
+  loaderData: {},
+  params: {},
+  pathname: "",
+};
 
 describe(mergeMeta.name, () => {
   it("merges descriptors", () => {
