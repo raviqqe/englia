@@ -5,3 +5,18 @@ packages:
   - next-node
   - remix
   - wiktionary
+
+ignoredBuiltDependencies:
+  - '@firebase/util'
+  - '@parcel/watcher'
+  - core-js
+  - esbuild
+  - nx
+  - protobufjs
+  - puppeteer
+  - re2
+  - unrs-resolver
+  - workerd
+
+onlyBuiltDependencies:
+  - sharp
