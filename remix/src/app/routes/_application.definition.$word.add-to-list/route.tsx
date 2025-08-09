@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useParams } from "react-router";
 import { AddToListModal } from "./AddToListModal.js";
 import { Modal } from "~/app/components/Modal.js";

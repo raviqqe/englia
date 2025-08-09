@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Description } from "./Description.js";
 import styles from "./GetStarted.module.css";
 import { Headline } from "./Headline.js";

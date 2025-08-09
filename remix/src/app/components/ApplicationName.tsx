@@ -1,7 +1,7 @@
 import "@fontsource-variable/teko";
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./ApplicationName.module.css";
 
 interface Props {

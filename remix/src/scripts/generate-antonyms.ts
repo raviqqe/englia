@@ -19,5 +19,5 @@ for await (const synonym of new OpenAiThesaurusService(
   configuration.thesaurus.limit,
   true,
 ).list(word)) {
-  process.stdout.write(JSON.stringify(synonym) + "\n");
+  process.stdout.write(`${JSON.stringify(synonym)}\n`);
 }

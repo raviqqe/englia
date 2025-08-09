@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./AiBadge.module.scss";
 import { AiIcon } from "./icons/AiIcon.js";
 

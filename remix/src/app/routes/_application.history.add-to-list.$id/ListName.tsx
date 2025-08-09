@@ -1,5 +1,5 @@
 import { useAsyncMemo } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { emptyName } from "~/app/utility.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
 

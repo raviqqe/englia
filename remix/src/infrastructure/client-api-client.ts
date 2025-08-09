@@ -1,8 +1,8 @@
-import { type ExampleOptions } from "@dictionary/application";
+import type { ExampleOptions } from "@dictionary/application";
 import type * as infrastructure from "@dictionary/application/infrastructure";
-import {
-  type SimpleWordDefinition,
-  type ThesaurusWord,
+import type {
+  SimpleWordDefinition,
+  ThesaurusWord,
 } from "@dictionary/domain";
 import { Client } from "onerpc/client";
 import type * as antonymApi from "~/app/routes/api.antonyms/route.js";

@@ -1,4 +1,4 @@
-import { type SimpleWordDefinition } from "@dictionary/domain";
+import type { SimpleWordDefinition } from "@dictionary/domain";
 import { type JSX, Suspense, useEffect } from "react";
 import {
   Await,

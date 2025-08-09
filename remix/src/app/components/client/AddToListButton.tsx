@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { PrefetchPageLinks } from "react-router";
 import { CircleButton } from "../CircleButton.js";
 import { StarIcon } from "../icons/StarIcon.js";
@@ -12,7 +12,7 @@ interface Props {
 
 export const AddToListButton = ({ word }: Props): JSX.Element | null => {
   const { signedIn } = useSettings();
-  const path = buildDefinitionUrl(word) + "/add-to-list";
+  const path = `${buildDefinitionUrl(word)}/add-to-list`;
   const onClick = useLinkClick(path);
 
   return signedIn ? (

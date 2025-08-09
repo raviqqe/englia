@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { type MetaFunction, Outlet, useNavigate } from "react-router";
 import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";

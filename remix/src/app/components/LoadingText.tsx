@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Message } from "./Message.js";
 import styles from "~/app/utility.module.css";
 

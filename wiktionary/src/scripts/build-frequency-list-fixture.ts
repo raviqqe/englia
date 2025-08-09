@@ -12,5 +12,5 @@ await mkdir(directory, { recursive: true });
 await writeFile(join(directory, "10000.html"), await textHttpClient.fetch(url));
 await writeFile(
   join(directory, "20000.html"),
-  await textHttpClient.fetch(url + "/10001-20000"),
+  await textHttpClient.fetch(`${url}/10001-20000`),
 );

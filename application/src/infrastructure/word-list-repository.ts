@@ -1,7 +1,7 @@
-import {
-  type WordList,
-  type WordListInput,
-  type WordListUpdate,
+import type {
+  WordList,
+  WordListInput,
+  WordListUpdate,
 } from "@dictionary/domain";
 
 export interface WordListRepository {

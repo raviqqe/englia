@@ -1,5 +1,5 @@
 import type * as application from "@dictionary/application/infrastructure";
-import { type WordDefinition } from "@dictionary/domain";
+import type { WordDefinition } from "@dictionary/domain";
 import { Client } from "onerpc/client";
 import type * as definitionApi from "~/app/routes/api.definitions/route.js";
 import type * as similarWordApi from "~/app/routes/api.similar-words/route.js";

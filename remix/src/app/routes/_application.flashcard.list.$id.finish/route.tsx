@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { RetryButton } from "./RetryButton.js";
 import styles from "./route.module.css";
 

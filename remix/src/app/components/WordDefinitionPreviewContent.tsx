@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import { Link } from "./Link.js";
 import styles from "./WordDefinitionPreviewContent.module.css";
 import {

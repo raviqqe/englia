@@ -1,4 +1,4 @@
-import { type SavedWord } from "@dictionary/domain";
+import type { SavedWord } from "@dictionary/domain";
 
 export interface SearchHistoryRepository {
   create(word: string): Promise<void>;

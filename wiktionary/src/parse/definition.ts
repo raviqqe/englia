@@ -27,7 +27,7 @@ import {
   token,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import { type ChildNode } from "domhandler";
+import type { ChildNode } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType, parseDocument } from "htmlparser2";
 import { removeCitationLinks } from "../normalization.js";

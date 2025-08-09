@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
 

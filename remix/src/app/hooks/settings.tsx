@@ -84,7 +84,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     if (focused) {
       reload();
     }
-  }, [focused]);
+  }, [focused, reload]);
 
   const [theme, setTheme] = useTheme();
 

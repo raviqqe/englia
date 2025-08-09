@@ -1,5 +1,5 @@
 import { useAsyncMemo } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {

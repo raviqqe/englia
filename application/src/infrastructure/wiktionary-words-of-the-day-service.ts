@@ -1,6 +1,6 @@
-import { type TextHttpClient } from "@dictionary/http";
+import type { TextHttpClient } from "@dictionary/http";
 import { parseWordsOfTheDay } from "@dictionary/wiktionary";
-import { type WordsOfTheDayService } from "./words-of-the-day-service.js";
+import type { WordsOfTheDayService } from "./words-of-the-day-service.js";
 
 const url =
   "https://en.wiktionary.org/w/api.php?action=featuredfeed&feed=wotd&feedformat=atom";

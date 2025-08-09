@@ -1,6 +1,6 @@
-import { type WikipediaPage } from "@dictionary/application/infrastructure";
+import type { WikipediaPage } from "@dictionary/application/infrastructure";
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Card } from "./Card.js";
 import { ExternalLink } from "./ExternalLink.js";
 import { ReferenceLink } from "./ReferenceLink.js";

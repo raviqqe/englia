@@ -1,6 +1,6 @@
-import {
-  type AuthenticationController,
-  type SearchHistoryRepository,
+import type {
+  AuthenticationController,
+  SearchHistoryRepository,
 } from "~/infrastructure.js";
 
 export class SearchHistorySaver {

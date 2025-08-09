@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { toast, ToastBar, type Toast as ToastValue } from "react-hot-toast";
 import { CloseIcon } from "../icons/CloseIcon.js";
 import styles from "./Toast.module.css";

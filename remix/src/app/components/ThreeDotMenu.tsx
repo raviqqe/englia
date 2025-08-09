@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import { BsThreeDots } from "react-icons/bs";
 import styles from "./ThreeDotMenu.module.css";
 

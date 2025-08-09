@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./ApplicationContainer.module.scss";
 import { Toaster } from "~/app/components/client/Toaster.js";
 import { useFake } from "~/app/hooks/fake.js";

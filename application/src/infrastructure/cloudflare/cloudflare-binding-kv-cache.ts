@@ -1,5 +1,5 @@
 import { Cache } from "../cache.js";
-import { type DeletableCache } from "../deletable-cache.js";
+import type { DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";
 import { CloudflareBinder } from "./cloudflare-binder.js";
 

@@ -1,5 +1,5 @@
 import { parseList } from "@dictionary/domain";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./AiExampleList.module.css";
 import { LinkedText } from "./LinkedText.js";
 

@@ -1,5 +1,5 @@
 import { useShare } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useLocation } from "react-use";
 import { SettingItem } from "./SettingItem.js";
 import { Button } from "~/app/components/Button.js";

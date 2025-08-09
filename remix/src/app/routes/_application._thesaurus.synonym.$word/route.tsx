@@ -1,6 +1,6 @@
-import { type SEOHandle } from "@nasa-gcn/remix-seo";
+import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import {
   type LoaderFunctionArgs,
   type MetaFunction,

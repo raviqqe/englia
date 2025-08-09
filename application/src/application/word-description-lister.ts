@@ -1,5 +1,5 @@
 import { getDescriptions } from "@dictionary/domain";
-import { type DictionaryService } from "~/infrastructure.js";
+import type { DictionaryService } from "~/infrastructure.js";
 
 export class WordDescriptionLister {
   private readonly dictionaryService: DictionaryService;

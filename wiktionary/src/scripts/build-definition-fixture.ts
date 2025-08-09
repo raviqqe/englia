@@ -15,8 +15,8 @@ const page = await new WiktionaryPageFetcher(
 ).fetch(word);
 
 if (!page) {
-  throw new Error("Page not found for: " + word);
+  throw new Error(`Page not found for: ${word}`);
 }
 
 await mkdir(fixtureDirectory, { recursive: true });
-await writeFile(join(fixtureDirectory, word.replace(" ", "-") + ".html"), page);
+await writeFile(join(fixtureDirectory, `${word.replace(" ", "-")}.html`), page);

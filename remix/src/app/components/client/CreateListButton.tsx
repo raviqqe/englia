@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { AddIcon } from "../icons/AddIcon.js";
 import styles from "./CreateListButton.module.css";
 import { wordListCreator } from "~/main/client/word-list-creator.js";

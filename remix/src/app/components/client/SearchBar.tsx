@@ -29,7 +29,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
     if (interacted) {
       submit(word);
     }
-  }, [word]);
+  }, [word, interacted, submit]);
 
   return (
     <form

@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./Footer.module.css";
 import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 

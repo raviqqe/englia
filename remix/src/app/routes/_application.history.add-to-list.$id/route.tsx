@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useParams } from "react-router";
 import { DoneButton } from "./DoneButton.js";
 import { ListName } from "./ListName.js";

@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { isRouteErrorResponse, Outlet, useRouteError } from "react-router";
 import { ApplicationContainer } from "./ApplicationContainer.js";

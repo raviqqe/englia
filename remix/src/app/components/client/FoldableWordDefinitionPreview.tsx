@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import {
   FoldableWordDefinitionPreview as Preview,
   type Props as PreviewProps,

@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { type MetaFunction, Outlet } from "react-router";
 import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
 import { AccountSettingItem } from "./AccountSettingItem.js";

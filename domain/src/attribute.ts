@@ -10,7 +10,7 @@ export interface AttributeValue {
 
 export const stringifyAttributes = (attributes: Attribute[]): string | null =>
   attributes.length
-    ? "(" + attributes.map(stringifyAttribute).join("; ") + ")"
+    ? `(${attributes.map(stringifyAttribute).join("; ")})`
     : null;
 
 const stringifyAttribute = (attribute: Attribute): string =>

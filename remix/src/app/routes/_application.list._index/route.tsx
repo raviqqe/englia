@@ -4,7 +4,7 @@ import {
   useMemoRetry,
 } from "@raviqqe/react-hooks";
 import { type JSX, useRef } from "react";
-import { type MetaFunction } from "react-router";
+import type { MetaFunction } from "react-router";
 import styles from "./route.module.css";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";

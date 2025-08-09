@@ -52,9 +52,7 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const fake = useFake();
   const words = fake ? fakeWords : value;
 
-  return !words ? (
-    <Loading ref={ref} />
-  ) : words.length ? (
+  return words ? words.length ? (
     <div className={styles.root}>
       <div className={styles.wordGroups}>
         {zip(
@@ -104,5 +102,7 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
       There is no search history yet. Start searching words in{" "}
       <Link to="/definition">a definitions page</Link>!
     </Message>
+  ) : (
+    <Loading ref={ref} />
   );
 };

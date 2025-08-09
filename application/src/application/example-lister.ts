@@ -1,8 +1,8 @@
-import { type CanonicalFormFinder } from "./canonical-form-finder.js";
-import { type WordVariantLister } from "./word-variant-lister.js";
-import {
-  type ExampleGenerationService,
-  type WordEventRepository,
+import type { CanonicalFormFinder } from "./canonical-form-finder.js";
+import type { WordVariantLister } from "./word-variant-lister.js";
+import type {
+  ExampleGenerationService,
+  WordEventRepository,
 } from "~/infrastructure.js";
 
 export interface ExampleOptions {

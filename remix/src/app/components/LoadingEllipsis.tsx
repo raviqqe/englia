@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./LoadingEllipsis.module.css";
 
 interface Props {

@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import { Link } from "react-router";
 import styles from "./Breadcrumb.module.css";
 

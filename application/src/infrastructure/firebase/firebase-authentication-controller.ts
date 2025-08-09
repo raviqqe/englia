@@ -1,4 +1,4 @@
-import { type AuthenticationProvider } from "@dictionary/domain";
+import type { AuthenticationProvider } from "@dictionary/domain";
 import { sleep } from "@raviqqe/loscore/async";
 import { type FirebaseApp, FirebaseError } from "firebase/app";
 import {
@@ -17,7 +17,7 @@ import {
   signInWithRedirect,
 } from "firebase/auth";
 import { isEdge, isFirefox, isIOS, isSafari } from "react-device-detect";
-import { type AuthenticationController } from "../authentication-controller.js";
+import type { AuthenticationController } from "../authentication-controller.js";
 
 const statusCheckDelay = 10;
 
@@ -36,7 +36,7 @@ export class FirebaseAuthenticationController
 
   // https://github.com/firebase/firebase-js-sdk/issues/4946
   public static buildAuth(app: FirebaseApp): Auth {
-    return this.isPopupAvailable()
+    return FirebaseAuthenticationController.isPopupAvailable()
       ? initializeAuth(app, {
           persistence: [
             indexedDBLocalPersistence,

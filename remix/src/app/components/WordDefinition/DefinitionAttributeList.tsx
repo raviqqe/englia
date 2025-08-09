@@ -1,4 +1,4 @@
-import { type Attribute } from "@dictionary/domain";
+import type { Attribute } from "@dictionary/domain";
 import { Fragment, type JSX } from "react";
 import styles from "./DefinitionAttributeList.module.css";
 
@@ -16,7 +16,7 @@ export const DefinitionAttributeList = ({
         <Fragment key={attribute.name}>
           {attribute.name}
           {!!attribute.values.length &&
-            ": " + attribute.values.map(({ value }) => value).join(", ")}
+            `: ${attribute.values.map(({ value }) => value).join(", ")}`}
           {index < attributes.length - 1 && ", "}
         </Fragment>
       ))}

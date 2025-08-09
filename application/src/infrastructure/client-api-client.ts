@@ -1,8 +1,8 @@
-import {
-  type SimpleWordDefinition,
-  type ThesaurusWord,
+import type {
+  SimpleWordDefinition,
+  ThesaurusWord,
 } from "@dictionary/domain";
-import { type ExampleOptions } from "~/application/example-lister.js";
+import type { ExampleOptions } from "~/application/example-lister.js";
 
 export interface ClientApiClient {
   findSimpleWordDefinition(word: string): Promise<SimpleWordDefinition | null>;

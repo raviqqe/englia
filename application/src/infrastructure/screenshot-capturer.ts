@@ -23,7 +23,7 @@ export class ScreenshotCapturer {
     { height, scale, width }: ScreenshotConfiguration,
   ): Promise<void> {
     const url = new URL(path, this.baseUrl);
-    const file = join(this.directory, basename(url.pathname) + ".webp");
+    const file = join(this.directory, `${basename(url.pathname)}.webp`);
 
     // biome-ignore lint/suspicious/noConsole: critical output
     console.log({

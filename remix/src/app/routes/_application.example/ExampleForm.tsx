@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { DescriptionInput } from "./DescriptionInput.js";
 import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
 import { WordInput } from "./WordInput.js";

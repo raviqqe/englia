@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Link } from "react-router";
 import { AppLink } from "./AppLink.js";
 import styles from "./Header.module.scss";

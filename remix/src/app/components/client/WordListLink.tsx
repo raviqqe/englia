@@ -1,4 +1,4 @@
-import { type WordList } from "@dictionary/domain";
+import type { WordList } from "@dictionary/domain";
 import { filter, slice } from "@raviqqe/loscore/async";
 import { useAutomaticFlatAsyncIterable } from "@raviqqe/react-hooks";
 import classNames from "classnames";
@@ -34,12 +34,12 @@ export const WordListLink = memo(
         to={to}
       >
         <h2 className={styles.title}>{list.name}</h2>
-        {!words ? (
-          <LoadingText />
-        ) : (
+        {words ? (
           <div className={styles.words}>
             {words.length ? words.join(", ") : "No word is in this list."}
           </div>
+        ) : (
+          <LoadingText />
         )}
       </Link>
     );

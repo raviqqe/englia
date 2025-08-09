@@ -118,9 +118,7 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
           </ThreeDotMenu>
         )}
       </div>
-      {!words ? null : !words.length ? (
-        <Message>No word is in this list.</Message>
-      ) : deletingWords ? (
+      {words ? words.length ? deletingWords ? (
         <WordPillList>
           {words.map((word) => (
             <WordPillButton
@@ -146,7 +144,9 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
             <WordPillLink key={word} word={word} />
           ))}
         </WordPillList>
-      )}
+      ) : (
+        <Message>No word is in this list.</Message>
+      ) : null}
       {!done && <Loading ref={ref} />}
     </div>
   );

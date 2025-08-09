@@ -39,7 +39,7 @@ export default (): JSX.Element => {
         <Suspense fallback={<Loading />}>
           <ExampleForm className={styles.form} />
         </Suspense>
-        {!word ? null : definition === undefined ? (
+        {word ? definition === undefined ? (
           <Loading />
         ) : definition ? (
           <div className={styles.exampleContainer}>
@@ -54,7 +54,7 @@ export default (): JSX.Element => {
           </div>
         ) : (
           <WordNotFoundMessage word={word} />
-        )}
+        ) : null}
       </div>
     </main>
   );

@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useWordList } from "./hooks/word-list.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";

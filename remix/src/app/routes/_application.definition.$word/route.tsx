@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import { type WikipediaPage } from "@dictionary/application/infrastructure";
+import type { WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
-import { type SEOHandle } from "@nasa-gcn/remix-seo";
+import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { type JSX, Suspense } from "react";
 import {
   Await,
@@ -48,7 +48,7 @@ export const meta: MetaFunction<typeof loader> = ({
   params: { word = "" },
 }) => {
   const canonicalUrl = buildCanonicalWordUrl(definition);
-  const title = createTitle(word + " - Definition & Meaning");
+  const title = createTitle(`${word} - Definition & Meaning`);
   const description = generateWordDefinitionDescription(word, definition);
 
   return mergeMeta(matches, [

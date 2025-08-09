@@ -1,4 +1,4 @@
-import { type WordList } from "@dictionary/domain";
+import type { WordList } from "@dictionary/domain";
 import { shuffle } from "@raviqqe/loscore";
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import {
@@ -42,7 +42,7 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
   );
 
   const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
-    "flashcard-" + id,
+    `flashcard-${id}`,
     [],
   );
   const href = useMemo(

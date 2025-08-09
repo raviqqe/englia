@@ -1,8 +1,8 @@
-import { type HttpClient } from "@dictionary/http";
+import type { HttpClient } from "@dictionary/http";
 import { map, range, uniqueBy } from "@raviqqe/loscore";
 import asyncPool from "tiny-async-pool";
-import { type FrequentWordLister } from "./frequent-word-lister.js";
-import { type Logger } from "./logger.js";
+import type { FrequentWordLister } from "./frequent-word-lister.js";
+import type { Logger } from "./logger.js";
 
 interface Options {
   limit?: number;
@@ -31,7 +31,7 @@ export class CacheInitializer {
   }
 
   public async initialize(options: Options = {}): Promise<void> {
-    const { limit, offset } = { limit: Infinity, offset: 0, ...options };
+    const { limit, offset } = { limit: Number.POSITIVE_INFINITY, offset: 0, ...options };
     const words = await this.frequentWordLister.list();
 
     for await (const { error, index, word } of asyncPool(

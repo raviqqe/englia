@@ -1,5 +1,5 @@
-import { type JSX } from "react";
-import { type MetaFunction } from "react-router";
+import type { JSX } from "react";
+import type { MetaFunction } from "react-router";
 import { useLocalStorage } from "react-use";
 import { Menu } from "./Menu.js";
 import styles from "./route.module.css";

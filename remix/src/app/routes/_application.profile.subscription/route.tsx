@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { CancelButton } from "./CancelButton.js";
 import { SubscribeButton } from "./SubscribeButton.js";
 import { SubscriptionGuard } from "./SubscriptionGuard.js";

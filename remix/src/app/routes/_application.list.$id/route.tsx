@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useParams } from "react-router";
 import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";

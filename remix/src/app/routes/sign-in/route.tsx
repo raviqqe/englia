@@ -1,5 +1,5 @@
-import { type JSX } from "react";
-import { type MetaFunction } from "react-router";
+import type { JSX } from "react";
+import type { MetaFunction } from "react-router";
 import { BackButton } from "./BackButton.js";
 import styles from "./route.module.scss";
 import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";

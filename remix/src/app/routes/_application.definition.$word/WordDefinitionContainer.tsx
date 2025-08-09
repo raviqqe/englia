@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./WordDefinitionContainer.module.css";
 import { Title } from "~/app/components/Title.js";
 

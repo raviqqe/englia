@@ -2,7 +2,7 @@ import {
   convertToSimpleDefinition,
   type SimpleWordDefinition,
 } from "@dictionary/domain";
-import { type DictionaryService } from "~/infrastructure.js";
+import type { DictionaryService } from "~/infrastructure.js";
 
 export class SimpleWordDefinitionFinder {
   private readonly dictionaryService: DictionaryService;

@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import styles from "./AccountSettingItem.module.css";
 import { SettingItem } from "./SettingItem.js";
 import { SignOutButton } from "./SignOutButton.js";

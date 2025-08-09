@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useExampleForm } from "./hooks/example.js";
 import { WordInput as Component } from "~/app/components/client/WordInput.js";
 

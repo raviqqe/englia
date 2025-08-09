@@ -1,5 +1,5 @@
 import * as domain from "@dictionary/domain";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { LinkedText } from "../LinkedText.js";
 import { DefinitionAttributeList } from "./DefinitionAttributeList.js";
 import { ExampleList } from "./ExampleList.js";

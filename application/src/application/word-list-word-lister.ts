@@ -1,6 +1,6 @@
-import {
-  type AuthenticationController,
-  type WordListRepository,
+import type {
+  AuthenticationController,
+  WordListRepository,
 } from "~/infrastructure.js";
 
 export class WordListWordLister {
