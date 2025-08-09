@@ -10,9 +10,10 @@ jobs:
       GOOGLE_APPLICATION_CREDENTIALS: /tmp/service-account.json
     steps:
       - uses: actions/checkout@v4
-      - run: npm ci
+      - uses: ./.github/actions/setup-node
+      - run: pnpm i
       - run: echo "$FIREBASE_SERVICE_ACCOUNT" > $GOOGLE_APPLICATION_CREDENTIALS
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-      - run: npm run deploy
+      - run: node --run deploy
         working-directory: remix
