@@ -7,23 +7,9 @@ on:
 concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t build
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t lint
   unit_test:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +17,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t test
+      - run: node --run build
+      - run: node --run lint
+      - run: node --run test
   integration_test:
     runs-on: ubuntu-latest
     steps:
@@ -41,8 +29,8 @@ jobs:
       - uses: ./.github/actions/setup-node
       - run: npx playwright install --with-deps
         working-directory: remix
-      - run: npx nx run-many -t build remix
-      - run: npm run test:integration
+      - run: node --run build -- -p @dictionary/remix
+      - run: node --run test:integration
         working-directory: remix
   spell_check:
     runs-on: ubuntu-latest
@@ -58,8 +46,6 @@ jobs:
           paths: "**/*.md"
   test:
     needs:
-      - build
-      - lint
       - unit_test
       - spell_check
       - readme
