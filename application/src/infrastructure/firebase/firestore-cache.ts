@@ -1,11 +1,11 @@
-import { join } from "path";
 import { canonicalizeJson } from "@dictionary/domain";
-import { type App } from "firebase-admin/app";
+import type { App } from "firebase-admin/app";
 import {
   type DocumentReference,
   type Firestore,
   getFirestore,
 } from "firebase-admin/firestore";
+import { join } from "path";
 import { Cache } from "../cache.js";
 
 const versionField = "__cacheVersion";

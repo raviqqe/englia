@@ -1,17 +1,17 @@
-import {
-  type WordList,
-  type WordListInput,
-  type WordListUpdate,
+import type {
+  WordList,
+  WordListInput,
+  WordListUpdate,
 } from "@dictionary/domain";
 import { compact, last } from "@raviqqe/loscore";
-import { type FirebaseApp } from "firebase/app";
-import { type Auth } from "firebase/auth";
+import type { FirebaseApp } from "firebase/app";
+import type { Auth } from "firebase/auth";
 import {
-  collection,
   type CollectionReference,
+  collection,
+  type DocumentSnapshot,
   deleteDoc,
   doc,
-  type DocumentSnapshot,
   type Firestore,
   getCount,
   getDoc,
@@ -26,7 +26,7 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore/lite";
-import { type WordListRepository } from "../word-list-repository.js";
+import type { WordListRepository } from "../word-list-repository.js";
 
 interface WordListDocument {
   name: string;

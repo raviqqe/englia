@@ -1,14 +1,14 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import { useNavigate } from "react-router";
+import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
+import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
 import styles from "./Splash.module.scss";
-import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
-import { SearchBar } from "~/app/components/client/SearchBar.js";
 
 const pageCount = 5;
 

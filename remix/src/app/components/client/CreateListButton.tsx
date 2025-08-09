@@ -1,7 +1,7 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
+import { wordListCreator } from "~/main/client/word-list-creator.js";
 import { AddIcon } from "../icons/AddIcon.js";
 import styles from "./CreateListButton.module.css";
-import { wordListCreator } from "~/main/client/word-list-creator.js";
 
 const label = "Create a list";
 

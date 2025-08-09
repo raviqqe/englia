@@ -1,16 +1,16 @@
 import configuration from "@dictionary/application/configuration";
 import { useAsyncRetry } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useParams } from "react-router";
-import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
+import { WordList } from "~/app/components/client/WordList.js";
 import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
-import { WordList } from "~/app/components/client/WordList.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { emptyName } from "~/app/utility.js";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
+import styles from "./route.module.css";
 
 const fakeList = {
   id: "",

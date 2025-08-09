@@ -1,10 +1,10 @@
-import {
-  type WordList,
-  type WordListInput,
-  type WordListUpdate,
+import type {
+  WordList,
+  WordListInput,
+  WordListUpdate,
 } from "@dictionary/domain";
 import { type Mocked, vi } from "vitest";
-import { type WordListRepository } from "../word-list-repository.js";
+import type { WordListRepository } from "../word-list-repository.js";
 
 export const wordListRepository: Mocked<WordListRepository> = {
   containsWord: vi.fn(

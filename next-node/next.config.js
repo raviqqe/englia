@@ -26,9 +26,9 @@ const headers = [
 
 /** @type {import('next').NextConfig} */
 export default withRspack({
-  poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
-  headers: () => [{ source: "/:path*", headers }],
+  headers: () => [{ headers, source: "/:path*" }],
+  poweredByHeader: false,
   webpack: (configuration) => ({
     ...configuration,
     resolve: {

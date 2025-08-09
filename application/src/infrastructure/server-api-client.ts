@@ -1,5 +1,5 @@
-import { type WordDefinition } from "@dictionary/domain";
-import { type WikipediaPage } from "./wikipedia-page-fetcher.js";
+import type { WordDefinition } from "@dictionary/domain";
+import type { WikipediaPage } from "./wikipedia-page-fetcher.js";
 
 export interface ServerApiClient {
   findWikipediaPage(word: string): Promise<WikipediaPage | null>;

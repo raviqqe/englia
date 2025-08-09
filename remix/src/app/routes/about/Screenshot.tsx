@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Image } from "./Image.js";
 import styles from "./Screenshot.module.scss";
 

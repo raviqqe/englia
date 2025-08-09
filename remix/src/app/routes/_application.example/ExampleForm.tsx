@@ -1,12 +1,12 @@
-import { type JSX } from "react";
-import { DescriptionInput } from "./DescriptionInput.js";
-import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
-import { WordInput } from "./WordInput.js";
-import { ExampleFormProvider } from "./hooks/example.js";
+import type { JSX } from "react";
 import { Button } from "~/app/components/Button.js";
 import { Field } from "~/app/components/Field.js";
 import { Form } from "~/app/components/Form.js";
 import { Label } from "~/app/components/Label.js";
+import { DescriptionInput } from "./DescriptionInput.js";
+import { ExampleFormProvider } from "./hooks/example.js";
+import { PartOfSpeechInput } from "./PartOfSpeechInput.js";
+import { WordInput } from "./WordInput.js";
 
 interface Props {
   className?: string;

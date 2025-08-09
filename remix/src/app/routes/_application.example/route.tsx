@@ -1,15 +1,15 @@
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { type JSX, Suspense } from "react";
 import { type MetaFunction, useSearchParams } from "react-router";
-import { ExampleForm } from "./ExampleForm.js";
-import { ExampleList } from "./ExampleList.js";
-import { ExampleTitle } from "./ExampleTitle.js";
-import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { clientApiClient } from "~/main/client/client-api-client.js";
+import { ExampleForm } from "./ExampleForm.js";
+import { ExampleList } from "./ExampleList.js";
+import { ExampleTitle } from "./ExampleTitle.js";
+import styles from "./route.module.scss";
 
 export const meta: MetaFunction = ({ location, matches }) => {
   const word = new URLSearchParams(location.search).get("word");
@@ -39,22 +39,24 @@ export default (): JSX.Element => {
         <Suspense fallback={<Loading />}>
           <ExampleForm className={styles.form} />
         </Suspense>
-        {!word ? null : definition === undefined ? (
-          <Loading />
-        ) : definition ? (
-          <div className={styles.exampleContainer}>
-            <h2 className={styles.title}>Examples</h2>
-            <div className={styles.content}>
-              <ExampleList
-                description={parameters.get("description") ?? undefined}
-                partOfSpeech={parameters.get("partOfSpeech") ?? undefined}
-                word={word}
-              />
+        {word ? (
+          definition === undefined ? (
+            <Loading />
+          ) : definition ? (
+            <div className={styles.exampleContainer}>
+              <h2 className={styles.title}>Examples</h2>
+              <div className={styles.content}>
+                <ExampleList
+                  description={parameters.get("description") ?? undefined}
+                  partOfSpeech={parameters.get("partOfSpeech") ?? undefined}
+                  word={word}
+                />
+              </div>
             </div>
-          </div>
-        ) : (
-          <WordNotFoundMessage word={word} />
-        )}
+          ) : (
+            <WordNotFoundMessage word={word} />
+          )
+        ) : null}
       </div>
     </main>
   );

@@ -1,5 +1,5 @@
 import { useShare } from "@raviqqe/react-hooks";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { useLocation } from "react-use";
 import { CircleButton } from "../CircleButton.js";
 import { ShareIcon } from "../icons/ShareIcon.js";

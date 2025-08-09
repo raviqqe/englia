@@ -1,12 +1,12 @@
-import { type WordList } from "@dictionary/domain";
+import type { WordList } from "@dictionary/domain";
 import { filter, slice } from "@raviqqe/loscore/async";
 import { useAutomaticFlatAsyncIterable } from "@raviqqe/react-hooks";
 import classNames from "classnames";
 import { type JSX, memo, useMemo } from "react";
 import { Link } from "react-router";
+import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 import { LoadingText } from "../LoadingText.js";
 import styles from "./WordListLink.module.css";
-import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
 interface Props {
   className?: string;
@@ -34,12 +34,12 @@ export const WordListLink = memo(
         to={to}
       >
         <h2 className={styles.title}>{list.name}</h2>
-        {!words ? (
-          <LoadingText />
-        ) : (
+        {words ? (
           <div className={styles.words}>
             {words.length ? words.join(", ") : "No word is in this list."}
           </div>
+        ) : (
+          <LoadingText />
         )}
       </Link>
     );

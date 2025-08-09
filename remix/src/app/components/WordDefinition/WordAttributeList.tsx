@@ -1,4 +1,4 @@
-import { type Attribute } from "@dictionary/domain";
+import type { Attribute } from "@dictionary/domain";
 import { Fragment, type JSX } from "react";
 import styles from "./WordAttributeList.module.css";
 

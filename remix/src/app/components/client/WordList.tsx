@@ -9,8 +9,14 @@ import { type JSX, useRef, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { useNavigate } from "react-router";
 import { useLocalStorage } from "react-use";
+import { useFake } from "~/app/hooks/fake.js";
+import { wordListRepository } from "~/main/client/word-list-repository.js";
+import { wordListUpdater } from "~/main/client/word-list-updater.js";
+import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 import { Button } from "../Button.js";
 import { FlatButton } from "../FlatButton.js";
+import { CloseIcon } from "../icons/CloseIcon.js";
+import { DeleteIcon } from "../icons/DeleteIcon.js";
 import { Loading } from "../Loading.js";
 import { MenuBox } from "../MenuBox.js";
 import { Message } from "../Message.js";
@@ -20,14 +26,8 @@ import { WordDefinitionPreviewList } from "../WordDefinitionPreviewList.js";
 import { WordPillButton } from "../WordPillButton.js";
 import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
-import { CloseIcon } from "../icons/CloseIcon.js";
-import { DeleteIcon } from "../icons/DeleteIcon.js";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
 import styles from "./WordList.module.css";
-import { useFake } from "~/app/hooks/fake.js";
-import { wordListRepository } from "~/main/client/word-list-repository.js";
-import { wordListUpdater } from "~/main/client/word-list-updater.js";
-import { wordListWordLister } from "~/main/client/word-list-word-lister.js";
 
 interface Props {
   list: domain.WordList;
@@ -118,35 +118,39 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
           </ThreeDotMenu>
         )}
       </div>
-      {!words ? null : !words.length ? (
-        <Message>No word is in this list.</Message>
-      ) : deletingWords ? (
-        <WordPillList>
-          {words.map((word) => (
-            <WordPillButton
-              icon={<DeleteIcon />}
-              key={word}
-              onClick={async () => {
-                await wordListRepository.deleteWord(list.id, word);
-                retry();
-              }}
-              word={word}
-            />
-          ))}
-        </WordPillList>
-      ) : preview ? (
-        <WordDefinitionPreviewList>
-          {words.map((word) => (
-            <WordDefinitionPreview key={word} word={word} />
-          ))}
-        </WordDefinitionPreviewList>
-      ) : (
-        <WordPillList>
-          {words.map((word) => (
-            <WordPillLink key={word} word={word} />
-          ))}
-        </WordPillList>
-      )}
+      {words ? (
+        words.length ? (
+          deletingWords ? (
+            <WordPillList>
+              {words.map((word) => (
+                <WordPillButton
+                  icon={<DeleteIcon />}
+                  key={word}
+                  onClick={async () => {
+                    await wordListRepository.deleteWord(list.id, word);
+                    retry();
+                  }}
+                  word={word}
+                />
+              ))}
+            </WordPillList>
+          ) : preview ? (
+            <WordDefinitionPreviewList>
+              {words.map((word) => (
+                <WordDefinitionPreview key={word} word={word} />
+              ))}
+            </WordDefinitionPreviewList>
+          ) : (
+            <WordPillList>
+              {words.map((word) => (
+                <WordPillLink key={word} word={word} />
+              ))}
+            </WordPillList>
+          )
+        ) : (
+          <Message>No word is in this list.</Message>
+        )
+      ) : null}
       {!done && <Loading ref={ref} />}
     </div>
   );

@@ -1,16 +1,16 @@
-import { type WikipediaPage } from "@dictionary/application/infrastructure";
+import type { WikipediaPage } from "@dictionary/application/infrastructure";
 import classNames from "classnames";
-import { type JSX } from "react";
-import { Card } from "./Card.js";
-import { ExternalLink } from "./ExternalLink.js";
-import { ReferenceLink } from "./ReferenceLink.js";
-import styles from "./ReferenceList.module.scss";
+import type { JSX } from "react";
 import {
   buildAntonymLinkTitle,
   buildAntonymUrl,
   buildSynonymLinkTitle,
   buildSynonymUrl,
 } from "~/app/utility.js";
+import { Card } from "./Card.js";
+import { ExternalLink } from "./ExternalLink.js";
+import { ReferenceLink } from "./ReferenceLink.js";
+import styles from "./ReferenceList.module.scss";
 
 interface Props {
   className?: string;

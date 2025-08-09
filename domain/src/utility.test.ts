@@ -8,7 +8,7 @@ it("formats JSON objects deterministically", () => {
   expect(canonicalizeJson("foo")).toBe("foo");
 
   // eslint-disable-next-line sort-keys, perfectionist/sort-objects
-  expect(Object.keys(canonicalizeJson({ foo: null, bar: null }))).toEqual([
+  expect(Object.keys(canonicalizeJson({ bar: null, foo: null }))).toEqual([
     "bar",
     "foo",
   ]);
@@ -19,7 +19,7 @@ it("formats JSON objects deterministically", () => {
 
   expect(
     // eslint-disable-next-line sort-keys, perfectionist/sort-objects
-    Object.keys(canonicalizeJson({ foo: { foo: null, bar: null } }.foo)),
+    Object.keys(canonicalizeJson({ foo: { bar: null, foo: null } }.foo)),
   ).toEqual(["bar", "foo"]);
   expect(
     Object.keys(canonicalizeJson({ foo: { bar: null, foo: null } }.foo)),

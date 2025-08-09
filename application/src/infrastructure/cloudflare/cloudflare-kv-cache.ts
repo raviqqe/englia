@@ -1,6 +1,6 @@
 import { array, is, literal, object, string, tuple } from "valibot";
 import { Cache } from "../cache.js";
-import { type DeletableCache } from "../deletable-cache.js";
+import type { DeletableCache } from "../deletable-cache.js";
 import { buildKey } from "../redis/utility.js";
 
 const errorBodyType = object({
@@ -44,7 +44,8 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
 
     if (is(notFoundBodyType, body)) {
       return undefined;
-    } else if (is(errorBodyType, body)) {
+    }
+    if (is(errorBodyType, body)) {
       throw new Error(body.errors[0]?.message, { cause: body });
     }
 

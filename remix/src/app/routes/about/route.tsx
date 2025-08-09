@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import {
   type LinksFunction,
   type MetaFunction,
@@ -7,6 +7,13 @@ import {
   useNavigation,
   useParams,
 } from "react-router";
+import { Link } from "~/app/components/Link.js";
+import { Loading } from "~/app/components/Loading.js";
+import {
+  buildCanonicalUrl,
+  buildDefinitionUrl,
+  mergeMeta,
+} from "~/app/utility.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Feature } from "./Feature.js";
@@ -16,16 +23,9 @@ import { GetStarted } from "./GetStarted.js";
 import { Header } from "./Header.js";
 import { Headline } from "./Headline.js";
 import { Image } from "./Image.js";
+import styles from "./route.module.scss";
 import { Screenshot } from "./Screenshot.js";
 import { Splash } from "./Splash.js";
-import styles from "./route.module.scss";
-import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
-import {
-  buildCanonicalUrl,
-  buildDefinitionUrl,
-  mergeMeta,
-} from "~/app/utility.js";
 
 const imageHeight = 250;
 

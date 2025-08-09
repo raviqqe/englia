@@ -1,7 +1,7 @@
-import { type SummaryOptions } from "@dictionary/domain";
-import {
-  type DictionaryService,
-  type SummaryGenerationService,
+import type { SummaryOptions } from "@dictionary/domain";
+import type {
+  DictionaryService,
+  SummaryGenerationService,
 } from "~/infrastructure.js";
 
 export class SummaryFinder {

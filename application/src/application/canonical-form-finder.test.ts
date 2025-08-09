@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { CanonicalFormFinder } from "./canonical-form-finder.js";
 import { dictionaryService } from "~/infrastructure/test.js";
+import { CanonicalFormFinder } from "./canonical-form-finder.js";
 
 const finder = new CanonicalFormFinder(dictionaryService);
 

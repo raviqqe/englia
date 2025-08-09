@@ -1,7 +1,7 @@
 import { buildExamplePrompt } from "@dictionary/domain";
-import { type ExampleGenerationService } from "../example-generation-service.js";
-import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
-import { type ExampleOptions } from "~/application/example-lister.js";
+import type { ExampleOptions } from "~/application/example-lister.js";
+import type { ExampleGenerationService } from "../example-generation-service.js";
+import type { OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 
 const limit = 3;
 

@@ -1,13 +1,13 @@
 import configuration from "@dictionary/application/configuration";
 import { type JSX, Suspense } from "react";
 import { Await, data, useLoaderData } from "react-router";
-import styles from "./route.module.scss";
 import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
 import { WelcomeMessage } from "~/app/components/WelcomeMessage.js";
 import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders, type RouterData } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
+import styles from "./route.module.scss";
 
 export { headers } from "~/app/root.js";
 

@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Link } from "react-router";
 import styles from "./AppLink.module.css";
 

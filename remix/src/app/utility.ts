@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type WordDefinition } from "@dictionary/domain";
+import type { WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import {
   isAndroid,

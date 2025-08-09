@@ -1,6 +1,6 @@
 import type * as domain from "@dictionary/domain";
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Etymology } from "./WordDefinition/Etymology.js";
 import styles from "./WordDefinition.module.css";
 

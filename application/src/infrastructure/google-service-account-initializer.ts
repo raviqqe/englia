@@ -11,7 +11,8 @@ export class GoogleServiceAccountInitializer {
 
     if (!json) {
       return undefined;
-    } else if (!existsSync(path)) {
+    }
+    if (!existsSync(path)) {
       await mkdir(basePath, { recursive: true });
       await writeFile(path, json);
     }

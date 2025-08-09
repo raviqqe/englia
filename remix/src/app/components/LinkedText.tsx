@@ -1,5 +1,5 @@
 import { highlightWords } from "@dictionary/domain";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { WordLink } from "./WordLink.js";
 
 interface Props {

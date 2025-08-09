@@ -1,5 +1,5 @@
 import Fuse, { type FuseIndexRecords } from "fuse.js";
-import { type WordSuggestionService } from "./word-suggestion-service.js";
+import type { WordSuggestionService } from "./word-suggestion-service.js";
 
 const options = { keys: [] };
 
