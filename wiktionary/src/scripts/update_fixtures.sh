@@ -3,10 +3,10 @@
 set -e
 
 for word in $(echo test/definition/* | grep -o '[^/]*\.html' | sed 's/\.html$//'); do
-  npm run fixture:build:definition -- "$(echo $word | sed 's/-/ /g')"
+  node --run fixture:build:definition -- "$(echo $word | sed 's/-/ /g')"
 done
 
-npm run fixture:build:frequency-list
-npm run fixture:build:words-of-the-day
+node --run fixture:build:frequency-list
+node --run fixture:build:words-of-the-day
 
 prettier --write $(find . -name '*.html')
