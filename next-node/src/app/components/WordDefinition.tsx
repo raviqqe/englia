@@ -47,6 +47,7 @@ export const OpenGraphWordDefinition = ({
       }}
     >
       <Block style={{ alignItems: "center", gap: "0.7rem" }}>
+        {/* biome-ignore lint/performance/noImgElement: Component for the open graph */}
         <img
           alt="Logo"
           height={logoSize}

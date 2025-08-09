@@ -22,6 +22,7 @@ export const WordPillButton = ({
       className={classes("root", { disabled })}
       disabled={disabled}
       onClick={onClick}
+      type="button"
     >
       {word}
       {icon}

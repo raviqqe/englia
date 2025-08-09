@@ -24,6 +24,7 @@ export const CreateListButton = ({ onCreate }: Props): JSX.Element => (
       onCreate?.();
     }}
     title={label}
+    type="button"
   >
     <AddIcon className={styles.icon} />
   </button>

@@ -16,7 +16,12 @@ export const ThreeDotMenu = ({
   open,
 }: Props): JSX.Element => (
   <div className={styles.root}>
-    <button aria-label={label} className={styles.button} title={label}>
+    <button
+      aria-label={label}
+      className={styles.button}
+      title={label}
+      type="button"
+    >
       <BsThreeDots className={styles.icon} onClick={onOpen} />
     </button>
     {open && <div className={styles.menu}>{children}</div>}

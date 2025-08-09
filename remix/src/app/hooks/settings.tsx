@@ -1,6 +1,13 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
-import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
+import {
+  createContext,
+  type JSX,
+  type ReactNode,
+  use,
+  useCallback,
+  useEffect,
+} from "react";
 import defaultUseWindowFocus from "use-window-focus";
 import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
@@ -69,7 +76,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     return subscriptionChecker.check();
   }, []);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     for (const state of [
       signInState,
       subscriptionState,
@@ -77,7 +84,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     ]) {
       state.retry();
     }
-  };
+  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
 
   const focused = useWindowFocus();
   useEffect(() => {

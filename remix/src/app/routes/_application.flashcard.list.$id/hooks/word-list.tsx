@@ -41,10 +41,8 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     [id],
   );
 
-  const [[word, ...restWords], setWords] = useSessionStorage<string[]>(
-    `flashcard-${id}`,
-    [],
-  );
+  const [words, setWords] = useSessionStorage<string[]>(`flashcard-${id}`, []);
+  const word = words[0];
   const href = useMemo(
     () =>
       `/flashcard/list/${id}/` +
@@ -53,18 +51,18 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
   );
 
   const next = useCallback(async () => {
-    setWords(word ? restWords : shuffle(allWords ?? []));
+    setWords(words[0] ? words.slice(1) : shuffle(allWords ?? []));
     await navigate(href);
-  }, [allWords, word, restWords, setWords, href, navigate]);
+  }, [allWords, words, setWords, href, navigate]);
 
   const start = useCallback(async () => {
-    const [word, ...restWords] = shuffle(allWords ?? []);
+    const [word, ...words] = shuffle(allWords ?? []);
 
     if (!word) {
       return;
     }
 
-    setWords(restWords);
+    setWords(words);
     await navigate(`/flashcard/list/${id}/word/${encodeURIComponent(word)}`);
   }, [id, allWords, setWords, navigate]);
 

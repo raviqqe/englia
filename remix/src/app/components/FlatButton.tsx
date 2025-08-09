@@ -23,6 +23,7 @@ export const FlatButton = ({
     className={classes("button", theme, { disabled })}
     disabled={disabled}
     onClick={onClick}
+    type="button"
   >
     {icon && <span className={styles.icon}>{icon}</span>}
     {children}

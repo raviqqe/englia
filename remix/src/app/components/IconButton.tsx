@@ -17,6 +17,7 @@ export const IconButton = ({
     className={styles.button}
     onClick={onClick}
     title={label}
+    type="button"
   >
     {children}
   </button>

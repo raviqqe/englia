@@ -62,8 +62,10 @@ export const headers: HeadersFunction = ({ actionHeaders, loaderHeaders }) => {
   }
 
   for (const dataHeaders of [loaderHeaders, actionHeaders]) {
-    if (dataHeaders.has("cache-control")) {
-      headers.set("cache-control", dataHeaders.get("cache-control")!);
+    const control = dataHeaders.get("cache-control");
+
+    if (control) {
+      headers.set("cache-control", control);
     }
   }
 

@@ -21,6 +21,7 @@ export const WordDefinition = ({
         actionable={actionable}
         etymology={etymology}
         index={definition.etymologies.length > 1 ? index : undefined}
+        // biome-ignore lint/suspicious/noArrayIndexKey: No available key
         key={index}
       />
     ))}

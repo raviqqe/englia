@@ -46,6 +46,7 @@ export const ExampleList = ({
       {value ? (
         <ul className={styles.list}>
           {parseList(value.join("")).map((example, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: No available key
             <li className={styles.item} key={index}>
               <LinkedText words={[word, ...variants]}>{example}</LinkedText>
             </li>
