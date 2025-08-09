@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import * as domain from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
@@ -37,17 +38,17 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const { done, next, value } = useFlatAsyncIterable(iterable);
   const ref = useRef(null);
   useInfiniteScroll(ref, next);
-  const times = getTimes();
 
   const fake = useFake();
   const words = fake ? fakeWords : value;
+  const times = useMemo(() => words, [words]);
 
   return words ? (
     words.length ? (
       <div className={styles.root}>
         <div className={styles.wordGroups}>
           {zip(
-            [...times.map(({ name }) => name), restTimeName],
+            times.map(({ name }) => name),
             groupSavedWords(
               words,
               times.map(({ time }) => time),
