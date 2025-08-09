@@ -20,7 +20,7 @@ export class ThesaurusWordStreamCache implements DeletableCache {
     yield* deserializeThesaurusWords(
       await this.cache.getOrSet(
         word,
-        // eslint-disable-next-line @typescript-eslint/require-await
+        
         async () => serializeThesaurusWords(getValue()),
       ),
     );

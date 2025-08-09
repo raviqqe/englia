@@ -10,6 +10,6 @@ interface Props {
 export const ListName = ({ id }: Props): JSX.Element => {
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
 
-  // eslint-disable-next-line react/jsx-no-useless-fragment
+  
   return <>{list?.name ?? emptyName}</>;
 };

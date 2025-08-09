@@ -25,5 +25,5 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access
+  
   new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));

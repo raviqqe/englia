@@ -41,11 +41,11 @@ export class AwsS3Bucket {
 
   public async get(key: string): Promise<ByteStream | undefined> {
     try {
-      /* eslint-disable @typescript-eslint/naming-convention */
+      
       const { Body } = await this.client.send(
         new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
       );
-      /* eslint-enable @typescript-eslint/naming-convention */
+      
 
       return Body?.transformToWebStream();
     } catch (error) {
@@ -58,7 +58,7 @@ export class AwsS3Bucket {
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
-    /* eslint-disable @typescript-eslint/naming-convention */
+    
     await this.client.send(
       new PutObjectCommand({
         Body: value,
@@ -66,15 +66,15 @@ export class AwsS3Bucket {
         Key: this.getKey(key),
       }),
     );
-    /* eslint-enable @typescript-eslint/naming-convention */
+    
   }
 
   public async delete(key: string): Promise<void> {
-    /* eslint-disable @typescript-eslint/naming-convention */
+    
     await this.client.send(
       new DeleteObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
     );
-    /* eslint-enable @typescript-eslint/naming-convention */
+    
   }
 
   private getKey(key: string): string {

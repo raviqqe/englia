@@ -10,12 +10,12 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     this.limit = limit;
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
+  
   public async *list(): AsyncIterable<SavedWord[]> {
     yield this.getWords();
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
+  
   public async create(word: string): Promise<void> {
     localStorage.setItem(
       key,
@@ -28,7 +28,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     );
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
+  
   public async delete(): Promise<void> {
     localStorage.removeItem(key);
   }
