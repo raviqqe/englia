@@ -2851,8 +2851,8 @@ packages:
     peerDependencies:
       '@biomejs/biome': ^2.0.0
 
-  '@raviqqe/eslint-config@4.1.17':
-    resolution: {integrity: sha512-RFGUIEC2Ro0eRHGSj6GDhvu0VjM4ssVDdOQZsLe0e1Mz1wIajeZ7WwMUvEQVz8X6/v/RUCbOqKv48QTdLGCH3g==}
+  '@raviqqe/eslint-config@5.0.0':
+    resolution: {integrity: sha512-OjWnCWjnP054TMIpT6mN3zIxVIVDEbftoZm1bbJhm8YpcjqniCx8D2CNtO4T+qto3D7SfDfx2mKfuUmsJsjc2A==}
 
   '@raviqqe/hidash@2.0.3':
     resolution: {integrity: sha512-7cytW1yXaoXeOZ5y4eT+hLZdApGGIyOVyH6AA6pXfX8kII/GbOYuMnocbnGQljeS6NPwv4SERmChaYm8W2F7rA==}
@@ -11699,7 +11699,7 @@ snapshots:
     dependencies:
       '@biomejs/biome': 2.1.4
 
-  '@raviqqe/eslint-config@4.1.17(@typescript-eslint/utils@8.39.0(eslint@9.33.0(jiti@2.5.1))(typescript@5.9.2))(eslint@9.33.0(jiti@2.5.1))(typescript@5.9.2)':
+  '@raviqqe/eslint-config@5.0.0(@typescript-eslint/utils@8.39.0(eslint@9.33.0(jiti@2.5.1))(typescript@5.9.2))(eslint@9.33.0(jiti@2.5.1))(typescript@5.9.2)':
     dependencies:
       '@eslint-community/eslint-plugin-eslint-comments': 4.5.0(eslint@9.33.0(jiti@2.5.1))
       '@eslint/js': 9.33.0
