@@ -26,7 +26,7 @@ resource "vercel_project" "node" {
   git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
 
-  resource_config {
+  resource_config = {
     function_default_cpu_type = "standard"
   }
 }
