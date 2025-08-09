@@ -10,12 +10,10 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     this.limit = limit;
   }
 
-  
   public async *list(): AsyncIterable<SavedWord[]> {
     yield this.getWords();
   }
 
-  
   public async create(word: string): Promise<void> {
     localStorage.setItem(
       key,
@@ -28,7 +26,6 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     );
   }
 
-  
   public async delete(): Promise<void> {
     localStorage.removeItem(key);
   }

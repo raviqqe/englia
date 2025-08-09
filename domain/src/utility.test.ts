@@ -7,7 +7,6 @@ it("formats JSON objects deterministically", () => {
   expect(canonicalizeJson(42)).toBe(42);
   expect(canonicalizeJson("foo")).toBe("foo");
 
-  
   expect(Object.keys(canonicalizeJson({ bar: null, foo: null }))).toEqual([
     "bar",
     "foo",
@@ -18,7 +17,6 @@ it("formats JSON objects deterministically", () => {
   ]);
 
   expect(
-    
     Object.keys(canonicalizeJson({ foo: { bar: null, foo: null } }.foo)),
   ).toEqual(["bar", "foo"]);
   expect(

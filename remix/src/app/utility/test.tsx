@@ -5,7 +5,6 @@ import { createRoutesStub } from "react-router";
 export const renderRemix = (element: JSX.Element): RenderResult => {
   const Remix = createRoutesStub([
     {
-      
       Component: () => element,
       path: "/",
     },

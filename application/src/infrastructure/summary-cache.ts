@@ -25,7 +25,7 @@ export class SummaryCache implements DeletableCache {
       toStringStream(
         await this.cache.getOrSet(
           this.createKey(word, options),
-          
+
           async () => toByteStream(toStream(getValue())),
         ),
       ),

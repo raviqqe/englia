@@ -26,5 +26,4 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  
   new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));

@@ -41,11 +41,9 @@ export class AwsS3Bucket {
 
   public async get(key: string): Promise<ByteStream | undefined> {
     try {
-      
       const { Body } = await this.client.send(
         new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
       );
-      
 
       return Body?.transformToWebStream();
     } catch (error) {
@@ -58,7 +56,6 @@ export class AwsS3Bucket {
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
-    
     await this.client.send(
       new PutObjectCommand({
         Body: value,
@@ -66,15 +63,12 @@ export class AwsS3Bucket {
         Key: this.getKey(key),
       }),
     );
-    
   }
 
   public async delete(key: string): Promise<void> {
-    
     await this.client.send(
       new DeleteObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
     );
-    
   }
 
   private getKey(key: string): string {

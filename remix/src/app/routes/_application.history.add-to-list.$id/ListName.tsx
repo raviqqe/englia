@@ -10,6 +10,5 @@ interface Props {
 export const ListName = ({ id }: Props): JSX.Element => {
   const list = useAsyncMemo(() => wordListFinder.find(id), [id]);
 
-  
   return <>{list?.name ?? emptyName}</>;
 };

@@ -9,7 +9,7 @@ const responseSchema = object({
   errors: array(object({})),
   messages: array(object({})),
   result: array(object({ name: string() })),
-  
+
   result_info: object({
     count: number(),
     cursor: string(),
@@ -57,7 +57,7 @@ export class ValidWordLister {
       await this.jsonHttpClient.fetch(url.toString(), {
         headers: {
           authorization: `Bearer ${this.token}`,
-          
+
           "content-type": "application/json",
         },
       }),

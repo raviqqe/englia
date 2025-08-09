@@ -20,7 +20,7 @@ export class ThesaurusWordStreamCache implements DeletableCache {
     yield* deserializeThesaurusWords(
       await this.cache.getOrSet(
         word,
-        
+
         async () => serializeThesaurusWords(getValue()),
       ),
     );

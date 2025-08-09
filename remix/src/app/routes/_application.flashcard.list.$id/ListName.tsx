@@ -8,6 +8,5 @@ export const ListName = (): JSX.Element => {
   const { list } = useWordList();
   const fake = useFake();
 
-  
   return <>{fake ? configuration.fake.listName : (list?.name ?? emptyName)}</>;
 };

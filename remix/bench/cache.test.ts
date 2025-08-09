@@ -13,7 +13,6 @@ const deleteKey = "baz";
 const benchOptions = { warmupIterations: 2 };
 
 const caches = {
-  
   "Cloudflare KV": new CloudflareKvCache(
     environment.cloudflare.accountId,
     environment.cloudflare.apiToken,
@@ -26,7 +25,6 @@ const caches = {
       namespace: ["bench"],
     }),
   ),
-  
 };
 
 describe("Get a value", async () => {

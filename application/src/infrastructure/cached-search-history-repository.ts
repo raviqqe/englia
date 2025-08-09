@@ -32,7 +32,6 @@ export class CachedSearchHistoryRepository
     await this.repository.delete();
   }
 
-  
   public async clearCache(): Promise<void> {
     this.words = [];
   }

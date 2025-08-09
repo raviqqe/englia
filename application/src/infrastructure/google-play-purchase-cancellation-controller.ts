@@ -13,7 +13,6 @@ export class GooglePlayPurchaseCancellationController
     this.itemId = itemId;
   }
 
-  
   public async cancel(): Promise<void> {
     window.open(
       baseUrl +
