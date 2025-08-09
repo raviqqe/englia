@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { type ImgHTMLAttributes, type JSX } from "react";
+import type { ImgHTMLAttributes, JSX } from "react";
 import styles from "./Image.module.css";
 
 export interface Props

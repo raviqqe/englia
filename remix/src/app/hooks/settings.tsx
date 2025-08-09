@@ -1,12 +1,19 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
-import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
+import {
+  createContext,
+  type JSX,
+  type ReactNode,
+  use,
+  useCallback,
+  useEffect,
+} from "react";
 import defaultUseWindowFocus from "use-window-focus";
-import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 import { paymentApiClient } from "~/main/client/payment-api-client.js";
 import { subscriptionAvailabilityChecker } from "~/main/client/subscription-availability-checker.js";
 import { subscriptionChecker } from "~/main/client/subscription-checker.js";
+import { type Theme, useTheme } from "./theme.js";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 
@@ -69,7 +76,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     return subscriptionChecker.check();
   }, []);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     for (const state of [
       signInState,
       subscriptionState,
@@ -77,14 +84,14 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     ]) {
       state.retry();
     }
-  };
+  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
 
   const focused = useWindowFocus();
   useEffect(() => {
     if (focused) {
       reload();
     }
-  }, [focused]);
+  }, [focused, reload]);
 
   const [theme, setTheme] = useTheme();
 

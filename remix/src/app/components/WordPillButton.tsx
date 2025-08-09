@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./WordPillButton.module.css";
 
 const classes = classNames.bind(styles);
@@ -22,6 +22,7 @@ export const WordPillButton = ({
       className={classes("root", { disabled })}
       disabled={disabled}
       onClick={onClick}
+      type="button"
     >
       {word}
       {icon}

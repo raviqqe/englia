@@ -14,8 +14,7 @@
   ],
   "scripts": {
     "build": "nx run-many -t build",
-    "format": "biome format",
-    "lint": "nx run-many -t lint",
+    "lint": "biome ci",
     "test": "nx run-many -t test --run"
   },
   "devDependencies": {

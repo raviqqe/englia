@@ -1,13 +1,13 @@
 import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
-import { CanonicalFormFinder } from "./canonical-form-finder.js";
-import { ExampleLister } from "./example-lister.js";
-import { WordVariantLister } from "./word-variant-lister.js";
 import {
   dictionaryService,
   exampleGenerationService,
   wordEventRepository,
 } from "~/infrastructure/test.js";
+import { CanonicalFormFinder } from "./canonical-form-finder.js";
+import { ExampleLister } from "./example-lister.js";
+import { WordVariantLister } from "./word-variant-lister.js";
 
 const lister = new ExampleLister(
   exampleGenerationService,

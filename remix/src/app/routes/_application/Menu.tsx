@@ -1,6 +1,6 @@
 import "@fontsource-variable/roboto-slab";
 import configuration from "@dictionary/application/configuration";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import {
   FaHistory,
   FaList,
@@ -11,11 +11,11 @@ import {
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { IoMdFlash } from "react-icons/io";
 import { Link } from "react-router";
-import styles from "./Menu.module.scss";
-import { MenuItem } from "./MenuItem.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { HorizontalSeparator } from "~/app/components/HorizontalSeparator.js";
 import { Image } from "~/app/components/Image.js";
+import styles from "./Menu.module.scss";
+import { MenuItem } from "./MenuItem.js";
 
 const iconHeight = 30;
 

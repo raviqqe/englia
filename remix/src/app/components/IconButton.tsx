@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./IconButton.module.css";
 
 interface Props {
@@ -17,6 +17,7 @@ export const IconButton = ({
     className={styles.button}
     onClick={onClick}
     title={label}
+    type="button"
   >
     {children}
   </button>

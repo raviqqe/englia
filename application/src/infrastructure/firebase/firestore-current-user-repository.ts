@@ -1,6 +1,6 @@
-import { type User } from "@dictionary/domain";
-import { type FirebaseApp } from "firebase/app";
-import { type Auth } from "firebase/auth";
+import type { User } from "@dictionary/domain";
+import type { FirebaseApp } from "firebase/app";
+import type { Auth } from "firebase/auth";
 import {
   collection,
   doc,
@@ -8,7 +8,7 @@ import {
   getDoc,
   getFirestore,
 } from "firebase/firestore/lite";
-import { type CurrentUserRepository } from "../current-user-repository.js";
+import type { CurrentUserRepository } from "../current-user-repository.js";
 
 export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;

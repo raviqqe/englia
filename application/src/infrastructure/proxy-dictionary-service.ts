@@ -1,6 +1,6 @@
-import { type WordDefinition } from "@dictionary/domain";
-import { type DictionaryService } from "./dictionary-service.js";
-import { type ServerApiClient } from "./server-api-client.js";
+import type { WordDefinition } from "@dictionary/domain";
+import type { DictionaryService } from "./dictionary-service.js";
+import type { ServerApiClient } from "./server-api-client.js";
 
 export class ProxyDictionaryService implements DictionaryService {
   private readonly client: ServerApiClient;

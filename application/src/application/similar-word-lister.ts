@@ -1,7 +1,7 @@
 import { normalizeText } from "@dictionary/domain";
 import { sortBy } from "@raviqqe/loscore";
 import { distance } from "fastest-levenshtein";
-import { type Cache, type WordSuggestionService } from "~/infrastructure.js";
+import type { Cache, WordSuggestionService } from "~/infrastructure.js";
 
 const maxDistance = 4;
 const distanceCalculationLimit = 100;

@@ -4,7 +4,7 @@ import {
   auth,
 } from "@googleapis/androidpublisher";
 import { type InferInput, literal, nullable, parse, union } from "valibot";
-import { type ErrorReporter } from "./error-reporter.js";
+import type { ErrorReporter } from "./error-reporter.js";
 
 const subscriptionStateSchema = union([
   literal("SUBSCRIPTION_STATE_ACTIVE"),

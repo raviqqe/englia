@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type WordDefinition } from "@dictionary/domain";
+import type { WordDefinition } from "@dictionary/domain";
 import { mapValues, uniqueBy } from "@raviqqe/loscore";
 import {
   isAndroid,
@@ -24,7 +24,7 @@ const maxDescriptionLength = 150;
 export const emptyName = "-";
 
 export const createTitle = (title: string): string =>
-  title + " | " + configuration.name;
+  `${title} | ${configuration.name}`;
 
 export const sanitizeInput = (input: string): string =>
   input.replace(/[/[\]]/, "");
@@ -37,27 +37,27 @@ export const generateWordDefinitionDescription = (
   definition: WordDefinition | null,
 ): string =>
   definition
-    ? (
+    ? `${(
         word +
-        " - " +
-        definition.etymologies
-          .map(({ partsOfSpeech }) =>
-            partsOfSpeech
-              .map(
-                ({ definitions, partOfSpeech }) =>
-                  partOfSpeech +
-                  " " +
-                  definitions
-                    .map(
-                      ({ description }, index) =>
-                        `${index + 1}. ${description}`,
-                    )
-                    .join(" "),
-              )
-              .join(" "),
-          )
-          .join(" ")
-      ).slice(0, maxDescriptionLength) + "…"
+          " - " +
+          definition.etymologies
+            .map(({ partsOfSpeech }) =>
+              partsOfSpeech
+                .map(
+                  ({ definitions, partOfSpeech }) =>
+                    partOfSpeech +
+                    " " +
+                    definitions
+                      .map(
+                        ({ description }, index) =>
+                          `${index + 1}. ${description}`,
+                      )
+                      .join(" "),
+                )
+                .join(" "),
+            )
+            .join(" ")
+      ).slice(0, maxDescriptionLength)}…`
     : `"${word}" is not found in our dictionary.`;
 
 const buildWordLink = (basePath: string, word: string): string =>

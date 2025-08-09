@@ -1,9 +1,9 @@
 import classNames from "classnames/bind.js";
-import { type JSX, type ReactNode } from "react";
-import styles from "./ApplicationContainer.module.scss";
+import type { JSX, ReactNode } from "react";
 import { Toaster } from "~/app/components/client/Toaster.js";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import styles from "./ApplicationContainer.module.scss";
 
 const classes = classNames.bind(styles);
 

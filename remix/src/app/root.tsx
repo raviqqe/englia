@@ -3,7 +3,7 @@ import "@fontsource/ubuntu-mono";
 import "./global.scss";
 import configuration from "@dictionary/application/configuration";
 import buildCsp from "content-security-policy-builder";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import {
   type HeadersFunction,
   Links,
@@ -62,8 +62,10 @@ export const headers: HeadersFunction = ({ actionHeaders, loaderHeaders }) => {
   }
 
   for (const dataHeaders of [loaderHeaders, actionHeaders]) {
-    if (dataHeaders.has("cache-control")) {
-      headers.set("cache-control", dataHeaders.get("cache-control")!);
+    const control = dataHeaders.get("cache-control");
+
+    if (control) {
+      headers.set("cache-control", control);
     }
   }
 
@@ -129,7 +131,7 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         data-domain="englia.app"
         defer
         src="https://plausible.io/js/script.outbound-links.js"
-      ></script>
+      />
     </head>
     <body>
       {children}

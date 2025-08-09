@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./MenuBox.module.css";
 
 interface Props {

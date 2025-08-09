@@ -1,12 +1,12 @@
-import { existsSync } from "fs";
-import { mkdir, writeFile } from "fs/promises";
-import { join } from "path";
+import { existsSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 
 const basePath = "/tmp/englia";
 
 export class GoogleServiceAccountInitializer {
   public async initialize(name: string): Promise<string | undefined> {
-    const path = join(basePath, name.toLowerCase() + ".json");
+    const path = join(basePath, `${name.toLowerCase()}.json`);
     const json = process.env[name];
 
     if (!json) {

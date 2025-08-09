@@ -1,4 +1,4 @@
-import { type WordDefinition } from "src/word-definition.js";
+import type { WordDefinition } from "src/word-definition.js";
 
 // spell-checker: disable
 

@@ -1,5 +1,5 @@
-import { type JSX } from "react";
-import { toast, ToastBar, type Toast as ToastValue } from "react-hot-toast";
+import type { JSX } from "react";
+import { ToastBar, type Toast as ToastValue, toast } from "react-hot-toast";
 import { CloseIcon } from "../icons/CloseIcon.js";
 import styles from "./Toast.module.css";
 
@@ -25,6 +25,7 @@ export const Toast = ({ toast: value }: Props): JSX.Element => (
           <button
             className={styles.button}
             onClick={() => toast.dismiss(value.id)}
+            type="button"
           >
             <CloseIcon />
           </button>

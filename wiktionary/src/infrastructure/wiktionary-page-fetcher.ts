@@ -1,4 +1,4 @@
-import { type JsonHttpClient } from "@dictionary/http";
+import type { JsonHttpClient } from "@dictionary/http";
 import { object, parse, string, union } from "valibot";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";

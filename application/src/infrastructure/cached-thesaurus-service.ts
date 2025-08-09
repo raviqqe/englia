@@ -1,6 +1,6 @@
 import { areThesaurusWordsValid, type ThesaurusWord } from "@dictionary/domain";
-import { type IterableCache } from "./iterable-cache.js";
-import { type ThesaurusService } from "./thesaurus-service.js";
+import type { IterableCache } from "./iterable-cache.js";
+import type { ThesaurusService } from "./thesaurus-service.js";
 
 export class CachedThesaurusService implements ThesaurusService {
   private readonly service: ThesaurusService;

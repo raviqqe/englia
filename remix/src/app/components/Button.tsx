@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type ButtonHTMLAttributes, type JSX, type ReactNode } from "react";
+import type { ButtonHTMLAttributes, JSX, ReactNode } from "react";
 import styles from "./Button.module.css";
 
 const classes = classNames.bind(styles);

@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { WordListCreator } from "./word-list-creator.js";
 import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
 } from "~/infrastructure/test.js";
+import { WordListCreator } from "./word-list-creator.js";
 
 const creator = new WordListCreator(
   authenticationController,

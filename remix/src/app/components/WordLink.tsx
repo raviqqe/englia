@@ -12,14 +12,13 @@ interface Props {
 }
 
 export const WordLink = memo(
-  ({ children, highlighted }: Props): JSX.Element =>
+  ({ children, highlighted }: Props): JSX.Element | string =>
     highlighted ? (
       <i>
         <b>{children}</b>
       </i>
     ) : ignoredWords.has(children.toLowerCase()) ? (
-      // eslint-disable-next-line react/jsx-no-useless-fragment
-      <>{children}</>
+      children
     ) : (
       <Link
         className={styles.link}

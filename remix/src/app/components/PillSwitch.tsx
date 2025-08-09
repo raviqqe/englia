@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import { type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import styles from "./PillSwitch.module.css";
 
 const classes = classNames.bind(styles);
@@ -28,6 +28,7 @@ export const PillSwitch = ({
     disabled={disabled}
     onClick={() => onChange(!value)}
     title={title}
+    type="button"
   >
     {children}
   </button>

@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { FaGoogle } from "react-icons/fa";
 import { SignInButton } from "./client/SignInButton.js";
 

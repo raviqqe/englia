@@ -1,4 +1,4 @@
-import { type TextHttpClient } from "@dictionary/http";
+import type { TextHttpClient } from "@dictionary/http";
 import { parseFrequencyList } from "@dictionary/wiktionary";
 import { isLowerCase, range } from "@raviqqe/loscore";
 
@@ -20,7 +20,7 @@ export class FrequentWordLister {
     for (const index of range(step, count, step)) {
       for (const word of parseFrequencyList(
         await this.client.fetch(
-          url + `/${index + 1}-${Math.min(index + step, count)}`,
+          `${url}/${index + 1}-${Math.min(index + step, count)}`,
         ),
       )) {
         words.add(word);

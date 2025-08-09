@@ -1,7 +1,4 @@
-import { type JSX } from "react";
-import styles from "./AccountSettingItem.module.css";
-import { SettingItem } from "./SettingItem.js";
-import { SignOutButton } from "./SignOutButton.js";
+import type { JSX } from "react";
 import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
 import { BooleanStatus } from "~/app/components/BooleanStatus.js";
 import { GoogleSignInButton } from "~/app/components/GoogleSignInButton.js";
@@ -9,6 +6,9 @@ import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
 import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.js";
 import { SignInDescription } from "~/app/components/SignInDescription.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import styles from "./AccountSettingItem.module.css";
+import { SettingItem } from "./SettingItem.js";
+import { SignOutButton } from "./SignOutButton.js";
 
 export const AccountSettingItem = (): JSX.Element => {
   const { loading, signedIn } = useSettings();

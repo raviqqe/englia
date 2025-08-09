@@ -1,4 +1,4 @@
-import { type AuthenticationProvider } from "@dictionary/domain";
+import type { AuthenticationProvider } from "@dictionary/domain";
 
 export interface AuthenticationController {
   deleteAccount(): Promise<void>;

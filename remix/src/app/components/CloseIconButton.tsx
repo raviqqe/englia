@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { IconButton } from "./IconButton.js";
 import { CloseIcon } from "./icons/CloseIcon.js";
 

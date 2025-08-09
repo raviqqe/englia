@@ -1,7 +1,7 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { RiHeartAddFill } from "react-icons/ri";
-import { Button } from "../Button.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import { Button } from "../Button.js";
 
 interface Props {
   onClick: () => void;

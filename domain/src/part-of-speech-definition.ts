@@ -1,5 +1,5 @@
-import { type Attribute } from "./attribute.js";
-import { type Quotation } from "./quotation.js";
+import type { Attribute } from "./attribute.js";
+import type { Quotation } from "./quotation.js";
 
 export interface PartOfSpeechDefinition {
   attributes: Attribute[];

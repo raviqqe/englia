@@ -1,8 +1,8 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Headline } from "../marketing/Headline.js";
 import { Highlight } from "../marketing/Highlight.js";
-import { Screenshot } from "../marketing/Screenshot.js";
 import { useScreenshotWidth } from "../marketing/hooks/screenshot.js";
+import { Screenshot } from "../marketing/Screenshot.js";
 
 export default (): JSX.Element => {
   const width = useScreenshotWidth();

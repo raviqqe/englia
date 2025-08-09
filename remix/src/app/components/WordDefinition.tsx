@@ -1,6 +1,6 @@
 import type * as domain from "@dictionary/domain";
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { Etymology } from "./WordDefinition/Etymology.js";
 import styles from "./WordDefinition.module.css";
 
@@ -21,6 +21,7 @@ export const WordDefinition = ({
         actionable={actionable}
         etymology={etymology}
         index={definition.etymologies.length > 1 ? index : undefined}
+        // biome-ignore lint/suspicious/noArrayIndexKey: No available key
         key={index}
       />
     ))}

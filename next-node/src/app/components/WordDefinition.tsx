@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import { interleave } from "@raviqqe/loscore";
-import { type CSSProperties, type JSX, type ReactNode } from "react";
+import type { CSSProperties, JSX, ReactNode } from "react";
 
 const logoSize = 70;
 const primaryColor = "rgb(76, 126, 128)";
@@ -47,6 +47,7 @@ export const OpenGraphWordDefinition = ({
       }}
     >
       <Block style={{ alignItems: "center", gap: "0.7rem" }}>
+        {/* biome-ignore lint/performance/noImgElement: Component for the open graph */}
         <img
           alt="Logo"
           height={logoSize}

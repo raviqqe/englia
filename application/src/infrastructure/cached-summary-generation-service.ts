@@ -3,8 +3,8 @@ import {
   type SummaryOptions,
   type WordDefinition,
 } from "@dictionary/domain";
-import { type SummaryCache } from "./summary-cache.js";
-import { type SummaryGenerationService } from "./summary-generation-service.js";
+import type { SummaryCache } from "./summary-cache.js";
+import type { SummaryGenerationService } from "./summary-generation-service.js";
 
 export class CachedSummaryGenerationService
   implements SummaryGenerationService

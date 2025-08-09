@@ -1,4 +1,4 @@
-import { type App } from "firebase-admin/app";
+import type { App } from "firebase-admin/app";
 import { type Auth, getAuth } from "firebase-admin/auth";
 
 export class HttpRequestAuthorizer {
@@ -10,7 +10,7 @@ export class HttpRequestAuthorizer {
 
   public async authorize(header: string | null): Promise<string> {
     if (!header || Array.isArray(header)) {
-      throw new Error("Invalid authorization header: " + String(header));
+      throw new Error(`Invalid authorization header: ${String(header)}`);
     }
 
     const token = header.replace(/^Bearer /, "").trim();

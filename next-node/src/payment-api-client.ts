@@ -1,5 +1,5 @@
 import type * as infrastructure from "@dictionary/application/infrastructure";
-import { type Auth } from "firebase/auth";
+import type { Auth } from "firebase/auth";
 import { Client } from "onerpc/client";
 import type * as purchaseTokenApi from "./app/api/payments/purchase-tokens/route.js";
 import type * as subscriptionAcknowledgmentApi from "./app/api/payments/subscriptions/acknowledgments/route.js";
@@ -51,6 +51,6 @@ export class PaymentApiClient implements infrastructure.PaymentApiClient {
   private async getHeaders(): Promise<Record<string, string>> {
     const token = await this.auth.currentUser?.getIdToken();
 
-    return token ? { authorization: "Bearer " + token } : {};
+    return token ? { authorization: `Bearer ${token}` } : {};
   }
 }

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { WordExistenceChecker } from "./word-existence-checker.js";
 import { dictionaryService } from "~/infrastructure/test.js";
+import { WordExistenceChecker } from "./word-existence-checker.js";
 
 const checker = new WordExistenceChecker(dictionaryService);
 

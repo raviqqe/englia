@@ -24,6 +24,7 @@ export const FoldedDetails = ({
   // https://github.com/facebook/react/issues/15486
   return (
     <details className={className} open={!narrow || open}>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: Fix this. */}
       <summary
         onClick={(event) => {
           event.preventDefault();

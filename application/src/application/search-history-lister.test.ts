@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { SearchHistoryLister } from "./search-history-lister.js";
 import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "~/infrastructure/test.js";
+import { SearchHistoryLister } from "./search-history-lister.js";
 
 const buildLister = (limit: number) =>
   new SearchHistoryLister(

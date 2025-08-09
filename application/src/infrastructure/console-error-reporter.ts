@@ -1,4 +1,4 @@
-import { type ErrorReporter } from "./error-reporter.js";
+import type { ErrorReporter } from "./error-reporter.js";
 
 export class ConsoleErrorReporter implements ErrorReporter {
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -6,7 +6,7 @@ export class ConsoleErrorReporter implements ErrorReporter {
     error: unknown,
     extra?: Record<string, unknown>,
   ): Promise<void> {
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: Critical output
     console.error({ error, extra });
   }
 }

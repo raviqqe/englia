@@ -1,14 +1,14 @@
 import classNames from "classnames";
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { FaArrowsRotate } from "react-icons/fa6";
 import { isRouteErrorResponse, Outlet, useRouteError } from "react-router";
-import { ApplicationContainer } from "./ApplicationContainer.js";
-import { Menu } from "./Menu.js";
-import styles from "./route.module.css";
 import { Button } from "~/app/components/Button.js";
 import { CookieConsent } from "~/app/components/client/CookieConsent.js";
 import { NetworkStatus } from "~/app/components/client/NetworkStatus.js";
 import { SettingsProvider } from "~/app/hooks/settings.js";
+import { ApplicationContainer } from "./ApplicationContainer.js";
+import { Menu } from "./Menu.js";
+import styles from "./route.module.css";
 
 export const ErrorBoundary = (): JSX.Element => {
   const error = useRouteError();

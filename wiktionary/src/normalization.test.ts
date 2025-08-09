@@ -27,7 +27,7 @@ describe(removeAnnotations.name, () => {
 
   for (const punctuation of [",", "."]) {
     it(`removes double ${punctuation}`, () => {
-      expect(removeAnnotations(punctuation + " " + punctuation)).toBe(
+      expect(removeAnnotations(`${punctuation} ${punctuation}`)).toBe(
         punctuation,
       );
     });

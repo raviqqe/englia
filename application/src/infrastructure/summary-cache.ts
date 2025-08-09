@@ -6,8 +6,8 @@ import {
   toStringStream,
 } from "@raviqqe/loscore/async";
 import { mapValues } from "es-toolkit";
-import { type DeletableCache } from "./deletable-cache.js";
-import { type StreamCache } from "./stream-cache.js";
+import type { DeletableCache } from "./deletable-cache.js";
+import type { StreamCache } from "./stream-cache.js";
 
 export class SummaryCache implements DeletableCache {
   private readonly cache: DeletableCache & StreamCache;

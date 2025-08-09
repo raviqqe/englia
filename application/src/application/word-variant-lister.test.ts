@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { WordVariantLister } from "./word-variant-lister.js";
 import { dictionaryService } from "~/infrastructure/test.js";
+import { WordVariantLister } from "./word-variant-lister.js";
 
 const lister = new WordVariantLister(dictionaryService);
 

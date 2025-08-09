@@ -1,7 +1,7 @@
-import { type AuthenticationProvider } from "@dictionary/domain";
-import {
-  type AuthenticationController,
-  type CachedRepository,
+import type { AuthenticationProvider } from "@dictionary/domain";
+import type {
+  AuthenticationController,
+  CachedRepository,
 } from "~/infrastructure.js";
 
 export class SignInHandler {

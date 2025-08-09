@@ -1,4 +1,4 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 import { FaChrome, FaFirefox } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.js";
 
