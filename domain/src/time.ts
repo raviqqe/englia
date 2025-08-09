@@ -3,12 +3,12 @@ import dayjs from "dayjs";
 
 export const getToday = (): Date => getDate().toDate();
 
-export const dayRange = (start: Date, end: Date): Date[] => {
+export const inclusiveDayRange = (start: Date, end: Date): Date[] => {
   const startDay = dayjs(start).startOf("day");
   const endDay = dayjs(end).startOf("day");
 
-  return range(endDay.diff(startDay, "day")).map((days) =>
-    startDay.subtract(days, "day"),
+  return range(endDay.diff(startDay, "day") + 1).map((days) =>
+    startDay.add(days, "day"),
   );
 };
 
