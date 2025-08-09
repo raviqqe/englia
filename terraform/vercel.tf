@@ -2,7 +2,7 @@ locals {
   serverless_function_region = "iad1"
   team_id                    = "team_ClFWxfDnm3kxpzyLlltcE5Ut"
   framework                  = "nextjs"
-  install_command            = "cd .. && pnpm i"
+  install_command            = "cd .. && npm ci"
 
   git_repository = {
     type              = "github"
