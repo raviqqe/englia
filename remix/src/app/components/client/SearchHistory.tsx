@@ -1,5 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import * as time from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
@@ -18,15 +17,6 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-
-const getTimes = (): { name: string; time: Date }[] => [
-  { name: "Today", time: time.getToday() },
-  { name: "Yesterday", time: time.getYesterday() },
-  { name: "This week", time: time.getThisWeek() },
-  { name: "This month", time: time.getThisMonth() },
-  { name: "This year", time: time.getThisYear() },
-];
-const restTimeName = "Even before...";
 
 const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
   time: new Date(),
