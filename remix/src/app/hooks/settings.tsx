@@ -1,12 +1,6 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  use,
-  useEffect,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import defaultUseWindowFocus from "use-window-focus";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 import { paymentApiClient } from "~/main/client/payment-api-client.js";
