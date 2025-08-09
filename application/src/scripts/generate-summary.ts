@@ -1,14 +1,14 @@
-import configuration from "@dictionary/application/configuration";
 import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { OpenAI } from "openai";
 import { minLength, optional, parse, pipe, string, tuple } from "valibot";
-import { SummaryFinder } from "~/application/summary-finder.js";
 import {
   OpenAiChatCompleter,
   OpenAiSummaryGenerationService,
   WiktionaryDictionaryService,
 } from "../infrastructure.js";
+import configuration from "@dictionary/application/configuration";
+import { SummaryFinder } from "~/application/summary-finder.js";
 
 const minimumCharacterCount = 128;
 

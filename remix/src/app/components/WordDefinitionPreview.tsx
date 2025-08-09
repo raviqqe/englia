@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import styles from "./WordDefinitionPreview.module.css";
 import {
   type Props as ContentProps,

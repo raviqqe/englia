@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { JSX, ReactNode, Ref } from "react";
+import { type JSX, type ReactNode, type Ref } from "react";
 import styles from "./Message.module.css";
 
 interface Props {

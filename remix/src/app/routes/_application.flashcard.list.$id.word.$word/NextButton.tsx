@@ -1,6 +1,6 @@
-import type { JSX } from "react";
-import { Button } from "~/app/components/Button.js";
+import { type JSX } from "react";
 import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
+import { Button } from "~/app/components/Button.js";
 
 export const NextButton = (): JSX.Element => {
   const { next } = useWordList();

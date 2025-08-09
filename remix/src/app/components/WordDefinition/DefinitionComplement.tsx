@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { CSSProperties, JSX, ReactNode } from "react";
+import { type CSSProperties, type JSX, type ReactNode } from "react";
 import styles from "./DefinitionComplement.module.css";
 
 interface Props {

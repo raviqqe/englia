@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import type {
-  SubscriptionRepository,
-  UserRepository,
+import {
+  type SubscriptionRepository,
+  type UserRepository,
 } from "@dictionary/application/infrastructure";
 import {
   FirebaseAdminInitializer,

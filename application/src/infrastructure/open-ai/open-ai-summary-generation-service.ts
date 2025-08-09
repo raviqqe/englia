@@ -3,8 +3,8 @@ import {
   type SummaryOptions,
   type WordDefinition,
 } from "@dictionary/domain";
-import type { SummaryGenerationService } from "../summary-generation-service.js";
-import type { OpenAiChatCompleter } from "./open-ai-chat-completer.js";
+import { type SummaryGenerationService } from "../summary-generation-service.js";
+import { type OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export class OpenAiSummaryGenerationService
   implements SummaryGenerationService

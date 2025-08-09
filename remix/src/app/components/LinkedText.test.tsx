@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { renderRemix } from "~/app/utility/test.js";
 import { LinkedText } from "./LinkedText.js";
+import { renderRemix } from "~/app/utility/test.js";
 
 it("renders a word", () => {
   expect(

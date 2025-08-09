@@ -1,5 +1,5 @@
 import { normalizeText } from "@dictionary/domain";
-import type { WordSuggestionService } from "~/infrastructure.js";
+import { type WordSuggestionService } from "~/infrastructure.js";
 
 export class WordSuggester {
   private readonly suggestionService: WordSuggestionService;

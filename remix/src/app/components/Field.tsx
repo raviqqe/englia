@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import styles from "./Field.module.scss";
 import { InformationButton } from "./InformationButton.js";
 

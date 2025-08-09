@@ -1,8 +1,8 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { IoMdMegaphone } from "react-icons/io";
-import { isSsmlAvailable } from "~/app/utility.js";
 import { CircleButton } from "../CircleButton.js";
 import styles from "./Pronunciation.module.css";
+import { isSsmlAvailable } from "~/app/utility.js";
 
 const buildSsml = (word: string, pronunciation: string): string =>
   `

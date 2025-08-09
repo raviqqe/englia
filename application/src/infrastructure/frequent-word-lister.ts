@@ -1,4 +1,4 @@
-import type { TextHttpClient } from "@dictionary/http";
+import { type TextHttpClient } from "@dictionary/http";
 import { parseFrequencyList } from "@dictionary/wiktionary";
 import { isLowerCase, range } from "@raviqqe/loscore";
 

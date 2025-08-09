@@ -1,9 +1,9 @@
 import { join } from "node:path";
 import { Readable, Writable } from "node:stream";
-import type { App } from "firebase-admin/app";
+import { type App } from "firebase-admin/app";
 import { getStorage, type Storage } from "firebase-admin/storage";
-import type { ByteStream } from "../byte-stream.js";
-import type { DeletableCache } from "../deletable-cache.js";
+import { type ByteStream } from "../byte-stream.js";
+import { type DeletableCache } from "../deletable-cache.js";
 import { StreamCache } from "../stream-cache.js";
 
 export class FirebaseStorageStreamCache

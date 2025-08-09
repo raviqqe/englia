@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { Link } from "./Link.js";
 import { Message } from "./Message.js";
 

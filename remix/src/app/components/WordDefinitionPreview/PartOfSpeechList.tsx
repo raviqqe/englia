@@ -1,5 +1,5 @@
 import { interleave } from "@raviqqe/loscore";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import styles from "./PartOfSpeechList.module.css";
 
 interface Props {

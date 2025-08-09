@@ -1,7 +1,7 @@
 import { sanitizeName } from "@dictionary/domain";
-import type {
-  AuthenticationController,
-  WordListRepository,
+import {
+  type AuthenticationController,
+  type WordListRepository,
 } from "~/infrastructure.js";
 
 export class WordListCreator {

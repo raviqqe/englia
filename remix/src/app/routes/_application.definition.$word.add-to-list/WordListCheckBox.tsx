@@ -1,9 +1,9 @@
-import type { WordList } from "@dictionary/domain";
+import { type WordList } from "@dictionary/domain";
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import { type JSX, useEffect, useId, useState } from "react";
+import styles from "./WordListCheckBox.module.css";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListWordCreator } from "~/main/client/word-list-word-creator.js";
-import styles from "./WordListCheckBox.module.css";
 
 interface Props {
   list: WordList;

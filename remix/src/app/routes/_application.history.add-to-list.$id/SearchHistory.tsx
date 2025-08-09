@@ -1,6 +1,6 @@
 import { type JSX, useCallback } from "react";
-import { SearchHistory as GenericSearchHistory } from "~/app/components/client/SearchHistory.js";
 import { WordPill } from "./WordPill.js";
+import { SearchHistory as GenericSearchHistory } from "~/app/components/client/SearchHistory.js";
 
 interface Props {
   id: string;

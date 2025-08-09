@@ -1,6 +1,6 @@
-import type { JsonHttpClient } from "@dictionary/http";
+import { type JsonHttpClient } from "@dictionary/http";
 import { array, boolean, number, object, parse, string, union } from "valibot";
-import type { Cache } from "./cache.js";
+import { type Cache } from "./cache.js";
 
 // spell-checker: disable-next-line
 const missingTitleCode = "missingtitle";
@@ -50,8 +50,7 @@ export class WikipediaPageFetcher {
 
     if ("error" in result && result.error.code === missingTitleCode) {
       return null;
-    }
-    if ("error" in result) {
+    } else if ("error" in result) {
       throw new Error(result.error.info);
     }
 

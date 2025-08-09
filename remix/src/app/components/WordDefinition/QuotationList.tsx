@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { DefinitionComplement } from "./DefinitionComplement.js";
 import { useQuotation } from "./hooks/quotation.js";
 

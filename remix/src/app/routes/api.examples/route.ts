@@ -4,7 +4,7 @@ import {
   wordType,
 } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
-import type { LoaderFunctionArgs } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 import { object, optional, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { exampleLister } from "~/main/edge/example-lister.js";

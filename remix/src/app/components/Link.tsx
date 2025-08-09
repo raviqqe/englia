@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { Link as Component, type LinkProps } from "react-router";
 import styles from "./Link.module.css";
 

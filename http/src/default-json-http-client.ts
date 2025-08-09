@@ -1,7 +1,7 @@
-import type { HttpClient } from "./http-client.js";
-import type {
-  JsonHttpClient,
-  JsonHttpRequestOptions,
+import { type HttpClient } from "./http-client.js";
+import {
+  type JsonHttpClient,
+  type JsonHttpRequestOptions,
 } from "./json-http-client.js";
 
 export class DefaultJsonHttpClient implements JsonHttpClient {

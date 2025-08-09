@@ -1,8 +1,8 @@
-import type { SavedWord } from "@dictionary/domain";
+import { type SavedWord } from "@dictionary/domain";
 import { flatSlice } from "@raviqqe/loscore/async";
-import type {
-  AuthenticationController,
-  SearchHistoryRepository,
+import {
+  type AuthenticationController,
+  type SearchHistoryRepository,
 } from "~/infrastructure.js";
 
 export class SearchHistoryLister {
@@ -32,7 +32,7 @@ export class SearchHistoryLister {
       repository.list(),
       0,
       (await this.authenticationController.isSignedIn())
-        ? Number.POSITIVE_INFINITY
+        ? Infinity
         : this.limit,
     );
   }

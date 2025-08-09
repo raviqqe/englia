@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { canonicalizeJson } from "@dictionary/domain";
-import type { App } from "firebase-admin/app";
+import { type App } from "firebase-admin/app";
 import {
   type DocumentReference,
   type Firestore,

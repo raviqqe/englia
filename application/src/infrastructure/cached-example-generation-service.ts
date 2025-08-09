@@ -1,7 +1,7 @@
 import { areExamplesValid } from "@dictionary/domain";
-import type { ExampleOptions } from "~/application/example-lister.js";
-import type { ExampleCache } from "./example-cache.js";
-import type { ExampleGenerationService } from "./example-generation-service.js";
+import { type ExampleCache } from "./example-cache.js";
+import { type ExampleGenerationService } from "./example-generation-service.js";
+import { type ExampleOptions } from "~/application/example-lister.js";
 
 export class CachedExampleGenerationService
   implements ExampleGenerationService

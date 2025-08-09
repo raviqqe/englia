@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { DeleteAccountButton } from "./DeleteAccountButton.js";
 import { SettingItem } from "./SettingItem.js";
 

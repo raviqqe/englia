@@ -1,4 +1,4 @@
-import type { JsonHttpClient } from "@dictionary/http";
+import { type JsonHttpClient } from "@dictionary/http";
 import { object, parse, string, union } from "valibot";
 
 const apiUrl = "https://en.wiktionary.org/w/api.php";
@@ -50,8 +50,7 @@ export class WiktionaryPageFetcher {
 
     if ("error" in json && json.error.code === notFoundErrorCode) {
       return null;
-    }
-    if ("error" in json) {
+    } else if ("error" in json) {
       throw new Error(json.error.info);
     }
 

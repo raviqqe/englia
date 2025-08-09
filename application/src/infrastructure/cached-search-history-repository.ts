@@ -1,7 +1,7 @@
-import type { SavedWord } from "@dictionary/domain";
+import { type SavedWord } from "@dictionary/domain";
 import { filter, flatSlice } from "@raviqqe/loscore/async";
-import type { CachedRepository } from "./cached-repository.js";
-import type { SearchHistoryRepository } from "./search-history-repository.js";
+import { type CachedRepository } from "./cached-repository.js";
+import { type SearchHistoryRepository } from "./search-history-repository.js";
 
 export class CachedSearchHistoryRepository
   implements CachedRepository, SearchHistoryRepository
@@ -43,7 +43,7 @@ export class CachedSearchHistoryRepository
     for await (const words of flatSlice(
       this.repository.list(),
       this.words.length,
-      Number.POSITIVE_INFINITY,
+      Infinity,
     )) {
       this.words.push(...words);
       yield words;

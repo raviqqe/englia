@@ -1,7 +1,7 @@
-import type { WordList } from "@dictionary/domain";
-import type {
-  AuthenticationController,
-  WordListRepository,
+import { type WordList } from "@dictionary/domain";
+import {
+  type AuthenticationController,
+  type WordListRepository,
 } from "~/infrastructure.js";
 
 export class WordListLister {

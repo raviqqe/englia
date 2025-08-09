@@ -1,6 +1,6 @@
 import "@fontsource-variable/montserrat";
 import classNames from "classnames";
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import styles from "./Headline.module.scss";
 
 interface Props {

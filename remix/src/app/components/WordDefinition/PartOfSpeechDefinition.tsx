@@ -1,16 +1,16 @@
 import * as domain from "@dictionary/domain";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { LinkedText } from "../LinkedText.js";
 import { DefinitionAttributeList } from "./DefinitionAttributeList.js";
 import { ExampleList } from "./ExampleList.js";
 import { ExampleSwitch } from "./ExampleSwitch.js";
-import { ExampleProvider } from "./hooks/example.js";
-import { QuotationProvider } from "./hooks/quotation.js";
 import styles from "./PartOfSpeechDefinition.module.css";
 import { PartOfSpeechDefinitionList } from "./PartOfSpeechDefinitionList.js";
 import { QuotationList } from "./QuotationList.js";
 import { QuotationListContent } from "./QuotationListContent.js";
 import { QuotationSwitch } from "./QuotationSwitch.js";
+import { ExampleProvider } from "./hooks/example.js";
+import { QuotationProvider } from "./hooks/quotation.js";
 
 const SwitchSpace = () => <>&nbsp;&nbsp;</>;
 

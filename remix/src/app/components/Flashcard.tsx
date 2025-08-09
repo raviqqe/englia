@@ -1,5 +1,5 @@
 import classNames from "classnames/bind.js";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { buildDefinitionUrl } from "../utility.js";
 import styles from "./Flashcard.module.css";
 import { Link } from "./Link.js";

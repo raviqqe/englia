@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { FlatButton } from "./FlatButton.js";
 import { PillIcon } from "./icons/PillIcon.js";
 import { PreviewIcon } from "./icons/PreviewIcon.js";

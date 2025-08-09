@@ -1,5 +1,5 @@
 import { normalizeText } from "@dictionary/domain";
-import type { DictionaryService } from "~/infrastructure.js";
+import { type DictionaryService } from "~/infrastructure.js";
 
 // TODO Cache results.
 export class WordExistenceChecker {

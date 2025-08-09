@@ -1,15 +1,15 @@
-import type { App } from "firebase-admin/app";
+import { type App } from "firebase-admin/app";
 import {
   type CollectionReference,
   type Firestore,
   getFirestore,
   Timestamp,
 } from "firebase-admin/firestore";
-import type {
-  Subscription,
-  SubscriptionInput,
-  SubscriptionRepository,
-  SubscriptionUpdate,
+import {
+  type Subscription,
+  type SubscriptionInput,
+  type SubscriptionRepository,
+  type SubscriptionUpdate,
 } from "../subscription-repository.js";
 
 const collectionPath = "subscriptions";

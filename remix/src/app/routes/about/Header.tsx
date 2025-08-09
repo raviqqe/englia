@@ -1,9 +1,9 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { Link } from "react-router";
-import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
-import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { AppLink } from "./AppLink.js";
 import styles from "./Header.module.scss";
+import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
+import { ApplicationName } from "~/app/components/ApplicationName.js";
 
 const logoSize = 42;
 

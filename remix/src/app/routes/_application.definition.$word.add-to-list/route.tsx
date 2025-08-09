@@ -1,7 +1,7 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { useParams } from "react-router";
-import { Modal } from "~/app/components/Modal.js";
 import { AddToListModal } from "./AddToListModal.js";
+import { Modal } from "~/app/components/Modal.js";
 
 export default (): JSX.Element => {
   const { word = "" } = useParams();

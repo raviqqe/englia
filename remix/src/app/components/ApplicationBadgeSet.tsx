@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { AndroidAppBadge } from "./AndroidAppBadge.js";
 import styles from "./ApplicationBadgeSet.module.css";
 import { IOsAppBadge } from "./IOsAppBadge.js";

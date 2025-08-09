@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { Card } from "./Card.js";
 import styles from "./WelcomeMessage.module.css";
 

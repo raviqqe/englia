@@ -1,5 +1,5 @@
 import { unique } from "@raviqqe/loscore";
-import type { WordDefinition } from "./word-definition.js";
+import { type WordDefinition } from "./word-definition.js";
 
 export const listWordVariants = (definition: WordDefinition): string[] => [
   ...unique(

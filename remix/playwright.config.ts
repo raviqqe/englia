@@ -1,9 +1,13 @@
-import configuration from "@dictionary/application/configuration";
 import { defineConfig, devices } from "@playwright/test";
+import configuration from "@dictionary/application/configuration";
 
 export default defineConfig({
+  testDir: "./playwright",
   expect: { timeout: 60000 },
   forbidOnly: !!process.env.CI,
+  use: {
+    baseURL: `https://${configuration.domain.main}`,
+  },
   projects: [
     {
       name: "chrome",
@@ -22,8 +26,4 @@ export default defineConfig({
           },
         ]),
   ],
-  testDir: "./playwright",
-  use: {
-    baseURL: `https://${configuration.domain.main}`,
-  },
 });

@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { MenuItemContainer } from "./MenuItem/MenuItemContainer.js";
 import styles from "./MenuItem.module.scss";
 

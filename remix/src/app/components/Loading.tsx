@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { JSX, Ref } from "react";
+import { type JSX, type Ref } from "react";
 import { BiLoaderAlt } from "react-icons/bi";
 import styles from "./Loading.module.css";
 import { Message } from "./Message.js";

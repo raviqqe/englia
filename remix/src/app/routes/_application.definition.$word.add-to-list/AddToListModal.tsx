@@ -1,13 +1,13 @@
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, Suspense, useMemo, useRef } from "react";
+import styles from "./AddToListModal.module.css";
+import { CloseButton } from "./CloseButton.js";
+import { WordListCheckBox } from "./WordListCheckBox.js";
 import { Dialog } from "~/app/components/Dialog.js";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Title } from "~/app/components/Title.js";
 import { wordListLister } from "~/main/client/word-list-lister.js";
-import styles from "./AddToListModal.module.css";
-import { CloseButton } from "./CloseButton.js";
-import { WordListCheckBox } from "./WordListCheckBox.js";
 
 interface Props {
   word: string;

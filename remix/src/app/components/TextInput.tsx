@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, JSX } from "react";
+import { type InputHTMLAttributes, type JSX } from "react";
 import styles from "./TextInput.module.css";
 
 interface Props

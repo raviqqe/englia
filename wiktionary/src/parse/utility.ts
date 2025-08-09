@@ -10,7 +10,7 @@ import {
   token,
 } from "@raviqqe/parsdown";
 import * as cssSelect from "css-select";
-import type { ChildNode, Element } from "domhandler";
+import { type ChildNode, type Element } from "domhandler";
 import * as domutils from "domutils";
 import { ElementType } from "htmlparser2";
 import { removeAnnotations } from "../normalization.js";
@@ -23,8 +23,7 @@ export const element = (
     (node) => {
       if (!isElement(node)) {
         throw new Error("Not element");
-      }
-      if (!test(node)) {
+      } else if (!test(node)) {
         throw new Error("Invalid element");
       }
 

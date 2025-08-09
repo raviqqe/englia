@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import styles from "./AiLoading.module.css";
 import { LoadingEllipsis } from "./LoadingEllipsis.js";
 

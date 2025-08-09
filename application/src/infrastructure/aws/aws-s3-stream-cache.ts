@@ -1,7 +1,7 @@
 import { collectUint8Array, toIterable } from "@raviqqe/loscore/async";
-import type { ByteStream } from "../byte-stream.js";
+import { type ByteStream } from "../byte-stream.js";
 import { StreamCache } from "../stream-cache.js";
-import type { AwsS3Bucket } from "./aws-s3-bucket.js";
+import { type AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3StreamCache extends StreamCache {
   private readonly bucket: AwsS3Bucket;

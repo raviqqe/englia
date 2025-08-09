@@ -1,7 +1,7 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { literal, parse, union } from "valibot";
-import { useSettings } from "~/app/hooks/settings.js";
 import styles from "./ThemeInput.module.css";
+import { useSettings } from "~/app/hooks/settings.js";
 
 export const ThemeInput = (): JSX.Element => {
   const { setTheme, theme } = useSettings();

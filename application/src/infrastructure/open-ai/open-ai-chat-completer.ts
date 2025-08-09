@@ -1,4 +1,4 @@
-import type { OpenAI } from "openai";
+import { type OpenAI } from "openai";
 
 const defaultTemperature = 0.05;
 

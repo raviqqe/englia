@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
+import { SignOutHandler } from "./sign-out-handler.js";
 import {
   authenticationController,
   cachedRepository,
 } from "~/infrastructure/test.js";
-import { SignOutHandler } from "./sign-out-handler.js";
 
 const handler = new SignOutHandler(authenticationController, [
   cachedRepository,

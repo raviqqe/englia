@@ -4,7 +4,7 @@ import {
   validateThesaurusWord,
 } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
-import type { LoaderFunctionArgs } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { synonymLister } from "~/main/edge/synonym-lister.js";

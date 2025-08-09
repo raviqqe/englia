@@ -1,4 +1,4 @@
-import type { SimpleWordDefinition } from "@dictionary/domain";
+import { type SimpleWordDefinition } from "@dictionary/domain";
 import { type JSX, Suspense, useEffect } from "react";
 import {
   Await,
@@ -6,11 +6,11 @@ import {
   useLoaderData,
   useParams,
 } from "react-router";
+import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
+import { NextButton } from "./NextButton.js";
 import { Flashcard } from "~/app/components/Flashcard.js";
 import { Loading } from "~/app/components/Loading.js";
 import { simpleWordDefinitionFinder } from "~/main/edge/simple-word-definition-finder.js";
-import { useWordList } from "../_application.flashcard.list.$id/hooks/word-list.js";
-import { NextButton } from "./NextButton.js";
 
 const NotFound = (): null => {
   const { next } = useWordList();

@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import type { LoaderFunctionArgs } from "react-router";
+import { type LoaderFunctionArgs } from "react-router";
 
 const headerKeys = ["content-type"];
 

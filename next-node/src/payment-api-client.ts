@@ -1,5 +1,5 @@
 import type * as infrastructure from "@dictionary/application/infrastructure";
-import type { Auth } from "firebase/auth";
+import { type Auth } from "firebase/auth";
 import { Client } from "onerpc/client";
 import type * as purchaseTokenApi from "./app/api/payments/purchase-tokens/route.js";
 import type * as subscriptionAcknowledgmentApi from "./app/api/payments/subscriptions/acknowledgments/route.js";

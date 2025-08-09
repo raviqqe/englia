@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
+import { SearchHistorySaver } from "./search-history-saver.js";
 import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "~/infrastructure/test.js";
-import { SearchHistorySaver } from "./search-history-saver.js";
 
 it("saves a word into a local repository", async () => {
   const word = "foo";

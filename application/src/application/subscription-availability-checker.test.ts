@@ -1,11 +1,11 @@
 import { user } from "@dictionary/domain/test";
 import { expect, it } from "vitest";
+import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker.js";
 import {
   authenticationController,
   currentUserRepository,
   purchaseController,
 } from "~/infrastructure/test.js";
-import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker.js";
 
 const token = "foo";
 

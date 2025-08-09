@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import styles from "./InformationButton.module.css";
 

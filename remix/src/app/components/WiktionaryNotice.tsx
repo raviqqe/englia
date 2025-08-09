@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { ExternalLink } from "./ExternalLink.js";
 
 export const WiktionaryNotice = (): JSX.Element => (

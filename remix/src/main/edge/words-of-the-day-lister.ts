@@ -4,9 +4,9 @@ import {
   AwsS3Cache,
   WiktionaryWordsOfTheDayService,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment.js";
 import { errorReporter } from "./error-reporter.js";
 import { textHttpClient } from "./text-http-client.js";
+import * as environment from "~/environment.js";
 
 export const wordsOfTheDayLister = new WordsOfTheDayLister(
   new WiktionaryWordsOfTheDayService(textHttpClient),

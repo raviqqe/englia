@@ -38,6 +38,7 @@ export const highlightWords = (
             .map(({ value }) => value)
             .join(""),
         });
+        continue;
       }
     }
 

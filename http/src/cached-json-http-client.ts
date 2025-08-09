@@ -1,5 +1,5 @@
-import type { Cache } from "./cache.js";
-import type { JsonHttpClient } from "./json-http-client.js";
+import { type Cache } from "./cache.js";
+import { type JsonHttpClient } from "./json-http-client.js";
 
 export class CachedJsonHttpClient implements JsonHttpClient {
   private readonly client: JsonHttpClient;

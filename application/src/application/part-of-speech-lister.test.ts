@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { dictionaryService } from "~/infrastructure/test.js";
 import { PartOfSpeechLister } from "./part-of-speech-lister.js";
+import { dictionaryService } from "~/infrastructure/test.js";
 
 const lister = new PartOfSpeechLister(dictionaryService);
 

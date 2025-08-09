@@ -1,17 +1,17 @@
 import configuration from "@dictionary/application/configuration";
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { type MetaFunction, Outlet } from "react-router";
+import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
+import { AccountSettingItem } from "./AccountSettingItem.js";
+import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
+import { ThemeSettingItem } from "./ThemeSettingItem.js";
+import { WebAppSettingItem } from "./WebAppSettingItem.js";
+import styles from "./route.module.css";
 import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { Footer } from "~/app/components/Footer.js";
 import { Title } from "~/app/components/Title.js";
 import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
-import { AccountDeletionSettingItem } from "./AccountDeletionSettingItem.js";
-import { AccountSettingItem } from "./AccountSettingItem.js";
-import styles from "./route.module.css";
-import { SubscriptionSettingItem } from "./SubscriptionSettingItem.js";
-import { ThemeSettingItem } from "./ThemeSettingItem.js";
-import { WebAppSettingItem } from "./WebAppSettingItem.js";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Profile") }]);

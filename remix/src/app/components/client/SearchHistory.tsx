@@ -4,9 +4,6 @@ import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo, useRef } from "react";
-import { useFake } from "~/app/hooks/fake.js";
-import { useSettings } from "~/app/hooks/settings.js";
-import { searchHistoryLister } from "~/main/client/search-history-lister.js";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
@@ -18,6 +15,9 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
+import { useFake } from "~/app/hooks/fake.js";
+import { useSettings } from "~/app/hooks/settings.js";
+import { searchHistoryLister } from "~/main/client/search-history-lister.js";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },
@@ -52,59 +52,57 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const fake = useFake();
   const words = fake ? fakeWords : value;
 
-  return words ? (
-    words.length ? (
-      <div className={styles.root}>
-        <div className={styles.wordGroups}>
-          {zip(
-            [...times.map(({ name }) => name), restTimeName],
-            groupSavedWords(
-              words,
-              times.map(({ time }) => time),
-            ),
-          ).map(([name, words]) =>
-            name && words?.length ? (
-              <WordGroup key={name} title={name}>
-                {renderWord ? (
-                  <WordPillList>
-                    {words.map(({ word }) => renderWord(word))}
-                  </WordPillList>
-                ) : preview ? (
-                  <WordDefinitionPreviewList>
-                    {words.map(({ word }) => (
-                      <WordDefinitionPreview key={word} word={word} />
-                    ))}
-                  </WordDefinitionPreviewList>
-                ) : (
-                  <WordPillList>
-                    {words.map(({ word }) => (
-                      <WordPillLink key={word} word={word} />
-                    ))}
-                  </WordPillList>
-                )}
-              </WordGroup>
-            ) : null,
-          )}
-          {!done && <Loading ref={ref} />}
-        </div>
-        {!settings.loading.signedIn && !settings.signedIn && (
-          <Footer>
-            <LimitMessage
-              limit={configuration.searchHistory.limit}
-              size="size"
-              subject="search history"
-              unit="words"
-            />
-          </Footer>
-        )}
-      </div>
-    ) : (
-      <Message>
-        There is no search history yet. Start searching words in{" "}
-        <Link to="/definition">a definitions page</Link>!
-      </Message>
-    )
-  ) : (
+  return !words ? (
     <Loading ref={ref} />
+  ) : words.length ? (
+    <div className={styles.root}>
+      <div className={styles.wordGroups}>
+        {zip(
+          [...times.map(({ name }) => name), restTimeName],
+          groupSavedWords(
+            words,
+            times.map(({ time }) => time),
+          ),
+        ).map(([name, words]) =>
+          name && words?.length ? (
+            <WordGroup key={name} title={name}>
+              {renderWord ? (
+                <WordPillList>
+                  {words.map(({ word }) => renderWord(word))}
+                </WordPillList>
+              ) : preview ? (
+                <WordDefinitionPreviewList>
+                  {words.map(({ word }) => (
+                    <WordDefinitionPreview key={word} word={word} />
+                  ))}
+                </WordDefinitionPreviewList>
+              ) : (
+                <WordPillList>
+                  {words.map(({ word }) => (
+                    <WordPillLink key={word} word={word} />
+                  ))}
+                </WordPillList>
+              )}
+            </WordGroup>
+          ) : null,
+        )}
+        {!done && <Loading ref={ref} />}
+      </div>
+      {!settings.loading.signedIn && !settings.signedIn && (
+        <Footer>
+          <LimitMessage
+            limit={configuration.searchHistory.limit}
+            size="size"
+            subject="search history"
+            unit="words"
+          />
+        </Footer>
+      )}
+    </div>
+  ) : (
+    <Message>
+      There is no search history yet. Start searching words in{" "}
+      <Link to="/definition">a definitions page</Link>!
+    </Message>
   );
 };

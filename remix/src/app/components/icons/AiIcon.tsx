@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { AiFillRobot } from "react-icons/ai";
 
 interface Props {

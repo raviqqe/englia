@@ -1,6 +1,6 @@
-import type { WordDefinition } from "@dictionary/domain";
+import { type WordDefinition } from "@dictionary/domain";
 import { type Mocked, vi } from "vitest";
-import type { SummaryGenerationService } from "../summary-generation-service.js";
+import { type SummaryGenerationService } from "../summary-generation-service.js";
 
 export const summaryGenerationService: Mocked<SummaryGenerationService> = {
   generate: vi.fn(async function* (

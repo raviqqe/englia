@@ -1,5 +1,5 @@
-import type { WordDefinition } from "@dictionary/domain";
-import type { DictionaryService } from "~/infrastructure.js";
+import { type WordDefinition } from "@dictionary/domain";
+import { type DictionaryService } from "~/infrastructure.js";
 
 export class WordDefinitionFinder {
   private readonly dictionaryService: DictionaryService;

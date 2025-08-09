@@ -1,6 +1,6 @@
 import "@fontsource-variable/roboto-slab";
 import classNames from "classnames";
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 import styles from "./Title.module.css";
 
 interface Props {

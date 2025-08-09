@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 export const SignInDescription = (): JSX.Element => (
   <>
     Sign in for full AI-powered features, word lists, flashcards, device sync,

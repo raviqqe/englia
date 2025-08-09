@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Attribute } from "./attribute.js";
+import { type Attribute } from "./attribute.js";
 import {
   getCanonicalForm,
   getDescriptions,

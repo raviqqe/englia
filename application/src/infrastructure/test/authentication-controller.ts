@@ -1,6 +1,6 @@
-import type { AuthenticationProvider } from "@dictionary/domain";
+import { type AuthenticationProvider } from "@dictionary/domain";
 import { type Mocked, vi } from "vitest";
-import type { AuthenticationController } from "../authentication-controller.js";
+import { type AuthenticationController } from "../authentication-controller.js";
 
 export const authenticationController: Mocked<AuthenticationController> = {
   deleteAccount: vi.fn(async () => {}),

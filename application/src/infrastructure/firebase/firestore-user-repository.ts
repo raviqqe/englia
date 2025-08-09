@@ -1,12 +1,12 @@
-import type { User } from "@dictionary/domain";
-import type { App } from "firebase-admin/app";
+import { join } from "path";
+import { type User } from "@dictionary/domain";
+import { type App } from "firebase-admin/app";
 import {
   type DocumentReference,
   type Firestore,
   getFirestore,
 } from "firebase-admin/firestore";
-import { join } from "path";
-import type { UserRepository } from "../user-repository.js";
+import { type UserRepository } from "../user-repository.js";
 
 const collectionPath = "users";
 

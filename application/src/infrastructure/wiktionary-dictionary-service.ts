@@ -1,8 +1,8 @@
 import { normalizeText, type WordDefinition } from "@dictionary/domain";
 import * as wiktionary from "@dictionary/wiktionary";
-import type { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
+import { type WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { capitalize } from "@raviqqe/loscore";
-import type { DictionaryService } from "./dictionary-service.js";
+import { type DictionaryService } from "./dictionary-service.js";
 
 export class WiktionaryDictionaryService implements DictionaryService {
   private readonly wiktionaryPageFetcher: WiktionaryPageFetcher;

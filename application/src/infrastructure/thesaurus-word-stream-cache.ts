@@ -3,8 +3,8 @@ import {
   serializeThesaurusWords,
   type ThesaurusWord,
 } from "@dictionary/domain";
-import type { DeletableCache } from "./deletable-cache.js";
-import type { StreamCache } from "./stream-cache.js";
+import { type DeletableCache } from "./deletable-cache.js";
+import { type StreamCache } from "./stream-cache.js";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
   private readonly cache: DeletableCache & StreamCache;

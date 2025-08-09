@@ -10,8 +10,8 @@ import {
   type ThesaurusService,
   ThesaurusWordStreamCache,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment.js";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
+import * as environment from "~/environment.js";
 
 export const synonymService: ThesaurusService = new CachedThesaurusService(
   new StreamCachedThesaurusService(

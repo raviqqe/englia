@@ -5,7 +5,7 @@ import {
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
-import type { ByteStream } from "../byte-stream.js";
+import { type ByteStream } from "../byte-stream.js";
 
 export class AwsS3Bucket {
   private readonly bucket: string;

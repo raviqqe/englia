@@ -1,5 +1,7 @@
-import type { JSX } from "react";
-import type { MetaFunction } from "react-router";
+import { type JSX } from "react";
+import { type MetaFunction } from "react-router";
+import { BackButton } from "./BackButton.js";
+import styles from "./route.module.scss";
 import { AppleSignInButton } from "~/app/components/AppleSignInButton.js";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
@@ -8,8 +10,6 @@ import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 import { MicrosoftSignInButton } from "~/app/components/MicrosoftSignInButton.js";
 import { SignInDescription } from "~/app/components/SignInDescription.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
-import { BackButton } from "./BackButton.js";
-import styles from "./route.module.scss";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Sign In") }]);

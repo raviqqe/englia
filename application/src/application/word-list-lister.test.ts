@@ -1,11 +1,11 @@
 import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
+import { WordListLister } from "./word-list-lister.js";
 import {
   authenticationController,
   currentUserRepository,
   wordListRepository,
 } from "~/infrastructure/test.js";
-import { WordListLister } from "./word-list-lister.js";
 
 const defaultList = { id: "1", name: "foo", time: new Date() };
 
