@@ -27,7 +27,7 @@ resource "vercel_project" "node" {
   vercel_authentication      = local.vercel_authentication
 
   resource_config = {
-    function_default_cpu_type = "standard"
+    function_default_cpu_type = "standard_legacy"
   }
 }
 
