@@ -14,7 +14,6 @@
   ],
   "scripts": {
     "build": "nx run-many -t build",
-    "format": "biome format",
     "lint": "biome check",
     "test": "nx run-many -t test --run"
   },
