@@ -20,8 +20,8 @@
   },
   "scripts": {
     "build": "rslib build",
-    "format": "biome format",
     "lint": "eslint --cache src",
+    "format": "biome format",
     "test": "vitest"
   },
   "dependencies": {
