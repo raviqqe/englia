@@ -17,7 +17,6 @@
   "scripts": {
     "build": "rslib build",
     "lint": "eslint --cache src",
-    "format": "biome format --check'",
     "test": "vitest"
   },
   "devDependencies": {
