@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import * as sentry from "@sentry/react";
-import { startTransition, StrictMode } from "react";
+import { StrictMode, startTransition } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
 

@@ -1,5 +1,6 @@
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import type { JSX } from "react";
+import { clientApiClient } from "~/main/client/client-api-client.js";
 import { LoadingText } from "../LoadingText.js";
 import { PartOfSpeechList } from "../WordDefinitionPreview/PartOfSpeechList.js";
 import {
@@ -7,7 +8,6 @@ import {
   type Props as PreviewProps,
 } from "../WordDefinitionPreview.js";
 import { WordDefinitionPreviewDescription } from "../WordDefinitionPreviewDescription.js";
-import { clientApiClient } from "~/main/client/client-api-client.js";
 
 type Props = Pick<
   PreviewProps,

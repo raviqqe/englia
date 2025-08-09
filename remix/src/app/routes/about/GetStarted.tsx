@@ -1,8 +1,8 @@
 import type { JSX } from "react";
+import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
 import { Description } from "./Description.js";
 import styles from "./GetStarted.module.css";
 import { Headline } from "./Headline.js";
-import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
 
 export const GetStarted = (): JSX.Element => (
   <div className={styles.root}>

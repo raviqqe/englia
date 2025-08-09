@@ -1,17 +1,17 @@
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { type JSX, useMemo, useRef } from "react";
 import type { MetaFunction } from "react-router";
-import styles from "./route.module.css";
+import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { Loading } from "~/app/components/Loading.js";
 import { NoWordListMessage } from "~/app/components/NoWordListMessage.js";
 import { Section } from "~/app/components/Section.js";
 import { SignInRequiredMessage } from "~/app/components/SignInRequiredMessage.js";
 import { Title } from "~/app/components/Title.js";
 import { WordListList } from "~/app/components/WordListList.js";
-import { WordListLink } from "~/app/components/client/WordListLink.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { createTitle, mergeMeta } from "~/app/utility.js";
 import { flashcardWordListLister } from "~/main/client/flashcard-word-list-lister.js";
+import styles from "./route.module.css";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Flashcards") }]);

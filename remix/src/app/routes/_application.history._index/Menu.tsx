@@ -1,13 +1,13 @@
 import { type JSX, useState } from "react";
-import { AddToListModal } from "./AddToListModal.js";
 import { FlatButton } from "~/app/components/FlatButton.js";
+import { AddIcon } from "~/app/components/icons/AddIcon.js";
+import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
 import { MenuBox } from "~/app/components/MenuBox.js";
 import { Modal } from "~/app/components/Modal.js";
 import { PreviewFlatButton } from "~/app/components/PreviewFlatButton.js";
 import { ThreeDotMenu } from "~/app/components/ThreeDotMenu.js";
-import { AddIcon } from "~/app/components/icons/AddIcon.js";
-import { CloseIcon } from "~/app/components/icons/CloseIcon.js";
 import { useSettings } from "~/app/hooks/settings.js";
+import { AddToListModal } from "./AddToListModal.js";
 
 interface Props {
   onPreviewChange: (preview: boolean) => void;

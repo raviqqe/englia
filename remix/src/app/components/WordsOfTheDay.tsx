@@ -1,7 +1,7 @@
 import type { JSX } from "react";
+import { WordDefinitionPreview } from "./client/WordDefinitionPreview.js";
 import { Section } from "./Section.js";
 import { WordDefinitionPreviewList } from "./WordDefinitionPreviewList.js";
-import { WordDefinitionPreview } from "./client/WordDefinitionPreview.js";
 
 interface Props {
   words: string[];

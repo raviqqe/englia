@@ -4,6 +4,9 @@ import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
 import { zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo, useRef } from "react";
+import { useFake } from "~/app/hooks/fake.js";
+import { useSettings } from "~/app/hooks/settings.js";
+import { searchHistoryLister } from "~/main/client/search-history-lister.js";
 import { Footer } from "../Footer.js";
 import { LimitMessage } from "../LimitMessage.js";
 import { Link } from "../Link.js";
@@ -15,9 +18,6 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-import { useFake } from "~/app/hooks/fake.js";
-import { useSettings } from "~/app/hooks/settings.js";
-import { searchHistoryLister } from "~/main/client/search-history-lister.js";
 
 const getTimes = (): { name: string; time: Date }[] => [
   { name: "Today", time: time.getToday() },

@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type { MetaDescriptor } from "react-router";
-import { cachedRedirect } from "../utility.js";
 import { canonicalFormFinder } from "~/main/edge/canonical-form-finder.js";
+import { cachedRedirect } from "../utility.js";
 
 export const redirectToCanonicalForm = async (
   basePath: string,

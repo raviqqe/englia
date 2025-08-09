@@ -1,9 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
 import { type JSX, Suspense } from "react";
-import styles from "./SideBar.module.scss";
 import { FoldableWordDefinitionPreview } from "~/app/components/client/FoldableWordDefinitionPreview.js";
 import utilityStyles from "~/app/utility.module.css";
+import styles from "./SideBar.module.scss";
 
 interface Props {
   word: string;

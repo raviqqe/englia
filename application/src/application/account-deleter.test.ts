@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { AccountDeleter } from "./account-deleter.js";
 import {
   authenticationController,
   localSearchHistoryRepository,
   remoteSearchHistoryRepository,
 } from "~/infrastructure/test.js";
+import { AccountDeleter } from "./account-deleter.js";
 
 it("deletes local data", async () => {
   await new AccountDeleter(

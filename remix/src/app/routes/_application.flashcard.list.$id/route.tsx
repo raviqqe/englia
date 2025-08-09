@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { Outlet, useParams } from "react-router";
-import { ListName } from "./ListName.js";
-import { WordListProvider } from "./hooks/word-list.js";
-import styles from "./route.module.css";
 import { Breadcrumb } from "~/app/components/Breadcrumb.js";
 import { BreadcrumbList } from "~/app/components/BreadcrumbList.js";
 import { Title } from "~/app/components/Title.js";
+import { WordListProvider } from "./hooks/word-list.js";
+import { ListName } from "./ListName.js";
+import styles from "./route.module.css";
 
 export default (): JSX.Element => {
   const { id = "" } = useParams();

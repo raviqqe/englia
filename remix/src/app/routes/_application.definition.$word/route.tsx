@@ -12,8 +12,6 @@ import {
   useNavigation,
   useParams,
 } from "react-router";
-import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
-import styles from "./route.module.css";
 import words from "~/../data/words.json" with { type: "json" };
 import { Footer } from "~/app/components/Footer.js";
 import { ReferenceList } from "~/app/components/ReferenceList.js";
@@ -36,6 +34,8 @@ import {
 import utilityStyles from "~/app/utility.module.css";
 import { serverApiClient } from "~/main/edge/server-api-client.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
+import styles from "./route.module.css";
+import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 
 export const handle: SEOHandle = {
   getSitemapEntries: () =>

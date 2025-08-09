@@ -1,6 +1,6 @@
 import type { JSX } from "react";
-import styles from "./route.module.css";
 import { Link } from "~/app/components/Link.js";
+import styles from "./route.module.css";
 
 export default (): JSX.Element => (
   <div className={styles.root}>

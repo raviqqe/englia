@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { type MetaFunction, Outlet, useNavigate } from "react-router";
-import styles from "./route.module.scss";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { buildDefinitionUrl, createTitle, mergeMeta } from "~/app/utility.js";
+import styles from "./route.module.scss";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [{ title: createTitle("Word Definitions") }]);

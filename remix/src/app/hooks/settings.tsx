@@ -9,11 +9,11 @@ import {
   useEffect,
 } from "react";
 import defaultUseWindowFocus from "use-window-focus";
-import { type Theme, useTheme } from "./theme.js";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 import { paymentApiClient } from "~/main/client/payment-api-client.js";
 import { subscriptionAvailabilityChecker } from "~/main/client/subscription-availability-checker.js";
 import { subscriptionChecker } from "~/main/client/subscription-checker.js";
+import { type Theme, useTheme } from "./theme.js";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
 

@@ -13,8 +13,8 @@ export default [
   },
   {
     rules: {
-      "@typescript-eslint/only-throw-error": "off",
       "@typescript-eslint/no-unnecessary-condition": "off",
+      "@typescript-eslint/only-throw-error": "off",
       "import-x/no-cycle": "off",
       "import-x/no-unresolved": "off",
     },

@@ -1,7 +1,7 @@
+import { routes } from "virtual:react-router/server-build";
 import configuration from "@dictionary/application/configuration";
 import { generateSitemap } from "@nasa-gcn/remix-seo";
 import type { LoaderFunctionArgs } from "react-router";
-import { routes } from "virtual:react-router/server-build";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { baseUrl } from "~/environment.js";
 

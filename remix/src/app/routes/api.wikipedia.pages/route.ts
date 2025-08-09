@@ -2,10 +2,10 @@ import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { nullable, object, string } from "valibot";
-import type { Route } from "../+types/_index.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "~/main/edge/wikipedia-page-fetcher.js";
+import type { Route } from "../+types/_index.js";
 
 export const preferredRegion = "home";
 

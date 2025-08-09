@@ -7,11 +7,11 @@ import { compact, last } from "@raviqqe/loscore";
 import type { FirebaseApp } from "firebase/app";
 import type { Auth } from "firebase/auth";
 import {
-  collection,
   type CollectionReference,
+  collection,
+  type DocumentSnapshot,
   deleteDoc,
   doc,
-  type DocumentSnapshot,
   type Firestore,
   getCount,
   getDoc,

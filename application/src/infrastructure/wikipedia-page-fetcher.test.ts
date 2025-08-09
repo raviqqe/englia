@@ -1,7 +1,5 @@
 import { jsonHttpClient } from "@dictionary/http/test";
 import { expect, it } from "vitest";
-import { MemoryCache } from "./memory-cache.js";
-import { WikipediaPageFetcher } from "./wikipedia-page-fetcher.js";
 import appleJson from "~/../test/wikipedia/apple.json" with { type: "json" };
 import applePenJson from "~/../test/wikipedia/applePen.json" with {
   type: "json",
@@ -9,6 +7,8 @@ import applePenJson from "~/../test/wikipedia/applePen.json" with {
 import reportsJson from "~/../test/wikipedia/reports.json" with {
   type: "json",
 };
+import { MemoryCache } from "./memory-cache.js";
+import { WikipediaPageFetcher } from "./wikipedia-page-fetcher.js";
 
 const fetcher = new WikipediaPageFetcher(jsonHttpClient, new MemoryCache());
 

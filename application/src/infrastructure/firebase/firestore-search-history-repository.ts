@@ -3,8 +3,8 @@ import { last } from "@raviqqe/loscore";
 import type { FirebaseApp } from "firebase/app";
 import type { Auth } from "firebase/auth";
 import {
-  collection,
   type CollectionReference,
+  collection,
   doc,
   type Firestore,
   getDocs,
