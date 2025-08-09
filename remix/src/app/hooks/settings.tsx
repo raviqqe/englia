@@ -76,7 +76,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     return subscriptionChecker.check();
   }, []);
 
-  const reload = useCallback(() => {
+  const reload = () => {
     for (const state of [
       signInState,
       subscriptionState,
@@ -84,14 +84,15 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     ]) {
       state.retry();
     }
-  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
+  };
 
   const focused = useWindowFocus();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: The reload function does not change.
   useEffect(() => {
     if (focused) {
       reload();
     }
-  }, [focused, reload]);
+  }, [focused]);
 
   const [theme, setTheme] = useTheme();
 
