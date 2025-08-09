@@ -25,6 +25,7 @@ export const Toast = ({ toast: value }: Props): JSX.Element => (
           <button
             className={styles.button}
             onClick={() => toast.dismiss(value.id)}
+            type="button"
           >
             <CloseIcon />
           </button>
