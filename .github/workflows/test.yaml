@@ -8,22 +8,6 @@ concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t build
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t lint
   unit_test:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +15,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node
-      - run: npx nx affected -t test
+      - run: node --run build
+      - run: node --run lint
+      - run: node --run test
   integration_test:
     runs-on: ubuntu-latest
     steps:
@@ -58,8 +44,6 @@ jobs:
           paths: "**/*.md"
   test:
     needs:
-      - build
-      - lint
       - unit_test
       - spell_check
       - readme
