@@ -1,7 +1,11 @@
 import { jsonHttpClient } from "@dictionary/http/test";
 import { expect, it } from "vitest";
-import appleJson from "../../test/definition/json/apple.json" with { type: "json" };
-import applePenJson from "../../test/definition/json/applePen.json" with { type: "json" };
+import appleJson from "../../test/definition/json/apple.json" with {
+  type: "json",
+};
+import applePenJson from "../../test/definition/json/applePen.json" with {
+  type: "json",
+};
 import { WiktionaryPageFetcher } from "./wiktionary-page-fetcher.js";
 
 const fetcher = new WiktionaryPageFetcher(jsonHttpClient);
