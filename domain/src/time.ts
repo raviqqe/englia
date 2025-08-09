@@ -8,7 +8,7 @@ export const inclusiveDayRange = (start: Date, end: Date): Date[] => {
   const endDay = dayjs(end).startOf("day");
 
   return range(endDay.diff(startDay, "day") + 1).map((days) =>
-    startDay.add(days, "day"),
+    startDay.add(days, "day").toDate(),
   );
 };
 
