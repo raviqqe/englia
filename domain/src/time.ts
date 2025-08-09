@@ -1,13 +1,15 @@
+import { range } from "es-toolkit";
 import dayjs from "dayjs";
 
 export const getToday = (): Date => getDate().toDate();
 
-export const getYesterday = (): Date => getDate().subtract(1, "day").toDate();
+export const dayRange = (start: Date, end: Date): Date[] => {
+  const startDay = dayjs(start).startOf("day");
+  const endDay = dayjs(end).startOf("day");
 
-export const getThisWeek = (): Date => getDate().subtract(1, "week").toDate();
-
-export const getThisMonth = (): Date => getDate().subtract(1, "month").toDate();
-
-export const getThisYear = (): Date => getDate().subtract(1, "year").toDate();
+  return range(endDay.diff(startDay, "day")).map((days) =>
+    startDay.subtract(days, "day"),
+  );
+};
 
 const getDate = () => dayjs().startOf("day");
