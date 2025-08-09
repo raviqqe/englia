@@ -5,7 +5,6 @@ import {
   type JSX,
   type ReactNode,
   use,
-  useCallback,
   useEffect,
 } from "react";
 import defaultUseWindowFocus from "use-window-focus";
