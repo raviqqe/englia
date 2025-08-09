@@ -21,6 +21,10 @@
       "types": "./dist/infrastructure/node.d.ts",
       "default": "./dist/infrastructure/node.js"
     },
+    "./infrastructure/node/extra": {
+      "types": "./dist/infrastructure/node/extra.d.ts",
+      "default": "./dist/infrastructure/node/extra.js"
+    },
     "./configuration": {
       "types": "./dist/configuration.d.ts",
       "default": "./dist/configuration.js"
