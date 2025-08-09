@@ -1,13 +1,6 @@
 import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  use,
-  useCallback,
-  useEffect,
-} from "react";
+import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import defaultUseWindowFocus from "use-window-focus";
 import { authenticationController } from "~/main/client/authentication-controller.js";
 import { paymentApiClient } from "~/main/client/payment-api-client.js";
@@ -76,7 +69,7 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     return subscriptionChecker.check();
   }, []);
 
-  const reload = useCallback(() => {
+  const reload = () => {
     for (const state of [
       signInState,
       subscriptionState,
@@ -84,14 +77,15 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     ]) {
       state.retry();
     }
-  }, [signInState, subscriptionState, subscriptionAvailabilityState]);
+  };
 
   const focused = useWindowFocus();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: The reload function does not change.
   useEffect(() => {
     if (focused) {
       reload();
     }
-  }, [focused, reload]);
+  }, [focused]);
 
   const [theme, setTheme] = useTheme();
 
