@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "nx run-many -t build",
-    "format": "biome format --check",
+    "format": "biome format",
     "lint": "nx run-many -t lint",
     "test": "nx run-many -t test --run"
   },
