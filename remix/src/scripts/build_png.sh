@@ -8,7 +8,7 @@ build_svg() {
 
 rm -f public/*.jpg public/*.png
 
-npm run build:svg
+node --run build:svg
 
 for file in asset/*.svg; do
   basename=$(basename $file)
