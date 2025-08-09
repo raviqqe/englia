@@ -52,7 +52,7 @@
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/prompt-engine": "^0.2.1",
-    "@raviqqe/tsconfig": "^2.0.0",
+    "@raviqqe/tsconfig": "^2.0.1",
     "capture-website": "^4.1.0",
     "dayjs": "^1.11.13",
     "es-toolkit": "^1.39.8",
