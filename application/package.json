@@ -44,17 +44,10 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@aws-sdk/client-s3": "^3.864.0",
-    "@dictionary/domain": "workspace:*",
-    "@dictionary/http": "workspace:*",
-    "@dictionary/wiktionary": "workspace:*",
-=======
-    "@aws-sdk/client-s3": "^3.863.0",
     "@dictionary/domain": "file:../domain",
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
->>>>>>> parent of 79ed9b34b (Use `pnpm` (#4441))
     "@googleapis/androidpublisher": "^29.3.0",
     "@raviqqe/hidash": "^2.0.2",
     "@raviqqe/loscore": "^0.2.12",
