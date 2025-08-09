@@ -19,7 +19,6 @@
     "lint": "node --run lint:js && node --run lint:css",
     "lint:js": "eslint --cache src bench playwright",
     "lint:css": "stylelint 'src/**/*.{s,}css'",
-    "format": "prettier --write '{asset,data,src,test}/**/*.{json,html,scss,svg,ts,tsx}'",
     "test": "vitest",
     "test:integration": "playwright test",
     "test:examples": "tsx src/scripts/generate-examples.ts",
@@ -64,7 +63,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",
-    "@prettier/plugin-xml": "^3.4.2",
     "@raviqqe/eslint-config": "^5.0.0",
     "@raviqqe/react-tsconfig": "^2.0.0",
     "@raviqqe/tsconfig": "^2.0.1",

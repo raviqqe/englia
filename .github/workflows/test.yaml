@@ -18,6 +18,7 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node
       - run: node --run build
+      - run: node --run format
       - run: node --run lint
       - run: node --run test
   integration_test:

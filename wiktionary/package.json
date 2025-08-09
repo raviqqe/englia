@@ -20,7 +20,6 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts",
     "fixture:build:words-of-the-day": "src/scripts/build-words-of-the-day-fixture.sh",
     "fixture:update": "src/scripts/update_fixtures.sh",
-    "format": "prettier --write '{src,test}/**/*.{html,json,ts}'",
     "lint": "eslint --cache src",
     "test": "vitest",
     "test:parse": "tsx src/scripts/parse.ts"

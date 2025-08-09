@@ -67,11 +67,13 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      await (
-        FirebaseAuthenticationController.isPopupAvailable()
-          ? signInWithPopup
-          : signInWithRedirect
-      )(this.auth, provider, browserPopupRedirectResolver);
+      await (FirebaseAuthenticationController.isPopupAvailable()
+        ? signInWithPopup
+        : signInWithRedirect)(
+        this.auth,
+        provider,
+        browserPopupRedirectResolver,
+      );
     } catch (error) {
       if (
         error instanceof FirebaseError &&
