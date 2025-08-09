@@ -9,5 +9,5 @@ const [, , path] = parse(
 
 const html = await readFile(path, "utf-8");
 
-// biome-ignore lint/suspicious/noConsole: critical output
+// biome-ignore lint/suspicious/noConsole: Critical output
 console.log(JSON.stringify(parseDefinition(html), null, 2));

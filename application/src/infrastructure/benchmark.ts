@@ -6,6 +6,6 @@ export const measureTime = async <T>(
 
   const value = await callback();
 
-  // biome-ignore lint/suspicious/noConsole: critical output
+  // biome-ignore lint/suspicious/noConsole: Critical output
   console.log({ name, time: Date.now() - time, value });
 };

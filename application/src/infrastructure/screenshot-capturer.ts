@@ -25,7 +25,7 @@ export class ScreenshotCapturer {
     const url = new URL(path, this.baseUrl);
     const file = join(this.directory, `${basename(url.pathname)}.webp`);
 
-    // biome-ignore lint/suspicious/noConsole: critical output
+    // biome-ignore lint/suspicious/noConsole: Critical output
     console.log({
       file,
       height,

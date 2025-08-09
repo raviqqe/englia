@@ -6,7 +6,7 @@ export class ConsoleErrorReporter implements ErrorReporter {
     error: unknown,
     extra?: Record<string, unknown>,
   ): Promise<void> {
-    // biome-ignore lint/suspicious/noConsole: critical output
+    // biome-ignore lint/suspicious/noConsole: Critical output
     console.error({ error, extra });
   }
 }

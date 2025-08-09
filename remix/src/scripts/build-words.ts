@@ -27,7 +27,7 @@ do {
   words.push(...result.words);
   cursor = result.cursor;
 
-  // biome-ignore lint/suspicious/noConsole: critical output
+  // biome-ignore lint/suspicious/noConsole: Critical output
   console.log({ count: words.length, cursor: last(words) });
 } while (cursor);
 
