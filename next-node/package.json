@@ -15,7 +15,6 @@
     "build": "node --run build:tsc && next build",
     "build:tsc": "tsc --project tsconfig.library.json",
     "lint": "eslint --cache src",
-    "format": "prettier --write '*.{js,ts}' 'src/**/*.ts'",
     "test": "echo No test found"
   },
   "dependencies": {
