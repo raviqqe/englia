@@ -11,4 +11,4 @@ for variable in $(env | grep -e ^CF_ -e ^CLOUDFLARE_ -e ^OPENAI_); do
   export VITE_"$variable"
 done
 
-pnpx react-router build
+react-router build
