@@ -39,24 +39,24 @@ export const generateWordDefinitionDescription = (
   definition
     ? `${(
         word +
-        " - " +
-        definition.etymologies
-          .map(({ partsOfSpeech }) =>
-            partsOfSpeech
-              .map(
-                ({ definitions, partOfSpeech }) =>
-                  partOfSpeech +
-                  " " +
-                  definitions
-                    .map(
-                      ({ description }, index) =>
-                        `${index + 1}. ${description}`,
-                    )
-                    .join(" "),
-              )
-              .join(" "),
-          )
-          .join(" ")
+          " - " +
+          definition.etymologies
+            .map(({ partsOfSpeech }) =>
+              partsOfSpeech
+                .map(
+                  ({ definitions, partOfSpeech }) =>
+                    partOfSpeech +
+                    " " +
+                    definitions
+                      .map(
+                        ({ description }, index) =>
+                          `${index + 1}. ${description}`,
+                      )
+                      .join(" "),
+                )
+                .join(" "),
+            )
+            .join(" ")
       ).slice(0, maxDescriptionLength)}…`
     : `"${word}" is not found in our dictionary.`;
 

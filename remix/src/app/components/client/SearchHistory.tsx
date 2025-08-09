@@ -52,56 +52,58 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const fake = useFake();
   const words = fake ? fakeWords : value;
 
-  return words ? words.length ? (
-    <div className={styles.root}>
-      <div className={styles.wordGroups}>
-        {zip(
-          [...times.map(({ name }) => name), restTimeName],
-          groupSavedWords(
-            words,
-            times.map(({ time }) => time),
-          ),
-        ).map(([name, words]) =>
-          name && words?.length ? (
-            <WordGroup key={name} title={name}>
-              {renderWord ? (
-                <WordPillList>
-                  {words.map(({ word }) => renderWord(word))}
-                </WordPillList>
-              ) : preview ? (
-                <WordDefinitionPreviewList>
-                  {words.map(({ word }) => (
-                    <WordDefinitionPreview key={word} word={word} />
-                  ))}
-                </WordDefinitionPreviewList>
-              ) : (
-                <WordPillList>
-                  {words.map(({ word }) => (
-                    <WordPillLink key={word} word={word} />
-                  ))}
-                </WordPillList>
-              )}
-            </WordGroup>
-          ) : null,
+  return words ? (
+    words.length ? (
+      <div className={styles.root}>
+        <div className={styles.wordGroups}>
+          {zip(
+            [...times.map(({ name }) => name), restTimeName],
+            groupSavedWords(
+              words,
+              times.map(({ time }) => time),
+            ),
+          ).map(([name, words]) =>
+            name && words?.length ? (
+              <WordGroup key={name} title={name}>
+                {renderWord ? (
+                  <WordPillList>
+                    {words.map(({ word }) => renderWord(word))}
+                  </WordPillList>
+                ) : preview ? (
+                  <WordDefinitionPreviewList>
+                    {words.map(({ word }) => (
+                      <WordDefinitionPreview key={word} word={word} />
+                    ))}
+                  </WordDefinitionPreviewList>
+                ) : (
+                  <WordPillList>
+                    {words.map(({ word }) => (
+                      <WordPillLink key={word} word={word} />
+                    ))}
+                  </WordPillList>
+                )}
+              </WordGroup>
+            ) : null,
+          )}
+          {!done && <Loading ref={ref} />}
+        </div>
+        {!settings.loading.signedIn && !settings.signedIn && (
+          <Footer>
+            <LimitMessage
+              limit={configuration.searchHistory.limit}
+              size="size"
+              subject="search history"
+              unit="words"
+            />
+          </Footer>
         )}
-        {!done && <Loading ref={ref} />}
       </div>
-      {!settings.loading.signedIn && !settings.signedIn && (
-        <Footer>
-          <LimitMessage
-            limit={configuration.searchHistory.limit}
-            size="size"
-            subject="search history"
-            unit="words"
-          />
-        </Footer>
-      )}
-    </div>
-  ) : (
-    <Message>
-      There is no search history yet. Start searching words in{" "}
-      <Link to="/definition">a definitions page</Link>!
-    </Message>
+    ) : (
+      <Message>
+        There is no search history yet. Start searching words in{" "}
+        <Link to="/definition">a definitions page</Link>!
+      </Message>
+    )
   ) : (
     <Loading ref={ref} />
   );

@@ -1,7 +1,4 @@
-import type {
-  SimpleWordDefinition,
-  ThesaurusWord,
-} from "@dictionary/domain";
+import type { SimpleWordDefinition, ThesaurusWord } from "@dictionary/domain";
 import type { ExampleOptions } from "~/application/example-lister.js";
 
 export interface ClientApiClient {

@@ -39,21 +39,23 @@ export default (): JSX.Element => {
         <Suspense fallback={<Loading />}>
           <ExampleForm className={styles.form} />
         </Suspense>
-        {word ? definition === undefined ? (
-          <Loading />
-        ) : definition ? (
-          <div className={styles.exampleContainer}>
-            <h2 className={styles.title}>Examples</h2>
-            <div className={styles.content}>
-              <ExampleList
-                description={parameters.get("description") ?? undefined}
-                partOfSpeech={parameters.get("partOfSpeech") ?? undefined}
-                word={word}
-              />
+        {word ? (
+          definition === undefined ? (
+            <Loading />
+          ) : definition ? (
+            <div className={styles.exampleContainer}>
+              <h2 className={styles.title}>Examples</h2>
+              <div className={styles.content}>
+                <ExampleList
+                  description={parameters.get("description") ?? undefined}
+                  partOfSpeech={parameters.get("partOfSpeech") ?? undefined}
+                  word={word}
+                />
+              </div>
             </div>
-          </div>
-        ) : (
-          <WordNotFoundMessage word={word} />
+          ) : (
+            <WordNotFoundMessage word={word} />
+          )
         ) : null}
       </div>
     </main>

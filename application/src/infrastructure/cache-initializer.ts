@@ -31,7 +31,11 @@ export class CacheInitializer {
   }
 
   public async initialize(options: Options = {}): Promise<void> {
-    const { limit, offset } = { limit: Number.POSITIVE_INFINITY, offset: 0, ...options };
+    const { limit, offset } = {
+      limit: Number.POSITIVE_INFINITY,
+      offset: 0,
+      ...options,
+    };
     const words = await this.frequentWordLister.list();
 
     for await (const { error, index, word } of asyncPool(

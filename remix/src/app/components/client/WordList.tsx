@@ -118,34 +118,38 @@ export const WordList = ({ list, onRename }: Props): JSX.Element => {
           </ThreeDotMenu>
         )}
       </div>
-      {words ? words.length ? deletingWords ? (
-        <WordPillList>
-          {words.map((word) => (
-            <WordPillButton
-              icon={<DeleteIcon />}
-              key={word}
-              onClick={async () => {
-                await wordListRepository.deleteWord(list.id, word);
-                retry();
-              }}
-              word={word}
-            />
-          ))}
-        </WordPillList>
-      ) : preview ? (
-        <WordDefinitionPreviewList>
-          {words.map((word) => (
-            <WordDefinitionPreview key={word} word={word} />
-          ))}
-        </WordDefinitionPreviewList>
-      ) : (
-        <WordPillList>
-          {words.map((word) => (
-            <WordPillLink key={word} word={word} />
-          ))}
-        </WordPillList>
-      ) : (
-        <Message>No word is in this list.</Message>
+      {words ? (
+        words.length ? (
+          deletingWords ? (
+            <WordPillList>
+              {words.map((word) => (
+                <WordPillButton
+                  icon={<DeleteIcon />}
+                  key={word}
+                  onClick={async () => {
+                    await wordListRepository.deleteWord(list.id, word);
+                    retry();
+                  }}
+                  word={word}
+                />
+              ))}
+            </WordPillList>
+          ) : preview ? (
+            <WordDefinitionPreviewList>
+              {words.map((word) => (
+                <WordDefinitionPreview key={word} word={word} />
+              ))}
+            </WordDefinitionPreviewList>
+          ) : (
+            <WordPillList>
+              {words.map((word) => (
+                <WordPillLink key={word} word={word} />
+              ))}
+            </WordPillList>
+          )
+        ) : (
+          <Message>No word is in this list.</Message>
+        )
       ) : null}
       {!done && <Loading ref={ref} />}
     </div>
