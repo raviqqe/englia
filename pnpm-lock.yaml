@@ -460,10 +460,10 @@ importers:
   wiktionary:
     dependencies:
       '@dictionary/domain':
-        specifier: file:../domain
+        specifier: workspace:*
         version: link:../domain
       '@dictionary/http':
-        specifier: file:../http
+        specifier: workspace:*
         version: link:../http
       '@raviqqe/loscore':
         specifier: ^0.2.12
