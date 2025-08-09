@@ -27,7 +27,7 @@ do {
   words.push(...result.words);
   cursor = result.cursor;
 
-  // eslint-disable-next-line no-console
+  // biome-ignore lint/suspicious/noConsole: critical output
   console.log({ count: words.length, cursor: last(words) });
 } while (cursor);
 

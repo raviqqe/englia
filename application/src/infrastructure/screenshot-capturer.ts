@@ -25,7 +25,7 @@ export class ScreenshotCapturer {
     const url = new URL(path, this.baseUrl);
     const file = join(this.directory, basename(url.pathname) + ".webp");
 
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: critical output
     console.log({
       file,
       height,
