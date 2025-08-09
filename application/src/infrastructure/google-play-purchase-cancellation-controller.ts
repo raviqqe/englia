@@ -13,7 +13,6 @@ export class GooglePlayPurchaseCancellationController
     this.itemId = itemId;
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
   public async cancel(): Promise<void> {
     window.open(
       baseUrl +

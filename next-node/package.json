@@ -14,7 +14,6 @@
     "start": "next start",
     "build": "node --run build:tsc && next build",
     "build:tsc": "tsc --project tsconfig.library.json",
-    "lint": "eslint --cache src",
     "test": "echo No test found"
   },
   "dependencies": {
@@ -30,11 +29,9 @@
     "valibot": "^1.1.0"
   },
   "devDependencies": {
-    "@raviqqe/eslint-config": "^5.0.0",
     "@raviqqe/tsconfig": "^2.0.1",
     "@types/node": "^24.2.1",
     "@types/react": "^19.1.9",
-    "eslint": "^9.33.0",
     "typescript": "^5.9.2",
     "vite": "^7.1.1",
     "vite-tsconfig-paths": "^5.1.4",

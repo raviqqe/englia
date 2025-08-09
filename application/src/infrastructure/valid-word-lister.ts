@@ -9,7 +9,7 @@ const responseSchema = object({
   errors: array(object({})),
   messages: array(object({})),
   result: array(object({ name: string() })),
-  // eslint-disable-next-line @typescript-eslint/naming-convention
+
   result_info: object({
     count: number(),
     cursor: string(),
@@ -57,7 +57,7 @@ export class ValidWordLister {
       await this.jsonHttpClient.fetch(url.toString(), {
         headers: {
           authorization: `Bearer ${this.token}`,
-          // eslint-disable-next-line @typescript-eslint/naming-convention
+
           "content-type": "application/json",
         },
       }),
