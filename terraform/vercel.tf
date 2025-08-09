@@ -2,7 +2,7 @@ locals {
   serverless_function_region = "iad1"
   team_id                    = "team_ClFWxfDnm3kxpzyLlltcE5Ut"
   framework                  = "nextjs"
-  install_command            = "cd .. && npm ci"
+  install_command            = "cd .. && pnpm i"
 
   git_repository = {
     type              = "github"
@@ -18,7 +18,7 @@ locals {
 resource "vercel_project" "node" {
   name                       = "dictionary-node"
   root_directory             = "next-node"
-  build_command              = "cd .. && npm run build -- -p @dictionary/next-node"
+  build_command              = "cd .. && node --run build -- -p @dictionary/next-node"
   install_command            = local.install_command
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
