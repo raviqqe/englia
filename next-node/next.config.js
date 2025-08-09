@@ -1,5 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import withRspack from "next-rspack";
 
 const headers = [
   {
@@ -25,7 +24,7 @@ const headers = [
 ];
 
 /** @type {import('next').NextConfig} */
-export default withRspack({
+export default {
   eslint: { ignoreDuringBuilds: true },
   headers: () => [{ headers, source: "/:path*" }],
   poweredByHeader: false,
@@ -38,4 +37,4 @@ export default withRspack({
       },
     },
   }),
-});
+};
