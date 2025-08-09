@@ -44,7 +44,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
 
     if (is(notFoundBodyType, body)) {
       return undefined;
-    }if (is(errorBodyType, body)) {
+    } else if (is(errorBodyType, body)) {
       throw new Error(body.errors[0]?.message, { cause: body });
     }
 

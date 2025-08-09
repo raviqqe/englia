@@ -50,7 +50,7 @@ export class WikipediaPageFetcher {
 
     if ("error" in result && result.error.code === missingTitleCode) {
       return null;
-    }if ("error" in result) {
+    } else if ("error" in result) {
       throw new Error(result.error.info);
     }
 

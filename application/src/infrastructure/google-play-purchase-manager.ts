@@ -63,7 +63,7 @@ export class GooglePlayPurchaseManager {
       );
 
       return false;
-    }if (purchase.acknowledgementState !== pendingAcknowledgeState) {
+    } else if (purchase.acknowledgementState !== pendingAcknowledgeState) {
       await this.errorReporter.report(
         new Error(
           `Unexpected acknowledgement state: ${String(

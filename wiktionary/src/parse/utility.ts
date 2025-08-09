@@ -23,7 +23,7 @@ export const element = (
     (node) => {
       if (!isElement(node)) {
         throw new Error("Not element");
-      }if (!test(node)) {
+      } else if (!test(node)) {
         throw new Error("Invalid element");
       }
 
