@@ -24,13 +24,13 @@ importers:
         specifier: ^3.863.0
         version: 3.863.0
       '@dictionary/domain':
-        specifier: file:../domain
+        specifier: workspace:*
         version: link:../domain
       '@dictionary/http':
-        specifier: file:../http
+        specifier: workspace:*
         version: link:../http
       '@dictionary/wiktionary':
-        specifier: file:../wiktionary
+        specifier: workspace:*
         version: link:../wiktionary
       '@googleapis/androidpublisher':
         specifier: ^29.3.0
@@ -274,7 +274,7 @@ importers:
     dependencies:
       '@dictionary/application':
         specifier: file:../application
-        version: link:../application
+        version: file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)
       '@dictionary/domain':
         specifier: file:../domain
         version: link:../domain
@@ -1207,6 +1207,9 @@ packages:
 
   '@dabh/diagnostics@2.0.3':
     resolution: {integrity: sha512-hrlQOIi7hAfzsMqlGSFyVucrx38O+j6wiGOf//H2ecvIEqYN4ADBSS2iLMh5UFyDunCNniUIPk/q3riFv45xRA==}
+
+  '@dictionary/application@file:application':
+    resolution: {directory: application, type: directory}
 
   '@dictionary/next-node@file:next-node':
     resolution: {directory: next-node, type: directory}
@@ -9828,6 +9831,46 @@ snapshots:
       colorspace: 1.1.4
       enabled: 2.0.0
       kuler: 2.0.0
+
+  '@dictionary/application@file:application(encoding@0.1.13)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2)(ws@8.18.3)(zod@3.25.76)':
+    dependencies:
+      '@aws-sdk/client-s3': 3.863.0
+      '@dictionary/domain': link:domain
+      '@dictionary/http': link:http
+      '@dictionary/wiktionary': link:wiktionary
+      '@googleapis/androidpublisher': 29.3.0
+      '@raviqqe/hidash': 2.0.3
+      '@raviqqe/loscore': 0.2.12
+      '@raviqqe/prompt-engine': 0.2.1
+      '@raviqqe/tsconfig': 2.0.0
+      capture-website: 4.2.0(typescript@5.9.2)
+      dayjs: 1.11.13
+      es-toolkit: 1.39.8
+      fastest-levenshtein: 1.0.16
+      firebase: 12.1.0
+      firebase-admin: 13.4.0(encoding@0.1.13)
+      fuse.js: 7.1.0
+      htmlparser2: 10.0.0
+      json-canonicalize: 2.0.0
+      onerpc: 0.6.2(valibot@1.1.0(typescript@5.9.2))(zod@3.25.76)
+      openai: 5.12.1(ws@8.18.3)(zod@3.25.76)
+      react-device-detect: 2.2.3(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
+      sharp: 0.34.3
+      tiny-async-pool: 2.1.0
+      valibot: 1.1.0(typescript@5.9.2)
+    transitivePeerDependencies:
+      - '@react-native-async-storage/async-storage'
+      - aws-crt
+      - bare-buffer
+      - bufferutil
+      - encoding
+      - react
+      - react-dom
+      - supports-color
+      - typescript
+      - utf-8-validate
+      - ws
+      - zod
 
   '@dictionary/next-node@file:next-node(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.54.2)(react-dom@19.1.1(react@19.1.1))(sass@1.90.0)(typescript@5.9.2)(zod@3.25.76)':
     dependencies:
