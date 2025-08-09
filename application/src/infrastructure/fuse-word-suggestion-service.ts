@@ -19,7 +19,6 @@ export class FuseWordSuggestionService implements WordSuggestionService {
     return Fuse.createIndex(options.keys, words).toJSON();
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
   public async suggest(text: string): Promise<string[]> {
     return this.fuse.search(text).map(({ item }) => item);
   }

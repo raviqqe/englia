@@ -32,7 +32,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
     this.namespace = namespace;
     this.headers = {
       authorization: `Bearer ${apiToken}`,
-      // eslint-disable-next-line @typescript-eslint/naming-convention
+
       "content-type": "application/json",
     };
   }
