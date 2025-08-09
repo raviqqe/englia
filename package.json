@@ -8,7 +8,7 @@
   "scripts": {
     "build": "nx run-many -t build",
     "lint": "nx run-many -t lint",
-    "test": "nx run-many -t test -- --run"
+    "test": "nx run-many -t test --run"
   },
   "devDependencies": {
     "cspell": "^9.2.0",
