@@ -1,13 +1,29 @@
-import dayjs from "dayjs";
+import { TZDate } from "@date-fns/tz";
+import {
+  addDays,
+  differenceInDays,
+  isEqual,
+  startOfDay,
+  subDays,
+} from "date-fns";
+import { range } from "es-toolkit";
 
-export const getToday = (): Date => getDate().toDate();
+export const today = (): Date => startOfDay(new TZDate());
 
-export const getYesterday = (): Date => getDate().subtract(1, "day").toDate();
+export const yesterday = (): Date => subDays(startOfDay(new Date()), 1);
 
-export const getThisWeek = (): Date => getDate().subtract(1, "week").toDate();
+export const formatDate = (time: Date): string =>
+  isEqual(time, today())
+    ? "Today"
+    : isEqual(time, yesterday())
+      ? "Yesterday"
+      : time.toDateString();
 
-export const getThisMonth = (): Date => getDate().subtract(1, "month").toDate();
+export const inclusiveDayRange = (start: Date, end: Date): Date[] => {
+  const startDay = startOfDay(start);
+  const endDay = startOfDay(end);
 
-export const getThisYear = (): Date => getDate().subtract(1, "year").toDate();
-
-const getDate = () => dayjs().startOf("day");
+  return range(differenceInDays(endDay, startDay) + 1).map((days) =>
+    addDays(startDay, days),
+  );
+};

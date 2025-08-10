@@ -1,4 +1,4 @@
-import { getToday, getYesterday } from "@dictionary/domain";
+import * as domain from "@dictionary/domain";
 import type { WordsOfTheDayService } from "~/infrastructure/words-of-the-day-service.js";
 import type { Cache, ErrorReporter } from "~/infrastructure.js";
 
@@ -19,7 +19,7 @@ export class WordsOfTheDayLister {
   }
 
   public async list(): Promise<string[]> {
-    const today = this.getKey(getToday());
+    const today = this.getKey(domain.today());
     const value = await this.cache.get(today);
 
     if (value) {
@@ -29,14 +29,17 @@ export class WordsOfTheDayLister {
     void this.updateCache();
 
     return (
-      (await this.cache.get(this.getKey(getYesterday()))) ??
+      (await this.cache.get(this.getKey(domain.yesterday()))) ??
       this.service.fetch()
     );
   }
 
   private async updateCache(): Promise<void> {
     try {
-      await this.cache.set(this.getKey(getToday()), await this.service.fetch());
+      await this.cache.set(
+        this.getKey(domain.today()),
+        await this.service.fetch(),
+      );
     } catch (error) {
       await this.errorReporter.report(error);
     }

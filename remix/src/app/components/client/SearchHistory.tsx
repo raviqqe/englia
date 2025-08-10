@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
-import * as time from "@dictionary/domain";
+import * as domain from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
-import { zip } from "es-toolkit";
+import { minBy, zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo, useRef } from "react";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
@@ -18,15 +18,6 @@ import { WordPillLink } from "../WordPillLink.js";
 import { WordPillList } from "../WordPillList.js";
 import styles from "./SearchHistory.module.css";
 import { WordDefinitionPreview } from "./WordDefinitionPreview.js";
-
-const getTimes = (): { name: string; time: Date }[] => [
-  { name: "Today", time: time.getToday() },
-  { name: "Yesterday", time: time.getYesterday() },
-  { name: "This week", time: time.getThisWeek() },
-  { name: "This month", time: time.getThisMonth() },
-  { name: "This year", time: time.getThisYear() },
-];
-const restTimeName = "Even before...";
 
 const fakeWords: SavedWord[] = configuration.fake.words.map((word) => ({
   time: new Date(),
@@ -47,17 +38,26 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
   const { done, next, value } = useFlatAsyncIterable(iterable);
   const ref = useRef(null);
   useInfiniteScroll(ref, next);
-  const times = getTimes();
 
   const fake = useFake();
   const words = fake ? fakeWords : value;
+  const times = useMemo(
+    () =>
+      domain
+        .inclusiveDayRange(
+          new Date(),
+          minBy(words ?? [], (word) => word.time.getTime())?.time ?? new Date(),
+        )
+        .map((time) => ({ name: domain.formatDate(time), time })),
+    [words],
+  );
 
   return words ? (
     words.length ? (
       <div className={styles.root}>
         <div className={styles.wordGroups}>
           {zip(
-            [...times.map(({ name }) => name), restTimeName],
+            times.map(({ name }) => name),
             groupSavedWords(
               words,
               times.map(({ time }) => time),
