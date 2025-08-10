@@ -19,6 +19,12 @@ describe(formatDate.name, () => {
 });
 
 describe(inclusiveDayRange.name, () => {
+  it("lists a day", () => {
+    expect(
+      inclusiveDayRange(new Date("2025-01-01"), new Date("2025-01-01")),
+    ).toEqual([startOfDay(new Date("2025-01-01"))]);
+  });
+
   it("lists days", () => {
     expect(
       inclusiveDayRange(new Date("2025-01-01"), new Date("2025-01-05")),
