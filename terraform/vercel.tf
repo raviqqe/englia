@@ -35,3 +35,10 @@ resource "vercel_project_domain" "node" {
   project_id = vercel_project.node.id
   domain     = "node.englia.app"
 }
+
+resource "vercel_project_environment_variable" "corepack" {
+  project_id = vercel_project.node.id
+  key        = "ENABLE_EXPERIMENTAL_COREPACK"
+  value      = "1"
+  target     = ["production", "preview", "development"]
+}
