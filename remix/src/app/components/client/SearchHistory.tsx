@@ -48,7 +48,7 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
           new Date(),
           minBy(words ?? [], (word) => word.time.getTime())?.time ?? new Date(),
         )
-        .map((time) => ({ name: time.toLocaleDateString(), time })),
+        .map((time) => ({ name: domain.formatDate(time), time })),
     [words],
   );
 
