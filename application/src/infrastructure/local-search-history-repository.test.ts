@@ -30,7 +30,7 @@ it("lists two words", async () => {
   await repository.create("bar");
 
   expect(await Array.fromAsync(repository.list())).toEqual([
-    [{ time: expect.any(Date), word: "foo" }],
     [{ time: expect.any(Date), word: "bar" }],
+    [{ time: expect.any(Date), word: "foo" }],
   ]);
 });
