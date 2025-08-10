@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import classNames from "classnames";
-import { type JSX, useCallback, useEffect, useState } from "react";
+import { type JSX, useCallback, useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router";
 import { sanitizeInput } from "~/app/utility.js";
 import styles from "./SearchBar.module.css";
@@ -22,17 +22,17 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
   const [word, setWord] = useState(
     decodeURIComponent(parameters.get("word") ?? ""),
   );
-  const [interacted, setInteracted] = useState(false);
+  const interacted = useRef<boolean>(false);
   const submit = useCallback(
     (word: string): void => onSubmit(normalizeWord(word)),
     [onSubmit],
   );
 
   useEffect(() => {
-    if (interacted) {
+    if (interacted.current) {
       submit(word);
     }
-  }, [word, interacted, submit]);
+  }, [word, submit]);
 
   return (
     <form
@@ -51,7 +51,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
         maxLength={configuration.limit.wordLength}
         onChange={(event) => {
           setWord(event.target.value);
-          setInteracted(true);
+          interacted.current = true;
         }}
         placeholder="Type in a word..."
         required
