@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import { FaApple } from "react-icons/fa";
 import { AppBadge } from "./AppBadge.js";
 
-export const IOsAppBadge = (): JSX.Element => (
+export const IosAppBadge = (): JSX.Element => (
   <AppBadge
     icons={<FaApple color="black" />}
     to={configuration.applicationLinks.ios}

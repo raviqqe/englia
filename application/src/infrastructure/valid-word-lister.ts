@@ -10,6 +10,7 @@ const responseSchema = object({
   messages: array(object({})),
   result: array(object({ name: string() })),
 
+  // biome-ignore lint/style/useNamingConvention: External API
   result_info: object({
     count: number(),
     cursor: string(),

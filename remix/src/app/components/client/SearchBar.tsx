@@ -23,11 +23,11 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
     decodeURIComponent(parameters.get("word") ?? ""),
   );
   const interacted = useRef<boolean>(false);
-  const submit = useRef((word: string) => onSubmit(normalizeWord(word)));
+  const submit = (word: string) => onSubmit(normalizeWord(word));
 
   useEffect(() => {
     if (interacted.current) {
-      submit.current(word);
+      submit(word);
     }
   }, [word]);
 
@@ -38,7 +38,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
         event.preventDefault();
 
         if (normalizeText(word)) {
-          submit.current(word);
+          submit(word);
         }
       }}
     >
