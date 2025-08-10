@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import classNames from "classnames";
-import { type JSX, useCallback, useEffect, useState, useRef } from "react";
+import { type JSX, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { sanitizeInput } from "~/app/utility.js";
 import styles from "./SearchBar.module.css";
