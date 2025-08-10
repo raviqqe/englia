@@ -22,3 +22,15 @@ it("lists a word", async () => {
     [{ time: expect.any(Date), word: "foo" }],
   ]);
 });
+
+it("lists two words", async () => {
+  const repository = new LocalSearchHistoryRepository(10);
+
+  await repository.create("foo");
+  await repository.create("bar");
+
+  expect(await Array.fromAsync(repository.list())).toEqual([
+    [{ time: expect.any(Date), word: "foo" }],
+    [{ time: expect.any(Date), word: "bar" }],
+  ]);
+});
