@@ -34,7 +34,7 @@
     "limit": 10
   },
   "searchHistory": {
-    "limit": 20,
+    "limit": 100,
     "batchSize": 50,
     "saveDelay": 5000
   },
