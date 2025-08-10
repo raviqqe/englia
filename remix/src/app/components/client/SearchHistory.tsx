@@ -2,7 +2,7 @@ import configuration from "@dictionary/application/configuration";
 import * as domain from "@dictionary/domain";
 import { groupSavedWords, type SavedWord } from "@dictionary/domain";
 import { useFlatAsyncIterable, useInfiniteScroll } from "@raviqqe/react-hooks";
-import { zip } from "es-toolkit";
+import { minBy, zip } from "es-toolkit";
 import { type JSX, type ReactNode, useMemo, useRef } from "react";
 import { useFake } from "~/app/hooks/fake.js";
 import { useSettings } from "~/app/hooks/settings.js";
@@ -41,7 +41,16 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
 
   const fake = useFake();
   const words = fake ? fakeWords : value;
-  const times = useMemo(() => words, [words]);
+  const times = useMemo(
+    () =>
+      domain
+        .inclusiveDayRange(
+          new Date(),
+          minBy(words ?? [], (word) => word.time.getTime())?.time ?? new Date(),
+        )
+        .map((time) => ({ name: time.toLocaleDateString(), time })),
+    [words],
+  );
 
   return words ? (
     words.length ? (
