@@ -5,7 +5,6 @@
   "targetDefaults": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["{projectRoot}/**/*", "!{projectRoot}/.*"],
       "outputs": ["{projectRoot}/build", "{projectRoot}/dist"],
       "cache": true
     },
