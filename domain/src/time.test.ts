@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { inclusiveDayRange } from "./time.js";
-import { formatDate, startOfDay } from "date-fns";
+import { inclusiveDayRange, today, yesterday } from "./time.js";
+import { differenceInDays, formatDate, startOfDay } from "date-fns";
 import { TZDate } from "@date-fns/tz";
+
+it("returns today", () => {
+  expect(differenceInDays(today(), yesterday())).toBe(1);
+});
 
 describe(inclusiveDayRange.name, () => {
   it("lists days", () => {
