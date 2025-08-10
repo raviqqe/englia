@@ -1,7 +1,16 @@
 import type { SavedWord } from "@dictionary/domain";
 import type { SearchHistoryRepository } from "./search-history-repository.js";
+import { array, object, parse, pipe, string, transform } from "valibot";
 
 const key = "search-history-v3";
+
+const wordSchema = object({
+  time: pipe(
+    string(),
+    transform((date) => new Date(date)),
+  ),
+  word: string(),
+});
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private readonly limit: number;
@@ -33,6 +42,6 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private getWords(): SavedWord[] {
     const string = localStorage.getItem(key);
 
-    return string ? (JSON.parse(string) as SavedWord[]) : [];
+    return string ? parse(array(wordSchema), JSON.parse(string)) : [];
   }
 }

@@ -1,0 +1,24 @@
+import { expect, it } from "vitest";
+import { LocalSearchHistoryRepository } from "./local-search-history-repository.js";
+
+it("creates a word", async () => {
+  const repository = new LocalSearchHistoryRepository(10);
+
+  await repository.create("foo");
+});
+
+it("lists no word", async () => {
+  const repository = new LocalSearchHistoryRepository(10);
+
+  expect(await Array.fromAsync(repository.list())).toEqual([]);
+});
+
+it("lists a word", async () => {
+  const repository = new LocalSearchHistoryRepository(10);
+
+  await repository.create("foo");
+
+  expect(await Array.fromAsync(repository.list())).toEqual([
+    [{ time: expect.any(Date), word: "foo" }],
+  ]);
+});
