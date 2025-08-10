@@ -13,7 +13,7 @@ const collectionPath = "users";
 export class FirestoreUserRepository implements UserRepository {
   private readonly firestore: Firestore;
 
-  constructor(app: App) {
+  public constructor(app: App) {
     this.firestore = getFirestore(app);
   }
 

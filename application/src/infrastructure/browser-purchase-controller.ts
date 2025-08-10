@@ -40,7 +40,7 @@ export class BrowserPurchaseController implements PurchaseController {
   private readonly purchaseCancellationController: PurchaseCancellationController;
   private readonly errorReporter: ErrorReporter;
 
-  constructor(
+  public constructor(
     serviceUrl: string,
     itemId: string,
     paymentApiClient: PaymentApiClient,

@@ -8,7 +8,7 @@ export class SummaryFinder {
   private readonly summaryGenerationService: SummaryGenerationService;
   private readonly dictionaryService: DictionaryService;
 
-  constructor(
+  public constructor(
     summaryGenerationService: SummaryGenerationService,
     dictionaryService: DictionaryService,
   ) {

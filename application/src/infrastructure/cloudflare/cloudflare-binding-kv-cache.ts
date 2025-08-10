@@ -9,7 +9,7 @@ export class CloudflareBindingKvCache<T>
 {
   private readonly namespace: string[];
 
-  constructor(namespace: string[]) {
+  public constructor(namespace: string[]) {
     super();
 
     this.namespace = namespace;

@@ -4,7 +4,7 @@ import type { TextHttpClient } from "./text-http-client.js";
 export class DefaultTextHttpClient implements TextHttpClient {
   private readonly client: HttpClient;
 
-  constructor(client: HttpClient) {
+  public constructor(client: HttpClient) {
     this.client = client;
   }
 

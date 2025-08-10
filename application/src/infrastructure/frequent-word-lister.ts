@@ -10,7 +10,7 @@ const count = 157000;
 export class FrequentWordLister {
   private readonly client: TextHttpClient;
 
-  constructor(client: TextHttpClient) {
+  public constructor(client: TextHttpClient) {
     this.client = client;
   }
 

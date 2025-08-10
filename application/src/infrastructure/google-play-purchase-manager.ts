@@ -33,7 +33,7 @@ export class GooglePlayPurchaseManager {
   private readonly subscriptionId: string;
   private readonly client: androidpublisher_v3.Androidpublisher;
 
-  constructor(
+  public constructor(
     errorReporter: ErrorReporter,
     packageName: string,
     subscriptionId: string,

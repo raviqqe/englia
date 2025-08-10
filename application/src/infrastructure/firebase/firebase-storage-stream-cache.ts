@@ -13,7 +13,7 @@ export class FirebaseStorageStreamCache
   private readonly storage: Storage;
   private readonly directoryName: string;
 
-  constructor(app: App, directoryName: string) {
+  public constructor(app: App, directoryName: string) {
     super();
 
     this.storage = getStorage(app);

@@ -12,7 +12,7 @@ import type { StreamCache } from "./stream-cache.js";
 export class SummaryCache implements DeletableCache {
   private readonly cache: DeletableCache & StreamCache;
 
-  constructor(cache: DeletableCache & StreamCache) {
+  public constructor(cache: DeletableCache & StreamCache) {
     this.cache = cache;
   }
 

@@ -30,7 +30,7 @@ export class FirestoreSearchHistoryRepository
   private readonly auth: Auth;
   private readonly batchSize: number;
 
-  constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
+  public constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
     this.firestore = getFirestore(app);
     this.auth = auth;
     this.batchSize = batchSize;

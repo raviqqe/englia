@@ -7,7 +7,7 @@ export class SubscriptionAvailabilityChecker {
   private readonly currentUserRepository: CurrentUserRepository;
   private readonly purchaseController: PurchaseController;
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     currentUserRepository: CurrentUserRepository,
     purchaseController: PurchaseController,

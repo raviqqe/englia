@@ -6,7 +6,10 @@ export class StreamCachedThesaurusService implements ThesaurusService {
   private readonly service: ThesaurusService;
   private readonly cache: ThesaurusWordStreamCache;
 
-  constructor(service: ThesaurusService, cache: ThesaurusWordStreamCache) {
+  public constructor(
+    service: ThesaurusService,
+    cache: ThesaurusWordStreamCache,
+  ) {
     this.service = service;
     this.cache = cache;
   }

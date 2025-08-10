@@ -27,7 +27,7 @@ export class FirebaseAuthenticationController
   private readonly auth: Auth;
   private signedIn: boolean | null = null;
 
-  constructor(auth: Auth) {
+  public constructor(auth: Auth) {
     this.auth = auth;
     this.auth.onAuthStateChanged((user) => {
       this.signedIn = !!user;

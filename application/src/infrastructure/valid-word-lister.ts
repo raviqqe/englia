@@ -26,7 +26,7 @@ export class ValidWordLister {
   private readonly namespaceId: string;
   private readonly concurrency: number;
 
-  constructor(
+  public constructor(
     jsonHttpClient: JsonHttpClient,
     wordExistenceChecker: WordExistenceChecker,
     accountId: string,

@@ -19,7 +19,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly namespaceId: string;
   private readonly namespace: string[];
 
-  constructor(
+  public constructor(
     accountId: string,
     apiToken: string,
     namespaceId: string,

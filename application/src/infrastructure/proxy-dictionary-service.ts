@@ -5,7 +5,7 @@ import type { ServerApiClient } from "./server-api-client.js";
 export class ProxyDictionaryService implements DictionaryService {
   private readonly client: ServerApiClient;
 
-  constructor(client: ServerApiClient) {
+  public constructor(client: ServerApiClient) {
     this.client = client;
   }
 

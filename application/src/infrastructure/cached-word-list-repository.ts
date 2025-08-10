@@ -19,7 +19,7 @@ export class CachedWordListRepository
   private lists: Record<string, WordList> = {};
   private words: Record<string, Set<string>> = {};
 
-  constructor(repository: WordListRepository) {
+  public constructor(repository: WordListRepository) {
     this.repository = repository;
   }
 

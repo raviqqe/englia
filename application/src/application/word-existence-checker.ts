@@ -5,7 +5,7 @@ import type { DictionaryService } from "~/infrastructure.js";
 export class WordExistenceChecker {
   private readonly dictionaryService: DictionaryService;
 
-  constructor(dictionaryService: DictionaryService) {
+  public constructor(dictionaryService: DictionaryService) {
     this.dictionaryService = dictionaryService;
   }
 

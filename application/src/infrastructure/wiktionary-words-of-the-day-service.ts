@@ -8,7 +8,7 @@ const url =
 export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
   private readonly httpClient: TextHttpClient;
 
-  constructor(httpClient: TextHttpClient) {
+  public constructor(httpClient: TextHttpClient) {
     this.httpClient = httpClient;
   }
 

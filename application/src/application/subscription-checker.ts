@@ -5,7 +5,7 @@ export class SubscriptionChecker {
   private readonly authenticationController: AuthenticationController;
   private readonly currentUserRepository: CurrentUserRepository;
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     currentUserRepository: CurrentUserRepository,
   ) {

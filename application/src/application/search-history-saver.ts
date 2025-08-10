@@ -8,7 +8,7 @@ export class SearchHistorySaver {
   private readonly localSearchHistoryRepository: SearchHistoryRepository;
   private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     localSearchHistoryRepository: SearchHistoryRepository,
     remoteSearchHistoryRepository: SearchHistoryRepository,

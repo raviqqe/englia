@@ -16,7 +16,7 @@ export class FirestoreWordEventRepository implements WordEventRepository {
   private readonly firestore: Firestore;
   private readonly collectionPath: string;
 
-  constructor(app: App, collectionPath: string) {
+  public constructor(app: App, collectionPath: string) {
     this.firestore = getFirestore(app);
     this.collectionPath = collectionPath;
   }

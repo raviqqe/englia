@@ -14,7 +14,7 @@ export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;
   private readonly auth: Auth;
 
-  constructor(app: FirebaseApp, auth: Auth) {
+  public constructor(app: FirebaseApp, auth: Auth) {
     this.firestore = getFirestore(app);
     this.auth = auth;
   }

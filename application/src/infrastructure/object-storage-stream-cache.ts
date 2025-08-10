@@ -11,7 +11,10 @@ export class ObjectStorageStreamCache
   private readonly cache: Cache<string> & DeletableCache;
   private readonly storage: ObjectStorage;
 
-  constructor(cache: Cache<string> & DeletableCache, storage: ObjectStorage) {
+  public constructor(
+    cache: Cache<string> & DeletableCache,
+    storage: ObjectStorage,
+  ) {
     super();
 
     this.cache = cache;

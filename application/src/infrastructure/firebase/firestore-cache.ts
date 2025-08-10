@@ -15,7 +15,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   private readonly collectionPath: string;
   private readonly version: number;
 
-  constructor(app: App, collectionPath: string, version: number) {
+  public constructor(app: App, collectionPath: string, version: number) {
     super();
 
     this.firestore = getFirestore(app);

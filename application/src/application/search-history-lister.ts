@@ -11,7 +11,7 @@ export class SearchHistoryLister {
   private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
   private readonly limit: number;
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     localSearchHistoryRepository: SearchHistoryRepository,
     remoteSearchHistoryRepository: SearchHistoryRepository,

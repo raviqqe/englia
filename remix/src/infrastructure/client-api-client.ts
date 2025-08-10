@@ -14,7 +14,7 @@ import type * as variantApi from "~/app/routes/api.variants/route.js";
 export class ClientApiClient implements infrastructure.ClientApiClient {
   private readonly client: Client;
 
-  constructor(baseUrl?: string) {
+  public constructor(baseUrl?: string) {
     this.client = new Client({ baseUrl });
   }
 
