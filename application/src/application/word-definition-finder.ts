@@ -4,7 +4,7 @@ import type { DictionaryService } from "~/infrastructure.js";
 export class WordDefinitionFinder {
   private readonly dictionaryService: DictionaryService;
 
-  constructor(dictionaryService: DictionaryService) {
+  public constructor(dictionaryService: DictionaryService) {
     this.dictionaryService = dictionaryService;
   }
 

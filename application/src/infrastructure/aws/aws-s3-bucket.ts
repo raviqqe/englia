@@ -12,7 +12,7 @@ export class AwsS3Bucket {
   private readonly namespace: string[];
   private readonly client: S3Client;
 
-  constructor({
+  public constructor({
     accessKeyId,
     bucket,
     endpoint,

@@ -6,7 +6,7 @@ import type { AwsS3Bucket } from "./aws-s3-bucket.js";
 export class AwsS3StreamCache extends StreamCache {
   private readonly bucket: AwsS3Bucket;
 
-  constructor(bucket: AwsS3Bucket) {
+  public constructor(bucket: AwsS3Bucket) {
     super();
 
     this.bucket = bucket;

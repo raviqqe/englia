@@ -16,7 +16,7 @@ export class CacheInitializer {
   private readonly domain: string;
   private readonly concurrency: number;
 
-  constructor(
+  public constructor(
     frequentWordLister: FrequentWordLister,
     client: HttpClient,
     logger: Logger,

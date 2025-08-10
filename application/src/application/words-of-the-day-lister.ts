@@ -8,7 +8,7 @@ export class WordsOfTheDayLister {
   private readonly cache: Cache<string[]>;
   private readonly errorReporter: ErrorReporter;
 
-  constructor(
+  public constructor(
     service: WordsOfTheDayService,
     cache: Cache<string[]>,
     errorReporter: ErrorReporter,

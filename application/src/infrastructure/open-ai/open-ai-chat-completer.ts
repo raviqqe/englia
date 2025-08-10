@@ -6,7 +6,7 @@ export class OpenAiChatCompleter {
   private readonly openAi: OpenAI;
   private readonly temperature: number = defaultTemperature;
 
-  constructor(openAi: OpenAI, temperature: number = defaultTemperature) {
+  public constructor(openAi: OpenAI, temperature: number = defaultTemperature) {
     this.openAi = openAi;
     this.temperature = temperature;
   }

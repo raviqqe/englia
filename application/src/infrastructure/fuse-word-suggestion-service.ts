@@ -11,7 +11,7 @@ interface FuseIndex {
 export class FuseWordSuggestionService implements WordSuggestionService {
   private readonly fuse: Fuse<string>;
 
-  constructor(words: string[], index: FuseIndex) {
+  public constructor(words: string[], index: FuseIndex) {
     this.fuse = new Fuse(words, options, Fuse.parseIndex(index));
   }
 

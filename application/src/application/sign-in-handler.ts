@@ -8,7 +8,7 @@ export class SignInHandler {
   private readonly authenticationController: AuthenticationController;
   private readonly caches: CachedRepository[];
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     caches: CachedRepository[],
   ) {

@@ -10,7 +10,7 @@ export class PaymentApiClient implements infrastructure.PaymentApiClient {
   private readonly auth: Auth;
   private readonly client: Client;
 
-  constructor(auth: Auth, baseUrl: string) {
+  public constructor(auth: Auth, baseUrl: string) {
     this.auth = auth;
     this.client = new Client(async () => ({
       baseUrl,

@@ -9,7 +9,7 @@ export class CachedExampleGenerationService
   private readonly service: ExampleGenerationService;
   private readonly cache: ExampleCache;
 
-  constructor(service: ExampleGenerationService, cache: ExampleCache) {
+  public constructor(service: ExampleGenerationService, cache: ExampleCache) {
     this.service = service;
     this.cache = cache;
   }

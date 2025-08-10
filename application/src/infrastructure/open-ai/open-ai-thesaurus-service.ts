@@ -15,7 +15,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
   private readonly limit: number;
   private readonly antonyms: boolean;
 
-  constructor(
+  public constructor(
     chatCompleter: OpenAiChatCompleter,
     limit: number,
     antonyms: boolean,

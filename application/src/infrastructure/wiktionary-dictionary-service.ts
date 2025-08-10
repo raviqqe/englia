@@ -7,7 +7,7 @@ import type { DictionaryService } from "./dictionary-service.js";
 export class WiktionaryDictionaryService implements DictionaryService {
   private readonly wiktionaryPageFetcher: WiktionaryPageFetcher;
 
-  constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
+  public constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
     this.wiktionaryPageFetcher = wiktionaryPageFetcher;
   }
 

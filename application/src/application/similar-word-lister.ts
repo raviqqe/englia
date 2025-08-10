@@ -11,7 +11,7 @@ export class SimilarWordLister {
   private readonly cache: Cache<string[]>;
   private readonly limit: number;
 
-  constructor(
+  public constructor(
     suggestionService: WordSuggestionService,
     cache: Cache<string[]>,
     limit: number,

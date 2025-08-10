@@ -4,7 +4,7 @@ import { type Auth, getAuth } from "firebase-admin/auth";
 export class HttpRequestAuthorizer {
   private readonly auth: Auth;
 
-  constructor(app: App) {
+  public constructor(app: App) {
     this.auth = getAuth(app);
   }
 

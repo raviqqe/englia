@@ -15,7 +15,7 @@ const wordSchema = object({
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   private readonly limit: number;
 
-  constructor(limit: number) {
+  public constructor(limit: number) {
     this.limit = limit;
   }
 

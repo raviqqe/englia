@@ -8,7 +8,7 @@ import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.j
 export class ServerApiClient implements application.ServerApiClient {
   private readonly client: Client;
 
-  constructor(baseUrl: string) {
+  public constructor(baseUrl: string) {
     this.client = new Client({ baseUrl });
   }
 

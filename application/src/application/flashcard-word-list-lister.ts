@@ -7,7 +7,7 @@ export class FlashcardWordListLister {
   private readonly wordListLister: WordListLister;
   private readonly wordListRepository: WordListRepository;
 
-  constructor(
+  public constructor(
     wordListLister: WordListLister,
     wordListRepository: WordListRepository,
   ) {

@@ -7,7 +7,7 @@ import type {
 export class DefaultJsonHttpClient implements JsonHttpClient {
   private readonly client: HttpClient;
 
-  constructor(client: HttpClient) {
+  public constructor(client: HttpClient) {
     this.client = client;
   }
 

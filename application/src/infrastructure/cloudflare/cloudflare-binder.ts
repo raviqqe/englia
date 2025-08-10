@@ -5,7 +5,7 @@ export class CloudflareBinder {
   private static readonly kvStorage = new AsyncLocalStorage<KVNamespace>();
   private readonly kv: KVNamespace;
 
-  constructor(kv: KVNamespace) {
+  public constructor(kv: KVNamespace) {
     this.kv = kv;
   }
 

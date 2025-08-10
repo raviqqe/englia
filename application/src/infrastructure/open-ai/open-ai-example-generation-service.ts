@@ -11,7 +11,7 @@ export class OpenAiExampleGenerationService
   private readonly chatCompleter: OpenAiChatCompleter;
   private readonly temperature?: number;
 
-  constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
+  public constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
     this.chatCompleter = chatCompleter;
     this.temperature = temperature;
   }

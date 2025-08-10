@@ -8,7 +8,7 @@ export class ThesaurusWordLister {
   private readonly existenceChecker: WordExistenceChecker;
   private readonly canonicalFormFinder: CanonicalFormFinder;
 
-  constructor(
+  public constructor(
     service: ThesaurusService,
     existenceChecker: WordExistenceChecker,
     canonicalFormFinder: CanonicalFormFinder,

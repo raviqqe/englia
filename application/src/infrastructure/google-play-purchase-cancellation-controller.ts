@@ -8,7 +8,7 @@ export class GooglePlayPurchaseCancellationController
   private readonly packageName: string;
   private readonly itemId: string;
 
-  constructor(packageName: string, itemId: string) {
+  public constructor(packageName: string, itemId: string) {
     this.packageName = packageName;
     this.itemId = itemId;
   }

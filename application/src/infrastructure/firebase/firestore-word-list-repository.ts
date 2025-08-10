@@ -43,7 +43,7 @@ export class FirestoreWordListRepository implements WordListRepository {
   private readonly listBatchSize: number;
   private readonly wordBatchSize: number;
 
-  constructor(
+  public constructor(
     app: FirebaseApp,
     auth: Auth,
     listBatchSize: number,

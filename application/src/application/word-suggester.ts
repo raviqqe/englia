@@ -5,7 +5,7 @@ export class WordSuggester {
   private readonly suggestionService: WordSuggestionService;
   private readonly limit: number;
 
-  constructor(suggestionService: WordSuggestionService, limit: number) {
+  public constructor(suggestionService: WordSuggestionService, limit: number) {
     this.suggestionService = suggestionService;
     this.limit = limit;
   }

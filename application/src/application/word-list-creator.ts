@@ -8,7 +8,7 @@ export class WordListCreator {
   private readonly authenticationController: AuthenticationController;
   private readonly wordListRepository: WordListRepository;
 
-  constructor(
+  public constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {

@@ -9,7 +9,7 @@ export class CachedSearchHistoryRepository
   private readonly repository: SearchHistoryRepository;
   private words: SavedWord[] = [];
 
-  constructor(repository: SearchHistoryRepository) {
+  public constructor(repository: SearchHistoryRepository) {
     this.repository = repository;
   }
 

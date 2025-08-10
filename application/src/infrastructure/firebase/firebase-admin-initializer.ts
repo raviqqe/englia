@@ -3,7 +3,7 @@ import { type App, cert, initializeApp } from "firebase-admin/app";
 export class FirebaseAdminInitializer {
   private readonly keyFile?: string;
 
-  constructor(keyFile?: string) {
+  public constructor(keyFile?: string) {
     this.keyFile = keyFile;
   }
 

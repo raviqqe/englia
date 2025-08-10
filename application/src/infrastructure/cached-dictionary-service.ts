@@ -5,7 +5,7 @@ export class CachedDictionaryService implements DictionaryService {
   private readonly dictionaryService: DictionaryService;
   private readonly cache: Cache<WordDefinition | null>;
 
-  constructor(
+  public constructor(
     dictionaryService: DictionaryService,
     cache: Cache<WordDefinition | null>,
   ) {

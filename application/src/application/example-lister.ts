@@ -16,7 +16,7 @@ export class ExampleLister {
   private readonly canonicalFormFinder: CanonicalFormFinder;
   private readonly eventRepository?: WordEventRepository;
 
-  constructor(
+  public constructor(
     service: ExampleGenerationService,
     wordVariantLister: WordVariantLister,
     canonicalFormFinder: CanonicalFormFinder,

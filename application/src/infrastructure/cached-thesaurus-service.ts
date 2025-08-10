@@ -6,7 +6,10 @@ export class CachedThesaurusService implements ThesaurusService {
   private readonly service: ThesaurusService;
   private readonly cache: IterableCache<ThesaurusWord>;
 
-  constructor(service: ThesaurusService, cache: IterableCache<ThesaurusWord>) {
+  public constructor(
+    service: ThesaurusService,
+    cache: IterableCache<ThesaurusWord>,
+  ) {
     this.service = service;
     this.cache = cache;
   }

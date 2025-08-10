@@ -13,7 +13,7 @@ export class CachedSummaryGenerationService
   private readonly cache: SummaryCache;
   private readonly minimumCharacterCount: number;
 
-  constructor(
+  public constructor(
     service: SummaryGenerationService,
     cache: SummaryCache,
     minimumCharacterCount: number,
