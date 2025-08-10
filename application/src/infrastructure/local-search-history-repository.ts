@@ -1,6 +1,6 @@
 import type { SavedWord } from "@dictionary/domain";
-import type { SearchHistoryRepository } from "./search-history-repository.js";
 import { array, object, parse, pipe, string, transform } from "valibot";
+import type { SearchHistoryRepository } from "./search-history-repository.js";
 
 const key = "search-history-v3";
 
