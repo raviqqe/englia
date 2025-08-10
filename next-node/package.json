@@ -17,8 +17,8 @@
     "test": "echo No test found"
   },
   "dependencies": {
-    "@dictionary/application": "file:../application",
-    "@dictionary/domain": "file:../domain",
+    "@dictionary/application": "workspace:*",
+    "@dictionary/domain": "workspace:*",
     "@raviqqe/loscore": "^0.2.12",
     "@vercel/og": "^0.8.5",
     "firebase": "^12.1.0",
