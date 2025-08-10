@@ -1,8 +1,7 @@
 {
   "name": "dictionary",
   "engines": {
-    "node": ">=24.3.0",
-    "pnpm": ">=10.14.0"
+    "node": ">=24.3.0"
   },
   "type": "module",
   "workspaces": [
