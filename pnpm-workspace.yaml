@@ -5,3 +5,15 @@ packages:
   - application
   - next-node
   - remix
+
+onlyBuiltDependencies:
+  - '@firebase/util'
+  - '@parcel/watcher'
+  - core-js
+  - esbuild
+  - nx
+  - protobufjs
+  - puppeteer
+  - re2
+  - sharp
+  - workerd
