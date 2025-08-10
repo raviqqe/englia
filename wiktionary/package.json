@@ -24,8 +24,8 @@
     "test:parse": "tsx src/scripts/parse.ts"
   },
   "dependencies": {
-    "@dictionary/domain": "workspace:*",
-    "@dictionary/http": "workspace:*",
+    "@dictionary/domain": "file:../domain",
+    "@dictionary/http": "file:../http",
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/parsdown": "^1.3.8",
     "css-select": "^6.0.0",
