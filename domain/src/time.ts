@@ -1,5 +1,11 @@
 import { TZDate } from "@date-fns/tz";
-import { addDays, differenceInDays, startOfDay, subDays } from "date-fns";
+import {
+  addDays,
+  differenceInDays,
+  isEqual,
+  startOfDay,
+  subDays,
+} from "date-fns";
 import { range } from "es-toolkit";
 
 export const today = (): Date => startOfDay(new TZDate());
@@ -7,9 +13,9 @@ export const today = (): Date => startOfDay(new TZDate());
 export const yesterday = (): Date => subDays(startOfDay(new Date()), 1);
 
 export const formatDate = (time: Date): string =>
-  time === today()
+  isEqual(time, today())
     ? "Today"
-    : time === yesterday()
+    : isEqual(time, yesterday())
       ? "Yesterday"
       : time.toDateString();
 

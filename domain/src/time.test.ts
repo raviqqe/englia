@@ -1,10 +1,21 @@
 import { TZDate } from "@date-fns/tz";
-import { differenceInDays, formatDate, startOfDay } from "date-fns";
+import {
+  differenceInDays,
+  formatDate as formatDateFnDate,
+  startOfDay,
+} from "date-fns";
 import { describe, expect, it } from "vitest";
-import { inclusiveDayRange, today, yesterday } from "./time.js";
+import { formatDate, inclusiveDayRange, today, yesterday } from "./time.js";
 
 it("returns today", () => {
   expect(differenceInDays(today(), yesterday())).toBe(1);
+});
+
+describe(formatDate.name, () => {
+  it("returns predefined dates", () => {
+    expect(formatDate(today())).toBe("Today");
+    expect(formatDate(yesterday())).toBe("Yesterday");
+  });
 });
 
 describe(inclusiveDayRange.name, () => {
@@ -29,7 +40,7 @@ describe(inclusiveDayRange.name, () => {
       inclusiveDayRange(
         new TZDate("2025-01-01", timezone),
         new TZDate("2025-01-03", timezone),
-      ).map((date) => formatDate(date, "yyyy-MM-dd")),
+      ).map((date) => formatDateFnDate(date, "yyyy-MM-dd")),
     ).toEqual(["2025-01-01", "2025-01-02", "2025-01-03"]);
   });
 });
