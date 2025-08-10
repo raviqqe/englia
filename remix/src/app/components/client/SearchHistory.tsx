@@ -45,9 +45,10 @@ export const SearchHistory = ({ preview, renderWord }: Props): JSX.Element => {
     () =>
       domain
         .inclusiveDayRange(
-          new Date(),
           minBy(words ?? [], (word) => word.time.getTime())?.time ?? new Date(),
+          new Date(),
         )
+        .toReversed()
         .map((time) => ({ name: domain.formatDate(time), time })),
     [words],
   );
