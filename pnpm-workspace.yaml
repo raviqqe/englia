@@ -1,7 +1,0 @@
-packages:
-  - domain
-  - http
-  - wiktionary
-  - application
-  - next-node
-  - remix
