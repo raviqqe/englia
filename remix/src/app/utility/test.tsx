@@ -5,6 +5,7 @@ import { createRoutesStub } from "react-router";
 export const renderRemix = (element: JSX.Element): RenderResult => {
   const Remix = createRoutesStub([
     {
+      // biome-ignore lint/style/useNamingConvention: External API
       Component: () => element,
       path: "/",
     },

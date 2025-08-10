@@ -42,6 +42,7 @@ export class AwsS3Bucket {
   public async get(key: string): Promise<ByteStream | undefined> {
     try {
       const { Body } = await this.client.send(
+        // biome-ignore lint/style/useNamingConvention: External API
         new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
       );
 
@@ -58,15 +59,18 @@ export class AwsS3Bucket {
   public async set(key: string, value: Uint8Array): Promise<void> {
     await this.client.send(
       new PutObjectCommand({
+        // biome-ignore-start lint/style/useNamingConvention: External API
         Body: value,
         Bucket: this.bucket,
         Key: this.getKey(key),
+        // biome-ignore-end lint/style/useNamingConvention: External API
       }),
     );
   }
 
   public async delete(key: string): Promise<void> {
     await this.client.send(
+      // biome-ignore lint/style/useNamingConvention: External API
       new DeleteObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
     );
   }

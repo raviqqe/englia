@@ -24,6 +24,7 @@ export default defineConfig({
   ],
   testDir: "./playwright",
   use: {
+    // biome-ignore lint/style/useNamingConvention: External API
     baseURL: `https://${configuration.domain.main}`,
   },
 });

@@ -2,7 +2,7 @@ import classNames from "classnames";
 import type { JSX } from "react";
 import { AndroidAppBadge } from "./AndroidAppBadge.js";
 import styles from "./ApplicationBadgeSet.module.css";
-import { IOsAppBadge } from "./IOsAppBadge.js";
+import { IosAppBadge } from "./IosAppBadge.js";
 import { WebAppBadge } from "./WebAppBadge.js";
 import { WindowsAppBadge } from "./WindowsAppBadge.js";
 
@@ -14,7 +14,7 @@ export const ApplicationBadgeSet = ({ className }: Props): JSX.Element => (
   <div className={classNames(styles.root, className)}>
     <WebAppBadge />
     <AndroidAppBadge />
-    <IOsAppBadge />
+    <IosAppBadge />
     <WindowsAppBadge />
   </div>
 );
