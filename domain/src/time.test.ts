@@ -1,7 +1,7 @@
+import { TZDate } from "@date-fns/tz";
+import { differenceInDays, formatDate, startOfDay } from "date-fns";
 import { describe, expect, it } from "vitest";
 import { inclusiveDayRange, today, yesterday } from "./time.js";
-import { differenceInDays, formatDate, startOfDay } from "date-fns";
-import { TZDate } from "@date-fns/tz";
 
 it("returns today", () => {
   expect(differenceInDays(today(), yesterday())).toBe(1);
