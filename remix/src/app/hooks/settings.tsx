@@ -80,7 +80,6 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   };
 
   const focused = useWindowFocus();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: The reload function does not change.
   useEffect(() => {
     if (focused) {
       reload();
