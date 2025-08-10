@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import { normalizeText } from "@dictionary/domain";
 import classNames from "classnames";
-import { type JSX, useCallback, useEffect, useRef, useState } from "react";
+import { type JSX, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { sanitizeInput } from "~/app/utility.js";
 import styles from "./SearchBar.module.css";
@@ -23,16 +23,13 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
     decodeURIComponent(parameters.get("word") ?? ""),
   );
   const interacted = useRef<boolean>(false);
-  const submit = useCallback(
-    (word: string): void => onSubmit(normalizeWord(word)),
-    [onSubmit],
-  );
+  const submit = useRef((word: string) => onSubmit(normalizeWord(word)));
 
   useEffect(() => {
     if (interacted.current) {
-      submit(word);
+      submit.current(word);
     }
-  }, [word, submit]);
+  }, [word]);
 
   return (
     <form
@@ -41,7 +38,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
         event.preventDefault();
 
         if (normalizeText(word)) {
-          submit(word);
+          submit.current(word);
         }
       }}
     >
