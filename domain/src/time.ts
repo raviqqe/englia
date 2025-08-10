@@ -1,7 +1,10 @@
-import { addDays, differenceInDays, startOfDay } from "date-fns";
+import { TZDate } from "@date-fns/tz";
+import { addDays, differenceInDays, startOfDay, subDays } from "date-fns";
 import { range } from "es-toolkit";
 
-export const getToday = (): Date => startOfDay(new Date());
+export const today = (): Date => startOfDay(new TZDate());
+
+export const yesterday = (): Date => subDays(startOfDay(new Date()), 1);
 
 export const inclusiveDayRange = (start: Date, end: Date): Date[] => {
   const startDay = startOfDay(start);
