@@ -67,7 +67,7 @@
     "valibot": "^1.1.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250809.0",
+    "@cloudflare/workers-types": "^4.20250810.0",
     "@rslib/core": "^0.11.2",
     "@types/node": "^24.2.1",
     "@types/tiny-async-pool": "^2.0.3",
