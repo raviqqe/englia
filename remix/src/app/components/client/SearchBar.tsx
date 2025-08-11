@@ -43,7 +43,7 @@ export const SearchBar = ({ className, onSubmit }: Props): JSX.Element => {
       }}
     >
       <input
-        autocapitalize="off"
+        autoCapitalize="off"
         className={styles.input}
         list={listId}
         maxLength={configuration.limit.wordLength}
