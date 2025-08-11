@@ -8,7 +8,7 @@ import styles from "./SearchBar.module.css";
 import { WordSuggestionList } from "./WordSuggestionList.js";
 
 const normalizeWord = (word: string): string =>
-  normalizeText(sanitizeInput(word)).toLocaleLowerCase();
+  normalizeText(sanitizeInput(word));
 
 interface Props {
   className?: string;
