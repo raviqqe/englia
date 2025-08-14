@@ -39,6 +39,4 @@ export const cloudflare = {
   },
 };
 
-export const openAiApiKey = validateVariable(
-  import.meta.env.VITE_OPENAI_API_KEY,
-);
+export const openAiApiKey = validateVariable(import.meta.env.OPENAI_API_KEY);
