@@ -4,7 +4,7 @@ import {
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
 import { beforeEach, bench, describe } from "vitest";
-import * as environment from "~/environment.js";
+import * as environment from "~/environment/edge.js";
 
 const getKey = "foo";
 const setKey = "bar";

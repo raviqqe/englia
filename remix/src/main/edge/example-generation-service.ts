@@ -7,7 +7,7 @@ import {
   type ExampleGenerationService,
   OpenAiExampleGenerationService,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment.js";
+import * as environment from "~/environment/edge.js";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export const exampleGenerationService: ExampleGenerationService =

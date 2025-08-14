@@ -2,7 +2,7 @@ import {
   CloudflareKvCache,
   measureTime,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment.js";
+import * as environment from "~/environment/edge.js";
 
 const key = "foo";
 
