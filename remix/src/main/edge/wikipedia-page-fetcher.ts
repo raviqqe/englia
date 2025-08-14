@@ -5,7 +5,7 @@ import {
 } from "@dictionary/application/infrastructure";
 import { CloudflareBindingKvCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
-import * as environment from "~/environment.js";
+import * as environment from "~/environment/edge.js";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 
 // TODO Rename this to `WikipediaService`?

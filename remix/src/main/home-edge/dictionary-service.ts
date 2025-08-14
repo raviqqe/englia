@@ -9,7 +9,7 @@ import {
 import { CloudflareBindingKvCache } from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
-import * as environment from "~/environment.js";
+import * as environment from "~/environment/edge.js";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 
 export const dictionaryService: DictionaryService = new CachedDictionaryService(
