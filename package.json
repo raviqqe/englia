@@ -19,7 +19,7 @@
     "test": "nx run-many -t test --run"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.1.4",
+    "@biomejs/biome": "^2.2.0",
     "@raviqqe/biome-config": "^2.0.16",
     "cspell": "^9.2.0",
     "nx": "^21.4.0"
