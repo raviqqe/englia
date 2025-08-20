@@ -4,8 +4,8 @@ import { HttpError } from "./http-error.js";
 export class FetchHttpClient implements HttpClient {
   private readonly headers: HeadersInit;
 
-  public constructor(headers: HeadersInit) {
-    this.headers = headers;
+  public constructor(headers?: HeadersInit) {
+    this.headers = headers ?? {};
   }
 
   public async fetch(
