@@ -1,5 +1,5 @@
 import { FetchHttpClient, type HttpClient } from "@dictionary/http";
 
 export const httpClient: HttpClient = new FetchHttpClient({
-  "user-agent": "Englia dictionary",
+  "user-agent": "englia dictionary",
 });
