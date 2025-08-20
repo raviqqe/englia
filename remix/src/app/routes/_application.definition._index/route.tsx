@@ -1,5 +1,5 @@
 import configuration from "@dictionary/application/configuration";
-import { type JSX, Suspense } from "react";
+import { type JSX, Suspense, type FC } from "react";
 import { Await, data, useLoaderData } from "react-router";
 import { Loading } from "~/app/components/Loading.js";
 import { Title } from "~/app/components/Title.js";
@@ -8,6 +8,8 @@ import { WordsOfTheDay } from "~/app/components/WordsOfTheDay.js";
 import { buildQueryRouteHeaders, type RouterData } from "~/app/utility.js";
 import { wordsOfTheDayLister } from "~/main/edge/words-of-the-day-lister.js";
 import styles from "./route.module.scss";
+import { Route } from "./+types/route.js";
+import { ErrorMessage } from "~/app/components/ErrorMessage.js";
 
 export { headers } from "~/app/root.js";
 
@@ -43,3 +45,7 @@ export default (): JSX.Element => {
     </div>
   );
 };
+
+export const ErrorBoundary: FC<Route.ErrorBoundaryProps> = ({
+  error,
+}: Route.ErrorBoundaryProps) => <ErrorMessage error={error} />;
