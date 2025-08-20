@@ -2,6 +2,8 @@ import type { HttpClient, HttpRequestOptions } from "./http-client.js";
 import { HttpError } from "./http-error.js";
 
 export class FetchHttpClient implements HttpClient {
+  constructor(headers: {}) {}
+
   public async fetch(
     url: string,
     options?: HttpRequestOptions,
