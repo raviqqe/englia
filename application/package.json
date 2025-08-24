@@ -47,7 +47,7 @@
     "@dictionary/http": "file:../http",
     "@dictionary/wiktionary": "file:../wiktionary",
     "@googleapis/androidpublisher": "^29.3.0",
-    "@raviqqe/hidash": "^2.0.2",
+    "@raviqqe/hidash": "^2.0.4",
     "@raviqqe/loscore": "^0.2.12",
     "@raviqqe/prompt-engine": "^0.2.1",
     "@raviqqe/tsconfig": "^2.0.1",
