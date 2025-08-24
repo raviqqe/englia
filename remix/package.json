@@ -25,11 +25,11 @@
     "deploy": "firebase deploy"
   },
   "dependencies": {
-    "@dictionary/application": "file:../application",
-    "@dictionary/domain": "file:../domain",
-    "@dictionary/http": "file:../http",
-    "@dictionary/next-node": "file:../next-node",
-    "@dictionary/wiktionary": "file:../wiktionary",
+    "@dictionary/application": "workspace:*",
+    "@dictionary/domain": "workspace:*",
+    "@dictionary/http": "workspace:*",
+    "@dictionary/next-node": "workspace:*",
+    "@dictionary/wiktionary": "workspace:*",
     "@fontsource-variable/inter": "^5.2.6",
     "@fontsource-variable/montserrat": "^5.2.6",
     "@fontsource-variable/roboto-slab": "^5.2.6",
