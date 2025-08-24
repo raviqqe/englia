@@ -30,7 +30,7 @@ export class AwsS3Bucket {
     });
   }
 
-  public async get(key: string): Promise<ByteStream | undefined> {
+  public async get(key: string): Promise<ByteStream | null> {
     const response = await this.client.fetch(
       `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
     );
