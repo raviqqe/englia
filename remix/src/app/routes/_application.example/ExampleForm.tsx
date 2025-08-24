@@ -12,6 +12,7 @@ interface Props {
   className?: string;
 }
 
+// biome-ignore-start lint/correctness/useUniqueElementIds: IDs used as query parameters.
 export const ExampleForm = ({ className }: Props): JSX.Element => (
   <ExampleFormProvider>
     <Form buttons={<Button type="submit">View</Button>} className={className}>
@@ -36,3 +37,4 @@ export const ExampleForm = ({ className }: Props): JSX.Element => (
     </Form>
   </ExampleFormProvider>
 );
+// biome-ignore-end lint/correctness/useUniqueElementIds: IDs used as query parameters.
