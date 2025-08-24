@@ -22,7 +22,7 @@ export class OpenAiChatCompleter {
           role: "user",
         },
       ],
-      model: "gpt-4o",
+      model: "gpt-5",
       stream: true,
       temperature,
     });
