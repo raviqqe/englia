@@ -30,16 +30,16 @@ export class AwsS3Bucket {
     });
   }
 
-  public async get(key: string): Promise<ByteStream | null> {
+  public async get(key: string): Promise<ByteStream | undefined> {
     const response = await this.client.fetch(this.getUrl(key));
 
     if (response.status === 404) {
-      return null;
+      return undefined;
     } else if (!response.ok) {
       throw new Error(`Failed to fetch object: ${response.statusText}`);
     }
 
-    return response.body;
+    return response.body ?? undefined;
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
