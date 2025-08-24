@@ -2,7 +2,7 @@ import type { OpenAI } from "openai";
 
 type Model = Parameters<OpenAI["chat"]["completions"]["create"]>[0]["model"];
 
-const defaultTemperature = 0.05;
+const defaultTemperature = 1;
 
 export class OpenAiChatCompleter {
   private readonly openAi: OpenAI;
