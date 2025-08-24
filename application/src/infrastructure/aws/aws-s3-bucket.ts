@@ -31,9 +31,7 @@ export class AwsS3Bucket {
   }
 
   public async get(key: string): Promise<ByteStream | undefined> {
-    const response = await this.client.fetch(
-      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
-    );
+    const response = await this.client.fetch(this.getUrl(key));
 
     if (response.status === 404) {
       return undefined;
@@ -41,17 +39,14 @@ export class AwsS3Bucket {
       throw new Error(`Failed to fetch object: ${response.statusText}`);
     }
 
-    return response.body as unknown as ByteStream;
+    return response.body ?? undefined;
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
-    const response = await this.client.fetch(
-      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
-      {
-        body: value as Uint8Array<ArrayBuffer>,
-        method: "put",
-      },
-    );
+    const response = await this.client.fetch(this.getUrl(key), {
+      body: value as Uint8Array<ArrayBuffer>,
+      method: "put",
+    });
 
     if (!response.ok) {
       throw new Error(`Failed to upload object: ${response.statusText}`);
@@ -59,17 +54,16 @@ export class AwsS3Bucket {
   }
 
   public async delete(key: string): Promise<void> {
-    const response = await this.client.fetch(
-      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
-      { method: "delete" },
-    );
+    const response = await this.client.fetch(this.getUrl(key), {
+      method: "delete",
+    });
 
     if (!response.ok) {
       throw new Error(`Failed to delete object: ${response.statusText}`);
     }
   }
 
-  private getKey(key: string): string {
-    return [...this.namespace, key].map(encodeURIComponent).join("/");
+  private getUrl(key: string): string {
+    return `${this.endpoint}/${this.bucket}/${[...this.namespace, key].map(encodeURIComponent).join("/")}`;
   }
 }
