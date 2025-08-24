@@ -1,4 +1,3 @@
-import configuration from "@dictionary/application/configuration";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
@@ -13,10 +12,7 @@ const [, , word] = parse(
 );
 
 for await (const delta of new OpenAiExampleGenerationService(
-  new OpenAiChatCompleter(
-    new OpenAI({ apiKey }),
-    configuration.ai.example.temperature,
-  ),
+  new OpenAiChatCompleter(new OpenAI({ apiKey })),
 ).generate(word, [], {})) {
   process.stdout.write(delta);
 }
