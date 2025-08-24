@@ -48,7 +48,7 @@
     "@dictionary/wiktionary": "file:../wiktionary",
     "@googleapis/androidpublisher": "^29.3.0",
     "@raviqqe/hidash": "^2.0.2",
-    "@raviqqe/loscore": "^0.2.12",
+    "@raviqqe/loscore": "^0.2.14",
     "@raviqqe/prompt-engine": "^0.2.1",
     "@raviqqe/tsconfig": "^2.0.1",
     "capture-website": "^4.1.0",

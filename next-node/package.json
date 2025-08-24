@@ -19,7 +19,7 @@
   "dependencies": {
     "@dictionary/application": "file:../application",
     "@dictionary/domain": "file:../domain",
-    "@raviqqe/loscore": "^0.2.12",
+    "@raviqqe/loscore": "^0.2.14",
     "@vercel/og": "^0.8.5",
     "firebase": "^12.1.0",
     "next": "^15.4.6",

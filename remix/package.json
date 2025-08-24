@@ -37,7 +37,7 @@
     "@fontsource/ubuntu-mono": "^5.2.6",
     "@mdx-js/rollup": "^3.1.0",
     "@nasa-gcn/remix-seo": "^2.0.1",
-    "@raviqqe/loscore": "^0.2.12",
+    "@raviqqe/loscore": "^0.2.14",
     "@raviqqe/react-hooks": "^0.6.5",
     "@react-router/cloudflare": "^7.8.2",
     "@sentry/cloudflare": "^10.5.0",
