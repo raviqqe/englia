@@ -1,14 +1,21 @@
-import { AwsClient } from "aws4fetch";
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  NoSuchKey,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 import type { ByteStream } from "../byte-stream.js";
 
 export class AwsS3Bucket {
   private readonly bucket: string;
   private readonly namespace: string[];
-  private readonly client: AwsClient;
+  private readonly client: S3Client;
 
   public constructor({
     accessKeyId,
     bucket,
+    endpoint,
     namespace,
     secretAccessKey,
   }: {
@@ -20,11 +27,15 @@ export class AwsS3Bucket {
   }) {
     this.bucket = bucket;
     this.namespace = namespace;
-    this.client = new AwsClient({
-      accessKeyId,
+    this.client = new S3Client({
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+      },
+      endpoint,
       region: "auto",
-      secretAccessKey,
-      service: "s3",
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
     });
   }
 

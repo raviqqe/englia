@@ -42,6 +42,7 @@
     "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "~3.837.0",
     "@dictionary/domain": "workspace:*",
     "@dictionary/http": "workspace:*",
     "@dictionary/wiktionary": "workspace:*",
@@ -50,7 +51,6 @@
     "@raviqqe/loscore": "^0.2.14",
     "@raviqqe/prompt-engine": "^0.2.4",
     "@raviqqe/tsconfig": "^2.0.1",
-    "aws4fetch": "^1.0.20",
     "capture-website": "^4.2.0",
     "es-toolkit": "^1.39.10",
     "fastest-levenshtein": "^1.0.16",
