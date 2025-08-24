@@ -27,6 +27,7 @@ const summaryFinder = new SummaryFinder(
   new OpenAiSummaryGenerationService(
     new OpenAiChatCompleter(
       new OpenAI({ apiKey }),
+      configuration.ai.model,
       configuration.ai.temperature,
     ),
   ),
