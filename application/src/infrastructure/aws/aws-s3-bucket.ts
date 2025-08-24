@@ -1,16 +1,11 @@
-import {
-  DeleteObjectCommand,
-  GetObjectCommand,
-  NoSuchKey,
-  PutObjectCommand,
-  S3Client,
-} from "@aws-sdk/client-s3";
+import { AwsClient } from "aws4fetch";
 import type { ByteStream } from "../byte-stream.js";
 
 export class AwsS3Bucket {
   private readonly bucket: string;
   private readonly namespace: string[];
-  private readonly client: S3Client;
+  private readonly client: AwsClient;
+  private readonly endpoint: string;
 
   public constructor({
     accessKeyId,
@@ -26,53 +21,52 @@ export class AwsS3Bucket {
     secretAccessKey: string;
   }) {
     this.bucket = bucket;
+    this.endpoint = endpoint;
     this.namespace = namespace;
-    this.client = new S3Client({
-      credentials: {
-        accessKeyId,
-        secretAccessKey,
-      },
-      endpoint,
-      region: "auto",
-      requestChecksumCalculation: "WHEN_REQUIRED",
-      responseChecksumValidation: "WHEN_REQUIRED",
+    this.client = new AwsClient({
+      accessKeyId,
+      secretAccessKey,
+      service: "s3",
     });
   }
 
   public async get(key: string): Promise<ByteStream | undefined> {
-    try {
-      const { Body } = await this.client.send(
-        // biome-ignore lint/style/useNamingConvention: External API
-        new GetObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
-      );
+    const response = await this.client.fetch(
+      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
+    );
 
-      return Body?.transformToWebStream();
-    } catch (error) {
-      if (error instanceof NoSuchKey) {
-        return undefined;
-      }
-
-      throw error;
+    if (response.status === 404) {
+      return undefined;
+    } else if (!response.ok) {
+      throw new Error(`Failed to fetch object: ${response.statusText}`);
     }
+
+    return response.body as unknown as ByteStream;
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
-    await this.client.send(
-      new PutObjectCommand({
-        // biome-ignore-start lint/style/useNamingConvention: External API
-        Body: value,
-        Bucket: this.bucket,
-        Key: this.getKey(key),
-        // biome-ignore-end lint/style/useNamingConvention: External API
-      }),
+    const response = await this.client.fetch(
+      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
+      {
+        body: value as Uint8Array<ArrayBuffer>,
+        method: "put",
+      },
     );
+
+    if (!response.ok) {
+      throw new Error(`Failed to upload object: ${response.statusText}`);
+    }
   }
 
   public async delete(key: string): Promise<void> {
-    await this.client.send(
-      // biome-ignore lint/style/useNamingConvention: External API
-      new DeleteObjectCommand({ Bucket: this.bucket, Key: this.getKey(key) }),
+    const response = await this.client.fetch(
+      `${this.endpoint}/${this.bucket}/${this.getKey(key)}`,
+      { method: "delete" },
     );
+
+    if (!response.ok) {
+      throw new Error(`Failed to delete object: ${response.statusText}`);
+    }
   }
 
   private getKey(key: string): string {
