@@ -36,12 +36,12 @@ export class AwsS3Bucket {
     );
 
     if (response.status === 404) {
-      return undefined;
+      return null;
     } else if (!response.ok) {
       throw new Error(`Failed to fetch object: ${response.statusText}`);
     }
 
-    return response.body as unknown as ByteStream;
+    return response.body;
   }
 
   public async set(key: string, value: Uint8Array): Promise<void> {
