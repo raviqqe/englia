@@ -43,9 +43,9 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.873.0",
-    "@dictionary/domain": "file:../domain",
-    "@dictionary/http": "file:../http",
-    "@dictionary/wiktionary": "file:../wiktionary",
+    "@dictionary/domain": "workspace:*",
+    "@dictionary/http": "workspace:*",
+    "@dictionary/wiktionary": "workspace:*",
     "@googleapis/androidpublisher": "^29.3.0",
     "@raviqqe/hidash": "^2.0.5",
     "@raviqqe/loscore": "^0.2.12",
