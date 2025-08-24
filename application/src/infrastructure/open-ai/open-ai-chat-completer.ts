@@ -7,11 +7,11 @@ const defaultTemperature = 0.05;
 export class OpenAiChatCompleter {
   private readonly openAi: OpenAI;
   private readonly model: Model;
-  private readonly temperature: number = defaultTemperature;
+  private readonly temperature: number;
 
   public constructor(
     openAi: OpenAI,
-    model: Model,
+    model: Model = "gpt-5",
     temperature: number = defaultTemperature,
   ) {
     this.openAi = openAi;
