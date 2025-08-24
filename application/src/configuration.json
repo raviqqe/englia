@@ -24,6 +24,7 @@
     "wordLength": 64
   },
   "ai": {
+    "model": "gpt-5",
     "temperature": 0.1,
     "example": {
       "temperature": 1

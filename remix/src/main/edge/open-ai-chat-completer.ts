@@ -5,5 +5,6 @@ import { openAiApiKey } from "~/environment/edge.js";
 
 export const openAiChatCompleter = new OpenAiChatCompleter(
   new OpenAI({ apiKey: openAiApiKey }),
+  configuration.ai.model,
   configuration.ai.temperature,
 );

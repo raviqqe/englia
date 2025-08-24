@@ -1,13 +1,21 @@
 import type { OpenAI } from "openai";
 
+type Model = Parameters<OpenAI["chat"]["completions"]["create"]>[0]["model"];
+
 const defaultTemperature = 0.05;
 
 export class OpenAiChatCompleter {
   private readonly openAi: OpenAI;
-  private readonly temperature: number = defaultTemperature;
+  private readonly model: Model;
+  private readonly temperature: number;
 
-  public constructor(openAi: OpenAI, temperature: number = defaultTemperature) {
+  public constructor(
+    openAi: OpenAI,
+    model: Model = "gpt-5",
+    temperature: number = defaultTemperature,
+  ) {
     this.openAi = openAi;
+    this.model = model;
     this.temperature = temperature;
   }
 
@@ -22,7 +30,7 @@ export class OpenAiChatCompleter {
           role: "user",
         },
       ],
-      model: "gpt-4o",
+      model: this.model,
       stream: true,
       temperature,
     });

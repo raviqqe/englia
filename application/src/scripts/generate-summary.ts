@@ -1,4 +1,3 @@
-import configuration from "@dictionary/application/configuration";
 import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { OpenAI } from "openai";
@@ -25,10 +24,7 @@ const [, , word, locale] = parse(
 
 const summaryFinder = new SummaryFinder(
   new OpenAiSummaryGenerationService(
-    new OpenAiChatCompleter(
-      new OpenAI({ apiKey }),
-      configuration.ai.temperature,
-    ),
+    new OpenAiChatCompleter(new OpenAI({ apiKey })),
   ),
   new WiktionaryDictionaryService(
     new WiktionaryPageFetcher(new DefaultJsonHttpClient(new FetchHttpClient())),
