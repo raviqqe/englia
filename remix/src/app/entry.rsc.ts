@@ -10,29 +10,28 @@ import {
 import { unstable_matchRSCServerRequest as matchRSCServerRequest } from "react-router";
 import routes from "./routes.js";
 
-const fetchServer = async (request: Request) =>
-  matchRSCServerRequest({
-    createTemporaryReferenceSet,
-    decodeAction,
-    decodeFormState,
-    decodeReply,
-    loadServerAction,
-    request,
-    routes: await routes,
-    generateResponse: ({ headers, payload, statusCode }, options) =>
-      new Response(renderToReadableStream(payload, options), {
-        status: statusCode,
-        headers,
-      }),
-  });
-
 export default async function handler(request: Request) {
   // Import the generateHTML function from the client environment
   const ssr = await import.meta.viteRsc.loadModule<
     typeof import("./entry.ssr.js ")
   >("ssr", "index");
 
-  return ssr.generateHTML(request, fetchServer);
+  return ssr.generateHTML(request, async (request: Request) =>
+    matchRSCServerRequest({
+      createTemporaryReferenceSet,
+      decodeAction,
+      decodeFormState,
+      decodeReply,
+      loadServerAction,
+      request,
+      routes: await routes,
+      generateResponse: ({ headers, payload, statusCode }, options) =>
+        new Response(renderToReadableStream(payload, options), {
+          status: statusCode,
+          headers,
+        }),
+    }),
+  );
 }
 
 if (import.meta.hot) {
