@@ -14,6 +14,7 @@ const requestHandler = createRequestHandler(
   import.meta.env.MODE,
 );
 
+// biome-ignore lint/style/noDefaultExport: External API
 export default {
   async fetch(request, env, ctx) {
     return requestHandler(request, {
