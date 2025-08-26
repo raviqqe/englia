@@ -1,6 +1,7 @@
 name = "dictionary"
 compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2025-04-01"
+main = "./workers/app.ts"
 
 [assets]
 directory = "./build/client"
