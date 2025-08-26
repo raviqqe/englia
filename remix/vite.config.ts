@@ -17,8 +17,8 @@ export default defineConfig({
     rsc({
       entries: {
         client: "src/entry.browser.tsx",
-        rsc: "src/entry.rsc.tsx",
-        ssr: "src/entry.ssr.tsx",
+        rsc: "src/entry.rsc.ts",
+        ssr: "src/entry.ssr.ts",
       },
     }),
     tsconfigPaths(),
