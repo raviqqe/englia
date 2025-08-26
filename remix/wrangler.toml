@@ -1,10 +1,9 @@
 name = "dictionary"
 compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2025-04-01"
-pages_build_output_dir = "./build/client"
 
 [assets]
-directory = "./dist/client/"
+directory = "./build/client"
 not_found_handling = "single-page-application"
 
 [observability]
