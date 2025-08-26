@@ -393,6 +393,9 @@ importers:
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
+      plugin:
+        specifier: link:@vitejs/plugin-rsc/plugin
+        version: link:@vitejs/plugin-rsc/plugin
       sass-embedded:
         specifier: ^1.90.0
         version: 1.90.0
