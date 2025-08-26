@@ -393,6 +393,9 @@ importers:
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
+      miniflare:
+        specifier: ^4.20250816.1
+        version: 4.20250816.1
       sass-embedded:
         specifier: ^1.90.0
         version: 1.90.0
