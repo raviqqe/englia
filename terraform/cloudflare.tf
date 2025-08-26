@@ -7,7 +7,7 @@ locals {
     OPENAI_API_KEY = var.openai_api_key
   }
 
-  compatibility_date  = "2024-11-29"
+  compatibility_date  = "2025-04-01"
   compatibility_flags = ["nodejs_compat"]
 
   cache_age = 604800
