@@ -24,6 +24,7 @@ for (const page of [
   "about",
   "apple",
   "billy",
+  "cannoneer",
   "Commonwealth",
   "conjunction",
   "destabilise",
