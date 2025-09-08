@@ -75,8 +75,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       onerpc:
-        specifier: ^0.6.7
-        version: 0.6.7(typescript@5.9.2)
+        specifier: ^0.6.8
+        version: 0.6.8(typescript@5.9.2)
       openai:
         specifier: ^5.19.1
         version: 5.19.1(ws@8.18.3)(zod@3.25.76)
@@ -221,8 +221,8 @@ importers:
         specifier: ^15.5.2
         version: 15.5.2(@swc/helpers@0.5.17)
       onerpc:
-        specifier: ^0.6.7
-        version: 0.6.7(typescript@5.9.2)
+        specifier: ^0.6.8
+        version: 0.6.8(typescript@5.9.2)
       react:
         specifier: ^19.1.1
         version: 19.1.1
@@ -318,8 +318,8 @@ importers:
         specifier: ^5.1.30
         version: 5.1.30
       onerpc:
-        specifier: ^0.6.7
-        version: 0.6.7(typescript@5.9.2)
+        specifier: ^0.6.8
+        version: 0.6.8(typescript@5.9.2)
       openai:
         specifier: ^5.19.1
         version: 5.19.1(ws@8.18.3)(zod@3.25.76)
@@ -5931,8 +5931,8 @@ packages:
   one-time@1.0.0:
     resolution: {integrity: sha512-5DXOiRKwuSEcQ/l0kGCF6Q3jcADFv5tSmRaJck/OqkVFcOzutB134KRSfF0xDrL39MNnqxbHBbUUcjZIhTgb2g==}
 
-  onerpc@0.6.7:
-    resolution: {integrity: sha512-i5c+17Faqb5KDEV7/7aHXPICSkAl3qanXa1tedvHlL0VTgxVWTnPc3qCXRg4kaefwWiyakB1aIDDlGOu11zQrw==}
+  onerpc@0.6.8:
+    resolution: {integrity: sha512-yofkpoBGdcHhi8BFi8oJ6r7yeUZgGd9Edgd3uf9seUgHunfwxIaDMJv5YXH/Ft5UgqZT8Kz+gpDN1AGc24t8XQ==}
     engines: {node: '>=24.5.0'}
 
   onetime@5.1.2:
@@ -7751,8 +7751,8 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.1.1:
-    resolution: {integrity: sha512-SgMZK/h8Tigt9nnKkfJMvB/mKjiJXaX26xegP4sa+0wHIFVFWVlsQGdhklDmuargBD3Hsi3rsQRIzwJIhTPJHA==}
+  zod@4.1.5:
+    resolution: {integrity: sha512-rcUUZqlLJgBC33IT3PNMgsCq6TzLQEG/Ei/KTCU0PedSWRMAXoOUN+4t/0H+Q8bdnLPdqUYnvboJT0bn/229qg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -13752,12 +13752,12 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.7(typescript@5.9.2):
+  onerpc@0.6.8(typescript@5.9.2):
     dependencies:
       '@raviqqe/hidash': 2.0.5
       '@raviqqe/loscore': 0.2.17
       valibot: 1.1.0(typescript@5.9.2)
-      zod: 4.1.1
+      zod: 4.1.5
     transitivePeerDependencies:
       - typescript
 
@@ -15809,6 +15809,6 @@ snapshots:
 
   zod@3.25.76: {}
 
-  zod@4.1.1: {}
+  zod@4.1.5: {}
 
   zwitch@2.0.4: {}
