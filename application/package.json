@@ -47,7 +47,7 @@
     "@dictionary/wiktionary": "workspace:*",
     "@googleapis/androidpublisher": "^29.3.0",
     "@raviqqe/hidash": "^2.0.5",
-    "@raviqqe/loscore": "^0.2.14",
+    "@raviqqe/loscore": "^0.2.17",
     "@raviqqe/prompt-engine": "^0.2.4",
     "@raviqqe/tsconfig": "^2.0.2",
     "aws4fetch": "^1.0.20",

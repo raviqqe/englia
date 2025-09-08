@@ -39,8 +39,8 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       '@raviqqe/loscore':
-        specifier: ^0.2.14
-        version: 0.2.14
+        specifier: ^0.2.17
+        version: 0.2.17
       '@raviqqe/prompt-engine':
         specifier: ^0.2.4
         version: 0.2.4
@@ -136,8 +136,8 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       '@raviqqe/loscore':
-        specifier: ^0.2.14
-        version: 0.2.14
+        specifier: ^0.2.17
+        version: 0.2.17
       '@raviqqe/parsdown':
         specifier: ^1.3.10
         version: 1.3.10
@@ -206,8 +206,8 @@ importers:
         specifier: workspace:*
         version: link:../domain
       '@raviqqe/loscore':
-        specifier: ^0.2.14
-        version: 0.2.14
+        specifier: ^0.2.17
+        version: 0.2.17
       '@vercel/og':
         specifier: ^0.8.5
         version: 0.8.5
@@ -291,8 +291,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(@remix-run/react@2.17.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(typescript@5.9.2))(@remix-run/server-runtime@2.17.0(typescript@5.9.2))
       '@raviqqe/loscore':
-        specifier: ^0.2.14
-        version: 0.2.14
+        specifier: ^0.2.17
+        version: 0.2.17
       '@raviqqe/react-hooks':
         specifier: ^0.6.6
         version: 0.6.6
@@ -433,8 +433,8 @@ importers:
         specifier: workspace:*
         version: link:../http
       '@raviqqe/loscore':
-        specifier: ^0.2.14
-        version: 0.2.14
+        specifier: ^0.2.17
+        version: 0.2.17
       '@raviqqe/parsdown':
         specifier: ^1.3.10
         version: 1.3.10
@@ -2579,8 +2579,8 @@ packages:
     resolution: {integrity: sha512-CL33/YLLOO8DuvGEx8+I6/yk1cTMyTMJYjoRfYf25aPbilpnedznPll+ScjJqo0vjK9nsC3lK8DimegKc6zwFw==}
     engines: {node: '>=24.6.0'}
 
-  '@raviqqe/loscore@0.2.14':
-    resolution: {integrity: sha512-f+Fkg0Jnv/O1UqLDDYeqpkn+do45nXx8rgwEZiQywwPf+fO0ewiSw26ka0DejRZ6dXUi3G1pxYYX/n2W7qHUKw==}
+  '@raviqqe/loscore@0.2.17':
+    resolution: {integrity: sha512-w8SHY8qimh8MydKwjagIryoJqLFyzxdRaKj70sEBKyEKS4KE4Kuejtdo4OttzFetQeLSz0tE/iiHA1um76JCRQ==}
     engines: {node: '>=24.6.0'}
 
   '@raviqqe/parsdown@1.3.10':
@@ -9752,9 +9752,9 @@ snapshots:
 
   '@raviqqe/hidash@2.0.5':
     dependencies:
-      '@raviqqe/loscore': 0.2.14
+      '@raviqqe/loscore': 0.2.17
 
-  '@raviqqe/loscore@0.2.14': {}
+  '@raviqqe/loscore@0.2.17': {}
 
   '@raviqqe/parsdown@1.3.10': {}
 
@@ -13671,7 +13671,7 @@ snapshots:
   onerpc@0.6.7(typescript@5.9.2):
     dependencies:
       '@raviqqe/hidash': 2.0.5
-      '@raviqqe/loscore': 0.2.14
+      '@raviqqe/loscore': 0.2.17
       valibot: 1.1.0(typescript@5.9.2)
       zod: 4.1.1
     transitivePeerDependencies:
