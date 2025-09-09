@@ -22,12 +22,7 @@ const contentSecurityPolicy = buildCsp({
     baseUri: ["'none'"],
     defaultSrc: ["'self'", "https:"],
     fontSrc: ["'self'", "data:", "https:"],
-    frameAncestors: [
-      "'self'",
-      "localhost:*",
-      configuration.domain.main,
-      "*.vercel.app",
-    ],
+    frameAncestors: ["'self'", "localhost:*", configuration.domain.main],
     frameSrc: ["'self'", "https:"],
     imgSrc: ["'self'", "data:", "https:"],
     manifestSrc: ["'self'"],
