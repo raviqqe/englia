@@ -49,7 +49,7 @@
     "@raviqqe/hidash": "^2.0.7",
     "@raviqqe/loscore": "^0.2.17",
     "@raviqqe/prompt-engine": "^0.2.5",
-    "@raviqqe/tsconfig": "^2.0.2",
+    "@raviqqe/tsconfig": "^2.0.3",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.0.0",
     "es-toolkit": "^1.39.10",
