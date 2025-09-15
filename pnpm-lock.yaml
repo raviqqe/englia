@@ -276,8 +276,8 @@ importers:
         specifier: ^5.2.7
         version: 5.2.7
       '@fontsource-variable/roboto-slab':
-        specifier: ^5.2.6
-        version: 5.2.6
+        specifier: ^5.2.7
+        version: 5.2.7
       '@fontsource-variable/teko':
         specifier: ^5.2.6
         version: 5.2.6
@@ -1643,8 +1643,8 @@ packages:
   '@fontsource-variable/montserrat@5.2.7':
     resolution: {integrity: sha512-uBjVHAAlEux6bBUFnjrRQmONbuzSXPD1RlTKtWcXfG1qCx4sNgAGN0KUNYAWk+Pf/+WONCwuOpU2kOVloXQODA==}
 
-  '@fontsource-variable/roboto-slab@5.2.6':
-    resolution: {integrity: sha512-+Kz8D4cMh2ndwFOeZcFKAHnhZbFWslCmMI9QTy3uLocVkFyj30MriUmDphuiZPvBuEnotsVTZjjGMHyuM6nckQ==}
+  '@fontsource-variable/roboto-slab@5.2.7':
+    resolution: {integrity: sha512-adjPRH5FnODKCRXs5D05z8YRkSUyOEcvmUlpE1FPRO6OKsCezWbHRkyR5DgFWPFrjFQuefoHYV1WO39N3L/UvQ==}
 
   '@fontsource-variable/teko@5.2.6':
     resolution: {integrity: sha512-B3msEF+ewHWSxXBoso9VHCfIwXco9hPrE3fe449W9MKbpUqcCf7mBZYzb+O9VIbQfQFLLwhXpL1enO0StX6ydg==}
@@ -4139,6 +4139,10 @@ packages:
 
   detect-libc@2.0.4:
     resolution: {integrity: sha512-3UDv+G9CsCKO1WKMGw9fwq/SWJYbI0c5Y7LU1AXYoDdbhE2AHQ6N6Nb34sG8Fj7T5APy8qXDCKuuIHd1BR0tVA==}
+    engines: {node: '>=8'}
+
+  detect-libc@2.1.0:
+    resolution: {integrity: sha512-vEtk+OcP7VBRtQZ1EJ3bdgzSfBjgnEalLTp5zjJrS+2Z1w2KZly4SBdac/WDU3hhsNAZ9E8SC96ME4Ey8MZ7cg==}
     engines: {node: '>=8'}
 
   devlop@1.1.0:
@@ -8908,7 +8912,7 @@ snapshots:
 
   '@fontsource-variable/montserrat@5.2.7': {}
 
-  '@fontsource-variable/roboto-slab@5.2.6': {}
+  '@fontsource-variable/roboto-slab@5.2.7': {}
 
   '@fontsource-variable/teko@5.2.6': {}
 
@@ -11420,6 +11424,9 @@ snapshots:
 
   detect-libc@2.0.4: {}
 
+  detect-libc@2.1.0:
+    optional: true
+
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
@@ -12863,7 +12870,7 @@ snapshots:
 
   lightningcss@1.30.1:
     dependencies:
-      detect-libc: 2.0.4
+      detect-libc: 2.1.0
     optionalDependencies:
       lightningcss-darwin-arm64: 1.30.1
       lightningcss-darwin-x64: 1.30.1
