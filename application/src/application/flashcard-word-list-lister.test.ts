@@ -1,4 +1,3 @@
-import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
 import {
   authenticationController,
@@ -49,7 +48,7 @@ it("does not list any empty list", async () => {
   });
   wordListRepository.countWords.mockResolvedValue(0);
 
-  expect(await toArray(lister.list())).toEqual([]);
+  expect(await Array.fromAsync(lister.list())).toEqual([]);
 });
 
 it("lists two lists", async () => {

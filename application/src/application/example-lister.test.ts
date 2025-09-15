@@ -1,4 +1,3 @@
-import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
 import {
   dictionaryService,
@@ -27,7 +26,7 @@ it("lists examples", async () => {
     yield "foo";
   });
 
-  expect(await toArray(lister.list("bar"))).toEqual(["foo"]);
+  expect(await Array.fromAsync(lister.list("bar"))).toEqual(["foo"]);
 });
 
 it("does not list any nonexistent word", async () => {
@@ -36,11 +35,11 @@ it("does not list any nonexistent word", async () => {
   });
   dictionaryService.search.mockResolvedValue(null);
 
-  expect(await toArray(lister.list("bar"))).toEqual([]);
+  expect(await Array.fromAsync(lister.list("bar"))).toEqual([]);
 });
 
 it("tracks an event", async () => {
-  await toArray(lister.list("bar"));
+  await Array.fromAsync(lister.list("bar"));
 
   expect(wordEventRepository.create).toHaveBeenNthCalledWith(1, "foo");
 });

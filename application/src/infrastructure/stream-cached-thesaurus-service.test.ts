@@ -1,4 +1,4 @@
-import { toArray, toStream } from "@raviqqe/loscore/async";
+import { toStream } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
 import { StreamCachedThesaurusService } from "./stream-cached-thesaurus-service.js";
 import { streamCache, thesaurusService } from "./test.js";
@@ -19,7 +19,7 @@ it("lists valid synonyms", async () => {
     new ThesaurusWordStreamCache(streamCache),
   );
 
-  expect(await toArray(service.list("foo"))).toEqual([synonym]);
+  expect(await Array.fromAsync(service.list("foo"))).toEqual([synonym]);
 
   expect(streamCache.delete).not.toHaveBeenCalled();
 });
@@ -39,7 +39,7 @@ it("deletes cache if synonyms are invalid", async () => {
     new ThesaurusWordStreamCache(streamCache),
   );
 
-  expect(await toArray(service.list("foo"))).toEqual([synonym]);
+  expect(await Array.fromAsync(service.list("foo"))).toEqual([synonym]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(1, "foo");
 });

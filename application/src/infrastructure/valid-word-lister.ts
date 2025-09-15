@@ -1,6 +1,5 @@
 import type { JsonHttpClient } from "@dictionary/http";
 import { last } from "@raviqqe/loscore";
-import { toArray } from "@raviqqe/loscore/async";
 import asyncPool from "tiny-async-pool";
 import { array, boolean, number, object, parse, string } from "valibot";
 import type { WordExistenceChecker } from "~/application/word-existence-checker.js";
@@ -67,7 +66,7 @@ export class ValidWordLister {
     return {
       cursor: body.result_info.cursor || null,
       words: (
-        await toArray(
+        await Array.fromAsync(
           asyncPool(
             this.concurrency,
             body.result

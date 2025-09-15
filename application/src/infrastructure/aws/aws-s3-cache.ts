@@ -1,4 +1,4 @@
-import { collectUint8Array, toIterable } from "@raviqqe/loscore/async";
+import { collectUint8Array } from "@raviqqe/loscore/async";
 import { Cache } from "../cache.js";
 import type { AwsS3Bucket } from "./aws-s3-bucket.js";
 
@@ -18,9 +18,7 @@ export class AwsS3Cache<T> extends Cache<T> {
       stream &&
       (JSON.parse(
         new TextDecoder().decode(
-          await collectUint8Array(
-            toIterable(stream as ReadableStream<Uint8Array>),
-          ),
+          await collectUint8Array(stream as ReadableStream<Uint8Array>),
         ),
       ) as T)
     );

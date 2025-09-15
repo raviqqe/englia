@@ -1,4 +1,4 @@
-import { toArray, toStream } from "@raviqqe/loscore/async";
+import { toStream } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
 import { CachedExampleGenerationService } from "./cached-example-generation-service.js";
 import { ExampleCache } from "./example-cache.js";
@@ -19,7 +19,9 @@ it("generates valid examples", async () => {
     new ExampleCache(streamCache),
   );
 
-  expect(await toArray(service.generate("foo", [], {}))).toEqual([example]);
+  expect(await Array.fromAsync(service.generate("foo", [], {}))).toEqual([
+    example,
+  ]);
 
   expect(streamCache.delete).not.toHaveBeenCalled();
 });
@@ -39,7 +41,9 @@ it("deletes cache", async () => {
     new ExampleCache(streamCache),
   );
 
-  expect(await toArray(service.generate("foo", [], {}))).toEqual([example]);
+  expect(await Array.fromAsync(service.generate("foo", [], {}))).toEqual([
+    example,
+  ]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(1, "word=foo");
 });
@@ -60,7 +64,7 @@ it("deletes cache with part of speech and description", async () => {
   );
 
   expect(
-    await toArray(
+    await Array.fromAsync(
       service.generate("foo", [], { description: "baz", partOfSpeech: "noun" }),
     ),
   ).toEqual([example]);

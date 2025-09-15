@@ -1,4 +1,3 @@
-import { toArray } from "@raviqqe/loscore/async";
 import { beforeEach, expect, it } from "vitest";
 import { dictionaryService, thesaurusService } from "~/infrastructure/test.js";
 import { CanonicalFormFinder } from "./canonical-form-finder.js";
@@ -24,7 +23,7 @@ it("lists synonyms", async () => {
     yield synonym;
   });
 
-  expect(await toArray(lister.list("bar"))).toEqual([synonym]);
+  expect(await Array.fromAsync(lister.list("bar"))).toEqual([synonym]);
 });
 
 it("does not list any nonexistent word", async () => {
@@ -35,5 +34,5 @@ it("does not list any nonexistent word", async () => {
   });
   dictionaryService.search.mockResolvedValue(null);
 
-  expect(await toArray(lister.list("bar"))).toEqual([]);
+  expect(await Array.fromAsync(lister.list("bar"))).toEqual([]);
 });

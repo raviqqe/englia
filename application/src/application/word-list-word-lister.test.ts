@@ -1,4 +1,3 @@
-import { toArray } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
 import {
   authenticationController,
@@ -14,11 +13,11 @@ const lister = new WordListWordLister(
 it("lists words", async () => {
   authenticationController.isSignedIn.mockResolvedValue(true);
 
-  expect(await toArray(lister.list(""))).toEqual([]);
+  expect(await Array.fromAsync(lister.list(""))).toEqual([]);
 });
 
 it("throws an error if a user is not signed in", async () => {
-  await expect(toArray(lister.list(""))).rejects.toThrowError(
+  await expect(Array.fromAsync(lister.list(""))).rejects.toThrowError(
     "User is not signed in",
   );
 });

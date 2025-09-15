@@ -1,10 +1,5 @@
 import { canonicalizeJson } from "@dictionary/domain";
-import {
-  toByteStream,
-  toIterable,
-  toStream,
-  toStringStream,
-} from "@raviqqe/loscore/async";
+import { toStream } from "@raviqqe/loscore/async";
 import type { ExampleOptions } from "~/application/example-lister.js";
 import type { DeletableCache } from "./deletable-cache.js";
 import type { StreamCache } from "./stream-cache.js";
@@ -21,15 +16,13 @@ export class ExampleCache implements DeletableCache {
     options: ExampleOptions,
     getValue: () => AsyncIterable<string>,
   ): AsyncIterable<string> {
-    yield* toIterable(
-      toStringStream(
-        await this.cache.getOrSet(
-          this.createKey(word, options),
+    yield* (
+      await this.cache.getOrSet(
+        this.createKey(word, options),
 
-          async () => toByteStream(toStream(getValue())),
-        ),
-      ),
-    );
+        async () => toStream(getValue()).pipeThrough(new TextEncoderStream()),
+      )
+    ).pipeThrough(new TextDecoderStream());
   }
 
   public async delete(
