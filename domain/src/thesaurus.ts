@@ -36,8 +36,10 @@ export const normalizeThesaurusWordProbabilities = (
 
 export const serializeThesaurusWords = (
   words: AsyncIterable<ThesaurusWord>,
-): ReadableStream<Uint8Array> =>
-  toStream(stringifyLines(words)).pipeThrough(new TextEncoderStream());
+): ReadableStream<Uint8Array<ArrayBuffer>> =>
+  toStream(stringifyLines(words)).pipeThrough(
+    new TextEncoderStream(),
+  ) as ReadableStream<Uint8Array<ArrayBuffer>>;
 
 export const deserializeThesaurusWords = (
   stream: ReadableStream<Uint8Array<ArrayBuffer>>,
@@ -59,6 +61,6 @@ export const areThesaurusWordsValid = (
     ((isUpperCase(word[0]) ||
       words.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
       new Set([word, ...words.map(({ word }) => word)]).size ===
-        words.length + 1)
+      words.length + 1)
   );
 };
