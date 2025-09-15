@@ -18,10 +18,8 @@ export class ThesaurusWordStreamCache implements DeletableCache {
     getValue: () => AsyncIterable<ThesaurusWord>,
   ): AsyncIterable<ThesaurusWord> {
     yield* deserializeThesaurusWords(
-      await this.cache.getOrSet(
-        word,
-
-        async () => serializeThesaurusWords(getValue()),
+      await this.cache.getOrSet(word, async () =>
+        serializeThesaurusWords(getValue()),
       ),
     );
   }
