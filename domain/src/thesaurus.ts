@@ -40,7 +40,7 @@ export const serializeThesaurusWords = (
   toStream(stringifyLines(words)).pipeThrough(new TextEncoderStream());
 
 export const deserializeThesaurusWords = (
-  stream: ReadableStream<Uint8Array>,
+  stream: ReadableStream<Uint8Array<ArrayBuffer>>,
 ): AsyncIterable<ThesaurusWord> =>
   map(
     parseLines(stream.pipeThrough(new TextDecoderStream())),
@@ -59,6 +59,6 @@ export const areThesaurusWordsValid = (
     ((isUpperCase(word[0]) ||
       words.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
       new Set([word, ...words.map(({ word }) => word)]).size ===
-      words.length + 1)
+        words.length + 1)
   );
 };
