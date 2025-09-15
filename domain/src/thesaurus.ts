@@ -61,6 +61,6 @@ export const areThesaurusWordsValid = (
     ((isUpperCase(word[0]) ||
       words.some(({ word }) => isLowerCase(word[0] ?? ""))) &&
       new Set([word, ...words.map(({ word }) => word)]).size ===
-      words.length + 1)
+        words.length + 1)
   );
 };

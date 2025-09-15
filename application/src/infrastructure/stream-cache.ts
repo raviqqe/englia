@@ -18,7 +18,7 @@ export abstract class StreamCache {
     // On some edge runtime, pending promises get cancelled at the end of run.
     // So we forcibly wait for a `set` method to complete here.
     return toStream(
-      (async function*() {
+      (async function* () {
         yield* values[0];
         await promise;
       })(),
