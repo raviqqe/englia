@@ -19,7 +19,7 @@
   "dependencies": {
     "@dictionary/application": "workspace:*",
     "@dictionary/domain": "workspace:*",
-    "@raviqqe/loscore": "^0.2.17",
+    "@raviqqe/loscore": "^0.3.1",
     "@vercel/og": "^0.8.5",
     "firebase": "^12.2.1",
     "next": "~15.5.3",

@@ -1,4 +1,4 @@
-import { toArray, toStream } from "@raviqqe/loscore/async";
+import { toStream } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
 import { CachedSummaryGenerationService } from "./cached-summary-generation-service.js";
 import { SummaryCache } from "./summary-cache.js";
@@ -22,9 +22,9 @@ it("generates valid summaries", async () => {
     1,
   );
 
-  expect(await toArray(service.generate("foo", fakeWordDefinition))).toEqual([
-    summary,
-  ]);
+  expect(
+    await Array.fromAsync(service.generate("foo", fakeWordDefinition)),
+  ).toEqual([summary]);
 
   expect(streamCache.delete).not.toHaveBeenCalled();
 });
@@ -45,9 +45,9 @@ it("deletes cache", async () => {
     4,
   );
 
-  expect(await toArray(service.generate("foo", fakeWordDefinition))).toEqual([
-    summary,
-  ]);
+  expect(
+    await Array.fromAsync(service.generate("foo", fakeWordDefinition)),
+  ).toEqual([summary]);
 
   expect(streamCache.delete).toHaveBeenNthCalledWith(1, "word=foo");
 });
@@ -69,7 +69,7 @@ it("deletes cache with options", async () => {
   );
 
   expect(
-    await toArray(
+    await Array.fromAsync(
       service.generate("foo", fakeWordDefinition, {
         locale: "en-US",
         minimumCharacterCount: 42,

@@ -1,4 +1,4 @@
-import { toIterable, toStream } from "@raviqqe/loscore/async";
+import { toStream } from "@raviqqe/loscore/async";
 import type { ByteStream } from "./byte-stream.js";
 
 export abstract class StreamCache {
@@ -19,7 +19,7 @@ export abstract class StreamCache {
     // So we forcibly wait for a `set` method to complete here.
     return toStream(
       (async function* () {
-        yield* toIterable(values[0]);
+        yield* values[0];
         await promise;
       })(),
     );

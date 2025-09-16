@@ -1,12 +1,6 @@
 import { parseLines, stringifyLines } from "@raviqqe/hidash/json";
 import { isLowerCase, isUpperCase } from "@raviqqe/loscore";
-import {
-  map,
-  toByteStream,
-  toIterable,
-  toStream,
-  toStringStream,
-} from "@raviqqe/loscore/async";
+import { map, toStream } from "@raviqqe/loscore/async";
 import { number, object, parse, string } from "valibot";
 import { normalizeText } from "./text.js";
 
@@ -42,12 +36,18 @@ export const normalizeThesaurusWordProbabilities = (
 
 export const serializeThesaurusWords = (
   words: AsyncIterable<ThesaurusWord>,
-): ReadableStream<Uint8Array> => toByteStream(toStream(stringifyLines(words)));
+): ReadableStream<Uint8Array<ArrayBuffer>> =>
+  toStream(stringifyLines(words)).pipeThrough(
+    new TextEncoderStream(),
+  ) as ReadableStream<Uint8Array<ArrayBuffer>>;
 
 export const deserializeThesaurusWords = (
-  stream: ReadableStream<Uint8Array>,
+  stream: ReadableStream<Uint8Array<ArrayBuffer>>,
 ): AsyncIterable<ThesaurusWord> =>
-  map(parseLines(toIterable(toStringStream(stream))), validateThesaurusWord);
+  map(
+    parseLines(stream.pipeThrough(new TextDecoderStream())),
+    validateThesaurusWord,
+  );
 
 export const areThesaurusWordsValid = (
   word: string,
