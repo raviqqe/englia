@@ -215,7 +215,7 @@ resource "cloudflare_ruleset" "challenge" {
     description = "Challenge"
     enabled     = true
     expression  = <<-EOT
-      (ip.src.country eq \"CN\")
+      (ip.src.country eq "CN")
     EOT
   }
 }
