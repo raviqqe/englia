@@ -208,7 +208,7 @@ resource "cloudflare_ruleset" "challenge" {
   name        = "challenge"
   description = "Challenge rules"
   kind        = "zone"
-  phase       = "http_request_firewall_managed"
+  phase       = "http_request_firewall_custom"
 
   rules {
     action      = "managed_challenge"
