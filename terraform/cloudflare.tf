@@ -206,13 +206,13 @@ resource "cloudflare_ruleset" "cache" {
 resource "cloudflare_ruleset" "challenge" {
   zone_id     = cloudflare_zone.main.id
   name        = "challenge"
-  description = "Challenge rules"
+  description = "challenge"
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
   rules {
     action      = "managed_challenge"
-    description = "Challenge"
+    description = "challenge"
     enabled     = true
     expression  = <<-EOT
       (ip.src.country eq "CN")
