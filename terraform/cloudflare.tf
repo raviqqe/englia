@@ -202,3 +202,20 @@ resource "cloudflare_ruleset" "cache" {
     }
   }
 }
+
+resource "cloudflare_ruleset" "challenge" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "challenge"
+  description = "Challenge rules"
+  kind        = "zone"
+  phase       = "http_request_firewall_managed"
+
+  rules {
+    action      = "managed_challenge"
+    description = "Challenge"
+    enabled     = true
+    expression  = <<-EOT
+      (ip.src.country eq \"CN\")
+    EOT
+  }
+}
