@@ -282,8 +282,8 @@ importers:
         specifier: ^5.2.6
         version: 5.2.6
       '@fontsource/ubuntu-mono':
-        specifier: ^5.2.7
-        version: 5.2.7
+        specifier: ^5.2.8
+        version: 5.2.8
       '@mdx-js/rollup':
         specifier: ^3.1.1
         version: 3.1.1(rollup@4.50.1)
@@ -1630,8 +1630,8 @@ packages:
   '@fontsource-variable/teko@5.2.6':
     resolution: {integrity: sha512-B3msEF+ewHWSxXBoso9VHCfIwXco9hPrE3fe449W9MKbpUqcCf7mBZYzb+O9VIbQfQFLLwhXpL1enO0StX6ydg==}
 
-  '@fontsource/ubuntu-mono@5.2.7':
-    resolution: {integrity: sha512-efmA+SpnIiDDXG5xMu9SkEbLEt6gAMo+zulm6hD7TmJ7J6eeIgHonkfAhXHxb7p3OW5MW4C54RKRg84NPDM6qQ==}
+  '@fontsource/ubuntu-mono@5.2.8':
+    resolution: {integrity: sha512-N4nT8+GYWWcDODVSBLU4f3PycZQH9YIF6SypDI0rti3HrLqcXFS9u6wMvAd9vx1FmjAQkYv7Ld9CZ8XYTEOD0A==}
 
   '@ghostery/adblocker-content@2.11.6':
     resolution: {integrity: sha512-K+hJR27fYpRGoUQnza2p0BmN86htN1ASoRxF73mAdf1CNDSyfPNCNlpoKt83Z9CbYBdEglXOWItazB9hRMs7gw==}
@@ -8859,7 +8859,7 @@ snapshots:
 
   '@fontsource-variable/teko@5.2.6': {}
 
-  '@fontsource/ubuntu-mono@5.2.7': {}
+  '@fontsource/ubuntu-mono@5.2.8': {}
 
   '@ghostery/adblocker-content@2.11.6':
     dependencies:
