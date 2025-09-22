@@ -36,8 +36,8 @@ importers:
         specifier: ^29.3.0
         version: 29.3.0
       '@raviqqe/hidash':
-        specifier: ^2.0.7
-        version: 2.0.7
+        specifier: ^2.0.8
+        version: 2.0.8
       '@raviqqe/loscore':
         specifier: ^0.3.1
         version: 0.3.1
@@ -133,8 +133,8 @@ importers:
         specifier: ^1.4.1
         version: 1.4.1
       '@raviqqe/hidash':
-        specifier: ^2.0.7
-        version: 2.0.7
+        specifier: ^2.0.8
+        version: 2.0.8
       '@raviqqe/loscore':
         specifier: ^0.3.1
         version: 0.3.1
@@ -2584,8 +2584,8 @@ packages:
     peerDependencies:
       '@biomejs/biome': ^2.1.4
 
-  '@raviqqe/hidash@2.0.7':
-    resolution: {integrity: sha512-MdvVM92nRtyziOuhwaErDZxKR0Z4pr/8xi2CQdxiH5xLfTDHR2v8wwjKLrqnLXTI5YOX5e4g6PxzGatTf4uLFA==}
+  '@raviqqe/hidash@2.0.8':
+    resolution: {integrity: sha512-OK2ftu68uug3z3ZNra8iTawN/oaw0fY0MElRoSlHnDgqRnIVVlIbYkWZMBg2NALqcl57k086ZLZDftCAd/LGgw==}
     engines: {node: '>=24.6.0'}
 
   '@raviqqe/loscore@0.2.17':
@@ -9790,7 +9790,7 @@ snapshots:
     dependencies:
       '@biomejs/biome': 2.2.4
 
-  '@raviqqe/hidash@2.0.7':
+  '@raviqqe/hidash@2.0.8':
     dependencies:
       '@raviqqe/loscore': 0.3.1
 
@@ -13747,7 +13747,7 @@ snapshots:
 
   onerpc@0.6.8(typescript@5.9.2):
     dependencies:
-      '@raviqqe/hidash': 2.0.7
+      '@raviqqe/hidash': 2.0.8
       '@raviqqe/loscore': 0.2.17
       valibot: 1.1.0(typescript@5.9.2)
       zod: 4.1.5
