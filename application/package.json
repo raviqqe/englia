@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250923.0",
-    "@rslib/core": "^0.13.2",
+    "@rslib/core": "^0.14.0",
     "@types/node": "^24.5.2",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
