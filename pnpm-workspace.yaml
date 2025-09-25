@@ -6,6 +6,13 @@ packages:
   - next-node
   - remix
 
+ignoredBuiltDependencies:
+  - '@firebase/util'
+  - '@parcel/watcher'
+  - core-js
+  - nx
+  - workerd
+
 onlyBuiltDependencies:
   - esbuild
   - protobufjs
