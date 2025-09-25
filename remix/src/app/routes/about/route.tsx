@@ -6,7 +6,6 @@ import {
   type MetaFunction,
   Outlet,
   useNavigation,
-  useParams,
 } from "react-router";
 import { Link } from "~/app/components/Link.js";
 import { Loading } from "~/app/components/Loading.js";
