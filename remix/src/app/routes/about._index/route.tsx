@@ -13,7 +13,7 @@ export const loader = (): {
   definition: wordDefinitionFinder.find(configuration.defaultWord),
 });
 
-export default (): JSX.Element => {
+export const ServerComponent = (): JSX.Element => {
   const { definition } = useLoaderData<typeof loader>();
 
   return (
