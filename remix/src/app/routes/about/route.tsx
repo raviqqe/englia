@@ -1,14 +1,7 @@
 import configuration from "@dictionary/application/configuration";
-import type { Route } from "./+types/route.js";
 import type { JSX } from "react";
-import {
-  type LinksFunction,
-  type MetaFunction,
-  Outlet,
-  useNavigation,
-} from "react-router";
+import { type LinksFunction, type MetaFunction, Outlet } from "react-router";
 import { Link } from "~/app/components/Link.js";
-import { Loading } from "~/app/components/Loading.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
@@ -47,16 +40,16 @@ export const links: LinksFunction = () => [
 
 export const ServerComponent = ({
   params: { word },
-}: Route.ComponentProps): JSX.Element => {
-  const { state } = useNavigation();
-
+}: {
+  params: { word: string };
+}): JSX.Element => {
   return (
     <main className={styles.root}>
       <Header />
       <Splash>
         <div className={styles.splash}>
           <div className={styles.definition}>
-            {state === "loading" ? <Loading /> : <Outlet />}
+            <Outlet />
           </div>
           <div className={styles.link}>
             <Link
