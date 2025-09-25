@@ -1,9 +1,7 @@
 import mdx from "@mdx-js/rollup";
-import {
-  reactRouter,
-  unstable_reactRouterRSC as rsc,
-} from "@react-router/dev/vite";
+import { unstable_reactRouterRSC as reactRouter } from "@react-router/dev/vite";
 import { cloudflareDevProxy } from "@react-router/dev/vite/cloudflare";
+import rsc from "@vitejs/plugin-rsc";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -14,7 +12,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
-  plugins: [mdx(), cloudflareDevProxy(), rsc(), reactRouter(), tsconfigPaths()],
+  plugins: [tsconfigPaths(), mdx(), cloudflareDevProxy(), reactRouter(), rsc()],
   ssr: {
     noExternal: ["react-use"],
   },

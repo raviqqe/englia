@@ -45,7 +45,7 @@ export const links: LinksFunction = () => [
   },
 ];
 
-export default (): JSX.Element => {
+export const ServerComponent = (): JSX.Element => {
   const { word } = useParams();
   const { state } = useNavigation();
 
