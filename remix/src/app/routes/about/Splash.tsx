@@ -1,5 +1,3 @@
-"use client";
-
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
