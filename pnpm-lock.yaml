@@ -218,8 +218,8 @@ importers:
         specifier: ~15.5.4
         version: 15.5.4(@opentelemetry/api@1.9.0)(@playwright/test@1.55.0)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(sass@1.93.1)
       next-rspack:
-        specifier: ^15.5.3
-        version: 15.5.3(@swc/helpers@0.5.17)
+        specifier: ^15.5.4
+        version: 15.5.4(@swc/helpers@0.5.17)
       onerpc:
         specifier: ^0.6.8
         version: 0.6.8(typescript@5.9.2)
@@ -5992,8 +5992,8 @@ packages:
     resolution: {integrity: sha512-dBpDMdxv9Irdq66304OLfEmQ9tbNRFnFTuZiLo+bD+r332bBmMJ8GBLXklIXXgxd3+v9+KUnZaUR5PJMa75Gsg==}
     engines: {node: '>= 0.4.0'}
 
-  next-rspack@15.5.3:
-    resolution: {integrity: sha512-lKpbmL4hYKX2jEucnkjeHW+yoIt9NoKSVkXwMTZQ6vmHI14vie9Vvidpb7rV5xYwmVg+np3/jHOD3OEk5yfLjw==}
+  next-rspack@15.5.4:
+    resolution: {integrity: sha512-d3ypTYicPXbTUWCEG6ssUjEdH7gj5IOyACvM28Z+s/7i4F3QdB9+PywXU/uIT2sPMRClrTXwgwKQYpWDYnzCyQ==}
 
   next@15.5.4:
     resolution: {integrity: sha512-xH4Yjhb82sFYQfY3vbkJfgSDgXvBB6a8xPs9i35k6oZJRoQRihZH+4s9Yo2qsWpzBmZ3lPXaJ2KPXLfkvW4LnA==}
@@ -13861,7 +13861,7 @@ snapshots:
 
   netmask@2.0.2: {}
 
-  next-rspack@15.5.3(@swc/helpers@0.5.17):
+  next-rspack@15.5.4(@swc/helpers@0.5.17):
     dependencies:
       '@rspack/core': 1.4.5(@swc/helpers@0.5.17)
       '@rspack/plugin-react-refresh': 1.2.0(react-refresh@0.12.0)

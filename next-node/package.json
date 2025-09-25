@@ -23,7 +23,7 @@
     "@vercel/og": "^0.8.5",
     "firebase": "^12.3.0",
     "next": "~15.5.4",
-    "next-rspack": "^15.5.3",
+    "next-rspack": "^15.5.4",
     "onerpc": "^0.6.8",
     "react": "^19.1.1",
     "valibot": "^1.1.0"
