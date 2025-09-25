@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import type { Route } from "./+types/route.js";
 import type { JSX } from "react";
 import {
   type LinksFunction,
@@ -45,8 +46,9 @@ export const links: LinksFunction = () => [
   },
 ];
 
-export const ServerComponent = (): JSX.Element => {
-  const { word } = useParams();
+export const ServerComponent = ({
+  params: { word },
+}: Route.ComponentProps): JSX.Element => {
   const { state } = useNavigation();
 
   return (
