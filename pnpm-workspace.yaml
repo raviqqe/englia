@@ -7,15 +7,14 @@ packages:
   - remix
 
 ignoredBuiltDependencies:
-  - '@firebase/util'
-  - '@parcel/watcher'
+  - "@firebase/util"
+  - "@parcel/watcher"
   - core-js
   - nx
   - workerd
 
 onlyBuiltDependencies:
   - esbuild
-  - protobufjs
   - puppeteer
   - re2
   - sharp
