@@ -1,3 +1,5 @@
+"use client";
+
 import { type Path, useLocation } from "react-router";
 
 export const useThesaurus = (): { antonyms: boolean } => {
