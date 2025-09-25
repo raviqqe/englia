@@ -6,7 +6,7 @@ import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 
-export const ServerComponent = (): JSX.Element => {
+export const ServerComponent = async (): Promise<JSX.Element> => {
   const definition = wordDefinitionFinder.find(configuration.defaultWord);
 
   return (
