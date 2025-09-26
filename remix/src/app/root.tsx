@@ -11,7 +11,6 @@ import {
   Meta,
   type MetaFunction,
   Outlet,
-  Scripts,
   ScrollRestoration,
 } from "react-router";
 import { ServiceWorker } from "./ServiceWorker.js";
@@ -131,7 +130,6 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
     <body>
       {children}
       <ScrollRestoration />
-      <Scripts />
       <ServiceWorker />
     </body>
   </html>
