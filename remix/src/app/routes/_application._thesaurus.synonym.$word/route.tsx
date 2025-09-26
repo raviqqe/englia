@@ -1,4 +1,3 @@
-import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import type { JSX } from "react";
 import {
@@ -7,7 +6,6 @@ import {
   useLoaderData,
   useParams,
 } from "react-router";
-import words from "~/../data/words.json" with { type: "json" };
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
@@ -28,13 +26,6 @@ import {
 } from "../_application._thesaurus/hooks/thesaurus.js";
 import styles from "./route.module.scss";
 import { SideBar } from "./SideBar.js";
-
-export const handle: SEOHandle = {
-  getSitemapEntries: (request) =>
-    words.map((word) => ({
-      route: `/${isAntonymPage(new URL(request.url)) ? "antonym" : "synonym"}/${word}`,
-    })),
-};
 
 export const meta: MetaFunction = ({
   location,

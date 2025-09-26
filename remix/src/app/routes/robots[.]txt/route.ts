@@ -1,4 +1,3 @@
-import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
 import { baseUrl } from "~/environment.js";
 
 const commonAllowRules = [
@@ -13,7 +12,7 @@ const commonAllowRules = [
   "/assets/",
   "/sitemap",
   "/ads.txt",
-  // spell-checker: disable-next-line
+// spell-checker: disable-next-line
   "/seobilityverify_*.html",
 ];
 

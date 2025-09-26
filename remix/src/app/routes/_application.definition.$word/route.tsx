@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type { WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
-import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { type JSX, Suspense } from "react";
 import {
   Await,
@@ -12,7 +11,6 @@ import {
   useNavigation,
   useParams,
 } from "react-router";
-import words from "~/../data/words.json" with { type: "json" };
 import { Footer } from "~/app/components/Footer.js";
 import { ReferenceList } from "~/app/components/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/SimilarWordList.js";
@@ -37,11 +35,6 @@ import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import styles from "./route.module.css";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 
-export const handle: SEOHandle = {
-  getSitemapEntries: () =>
-    words.map((word) => ({ route: `/definition/${word}` })),
-};
-
 export const meta: MetaFunction<typeof loader> = ({
   data: { definition = null } = {},
   matches,
@@ -65,12 +58,12 @@ export const meta: MetaFunction<typeof loader> = ({
     },
     ...(canonicalUrl
       ? [
-          {
-            href: canonicalUrl,
-            rel: "canonical",
-            tagName: "link",
-          },
-        ]
+        {
+          href: canonicalUrl,
+          rel: "canonical",
+          tagName: "link",
+        },
+      ]
       : []),
   ]);
 };
