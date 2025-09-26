@@ -130,7 +130,6 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
     <body>
       {children}
       <ScrollRestoration />
-      <ServiceWorker />
     </body>
   </html>
 );
