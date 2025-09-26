@@ -14,7 +14,6 @@ ignoredBuiltDependencies:
   - workerd
 
 onlyBuiltDependencies:
-  - esbuild
   - puppeteer
   - re2
   - sharp
