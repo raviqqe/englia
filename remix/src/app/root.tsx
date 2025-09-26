@@ -13,7 +13,6 @@ import {
   Outlet,
   ScrollRestoration,
 } from "react-router";
-import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 
 const contentSecurityPolicy = buildCsp({
