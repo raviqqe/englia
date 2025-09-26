@@ -1,3 +1,5 @@
+"use client";
+
 import { useAsync } from "@raviqqe/react-hooks";
 
 export const ServiceWorker = (): null => {

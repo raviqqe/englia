@@ -12,7 +12,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-use"],
   },
-  plugins: [tsconfigPaths(), mdx(), cloudflareDevProxy(), reactRouter(), rsc()],
+  plugins: [tsconfigPaths(), mdx(), reactRouter(), rsc()],
   ssr: {
     noExternal: ["react-use"],
   },

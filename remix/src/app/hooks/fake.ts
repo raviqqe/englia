@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 // Do not use useSearchParams from Next.js to keep static rendering.

@@ -1,3 +1,5 @@
+"use client";
+
 import { useVisible } from "@raviqqe/react-hooks";
 import classNames from "classnames/bind.js";
 import { type JSX, type ReactNode, useEffect, useRef, useState } from "react";

@@ -1,3 +1,5 @@
+"use client";
+
 import configuration from "@dictionary/application/configuration";
 import { useDebounce } from "@raviqqe/react-hooks";
 import { searchHistorySaver } from "~/main/client/search-history-saver.js";

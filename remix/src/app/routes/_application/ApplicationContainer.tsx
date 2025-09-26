@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind.js";
 import type { JSX, ReactNode } from "react";
 import { Toaster } from "~/app/components/client/Toaster.js";

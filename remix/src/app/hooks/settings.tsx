@@ -1,3 +1,5 @@
+"use client";
+
 import { useAsyncRetry } from "@raviqqe/react-hooks";
 import { defaultImport } from "default-import";
 import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
