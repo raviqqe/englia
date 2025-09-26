@@ -10,12 +10,12 @@ ignoredBuiltDependencies:
   - '@firebase/util'
   - '@parcel/watcher'
   - core-js
+  - esbuild
   - nx
   - protobufjs
+  - puppeteer
   - workerd
 
 onlyBuiltDependencies:
-  - esbuild
-  - puppeteer
   - re2
   - sharp
