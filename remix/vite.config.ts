@@ -8,5 +8,5 @@ export default defineConfig({
   esbuild: {
     legalComments: "none",
   },
-  plugins: [tsconfigPaths(), mdx(), cloudflareDevProxy(), reactRouter()],
+  plugins: [tsconfigPaths(), mdx(), reactRouter(), cloudflareDevProxy()],
 });
