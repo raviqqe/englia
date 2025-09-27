@@ -8,11 +8,5 @@ export default defineConfig({
   esbuild: {
     legalComments: "none",
   },
-  optimizeDeps: {
-    include: ["react-use"],
-  },
-  plugins: [mdx(), cloudflareDevProxy(), reactRouter(), tsconfigPaths()],
-  ssr: {
-    noExternal: ["react-use"],
-  },
+  plugins: [tsconfigPaths(), mdx(), cloudflareDevProxy(), reactRouter()],
 });
