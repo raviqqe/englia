@@ -1,3 +1,5 @@
+"use client";
+
 import { type JSX, useState } from "react";
 import { FlatButton } from "~/app/components/FlatButton.js";
 import { AddIcon } from "~/app/components/icons/AddIcon.js";
