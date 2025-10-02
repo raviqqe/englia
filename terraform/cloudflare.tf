@@ -216,7 +216,9 @@ resource "cloudflare_ruleset" "challenge" {
     enabled     = true
     expression  = <<-EOT
       (ip.src.country eq "CN") or
+      (ip.src.country eq "DK") or
       (ip.src.country eq "MM") or
+      (ip.src.country eq "MY") or
       (ip.src.country eq "NG") or
       (ip.src.country eq "SG")
     EOT
