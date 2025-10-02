@@ -14,8 +14,8 @@ ignoredBuiltDependencies:
   - nx
   - protobufjs
   - puppeteer
+  - re2
   - workerd
 
 onlyBuiltDependencies:
-  - re2
   - sharp
