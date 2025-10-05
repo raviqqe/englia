@@ -25,18 +25,17 @@ locals {
 }
 
 resource "cloudflare_zone" "main" {
-  account_id = local.cloudflare_account.id
-  zone       = "englia.app"
+  account = local.cloudflare_account.id
+  name    = "englia.app"
 }
 
 resource "cloudflare_tiered_cache" "main" {
-  zone_id    = cloudflare_zone.main.id
-  cache_type = "smart"
+  zone_id = cloudflare_zone.main.id
+  value   = "smart"
 }
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  enabled = true
 }
 
 resource "cloudflare_bot_management" "main" {
@@ -70,7 +69,7 @@ resource "cloudflare_record" "google" {
 }
 
 resource "cloudflare_pages_domain" "main" {
-  account_id   = local.cloudflare_account.id
+  account      = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
   domain       = cloudflare_record.main.name
 }
