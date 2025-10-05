@@ -1,13 +1,11 @@
 terraform {
   required_providers {
     cloudflare = {
-      source  = "cloudflare/cloudflare"
-      version = "~> 4.0"
+      source = "cloudflare/cloudflare"
     }
 
     vercel = {
-      source  = "vercel/vercel"
-      version = "~> 2.0"
+      source = "vercel/vercel"
     }
   }
 }
