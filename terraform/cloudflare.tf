@@ -204,7 +204,13 @@ resource "cloudflare_ruleset" "cache" {
 }
 
 resource "cloudflare_ruleset" "challenge" {
-  for_each = toset([
+  zone_id     = cloudflare_zone.main.id
+  name        = "challenge"
+  description = "challenge"
+  kind        = "zone"
+  phase       = "http_request_firewall_custom"
+
+  rules = [for s in [
     "AR",
     "BR",
     "CN",
@@ -216,17 +222,11 @@ resource "cloudflare_ruleset" "challenge" {
     "SG",
     "UZ",
     "VN",
-  ])
-  zone_id     = cloudflare_zone.main.id
-  name        = join("-", ["challenge", lower(each.value)])
-  description = join(" ", ["challenge in", each.value])
-  kind        = "zone"
-  phase       = "http_request_firewall_custom"
-
-  rules {
+    ] : {
     action      = "managed_challenge"
     description = "challenge by country"
     enabled     = true
     expression  = format("ip.src.country eq %#v", each.value)
-  }
+  }]
+
 }
