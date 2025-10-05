@@ -165,7 +165,7 @@ resource "cloudflare_ruleset" "cache" {
     }
   }
 
-  rules {
+  rules = [{
     action      = "set_cache_settings"
     description = "Assets"
     enabled     = true
@@ -173,34 +173,34 @@ resource "cloudflare_ruleset" "cache" {
       http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
     EOT
 
-    action_parameters {
+    action_parameters = {
       origin_error_page_passthru = true
       respect_strong_etags       = true
 
-      browser_ttl {
+      browser_ttl = {
         mode    = "override_origin"
         default = local.cache_age
       }
 
-      cache_key {
+      cache_key = {
         cache_deception_armor      = true
         ignore_query_strings_order = true
       }
 
-      cache_reserve {
+      cache_reserve = {
         eligible = true
       }
 
-      edge_ttl {
+      edge_ttl = {
         mode    = "override_origin"
         default = local.cache_age
       }
 
-      serve_stale {
+      serve_stale = {
         disable_stale_while_updating = false
       }
     }
-  }
+  }]
 }
 
 resource "cloudflare_ruleset" "challenge" {
@@ -210,23 +210,11 @@ resource "cloudflare_ruleset" "challenge" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules = [for s in [
-    "AR",
-    "BR",
-    "CN",
-    "DK",
-    "MM",
-    "MY",
-    "NG",
-    "RU",
-    "SG",
-    "UZ",
-    "VN",
-    ] : {
+  rules = [for country in ["AR", "BR", "CN", "DK", "MM", "MY", "NG", "RU", "SG", "UZ", "VN"] : {
     action      = "managed_challenge"
-    description = "challenge by country"
+    description = format("challenge in %s", country)
     enabled     = true
-    expression  = format("ip.src.country eq %#v", each.value)
+    expression  = format("ip.src.country eq %#v", country)
   }]
 
 }
