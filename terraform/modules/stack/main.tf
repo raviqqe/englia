@@ -25,7 +25,7 @@ data "cloudflare_api_token_permission_groups" "all" {}
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
-  policy {
+  policy =[ {
     permission_groups = [
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
@@ -36,5 +36,5 @@ resource "cloudflare_api_token" "main" {
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
       "com.cloudflare.edge.r2.bucket.${var.cloudflare_account_id}_default_${cloudflare_r2_bucket.main.id}" = "*"
     }
-  }
+  }]
 }
