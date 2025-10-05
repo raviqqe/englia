@@ -25,7 +25,7 @@ locals {
 }
 
 resource "cloudflare_zone" "main" {
-  account = local.cloudflare_account.id
+  account = local.cloudflare_account
   name    = "englia.app"
 }
 
@@ -69,9 +69,9 @@ resource "cloudflare_record" "google" {
 }
 
 resource "cloudflare_pages_domain" "main" {
-  account      = local.cloudflare_account.id
+  account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = cloudflare_record.main.name
+  name         = cloudflare_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
@@ -92,32 +92,32 @@ resource "cloudflare_pages_project" "main" {
     }
   }
 
-  build_config {
+  build_config = {
     build_caching   = true
     build_command   = "cd .. && node --run build"
     destination_dir = "build/client"
     root_dir        = "remix"
   }
 
-  deployment_configs {
-    preview {
+  deployment_configs = {
+    preview = {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
 
-    production {
+    production = {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
@@ -131,54 +131,18 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules {
+  rules = [{
     action      = "set_cache_settings"
     description = "Query API"
     enabled     = true
     expression  = local.api_expression
-
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
-
-      browser_ttl {
-        mode = "respect_origin"
-      }
-
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode = "respect_origin"
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
-
-  rules = [{
-    action      = "set_cache_settings"
-    description = "Assets"
-    enabled     = true
-    expression  = <<-EOT
-      http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
-    EOT
 
     action_parameters = {
       origin_error_page_passthru = true
       respect_strong_etags       = true
 
       browser_ttl = {
-        mode    = "override_origin"
-        default = local.cache_age
+        mode = "respect_origin"
       }
 
       cache_key = {
@@ -191,14 +155,49 @@ resource "cloudflare_ruleset" "cache" {
       }
 
       edge_ttl = {
-        mode    = "override_origin"
-        default = local.cache_age
+        mode = "respect_origin"
       }
 
       serve_stale = {
         disable_stale_while_updating = false
       }
     }
+    },
+    {
+      action      = "set_cache_settings"
+      description = "Assets"
+      enabled     = true
+      expression  = <<-EOT
+      http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
+    EOT
+
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
+
+        browser_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
+      }
   }]
 }
 
