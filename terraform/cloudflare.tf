@@ -204,9 +204,22 @@ resource "cloudflare_ruleset" "cache" {
 }
 
 resource "cloudflare_ruleset" "challenge" {
+  for_each = [
+    "AR",
+    "BR",
+    "CN",
+    "DK",
+    "MM",
+    "MY",
+    "NG",
+    "RU",
+    "SG",
+    "UZ",
+    "VN",
+  ]
   zone_id     = cloudflare_zone.main.id
-  name        = "challenge"
-  description = "challenge"
+  name        = join("-", ["challenge", lower(each.value)])
+  description = join(" ", ["challenge in", each.value])
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
@@ -214,17 +227,6 @@ resource "cloudflare_ruleset" "challenge" {
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
-    expression  = <<-EOT
-      (ip.src.country eq "AR") or
-      (ip.src.country eq "BR") or
-      (ip.src.country eq "CN") or
-      (ip.src.country eq "DK") or
-      (ip.src.country eq "MM") or
-      (ip.src.country eq "MY") or
-      (ip.src.country eq "NG") or
-      (ip.src.country eq "RU") or
-      (ip.src.country eq "SG") or
-      (ip.src.country eq "VN")
-    EOT
+    expression  = format("ip.src.country eq %v", each.value)
   }
 }
