@@ -227,6 +227,6 @@ resource "cloudflare_ruleset" "challenge" {
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
-    expression  = format("ip.src.country eq %v", each.value)
+    expression  = format("ip.src.country eq %#v", each.value)
   }
 }
