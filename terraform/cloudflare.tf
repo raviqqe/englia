@@ -46,20 +46,22 @@ resource "cloudflare_bot_management" "main" {
   fight_mode        = false
 }
 
-resource "cloudflare_record" "main" {
+resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = cloudflare_zone.main.zone
   content = cloudflare_pages_project.main.subdomain
   proxied = true
+  ttl     = 3600
 }
 
-resource "cloudflare_record" "node" {
+resource "cloudflare_dns_record" "node" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "node"
   content = "cname.vercel-dns.com"
   proxied = true
+  ttl     = 3600
 }
 
 resource "cloudflare_record" "google" {
