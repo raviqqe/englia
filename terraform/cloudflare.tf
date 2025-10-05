@@ -31,7 +31,7 @@ resource "cloudflare_zone" "main" {
 
 resource "cloudflare_tiered_cache" "main" {
   zone_id = cloudflare_zone.main.id
-  value   = "smart"
+  value   = "on"
 }
 
 resource "cloudflare_zone_cache_reserve" "main" {
