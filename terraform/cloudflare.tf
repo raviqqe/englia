@@ -204,7 +204,7 @@ resource "cloudflare_ruleset" "cache" {
 }
 
 resource "cloudflare_ruleset" "challenge" {
-  for_each = [
+  for_each = toset([
     "AR",
     "BR",
     "CN",
@@ -216,7 +216,7 @@ resource "cloudflare_ruleset" "challenge" {
     "SG",
     "UZ",
     "VN",
-  ]
+  ])
   zone_id     = cloudflare_zone.main.id
   name        = join("-", ["challenge", lower(each.value)])
   description = join(" ", ["challenge in", each.value])
