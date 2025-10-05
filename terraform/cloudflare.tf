@@ -22,6 +22,8 @@ locals {
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
   EOT
+
+  dns_ttl = 3600
 }
 
 resource "cloudflare_zone" "main" {
@@ -52,7 +54,7 @@ resource "cloudflare_dns_record" "main" {
   name    = cloudflare_zone.main.zone
   content = cloudflare_pages_project.main.subdomain
   proxied = true
-  ttl     = 3600
+  ttl     = local.dns_ttl
 }
 
 resource "cloudflare_dns_record" "node" {
@@ -61,7 +63,7 @@ resource "cloudflare_dns_record" "node" {
   name    = "node"
   content = "cname.vercel-dns.com"
   proxied = true
-  ttl     = 3600
+  ttl     = local.dns_ttl
 }
 
 resource "cloudflare_record" "google" {
