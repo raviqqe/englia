@@ -25,7 +25,7 @@ resource "cloudflare_r2_bucket" "main" {
 data "cloudflare_api_token_permission_groups_list" "all" {}
 
 locals {
-  permission_groups = { for item in data.cloudflare_api_token_permission_groups_list.all : item.name => item }
+  permission_groups = { for item in data.cloudflare_api_token_permission_groups_list.all : item.name => item.id }
 }
 
 resource "cloudflare_api_token" "main" {
@@ -34,10 +34,10 @@ resource "cloudflare_api_token" "main" {
   policies = [{
     effect = "allow"
     permission_groups = [
-      local.permission_groups["Workers KV Storage Read"],
-      local.permission_groups["Workers KV Storage Write"],
-      local.permission_groups["Workers R2 Storage Bucket Item Read"],
-      local.permission_groups["Workers R2 Storage Bucket Item Write"]
+      { id = local.permission_groups["Workers KV Storage Read"] },
+      # local.permission_groups["Workers KV Storage Write"],
+      # local.permission_groups["Workers R2 Storage Bucket Item Read"],
+      # local.permission_groups["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
