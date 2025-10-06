@@ -345,8 +345,8 @@ importers:
         specifier: ^17.6.0
         version: 17.6.0(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       use-window-focus:
-        specifier: ^1.4.3
-        version: 1.4.3(react@19.2.0)
+        specifier: ^1.4.4
+        version: 1.4.4(react@19.2.0)
       valibot:
         specifier: ^1.1.0
         version: 1.1.0(typescript@5.9.2)
@@ -7387,8 +7387,8 @@ packages:
   url-template@2.0.8:
     resolution: {integrity: sha512-XdVKMF4SJ0nP/O7XIPB0JwAEuT9lDIYnNsK8yGVe43y0AWoKeJNdv3ZNWh7ksJ6KqQFjOO6ox/VEitLnaVNufw==}
 
-  use-window-focus@1.4.3:
-    resolution: {integrity: sha512-7DQi14T0pZ7aFJAC1/HqfGAnBtjLr+pcr07YCbhUyKk3YjXwbtLlJFCP37r+HtwbWUhYvEmUTssu0kTefxxQzw==}
+  use-window-focus@1.4.4:
+    resolution: {integrity: sha512-5DPXgB8ikAwYTSKLPQXVY5KrCaKyweul95Qopyl/5TzQ8xlu9h4W7f4YKSKJhO99/FhgWSa9AruKqu7G7SK5oA==}
     engines: {node: '>=12'}
     peerDependencies:
       react: '>=16.8'
@@ -15490,7 +15490,7 @@ snapshots:
 
   url-template@2.0.8: {}
 
-  use-window-focus@1.4.3(react@19.2.0):
+  use-window-focus@1.4.4(react@19.2.0):
     dependencies:
       react: 19.2.0
 
