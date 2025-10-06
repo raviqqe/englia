@@ -87,15 +87,14 @@ resource "cloudflare_pages_project" "main" {
 
   source = {
     type = "github"
-
-    config = [{
+    config = {
       owner                         = "raviqqe"
       repo_name                     = "dictionary"
       production_branch             = "main"
       pr_comments_enabled           = true
       deployments_enabled           = true
       production_deployment_enabled = true
-    }]
+    }
   }
 
   build_config = {
