@@ -24,15 +24,20 @@ resource "cloudflare_r2_bucket" "main" {
 
 data "cloudflare_api_token_permission_groups_list" "all" {}
 
+locals {
+  permission_groups = { for item in data.cloudflare_api_token_permission_groups_list.all : item.name => item }
+
+}
+
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
   policies = [{
     permission_groups = [
-      data.cloudflare_api_token_permission_groups_list.all.result["Workers KV Storage Read"],
-      data.cloudflare_api_token_permission_groups_list.all.result["Workers KV Storage Write"],
-      data.cloudflare_api_token_permission_groups_list.all.result["Workers R2 Storage Bucket Item Read"],
-      data.cloudflare_api_token_permission_groups_list.all.result["Workers R2 Storage Bucket Item Write"]
+      local.permission_groups["Workers KV Storage Read"],
+      local.permission_groups["Workers KV Storage Write"],
+      local.permission_groups["Workers R2 Storage Bucket Item Read"],
+      local.permission_groups["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
