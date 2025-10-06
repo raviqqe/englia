@@ -25,7 +25,10 @@ resource "cloudflare_r2_bucket" "main" {
 data "cloudflare_api_token_permission_groups_list" "all" {}
 
 locals {
-  permission_groups = { for item in data.cloudflare_api_token_permission_groups_list.all : item.name => item.id }
+  permission_groups = {
+    for item in data.cloudflare_api_token_permission_groups_list.all.result :
+    item.name => item.id
+  }
 }
 
 resource "cloudflare_api_token" "main" {
