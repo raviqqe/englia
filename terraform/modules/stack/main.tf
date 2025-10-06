@@ -33,6 +33,7 @@ resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
   policies = [{
+    effect = "allow"
     permission_groups = [
       local.permission_groups["Workers KV Storage Read"],
       local.permission_groups["Workers KV Storage Write"],
