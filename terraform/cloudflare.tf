@@ -136,37 +136,38 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules = [{
-    action      = "set_cache_settings"
-    description = "Query API"
-    enabled     = true
-    expression  = local.api_expression
+  rules = [
+    {
+      action      = "set_cache_settings"
+      description = "Query API"
+      enabled     = true
+      expression  = local.api_expression
 
-    action_parameters = {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl = {
-        mode = "respect_origin"
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode = "respect_origin"
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-
-      cache_key = {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
-
-      cache_reserve = {
-        eligible = true
-      }
-
-      edge_ttl = {
-        mode = "respect_origin"
-      }
-
-      serve_stale = {
-        disable_stale_while_updating = false
-      }
-    }
     },
     {
       action      = "set_cache_settings"
