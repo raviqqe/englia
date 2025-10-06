@@ -20,12 +20,14 @@ resource "cloudflare_r2_bucket" "main" {
   name       = "dictioanry-${var.name}"
 }
 
-data "cloudflare_account_api_token_permission_groups" "all" {}
+data "cloudflare_account_api_token_permission_groups" "all" {
+  account_id = var.cloudflare_account_id
+}
 
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
-  policy = [{
+  policies = [{
     permission_groups = [
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
