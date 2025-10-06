@@ -22,7 +22,7 @@ resource "cloudflare_r2_bucket" "main" {
   name = "dictioanry-${var.name}"
 }
 
-data "cloudflare_account_api_token_permission_groups" "all" {
+data "cloudflare_account_api_token_permission_groups_list" "all" {
   account_id = var.cloudflare_account_id
 }
 
