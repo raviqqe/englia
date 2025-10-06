@@ -22,6 +22,8 @@ locals {
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
   EOT
+
+  dns_ttl = 3600
 }
 
 resource "cloudflare_zone" "main" {
@@ -46,20 +48,22 @@ resource "cloudflare_bot_management" "main" {
   fight_mode        = false
 }
 
-resource "cloudflare_record" "main" {
+resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = cloudflare_zone.main.zone
   content = cloudflare_pages_project.main.subdomain
   proxied = true
+  ttl     = local.dns_ttl
 }
 
-resource "cloudflare_record" "node" {
+resource "cloudflare_dns_record" "node" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "node"
   content = "cname.vercel-dns.com"
   proxied = true
+  ttl     = local.dns_ttl
 }
 
 resource "cloudflare_record" "google" {
@@ -72,7 +76,7 @@ resource "cloudflare_record" "google" {
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = cloudflare_record.main.name
+  name         = cloudflare_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
