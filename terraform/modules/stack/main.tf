@@ -20,7 +20,7 @@ resource "cloudflare_r2_bucket" "main" {
   name       = "dictioanry-${var.name}"
 }
 
-data "cloudflare_api_token_permission_groups" "all" {}
+data "cloudflare_account_api_token_permission_groups" "all" {}
 
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"

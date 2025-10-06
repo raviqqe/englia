@@ -25,8 +25,8 @@ locals {
 }
 
 resource "cloudflare_zone" "main" {
-  account_id = local.cloudflare_account.id
-  zone       = "englia.app"
+  account = local.cloudflare_account
+  name    = "englia.app"
 }
 
 resource "cloudflare_tiered_cache" "main" {
