@@ -77,7 +77,7 @@ resource "cloudflare_dns_record" "google" {
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  name         = cloudflare_record.main.name
+  name         = cloudflare_dns_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
