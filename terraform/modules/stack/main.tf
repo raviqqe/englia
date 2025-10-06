@@ -22,19 +22,17 @@ resource "cloudflare_r2_bucket" "main" {
   name = "dictioanry-${var.name}"
 }
 
-data "cloudflare_account_api_token_permission_groups_list" "all" {
-  account_id = var.cloudflare_account_id
-}
+data "cloudflare_api_token_permission_groups_list" "all" {}
 
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
   policies = [{
     permission_groups = [
-      data.cloudflare_account_api_token_permission_groups.all.result["Workers KV Storage Read"],
-      data.cloudflare_account_api_token_permission_groups.all.result["Workers KV Storage Write"],
-      data.cloudflare_account_api_token_permission_groups.all.result["Workers R2 Storage Bucket Item Read"],
-      data.cloudflare_account_api_token_permission_groups.all.result["Workers R2 Storage Bucket Item Write"]
+      data.cloudflare_api_token_permission_groups_list.all.result["Workers KV Storage Read"],
+      data.cloudflare_api_token_permission_groups_list.all.result["Workers KV Storage Write"],
+      data.cloudflare_api_token_permission_groups_list.all.result["Workers R2 Storage Bucket Item Read"],
+      data.cloudflare_api_token_permission_groups_list.all.result["Workers R2 Storage Bucket Item Write"]
     ]
     resources = {
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
