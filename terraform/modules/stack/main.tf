@@ -25,7 +25,7 @@ data "cloudflare_api_token_permission_groups" "all" {}
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
-  policy =[ {
+  policy = [{
     permission_groups = [
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
       data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
