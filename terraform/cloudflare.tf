@@ -1,7 +1,7 @@
 data "cloudflare_accounts" "main" {}
 
 locals {
-  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+  cloudflare_account = data.cloudflare_accounts.main.result[0]
 
   cloudflare_secrets = {
     OPENAI_API_KEY = var.openai_api_key
