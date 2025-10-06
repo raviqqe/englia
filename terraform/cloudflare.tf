@@ -30,13 +30,13 @@ resource "cloudflare_zone" "main" {
 }
 
 resource "cloudflare_tiered_cache" "main" {
-  zone_id    = cloudflare_zone.main.id
-  value = "smart"
+  zone_id = cloudflare_zone.main.id
+  value   = "smart"
 }
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  value = "on"
+  value   = "on"
 }
 
 resource "cloudflare_bot_management" "main" {
@@ -80,10 +80,10 @@ resource "cloudflare_pages_project" "main" {
   name              = "dictionary"
   production_branch = "main"
 
-  source =[ {
+  source = [{
     type = "github"
 
-    config =[ {
+    config = [{
       owner                         = "raviqqe"
       repo_name                     = "dictionary"
       production_branch             = "main"
@@ -94,35 +94,35 @@ resource "cloudflare_pages_project" "main" {
   }]
 
   build_config = {
-  build_caching   = true
+    build_caching   = true
     build_command   = "cd .. && node --run build"
     destination_dir = "build/client"
     root_dir        = "remix"
-}
+  }
 
   deployment_configs = {
-  preview = {
-  environment_variables = module.staging_stack.cloudflare_environment_variables
+    preview = {
+      environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
       placement = {
-  mode = "smart"
-}
-}
+        mode = "smart"
+      }
+    }
 
     production = {
-  environment_variables = module.production_stack.cloudflare_environment_variables
+      environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
       placement = {
-  mode = "smart"
-}
-}
-}
+        mode = "smart"
+      }
+    }
+  }
 }
 
 resource "cloudflare_ruleset" "cache" {
@@ -132,75 +132,74 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules =[ {
+  rules = [{
     action      = "set_cache_settings"
     description = "Query API"
     enabled     = true
     expression  = local.api_expression
 
     action_parameters = {
-  origin_error_page_passthru = true
+      origin_error_page_passthru = true
       respect_strong_etags       = true
 
       browser_ttl = {
-  mode = "respect_origin"
-}
+        mode = "respect_origin"
+      }
 
       cache_key = {
-  cache_deception_armor      = true
+        cache_deception_armor      = true
         ignore_query_strings_order = true
-}
+      }
 
-      cache_reserve {
+      cache_reserve = {
         eligible = true
       }
 
       edge_ttl = {
-  mode = "respect_origin"
-}
+        mode = "respect_origin"
+      }
 
       serve_stale = {
-  disable_stale_while_updating = false
-}
-}
-  },
+        disable_stale_while_updating = false
+      }
+    }
+    },
     {
-    action      = "set_cache_settings"
-    description = "Assets"
-    enabled     = true
-    expression  = <<-EOT
+      action      = "set_cache_settings"
+      description = "Assets"
+      enabled     = true
+      expression  = <<-EOT
       http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
     EOT
 
-    action_parameters = {
-  origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl = {
-  mode    = "override_origin"
-        default = local.cache_age
-}
+        browser_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
 
-      cache_key = {
-  cache_deception_armor      = true
-        ignore_query_strings_order = true
-}
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
 
-      cache_reserve {
-        eligible = true
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-
-      edge_ttl = {
-  mode    = "override_origin"
-        default = local.cache_age
-}
-
-      serve_stale = {
-  disable_stale_while_updating = false
-}
-}
-    }]
-
+  }]
 }
 
 resource "cloudflare_ruleset" "challenge" {
@@ -210,7 +209,7 @@ resource "cloudflare_ruleset" "challenge" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules =[ {
+  rules = [{
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
