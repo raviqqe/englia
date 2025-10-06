@@ -22,7 +22,9 @@ resource "cloudflare_r2_bucket" "main" {
   name = "dictioanry-${var.name}"
 }
 
-data "cloudflare_api_token_permission_groups_list" "all" {}
+data "cloudflare_api_token_permission_groups_list" "all" {
+  scope = "com.cloudflare.api.account.zone"
+}
 
 locals {
   permission_groups = {
