@@ -25,13 +25,13 @@
     "next": "~15.5.4",
     "next-rspack": "^15.5.4",
     "onerpc": "^0.6.8",
-    "react": "^19.1.1",
+    "react": "^19.2.0",
     "valibot": "^1.1.0"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^2.0.3",
     "@types/node": "^24.5.2",
-    "@types/react": "^19.1.15",
+    "@types/react": "^19.2.0",
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vite-tsconfig-paths": "^5.1.4",
