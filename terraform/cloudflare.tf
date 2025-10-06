@@ -66,11 +66,12 @@ resource "cloudflare_dns_record" "node" {
   ttl     = local.dns_ttl
 }
 
-resource "cloudflare_record" "google" {
+resource "cloudflare_dns_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
   name    = cloudflare_zone.main.zone
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
+  ttl     = local.dns_ttl
 }
 
 resource "cloudflare_pages_domain" "main" {
