@@ -35,9 +35,9 @@ resource "cloudflare_api_token" "main" {
     effect = "allow"
     permission_groups = [
       { id = local.permission_groups["Workers KV Storage Read"] },
-      # local.permission_groups["Workers KV Storage Write"],
-      # local.permission_groups["Workers R2 Storage Bucket Item Read"],
-      # local.permission_groups["Workers R2 Storage Bucket Item Write"]
+      { id = local.permission_groups["Workers KV Storage Write"] },
+      { id = local.permission_groups["Workers R2 Storage Bucket Item Read"] },
+      { id = local.permission_groups["Workers R2 Storage Bucket Item Write"] }
     ]
     resources = {
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
