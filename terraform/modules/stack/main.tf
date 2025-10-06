@@ -12,12 +12,14 @@ terraform {
 
 resource "cloudflare_workers_kv_namespace" "main" {
   account_id = var.cloudflare_account_id
-  title      = "dictioanry-${var.name}"
+  // spell-checker: disable-next-line
+  title = "dictioanry-${var.name}"
 }
 
 resource "cloudflare_r2_bucket" "main" {
   account_id = var.cloudflare_account_id
-  name       = "dictioanry-${var.name}"
+  // spell-checker: disable-next-line
+  name = "dictioanry-${var.name}"
 }
 
 data "cloudflare_account_api_token_permission_groups" "all" {
