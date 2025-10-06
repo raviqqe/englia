@@ -85,7 +85,7 @@ resource "cloudflare_pages_project" "main" {
   name              = "dictionary"
   production_branch = "main"
 
-  source = [{
+  source = {
     type = "github"
 
     config = [{
@@ -96,7 +96,7 @@ resource "cloudflare_pages_project" "main" {
       deployments_enabled           = true
       production_deployment_enabled = true
     }]
-  }]
+  }
 
   build_config = {
     build_caching   = true
