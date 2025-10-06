@@ -51,7 +51,7 @@ resource "cloudflare_bot_management" "main" {
 resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = cloudflare_pages_project.main.subdomain
   proxied = true
   ttl     = local.dns_ttl
@@ -69,7 +69,7 @@ resource "cloudflare_dns_record" "node" {
 resource "cloudflare_dns_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
   ttl     = local.dns_ttl
 }
