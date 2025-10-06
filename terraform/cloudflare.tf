@@ -1,7 +1,7 @@
 data "cloudflare_accounts" "main" {}
 
 locals {
-  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+  cloudflare_account = data.cloudflare_accounts.main.result[0]
 
   cloudflare_secrets = {
     OPENAI_API_KEY = var.openai_api_key
@@ -22,21 +22,23 @@ locals {
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
   EOT
+
+  dns_ttl = 3600
 }
 
 resource "cloudflare_zone" "main" {
-  account_id = local.cloudflare_account.id
-  zone       = "englia.app"
+  account = local.cloudflare_account
+  name    = "englia.app"
 }
 
 resource "cloudflare_tiered_cache" "main" {
-  zone_id    = cloudflare_zone.main.id
-  cache_type = "smart"
+  zone_id = cloudflare_zone.main.id
+  value   = "on"
 }
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  enabled = true
+  value   = "off"
 }
 
 resource "cloudflare_bot_management" "main" {
@@ -46,33 +48,36 @@ resource "cloudflare_bot_management" "main" {
   fight_mode        = false
 }
 
-resource "cloudflare_record" "main" {
+resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = cloudflare_pages_project.main.subdomain
   proxied = true
+  ttl     = local.dns_ttl
 }
 
-resource "cloudflare_record" "node" {
+resource "cloudflare_dns_record" "node" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
   name    = "node"
   content = "cname.vercel-dns.com"
   proxied = true
+  ttl     = local.dns_ttl
 }
 
-resource "cloudflare_record" "google" {
+resource "cloudflare_dns_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
+  ttl     = local.dns_ttl
 }
 
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = cloudflare_record.main.name
+  name         = cloudflare_dns_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
@@ -80,10 +85,9 @@ resource "cloudflare_pages_project" "main" {
   name              = "dictionary"
   production_branch = "main"
 
-  source {
+  source = {
     type = "github"
-
-    config {
+    config = {
       owner                         = "raviqqe"
       repo_name                     = "dictionary"
       production_branch             = "main"
@@ -93,32 +97,32 @@ resource "cloudflare_pages_project" "main" {
     }
   }
 
-  build_config {
+  build_config = {
     build_caching   = true
     build_command   = "cd .. && node --run build"
     destination_dir = "build/client"
     root_dir        = "remix"
   }
 
-  deployment_configs {
-    preview {
+  deployment_configs = {
+    preview = {
       environment_variables = module.staging_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
 
-    production {
+    production = {
       environment_variables = module.production_stack.cloudflare_environment_variables
       secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
       compatibility_date    = local.compatibility_date
       compatibility_flags   = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
@@ -132,75 +136,75 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules {
-    action      = "set_cache_settings"
-    description = "Query API"
-    enabled     = true
-    expression  = local.api_expression
+  rules = [
+    {
+      action      = "set_cache_settings"
+      description = "Query API"
+      enabled     = true
+      expression  = local.api_expression
 
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl {
-        mode = "respect_origin"
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode = "respect_origin"
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode = "respect_origin"
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
-
-  rules {
-    action      = "set_cache_settings"
-    description = "Assets"
-    enabled     = true
-    expression  = <<-EOT
+    },
+    {
+      action      = "set_cache_settings"
+      description = "Assets"
+      enabled     = true
+      expression  = <<-EOT
       http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
     EOT
 
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
+        browser_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
 
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
 
-      cache_reserve {
-        eligible = true
-      }
+        cache_reserve = {
+          eligible = true
+        }
 
-      edge_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
+        edge_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
 
-      serve_stale {
-        disable_stale_while_updating = false
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-    }
-  }
+  }]
 }
 
 resource "cloudflare_ruleset" "challenge" {
@@ -210,7 +214,7 @@ resource "cloudflare_ruleset" "challenge" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules {
+  rules = [{
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
@@ -227,5 +231,5 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN")
     EOT
-  }
+  }]
 }
