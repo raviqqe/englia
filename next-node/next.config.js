@@ -28,13 +28,4 @@ export default {
   eslint: { ignoreDuringBuilds: true },
   headers: () => [{ headers, source: "/:path*" }],
   poweredByHeader: false,
-  webpack: (configuration) => ({
-    ...configuration,
-    resolve: {
-      ...configuration.resolve,
-      extensionAlias: {
-        ".js": [".ts", ".tsx", ".js"],
-      },
-    },
-  }),
 }
