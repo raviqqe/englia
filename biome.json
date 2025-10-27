@@ -15,6 +15,12 @@
           }
         }
       }
+    },
+    {
+      "includes": ["**/test/**/*.html"],
+      "linter": {
+        "enabled": false
+      }
     }
   ]
 }
