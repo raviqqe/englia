@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
+import { argv } from "node:process";
 import { minLength, parse, pipe, string, tuple } from "valibot";
 import { parseDefinition } from "../index.js";
 
 const [, , path] = parse(
   tuple([string(), string(), pipe(string(), minLength(1))]),
-  process.argv,
+  argv,
 );
 
 const html = await readFile(path, "utf-8");
