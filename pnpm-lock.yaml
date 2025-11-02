@@ -466,6 +466,9 @@ importers:
       '@rslib/core':
         specifier: ^0.16.1
         version: 0.16.1(typescript@5.9.3)
+      '@types/node':
+        specifier: ^24.9.1
+        version: 24.9.1
       tsx:
         specifier: ^4.20.6
         version: 4.20.6
