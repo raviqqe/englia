@@ -12,8 +12,8 @@ importers:
         specifier: ^2.3.1
         version: 2.3.1
       '@raviqqe/biome-config':
-        specifier: ^2.0.18
-        version: 2.0.18(@biomejs/biome@2.3.1)
+        specifier: ^2.0.19
+        version: 2.0.19(@biomejs/biome@2.3.1)
       cspell:
         specifier: ^9.2.2
         version: 9.2.2
@@ -2782,8 +2782,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@raviqqe/biome-config@2.0.18':
-    resolution: {integrity: sha512-R6ljtZguYe7DN9xyUhgyQ+kGjblM1ruK5IUlQfeZ/QVSINljxe1jEqFOsGKWnrSzHNCfeTo3u5mZNIp9KSghaQ==}
+  '@raviqqe/biome-config@2.0.19':
+    resolution: {integrity: sha512-a+ijmgGEMbIVUKYtiP7tus2SaVADR5mZIhdE8jM2zpkAQmiTKBYBuGhz9Tywattau2oSEFtr5RPVfHvCticlXQ==}
     engines: {node: ^24.6.0}
     peerDependencies:
       '@biomejs/biome': ^2.1.4
@@ -7063,6 +7063,9 @@ packages:
   set-cookie-parser@2.7.1:
     resolution: {integrity: sha512-IOc8uWeOZgnb3ptbCURJWNjWUPcO3ZnTTdzsurqERrP6nPyv+paC55vJM0LpOlT2ne+Ix+9+CRG1MNLlyZ4GjQ==}
 
+  set-cookie-parser@2.7.2:
+    resolution: {integrity: sha512-oeM1lpU/UvhTxw+g3cIfxXHyJRc/uidd3yK1P242gzHds0udQBYzs3y8j4gCCW+ZJ7ad0yctld8RYO+bdurlvw==}
+
   set-harmonic-interval@1.0.1:
     resolution: {integrity: sha512-AhICkFV84tBP1aWqPwLZqFvAwqEoVA9kxNMniGEUvzOlm4vLmOFLiTT3UZ6bziJTy4bOVpzWGTfSCbmaayGx8g==}
     engines: {node: '>=6.9'}
@@ -10252,7 +10255,7 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@raviqqe/biome-config@2.0.18(@biomejs/biome@2.3.1)':
+  '@raviqqe/biome-config@2.0.19(@biomejs/biome@2.3.1)':
     dependencies:
       '@biomejs/biome': 2.3.1
 
@@ -10375,7 +10378,7 @@ snapshots:
       '@types/cookie': 0.6.0
       '@web3-storage/multipart-parser': 1.0.0
       cookie: 0.7.2
-      set-cookie-parser: 2.7.1
+      set-cookie-parser: 2.7.2
       source-map: 0.7.6
       turbo-stream: 2.4.1
     optionalDependencies:
@@ -15270,6 +15273,8 @@ snapshots:
       - supports-color
 
   set-cookie-parser@2.7.1: {}
+
+  set-cookie-parser@2.7.2: {}
 
   set-harmonic-interval@1.0.1: {}
 
