@@ -1,7 +1,7 @@
 {
   "extends": ["./node_modules/@raviqqe/biome-config/biome.json"],
   "files": {
-    "includes": ["**", "!.terraform", "!**/test/**/*.html"]
+    "includes": ["**", "!**/test/**/*.html"]
   },
   "overrides": [
     {
