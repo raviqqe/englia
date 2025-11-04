@@ -3,7 +3,7 @@ import type { Cache } from "../cache.js";
 import type { DeletableCache } from "../deletable-cache.js";
 
 export const buildCache = <T>(): Mocked<Cache<T> & DeletableCache> => ({
-  delete: vi.fn(async (_: string) => {}),
+  delete: vi.fn(async () => {}),
   get: vi.fn(async (_: string): Promise<T | undefined> => undefined),
   getOrSet: vi.fn(async (_key: string, callback: () => Promise<T>) =>
     callback(),
