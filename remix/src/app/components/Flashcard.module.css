@@ -5,11 +5,11 @@
   perspective: 2000px;
 
   &:hover {
-    > .front {
+    > .card.front {
       transform: rotateY(180deg);
     }
 
-    > .back {
+    > .card.back {
       transform: rotateY(360deg);
     }
   }

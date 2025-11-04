@@ -3,6 +3,7 @@
 *.tsbuildinfo
 .env.*
 .nx
+.terraform
 .vscode
 build
 cypress/screenshots
