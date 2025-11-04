@@ -4,12 +4,12 @@ import { afterEach, beforeAll, vi } from "vitest";
 beforeAll(() => {
   vi.stubGlobal(
     "IntersectionObserver",
-    vi.fn(() => ({
-      disconnect: vi.fn(() => undefined),
-      observe: vi.fn(() => undefined),
-      takeRecords: vi.fn(() => undefined),
-      unobserve: vi.fn(() => undefined),
-    })),
+    vi.fn(function (this: IntersectionObserver) {
+      this.disconnect = vi.fn(() => {});
+      this.observe = vi.fn(() => {});
+      this.takeRecords = vi.fn(() => []);
+      this.unobserve = vi.fn(() => {});
+    }),
   );
 });
 
