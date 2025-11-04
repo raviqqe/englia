@@ -2,8 +2,8 @@ import { type RenderResult, render } from "@testing-library/react";
 import type { JSX } from "react";
 import { createRoutesStub } from "react-router";
 
-export const renderRemix = (element: JSX.Element): RenderResult => {
-  const Remix = createRoutesStub([
+export const renderRouter = (element: JSX.Element): RenderResult => {
+  const Stub = createRoutesStub([
     {
       // biome-ignore lint/style/useNamingConvention: External API
       Component: () => element,
@@ -11,5 +11,5 @@ export const renderRemix = (element: JSX.Element): RenderResult => {
     },
   ]);
 
-  return render(<Remix />);
+  return render(<Stub />);
 };
