@@ -31,7 +31,7 @@ export class CachedDictionaryService implements DictionaryService {
         this.invalidPatterns.some((pattern) => description.includes(pattern)),
       )
     ) {
-      await this.cache.delete();
+      await this.cache.delete(word);
     }
 
     return definition;

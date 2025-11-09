@@ -12,7 +12,7 @@ it("caches a word", async () => {
   const word = "foo";
 
   const cache = new MemoryCache<WordDefinition>();
-  const service = new CachedDictionaryService(dictionaryService, cache);
+  const service = new CachedDictionaryService(dictionaryService, cache, []);
 
   expect(await cache.get(word)).toBe(undefined);
   expect(await service.search(word)).toEqual(fakeWordDefinition);
@@ -25,7 +25,8 @@ it("searches a word with an invalid pattern", async () => {
   const word = "foo";
 
   const cache = new MemoryCache<WordDefinition>();
-  const service = new CachedDictionaryService(dictionaryService, cache);
+  const service = new CachedDictionaryService(dictionaryService, cache, []);
 
   expect(await service.search(word)).toEqual(fakeWordDefinition);
+  expect(await cache.get(word)).toBe(undefined);
 });
