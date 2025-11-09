@@ -1,13 +1,19 @@
 import { expect, it } from "vitest";
-import { streamCache, summaryGenerationService } from "./test.js";
+import { dictionaryService } from "./test.js";
 import { CachedDictionaryService } from "./cached-dictionary-service.js";
+import { MemoryCache } from "./memory-cache.js";
+
+const fakeWordDefinition = { etymologies: [] };
 
 it("searches a word", async () => {
+  dictionaryService.search.mockResolvedValue(fakeWordDefinition);
+
   const word = "foo";
 
   const service = new CachedDictionaryService(
-    summaryGenerationService,
-    new MemoryCache(streamCache),
-    1,
-  ).search(word);
+    dictionaryService,
+    new MemoryCache(),
+  );
+
+  expect(await service.search(word)).toEqual(fakeWordDefinition);
 });
