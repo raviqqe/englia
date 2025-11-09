@@ -33,4 +33,5 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
     "word-definitions",
     `v${configuration.wordDefinition.version}`,
   ]),
+  [".mw-parser-output"],
 );

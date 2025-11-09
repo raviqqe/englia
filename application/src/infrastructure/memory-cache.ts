@@ -1,6 +1,7 @@
 import { Cache } from "./cache.js";
+import type { DeletableCache } from "./deletable-cache.js";
 
-export class MemoryCache<T> extends Cache<T> {
+export class MemoryCache<T> extends Cache<T> implements DeletableCache {
   private values: Record<string, T> = {};
 
   public async get(key: string): Promise<T | undefined> {
@@ -9,5 +10,9 @@ export class MemoryCache<T> extends Cache<T> {
 
   public async set(key: string, value: T): Promise<void> {
     this.values[key] = value;
+  }
+
+  public async delete(key: string): Promise<void> {
+    delete this.values[key];
   }
 }
