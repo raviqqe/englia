@@ -1,6 +1,5 @@
 import configuration from "@dictionary/application/configuration";
 import { ImageResponse } from "@vercel/og";
-import { notFound } from "next/navigation.js";
 import { array, parse, string } from "valibot";
 import { OpenGraphWordDefinition } from "~/app/components/WordDefinition.js";
 
@@ -20,7 +19,7 @@ export const GET = async (
   const partsOfSpeech = parse(array(string()), await (await fetch(url)).json());
 
   if (!description || !partsOfSpeech.length) {
-    notFound();
+    return new Response(null, { status: 404 });
   }
 
   return new ImageResponse(
