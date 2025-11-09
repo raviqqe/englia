@@ -7,6 +7,7 @@ import { baseUrl } from "~/environment.js";
 export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
   generateSitemap(
     request,
+    // TODO Generate sitemaps.
     {},
     {
       headers: buildQueryRouteHeaders(
