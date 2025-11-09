@@ -1,8 +1,8 @@
-import { type WordDefinition, getDescriptions } from "@dictionary/domain";
+import { getDescriptions, type WordDefinition } from "@dictionary/domain";
 import type {
   Cache,
-  DictionaryService,
   DeletableCache,
+  DictionaryService,
 } from "~/infrastructure.js";
 
 export class CachedDictionaryService implements DictionaryService {
