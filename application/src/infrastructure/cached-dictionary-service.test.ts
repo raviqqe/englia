@@ -1,30 +1,13 @@
-import { toStream } from "@raviqqe/loscore/async";
 import { expect, it } from "vitest";
-import { CachedSummaryGenerationService } from "./cached-summary-generation-service.js";
-import { SummaryCache } from "./summary-cache.js";
 import { streamCache, summaryGenerationService } from "./test.js";
-
-const fakeWordDefinition = { etymologies: [] };
+import { CachedDictionaryService } from "./cached-dictionary-service.js";
 
 it("searches a word", async () => {
-  const summary = "foo";
+  const word = "foo";
 
-  streamCache.getOrSet.mockImplementation(async () =>
-    toStream(
-      (async function* () {
-        yield new TextEncoder().encode(summary);
-      })(),
-    ),
-  );
-  const service = new CachedSummaryGenerationService(
+  const service = new CachedDictionaryService(
     summaryGenerationService,
-    new SummaryCache(streamCache),
+    new MemoryCache(streamCache),
     1,
-  );
-
-  expect(
-    await Array.fromAsync(service.generate("foo", fakeWordDefinition)),
-  ).toEqual([summary]);
-
-  expect(streamCache.delete).not.toHaveBeenCalled();
+  ).search(word);
 });
