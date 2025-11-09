@@ -7,18 +7,18 @@ export default defineConfig({
   projects: [
     {
       name: "chrome",
-      use: { ...devices["Desktop Chrome"] },
+      use: devices["Desktop Chrome"],
     },
     {
       name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
+      use: devices["Desktop Firefox"],
     },
     ...(process.env.CI
       ? []
       : [
           {
             name: "safari",
-            use: { ...devices["Desktop Safari"] },
+            use: devices["Desktop Safari"],
           },
         ]),
   ],
