@@ -1389,6 +1389,59 @@ exports[`parses a page of cannoneer 1`] = `
 }
 `;
 
+exports[`parses a page of cindynics 1`] = `
+{
+  "etymologies": [
+    {
+      "partsOfSpeech": [
+        {
+          "attributes": [
+            {
+              "name": "uncountable",
+              "values": [],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "systems engineering",
+                  "values": [],
+                },
+              ],
+              "description": "The science of risk analysis.mw-parser-output .defdate{font-size:smaller}",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1995, Georges-Yves Kervern, “Cindynics: The Science of Danger”, in Risk Management, volume 42, number 3, New York, N.Y.: Risk and Insurance Management Society, page 34",
+                  "quotation": "Cindynics: The Science of Danger [article title]",
+                },
+                {
+                  "material": "1996 October, Jean Pierre Medevielle, “France”, in The Fifteenth International Technical Conference on the Enhanced Safety of Vehicles: World Congress Centre, Melbourne, Australia, 13–16 May 1996, proceedings volume I, Washington, D.C.: National Highway Traffic Safety Administration, U.S. Department of Transportation, section 2 (Government Status Reports), page 35",
+                  "quotation": "[W]e have continued in the four directions announced in 1994: […] The transfer of road safety concepts to other modes of transport and vice-versa (e.g., secondary safety applied to guided transport, the introduction of cindynics and anthropotechnics in road vehicles).",
+                },
+                {
+                  "material": "2020 winter, Anne Gombault, “Notre Dame is Burning: Learning from the Crisis of a Superstar Religious Monument”, in François Colbert, editor, International Journal of Arts Management, volume 22, number 2 (Special Issue: Cultural Entrepreneurship), Montreal, Que.: Carmelle and Rémi Marcoux Chair in Arts Management, École des Hautes Études Commerciales de Montréal, Université de Montréal, in collaboration with the International Association for Arts and Cultural Management, page 90, column 1",
+                  "quotation": "Researchers in cindynics (danger science) have also brought the notion of vulnerability closer to that of "space of danger" […], which is defined as a set of organizational conditions that make a system prone to break-up and disasters.",
+                },
+                {
+                  "material": "2021, Guy Planchette, “Understanding Cindynics”, in Cindynics, the Science of Danger: A Wake-up Call (Mechanical Engineering and Solid Mechanics Series; 11), London: ISTE; Hoboken, N.J.: John Wiley & Sons, page 3",
+                  "quotation": "The cindynics approach therefore primarily monitors the fragility of collective activity situations, that is, the emergence of dangerous zones […] within an organization, thus weakening its capacity for resilience.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "noun",
+        },
+      ],
+      "pronunciation": null,
+      "word": "cindynics",
+    },
+  ],
+}
+`;
+
 exports[`parses a page of conjunction 1`] = `
 {
   "etymologies": [
