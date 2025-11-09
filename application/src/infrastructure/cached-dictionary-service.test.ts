@@ -34,6 +34,7 @@ it("searches a word with an invalid pattern", async () => {
       {
         partsOfSpeech: [
           {
+            attributes: [],
             definitions: [
               {
                 attributes: [],
@@ -43,9 +44,11 @@ it("searches a word with an invalid pattern", async () => {
                 subDefinitions: [],
               },
             ],
-            partOfSpeech: "noun",
+            partOfSpeech: "",
           },
         ],
+        pronunciation: null,
+        word: "",
       },
     ],
   } satisfies WordDefinition);
