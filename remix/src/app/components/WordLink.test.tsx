@@ -1,39 +1,39 @@
 import { expect, it } from "vitest";
-import { renderRemix } from "../utility/test.js";
+import { renderRouter } from "../utility/test.js";
 import { WordLink } from "./WordLink.js";
 
 it("renders a link", () => {
   expect(
-    renderRemix(<WordLink>infinity</WordLink>).container.firstChild,
+    renderRouter(<WordLink>infinity</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a link with a word containing a space", () => {
   expect(
-    renderRemix(<WordLink>infinity dictionary</WordLink>).container.firstChild,
+    renderRouter(<WordLink>infinity dictionary</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a common word as a link", () => {
   expect(
-    renderRemix(<WordLink>a</WordLink>).container.firstChild,
+    renderRouter(<WordLink>a</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a capitalized common word as a link", () => {
   expect(
-    renderRemix(<WordLink>A</WordLink>).container.firstChild,
+    renderRouter(<WordLink>A</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("does not render a word not friendly with SEO as a link", () => {
   expect(
-    renderRemix(<WordLink>this</WordLink>).container.firstChild,
+    renderRouter(<WordLink>this</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });
 
 it("renders a highlighted word", () => {
   expect(
-    renderRemix(<WordLink highlighted>foo</WordLink>).container.firstChild,
+    renderRouter(<WordLink highlighted>foo</WordLink>).container.firstChild,
   ).toMatchSnapshot();
 });

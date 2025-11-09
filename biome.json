@@ -1,5 +1,8 @@
 {
   "extends": ["./node_modules/@raviqqe/biome-config/biome.json"],
+  "files": {
+    "includes": ["**", "!**/test/**/*.html"]
+  },
   "overrides": [
     {
       "includes": [
@@ -14,6 +17,12 @@
             "noDefaultExport": "off"
           }
         }
+      }
+    },
+    {
+      "includes": ["**/test/**/*.html"],
+      "linter": {
+        "enabled": false
       }
     }
   ]
