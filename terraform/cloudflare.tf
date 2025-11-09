@@ -36,7 +36,7 @@ resource "cloudflare_tiered_cache" "main" {
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  enabled = true
+  enabled = false
 }
 
 resource "cloudflare_bot_management" "main" {
