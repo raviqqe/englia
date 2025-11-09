@@ -59,6 +59,7 @@ export const convertNodesToText = (nodes: ChildNode[]): string =>
   normalizeText(
     removeAnnotations(
       nodes
+        .filter((node) => node.type !== ElementType.Style)
         .map((node) => {
           // TODO Parse and display MathML.
           // Remove annotation elements in MathML.

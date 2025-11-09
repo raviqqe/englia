@@ -27,6 +27,7 @@ for (const page of [
   "cannoneer",
   "Commonwealth",
   "conjunction",
+  "cindynics",
   "destabilise",
   "difference",
   "discover",
