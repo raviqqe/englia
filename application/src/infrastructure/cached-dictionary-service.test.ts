@@ -24,10 +24,8 @@ it("searches a word with an invalid pattern", async () => {
 
   const word = "foo";
 
-  const service = new CachedDictionaryService(
-    dictionaryService,
-    new MemoryCache(),
-  );
+  const cache = new MemoryCache<WordDefinition>();
+  const service = new CachedDictionaryService(dictionaryService, cache);
 
   expect(await service.search(word)).toEqual(fakeWordDefinition);
 });
