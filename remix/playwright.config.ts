@@ -1,9 +1,10 @@
 import configuration from "@dictionary/application/configuration";
 import { defineConfig, devices } from "@playwright/test";
+import { env } from "node:process";
 
 export default defineConfig({
   expect: { timeout: 60000 },
-  forbidOnly: !!process.env.CI,
+  forbidOnly: !!env.CI,
   projects: [
     {
       name: "chrome",
@@ -13,7 +14,7 @@ export default defineConfig({
       name: "firefox",
       use: devices["Desktop Firefox"],
     },
-    ...(process.env.CI
+    ...(env.CI
       ? []
       : [
           {
