@@ -25,7 +25,6 @@ const headers = [
 
 /** @type {import('next').NextConfig} */
 export default {
-  eslint: { ignoreDuringBuilds: true },
   headers: () => [{ headers, source: "/:path*" }],
   poweredByHeader: false,
 };
