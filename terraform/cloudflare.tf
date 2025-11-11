@@ -224,6 +224,7 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "NG") or
       (ip.src.country eq "RU") or
       (ip.src.country eq "SG") or
+      (ip.src.country eq "TR") or
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN")
     EOT
