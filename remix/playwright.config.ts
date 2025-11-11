@@ -1,6 +1,6 @@
+import { env } from "node:process";
 import configuration from "@dictionary/application/configuration";
 import { defineConfig, devices } from "@playwright/test";
-import { env } from "node:process";
 
 export default defineConfig({
   expect: { timeout: 60000 },

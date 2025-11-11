@@ -1,3 +1,4 @@
+import { argv, env, stdout } from "node:process";
 import { DefaultJsonHttpClient, FetchHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
 import { OpenAI } from "openai";
@@ -11,7 +12,7 @@ import {
 
 const minimumCharacterCount = 128;
 
-const apiKey = parse(string(), process.env.OPENAI_API_KEY);
+const apiKey = parse(string(), env.OPENAI_API_KEY);
 const [, , word, locale] = parse(
   tuple([
     string(),
@@ -19,7 +20,7 @@ const [, , word, locale] = parse(
     pipe(string(), minLength(1)),
     optional(pipe(string(), minLength(1))),
   ]),
-  process.argv,
+  argv,
 );
 
 const summaryFinder = new SummaryFinder(
@@ -35,7 +36,7 @@ for await (const delta of summaryFinder.find(word, {
   locale,
   minimumCharacterCount,
 })) {
-  process.stdout.write(delta);
+  stdout.write(delta);
 }
 
-process.stdout.write("\n");
+stdout.write("\n");

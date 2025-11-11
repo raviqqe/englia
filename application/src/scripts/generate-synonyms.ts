@@ -1,15 +1,16 @@
-import configuration from "@dictionary/application/configuration";
+import { argv, env, stdout } from "node:process";
+import { OpenAI } from "openai";
+import { minLength, parse, pipe, string, tuple } from "valibot";
+import configuration from "~/configuration.js";
 import {
   OpenAiChatCompleter,
   OpenAiThesaurusService,
-} from "@dictionary/application/infrastructure";
-import { OpenAI } from "openai";
-import { minLength, parse, pipe, string, tuple } from "valibot";
+} from "~/infrastructure.js";
 
-const apiKey = parse(string(), process.env.OPENAI_API_KEY);
+const apiKey = parse(string(), env.OPENAI_API_KEY);
 const [, , word] = parse(
   tuple([string(), string(), pipe(string(), minLength(1))]),
-  process.argv,
+  argv,
 );
 
 for await (const synonym of new OpenAiThesaurusService(
@@ -17,5 +18,5 @@ for await (const synonym of new OpenAiThesaurusService(
   configuration.thesaurus.limit,
   false,
 ).list(word)) {
-  process.stdout.write(`${JSON.stringify(synonym)}\n`);
+  stdout.write(`${JSON.stringify(synonym)}\n`);
 }
