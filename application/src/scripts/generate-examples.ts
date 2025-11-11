@@ -1,18 +1,19 @@
+import { argv, env, stdout } from "node:process";
+import { OpenAI } from "openai";
+import { minLength, parse, pipe, string, tuple } from "valibot";
 import {
   OpenAiChatCompleter,
   OpenAiExampleGenerationService,
-} from "@dictionary/application/infrastructure";
-import { OpenAI } from "openai";
-import { minLength, parse, pipe, string, tuple } from "valibot";
+} from "~/infrastructure.js";
 
-const apiKey = parse(string(), process.env.OPENAI_API_KEY);
+const apiKey = parse(string(), env.OPENAI_API_KEY);
 const [, , word] = parse(
   tuple([string(), string(), pipe(string(), minLength(1))]),
-  process.argv,
+  argv,
 );
 
 for await (const delta of new OpenAiExampleGenerationService(
   new OpenAiChatCompleter(new OpenAI({ apiKey })),
 ).generate(word, [], {})) {
-  process.stdout.write(delta);
+  stdout.write(delta);
 }
