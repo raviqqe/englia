@@ -17,9 +17,8 @@ locals {
 
 resource "vercel_project" "node" {
   name                       = "dictionary-node"
-  root_directory             = "next-node"
-  build_command              = "cd .. && node --run build -- -p @dictionary/next-node"
-  install_command            = local.install_command
+  build_command              = "node --run build -- -p @dictionary/next-node"
+  output_directory           = "next-node/dist"
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
   framework                  = local.framework
