@@ -1,6 +1,8 @@
 locals {
   serverless_function_region = "iad1"
   team_id                    = "team_ClFWxfDnm3kxpzyLlltcE5Ut"
+  framework                  = "nextjs"
+  install_command            = "cd .. && pnpm i --frozen-lockfile"
 
   git_repository = {
     type              = "github"
@@ -14,12 +16,13 @@ locals {
 }
 
 resource "vercel_project" "node" {
-  build_command              = "node --run build -- -p @dictionary/next-node"
-  framework                  = "nextjs"
   name                       = "dictionary-node"
-  output_directory           = "next-node/dist"
+  root_directory             = "next-node"
+  build_command              = "cd .. && node --run build -- -p @dictionary/next-node"
+  install_command            = local.install_command
   serverless_function_region = local.serverless_function_region
   team_id                    = local.team_id
+  framework                  = local.framework
   git_repository             = local.git_repository
   vercel_authentication      = local.vercel_authentication
 
