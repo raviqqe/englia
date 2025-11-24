@@ -55,7 +55,7 @@
     "@raviqqe/tsconfig": "^2.0.3",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.1.0",
-    "es-toolkit": "^1.41.0",
+    "es-toolkit": "^1.42.0",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^12.5.0",
     "firebase-admin": "^13.6.0",
