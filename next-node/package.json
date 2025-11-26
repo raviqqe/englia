@@ -26,7 +26,7 @@
     "next": "^16.0.3",
     "onerpc": "^0.6.8",
     "react": "^19.2.0",
-    "valibot": "^1.1.0"
+    "valibot": "^1.2.0"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^2.0.3",
