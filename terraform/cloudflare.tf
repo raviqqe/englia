@@ -226,10 +226,10 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "RU") or
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN") or
-      (http.user_agent contains "AwarioBot") or
-      (http.user_agent contains "ByteSpider") or
-      (http.user_agent contains "DotBot") or
-      (http.user_agent contains "SemrushBot")
+      (lower(http.user_agent) contains "awariobot") or
+      (lower(http.user_agent) contains "bytespider") or
+      (lower(http.user_agent) contains "dotbot") or
+      (lower(http.user_agent) contains "semrushbot")
     EOT
     // spell-checker: enable
   }
