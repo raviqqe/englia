@@ -39,7 +39,7 @@ export const loader = (): Promise<Response> =>
       value: "/",
     },
     ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
-    // spell-checker: disable-next-line
+    // spell-checker: disable
     ...[
       "AwarioRssBot",
       "AwarioSmartBot",
@@ -48,6 +48,7 @@ export const loader = (): Promise<Response> =>
       "MJ12bot",
       "SemrushBot",
     ].map(
+      // spell-checker: enable
       (value) =>
         ({
           type: "userAgent",
