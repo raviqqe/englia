@@ -43,7 +43,7 @@ export const loader = (): Promise<Response> =>
     ...[
       "AwarioRssBot",
       "AwarioSmartBot",
-      "ByteSpider",
+      "Bytespider",
       "dotbot",
       "MJ12bot",
       "SemrushBot",
