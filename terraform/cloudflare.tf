@@ -214,7 +214,8 @@ resource "cloudflare_ruleset" "challenge" {
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
-    expression  = <<-EOT
+    // spell-checker: disable
+    expression = <<-EOT
       (ip.src.country eq "AR") or
       (ip.src.country eq "BR") or
       (ip.src.country eq "CN") or
@@ -226,7 +227,12 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "SG") or
       (ip.src.country eq "TR") or
       (ip.src.country eq "UZ") or
-      (ip.src.country eq "VN")
+      (ip.src.country eq "VN") or
+      (http.user_agent contains "AwarioBot") or
+      (http.user_agent contains "ByteSpider") or
+      (http.user_agent contains "DotBot") or
+      (http.user_agent contains "SemrushBot")
     EOT
+    // spell-checker: enable
   }
 }
