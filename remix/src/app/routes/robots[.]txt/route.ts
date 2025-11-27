@@ -18,49 +18,52 @@ const commonAllowRules = [
 ];
 
 export const loader = (): Promise<Response> =>
-  generateRobotsTxt([
-    {
-      type: "userAgent",
-      value: "*",
-    },
-    {
-      type: "disallow",
-      value: "/",
-    },
-    ...[...commonAllowRules, "/antonym", "/definition", "/synonym"].map(
-      (value) => ({ type: "allow", value }) as const,
-    ),
-    {
-      type: "userAgent",
-      value: "GoogleBot",
-    },
-    {
-      type: "disallow",
-      value: "/",
-    },
-    ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
-    // spell-checker: disable
-    ...[
-      "AwarioRssBot",
-      "AwarioSmartBot",
-      "Bytespider",
-      "dotbot",
-      "MJ12bot",
-      "SemrushBot",
-    ].map(
-      // spell-checker: enable
-      (value) =>
-        ({
-          type: "userAgent",
-          value,
-        }) as const,
-    ),
-    {
-      type: "disallow",
-      value: "/",
-    },
-    {
-      type: "sitemap",
-      value: new URL("/sitemap.xml", baseUrl).toString(),
-    },
-  ]);
+  generateRobotsTxt(
+    [
+      {
+        type: "userAgent",
+        value: "*",
+      },
+      {
+        type: "disallow",
+        value: "/",
+      },
+      ...[...commonAllowRules, "/antonym", "/definition", "/synonym"].map(
+        (value) => ({ type: "allow", value }) as const,
+      ),
+      {
+        type: "userAgent",
+        value: "GoogleBot",
+      },
+      {
+        type: "disallow",
+        value: "/",
+      },
+      ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
+      // spell-checker: disable
+      ...[
+        "AwarioRssBot",
+        "AwarioSmartBot",
+        "Bytespider",
+        "dotbot",
+        "MJ12bot",
+        "SemrushBot",
+      ].map(
+        // spell-checker: enable
+        (value) =>
+          ({
+            type: "userAgent",
+            value,
+          }) as const,
+      ),
+      {
+        type: "disallow",
+        value: "/",
+      },
+      {
+        type: "sitemap",
+        value: new URL("/sitemap.xml", baseUrl).toString(),
+      },
+    ],
+    { appendOnDefaultPolicies: false },
+  );
