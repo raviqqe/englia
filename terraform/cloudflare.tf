@@ -219,11 +219,9 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "AR") or
       (ip.src.country eq "BR") or
       (ip.src.country eq "CN") or
-      (ip.src.country eq "DK") or
       (ip.src.country eq "MM") or
       (ip.src.country eq "MY") or
       (ip.src.country eq "NG") or
-      (ip.src.country eq "RU") or
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN") or
       (lower(http.user_agent) contains "awariobot") or
