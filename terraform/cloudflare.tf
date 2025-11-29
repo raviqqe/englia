@@ -203,10 +203,10 @@ resource "cloudflare_ruleset" "cache" {
   }
 }
 
-resource "cloudflare_ruleset" "challenge" {
+resource "cloudflare_ruleset" "firewall" {
   zone_id     = cloudflare_zone.main.id
-  name        = "challenge"
-  description = "challenge"
+  name        = "firewall"
+  description = "firewall"
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
