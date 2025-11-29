@@ -8,8 +8,14 @@ terraform {
   }
 
   required_providers {
+    cloudflare4 = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 4.0.0"
+    }
+
     cloudflare = {
-      source = "cloudflare/cloudflare"
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0.0"
     }
 
     github = {
