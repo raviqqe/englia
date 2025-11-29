@@ -42,12 +42,14 @@ export const loader = (): Promise<Response> =>
       ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
       // spell-checker: disable
       ...[
+        "Awario",
         "AwarioRssBot",
         "AwarioSmartBot",
         "Bytespider",
-        "dotbot",
+        "DotBot",
         "MJ12bot",
         "SemrushBot",
+        "SemrushBot-SA",
       ].map(
         // spell-checker: enable
         (value) =>
