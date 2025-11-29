@@ -211,6 +211,20 @@ resource "cloudflare_ruleset" "challenge" {
   phase       = "http_request_firewall_custom"
 
   rules {
+    action      = "block"
+    description = "block"
+    enabled     = true
+    // spell-checker: disable
+    expression = <<-EOT
+      (lower(http.user_agent) contains "awariobot") or
+      (lower(http.user_agent) contains "bytespider") or
+      (lower(http.user_agent) contains "dotbot") or
+      (lower(http.user_agent) contains "semrushbot")
+    EOT
+    // spell-checker: enable
+  }
+
+  rules {
     action      = "managed_challenge"
     description = "challenge"
     enabled     = true
@@ -224,27 +238,5 @@ resource "cloudflare_ruleset" "challenge" {
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN")
     EOT
-  }
-}
-
-resource "cloudflare_ruleset" "block" {
-  zone_id     = cloudflare_zone.main.id
-  name        = "block"
-  description = "block"
-  kind        = "zone"
-  phase       = "http_request_firewall_custom"
-
-  rules {
-    action      = "block"
-    description = "block"
-    enabled     = true
-    // spell-checker: disable
-    expression = <<-EOT
-      (lower(http.user_agent) contains "awariobot") or
-      (lower(http.user_agent) contains "bytespider") or
-      (lower(http.user_agent) contains "dotbot") or
-      (lower(http.user_agent) contains "semrushbot")
-    EOT
-    // spell-checker: enable
   }
 }
