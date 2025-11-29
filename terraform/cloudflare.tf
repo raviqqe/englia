@@ -212,7 +212,7 @@ resource "cloudflare_ruleset" "firewall" {
 
   rules {
     action      = "block"
-    description = "block"
+    description = "bot"
     enabled     = true
     // spell-checker: disable
     expression = <<-EOT
@@ -226,7 +226,7 @@ resource "cloudflare_ruleset" "firewall" {
 
   rules {
     action      = "managed_challenge"
-    description = "challenge"
+    description = "country"
     enabled     = true
     expression  = <<-EOT
       (ip.src.country eq "AR") or
