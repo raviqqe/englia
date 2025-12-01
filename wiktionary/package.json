@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^2.0.3",
-    "@rslib/core": "^0.18.0",
+    "@rslib/core": "^0.18.2",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
