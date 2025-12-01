@@ -56,7 +56,7 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.1",
+    "@playwright/test": "^1.57.0",
     "@raviqqe/react-tsconfig": "^2.0.1",
     "@raviqqe/tsconfig": "^2.0.3",
     "@react-router/dev": "^7.9.6",
