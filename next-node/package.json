@@ -25,7 +25,7 @@
     "firebase-admin": "^13.6.0",
     "next": "^16.0.7",
     "onerpc": "^0.6.8",
-    "react": "^19.2.0",
+    "react": "^19.2.1",
     "valibot": "^1.2.0"
   },
   "devDependencies": {
