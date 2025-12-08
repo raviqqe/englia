@@ -355,8 +355,8 @@ importers:
         specifier: ^1.57.0
         version: 1.57.0
       '@raviqqe/react-tsconfig':
-        specifier: ^2.0.1
-        version: 2.0.1
+        specifier: ^2.0.2
+        version: 2.0.2
       '@raviqqe/tsconfig':
         specifier: ^2.0.3
         version: 2.0.3
@@ -2657,8 +2657,8 @@ packages:
     resolution: {integrity: sha512-e1lUQdu6lP0JiOVziyiG/gNiw3om+smetGs1G18dh4BvpRnEOkvDbzkjnAgzAwJmz5cudJjPrv+AJF6vgGiqDw==}
     engines: {node: '>=24.6.0'}
 
-  '@raviqqe/react-tsconfig@2.0.1':
-    resolution: {integrity: sha512-eeneru1zgke/iym/xpjdvu5bGWNyOJhVpGSNl+rAHtWaytCycUAYiTF3NLq4FYDfYNu3cFxbwR0XQcw6iCFMoQ==}
+  '@raviqqe/react-tsconfig@2.0.2':
+    resolution: {integrity: sha512-dWIaX5677uqoE1GGUNt8Kj/czmL9puEDQPumsE/HR0zc+ABz37/AgTB4fSJMsQO5/qZdBOrueJ2sqiPt9+hcVg==}
     engines: {node: ^24.7.0}
 
   '@raviqqe/tsconfig@2.0.3':
@@ -9814,7 +9814,7 @@ snapshots:
       es-toolkit: 1.42.0
       react: 19.2.1
 
-  '@raviqqe/react-tsconfig@2.0.1':
+  '@raviqqe/react-tsconfig@2.0.2':
     dependencies:
       '@raviqqe/tsconfig': 2.0.3
 
