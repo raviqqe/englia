@@ -300,8 +300,8 @@ importers:
         specifier: ^7.10.1
         version: 7.10.1(@cloudflare/workers-types@4.20251205.0)(react-router@7.10.1(react-dom@19.2.1(react@19.2.1))(react@19.2.1))(typescript@5.9.3)
       '@sentry/cloudflare':
-        specifier: ^10.28.0
-        version: 10.28.0(@cloudflare/workers-types@4.20251205.0)
+        specifier: ^10.29.0
+        version: 10.29.0(@cloudflare/workers-types@4.20251205.0)
       '@sentry/react':
         specifier: ^10.29.0
         version: 10.29.0(react@19.2.1)
@@ -2990,18 +2990,14 @@ packages:
     resolution: {integrity: sha512-XdbyIR6F4qoR9Z1JCWTgunVcTJjS9p2Th+v4wYs4ME+ZdLC4tuKKmRgYg3YdSIWCn1CBfIgdI6wqETSf7H6Njw==}
     engines: {node: '>=18'}
 
-  '@sentry/cloudflare@10.28.0':
-    resolution: {integrity: sha512-5rIgHOGTEvt4DTlGJdFGRy/EJjEefhO11bxjlVf5SabrWZ0wTTi7NTD8l+XDJJvhez3bz95IZLJ82qIr05AbMw==}
+  '@sentry/cloudflare@10.29.0':
+    resolution: {integrity: sha512-Bq4N1EeZGGUomZQoMrFxmhxK9mPmBpp7leKo1HmOFuTucUm2PV0N7n/6QrUY52aIFNYul+xLg7+ByuxpuEjb5A==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cloudflare/workers-types': ^4.x
     peerDependenciesMeta:
       '@cloudflare/workers-types':
         optional: true
-
-  '@sentry/core@10.28.0':
-    resolution: {integrity: sha512-9yFIPxyfWkDzt+IaRjboeNiXOKi22ZRGG3ELmZlLak8JCC+vA+q/+AmF/8Jnw59WlL3/KVC1Q8+t8bLCkxlswg==}
-    engines: {node: '>=18'}
 
   '@sentry/core@10.29.0':
     resolution: {integrity: sha512-olQ2DU9dA/Bwsz3PtA9KNXRMqBWRQSkPw+MxwWEoU1K1qtiM9L0j6lbEFb5iSY3d7WYD5MB+1d5COugjSBrHtw==}
@@ -10115,14 +10111,12 @@ snapshots:
       '@sentry-internal/replay-canvas': 10.29.0
       '@sentry/core': 10.29.0
 
-  '@sentry/cloudflare@10.28.0(@cloudflare/workers-types@4.20251205.0)':
+  '@sentry/cloudflare@10.29.0(@cloudflare/workers-types@4.20251205.0)':
     dependencies:
       '@opentelemetry/api': 1.9.0
-      '@sentry/core': 10.28.0
+      '@sentry/core': 10.29.0
     optionalDependencies:
       '@cloudflare/workers-types': 4.20251205.0
-
-  '@sentry/core@10.28.0': {}
 
   '@sentry/core@10.29.0': {}
 
