@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import configuration from "@dictionary/application/configuration";
-import { parseDefinition } from "@dictionary/wiktionary";
 import { describe, expect, it } from "vitest";
 import {
   buildCanonicalWordUrl,
@@ -28,13 +27,10 @@ describe(sanitizeInput.name, () => {
 
 describe(generateWordDefinitionDescription.name, () => {
   it("generates description", async () => {
-    const word = "apple";
     expect(
       generateWordDefinitionDescription(
-        word,
-        parseDefinition(
-          await readFile(`test/wiktionary/definition/${word}.html`, "utf-8"),
-        ),
+        "apple",
+        JSON.parse(await readFile("test/definitions/apple.json", "utf-8")),
       ),
     ).toMatchSnapshot();
   });
