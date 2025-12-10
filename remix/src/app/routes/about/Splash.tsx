@@ -33,7 +33,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
           history, personalized word lists, and adaptive flashcards. Master
           language effortlessly across devices.
         </Description>
-        <ApplicationBadgeCard className={styles.applicationBadges} />
+        <ApplicationBadgeCard />
       </div>
       <div className={styles.demo}>
         {[
