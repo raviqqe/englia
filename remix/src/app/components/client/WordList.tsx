@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type * as domain from "@dictionary/domain";
+import { useLocalStorage } from "@mantine/hooks";
 import {
   useFlatAsyncIterable,
   useInfiniteScroll,
@@ -8,7 +9,6 @@ import {
 import { type JSX, useRef, useState } from "react";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { useNavigate } from "react-router";
-import { useLocalStorage } from "@mantine/hooks";
 import { useFake } from "~/app/hooks/fake.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 import { wordListUpdater } from "~/main/client/word-list-updater.js";

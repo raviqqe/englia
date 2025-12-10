@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { useEffect } from "react";
 import { useLocalStorage } from "@mantine/hooks";
+import { useEffect } from "react";
 import { toast } from "~/app/utility/client.js";
 
 export const CookieConsent = (): null => {

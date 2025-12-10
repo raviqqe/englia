@@ -1,5 +1,5 @@
-import { startTransition, useEffect, useState } from "react";
 import { useLocalStorage } from "@mantine/hooks";
+import { startTransition, useEffect, useState } from "react";
 
 export type Theme = "dark" | "light";
 
