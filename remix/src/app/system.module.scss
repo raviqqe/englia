@@ -42,6 +42,10 @@ $tablet-width: 810px; // iPad
 $laptop-width: 1366px;
 
 @mixin common-theme {
+  --green-color: #{$green-color};
+  --blue-color: #{$blue-color};
+  --red-color: #{$red-color};
+
   --primary-interactive-color: var(--primary-color);
   --dangerous-interactive-color: var(--dangerous-color);
 

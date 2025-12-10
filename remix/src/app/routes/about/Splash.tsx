@@ -3,7 +3,7 @@ import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import type { JSX, ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
+import { ApplicationBadgeCard } from "~/app/components/ApplicationBadgeCard.js";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
@@ -33,7 +33,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
           history, personalized word lists, and adaptive flashcards. Master
           language effortlessly across devices.
         </Description>
-        <ApplicationBadgeSet className={styles.applicationBadges} />
+        <ApplicationBadgeCard className={styles.applicationBadges} />
       </div>
       <div className={styles.demo}>
         {[
