@@ -8,3 +8,5 @@ public/**/*.svg
 public/**/*.xml
 
 !data/words.json
+.vercel
+.env*.local
