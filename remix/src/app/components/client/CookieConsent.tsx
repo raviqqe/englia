@@ -1,13 +1,13 @@
 import configuration from "@dictionary/application/configuration";
 import { useEffect } from "react";
-import { useLocalStorage } from "react-use";
+import { useLocalStorage } from "@mantine/hooks";
 import { toast } from "~/app/utility/client.js";
 
 export const CookieConsent = (): null => {
-  const [displayed, setDisplayed] = useLocalStorage(
-    "cookie-consent-displayed",
-    false,
-  );
+  const [displayed, setDisplayed] = useLocalStorage({
+    defaultValue: false,
+    key: "cookie-consent-displayed",
+  });
 
   useEffect(() => {
     if (!displayed) {
