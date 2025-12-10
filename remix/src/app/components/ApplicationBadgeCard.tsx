@@ -1,8 +1,15 @@
+import classNames from "classnames";
+import type { JSX } from "react";
 import styles from "./ApplicationBadgeCard.module.css";
 import { ApplicationBadgeSet } from "./ApplicationBadgeSet.js";
 
-export const ApplicationBadgeCard = () => (
-  <div className={styles.root}>
+interface Props {
+  className?: string;
+}
+
+export const ApplicationBadgeCard = ({ className }: Props): JSX.Element => (
+  <div className={classNames(styles.root, className)}>
+    <h2 className={styles.title}>Install App Anywhere</h2>
     <ApplicationBadgeSet />
   </div>
 );
