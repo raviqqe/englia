@@ -1,10 +1,13 @@
 .root {
   background: var(--accent-color);
+  padding: 1rem;
+  border-radius: var(--largest-border-radius);
+}
+
+.content {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding: 1rem;
-  border-radius: var(--largest-border-radius);
 }
 
 .title {

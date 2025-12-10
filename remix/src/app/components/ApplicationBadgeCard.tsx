@@ -9,7 +9,9 @@ interface Props {
 
 export const ApplicationBadgeCard = ({ className }: Props): JSX.Element => (
   <div className={classNames(styles.root, className)}>
-    <h2 className={styles.title}>Install App Anywhere</h2>
-    <ApplicationBadgeSet />
+    <div className={styles.content}>
+      <h2 className={styles.title}>Install App Anywhere</h2>
+      <ApplicationBadgeSet />
+    </div>
   </div>
 );
