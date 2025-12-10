@@ -1,3 +1,5 @@
+trustPolicy: no-downgrade
+
 packages:
   - domain
   - http
@@ -7,8 +9,8 @@ packages:
   - remix
 
 ignoredBuiltDependencies:
-  - '@firebase/util'
-  - '@parcel/watcher'
+  - "@firebase/util"
+  - "@parcel/watcher"
   - core-js
   - esbuild
   - nx
