@@ -1,7 +1,9 @@
 import configuration from "@dictionary/application/configuration";
 import { useLocalStorage } from "@mantine/hooks";
-import { useEffect } from "react";
+import { useDebounce } from "@raviqqe/react-hooks";
 import { toast } from "~/app/utility/client.js";
+
+const delay = 500;
 
 export const CookieConsent = (): null => {
   const [displayed, setDisplayed] = useLocalStorage({
@@ -9,7 +11,7 @@ export const CookieConsent = (): null => {
     key: "cookie-consent-displayed",
   });
 
-  useEffect(() => {
+  useDebounce(delay, () => {
     if (!displayed) {
       toast(`${configuration.name} uses cookies to improve user experience.`, {
         permanent: true,

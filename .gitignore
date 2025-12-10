@@ -4,6 +4,7 @@
 .env.*
 .nx
 .terraform
+.vercel
 .vscode
 build
 cypress/screenshots
