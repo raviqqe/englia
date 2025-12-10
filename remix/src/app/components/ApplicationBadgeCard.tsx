@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import type { JSX } from "react";
-import styles from "./ApplicationBadgeCard.module.css";
+import styles from "./ApplicationBadgeCard.module.scss";
 import { ApplicationBadgeSet } from "./ApplicationBadgeSet.js";
 
 interface Props {
