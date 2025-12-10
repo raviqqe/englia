@@ -1,13 +1,11 @@
 import { useShare } from "@raviqqe/react-hooks";
 import type { JSX } from "react";
-import { useLocation } from "react-use";
 import { Button } from "~/app/components/Button.js";
 import { LinkIcon } from "~/app/components/icons/LinkIcon.js";
 import { ShareIcon } from "~/app/components/icons/ShareIcon.js";
 import { SettingItem } from "./SettingItem.js";
 
 export const WebAppSettingItem = (): JSX.Element => {
-  const location = useLocation();
   const share = useShare();
 
   return (
@@ -18,14 +16,16 @@ export const WebAppSettingItem = (): JSX.Element => {
       <Button
         icon={share ? <ShareIcon /> : <LinkIcon />}
         onClick={async () => {
-          if (!location.origin) {
+          const origin = window.location?.origin;
+
+          if (!origin) {
             return;
           }
 
           if (share) {
-            await share(location.origin);
+            await share(origin);
           } else {
-            window.open(location.origin, "_blank");
+            window.open(origin, "_blank");
           }
         }}
         theme="secondary"
