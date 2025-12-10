@@ -1,5 +1,5 @@
+import { useMediaQuery } from "@mantine/hooks";
 import { type JSX, useEffect, useState } from "react";
-import { useMedia } from "react-use";
 
 const laptopWidth = 1366;
 
@@ -14,7 +14,7 @@ export const FoldedDetails = ({
   className,
   summary,
 }: Props): JSX.Element => {
-  const narrow = useMedia(`(max-width: ${laptopWidth}px)`, false);
+  const narrow = useMediaQuery(`(max-width: ${laptopWidth}px)`, false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
