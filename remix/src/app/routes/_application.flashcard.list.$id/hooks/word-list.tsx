@@ -1,4 +1,5 @@
 import type { WordList } from "@dictionary/domain";
+import { useLocalStorage } from "@mantine/hooks";
 import { shuffle } from "@raviqqe/loscore";
 import { useAsyncMemo } from "@raviqqe/react-hooks";
 import {
@@ -10,7 +11,6 @@ import {
   useMemo,
 } from "react";
 import { useNavigate } from "react-router";
-import { useSessionStorage } from "react-use";
 import { wordListFinder } from "~/main/client/word-list-finder.js";
 import { wordListRepository } from "~/main/client/word-list-repository.js";
 
@@ -41,7 +41,10 @@ export const WordListProvider = ({ children, id }: Props): JSX.Element => {
     [id],
   );
 
-  const [words, setWords] = useSessionStorage<string[]>(`flashcard-${id}`, []);
+  const [words, setWords] = useLocalStorage<string[]>({
+    defaultValue: [],
+    key: `flashcard-${id}`,
+  });
   const word = words[0];
   const href = useMemo(
     () =>
