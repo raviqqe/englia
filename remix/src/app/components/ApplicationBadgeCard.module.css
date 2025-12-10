@@ -1,10 +1,10 @@
 .root {
   background: linear-gradient(
     to bottom right,
-    var(--red-color),
+    var(--red-color) 40%,
     var(--blue-color)
   );
-  padding: 1.5rem;
+  padding: 2rem;
   border-radius: var(--largest-border-radius);
 }
 
@@ -16,7 +16,7 @@
 }
 
 .title {
-  font-size: var(--title-font-size);
+  font-size: 1.5rem;
   color: var(--inverted-text-color);
   box-shadow: var(--medium-box-shadow);
   margin: 0;
