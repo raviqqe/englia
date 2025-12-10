@@ -18,7 +18,7 @@ export const CookieConsent = (): null => {
       });
       setDisplayed(true);
     }
-  }, [displayed, setDisplayed]);
+  }, [displayed]);
 
   return null;
 };
