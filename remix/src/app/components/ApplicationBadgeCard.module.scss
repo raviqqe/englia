@@ -1,10 +1,10 @@
 @use "../system.module.scss";
 
 .root {
-  background: radial-gradient(
-    circle at 0 -100%,
-    var(--red-color) 60%,
-    color(from white srgb r g b / 0.5)
+  background: linear-gradient(
+    to bottom right,
+    var(--red-color) 40%,
+    rgba(255 255 255 / 0.5)
   );
   padding: 2rem;
   border-radius: var(--largest-border-radius);
