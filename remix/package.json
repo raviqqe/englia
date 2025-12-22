@@ -79,7 +79,7 @@
     "vite": "^7.2.7",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.0.16",
-    "wrangler": "^4.53.0",
+    "wrangler": "^4.56.0",
     "zod": "^4.1.13"
   }
 }
