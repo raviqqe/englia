@@ -297,8 +297,8 @@ importers:
         specifier: ^0.3.1
         version: 0.3.1
       '@raviqqe/react-hooks':
-        specifier: ^0.6.8
-        version: 0.6.8
+        specifier: ^0.6.9
+        version: 0.6.9
       '@react-router/cloudflare':
         specifier: ^7.10.1
         version: 7.10.1(@cloudflare/workers-types@4.20251209.0)(react-router@7.10.1(react-dom@19.2.1(react@19.2.1))(react@19.2.1))(typescript@5.9.3)
@@ -2656,8 +2656,8 @@ packages:
     resolution: {integrity: sha512-U3nwmrHVXVxoZrFyZs0xfi4jx43kNyCaPwyoIXB8bUQN1dD11IDHMSw0jhkFsQ7Z/C2iXwWUPjbXSW9RsmwxUg==}
     engines: {node: '>=24.6.0'}
 
-  '@raviqqe/react-hooks@0.6.8':
-    resolution: {integrity: sha512-e1lUQdu6lP0JiOVziyiG/gNiw3om+smetGs1G18dh4BvpRnEOkvDbzkjnAgzAwJmz5cudJjPrv+AJF6vgGiqDw==}
+  '@raviqqe/react-hooks@0.6.9':
+    resolution: {integrity: sha512-wtC7KCFQwhQr1ycYvqyKn/AnIrKhSSTLn9zbPKkSD6mJi3M9j2Cg7HUHSeiN/TAObM8eAgtpyi0hh3OQqZ6nxw==}
     engines: {node: '>=24.6.0'}
 
   '@raviqqe/react-tsconfig@2.0.2':
@@ -9706,7 +9706,7 @@ snapshots:
 
   '@raviqqe/prompt-engine@0.2.5': {}
 
-  '@raviqqe/react-hooks@0.6.8':
+  '@raviqqe/react-hooks@0.6.9':
     dependencies:
       es-toolkit: 1.42.0
       react: 19.2.1
