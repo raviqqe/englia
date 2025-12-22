@@ -79,7 +79,7 @@ importers:
         version: 0.6.8(typescript@5.9.3)
       openai:
         specifier: ^6.15.0
-        version: 6.15.0(ws@8.18.3)(zod@4.1.13)
+        version: 6.15.0(ws@8.18.3)(zod@4.2.1)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
@@ -325,7 +325,7 @@ importers:
         version: 0.6.8(typescript@5.9.3)
       openai:
         specifier: ^6.15.0
-        version: 6.15.0(ws@8.18.3)(zod@4.1.13)
+        version: 6.15.0(ws@8.18.3)(zod@4.2.1)
       react:
         specifier: ^19.2.1
         version: 19.2.1
@@ -424,8 +424,8 @@ importers:
         specifier: ^4.56.0
         version: 4.56.0(@cloudflare/workers-types@4.20251209.0)
       zod:
-        specifier: ^4.1.13
-        version: 4.1.13
+        specifier: ^4.2.1
+        version: 4.2.1
 
   wiktionary:
     dependencies:
@@ -7608,11 +7608,11 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.1.13:
-    resolution: {integrity: sha512-AvvthqfqrAhNH9dnfmrfKzX5upOdjUVJYFqNSlkmGf64gRaTzlPwz99IHYnVs28qYAybvAlBV+H7pn0saFY4Ig==}
-
   zod@4.1.5:
     resolution: {integrity: sha512-rcUUZqlLJgBC33IT3PNMgsCq6TzLQEG/Ei/KTCU0PedSWRMAXoOUN+4t/0H+Q8bdnLPdqUYnvboJT0bn/229qg==}
+
+  zod@4.2.1:
+    resolution: {integrity: sha512-0wZ1IRqGGhMP76gLqz8EyfBXKk0J2qo2+H3fi4mcUP/KtTocoX08nmIAHl1Z2kJIZbZee8KOpBCSNPRgauucjw==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -13547,10 +13547,10 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  openai@6.15.0(ws@8.18.3)(zod@4.1.13):
+  openai@6.15.0(ws@8.18.3)(zod@4.2.1):
     optionalDependencies:
       ws: 8.18.3
-      zod: 4.1.13
+      zod: 4.2.1
 
   openapi3-ts@3.2.0:
     dependencies:
@@ -15493,8 +15493,8 @@ snapshots:
 
   zod@3.25.76: {}
 
-  zod@4.1.13: {}
-
   zod@4.1.5: {}
+
+  zod@4.2.1: {}
 
   zwitch@2.0.4: {}
