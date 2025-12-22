@@ -303,8 +303,8 @@ importers:
         specifier: ^7.11.0
         version: 7.11.0(@cloudflare/workers-types@4.20251209.0)(react-router@7.11.0(react-dom@19.2.1(react@19.2.1))(react@19.2.1))(typescript@5.9.3)
       '@sentry/cloudflare':
-        specifier: ^10.29.0
-        version: 10.29.0(@cloudflare/workers-types@4.20251209.0)
+        specifier: ^10.32.1
+        version: 10.32.1(@cloudflare/workers-types@4.20251209.0)
       '@sentry/react':
         specifier: ^10.32.1
         version: 10.32.1(react@19.2.1)
@@ -2995,18 +2995,14 @@ packages:
     resolution: {integrity: sha512-NPNCXTZ05ZGTFyJdKNqjykpFm+urem0ebosILQiw3C4BxNVNGH4vfYZexyl6prRhmg91oB6GjVNiVDuJiap1gg==}
     engines: {node: '>=18'}
 
-  '@sentry/cloudflare@10.29.0':
-    resolution: {integrity: sha512-Bq4N1EeZGGUomZQoMrFxmhxK9mPmBpp7leKo1HmOFuTucUm2PV0N7n/6QrUY52aIFNYul+xLg7+ByuxpuEjb5A==}
+  '@sentry/cloudflare@10.32.1':
+    resolution: {integrity: sha512-LP5p+OyCjZ+eT2WEso4YHj8b9+9Z8sx15tQcyxP6SWdYPuu54AmbgNS5zxG5z7+q2neF5HA/TtEhr/t/l5ph2g==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cloudflare/workers-types': ^4.x
     peerDependenciesMeta:
       '@cloudflare/workers-types':
         optional: true
-
-  '@sentry/core@10.29.0':
-    resolution: {integrity: sha512-olQ2DU9dA/Bwsz3PtA9KNXRMqBWRQSkPw+MxwWEoU1K1qtiM9L0j6lbEFb5iSY3d7WYD5MB+1d5COugjSBrHtw==}
-    engines: {node: '>=18'}
 
   '@sentry/core@10.32.1':
     resolution: {integrity: sha512-PH2ldpSJlhqsMj2vCTyU0BI2Fx1oIDhm7Izo5xFALvjVCS0gmlqHt1udu6YlKn8BtpGH6bGzssvv5APrk+OdPQ==}
@@ -9974,14 +9970,12 @@ snapshots:
       '@sentry-internal/replay-canvas': 10.32.1
       '@sentry/core': 10.32.1
 
-  '@sentry/cloudflare@10.29.0(@cloudflare/workers-types@4.20251209.0)':
+  '@sentry/cloudflare@10.32.1(@cloudflare/workers-types@4.20251209.0)':
     dependencies:
       '@opentelemetry/api': 1.9.0
-      '@sentry/core': 10.29.0
+      '@sentry/core': 10.32.1
     optionalDependencies:
       '@cloudflare/workers-types': 4.20251209.0
-
-  '@sentry/core@10.29.0': {}
 
   '@sentry/core@10.32.1': {}
 
