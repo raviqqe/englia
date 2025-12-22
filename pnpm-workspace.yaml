@@ -1,5 +1,3 @@
-trustPolicy: no-downgrade
-
 packages:
   - domain
   - http
