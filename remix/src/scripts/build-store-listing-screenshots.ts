@@ -1,4 +1,4 @@
-import { mkdir, rmdir } from "node:fs/promises";
+import { rm } from "node:fs/promises";
 import configuration from "@dictionary/application/configuration";
 import { ScreenshotCapturer } from "@dictionary/application/infrastructure/node/extra";
 import screenshotConfiguration from "~/../screenshots.json" with {
@@ -16,8 +16,7 @@ for (const [platform, { sizes }] of Object.entries(
       directory,
     );
 
-    await mkdir(directory, { recursive: true });
-    await rmdir(directory, { recursive: true });
+    await rm(directory, { force: true, recursive: true });
 
     for (const path of screenshotConfiguration.storeListing.urls) {
       await capturer.capture(
