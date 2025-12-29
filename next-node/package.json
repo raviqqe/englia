@@ -20,7 +20,7 @@
     "@dictionary/application": "workspace:*",
     "@dictionary/domain": "workspace:*",
     "@raviqqe/loscore": "^0.3.1",
-    "@vercel/og": "^0.8.5",
+    "@vercel/og": "^0.8.6",
     "firebase": "^12.7.0",
     "firebase-admin": "^13.6.0",
     "next": "^16.0.10",
