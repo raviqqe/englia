@@ -22,8 +22,6 @@ locals {
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
   EOT
-
-  countries = toset(["AR", "BR", "CN", "MM", "MY", "SG", "UZ", "VN"])
 }
 
 resource "cloudflare_zone" "main" {
@@ -227,7 +225,7 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   dynamic "country" {
-    for_each = local.countries
+    for_each = toset(["AR", "BR", "CN", "MM", "MY", "SG", "UZ", "VN"])
 
     rules {
       action      = "managed_challenge"
