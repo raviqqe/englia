@@ -224,15 +224,15 @@ resource "cloudflare_ruleset" "firewall" {
     // spell-checker: enable
   }
 
-  dynamic "country" {
+  dynamic "rules" {
     for_each = toset(["AR", "BR", "CN", "MM", "MY", "SG", "UZ", "VN"])
 
-    rules {
+    content {
       action      = "managed_challenge"
-      description = "${country.key} challenge"
+      description = "${rules.key} challenge"
       enabled     = true
       expression  = <<-EOT
-        (ip.src.country eq "${country.key}")
+        (ip.src.country eq "${rules.key}")
       EOT
     }
   }
