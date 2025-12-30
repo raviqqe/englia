@@ -225,7 +225,7 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   dynamic "rules" {
-    for_each = toset(["AR", "BR", "CN", "MM", "MY", "SG", "UZ", "VN"])
+    for_each = toset(["AR", "BR", "VN"])
 
     content {
       action      = "managed_challenge"
@@ -235,5 +235,21 @@ resource "cloudflare_ruleset" "firewall" {
         (ip.src.country eq "${rules.key}")
       EOT
     }
+  }
+
+  rules {
+    action      = "managed_challenge"
+    description = "country"
+    enabled     = true
+    expression  = <<-EOT
+      (ip.src.country eq "AR") or
+      (ip.src.country eq "BR") or
+      (ip.src.country eq "CN") or
+      (ip.src.country eq "MM") or
+      (ip.src.country eq "MY") or
+      (ip.src.country eq "SG") or
+      (ip.src.country eq "UZ") or
+      (ip.src.country eq "VN")
+    EOT
   }
 }
