@@ -226,29 +226,16 @@ resource "cloudflare_ruleset" "firewall" {
     // spell-checker: enable
   }
 
-  rules {
-    action      = "managed_challenge"
-    description = "country"
-    enabled     = true
-    expression  = <<-EOT
-      (ip.src.country eq "AR") or
-      (ip.src.country eq "BR") or
-      (ip.src.country eq "CN") or
-      (ip.src.country eq "MM") or
-      (ip.src.country eq "MY") or
-      (ip.src.country eq "SG") or
-      (ip.src.country eq "UZ") or
-      (ip.src.country eq "VN")
-    EOT
-  }
+  dynamic "country" {
+    for_each = local.countries
 
-  rules {
-    for_each    = local.countries
-    action      = "managed_challenge"
-    description = "${each.key} challenge"
-    enabled     = true
-    expression  = <<-EOT
-      (ip.src.country eq "${each.key}")
-    EOT
+    rules {
+      action      = "managed_challenge"
+      description = "${country.key} challenge"
+      enabled     = true
+      expression  = <<-EOT
+        (ip.src.country eq "${country.key}")
+      EOT
+    }
   }
 }
