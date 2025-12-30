@@ -16,19 +16,19 @@ locals {
 }
 
 resource "vercel_project" "node" {
-  name                       = "dictionary-node"
-  root_directory             = "next-node"
-  build_command              = "cd .. && node --run build -- -p @dictionary/next-node"
-  install_command            = local.install_command
-  serverless_function_region = local.serverless_function_region
-  team_id                    = local.team_id
-  framework                  = local.framework
-  git_repository             = local.git_repository
-  vercel_authentication      = local.vercel_authentication
-  node_version               = "22.x"
+  name                  = "dictionary-node"
+  root_directory        = "next-node"
+  build_command         = "cd .. && node --run build -- -p @dictionary/next-node"
+  install_command       = local.install_command
+  team_id               = local.team_id
+  framework             = local.framework
+  git_repository        = local.git_repository
+  vercel_authentication = local.vercel_authentication
+  node_version          = "22.x"
 
   resource_config = {
     function_default_cpu_type = null
+    function_default_regions  = toset([local.serverless_function_region])
   }
 }
 
