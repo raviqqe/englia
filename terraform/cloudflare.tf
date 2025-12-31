@@ -228,7 +228,7 @@ resource "cloudflare_ruleset" "firewall" {
     for_each = toset(["AR", "BR", "VN"])
 
     content {
-      action      = "managed_challenge"
+      action      = "challenge"
       description = "${rules.key} challenge"
       enabled     = true
       expression  = <<-EOT
