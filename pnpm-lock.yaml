@@ -12,8 +12,8 @@ importers:
         specifier: ^2.3.11
         version: 2.3.11
       '@raviqqe/biome-config':
-        specifier: ^2.0.23
-        version: 2.0.23(@biomejs/biome@2.3.11)
+        specifier: ^2.0.24
+        version: 2.0.24(@biomejs/biome@2.3.11)
       cspell:
         specifier: ^9.4.0
         version: 9.4.0
@@ -2643,9 +2643,9 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@raviqqe/biome-config@2.0.23':
-    resolution: {integrity: sha512-swKaDXeNoV7r+/x1OOioobWFHxHU72cgVLIAlFEKHZZMS7hSg9Z4zViKhqI/SM69/pjtl0k4AlfOp82X3M5O2w==}
-    engines: {node: ^25.2.1}
+  '@raviqqe/biome-config@2.0.24':
+    resolution: {integrity: sha512-mccIrFYlBLRbrB7Ao2EkWqtaUweQ3IUHskq8rSlB11tSJeCyVsK851bMMw+HfgyFDuwLjVwG73pKuhPSu+D8Vw==}
+    engines: {node: '>=25.2.1'}
     peerDependencies:
       '@biomejs/biome': ^2.1.4
 
@@ -9661,7 +9661,7 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@raviqqe/biome-config@2.0.23(@biomejs/biome@2.3.11)':
+  '@raviqqe/biome-config@2.0.24(@biomejs/biome@2.3.11)':
     dependencies:
       '@biomejs/biome': 2.3.11
 

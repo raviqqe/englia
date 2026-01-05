@@ -2,7 +2,7 @@ import { Cache } from "./cache.js";
 import type { DeletableCache } from "./deletable-cache.js";
 
 export class MemoryCache<T> extends Cache<T> implements DeletableCache {
-  private values: Record<string, T> = {};
+  private readonly values: Record<string, T> = {};
 
   public async get(key: string): Promise<T | undefined> {
     return this.values[key];
