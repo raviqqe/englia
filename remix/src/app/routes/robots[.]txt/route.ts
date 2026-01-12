@@ -36,6 +36,10 @@ export const loader = (): Promise<Response> =>
         value: "GoogleBot",
       },
       {
+        type: "userAgent",
+        value: "Claude-SearchBot",
+      },
+      {
         type: "disallow",
         value: "/",
       },
@@ -46,7 +50,6 @@ export const loader = (): Promise<Response> =>
         "AwarioRssBot",
         "AwarioSmartBot",
         "Bytespider",
-        "Claude-SearchBot",
         "DotBot",
         "MJ12bot",
         "SemrushBot",
