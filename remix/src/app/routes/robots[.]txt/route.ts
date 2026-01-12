@@ -9,10 +9,11 @@ const commonAllowRules = [
   "/*.woff$",
   "/*.woff2$",
   "/about",
+  "/ads.txt",
   "/api/og/",
   "/assets/",
+  "/definition",
   "/sitemap",
-  "/ads.txt",
   // spell-checker: disable-next-line
   "/seobilityverify_*.html",
 ];
@@ -28,7 +29,7 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
-      ...[...commonAllowRules, "/antonym", "/definition", "/synonym"].map(
+      ...[...commonAllowRules, "/antonym", "/synonym"].map(
         (value) => ({ type: "allow", value }) as const,
       ),
       {
