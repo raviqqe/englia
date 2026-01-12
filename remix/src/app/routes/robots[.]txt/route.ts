@@ -9,11 +9,11 @@ const commonAllowRules = [
   "/*.woff$",
   "/*.woff2$",
   "/about",
+  "/ads.txt",
   "/api/og/",
   "/assets/",
-  "/sitemap",
-  "/ads.txt",
   "/definition",
+  "/sitemap",
   // spell-checker: disable-next-line
   "/seobilityverify_*.html",
 ];
