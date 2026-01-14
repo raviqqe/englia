@@ -225,7 +225,7 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   dynamic "rules" {
-    for_each = toset(["AR", "BR", "VN"])
+    for_each = toset([])
 
     content {
       action      = "challenge"
