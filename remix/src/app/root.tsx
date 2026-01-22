@@ -127,6 +127,14 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         defer
         src="https://plausible.io/js/script.outbound-links.js"
       />
+      <script
+        dataCfasync="false"
+        src="https://cmp.gatekeeperconsent.com/min.js"
+      />
+      <script
+        dataCfasync="false"
+        src="https://the.gatekeeperconsent.com/cmp.min.js"
+      />
     </head>
     <body>
       {children}
