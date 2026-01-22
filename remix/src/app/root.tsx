@@ -135,7 +135,7 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         dataCfasync="false"
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
-      <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+      <script async src="//www.ezojs.com/ezoic/sa.min.js" />
       <script>
         window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd =
         ezstandalone.cmd || [];
