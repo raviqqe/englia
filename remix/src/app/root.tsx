@@ -128,11 +128,11 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         src="https://plausible.io/js/script.outbound-links.js"
       />
       <script
-        dataCfasync="false"
+        data-cfasync="false"
         src="https://cmp.gatekeeperconsent.com/min.js"
       />
       <script
-        dataCfasync="false"
+        data-cfasync="false"
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
       <script async src="//www.ezojs.com/ezoic/sa.min.js" />
