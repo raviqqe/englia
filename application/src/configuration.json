@@ -135,6 +135,9 @@
       "dark": "9481876726"
     }
   },
+  "ezoic": {
+    "adsTxt": "https://srv.adstxtmanager.com/19390/englia.app"
+  },
   "http": {
     "page": {
       "cacheAge": 300,
