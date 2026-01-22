@@ -16,6 +16,7 @@
     "domhandler",
     "domutils",
     "englia",
+    "ezoic",
     "firestore",
     "fontsource",
     "gptapi",
