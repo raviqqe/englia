@@ -69,6 +69,14 @@ resource "cloudflare_record" "google" {
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
 }
 
+resource "cloudflare_record" "ezoic" {
+  zone_id = cloudflare_zone.main.id
+  type    = "TXT"
+  name    = cloudflare_zone.main.zone
+  // spell-checker: disable-next-line
+  content = "ezoic-domain-verification=cJHw1Xigulu4sQIok93SLgtWn31f16"
+}
+
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
