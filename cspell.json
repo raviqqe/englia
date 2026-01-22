@@ -17,6 +17,7 @@
     "domutils",
     "englia",
     "ezoic",
+    "ezstandalone",
     "firestore",
     "fontsource",
     "gptapi",
