@@ -136,10 +136,13 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
       <script async src="//www.ezojs.com/ezoic/sa.min.js" />
-      <script>
-        window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd =
-        ezstandalone.cmd || [];
-      </script>
+      <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: No other way.
+        dangerouslySetInnerHTML={{
+          __html:
+            "window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];",
+        }}
+      />
     </head>
     <body>
       {children}
