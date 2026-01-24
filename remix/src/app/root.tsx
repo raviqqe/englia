@@ -120,8 +120,6 @@ export const links: LinksFunction = () => [
 export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html lang="en">
     <head>
-      <Meta />
-      <Links />
       <script
         data-domain="englia.app"
         defer
@@ -143,6 +141,8 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
             "window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];",
         }}
       />
+      <Meta />
+      <Links />
     </head>
     <body>
       {children}
