@@ -135,6 +135,7 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         data-cfasync="false"
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
+      <script defer src="//www.ezojs.com/ezoic/sa.min.js" />
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: No other way.
         dangerouslySetInnerHTML={{
@@ -145,7 +146,6 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
     </head>
     <body>
       {children}
-      <script async src="//www.ezojs.com/ezoic/sa.min.js" />
       <ScrollRestoration />
       <Scripts />
       <ServiceWorker />
