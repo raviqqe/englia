@@ -14,9 +14,9 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { Ezoic } from "./components/Ezoic.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
-import { Ezoic } from "./components/Ezoic.js";
 
 const contentSecurityPolicy = buildCsp({
   directives: {
