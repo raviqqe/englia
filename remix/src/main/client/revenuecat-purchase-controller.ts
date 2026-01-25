@@ -9,7 +9,7 @@ const defaultPrice: Price = {
   value: configuration.subscription.price,
 };
 
-export class RevenueCatPurchaseController implements PurchaseController {
+export class RevenuecatPurchaseController implements PurchaseController {
   private get purchases() {
     return getPurchases(getCurrentUserUidOrThrow());
   }
@@ -23,10 +23,10 @@ export class RevenueCatPurchaseController implements PurchaseController {
     const rcPackage = offering?.monthly ?? offering?.availablePackages[0];
 
     if (!rcPackage) {
-      throw new Error("No RevenueCat packages available");
+      throw new Error("No Revenuecat packages available");
     }
 
-    // This renders RevenueCat's billing flow; we are not implementing a custom paywall.
+    // This renders Revenuecat's billing flow; we are not implementing a custom paywall.
     await this.purchases.purchase({ rcPackage } as unknown as {
       rcPackage: Package;
     });
