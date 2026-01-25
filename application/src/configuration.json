@@ -89,12 +89,6 @@
       "measurementId": "G-R09FGQNEEK"
     }
   },
-  "googlePlay": {
-    "projectId": "pc-api-6212867447094961227-547",
-    "packageName": "org.code2d.dictionary",
-    "serviceUrl": "https://play.google.com/billing",
-    "subscriptionId": "subscription"
-  },
   "sentry": {
     "sdk": {
       "dsn": "https://579c529647e74e0caf89c54fb7b11859@o260574.ingest.sentry.io/4504559868116992",

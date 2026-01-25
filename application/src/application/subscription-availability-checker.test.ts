@@ -7,8 +7,6 @@ import {
 } from "~/infrastructure/test.js";
 import { SubscriptionAvailabilityChecker } from "./subscription-availability-checker.js";
 
-const token = "foo";
-
 for (const testCase of [
   {
     available: false,
@@ -50,14 +48,14 @@ for (const testCase of [
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    user: { ...user, googlePlayPurchaseToken: token, subscribed: false },
+    user: { ...user, subscribed: false },
   },
   {
     available: false,
     signedIn: true,
     subscriptionAvailable: true,
     subscriptionPurchased: true,
-    user: { ...user, googlePlayPurchaseToken: token, subscribed: true },
+    user: { ...user, subscribed: true },
   },
 ]) {
   it(`checks if subscription is available: ${JSON.stringify(
