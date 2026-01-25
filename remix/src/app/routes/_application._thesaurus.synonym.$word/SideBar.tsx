@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import classNames from "classnames";
 import { type JSX, Suspense } from "react";
+import { AdverticaAd } from "~/app/components/Advertica.js";
 import { FoldableWordDefinitionPreview } from "~/app/components/client/FoldableWordDefinitionPreview.js";
 import utilityStyles from "~/app/utility.module.css";
 import styles from "./SideBar.module.scss";
@@ -19,6 +20,7 @@ export const SideBar = ({ word }: Props): JSX.Element => (
   >
     <aside className={styles.root}>
       <FoldableWordDefinitionPreview word={word} />
+      <AdverticaAd />
     </aside>
   </Suspense>
 );
