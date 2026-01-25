@@ -29,6 +29,7 @@ export type * from "./infrastructure/logger.js";
 export * from "./infrastructure/open-ai.js";
 export * from "./infrastructure/proxy-dictionary-service.js";
 export type * from "./infrastructure/purchase-controller.js";
+export * from "./infrastructure/revenuecat/revenuecat-purchase-controller.js";
 export type * from "./infrastructure/search-history-repository.js";
 export type * from "./infrastructure/server-api-client.js";
 export * from "./infrastructure/stream-cached-thesaurus-service.js";

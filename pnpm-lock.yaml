@@ -47,6 +47,9 @@ importers:
       '@raviqqe/tsconfig':
         specifier: ^2.0.3
         version: 2.0.3
+      '@revenuecat/purchases-js':
+        specifier: ^1.24.3
+        version: 1.24.3
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20

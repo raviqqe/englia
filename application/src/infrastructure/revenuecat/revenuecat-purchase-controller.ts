@@ -1,8 +1,8 @@
-import configuration from "@dictionary/application/configuration";
-import type { Price, PurchaseController } from "@dictionary/application/infrastructure";
+import configuration from "../../configuration.json" with { type: "json" };
+import type { AuthenticationController } from "../authentication-controller.js";
+import type { Price, PurchaseController } from "../purchase-controller.js";
 import type { Package } from "@revenuecat/purchases-js";
-import { authenticationController } from "./authentication-controller.js";
-import { getPurchases } from "./revenuecat.js";
+import { getPurchases } from "./purchases.js";
 
 const defaultPrice: Price = {
   currency: "usd",
@@ -10,14 +10,28 @@ const defaultPrice: Price = {
 };
 
 export class RevenuecatPurchaseController implements PurchaseController {
+  private readonly apiKey: string;
+  private readonly authenticationController: AuthenticationController;
+  private readonly openUrl: (url: string) => void;
+
+  public constructor(
+    apiKey: string,
+    authenticationController: AuthenticationController,
+    openUrl: (url: string) => void,
+  ) {
+    this.apiKey = apiKey;
+    this.authenticationController = authenticationController;
+    this.openUrl = openUrl;
+  }
+
   private get purchases() {
-    const uid = authenticationController.getUserId();
+    const uid = this.authenticationController.getUserId();
 
     if (!uid) {
       throw new Error("User not authenticated");
     }
 
-    return getPurchases(uid);
+    return getPurchases(this.apiKey, uid);
   }
 
   private isNotAuthenticatedError(error: unknown): boolean {
@@ -42,7 +56,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
     const { managementURL } = await this.purchases.getCustomerInfo();
 
     if (managementURL) {
-      window.open(managementURL, "_blank");
+      this.openUrl(managementURL);
     }
   }
 
@@ -81,15 +95,15 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
   public async isAvailable(): Promise<boolean> {
     try {
-      const uid = authenticationController.getUserId();
+      const uid = this.authenticationController.getUserId();
 
       if (!uid) {
         return false;
       }
 
-      const offering = (await getPurchases(uid).getOfferings()).current;
+      const offering = (await getPurchases(this.apiKey, uid).getOfferings()).current;
 
-      return !!(offering?.availablePackages.length);
+      return !!offering?.availablePackages.length;
     } catch {
       return false;
     }
