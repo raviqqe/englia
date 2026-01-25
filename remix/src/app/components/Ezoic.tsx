@@ -9,7 +9,7 @@ export const Ezoic = (): null => {
     const script = document.createElement("script");
     script.src = "//www.ezojs.com/ezoic/sa.min.js";
     script.async = true;
-    document.body.appendChild(script);
+    document.head.appendChild(script);
 
     return () => {
       document.body.removeChild(script);
