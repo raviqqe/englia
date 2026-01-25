@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type { Price, PurchaseController } from "@dictionary/application/infrastructure";
 import type { Package } from "@revenuecat/purchases-js";
-import { getCurrentUserUidOrThrow } from "./get-current-user-uid.js";
+import { getCurrentUserUid, getCurrentUserUidOrThrow } from "./get-current-user-uid.js";
 import { getPurchases } from "./revenuecat.js";
 
 const defaultPrice: Price = {
@@ -12,6 +12,10 @@ const defaultPrice: Price = {
 export class RevenueCatPurchaseController implements PurchaseController {
   private get purchases() {
     return getPurchases(getCurrentUserUidOrThrow());
+  }
+
+  private isNotAuthenticatedError(error: unknown): boolean {
+    return error instanceof Error && error.message === "User not authenticated";
   }
 
   public async purchaseSubscription(): Promise<void> {
@@ -56,14 +60,28 @@ export class RevenueCatPurchaseController implements PurchaseController {
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
-    const info = await this.purchases.getCustomerInfo();
+    try {
+      const info = await this.purchases.getCustomerInfo();
 
-    return info.activeSubscriptions.size > 0;
+      return info.activeSubscriptions.size > 0;
+    } catch (error) {
+      if (this.isNotAuthenticatedError(error)) {
+        return false;
+      }
+
+      throw error;
+    }
   }
 
   public async isAvailable(): Promise<boolean> {
     try {
-      const offering = (await this.purchases.getOfferings()).current;
+      const uid = getCurrentUserUid();
+
+      if (!uid) {
+        return false;
+      }
+
+      const offering = (await getPurchases(uid).getOfferings()).current;
 
       return !!(offering?.availablePackages.length);
     } catch {
