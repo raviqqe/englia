@@ -14,6 +14,7 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { Ezoic } from "./components/Ezoic.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 
@@ -135,18 +136,11 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         data-cfasync="false"
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
-      <script defer src="//www.ezojs.com/ezoic/sa.min.js" />
-      <script
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: No other way.
-        dangerouslySetInnerHTML={{
-          __html:
-            "window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];",
-        }}
-      />
     </head>
     <body>
       {children}
       <ScrollRestoration />
+      <Ezoic />
       <Scripts />
       <ServiceWorker />
     </body>
