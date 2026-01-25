@@ -1,16 +1,20 @@
-import { useEffect, type JSX } from "react";
+import { useEffect } from "react";
 
-export const Ezoic = (): JSX.Element => {
+export const Ezoic = (): null => {
   useEffect(() => {
+    const ezoic = window as { ezstandalone?: { cmd?: unknown[] } };
+    ezoic.ezstandalone ||= {};
+    ezoic.ezstandalone.cmd ||= [];
+
     const script = document.createElement("script");
-    script.src = "https://platform.twitter.com/widgets.js";
+    script.src = "//www.ezojs.com/ezoic/sa.min.js";
     script.async = true;
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script); // Cleanup on unmount
+      document.body.removeChild(script);
     };
   }, []);
 
-  return <div>My Component Content</div>;
+  return null;
 };
