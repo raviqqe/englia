@@ -267,9 +267,6 @@ importers:
       '@dictionary/http':
         specifier: workspace:*
         version: link:../http
-      '@dictionary/next-node':
-        specifier: workspace:*
-        version: link:../next-node
       '@dictionary/wiktionary':
         specifier: workspace:*
         version: link:../wiktionary
@@ -306,9 +303,6 @@ importers:
       '@react-router/cloudflare':
         specifier: ^7.12.0
         version: 7.12.0(@cloudflare/workers-types@4.20260111.0)(react-router@7.13.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(typescript@5.9.3)
-      '@revenuecat/purchases-js':
-        specifier: ^1.24.3
-        version: 1.24.3
       '@sentry/cloudflare':
         specifier: ^10.32.1
         version: 10.32.1(@cloudflare/workers-types@4.20260111.0)
