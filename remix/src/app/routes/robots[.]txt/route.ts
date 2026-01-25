@@ -37,14 +37,6 @@ export const loader = (): Promise<Response> =>
         value: "GoogleBot",
       },
       {
-        type: "disallow",
-        value: "/",
-      },
-      {
-        type: "allow",
-        value: "/about",
-      },
-      {
         type: "userAgent",
         value: "Claude-SearchBot",
       },
