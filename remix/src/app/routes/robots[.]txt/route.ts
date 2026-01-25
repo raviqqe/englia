@@ -40,18 +40,10 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
-      ...[
-        "/*.png$",
-        "/*.svg$",
-        "/*.webp$",
-        "/*.woff$",
-        "/*.woff2$",
-        "/about",
-        "/ads.txt",
-        "/api/og/",
-        "/assets/",
-        "/sitemap",
-      ].map((value) => ({ type: "allow", value }) as const),
+      {
+        type: "allow",
+        value: "/about",
+      },
       {
         type: "userAgent",
         value: "Claude-SearchBot",
