@@ -1,7 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type { Price, PurchaseController } from "@dictionary/application/infrastructure";
 import type { Package } from "@revenuecat/purchases-js";
-import { getCurrentUserUid, getCurrentUserUidOrThrow } from "./get-current-user-uid.js";
+import { authenticationController } from "./authentication-controller.js";
 import { getPurchases } from "./revenuecat.js";
 
 const defaultPrice: Price = {
@@ -11,7 +11,13 @@ const defaultPrice: Price = {
 
 export class RevenuecatPurchaseController implements PurchaseController {
   private get purchases() {
-    return getPurchases(getCurrentUserUidOrThrow());
+    const uid = authenticationController.getUserId();
+
+    if (!uid) {
+      throw new Error("User not authenticated");
+    }
+
+    return getPurchases(uid);
   }
 
   private isNotAuthenticatedError(error: unknown): boolean {
@@ -75,7 +81,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
   public async isAvailable(): Promise<boolean> {
     try {
-      const uid = getCurrentUserUid();
+      const uid = authenticationController.getUserId();
 
       if (!uid) {
         return false;

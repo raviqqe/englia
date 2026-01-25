@@ -102,6 +102,10 @@ export class FirebaseAuthenticationController
     }
   }
 
+  public getUserId(): string | null {
+    return this.auth.currentUser?.uid ?? null;
+  }
+
   public async isSignedIn(): Promise<boolean> {
     while (this.signedIn === null) {
       await sleep(statusCheckDelay);
