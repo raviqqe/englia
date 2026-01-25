@@ -136,6 +136,12 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         data-cfasync="false"
         src="https://the.gatekeeperconsent.com/cmp.min.js"
       />
+      <script
+        // spell-checker: ignore aclib acscdn
+        id="aclib"
+        src="//acscdn.com/script/aclib.js"
+        type="text/javascript"
+      />
     </head>
     <body>
       {children}
