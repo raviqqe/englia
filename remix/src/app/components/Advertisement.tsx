@@ -5,10 +5,10 @@ import type { JSX } from "react";
 export const Advertisement = (): JSX.Element => (
   <div>
     <script
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: No other way.
       dangerouslySetInnerHTML={{
         __html: `aclib.runBanner({ zoneId: '10845214' })`,
       }}
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: No other way.
       type="text/javascript"
     />
   </div>
