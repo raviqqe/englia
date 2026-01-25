@@ -1,7 +1,7 @@
+import type { Package } from "@revenuecat/purchases-js";
 import configuration from "../../configuration.json" with { type: "json" };
 import type { AuthenticationController } from "../authentication-controller.js";
 import type { Price, PurchaseController } from "../purchase-controller.js";
-import type { Package } from "@revenuecat/purchases-js";
 import { getPurchases } from "./purchases.js";
 
 const defaultPrice: Price = {
@@ -73,7 +73,10 @@ export class RevenuecatPurchaseController implements PurchaseController {
         return defaultPrice;
       }
 
-      return { currency: price.currency.toLowerCase(), value: price.amount / 100 };
+      return {
+        currency: price.currency.toLowerCase(),
+        value: price.amount / 100,
+      };
     } catch {
       return defaultPrice;
     }
@@ -101,7 +104,8 @@ export class RevenuecatPurchaseController implements PurchaseController {
         return false;
       }
 
-      const offering = (await getPurchases(this.apiKey, uid).getOfferings()).current;
+      const offering = (await getPurchases(this.apiKey, uid).getOfferings())
+        .current;
 
       return !!offering?.availablePackages.length;
     } catch {

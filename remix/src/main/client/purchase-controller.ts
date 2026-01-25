@@ -3,8 +3,9 @@ import { RevenuecatPurchaseController } from "@dictionary/application/infrastruc
 import { revenuecatApiKey } from "~/environment/client.js";
 import { authenticationController } from "./authentication-controller.js";
 
-export const purchaseController: PurchaseController = new RevenuecatPurchaseController(
-  revenuecatApiKey,
-  authenticationController,
-  (url) => window.open(url, "_blank"),
-);
+export const purchaseController: PurchaseController =
+  new RevenuecatPurchaseController(
+    revenuecatApiKey,
+    authenticationController,
+    (url) => window.open(url, "_blank"),
+  );

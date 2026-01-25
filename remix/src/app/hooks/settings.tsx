@@ -53,14 +53,11 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     () => authenticationController.isSignedIn(),
     [],
   );
-  const subscriptionAvailabilityState = useAsyncRetry(
-    async () => {
-      const signedIn = await authenticationController.isSignedIn();
+  const subscriptionAvailabilityState = useAsyncRetry(async () => {
+    const signedIn = await authenticationController.isSignedIn();
 
-      return signedIn && (await purchaseController.isAvailable());
-    },
-    [],
-  );
+    return signedIn && (await purchaseController.isAvailable());
+  }, []);
   const subscriptionState = useAsyncRetry(async () => {
     const signedIn = await authenticationController.isSignedIn();
 
