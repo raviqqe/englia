@@ -7,7 +7,7 @@ export const Ezoic = (): null => {
     ezoic.ezstandalone.cmd ||= [];
 
     const script = document.createElement("script");
-    script.src = "//www.ezojs.com/ezoic/sa.min.js";
+    script.src = "https://www.ezojs.com/ezoic/sa.min.js";
     script.async = true;
     document.head.appendChild(script);
 
