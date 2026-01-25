@@ -3,9 +3,7 @@ import { defaultImport } from "default-import";
 import { createContext, type JSX, type ReactNode, use, useEffect } from "react";
 import defaultUseWindowFocus from "use-window-focus";
 import { authenticationController } from "~/main/client/authentication-controller.js";
-import { paymentApiClient } from "~/main/client/payment-api-client.js";
-import { subscriptionAvailabilityChecker } from "~/main/client/subscription-availability-checker.js";
-import { subscriptionChecker } from "~/main/client/subscription-checker.js";
+import { purchaseController } from "~/main/client/purchase-controller.js";
 import { type Theme, useTheme } from "./theme.js";
 
 const useWindowFocus = defaultImport(defaultUseWindowFocus);
@@ -56,17 +54,17 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
     [],
   );
   const subscriptionAvailabilityState = useAsyncRetry(
-    () => subscriptionAvailabilityChecker.check(),
+    async () => {
+      const signedIn = await authenticationController.isSignedIn();
+
+      return signedIn && (await purchaseController.isAvailable());
+    },
     [],
   );
   const subscriptionState = useAsyncRetry(async () => {
     const signedIn = await authenticationController.isSignedIn();
 
-    if (signedIn) {
-      await paymentApiClient.updateSubscriptionStatus();
-    }
-
-    return subscriptionChecker.check();
+    return signedIn && (await purchaseController.isSubscriptionPurchased());
   }, []);
 
   const reload = () => {

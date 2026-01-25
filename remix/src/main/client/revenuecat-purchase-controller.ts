@@ -1,0 +1,73 @@
+import configuration from "@dictionary/application/configuration";
+import type { Price, PurchaseController } from "@dictionary/application/infrastructure";
+import type { Package } from "@revenuecat/purchases-js";
+import { getCurrentUserUidOrThrow } from "./get-current-user-uid.js";
+import { getPurchases } from "./revenuecat.js";
+
+const defaultPrice: Price = {
+  currency: "usd",
+  value: configuration.subscription.price,
+};
+
+export class RevenueCatPurchaseController implements PurchaseController {
+  private get purchases() {
+    return getPurchases(getCurrentUserUidOrThrow());
+  }
+
+  public async purchaseSubscription(): Promise<void> {
+    const offering = (await this.purchases.getOfferings()).current;
+    const rcPackage = offering?.monthly ?? offering?.availablePackages[0];
+
+    if (!rcPackage) {
+      throw new Error("No RevenueCat packages available");
+    }
+
+    // This renders RevenueCat's billing flow; we are not implementing a custom paywall.
+    await this.purchases.purchase({ rcPackage } as unknown as {
+      rcPackage: Package;
+    });
+  }
+
+  public async cancelSubscription(): Promise<void> {
+    const { managementURL } = await this.purchases.getCustomerInfo();
+
+    if (managementURL) {
+      window.open(managementURL, "_blank");
+    }
+  }
+
+  public async getPrice(): Promise<Price> {
+    try {
+      const offering = (await this.purchases.getOfferings()).current;
+      const product =
+        offering?.monthly?.webBillingProduct ??
+        offering?.availablePackages[0]?.webBillingProduct;
+
+      const price = product?.price;
+
+      if (!price) {
+        return defaultPrice;
+      }
+
+      return { currency: price.currency.toLowerCase(), value: price.amount / 100 };
+    } catch {
+      return defaultPrice;
+    }
+  }
+
+  public async isSubscriptionPurchased(): Promise<boolean> {
+    const info = await this.purchases.getCustomerInfo();
+
+    return info.activeSubscriptions.size > 0;
+  }
+
+  public async isAvailable(): Promise<boolean> {
+    try {
+      const offering = (await this.purchases.getOfferings()).current;
+
+      return !!(offering?.availablePackages.length);
+    } catch {
+      return false;
+    }
+  }
+}
