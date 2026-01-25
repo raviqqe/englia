@@ -167,9 +167,6 @@ export default (): JSX.Element => {
                 {(page) => <ReferenceList page={page} word={word} />}
               </Await>
             )}
-            <Footer className={styles.footer}>
-              <WiktionaryNotice />
-            </Footer>
           </Suspense>
         </Suspense>
       </aside>
