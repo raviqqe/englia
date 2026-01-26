@@ -20,7 +20,7 @@ export const SubscriptionPrice = (): JSX.Element => {
               {new Intl.NumberFormat(language, {
                 currency: price.currency,
                 style: "currency",
-              }).format(price?.value)}
+              }).format(price.value)}
             </span>
             <span className={styles.period}>per month</span>
           </div>
