@@ -42,4 +42,4 @@ Englia caters to students, language learners, and word enthusiasts alike, offeri
 - Customizable flashcards
 - Data sync across devices
 - Infinite storage
-- Ad-free premium plan
+- Unlimited premium plan
