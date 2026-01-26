@@ -55,12 +55,12 @@
     "@revenuecat/purchases-js": "^1.24.3",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.1.0",
-    "es-toolkit": "^1.43.0",
+    "es-toolkit": "^1.44.0",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^12.7.0",
     "firebase-admin": "^13.6.0",
     "fuse.js": "^7.1.0",
-    "htmlparser2": "^10.0.0",
+    "htmlparser2": "^10.1.0",
     "json-canonicalize": "^2.0.0",
     "onerpc": "^0.6.8",
     "openai": "^6.16.0",
@@ -71,7 +71,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260111.0",
-    "@rslib/core": "^0.19.1",
+    "@rslib/core": "^0.19.3",
     "@types/node": "^25.0.6",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
@@ -79,7 +79,7 @@
     "typescript": "^5.9.3",
     "typescript-plugin-css-modules": "^5.2.0",
     "vite": "^7.3.1",
-    "vite-tsconfig-paths": "^6.0.4",
-    "vitest": "^4.0.16"
+    "vite-tsconfig-paths": "^6.0.5",
+    "vitest": "^4.0.18"
   }
 }
