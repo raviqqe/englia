@@ -53,12 +53,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async isAvailable(): Promise<boolean> {
-    try {
-      return !!(await this.#purchases?.getOfferings())?.current
-        ?.availablePackages.length;
-    } catch {
-      return false;
-    }
+    return !!(await this.#getPackage());
   }
 
   async #getPackage(): Promise<Package | null> {
