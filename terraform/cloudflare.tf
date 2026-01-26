@@ -8,7 +8,7 @@ locals {
     REVENUECAT_API_KEY = var.revenuecat_api_key
   }
 
-  compatibility_date  = "2025-04-01"
+  compatibility_date  = "2026-01-01"
   compatibility_flags = ["nodejs_compat"]
 
   cache_age = 604800
