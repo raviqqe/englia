@@ -9,8 +9,6 @@ export * from "./application/sign-in-handler.js";
 export * from "./application/sign-out-handler.js";
 export * from "./application/similar-word-lister.js";
 export * from "./application/simple-word-definition-finder.js";
-export * from "./application/subscription-availability-checker.js";
-export * from "./application/subscription-checker.js";
 export * from "./application/thesaurus-word-lister.js";
 export * from "./application/word-definition-finder.js";
 export * from "./application/word-description-lister.js";
