@@ -33,8 +33,8 @@ importers:
         specifier: workspace:*
         version: link:../wiktionary
       '@googleapis/androidpublisher':
-        specifier: ^35.0.0
-        version: 35.0.0
+        specifier: ^35.1.0
+        version: 35.1.0
       '@raviqqe/hidash':
         specifier: ^2.0.8
         version: 2.0.8
@@ -1774,8 +1774,8 @@ packages:
     resolution: {integrity: sha512-gOnCAbFgAYKRozywLsxagdevTF7Gm+2Ncz5u5CQAuOv/2VCa0rdGJWvJFDOftPx1tc+q8TXiC2pEJfFKu+yeMQ==}
     engines: {node: '>=14'}
 
-  '@googleapis/androidpublisher@35.0.0':
-    resolution: {integrity: sha512-0bcgeYcuIabLUx2aKK4BQnJE3wgjk3EKXkQAsgyZ3ZHwXovYMCodKozBNN+aoW3vOwzd9WNAj/3koX5kpSRK3Q==}
+  '@googleapis/androidpublisher@35.1.0':
+    resolution: {integrity: sha512-AFdyHNOfaZqT1KmGqWoMT1mJHcIjGaXgqxhhvTPI1nSAxwe0/76gIzbtghe8joBk8MH5d+lTFvXjDYjM2hvvXA==}
     engines: {node: '>=12.0.0'}
 
   '@googleapis/sqladmin@31.1.0':
@@ -8977,7 +8977,7 @@ snapshots:
       - supports-color
     optional: true
 
-  '@googleapis/androidpublisher@35.0.0':
+  '@googleapis/androidpublisher@35.1.0':
     dependencies:
       googleapis-common: 8.0.1
     transitivePeerDependencies:
