@@ -62,7 +62,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
       return {
         currency: price.currency.toLowerCase(),
-        value: price.amount / 100,
+        value: price.amountMicros / 1_000_000,
       };
     } catch {
       return defaultPrice;
