@@ -32,9 +32,6 @@ importers:
       '@dictionary/wiktionary':
         specifier: workspace:*
         version: link:../wiktionary
-      '@googleapis/androidpublisher':
-        specifier: ^35.0.0
-        version: 35.0.0
       '@raviqqe/hidash':
         specifier: ^2.0.8
         version: 2.0.8
@@ -1739,10 +1736,6 @@ packages:
   '@google-cloud/storage@7.17.3':
     resolution: {integrity: sha512-gOnCAbFgAYKRozywLsxagdevTF7Gm+2Ncz5u5CQAuOv/2VCa0rdGJWvJFDOftPx1tc+q8TXiC2pEJfFKu+yeMQ==}
     engines: {node: '>=14'}
-
-  '@googleapis/androidpublisher@35.0.0':
-    resolution: {integrity: sha512-0bcgeYcuIabLUx2aKK4BQnJE3wgjk3EKXkQAsgyZ3ZHwXovYMCodKozBNN+aoW3vOwzd9WNAj/3koX5kpSRK3Q==}
-    engines: {node: '>=12.0.0'}
 
   '@googleapis/sqladmin@31.1.0':
     resolution: {integrity: sha512-k4lXSFCFuZmWtYuW/OH/PcHimZP5P/uDLK0+ACbgoZFB8qmlgcyF0531aJt6JHIdBwCRlHXZlMW4LDC5Gqra5w==}
@@ -4758,10 +4751,6 @@ packages:
   google-logging-utils@1.1.3:
     resolution: {integrity: sha512-eAmLkjDjAFCVXg7A1unxHsLf961m6y17QFqXqAXGj/gVkKFrEICfStRfwUlGNfeCEjNRa32JEWOUTlYXPyyKvA==}
     engines: {node: '>=14'}
-
-  googleapis-common@8.0.1:
-    resolution: {integrity: sha512-eCzNACUXPb1PW5l0ULTzMHaL/ltPRADoPgjBlT8jWsTbxkCp6siv+qKJ/1ldaybCthGwsYFYallF7u9AkU4L+A==}
-    engines: {node: '>=18.0.0'}
 
   googleapis-common@8.0.2-rc.0:
     resolution: {integrity: sha512-JTcxRvmFa9Ec1uyfMEimEMeeKq1sHNZX3vn2qmoUMtnvixXXvcqTcbDZvEZXkEWpGlPlOf4joyep6/qs0BrLyg==}
@@ -8883,12 +8872,6 @@ snapshots:
       - supports-color
     optional: true
 
-  '@googleapis/androidpublisher@35.0.0':
-    dependencies:
-      googleapis-common: 8.0.1
-    transitivePeerDependencies:
-      - supports-color
-
   '@googleapis/sqladmin@31.1.0':
     dependencies:
       googleapis-common: 8.0.2-rc.0
@@ -12125,16 +12108,6 @@ snapshots:
   google-logging-utils@0.0.2: {}
 
   google-logging-utils@1.1.3: {}
-
-  googleapis-common@8.0.1:
-    dependencies:
-      extend: 3.0.2
-      gaxios: 7.1.3
-      google-auth-library: 10.5.0
-      qs: 6.14.1
-      url-template: 2.0.8
-    transitivePeerDependencies:
-      - supports-color
 
   googleapis-common@8.0.2-rc.0:
     dependencies:
