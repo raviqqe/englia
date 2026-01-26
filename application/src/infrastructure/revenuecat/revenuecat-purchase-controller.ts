@@ -3,45 +3,25 @@ import configuration from "../../configuration.json" with { type: "json" };
 import type { AuthenticationController } from "../authentication-controller.js";
 import type { Price, PurchaseController } from "../purchase-controller.js";
 
-let configuredForUserId: string | null = null;
-
-const getPurchases = (apiKey: string, appUserId: string): Purchases => {
-  if (!Purchases.isConfigured() || configuredForUserId !== appUserId) {
-    Purchases.configure({ apiKey, appUserId });
-    configuredForUserId = appUserId;
-  }
-
-  return Purchases.getSharedInstance();
-};
-
 const defaultPrice: Price = {
   currency: "usd",
   value: configuration.subscription.price,
 };
 
 export class RevenuecatPurchaseController implements PurchaseController {
-  private readonly apiKey: string;
-  private readonly authenticationController: AuthenticationController;
-  private readonly openUrl: (url: string) => void;
+  readonly #apiKey: string;
+  readonly #authenticationController: AuthenticationController;
+  readonly #openUrl: (url: string) => void;
+  #userId: string | null = null;
 
   public constructor(
     apiKey: string,
     authenticationController: AuthenticationController,
     openUrl: (url: string) => void,
   ) {
-    this.apiKey = apiKey;
-    this.authenticationController = authenticationController;
-    this.openUrl = openUrl;
-  }
-
-  private get purchases() {
-    const uid = this.authenticationController.getUserId();
-
-    if (!uid) {
-      throw new Error("User not authenticated");
-    }
-
-    return getPurchases(this.apiKey, uid);
+    this.#apiKey = apiKey;
+    this.#authenticationController = authenticationController;
+    this.#openUrl = openUrl;
   }
 
   private isNotAuthenticatedError(error: unknown): boolean {
@@ -49,33 +29,34 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async purchaseSubscription(): Promise<void> {
-    const offering = (await this.purchases.getOfferings()).current;
-    const rcPackage = offering?.monthly ?? offering?.availablePackages[0];
+    const offerings = await this.#purchases?.getOfferings();
+    const rcPackage =
+      offerings?.current?.monthly ?? offerings?.current?.availablePackages[0];
 
     if (!rcPackage) {
-      throw new Error("No Revenuecat packages available");
+      throw new Error("No package available");
     }
 
     // This renders Revenuecat's billing flow; we are not implementing a custom paywall.
-    await this.purchases.purchase({ rcPackage } as unknown as {
+    await this.#purchases?.purchase({ rcPackage } as unknown as {
       rcPackage: Package;
     });
   }
 
   public async cancelSubscription(): Promise<void> {
-    const { managementURL } = await this.purchases.getCustomerInfo();
+    const info = await this.#purchases?.getCustomerInfo();
 
-    if (managementURL) {
-      this.openUrl(managementURL);
+    if (info?.managementURL) {
+      this.#openUrl(info.managementURL);
     }
   }
 
   public async getPrice(): Promise<Price> {
     try {
-      const offering = (await this.purchases.getOfferings()).current;
+      const offerings = await this.#purchases?.getOfferings();
       const product =
-        offering?.monthly?.webBillingProduct ??
-        offering?.availablePackages[0]?.webBillingProduct;
+        offerings?.current?.monthly?.webBillingProduct ??
+        offerings?.current?.availablePackages[0]?.webBillingProduct;
 
       const price = product?.price;
 
@@ -94,9 +75,10 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
   public async isSubscriptionPurchased(): Promise<boolean> {
     try {
-      const info = await this.purchases.getCustomerInfo();
-
-      return info.activeSubscriptions.size > 0;
+      return (
+        ((await this.#purchases?.getCustomerInfo())?.activeSubscriptions.size ??
+          0) > 0
+      );
     } catch (error) {
       if (this.isNotAuthenticatedError(error)) {
         return false;
@@ -108,18 +90,24 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
   public async isAvailable(): Promise<boolean> {
     try {
-      const uid = this.authenticationController.getUserId();
-
-      if (!uid) {
-        return false;
-      }
-
-      const offering = (await getPurchases(this.apiKey, uid).getOfferings())
-        .current;
-
-      return !!offering?.availablePackages.length;
+      return !!(await this.#purchases?.getOfferings())?.current
+        ?.availablePackages.length;
     } catch {
       return false;
     }
+  }
+
+  get #purchases(): Purchases | null {
+    const id = this.#authenticationController.getUserId();
+
+    if (!id) {
+      return null;
+    }
+
+    if (id !== this.#userId) {
+      Purchases.configure({ apiKey: this.#apiKey, appUserId: id });
+    }
+
+    return Purchases.getSharedInstance();
   }
 }
