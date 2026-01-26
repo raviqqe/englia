@@ -1,4 +1,4 @@
-import { Purchases, type Package } from "@revenuecat/purchases-js";
+import { type Package, Purchases } from "@revenuecat/purchases-js";
 import configuration from "../../configuration.json" with { type: "json" };
 import type { AuthenticationController } from "../authentication-controller.js";
 import type { Price, PurchaseController } from "../purchase-controller.js";
