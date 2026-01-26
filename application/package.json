@@ -48,7 +48,7 @@
     "@dictionary/domain": "workspace:*",
     "@dictionary/http": "workspace:*",
     "@dictionary/wiktionary": "workspace:*",
-    "@googleapis/androidpublisher": "^35.0.0",
+    "@googleapis/androidpublisher": "^35.1.0",
     "@raviqqe/hidash": "^2.0.8",
     "@raviqqe/loscore": "^0.3.1",
     "@raviqqe/prompt-engine": "^0.2.5",
