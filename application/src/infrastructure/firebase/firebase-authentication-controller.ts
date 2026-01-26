@@ -103,9 +103,7 @@ export class FirebaseAuthenticationController
   }
 
   public getUserId(): string | null {
-    return this.auth.currentUser?.email?.includes("raviqqe")
-      ? (this.auth.currentUser?.uid ?? null)
-      : null;
+    return this.auth.currentUser?.uid ?? null;
   }
 
   public async isSignedIn(): Promise<boolean> {
