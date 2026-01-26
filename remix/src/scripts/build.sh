@@ -8,7 +8,7 @@ node --run build:cloudflare
 node --run build:tsc
 
 for prefix in CF CLOUDFLARE OPENAI REVENUECAT; do
-  for variable in $(env | grep -e ^$prefix); do
+  for variable in $(env | grep ^$prefix); do
     export VITE_"$variable"
   done
 done
