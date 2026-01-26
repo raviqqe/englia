@@ -4,10 +4,11 @@ locals {
   cloudflare_account = data.cloudflare_accounts.main.accounts[0]
 
   cloudflare_secrets = {
-    OPENAI_API_KEY = var.openai_api_key
+    OPENAI_API_KEY     = var.openai_api_key
+    REVENUECAT_API_KEY = var.revenuecat_api_key
   }
 
-  compatibility_date  = "2025-04-01"
+  compatibility_date  = "2026-01-01"
   compatibility_flags = ["nodejs_compat"]
 
   cache_age = 604800
