@@ -55,11 +55,11 @@ export const SettingsProvider = ({ children }: Props): JSX.Element => {
   );
   const subscriptionAvailabilityState = useAsyncRetry(
     () => purchaseController.isAvailable(),
-    [],
+    [signInState.value],
   );
   const subscriptionState = useAsyncRetry(
     () => purchaseController.isSubscriptionPurchased(),
-    [],
+    [signInState.value],
   );
 
   const reload = () => {
