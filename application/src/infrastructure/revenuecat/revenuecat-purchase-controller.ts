@@ -35,10 +35,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async getPrice(): Promise<Price | null> {
-    const offerings = await this.#purchases?.getOfferings();
-    const product = offerings?.current?.monthly?.webBillingProduct;
-
-    const price = product?.price;
+    const price = (await this.#getPackage())?.webBillingProduct?.price;
 
     return price
       ? {
