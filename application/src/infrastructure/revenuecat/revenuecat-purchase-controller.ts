@@ -1,12 +1,6 @@
 import { type Package, Purchases } from "@revenuecat/purchases-js";
-import configuration from "../../configuration.json" with { type: "json" };
 import type { AuthenticationController } from "../authentication-controller.js";
 import type { Price, PurchaseController } from "../purchase-controller.js";
-
-const defaultPrice: Price = {
-  currency: "usd",
-  value: configuration.subscription.price,
-};
 
 export class RevenuecatPurchaseController implements PurchaseController {
   readonly #apiKey: string;
@@ -47,26 +41,20 @@ export class RevenuecatPurchaseController implements PurchaseController {
     }
   }
 
-  public async getPrice(): Promise<Price> {
-    try {
-      const offerings = await this.#purchases?.getOfferings();
-      const product =
-        offerings?.current?.monthly?.webBillingProduct ??
-        offerings?.current?.availablePackages[0]?.webBillingProduct;
+  public async getPrice(): Promise<Price | null> {
+    const offerings = await this.#purchases?.getOfferings();
+    const product =
+      offerings?.current?.monthly?.webBillingProduct ??
+      offerings?.current?.availablePackages[0]?.webBillingProduct;
 
-      const price = product?.price;
+    const price = product?.price;
 
-      if (!price) {
-        return defaultPrice;
-      }
-
-      return {
-        currency: price.currency.toLowerCase(),
-        value: price.amountMicros / 1_000_000,
-      };
-    } catch {
-      return defaultPrice;
-    }
+    return price
+      ? {
+          currency: price.currency.toLowerCase(),
+          value: price.amountMicros / 1_000_000,
+        }
+      : null;
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {

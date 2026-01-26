@@ -75,9 +75,6 @@
     "limit": 10,
     "version": 2
   },
-  "subscription": {
-    "price": 1
-  },
   "firebase": {
     "proxyAuthDomain": "dictionary-d4b4f.firebaseapp.com",
     "app": {
