@@ -5,17 +5,17 @@ import type { Price, PurchaseController } from "../purchase-controller.js";
 export class RevenuecatPurchaseController implements PurchaseController {
   readonly #apiKey: string;
   readonly #authenticationController: AuthenticationController;
-  readonly #openUrl: (url: string) => void;
+  readonly #window: Window;
   #userId: string | null = null;
 
   public constructor(
     apiKey: string,
     authenticationController: AuthenticationController,
-    openUrl: (url: string) => void,
+    window: Window,
   ) {
     this.#apiKey = apiKey;
     this.#authenticationController = authenticationController;
-    this.#openUrl = openUrl;
+    this.#window = window;
   }
 
   public async purchaseSubscription(): Promise<void> {
@@ -30,7 +30,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
     const info = await this.#purchases?.getCustomerInfo();
 
     if (info?.managementURL) {
-      this.#openUrl(info.managementURL);
+      this.#window.open(info.managementURL, "_blank");
     }
   }
 
@@ -53,7 +53,8 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async isAvailable(): Promise<boolean> {
-    return !!(await this.#getPackage());
+    const isPwa = this.#window.matchMedia("(display-mode: standalone)").matches;
+    return !isPwa && !!(await this.#getPackage());
   }
 
   async #getPackage(): Promise<Package | null> {
