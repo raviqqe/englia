@@ -164,8 +164,8 @@ export default (): JSX.Element => {
           </Headline>
           <Description>
             Immerse yourself in the unlimited experience with
-            {configuration.name} 's premium plan, allowing you to focus solely
-            on expanding your vocabulary and language skills.
+            {configuration.name} 's Pro plan, allowing you to focus solely on
+            expanding your vocabulary and language skills.
           </Description>
         </Feature>
       </FeatureList>

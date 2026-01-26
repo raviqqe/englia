@@ -13,7 +13,7 @@ export default (): JSX.Element => (
   <>
     <Modal center>
       <Dialog>
-        <Title>Premium plan</Title>
+        <Title>Pro plan</Title>
         <SubscriptionPrice />
         <PremiumPlanDescription />
         <ButtonGroup>
