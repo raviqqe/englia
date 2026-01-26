@@ -24,10 +24,6 @@ export class RevenuecatPurchaseController implements PurchaseController {
     this.#openUrl = openUrl;
   }
 
-  private isNotAuthenticatedError(error: unknown): boolean {
-    return error instanceof Error && error.message === "User not authenticated";
-  }
-
   public async purchaseSubscription(): Promise<void> {
     const offerings = await this.#purchases?.getOfferings();
     const rcPackage =
