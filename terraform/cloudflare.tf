@@ -126,9 +126,13 @@ resource "cloudflare_pages_project" "main" {
 
     production {
       environment_variables = module.production_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
+      secrets = merge(
+        local.cloudflare_secrets,
+        module.production_stack.cloudflare_secrets,
+        { REVENUECAT_API_KEY = var.revenuecat_api_key },
+      )
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
 
       placement {
         mode = "smart"
