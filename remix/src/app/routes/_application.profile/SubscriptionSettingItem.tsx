@@ -17,7 +17,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
         <>
           {!signedIn && (
             <Notification>
-              Subscription to a premium plan requires account sign-in.
+              Subscription to the Pro plan requires account sign-in.
             </Notification>
           )}
           <PremiumPlanDescription />
@@ -32,7 +32,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
           />
         )
       }
-      title="Premium plan"
+      title="Pro plan"
     >
       <LoadingPlaceholder loading={loading.subscribed}>
         {subscribed ? <CancelSubscriptionButton /> : <SubscribeButton />}

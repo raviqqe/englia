@@ -32,9 +32,6 @@ importers:
       '@dictionary/wiktionary':
         specifier: workspace:*
         version: link:../wiktionary
-      '@googleapis/androidpublisher':
-        specifier: ^35.1.0
-        version: 35.1.0
       '@raviqqe/hidash':
         specifier: ^2.0.8
         version: 2.0.8
@@ -47,6 +44,9 @@ importers:
       '@raviqqe/tsconfig':
         specifier: ^2.0.3
         version: 2.0.3
+      '@revenuecat/purchases-js':
+        specifier: ^1.24.3
+        version: 1.24.3
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -264,9 +264,6 @@ importers:
       '@dictionary/http':
         specifier: workspace:*
         version: link:../http
-      '@dictionary/next-node':
-        specifier: workspace:*
-        version: link:../next-node
       '@dictionary/wiktionary':
         specifier: workspace:*
         version: link:../wiktionary
@@ -1764,10 +1761,6 @@ packages:
     resolution: {integrity: sha512-gOnCAbFgAYKRozywLsxagdevTF7Gm+2Ncz5u5CQAuOv/2VCa0rdGJWvJFDOftPx1tc+q8TXiC2pEJfFKu+yeMQ==}
     engines: {node: '>=14'}
 
-  '@googleapis/androidpublisher@35.1.0':
-    resolution: {integrity: sha512-AFdyHNOfaZqT1KmGqWoMT1mJHcIjGaXgqxhhvTPI1nSAxwe0/76gIzbtghe8joBk8MH5d+lTFvXjDYjM2hvvXA==}
-    engines: {node: '>=12.0.0'}
-
   '@googleapis/sqladmin@35.0.0':
     resolution: {integrity: sha512-L9HaDhGBv7ElppWw3Sr+L2fbP+9pnP61bu1ZmfgoztSMMhtihQ3FGb175V1qx1zshiyCorspl0OiunA80G3Xjw==}
     engines: {node: '>=12.0.0'}
@@ -2793,6 +2786,9 @@ packages:
   '@resvg/resvg-wasm@2.4.0':
     resolution: {integrity: sha512-C7c51Nn4yTxXFKvgh2txJFNweaVcfUPQxwEUFw4aWsCmfiBDJsTSwviIF8EcwjQ6k8bPyMWCl1vw4BdxE569Cg==}
     engines: {node: '>= 10'}
+
+  '@revenuecat/purchases-js@1.24.3':
+    resolution: {integrity: sha512-shkbf0zBG23rabEMDnHh8RZt6dqTey0eU1YJyRLTAB0Mr7ZqfiND/8h8K9PQ8SNmwgdma+NuuEgRbyk/AeFr2A==}
 
   '@rolldown/pluginutils@1.0.0-beta.53':
     resolution: {integrity: sha512-vENRlFU4YbrwVqNDZ7fLvy+JR1CRkyr01jhSiDpE1u6py3OMzQfztQU2jxykW3ALNxO4kSlqIDeYyD0Y9RcQeQ==}
@@ -8911,12 +8907,6 @@ snapshots:
       - supports-color
     optional: true
 
-  '@googleapis/androidpublisher@35.1.0':
-    dependencies:
-      googleapis-common: 8.0.1
-    transitivePeerDependencies:
-      - supports-color
-
   '@googleapis/sqladmin@35.0.0':
     dependencies:
       googleapis-common: 8.0.1
@@ -9845,6 +9835,8 @@ snapshots:
   '@remusao/trie@2.1.0': {}
 
   '@resvg/resvg-wasm@2.4.0': {}
+
+  '@revenuecat/purchases-js@1.24.3': {}
 
   '@rolldown/pluginutils@1.0.0-beta.53': {}
 
