@@ -110,10 +110,13 @@ resource "cloudflare_pages_project" "main" {
 
   deployment_configs {
     preview {
-      environment_variables = module.staging_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
+      environment_variables = merge(
+        module.staging_stack.cloudflare_environment_variables,
+        { REVENUECAT_API_KEY = var.revenuecat_api_key }
+      )
+      secrets             = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
 
       placement {
         mode = "smart"
