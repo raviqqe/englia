@@ -13,8 +13,8 @@ export const SubscriptionPrice = (): JSX.Element => {
 
   return (
     <div className={styles.root}>
-      <LoadingPlaceholder loading={loading && !price}>
-        {price && (
+      <LoadingPlaceholder loading={loading}>
+        {price ? (
           <div>
             <span className={styles.price}>
               {new Intl.NumberFormat(language, {
@@ -24,6 +24,8 @@ export const SubscriptionPrice = (): JSX.Element => {
             </span>
             <span className={styles.period}>per month</span>
           </div>
+        ) : (
+          "N/A"
         )}
       </LoadingPlaceholder>
       <p className={styles.description}>
