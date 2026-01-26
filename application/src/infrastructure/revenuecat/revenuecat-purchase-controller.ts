@@ -94,6 +94,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
     if (id !== this.#userId) {
       Purchases.configure({ apiKey: this.#apiKey, appUserId: id });
+      this.#userId = id;
     }
 
     return Purchases.getSharedInstance();
