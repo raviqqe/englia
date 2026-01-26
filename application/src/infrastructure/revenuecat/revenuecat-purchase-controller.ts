@@ -24,10 +24,9 @@ export class RevenuecatPurchaseController implements PurchaseController {
       offerings?.current?.monthly ?? offerings?.current?.availablePackages[0];
 
     if (!rcPackage) {
-      throw new Error("No package available");
+      return;
     }
 
-    // This renders Revenuecat's billing flow; we are not implementing a custom paywall.
     await this.#purchases?.purchase({ rcPackage } as unknown as {
       rcPackage: Package;
     });
