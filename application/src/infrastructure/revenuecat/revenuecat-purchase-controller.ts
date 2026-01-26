@@ -74,18 +74,10 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async isSubscriptionPurchased(): Promise<boolean> {
-    try {
-      return (
-        ((await this.#purchases?.getCustomerInfo())?.activeSubscriptions.size ??
-          0) > 0
-      );
-    } catch (error) {
-      if (this.isNotAuthenticatedError(error)) {
-        return false;
-      }
-
-      throw error;
-    }
+    return (
+      ((await this.#purchases?.getCustomerInfo())?.activeSubscriptions.size ??
+        0) > 0
+    );
   }
 
   public async isAvailable(): Promise<boolean> {
