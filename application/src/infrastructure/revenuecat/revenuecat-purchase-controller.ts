@@ -19,17 +19,11 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   public async purchaseSubscription(): Promise<void> {
-    const offerings = await this.#purchases?.getOfferings();
-    const rcPackage =
-      offerings?.current?.monthly ?? offerings?.current?.availablePackages[0];
+    const rcPackage = await this.#getPackage();
 
-    if (!rcPackage) {
-      return;
+    if (rcPackage) {
+      await this.#purchases?.purchase({ rcPackage });
     }
-
-    await this.#purchases?.purchase({ rcPackage } as unknown as {
-      rcPackage: Package;
-    });
   }
 
   public async cancelSubscription(): Promise<void> {
@@ -42,9 +36,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
 
   public async getPrice(): Promise<Price | null> {
     const offerings = await this.#purchases?.getOfferings();
-    const product =
-      offerings?.current?.monthly?.webBillingProduct ??
-      offerings?.current?.availablePackages[0]?.webBillingProduct;
+    const product = offerings?.current?.monthly?.webBillingProduct;
 
     const price = product?.price;
 
@@ -70,6 +62,11 @@ export class RevenuecatPurchaseController implements PurchaseController {
     } catch {
       return false;
     }
+  }
+
+  async #getPackage(): Promise<Package | null> {
+    const offerings = await this.#purchases?.getOfferings();
+    return offerings?.current?.monthly ?? null;
   }
 
   get #purchases(): Purchases | null {
