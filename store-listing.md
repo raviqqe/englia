@@ -28,7 +28,7 @@ Introducing Englia, the innovative AI-powered English dictionary app that provid
 - Customizable flashcards: Enhance your vocabulary learning with our personalized flashcards. Craft your own sets and quiz yourself on definitions, spelling, and more.
 - Data sync across devices: Experience seamless synchronization of your search history, lists, and preferences across all devices - be it a phone, tablet, or computer.
 - Infinite storage: Never fret about storage limitations for your word lists, flashcards, or search history. Access everything you need, anytime, with boundless storage.
-- Ad-free premium plan: Opt for our premium plan to enjoy an uninterrupted, ad-free experience while expanding your vocabulary.
+- The Pro plan: Opt for our Pro plan to enjoy an uninterrupted, unlimited experience while expanding your vocabulary.
 
 Englia caters to students, language learners, and word enthusiasts alike, offering an all-in-one solution for enhancing language skills and broadening vocabulary. Experience it today!
 
@@ -42,4 +42,4 @@ Englia caters to students, language learners, and word enthusiasts alike, offeri
 - Customizable flashcards
 - Data sync across devices
 - Infinite storage
-- Unlimited premium plan
+- The unlimited Pro plan
