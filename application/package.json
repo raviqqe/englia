@@ -57,7 +57,7 @@
     "capture-website": "^5.1.0",
     "es-toolkit": "^1.44.0",
     "fastest-levenshtein": "^1.0.16",
-    "firebase": "^12.7.0",
+    "firebase": "^12.8.0",
     "firebase-admin": "^13.6.0",
     "fuse.js": "^7.1.0",
     "htmlparser2": "^10.1.0",
@@ -70,9 +70,9 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260111.0",
+    "@cloudflare/workers-types": "^4.20260124.0",
     "@rslib/core": "^0.19.3",
-    "@types/node": "^25.0.6",
+    "@types/node": "^25.0.10",
     "@types/tiny-async-pool": "^2.0.3",
     "encoding": "^0.1.13",
     "tsx": "^4.21.0",
