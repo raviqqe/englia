@@ -114,39 +114,39 @@ Migrate those to automatic unit tests.
 ### Re-subscription in app
 
 1. Sign in.
-1. Subscribe a premium plan.
+1. Subscribe a pro plan.
 1. Cancel subscription.
-1. See a premium plan cancelled.
-1. Re-subscribe a premium plan.
-1. See a premium plan re-subscribed.
+1. See a pro plan cancelled.
+1. Re-subscribe a pro plan.
+1. See a pro plan re-subscribed.
 
 ### Re-subscription by Google Play
 
 1. Sign in.
-1. Subscribe a premium plan.
+1. Subscribe a pro plan.
 1. Cancel subscription.
-1. See a premium plan cancelled.
-1. Re-subscribe a premium plan on Google Play.
-1. See a premium plan re-subscribed.
+1. See a pro plan cancelled.
+1. Re-subscribe a pro plan on Google Play.
+1. See a pro plan re-subscribed.
 
 ### Subscription reuse prevention
 
 1. Sign in.
-1. Subscribe a premium plan.
+1. Subscribe a pro plan.
 1. Sign out.
 1. See subscription disabled.
 1. Sign in with another account.
-1. See a premium plan cancelled.
+1. See a pro plan cancelled.
 1. See subscription disabled.
 
 ### Account migration
 
 1. Sign in.
-1. Subscribe a premium plan.
+1. Subscribe a pro plan.
 1. Cancel subscription.
 1. Sign out.
 1. Sign in with another account.
-1. Subscribe a premium plan.
-1. See a premium plan subscribed.
+1. Subscribe a pro plan.
+1. See a pro plan subscribed.
 
 [pwa-builder]: https://www.pwabuilder.com/

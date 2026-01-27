@@ -1,7 +1,7 @@
 import type { JSX } from "react";
-import styles from "./PremiumPlanDescription.module.css";
+import styles from "./ProPlanDescription.module.css";
 
-export const PremiumPlanDescription = (): JSX.Element => (
+export const ProPlanDescription = (): JSX.Element => (
   <div className={styles.root}>
     <p>Subscribe to the Pro plan for unlimited experience!</p>
     <p>
