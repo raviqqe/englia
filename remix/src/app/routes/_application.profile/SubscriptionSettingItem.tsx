@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { BooleanStatus } from "~/app/components/BooleanStatus.js";
 import { LoadingPlaceholder } from "~/app/components/LoadingPlaceholder.js";
 import { Notification } from "~/app/components/Notification.js";
-import { PremiumPlanDescription } from "~/app/components/PremiumPlanDescription.js";
+import { ProPlanDescription } from "~/app/components/ProPlanDescription.js";
 import { useSettings } from "~/app/hooks/settings.js";
 import { CancelSubscriptionButton } from "./CancelSubscriptionButton.js";
 import { SettingItem } from "./SettingItem.js";
@@ -20,7 +20,7 @@ export const SubscriptionSettingItem = (): JSX.Element => {
               Subscription to the Pro plan requires account sign-in.
             </Notification>
           )}
-          <PremiumPlanDescription />
+          <ProPlanDescription />
         </>
       }
       status={
