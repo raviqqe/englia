@@ -179,7 +179,7 @@ resource "cloudflare_ruleset" "cache" {
     description = "Assets"
     enabled     = true
     expression  = <<-EOT
-      http.request.uri.path.extension in {"css" "js" "map" "mjs" "png" "svg" "webp" "woff2"}
+      http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
     EOT
 
     action_parameters {
