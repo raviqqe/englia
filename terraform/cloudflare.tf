@@ -274,7 +274,7 @@ resource "cloudflare_ruleset" "rate_limit" {
 
   rules {
     action      = "block"
-    description = "ip address"
+    description = "rate limit"
     enabled     = true
     expression  = local.api_expression
 
