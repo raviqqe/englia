@@ -265,10 +265,10 @@ resource "cloudflare_ruleset" "firewall" {
   }
 }
 
-resource "cloudflare_ruleset" "ratelimit" {
+resource "cloudflare_ruleset" "rate_limit" {
   zone_id     = cloudflare_zone.main.id
-  name        = "ratelimit"
-  description = "Rate limiting"
+  name        = "rate limit"
+  description = "rate limit"
   kind        = "zone"
   phase       = "http_ratelimit"
 
