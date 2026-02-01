@@ -279,7 +279,7 @@ resource "cloudflare_ruleset" "rate_limit" {
     expression  = local.api_expression
 
     ratelimit {
-      characteristics     = ["ip.src"]
+      characteristics     = ["cf.colo.id", "ip.src"]
       period              = 60
       requests_per_period = 200
       mitigation_timeout  = 5 * 60
