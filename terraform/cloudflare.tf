@@ -274,15 +274,14 @@ resource "cloudflare_ruleset" "rate_limit" {
 
   rules {
     action      = "block"
-    description = "api rate limit per ip"
+    description = "rate limit"
     enabled     = true
     expression  = local.api_expression
 
     ratelimit {
       characteristics     = ["cf.colo.id", "ip.src"]
       period              = 10
-      requests_per_period = 50
-      mitigation_timeout  = 5 * 60
+      requests_per_period = 40
       requests_to_origin  = false
     }
   }
