@@ -264,3 +264,27 @@ resource "cloudflare_ruleset" "firewall" {
     EOT
   }
 }
+
+resource "cloudflare_ruleset" "ratelimit" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "ratelimit"
+  description = "Rate limiting"
+  kind        = "zone"
+  phase       = "http_ratelimit"
+
+  rules {
+    action      = "block"
+    description = "API rate limit"
+    enabled     = true
+    expression  = local.api_expression
+
+    action_parameters {
+      ratelimit {
+        characteristics     = ["ip.src"]
+        period              = 60
+        requests_per_period = 300
+        mitigation_timeout  = 600
+      }
+    }
+  }
+}
