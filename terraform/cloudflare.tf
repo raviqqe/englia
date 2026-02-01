@@ -281,8 +281,8 @@ resource "cloudflare_ruleset" "rate_limit" {
     ratelimit {
       characteristics     = ["ip.src"]
       period              = 60
-      requests_per_period = 300
-      mitigation_timeout  = 600
+      requests_per_period = 5 * 60
+      mitigation_timeout  = 5 * 60
     }
   }
 }
