@@ -283,6 +283,7 @@ resource "cloudflare_ruleset" "rate_limit" {
       period              = 60
       requests_per_period = 5 * 60
       mitigation_timeout  = 5 * 60
+      requests_to_origin  = false
     }
   }
 }
