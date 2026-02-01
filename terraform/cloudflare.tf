@@ -280,8 +280,8 @@ resource "cloudflare_ruleset" "rate_limit" {
 
     ratelimit {
       characteristics     = ["cf.colo.id", "ip.src"]
-      period              = 60
-      requests_per_period = 200
+      period              = 10
+      requests_per_period = 50
       mitigation_timeout  = 5 * 60
       requests_to_origin  = false
     }
