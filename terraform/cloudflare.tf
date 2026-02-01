@@ -278,13 +278,11 @@ resource "cloudflare_ruleset" "ratelimit" {
     enabled     = true
     expression  = local.api_expression
 
-    action_parameters {
-      ratelimit {
-        characteristics     = ["ip.src"]
-        period              = 60
-        requests_per_period = 300
-        mitigation_timeout  = 600
-      }
+    ratelimit {
+      characteristics     = ["ip.src"]
+      period              = 60
+      requests_per_period = 300
+      mitigation_timeout  = 600
     }
   }
 }
