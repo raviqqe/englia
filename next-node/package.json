@@ -25,13 +25,13 @@
     "firebase-admin": "^13.6.0",
     "next": "^16.1.5",
     "onerpc": "^0.6.8",
-    "react": "^19.2.3",
+    "react": "^19.2.4",
     "valibot": "^1.2.0"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^2.0.3",
     "@types/node": "^25.0.10",
-    "@types/react": "^19.2.9",
+    "@types/react": "^19.2.10",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
     "vite-tsconfig-paths": "^6.0.5",
