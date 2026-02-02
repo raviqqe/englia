@@ -282,7 +282,7 @@ resource "cloudflare_ruleset" "rate_limit" {
       characteristics     = ["cf.colo.id", "ip.src"]
       mitigation_timeout  = 10
       period              = 10
-      requests_per_period = 100
+      requests_per_period = 1000
       requests_to_origin  = false
     }
   }
