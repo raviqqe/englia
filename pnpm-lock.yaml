@@ -301,8 +301,8 @@ importers:
         specifier: ^7.13.0
         version: 7.13.0(@cloudflare/workers-types@4.20260124.0)(react-router@7.13.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(typescript@5.9.3)
       '@sentry/cloudflare':
-        specifier: ^10.36.0
-        version: 10.36.0(@cloudflare/workers-types@4.20260124.0)
+        specifier: ^10.38.0
+        version: 10.38.0(@cloudflare/workers-types@4.20260124.0)
       '@sentry/react':
         specifier: ^10.36.0
         version: 10.36.0(react@19.2.4)
@@ -3115,8 +3115,8 @@ packages:
     resolution: {integrity: sha512-yHhXbgdGY1s+m8CdILC9U/II7gb6+s99S2Eh8VneEn/JG9wHc+UOzrQCeFN0phFP51QbLkjkiQbbanjT1HP8UQ==}
     engines: {node: '>=18'}
 
-  '@sentry/cloudflare@10.36.0':
-    resolution: {integrity: sha512-OKEsiLFc1HmoLDRgOVNw8DkaAd45gRcB0wW9jL3q8Z2LQUrKtj+1IAsPyuh684R+NhgGFXgsBWUYZ/6raGg7BA==}
+  '@sentry/cloudflare@10.38.0':
+    resolution: {integrity: sha512-g008TNjxPbS5csEem3u6jBO40qNY4Vky5q1hJXlUjoNnCDt+5vMLPMzVqJVVbAzWWU+dwjdiMzGeNjwn0RYwcQ==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cloudflare/workers-types': ^4.x
@@ -3126,6 +3126,10 @@ packages:
 
   '@sentry/core@10.36.0':
     resolution: {integrity: sha512-EYJjZvofI+D93eUsPLDIUV0zQocYqiBRyXS6CCV6dHz64P/Hob5NJQOwPa8/v6nD+UvJXvwsFfvXOHhYZhZJOQ==}
+    engines: {node: '>=18'}
+
+  '@sentry/core@10.38.0':
+    resolution: {integrity: sha512-1pubWDZE5y5HZEPMAZERP4fVl2NH3Ihp1A+vMoVkb3Qc66Diqj1WierAnStlZP7tCx0TBa0dK85GTW/ZFYyB9g==}
     engines: {node: '>=18'}
 
   '@sentry/react@10.36.0':
@@ -10131,14 +10135,16 @@ snapshots:
       '@sentry-internal/replay-canvas': 10.36.0
       '@sentry/core': 10.36.0
 
-  '@sentry/cloudflare@10.36.0(@cloudflare/workers-types@4.20260124.0)':
+  '@sentry/cloudflare@10.38.0(@cloudflare/workers-types@4.20260124.0)':
     dependencies:
       '@opentelemetry/api': 1.9.0
-      '@sentry/core': 10.36.0
+      '@sentry/core': 10.38.0
     optionalDependencies:
       '@cloudflare/workers-types': 4.20260124.0
 
   '@sentry/core@10.36.0': {}
+
+  '@sentry/core@10.38.0': {}
 
   '@sentry/react@10.36.0(react@19.2.4)':
     dependencies:
