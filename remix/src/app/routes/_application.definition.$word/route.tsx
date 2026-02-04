@@ -13,8 +13,10 @@ import {
   useParams,
 } from "react-router";
 import words from "~/../data/words.json" with { type: "json" };
+import { Footer } from "~/app/components/Footer.js";
 import { ReferenceList } from "~/app/components/ReferenceList.js";
 import { SimilarWordList } from "~/app/components/SimilarWordList.js";
+import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { useSearchHistorySave } from "~/app/hooks/search-history-save.js";
@@ -165,6 +167,9 @@ export default (): JSX.Element => {
                 {(page) => <ReferenceList page={page} word={word} />}
               </Await>
             )}
+            <Footer className={styles.footer}>
+              <WiktionaryNotice />
+            </Footer>
           </Suspense>
         </Suspense>
       </aside>
