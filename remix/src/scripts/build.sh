@@ -7,8 +7,10 @@ node --run build:suggestion-index
 node --run build:cloudflare
 node --run build:tsc
 
-for variable in $(env | grep -e ^CF_ -e ^CLOUDFLARE_ -e ^OPENAI_); do
-  export VITE_"$variable"
+for prefix in CF CLOUDFLARE OPENAI REVENUECAT; do
+  for variable in $(env | grep ^${prefix}_); do
+    export VITE_"$variable"
+  done
 done
 
 react-router build

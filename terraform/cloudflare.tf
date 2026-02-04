@@ -4,10 +4,11 @@ locals {
   cloudflare_account = data.cloudflare_accounts.main.accounts[0]
 
   cloudflare_secrets = {
-    OPENAI_API_KEY = var.openai_api_key
+    OPENAI_API_KEY     = var.openai_api_key
+    REVENUECAT_API_KEY = var.revenuecat_api_key
   }
 
-  compatibility_date  = "2025-04-01"
+  compatibility_date  = "2026-01-01"
   compatibility_flags = ["nodejs_compat"]
 
   cache_age = 604800
@@ -178,7 +179,7 @@ resource "cloudflare_ruleset" "cache" {
     description = "Assets"
     enabled     = true
     expression  = <<-EOT
-      http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
+      http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
     EOT
 
     action_parameters {
@@ -261,5 +262,28 @@ resource "cloudflare_ruleset" "firewall" {
       (ip.src.country eq "UZ") or
       (ip.src.country eq "VN")
     EOT
+  }
+}
+
+resource "cloudflare_ruleset" "rate_limit" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "rate limit"
+  description = "rate limit"
+  kind        = "zone"
+  phase       = "http_ratelimit"
+
+  rules {
+    action      = "block"
+    description = "rate limit"
+    enabled     = true
+    expression  = local.api_expression
+
+    ratelimit {
+      characteristics     = ["cf.colo.id", "ip.src"]
+      mitigation_timeout  = 10
+      period              = 10
+      requests_per_period = 1000
+      requests_to_origin  = false
+    }
   }
 }

@@ -1,0 +1,74 @@
+import { type Package, Purchases } from "@revenuecat/purchases-js";
+import type { AuthenticationController } from "../authentication-controller.js";
+import type { Price, PurchaseController } from "../purchase-controller.js";
+
+export class RevenuecatPurchaseController implements PurchaseController {
+  readonly #apiKey: string;
+  readonly #authenticationController: AuthenticationController;
+  #userId: string | null = null;
+
+  public constructor(
+    apiKey: string,
+    authenticationController: AuthenticationController,
+  ) {
+    this.#apiKey = apiKey;
+    this.#authenticationController = authenticationController;
+  }
+
+  public async purchaseSubscription(): Promise<void> {
+    const rcPackage = await this.#getPackage();
+
+    if (rcPackage) {
+      await this.#purchases?.purchase({ rcPackage });
+    }
+  }
+
+  public async cancelSubscription(): Promise<void> {
+    const info = await this.#purchases?.getCustomerInfo();
+
+    if (info?.managementURL) {
+      window.open(info.managementURL, "_blank");
+    }
+  }
+
+  public async getPrice(): Promise<Price | null> {
+    const price = (await this.#getPackage())?.webBillingProduct?.price;
+
+    return price
+      ? {
+          currency: price.currency.toLowerCase(),
+          value: price.amountMicros / 1_000_000,
+        }
+      : null;
+  }
+
+  public async isSubscriptionPurchased(): Promise<boolean> {
+    return !!(await this.#purchases?.getCustomerInfo())?.activeSubscriptions
+      .size;
+  }
+
+  public async isAvailable(): Promise<boolean> {
+    const isPwa = window.matchMedia("(display-mode: standalone)").matches;
+    return !isPwa && !!(await this.#getPackage());
+  }
+
+  async #getPackage(): Promise<Package | null> {
+    const offerings = await this.#purchases?.getOfferings();
+    return offerings?.current?.monthly ?? null;
+  }
+
+  get #purchases(): Purchases | null {
+    const id = this.#authenticationController.getUserId();
+
+    if (!id) {
+      return null;
+    }
+
+    if (id !== this.#userId) {
+      Purchases.configure({ apiKey: this.#apiKey, appUserId: id });
+      this.#userId = id;
+    }
+
+    return Purchases.getSharedInstance();
+  }
+}
