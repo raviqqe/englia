@@ -20,21 +20,28 @@ resource "cloudflare_r2_bucket" "main" {
   name       = "dictioanry-${var.name}"
 }
 
-data "cloudflare_api_token_permission_groups" "all" {}
+data "cloudflare_api_token_permission_groups_list" "all" {}
+
+locals {
+  cloudflare_permission_groups = {
+    for g in data.cloudflare_api_token_permission_groups_list.all.result : g.name => g.id
+  }
+}
 
 resource "cloudflare_api_token" "main" {
   name = "dictionary-${var.name}"
 
-  policy {
+  policies = [{
+    effect = "allow"
     permission_groups = [
-      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Read"],
-      data.cloudflare_api_token_permission_groups.all.account["Workers KV Storage Write"],
-      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Read"],
-      data.cloudflare_api_token_permission_groups.all.r2["Workers R2 Storage Bucket Item Write"]
+      { id = local.cloudflare_permission_groups["Workers KV Storage Read"] },
+      { id = local.cloudflare_permission_groups["Workers KV Storage Write"] },
+      { id = local.cloudflare_permission_groups["Workers R2 Storage Bucket Item Read"] },
+      { id = local.cloudflare_permission_groups["Workers R2 Storage Bucket Item Write"] }
     ]
-    resources = {
+    resources = jsonencode({
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
       "com.cloudflare.edge.r2.bucket.${var.cloudflare_account_id}_default_${cloudflare_r2_bucket.main.id}" = "*"
-    }
-  }
+    })
+  }]
 }
