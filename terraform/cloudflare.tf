@@ -247,7 +247,7 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   rules {
-    action      = "managed_challenge"
+    action      = "challenge"
     description = "country"
     enabled     = true
     expression  = <<-EOT
