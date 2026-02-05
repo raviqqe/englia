@@ -251,21 +251,11 @@ resource "cloudflare_ruleset" "firewall" {
     description = "country"
     enabled     = true
     expression  = <<-EOT
-      (ip.src.country eq "AR") or
-      (ip.src.country eq "BR") or
-      (ip.src.country eq "CN") or
-      (ip.src.country eq "IN") or
-      (ip.src.country eq "IQ") or
-      (ip.src.country eq "JP") or
-      (ip.src.country eq "MM") or
-      (ip.src.country eq "MY") or
-      (ip.src.country eq "RU") or
-      (ip.src.country eq "SA") or
-      (ip.src.country eq "SG") or
-      (ip.src.country eq "TR") or
-      (ip.src.country eq "UZ") or
-      (ip.src.country eq "VE") or
-      (ip.src.country eq "VN")
+      not (
+        (ip.src.country eq "US") or
+        (ip.src.country eq "CA") or
+        (ip.src.country eq "JP")
+      )
     EOT
   }
 }
