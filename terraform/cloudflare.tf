@@ -41,10 +41,13 @@ resource "cloudflare_zone_cache_reserve" "main" {
 }
 
 resource "cloudflare_bot_management" "main" {
-  zone_id           = cloudflare_zone.main.id
-  auto_update_model = true
-  enable_js         = true
-  fight_mode        = false
+  zone_id               = cloudflare_zone.main.id
+  ai_bots_protection    = "disabled"
+  auto_update_model     = true
+  crawler_protection    = "disabled"
+  enable_js             = true
+  fight_mode            = false
+  is_robots_txt_managed = true
 }
 
 resource "cloudflare_record" "main" {
