@@ -87,7 +87,7 @@ resource "cloudflare_dns_record" "ezoic" {
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = cloudflare_dns_record.main.name
+  name         = cloudflare_dns_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
@@ -95,47 +95,53 @@ resource "cloudflare_pages_project" "main" {
   name              = "dictionary"
   production_branch = "main"
 
-  source {
+  source = {
     type = "github"
 
-    config {
-      owner                         = "raviqqe"
-      repo_name                     = "dictionary"
-      production_branch             = "main"
-      pr_comments_enabled           = true
-      deployments_enabled           = true
-      production_deployment_enabled = true
+    config = {
+      owner                          = "raviqqe"
+      repo_name                      = "dictionary"
+      production_branch              = "main"
+      pr_comments_enabled            = true
+      deployments_enabled            = true
+      production_deployments_enabled = true
     }
   }
 
-  build_config {
+  build_config = {
     build_caching   = true
     build_command   = "cd .. && node --run build"
     destination_dir = "build/client"
     root_dir        = "remix"
   }
 
-  deployment_configs {
-    preview {
-      environment_variables = module.staging_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
-
-      placement {
-        mode = "smart"
-      }
+  deployment_configs = {
+    preview = {
+      env_vars = merge(
+        {
+          for k, v in module.staging_stack.cloudflare_environment_variables : k => { type = "plain_text", value = v }
+        },
+        {
+          for k, v in merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets) : k => { type = "secret_text", value = v }
+        }
+      )
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
+      placement           = { mode = "smart" }
     }
 
-    production {
-      environment_variables = module.production_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
-
-      placement {
-        mode = "smart"
-      }
+    production = {
+      env_vars = merge(
+        {
+          for k, v in module.production_stack.cloudflare_environment_variables : k => { type = "plain_text", value = v }
+        },
+        {
+          for k, v in merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets) : k => { type = "secret_text", value = v }
+        }
+      )
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
+      placement           = { mode = "smart" }
     }
   }
 }
@@ -147,75 +153,76 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules {
-    action      = "set_cache_settings"
-    description = "Query API"
-    enabled     = true
-    expression  = local.api_expression
+  rules = [
+    {
+      action      = "set_cache_settings"
+      description = "Query API"
+      enabled     = true
+      expression  = local.api_expression
 
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl {
-        mode = "respect_origin"
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode = "respect_origin"
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
+    },
+    {
+      action      = "set_cache_settings"
+      description = "Assets"
+      enabled     = true
+      expression  = <<-EOT
+        http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
+      EOT
 
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
+
+        browser_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode = "respect_origin"
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
-
-  rules {
-    action      = "set_cache_settings"
-    description = "Assets"
-    enabled     = true
-    expression  = <<-EOT
-      http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
-    EOT
-
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
-
-      browser_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
-
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
+    },
+  ]
 }
 
 resource "cloudflare_ruleset" "firewall" {
@@ -225,48 +232,36 @@ resource "cloudflare_ruleset" "firewall" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules {
-    action      = "block"
-    description = "bot"
-    enabled     = true
-    // spell-checker: disable
-    expression = <<-EOT
-      (lower(http.user_agent) contains "awariobot") or
-      (lower(http.user_agent) contains "bytespider") or
-      (lower(http.user_agent) contains "dotbot") or
-      (lower(http.user_agent) contains "semrushbot")
-    EOT
-    // spell-checker: enable
-  }
-
-  dynamic "rules" {
-    for_each = toset([])
-
-    content {
+  rules = [
+    {
+      action      = "block"
+      description = "bot"
+      enabled     = true
+      // spell-checker: disable
+      expression = <<-EOT
+        (lower(http.user_agent) contains "awariobot") or
+        (lower(http.user_agent) contains "bytespider") or
+        (lower(http.user_agent) contains "dotbot") or
+        (lower(http.user_agent) contains "semrushbot")
+      EOT
+      // spell-checker: enable
+    },
+    {
       action      = "challenge"
-      description = "${rules.key} challenge"
+      description = "country"
       enabled     = true
       expression  = <<-EOT
-        (ip.src.country eq "${rules.key}")
+        not (
+          (ip.src.country eq "AU") or
+          (ip.src.country eq "CA") or
+          (ip.src.country eq "DE") or
+          (ip.src.country eq "GB") or
+          (ip.src.country eq "JP") or
+          (ip.src.country eq "US")
+        )
       EOT
-    }
-  }
-
-  rules {
-    action      = "challenge"
-    description = "country"
-    enabled     = true
-    expression  = <<-EOT
-      not (
-        (ip.src.country eq "AU") or
-        (ip.src.country eq "CA") or
-        (ip.src.country eq "DE") or
-        (ip.src.country eq "GB") or
-        (ip.src.country eq "JP") or
-        (ip.src.country eq "US")
-      )
-    EOT
-  }
+    },
+  ]
 }
 
 resource "cloudflare_ruleset" "rate_limit" {
@@ -276,22 +271,24 @@ resource "cloudflare_ruleset" "rate_limit" {
   kind        = "zone"
   phase       = "http_ratelimit"
 
-  rules {
-    action      = "block"
-    description = "rate limit"
-    enabled     = true
-    expression  = <<-EOT
-      starts_with(http.request.uri.path, "/api/antonyms") or
-      starts_with(http.request.uri.path, "/api/examples") or
-      starts_with(http.request.uri.path, "/api/synonyms")
-    EOT
+  rules = [
+    {
+      action      = "block"
+      description = "rate limit"
+      enabled     = true
+      expression  = <<-EOT
+        starts_with(http.request.uri.path, "/api/antonyms") or
+        starts_with(http.request.uri.path, "/api/examples") or
+        starts_with(http.request.uri.path, "/api/synonyms")
+      EOT
 
-    ratelimit {
-      characteristics     = ["cf.colo.id", "ip.src"]
-      mitigation_timeout  = 10
-      period              = 10
-      requests_per_period = 5
-      requests_to_origin  = false
-    }
-  }
+      ratelimit = {
+        characteristics     = ["cf.colo.id", "ip.src"]
+        mitigation_timeout  = 10
+        period              = 10
+        requests_per_period = 5
+        requests_to_origin  = false
+      }
+    },
+  ]
 }
