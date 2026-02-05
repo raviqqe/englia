@@ -259,6 +259,7 @@ resource "cloudflare_ruleset" "firewall" {
       (ip.src.country eq "JP") or
       (ip.src.country eq "MM") or
       (ip.src.country eq "MY") or
+      (ip.src.country eq "RU") or
       (ip.src.country eq "SA") or
       (ip.src.country eq "SG") or
       (ip.src.country eq "TR") or
