@@ -264,6 +264,7 @@ resource "cloudflare_ruleset" "firewall" {
       (ip.src.country eq "SG") or
       (ip.src.country eq "TR") or
       (ip.src.country eq "UZ") or
+      (ip.src.country eq "VE") or
       (ip.src.country eq "VN")
     EOT
   }
