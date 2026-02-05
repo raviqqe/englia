@@ -252,9 +252,9 @@ resource "cloudflare_ruleset" "firewall" {
     enabled     = true
     expression  = <<-EOT
       not (
-        (ip.src.country eq "US") or
         (ip.src.country eq "CA") or
-        (ip.src.country eq "JP")
+        (ip.src.country eq "JP") or
+        (ip.src.country eq "US")
       )
     EOT
   }
