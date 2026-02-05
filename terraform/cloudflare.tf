@@ -247,20 +247,18 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   rules {
-    action      = "managed_challenge"
+    action      = "challenge"
     description = "country"
     enabled     = true
     expression  = <<-EOT
-      (ip.src.country eq "AR") or
-      (ip.src.country eq "BR") or
-      (ip.src.country eq "CN") or
-      (ip.src.country eq "IN") or
-      (ip.src.country eq "JP") or
-      (ip.src.country eq "MM") or
-      (ip.src.country eq "MY") or
-      (ip.src.country eq "SG") or
-      (ip.src.country eq "UZ") or
-      (ip.src.country eq "VN")
+      not (
+        (ip.src.country eq "AU") or
+        (ip.src.country eq "CA") or
+        (ip.src.country eq "DE") or
+        (ip.src.country eq "GB") or
+        (ip.src.country eq "JP") or
+        (ip.src.country eq "US")
+      )
     EOT
   }
 }
