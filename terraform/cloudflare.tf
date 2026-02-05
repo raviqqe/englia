@@ -254,6 +254,8 @@ resource "cloudflare_ruleset" "firewall" {
       not (
         (ip.src.country eq "AU") or
         (ip.src.country eq "CA") or
+        (ip.src.country eq "DE") or
+        (ip.src.country eq "GB") or
         (ip.src.country eq "JP") or
         (ip.src.country eq "US")
       )
