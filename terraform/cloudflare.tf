@@ -25,72 +25,72 @@ locals {
   EOT
 }
 
-resource "cloudflare_zone" "main" {
+resource "cloudflare_zone" "main_v5" {
   account = {
     id = local.cloudflare_account.id
   }
   name = "englia.app"
 }
 
-resource "cloudflare_tiered_cache" "main" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_tiered_cache" "main_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   value   = "on"
 }
 
-resource "cloudflare_zone_cache_reserve" "main" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_zone_cache_reserve" "main_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   value   = "off"
 }
 
-resource "cloudflare_bot_management" "main" {
-  zone_id           = cloudflare_zone.main.id
+resource "cloudflare_bot_management" "main_v5" {
+  zone_id           = cloudflare_zone.main_v5.id
   auto_update_model = true
   enable_js         = true
   fight_mode        = false
 }
 
-resource "cloudflare_dns_record" "main" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_dns_record" "main_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   type    = "CNAME"
-  name    = cloudflare_zone.main.name
-  content = cloudflare_pages_project.main.subdomain
+  name    = cloudflare_zone.main_v5.name
+  content = cloudflare_pages_project.main_v5.subdomain
   proxied = true
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "node" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_dns_record" "node_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   type    = "CNAME"
-  name    = "node.${cloudflare_zone.main.name}"
+  name    = "node.${cloudflare_zone.main_v5.name}"
   content = "cname.vercel-dns.com"
   proxied = true
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "google" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_dns_record" "google_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   type    = "TXT"
-  name    = cloudflare_zone.main.name
+  name    = cloudflare_zone.main_v5.name
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "ezoic" {
-  zone_id = cloudflare_zone.main.id
+resource "cloudflare_dns_record" "ezoic_v5" {
+  zone_id = cloudflare_zone.main_v5.id
   type    = "TXT"
-  name    = cloudflare_zone.main.name
+  name    = cloudflare_zone.main_v5.name
   // spell-checker: disable-next-line
   content = "ezoic-domain-verification=cJHw1Xigulu4sQIok93SLgtWn31f16"
   ttl     = 1
 }
 
-resource "cloudflare_pages_domain" "main" {
+resource "cloudflare_pages_domain" "main_v5" {
   account_id   = local.cloudflare_account.id
-  project_name = cloudflare_pages_project.main.name
-  name         = cloudflare_dns_record.main.name
+  project_name = cloudflare_pages_project.main_v5.name
+  name         = cloudflare_dns_record.main_v5.name
 }
 
-resource "cloudflare_pages_project" "main" {
+resource "cloudflare_pages_project" "main_v5" {
   account_id        = local.cloudflare_account.id
   name              = "dictionary"
   production_branch = "main"
@@ -146,8 +146,8 @@ resource "cloudflare_pages_project" "main" {
   }
 }
 
-resource "cloudflare_ruleset" "cache" {
-  zone_id     = cloudflare_zone.main.id
+resource "cloudflare_ruleset" "cache_v5" {
+  zone_id     = cloudflare_zone.main_v5.id
   name        = "cache"
   description = "Cache rules"
   kind        = "zone"
@@ -225,8 +225,8 @@ resource "cloudflare_ruleset" "cache" {
   ]
 }
 
-resource "cloudflare_ruleset" "firewall" {
-  zone_id     = cloudflare_zone.main.id
+resource "cloudflare_ruleset" "firewall_v5" {
+  zone_id     = cloudflare_zone.main_v5.id
   name        = "firewall"
   description = "firewall"
   kind        = "zone"
@@ -264,8 +264,8 @@ resource "cloudflare_ruleset" "firewall" {
   ]
 }
 
-resource "cloudflare_ruleset" "rate_limit" {
-  zone_id     = cloudflare_zone.main.id
+resource "cloudflare_ruleset" "rate_limit_v5" {
+  zone_id     = cloudflare_zone.main_v5.id
   name        = "rate limit"
   description = "rate limit"
   kind        = "zone"

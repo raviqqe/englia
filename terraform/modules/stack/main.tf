@@ -30,7 +30,7 @@ locals {
   }
 }
 
-resource "cloudflare_api_token" "main" {
+resource "cloudflare_api_token" "main_v5" {
   name = "dictionary-${var.name}"
 
   policies = [{
