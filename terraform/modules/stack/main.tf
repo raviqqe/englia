@@ -24,7 +24,9 @@ data "cloudflare_api_token_permission_groups_list" "all" {}
 
 locals {
   cloudflare_permission_groups = {
-    for g in data.cloudflare_api_token_permission_groups_list.all.result : g.name => g.id
+    for name, ids in {
+      for g in data.cloudflare_api_token_permission_groups_list.all.result : g.name => g.id...
+    } : name => ids[0]
   }
 }
 
