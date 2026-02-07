@@ -203,33 +203,18 @@ importers:
       '@dictionary/application':
         specifier: workspace:*
         version: link:../application
-      '@dictionary/domain':
-        specifier: workspace:*
-        version: link:../domain
       '@raviqqe/loscore':
         specifier: ^0.3.1
         version: 0.3.1
       '@vercel/og':
         specifier: ^0.8.6
         version: 0.8.6
-      firebase:
-        specifier: ^12.8.0
-        version: 12.8.0
-      firebase-admin:
-        specifier: ^13.6.0
-        version: 13.6.0(encoding@0.1.13)
       next:
         specifier: ^16.1.6
         version: 16.1.6(@opentelemetry/api@1.9.0)(@playwright/test@1.58.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.97.3)
-      onerpc:
-        specifier: ^0.6.8
-        version: 0.6.8(typescript@5.9.3)
       react:
         specifier: ^19.2.4
         version: 19.2.4
-      sharp:
-        specifier: ^0.34.5
-        version: 0.34.5
       valibot:
         specifier: ^1.2.0
         version: 1.2.0(typescript@5.9.3)
@@ -246,15 +231,6 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
-      vite:
-        specifier: ^7.3.1
-        version: 7.3.1(@types/node@25.2.0)(jiti@2.6.1)(less@4.4.1)(lightningcss@1.30.1)(sass-embedded@1.97.3)(sass@1.97.3)(stylus@0.62.0)(tsx@4.21.0)(yaml@2.8.2)
-      vite-tsconfig-paths:
-        specifier: ^6.0.5
-        version: 6.0.5(typescript@5.9.3)(vite@7.3.1(@types/node@25.2.0)(jiti@2.6.1)(less@4.4.1)(lightningcss@1.30.1)(sass-embedded@1.97.3)(sass@1.97.3)(stylus@0.62.0)(tsx@4.21.0)(yaml@2.8.2))
-      vitest:
-        specifier: ^4.0.18
-        version: 4.0.18(@opentelemetry/api@1.9.0)(@types/node@25.2.0)(jiti@2.6.1)(jsdom@27.4.0)(less@4.4.1)(lightningcss@1.30.1)(sass-embedded@1.97.3)(sass@1.97.3)(stylus@0.62.0)(tsx@4.21.0)(yaml@2.8.2)
 
   remix:
     dependencies:

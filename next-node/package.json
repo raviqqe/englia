@@ -18,24 +18,16 @@
   },
   "dependencies": {
     "@dictionary/application": "workspace:*",
-    "@dictionary/domain": "workspace:*",
     "@raviqqe/loscore": "^0.3.1",
     "@vercel/og": "^0.8.6",
-    "firebase": "^12.8.0",
-    "firebase-admin": "^13.6.0",
     "next": "^16.1.6",
-    "onerpc": "^0.6.8",
     "react": "^19.2.4",
-    "sharp": "^0.34.5",
     "valibot": "^1.2.0"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^2.0.3",
     "@types/node": "^25.2.0",
     "@types/react": "^19.2.10",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.1",
-    "vite-tsconfig-paths": "^6.0.5",
-    "vitest": "^4.0.18"
+    "typescript": "^5.9.3"
   }
 }
