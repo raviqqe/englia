@@ -1,3 +1,4 @@
+import "next";
 import configuration from "@dictionary/application/configuration";
 import { ImageResponse } from "@vercel/og";
 import { array, parse, string } from "valibot";
