@@ -1,6 +1,7 @@
+import configuration from "@dictionary/application/configuration";
 import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
-import type { JSX } from "react";
+import { type JSX, Suspense } from "react";
 import {
   type LoaderFunctionArgs,
   type MetaFunction,
@@ -9,6 +10,7 @@ import {
 } from "react-router";
 import words from "~/../data/words.json" with { type: "json" };
 import { AiBadge } from "~/app/components/AiBadge.js";
+import { FoldableWordDefinitionPreview } from "~/app/components/client/FoldableWordDefinitionPreview.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import { Title } from "~/app/components/Title.js";
