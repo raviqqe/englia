@@ -2,7 +2,7 @@ locals {
   serverless_function_region = "iad1"
   team_id                    = "team_ClFWxfDnm3kxpzyLlltcE5Ut"
   framework                  = "nextjs"
-  install_command            = "cd .. && pnpm i --frozen-lockfile"
+  install_command            = "cd .. && pnpm i"
 
   git_repository = {
     type              = "github"
@@ -24,7 +24,7 @@ resource "vercel_project" "node" {
   framework             = local.framework
   git_repository        = local.git_repository
   vercel_authentication = local.vercel_authentication
-  node_version          = "22.x"
+  node_version          = "24.x"
 
   resource_config = {
     function_default_cpu_type = null
