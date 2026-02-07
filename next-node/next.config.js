@@ -26,5 +26,6 @@ const headers = [
 /** @type {import('next').NextConfig} */
 export default {
   headers: () => [{ headers, source: "/:path*" }],
+  outputFileTracingRoot: import.meta.resolve(".."),
   poweredByHeader: false,
 };
