@@ -6,9 +6,11 @@ import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinitio
 
 const baseUrl = `https://${configuration.domain.main}`;
 
-export const loader = async ({
-  params: { word },
-}: LoaderFunctionArgs): Promise<Response> => {
+export const loader = async ({ params: { word } }: LoaderFunctionArgs): Promise<Response> => {
+  if (!word) {
+    return new Response(null, { status: 404 });
+  }
+
   const url = new URL("/api/descriptions", baseUrl);
   url.searchParams.set("input", JSON.stringify({ word }));
   const [description] = parse(array(string()), await (await fetch(url)).json());
@@ -22,11 +24,7 @@ export const loader = async ({
   }
 
   return new ImageResponse(
-    <OpenGraphWordDefinition
-      description={description}
-      partsOfSpeech={partsOfSpeech}
-      word={word}
-    />,
+    <OpenGraphWordDefinition description={description} partsOfSpeech={partsOfSpeech} word={word} />,
     {
       height: 630,
       width: 1200,
