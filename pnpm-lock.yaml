@@ -212,12 +212,6 @@ importers:
       '@vercel/og':
         specifier: ^0.8.6
         version: 0.8.6
-      firebase:
-        specifier: ^12.8.0
-        version: 12.8.0
-      firebase-admin:
-        specifier: ^13.6.0
-        version: 13.6.0(encoding@0.1.13)
       next:
         specifier: ^16.1.6
         version: 16.1.6(@opentelemetry/api@1.9.0)(@playwright/test@1.58.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.97.3)
