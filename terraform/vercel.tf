@@ -18,7 +18,6 @@ resource "vercel_project" "node" {
   name                  = "dictionary-node"
   root_directory        = "next-node"
   build_command         = "cd .. && node --run build -- -p @dictionary/next-node"
-  install_command       = local.install_command
   team_id               = local.team_id
   framework             = local.framework
   git_repository        = local.git_repository
