@@ -1,4 +1,3 @@
-import { fileURLToPath } from "node:url";
 import configuration from "@dictionary/application/configuration";
 
 const headers = [
@@ -24,10 +23,7 @@ const headers = [
   },
 ];
 
-/** @type {import('next').NextConfig} */
 export default {
   headers: () => [{ headers, source: "/:path*" }],
-  output: "standalone",
-  outputFileTracingRoot: fileURLToPath(import.meta.resolve("..")),
   poweredByHeader: false,
 };
