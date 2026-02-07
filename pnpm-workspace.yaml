@@ -3,7 +3,6 @@ packages:
   - http
   - wiktionary
   - application
-  - next-node
   - remix
 
 ignoredBuiltDependencies:
