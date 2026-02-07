@@ -1,4 +1,5 @@
 import configuration from "@dictionary/application/configuration";
+import type { NextConfig } from "next";
 
 const headers = [
   {
@@ -26,4 +27,4 @@ const headers = [
 export default {
   headers: () => [{ headers, source: "/:path*" }],
   poweredByHeader: false,
-};
+} satisfies NextConfig;
