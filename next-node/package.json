@@ -18,7 +18,6 @@
   },
   "dependencies": {
     "@dictionary/application": "workspace:*",
-    "@dictionary/domain": "workspace:*",
     "@raviqqe/loscore": "^0.3.1",
     "@vercel/og": "^0.8.6",
     "next": "^16.1.6",

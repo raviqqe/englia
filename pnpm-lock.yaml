@@ -203,9 +203,6 @@ importers:
       '@dictionary/application':
         specifier: workspace:*
         version: link:../application
-      '@dictionary/domain':
-        specifier: workspace:*
-        version: link:../domain
       '@raviqqe/loscore':
         specifier: ^0.3.1
         version: 0.3.1
