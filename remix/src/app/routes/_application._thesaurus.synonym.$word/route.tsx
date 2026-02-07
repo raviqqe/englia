@@ -1,15 +1,32 @@
 import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import type { JSX } from "react";
-import { type LoaderFunctionArgs, type MetaFunction, useLoaderData, useParams } from "react-router";
+import {
+  type LoaderFunctionArgs,
+  type MetaFunction,
+  useLoaderData,
+  useParams,
+} from "react-router";
 import words from "~/../data/words.json" with { type: "json" };
 import { AiBadge } from "~/app/components/AiBadge.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import { Title } from "~/app/components/Title.js";
-import { generateOpenGraph, redirectToCanonicalForm } from "~/app/utility/server.js";
-import { buildAntonymUrl, buildSynonymUrl, createTitle, mergeMeta } from "~/app/utility.js";
-import { isAntonymPage, useThesaurus } from "../_application._thesaurus/hooks/thesaurus.js";
+import {
+  generateOpenGraph,
+  redirectToCanonicalForm,
+} from "~/app/utility/server.js";
+import {
+  buildAntonymUrl,
+  buildSynonymUrl,
+  createTitle,
+  mergeMeta,
+} from "~/app/utility.js";
+import utilityStyles from "~/app/utility.module.css";
+import {
+  isAntonymPage,
+  useThesaurus,
+} from "../_application._thesaurus/hooks/thesaurus.js";
 import styles from "./route.module.scss";
 
 export const handle: SEOHandle = {
@@ -19,9 +36,15 @@ export const handle: SEOHandle = {
     })),
 };
 
-export const meta: MetaFunction = ({ location, matches, params: { word = "" } }) => {
+export const meta: MetaFunction = ({
+  location,
+  matches,
+  params: { word = "" },
+}) => {
   const antonym = isAntonymPage(location);
-  const title = createTitle(`${antonym ? "Antonyms" : "Synonyms"} of "${word}"`);
+  const title = createTitle(
+    `${antonym ? "Antonyms" : "Synonyms"} of "${word}"`,
+  );
 
   return mergeMeta(matches, [
     ...generateOpenGraph({
@@ -62,7 +85,14 @@ export default (): JSX.Element => {
         <ThesaurusWordSet antonyms={antonyms} word={word} />
       </div>
       <aside className={styles.sideBar}>
-        <Suspense fallback={<FoldableWordDefinitionPreview word={configuration.loaderWord} />}>
+        <Suspense
+          fallback={
+            <FoldableWordDefinitionPreview
+              className={utilityStyles.loading}
+              word={configuration.loaderWord}
+            />
+          }
+        >
           <FoldableWordDefinitionPreview word={word} />
         </Suspense>
       </aside>
