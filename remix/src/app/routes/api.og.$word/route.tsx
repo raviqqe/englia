@@ -2,6 +2,7 @@ import openSans from "@fontsource-variable/open-sans/files/open-sans-latin-wght-
 import type { LoaderFunctionArgs } from "react-router";
 import satori from "satori";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
+import { baseUrl } from "~/environment.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
@@ -31,7 +32,7 @@ export const loader = async ({
       {
         fonts: [
           {
-            data: await (await fetch(openSans)).arrayBuffer(),
+            data: await (await fetch(new URL(openSans, baseUrl))).arrayBuffer(),
             name: "Open Sans",
             style: "normal",
             weight: 400,
