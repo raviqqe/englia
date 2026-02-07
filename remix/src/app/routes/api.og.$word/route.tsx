@@ -9,11 +9,10 @@ export const loader = async ({ params: { word } }: LoaderFunctionArgs): Promise<
     return new Response(null, { status: 404 });
   }
 
-  const [descriptions, partsOfSpeech] = await Promise.all([
+  const [[description], partsOfSpeech] = await Promise.all([
     wordDescriptionLister.list(word),
     partOfSpeechLister.list(word),
   ]);
-  const [description] = descriptions;
 
   if (!description || !partsOfSpeech.length) {
     return new Response(null, { status: 404 });
