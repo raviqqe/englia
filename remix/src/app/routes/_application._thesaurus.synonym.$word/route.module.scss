@@ -9,3 +9,13 @@
   align-items: center;
   gap: 1rem;
 }
+
+.sideBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  grid-area: side;
+  position: sticky;
+  bottom: var(--side-bottom);
+}
