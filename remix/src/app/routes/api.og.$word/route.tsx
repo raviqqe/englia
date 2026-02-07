@@ -20,6 +20,9 @@ export const loader = async ({
     return new Response(null, { status: 404 });
   }
 
+  const headers = queryRouteHeaders;
+  headers.set("content-type", "image/svg");
+
   return new Response(
     await satori(
       <OpenGraphWordDefinition
@@ -38,6 +41,6 @@ export const loader = async ({
         width: 1200,
       },
     ),
-    { headers: queryRouteHeaders },
+    { headers },
   );
 };
