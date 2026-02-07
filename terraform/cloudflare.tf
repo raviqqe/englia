@@ -55,14 +55,6 @@ resource "cloudflare_record" "main" {
   proxied = true
 }
 
-resource "cloudflare_record" "node" {
-  zone_id = cloudflare_zone.main.id
-  type    = "CNAME"
-  name    = "node"
-  content = "cname.vercel-dns.com"
-  proxied = true
-}
-
 resource "cloudflare_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
