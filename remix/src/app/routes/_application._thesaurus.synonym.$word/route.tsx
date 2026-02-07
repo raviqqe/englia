@@ -13,6 +13,7 @@ import { AiBadge } from "~/app/components/AiBadge.js";
 import { FoldableWordDefinitionPreview } from "~/app/components/client/FoldableWordDefinitionPreview.js";
 import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
+import { SimilarWordList } from "~/app/components/SimilarWordList.js";
 import { Title } from "~/app/components/Title.js";
 import {
   generateOpenGraph,
@@ -61,17 +62,21 @@ export const meta: MetaFunction = ({
 export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<null> => {
+}: LoaderFunctionArgs): Promise<{ loaderSimilarWords: string[] }> => {
   await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
   );
 
-  return null;
+  return {
+    loaderSimilarWords: await serverApiClient.listSimilarWords(
+      configuration.loaderWord,
+    ),
+  };
 };
 
 export default (): JSX.Element => {
-  useLoaderData<typeof loader>();
+  const { loaderSimilarWords } = useLoaderData<typeof loader>();
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
 
@@ -88,6 +93,18 @@ export default (): JSX.Element => {
       </div>
       <aside className={styles.sideBar}>
         <FoldableWordDefinitionPreview word={word} />
+        <Suspense
+          fallback={
+            <SimilarWordList
+              className={utilityStyles.loading}
+              words={loaderSimilarWords}
+            />
+          }
+        >
+          <Await resolve={similarWords}>
+            {(words) => <SimilarWordList words={words} />}
+          </Await>
+        </Suspense>
       </aside>
     </>
   );
