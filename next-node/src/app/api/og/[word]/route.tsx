@@ -23,7 +23,11 @@ export const GET = async (
   }
 
   return new ImageResponse(
-    <OpenGraphWordDefinition description={description} partsOfSpeech={partsOfSpeech} word={word} />,
+    <OpenGraphWordDefinition
+      description={description}
+      partsOfSpeech={partsOfSpeech}
+      word={word}
+    />,
     {
       height: 630,
       width: 1200,
