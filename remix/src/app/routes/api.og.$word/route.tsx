@@ -21,7 +21,7 @@ export const loader = async ({
   }
 
   const headers = queryRouteHeaders;
-  headers.set("content-type", "image/svg");
+  headers.set("content-type", "image/svg+xml");
 
   return new Response(
     await satori(
