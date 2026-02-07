@@ -285,6 +285,9 @@ importers:
       '@sentry/react':
         specifier: ^10.38.0
         version: 10.38.0(react@19.2.4)
+      '@vercel/og':
+        specifier: ^0.8.6
+        version: 0.8.6
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
