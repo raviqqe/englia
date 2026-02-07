@@ -87,16 +87,7 @@ export default (): JSX.Element => {
         <ThesaurusWordSet antonyms={antonyms} word={word} />
       </div>
       <aside className={styles.sideBar}>
-        <Suspense
-          fallback={
-            <FoldableWordDefinitionPreview
-              className={utilityStyles.loading}
-              word={configuration.loaderWord}
-            />
-          }
-        >
-          <FoldableWordDefinitionPreview word={word} />
-        </Suspense>
+        <FoldableWordDefinitionPreview word={word} />
       </aside>
     </>
   );
