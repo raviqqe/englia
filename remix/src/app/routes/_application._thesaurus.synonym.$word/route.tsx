@@ -3,6 +3,7 @@ import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import { type JSX, Suspense } from "react";
 import {
+  Await,
   type LoaderFunctionArgs,
   type MetaFunction,
   useLoaderData,
@@ -26,6 +27,7 @@ import {
   mergeMeta,
 } from "~/app/utility.js";
 import utilityStyles from "~/app/utility.module.css";
+import { serverApiClient } from "~/main/edge/server-api-client.js";
 import {
   isAntonymPage,
   useThesaurus,
@@ -62,7 +64,10 @@ export const meta: MetaFunction = ({
 export const loader = async ({
   params: { word = "" },
   request,
-}: LoaderFunctionArgs): Promise<{ loaderSimilarWords: string[] }> => {
+}: LoaderFunctionArgs): Promise<{
+  loaderSimilarWords: string[];
+  similarWords: Promise<string[]>;
+}> => {
   await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
@@ -72,11 +77,12 @@ export const loader = async ({
     loaderSimilarWords: await serverApiClient.listSimilarWords(
       configuration.loaderWord,
     ),
+    similarWords: serverApiClient.listSimilarWords(word),
   };
 };
 
 export default (): JSX.Element => {
-  const { loaderSimilarWords } = useLoaderData<typeof loader>();
+  const { loaderSimilarWords, similarWords } = useLoaderData<typeof loader>();
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
 
