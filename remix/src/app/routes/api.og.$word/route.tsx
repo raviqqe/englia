@@ -1,18 +1,16 @@
 import type { LoaderFunctionArgs } from "react-router";
 import satori from "satori";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
-import { baseUrl } from "~/environment.js";
+import { queryRouteHeaders } from "~/app/utility.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
-import interFont from "./inter.ttf?url";
+
+const fontUrl =
+  "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff";
 
 export const loader = async ({
-  params: { word },
+  params: { word = "" },
 }: LoaderFunctionArgs): Promise<Response> => {
-  if (!word) {
-    return new Response(null, { status: 404 });
-  }
-
   const [[description], partsOfSpeech] = await Promise.all([
     wordDescriptionLister.list(word),
     partOfSpeechLister.list(word),
@@ -32,17 +30,14 @@ export const loader = async ({
       {
         fonts: [
           {
-            data: await (
-              await fetch(new URL(interFont, baseUrl))
-            ).arrayBuffer(),
-            name: "Open Sans",
-            style: "normal",
-            weight: 400,
+            data: await (await fetch(fontUrl)).arrayBuffer(),
+            name: "Inter Variable",
           },
         ],
         height: 630,
         width: 1200,
       },
     ),
+    { headers: queryRouteHeaders },
   );
 };
