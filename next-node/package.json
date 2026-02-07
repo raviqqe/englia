@@ -21,7 +21,6 @@
     "@raviqqe/loscore": "^0.3.1",
     "@vercel/og": "^0.8.6",
     "next": "^16.1.6",
-    "onerpc": "^0.6.8",
     "react": "^19.2.4",
     "valibot": "^1.2.0"
   },
