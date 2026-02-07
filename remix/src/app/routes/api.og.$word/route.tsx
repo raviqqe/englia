@@ -4,7 +4,9 @@ import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinitio
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
-export const loader = async ({ params: { word } }: LoaderFunctionArgs): Promise<Response> => {
+export const loader = async ({
+  params: { word },
+}: LoaderFunctionArgs): Promise<Response> => {
   if (!word) {
     return new Response(null, { status: 404 });
   }
