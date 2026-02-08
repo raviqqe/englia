@@ -102,13 +102,15 @@ export default (): JSX.Element => {
         <Suspense
           fallback={
             <SimilarWordList
-              className={utilityStyles.loading}
+              className={classNames(styles.similarWords, utilityStyles.loading)}
               words={loaderSimilarWords}
             />
           }
         >
           <Await resolve={similarWords}>
-            {(words) => <SimilarWordList words={words} />}
+            {(words) => (
+              <SimilarWordList className={styles.similarWords} words={words} />
+            )}
           </Await>
         </Suspense>
       </aside>

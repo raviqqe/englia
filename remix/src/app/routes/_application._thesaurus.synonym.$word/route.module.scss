@@ -1,4 +1,5 @@
 @use "../_application._thesaurus.synonym._index/route.module";
+@use "../../system.module.scss";
 
 .content {
   @extend .content;
@@ -18,4 +19,10 @@
   grid-area: side;
   position: sticky;
   bottom: var(--side-bottom);
+}
+
+.similarWords {
+  @media (max-width: system.$phone-width) {
+    display: none;
+  }
 }
