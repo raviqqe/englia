@@ -7,7 +7,7 @@
   flex: 1;
   grid-template:
     "bar side" min-content
-    "main side" 1fr / 2fr var(--side-width);
+    "main side" 1fr / 1fr var(--side-width);
   align-items: start;
   gap: 1rem;
   padding: 1rem;
@@ -16,7 +16,7 @@
   @media (pointer: coarse) {
     grid-template:
       "main side" 1fr
-      "bar side" min-content / 2fr var(--side-width);
+      "bar side" min-content / 1fr var(--side-width);
   }
 
   @media (max-width: system.$laptop-width) {
