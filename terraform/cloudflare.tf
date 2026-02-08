@@ -58,15 +58,6 @@ resource "cloudflare_dns_record" "main_v5" {
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "node_v5" {
-  zone_id = cloudflare_zone.main_v5.id
-  type    = "CNAME"
-  name    = "node.${cloudflare_zone.main_v5.name}"
-  content = "cname.vercel-dns.com"
-  proxied = true
-  ttl     = 1
-}
-
 resource "cloudflare_dns_record" "google_v5" {
   zone_id = cloudflare_zone.main_v5.id
   type    = "TXT"

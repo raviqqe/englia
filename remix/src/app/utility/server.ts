@@ -44,7 +44,7 @@ export const generateOpenGraph = ({
   {
     content: new URL(
       `/api/og/${encodeURIComponent(word)}`,
-      `https://${configuration.domain.node}`,
+      `https://${configuration.domain.main}`,
     ),
     property: "og:image",
   },

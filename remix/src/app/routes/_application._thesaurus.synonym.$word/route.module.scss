@@ -1,4 +1,5 @@
 @use "../_application._thesaurus.synonym._index/route.module";
+@use "../../system.module.scss";
 
 .content {
   @extend .content;
@@ -8,4 +9,20 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.sideBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  grid-area: side;
+  position: sticky;
+  bottom: var(--side-bottom);
+}
+
+.similarWords {
+  @media (max-width: system.$laptop-width) {
+    display: none !important;
+  }
 }
