@@ -83,6 +83,7 @@ export const loader = async ({
 };
 
 export default (): JSX.Element => {
+  // TODO Remove `null` handling after all cache is evicted.
   const { loaderSimilarWords, similarWords } = useLoaderData<
     typeof loader
   >() ?? {
