@@ -1,4 +1,5 @@
 .root {
+  background: var(--primary-surface-color);
   border: var(--border);
   border-radius: var(--border-radius);
   box-shadow: var(--box-shadow);
