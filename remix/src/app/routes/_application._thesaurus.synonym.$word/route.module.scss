@@ -22,7 +22,7 @@
 }
 
 .similarWords {
-  @media (max-width: system.$tablet-width) {
+  @media (max-width: system.$laptop-width) {
     display: none !important;
   }
 }
