@@ -1,5 +1,5 @@
 @use "../_application._thesaurus.synonym._index/route.module";
-@use "../../system.module.scss" as *;
+@use "../../system.module.scss";
 
 .content {
   @extend .content;
@@ -22,7 +22,7 @@
 }
 
 .similarWords {
-  @media (max-width: $phone-width) {
+  @media (max-width: system.$tablet-width) {
     display: none !important;
   }
 }
