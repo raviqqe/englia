@@ -110,7 +110,11 @@ export default (): JSX.Element => {
         >
           <Await resolve={similarWords}>
             {(words) => (
-              <SimilarWordList className={styles.similarWords} words={words} />
+              <SimilarWordList
+                className={styles.similarWords}
+                type={antonyms ? "antonym" : "synonym"}
+                words={words}
+              />
             )}
           </Await>
         </Suspense>
