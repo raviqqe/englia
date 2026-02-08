@@ -1,4 +1,4 @@
-@use "../system.module" as *;
+@use "../system.module.scss";
 
 .root {
   display: grid;
@@ -17,7 +17,7 @@
       "bar side" min-content / 2fr 1fr;
   }
 
-  @media (max-width: $laptop-width) {
+  @media (max-width: system.$laptop-width) {
     --side-bottom: 0;
 
     grid-template:
@@ -49,7 +49,7 @@
     grid-template: "main side" 1fr / 2fr 1fr;
   }
 
-  @media (max-width: $laptop-width) {
+  @media (max-width: system.$laptop-width) {
     grid-template:
       "main" 1fr
       "side" min-content / minmax(0, 1fr);
