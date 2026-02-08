@@ -23,6 +23,6 @@
 
 .similarWords {
   @media (max-width: $phone-width) {
-    display: none;
+    display: none !important;
   }
 }
