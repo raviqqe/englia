@@ -1,6 +1,7 @@
 import configuration from "@dictionary/application/configuration";
 import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
+import classNames from "classnames";
 import { type JSX, Suspense } from "react";
 import {
   Await,
