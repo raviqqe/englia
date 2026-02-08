@@ -68,7 +68,7 @@ export const loader = async ({
 }: LoaderFunctionArgs): Promise<{
   loaderSimilarWords: string[];
   similarWords: Promise<string[]>;
-}> => {
+} | null> => {
   await redirectToCanonicalForm(
     isAntonymPage(new URL(request.url)) ? "/antonym" : "/synonym",
     word,
@@ -83,7 +83,13 @@ export const loader = async ({
 };
 
 export default (): JSX.Element => {
-  const { loaderSimilarWords, similarWords } = useLoaderData<typeof loader>();
+  // TODO Remove `null` handling after all cache is evicted.
+  const { loaderSimilarWords, similarWords } = useLoaderData<
+    typeof loader
+  >() ?? {
+    loaderSimilarWords: [],
+    similarWords: [],
+  };
   const { word = "" } = useParams();
   const { antonyms } = useThesaurus();
 
