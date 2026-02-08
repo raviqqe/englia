@@ -1,11 +1,13 @@
 @use "../system.module.scss";
 
 .root {
+  --side-width: 24rem;
+
   display: grid;
   flex: 1;
   grid-template:
     "bar side" min-content
-    "main side" 1fr / 2fr 1fr;
+    "main side" 1fr / 2fr var(--side-width);
   align-items: start;
   gap: 1rem;
   padding: 1rem;
@@ -14,7 +16,7 @@
   @media (pointer: coarse) {
     grid-template:
       "main side" 1fr
-      "bar side" min-content / 2fr 1fr;
+      "bar side" min-content / 2fr var(--side-width);
   }
 
   @media (max-width: system.$laptop-width) {
