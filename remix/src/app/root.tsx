@@ -14,7 +14,6 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-import { Ezoic } from "./components/Ezoic.js";
 import { ServiceWorker } from "./ServiceWorker.js";
 import { buildQueryRouteHeaders } from "./utility.js";
 
@@ -128,19 +127,10 @@ export const Layout = ({ children }: { children: ReactNode }): JSX.Element => (
         defer
         src="https://plausible.io/js/script.outbound-links.js"
       />
-      <script
-        data-cfasync="false"
-        src="https://cmp.gatekeeperconsent.com/min.js"
-      />
-      <script
-        data-cfasync="false"
-        src="https://the.gatekeeperconsent.com/cmp.min.js"
-      />
     </head>
     <body>
       {children}
       <ScrollRestoration />
-      <Ezoic />
       <Scripts />
       <ServiceWorker />
     </body>

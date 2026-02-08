@@ -55,14 +55,6 @@ resource "cloudflare_record" "main" {
   proxied = true
 }
 
-resource "cloudflare_record" "node" {
-  zone_id = cloudflare_zone.main.id
-  type    = "CNAME"
-  name    = "node"
-  content = "cname.vercel-dns.com"
-  proxied = true
-}
-
 resource "cloudflare_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
@@ -179,7 +171,7 @@ resource "cloudflare_ruleset" "cache" {
     description = "Assets"
     enabled     = true
     expression  = <<-EOT
-      http.request.uri.path.extension in {"png" "svg" "webp" "woff2"}
+      http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
     EOT
 
     action_parameters {
@@ -247,20 +239,45 @@ resource "cloudflare_ruleset" "firewall" {
   }
 
   rules {
-    action      = "managed_challenge"
+    action      = "challenge"
     description = "country"
     enabled     = true
     expression  = <<-EOT
-      (ip.src.country eq "AR") or
-      (ip.src.country eq "BR") or
-      (ip.src.country eq "CN") or
-      (ip.src.country eq "IN") or
-      (ip.src.country eq "JP") or
-      (ip.src.country eq "MM") or
-      (ip.src.country eq "MY") or
-      (ip.src.country eq "SG") or
-      (ip.src.country eq "UZ") or
-      (ip.src.country eq "VN")
+      not (
+        (ip.src.country eq "AU") or
+        (ip.src.country eq "CA") or
+        (ip.src.country eq "DE") or
+        (ip.src.country eq "GB") or
+        (ip.src.country eq "JP") or
+        (ip.src.country eq "US")
+      )
     EOT
+  }
+}
+
+resource "cloudflare_ruleset" "rate_limit" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "rate limit"
+  description = "rate limit"
+  kind        = "zone"
+  phase       = "http_ratelimit"
+
+  rules {
+    action      = "block"
+    description = "rate limit"
+    enabled     = true
+    expression  = <<-EOT
+      starts_with(http.request.uri.path, "/api/antonyms") or
+      starts_with(http.request.uri.path, "/api/examples") or
+      starts_with(http.request.uri.path, "/api/synonyms")
+    EOT
+
+    ratelimit {
+      characteristics     = ["cf.colo.id", "ip.src"]
+      mitigation_timeout  = 10
+      period              = 10
+      requests_per_period = 5
+      requests_to_origin  = false
+    }
   }
 }
