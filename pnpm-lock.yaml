@@ -75,8 +75,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       onerpc:
-        specifier: ^0.6.8
-        version: 0.6.8(typescript@5.9.3)
+        specifier: ^0.6.9
+        version: 0.6.9(typescript@5.9.3)
       openai:
         specifier: ^6.18.0
         version: 6.18.0(ws@8.19.0)(zod@4.3.6)
@@ -264,8 +264,8 @@ importers:
         specifier: ^5.1.34
         version: 5.1.34
       onerpc:
-        specifier: ^0.6.8
-        version: 0.6.8(typescript@5.9.3)
+        specifier: ^0.6.9
+        version: 0.6.9(typescript@5.9.3)
       openai:
         specifier: ^6.18.0
         version: 6.18.0(ws@8.19.0)(zod@4.3.6)
@@ -2615,10 +2615,6 @@ packages:
 
   '@raviqqe/hidash@2.0.8':
     resolution: {integrity: sha512-OK2ftu68uug3z3ZNra8iTawN/oaw0fY0MElRoSlHnDgqRnIVVlIbYkWZMBg2NALqcl57k086ZLZDftCAd/LGgw==}
-    engines: {node: '>=24.6.0'}
-
-  '@raviqqe/loscore@0.2.17':
-    resolution: {integrity: sha512-w8SHY8qimh8MydKwjagIryoJqLFyzxdRaKj70sEBKyEKS4KE4Kuejtdo4OttzFetQeLSz0tE/iiHA1um76JCRQ==}
     engines: {node: '>=24.6.0'}
 
   '@raviqqe/loscore@0.3.1':
@@ -5860,8 +5856,8 @@ packages:
   one-time@1.0.0:
     resolution: {integrity: sha512-5DXOiRKwuSEcQ/l0kGCF6Q3jcADFv5tSmRaJck/OqkVFcOzutB134KRSfF0xDrL39MNnqxbHBbUUcjZIhTgb2g==}
 
-  onerpc@0.6.8:
-    resolution: {integrity: sha512-yofkpoBGdcHhi8BFi8oJ6r7yeUZgGd9Edgd3uf9seUgHunfwxIaDMJv5YXH/Ft5UgqZT8Kz+gpDN1AGc24t8XQ==}
+  onerpc@0.6.9:
+    resolution: {integrity: sha512-Gn0UtvlNmub8uiKLCkwo1IHUzUBPmQirwDaDUzNEiKozW+B3RappvNGP2Ep20ysoDRSndFA5wj0GFUVoM9kkkQ==}
     engines: {node: '>=24.5.0'}
 
   onetime@5.1.2:
@@ -7545,9 +7541,6 @@ packages:
 
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
-
-  zod@4.1.5:
-    resolution: {integrity: sha512-rcUUZqlLJgBC33IT3PNMgsCq6TzLQEG/Ei/KTCU0PedSWRMAXoOUN+4t/0H+Q8bdnLPdqUYnvboJT0bn/229qg==}
 
   zod@4.3.6:
     resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
@@ -9623,8 +9616,6 @@ snapshots:
   '@raviqqe/hidash@2.0.8':
     dependencies:
       '@raviqqe/loscore': 0.3.1
-
-  '@raviqqe/loscore@0.2.17': {}
 
   '@raviqqe/loscore@0.3.1': {}
 
@@ -13428,12 +13419,13 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.8(typescript@5.9.3):
+  onerpc@0.6.9(typescript@5.9.3):
     dependencies:
       '@raviqqe/hidash': 2.0.8
-      '@raviqqe/loscore': 0.2.17
+      '@raviqqe/loscore': 0.3.1
+      es-toolkit: 1.44.0
       valibot: 1.2.0(typescript@5.9.3)
-      zod: 4.1.5
+      zod: 4.3.6
     transitivePeerDependencies:
       - typescript
 
@@ -15352,8 +15344,6 @@ snapshots:
       zod: 3.25.76
 
   zod@3.25.76: {}
-
-  zod@4.1.5: {}
 
   zod@4.3.6: {}
 
