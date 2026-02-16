@@ -45,8 +45,8 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3
       '@revenuecat/purchases-js':
-        specifier: ^1.25.0
-        version: 1.25.0
+        specifier: ^1.26.0
+        version: 1.26.0
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -2727,8 +2727,8 @@ packages:
   '@remusao/trie@2.1.0':
     resolution: {integrity: sha512-Er3Q8q0/2OcCJPQYJOPLmCuqO0wu7cav3SPtpjlxSbjFi1x+A1pZkkLD6c9q2rGEkGW/tkrRzfrhNMt8VQjzXg==}
 
-  '@revenuecat/purchases-js@1.25.0':
-    resolution: {integrity: sha512-neCnf9t0C21BvBsImVI5Q9wsqGQp/QxYEiM01clMb41lq9DC7A4kZx0J/HkIpnLfdMdKagZWutEzdH9EsnAI6Q==}
+  '@revenuecat/purchases-js@1.26.0':
+    resolution: {integrity: sha512-VgccqyZ2Gq6iMRzrBRpozTGr5YC/kvQMYUEVbaczlmQxumO+P99p5LjGZFiL3932LtwDMbOeB8jIW26dVYTa/Q==}
 
   '@rolldown/pluginutils@1.0.0-rc.2':
     resolution: {integrity: sha512-izyXV/v+cHiRfozX62W9htOAvwMo4/bXKDrQ+vom1L1qRuexPock/7VZDAhnpHCLNejd3NJ6hiab+tO0D44Rgw==}
@@ -6850,6 +6850,7 @@ packages:
   tar@7.5.7:
     resolution: {integrity: sha512-fov56fJiRuThVFXD6o6/Q354S7pnWMJIVlDBYijsTNx6jKSE4pvrDTs6lUnmGvNyfJwFQQwWy3owKz1ucIhveQ==}
     engines: {node: '>=18'}
+    deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   tcp-port-used@1.0.2:
     resolution: {integrity: sha512-l7ar8lLUD3XS1V2lfoJlCBaeoaWo/2xfYt81hM7VlvR4RrMVFqfmzfhLVk40hAb368uitje5gPtBRL1m/DGvLA==}
@@ -9699,7 +9700,7 @@ snapshots:
 
   '@remusao/trie@2.1.0': {}
 
-  '@revenuecat/purchases-js@1.25.0': {}
+  '@revenuecat/purchases-js@1.26.0': {}
 
   '@rolldown/pluginutils@1.0.0-rc.2': {}
 
