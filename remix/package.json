@@ -38,7 +38,7 @@
     "@raviqqe/react-hooks": "^0.6.9",
     "@react-router/cloudflare": "^7.13.0",
     "@sentry/cloudflare": "^10.39.0",
-    "@sentry/react": "^10.38.0",
+    "@sentry/react": "^10.39.0",
     "classnames": "^2.5.1",
     "default-import": "^2.0.8",
     "es-toolkit": "^1.44.0",
