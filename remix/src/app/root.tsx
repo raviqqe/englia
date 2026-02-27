@@ -28,7 +28,7 @@ const contentSecurityPolicy = buildCsp({
     manifestSrc: ["'self'"],
     mediaSrc: ["'none'"],
     objectSrc: ["'none'"],
-    reportUri: [configuration.sentry.csp.reportUri],
+    reportTo: [configuration.sentry.csp.reportUri],
     scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
     styleSrc: ["'self'", "'unsafe-inline'", "https:"],
   },
@@ -74,10 +74,6 @@ export const meta: MetaFunction = () => [
   {
     content: "width=device-width,initial-scale=1",
     name: "viewport",
-  },
-  {
-    content: "en",
-    httpEquiv: "content-language",
   },
   {
     title: configuration.title,
