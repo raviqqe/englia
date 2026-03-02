@@ -45,8 +45,8 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3
       '@revenuecat/purchases-js':
-        specifier: ^1.26.2
-        version: 1.26.2
+        specifier: ^1.26.3
+        version: 1.26.3
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -2884,8 +2884,8 @@ packages:
   '@remusao/trie@2.1.0':
     resolution: {integrity: sha512-Er3Q8q0/2OcCJPQYJOPLmCuqO0wu7cav3SPtpjlxSbjFi1x+A1pZkkLD6c9q2rGEkGW/tkrRzfrhNMt8VQjzXg==}
 
-  '@revenuecat/purchases-js@1.26.2':
-    resolution: {integrity: sha512-10k0LL3cmlxe9gN2GfXBLmLR3ZtnQN7wKpDxzJn/JtRSC0Sq12+/msCIuAiBYRP1CKJv8JAVVEyvYufMDqVf9A==}
+  '@revenuecat/purchases-js@1.26.3':
+    resolution: {integrity: sha512-G7I+IeVXWUXmhsSJlcVvNY6gl7H0xz+Rw0zMOdgeLDnRLbZsJXMVWhDszGPjTsI9uJBr1j1WzMGkIbET7uU9IQ==}
 
   '@rolldown/pluginutils@1.0.0-rc.3':
     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
@@ -3638,6 +3638,7 @@ packages:
   basic-ftp@5.1.0:
     resolution: {integrity: sha512-RkaJzeJKDbaDWTIPiJwubyljaEPwpVWkm9Rt5h9Nd6h7tEXTJ3VB4qxdZBioV7JO5yLUaOKwz7vDOzlncUsegw==}
     engines: {node: '>=10.0.0'}
+    deprecated: Security vulnerability fixed in 5.2.0, please upgrade
 
   bidi-js@1.0.3:
     resolution: {integrity: sha512-RKshQI1R3YQ+n9YJz2QQ147P66ELpa1FQEg20Dk8oW9t2KgLbpDLLp9aGZ7y8WHSshDknG0bknqGw5/tyCs5tw==}
@@ -9979,7 +9980,7 @@ snapshots:
 
   '@remusao/trie@2.1.0': {}
 
-  '@revenuecat/purchases-js@1.26.2': {}
+  '@revenuecat/purchases-js@1.26.3': {}
 
   '@rolldown/pluginutils@1.0.0-rc.3': {}
 
