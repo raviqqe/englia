@@ -250,6 +250,7 @@ resource "cloudflare_ruleset" "firewall" {
         (ip.src.country eq "FR") or
         (ip.src.country eq "GB") or
         (ip.src.country eq "JP") or
+        (ip.src.country eq "UA") or
         (ip.src.country eq "US")
       )
     EOT
