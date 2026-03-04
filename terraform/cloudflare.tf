@@ -243,16 +243,14 @@ resource "cloudflare_ruleset" "firewall" {
     description = "country"
     enabled     = true
     expression  = <<-EOT
-      not (
-        (ip.src.country eq "AU") or
-        (ip.src.country eq "CA") or
-        (ip.src.country eq "DE") or
-        (ip.src.country eq "FR") or
-        (ip.src.country eq "GB") or
-        (ip.src.country eq "JP") or
-        (ip.src.country eq "UA") or
-        (ip.src.country eq "US")
-      )
+      (ip.src.country ne "AU") and
+      (ip.src.country ne "CA") and
+      (ip.src.country ne "DE") and
+      (ip.src.country ne "FR") and
+      (ip.src.country ne "GB") and
+      (ip.src.country ne "JP") and
+      (ip.src.country ne "UA") and
+      (ip.src.country ne "US")
     EOT
   }
 }
