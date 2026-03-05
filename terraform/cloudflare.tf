@@ -247,6 +247,7 @@ resource "cloudflare_ruleset" "firewall" {
         ip.src.country ne "AU" and
         ip.src.country ne "CA" and
         ip.src.country ne "DE" and
+        ip.src.country ne "DK" and
         ip.src.country ne "FR" and
         ip.src.country ne "GB" and
         ip.src.country ne "JP" and
