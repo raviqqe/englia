@@ -7,7 +7,7 @@
     "test": "nx run-many -t test --run"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
+    "@biomejs/biome": "^2.4.6",
     "@raviqqe/biome-config": "^2.0.24",
     "cspell": "^9.7.0",
     "nx": "^22.5.3"
