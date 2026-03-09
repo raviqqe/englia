@@ -45,8 +45,8 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3
       '@revenuecat/purchases-js':
-        specifier: ^1.26.3
-        version: 1.26.3
+        specifier: ^1.27.0
+        version: 1.27.0
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -2855,8 +2855,8 @@ packages:
   '@remusao/trie@2.1.0':
     resolution: {integrity: sha512-Er3Q8q0/2OcCJPQYJOPLmCuqO0wu7cav3SPtpjlxSbjFi1x+A1pZkkLD6c9q2rGEkGW/tkrRzfrhNMt8VQjzXg==}
 
-  '@revenuecat/purchases-js@1.26.3':
-    resolution: {integrity: sha512-G7I+IeVXWUXmhsSJlcVvNY6gl7H0xz+Rw0zMOdgeLDnRLbZsJXMVWhDszGPjTsI9uJBr1j1WzMGkIbET7uU9IQ==}
+  '@revenuecat/purchases-js@1.27.0':
+    resolution: {integrity: sha512-PRV5jbOyQ9ehNGyp0EeBV+Ri0T0QBTDJiftg7W0/eUFhGWs9irfw3ipQdjpmoikYxckrZQLzpsFhJ6zP/M+YgQ==}
 
   '@rolldown/pluginutils@1.0.0-rc.3':
     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
@@ -9858,7 +9858,7 @@ snapshots:
 
   '@remusao/trie@2.1.0': {}
 
-  '@revenuecat/purchases-js@1.26.3': {}
+  '@revenuecat/purchases-js@1.27.0': {}
 
   '@rolldown/pluginutils@1.0.0-rc.3': {}
 
