@@ -52,7 +52,7 @@
     "react-icons": "^5.6.0",
     "react-router": "^7.13.1",
     "satori": "^0.25.0",
-    "use-window-focus": "^1.4.4",
+    "use-window-focus": "^1.5.0",
     "valibot": "^1.2.0"
   },
   "devDependencies": {
