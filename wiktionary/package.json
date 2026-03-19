@@ -30,7 +30,7 @@
     "@raviqqe/parsdown": "^1.3.10",
     "css-select": "^6.0.0",
     "domhandler": "^6.0.1",
-    "domutils": "^3.2.2",
+    "domutils": "^4.0.2",
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^10.1.0",
     "json-canonicalize": "^2.0.0",
