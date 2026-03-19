@@ -20,6 +20,11 @@ updates:
         patterns:
           - react-router
           - "@react-router/*"
+      vite:
+        patterns:
+          - vite
+          - vitest
+          - "@vitejs/*"
   - package-ecosystem: terraform
     directory: /terraform
     schedule:
