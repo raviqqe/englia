@@ -169,7 +169,7 @@ export const word = (): Parser<
               ),
               choice<ChildNode, [ChildNode[], [ChildNode]]>(
                 many1(
-                  token((node) => domutils.isText(node) || hasTag(node, "a")),
+                  token((node) => node.type === "text" || hasTag(node, "a")),
                 ),
                 sequence(any()),
               ),
