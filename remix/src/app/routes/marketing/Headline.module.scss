@@ -1,5 +1,5 @@
 @use "sass:color";
-@use "../../system.module" as *;
+@use "../../system.module.scss" as *;
 
 .root {
   color: color.adjust(#41729f, $lightness: 45%);
