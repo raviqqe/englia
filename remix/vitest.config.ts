@@ -1,9 +1,11 @@
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
-import { defineConfig, type Plugin } from "vitest/config";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react() as Plugin[], tsconfigPaths() as Plugin],
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     benchmark: {
       include: ["bench/**/*.test.ts{,x}"],
