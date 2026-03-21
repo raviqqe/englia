@@ -1,0 +1,4 @@
+.root {
+  composes: "../search.module";
+  gap: 1.8rem;
+}
