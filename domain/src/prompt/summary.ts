@@ -1,6 +1,6 @@
 import { buildPrompt, type Example } from "@raviqqe/prompt-engine";
-import type { PartOfSpeechDefinition } from "src/part-of-speech-definition.js";
-import type { WordDefinition } from "src/word-definition.js";
+import type { PartOfSpeechDefinition } from "../part-of-speech-definition.js";
+import type { WordDefinition } from "../word-definition.js";
 import { appleDefinition, discoverDefinition } from "./fixtures.js";
 
 const defaultLocale = "en-US";
