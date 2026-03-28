@@ -2,6 +2,7 @@
   "extends": "@raviqqe/react-tsconfig/tsconfig.json",
   "compilerOptions": {
     "jsx": "react-jsx",
+    "noUncheckedSideEffectImports": false,
     "paths": {
       "~/*": ["./src/*"]
     },
