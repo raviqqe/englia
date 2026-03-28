@@ -1,13 +1,11 @@
 {
-  "extends": "@raviqqe/tsconfig/tsconfig.json",
+  "extends": "@raviqqe/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
     "outDir": "dist",
-    "rootDir": "./src",
+    "rootDir": "src",
     "paths": {
       "~/*": ["./src/*"]
     }
   },
-  "include": ["src"],
-  "exclude": ["node_modules"]
+  "include": ["src"]
 }
