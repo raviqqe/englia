@@ -70,7 +70,7 @@
     "content-security-policy-builder": "^2.3.0",
     "firebase-tools": "^15.13.0",
     "jsdom": "^29.0.1",
-    "sass-embedded": "^1.98.0",
+    "sass-embedded": "^1.99.0",
     "sharp-cli": "^5.2.0",
     "svgo": "^4.0.1",
     "tsx": "^4.21.0",
