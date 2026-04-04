@@ -75,8 +75,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       onerpc:
-        specifier: ^0.6.9
-        version: 0.6.9(typescript@6.0.2)
+        specifier: ^0.6.11
+        version: 0.6.11(valibot@1.3.1(typescript@6.0.2))(zod@4.3.6)
       openai:
         specifier: ^6.33.0
         version: 6.33.0(ws@8.20.0)(zod@4.3.6)
@@ -261,8 +261,8 @@ importers:
         specifier: ^5.1.37
         version: 5.1.37
       onerpc:
-        specifier: ^0.6.9
-        version: 0.6.9(typescript@6.0.2)
+        specifier: ^0.6.11
+        version: 0.6.11(valibot@1.3.1(typescript@6.0.2))(zod@4.3.6)
       openai:
         specifier: ^6.33.0
         version: 6.33.0(ws@8.20.0)(zod@4.3.6)
@@ -6104,9 +6104,12 @@ packages:
   one-time@1.0.0:
     resolution: {integrity: sha512-5DXOiRKwuSEcQ/l0kGCF6Q3jcADFv5tSmRaJck/OqkVFcOzutB134KRSfF0xDrL39MNnqxbHBbUUcjZIhTgb2g==}
 
-  onerpc@0.6.9:
-    resolution: {integrity: sha512-Gn0UtvlNmub8uiKLCkwo1IHUzUBPmQirwDaDUzNEiKozW+B3RappvNGP2Ep20ysoDRSndFA5wj0GFUVoM9kkkQ==}
-    engines: {node: '>=24.5.0'}
+  onerpc@0.6.11:
+    resolution: {integrity: sha512-aqgX1aLDRvQW1IWC5XnMmzP9nBOMwmlOWfBGSDENj0hmGfHuEVu+jGFbLkl8cECPqiS0zOA0P+ImPH5zyVFV7g==}
+    engines: {node: '>=25.8.2'}
+    peerDependencies:
+      valibot: ^1.3.1
+      zod: ^4.3.6
 
   onetime@5.1.2:
     resolution: {integrity: sha512-kbpaSSGJTWdAY5KPVeMOKXSrPtr8C8C7wodJbcsd51jRnmD+GZu8Y0VoU6Dm5Z4vWr0Ig/1NKuWRKf7j5aaYSg==}
@@ -13786,15 +13789,13 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.9(typescript@6.0.2):
+  onerpc@0.6.11(valibot@1.3.1(typescript@6.0.2))(zod@4.3.6):
     dependencies:
       '@raviqqe/hidash': 2.0.8
       '@raviqqe/loscore': 0.3.1
       es-toolkit: 1.45.1
       valibot: 1.3.1(typescript@6.0.2)
       zod: 4.3.6
-    transitivePeerDependencies:
-      - typescript
 
   onetime@5.1.2:
     dependencies:
