@@ -5,11 +5,11 @@ export class CloudflareBinder {
   private static readonly kvStorage = new AsyncLocalStorage<KVNamespace>();
   private readonly kv: KVNamespace;
 
-  public constructor(kv: KVNamespace) {
+  constructor(kv: KVNamespace) {
     this.kv = kv;
   }
 
-  public static get kv(): KVNamespace {
+  static get kv(): KVNamespace {
     const kv = CloudflareBinder.kvStorage.getStore();
 
     if (!kv) {
@@ -19,7 +19,7 @@ export class CloudflareBinder {
     return kv;
   }
 
-  public run<T>(callback: () => T): T {
+  run<T>(callback: () => T): T {
     return CloudflareBinder.kvStorage.run(this.kv, callback);
   }
 }

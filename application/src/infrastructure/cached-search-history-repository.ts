@@ -9,15 +9,15 @@ export class CachedSearchHistoryRepository
   private readonly repository: SearchHistoryRepository;
   private words: SavedWord[] = [];
 
-  public constructor(repository: SearchHistoryRepository) {
+  constructor(repository: SearchHistoryRepository) {
     this.repository = repository;
   }
 
-  public list(): AsyncIterable<SavedWord[]> {
+  list(): AsyncIterable<SavedWord[]> {
     return filter(this.listRaw(), (words) => words.length);
   }
 
-  public async create(word: string): Promise<void> {
+  async create(word: string): Promise<void> {
     this.words = [
       { time: new Date(), word },
       ...this.words.filter((saved) => saved.word !== word),
@@ -26,13 +26,13 @@ export class CachedSearchHistoryRepository
     await this.repository.create(word);
   }
 
-  public async delete(): Promise<void> {
+  async delete(): Promise<void> {
     this.words = [];
 
     await this.repository.delete();
   }
 
-  public async clearCache(): Promise<void> {
+  async clearCache(): Promise<void> {
     this.words = [];
   }
 

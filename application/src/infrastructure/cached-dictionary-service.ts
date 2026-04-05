@@ -10,7 +10,7 @@ export class CachedDictionaryService implements DictionaryService {
   private readonly cache: Cache<WordDefinition | null> & DeletableCache;
   private readonly invalidPatterns: string[];
 
-  public constructor(
+  constructor(
     dictionaryService: DictionaryService,
     cache: Cache<WordDefinition | null> & DeletableCache,
     invalidPatterns: string[],
@@ -20,7 +20,7 @@ export class CachedDictionaryService implements DictionaryService {
     this.invalidPatterns = invalidPatterns;
   }
 
-  public async search(word: string): Promise<WordDefinition | null> {
+  async search(word: string): Promise<WordDefinition | null> {
     const definition = await this.cache.getOrSet(word, () =>
       this.dictionaryService.search(word),
     );

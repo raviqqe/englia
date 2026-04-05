@@ -7,11 +7,11 @@ import type { DictionaryService } from "./dictionary-service.js";
 export class WiktionaryDictionaryService implements DictionaryService {
   private readonly wiktionaryPageFetcher: WiktionaryPageFetcher;
 
-  public constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
+  constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
     this.wiktionaryPageFetcher = wiktionaryPageFetcher;
   }
 
-  public async search(word: string): Promise<WordDefinition | null> {
+  async search(word: string): Promise<WordDefinition | null> {
     word = normalizeText(word);
 
     if (!word) {

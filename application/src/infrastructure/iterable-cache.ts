@@ -3,11 +3,11 @@ import type { Cache } from "~/infrastructure/cache.js";
 export class IterableCache<T> {
   private readonly cache: Cache<T[]>;
 
-  public constructor(cache: Cache<T[]>) {
+  constructor(cache: Cache<T[]>) {
     this.cache = cache;
   }
 
-  public async *getOrSet(
+  async *getOrSet(
     key: string,
     getValues: () => AsyncIterable<T>,
     test: (values: T[]) => unknown = () => true,

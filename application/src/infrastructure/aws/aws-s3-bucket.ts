@@ -7,7 +7,7 @@ export class AwsS3Bucket {
   private readonly client: AwsClient;
   private readonly endpoint: string;
 
-  public constructor({
+  constructor({
     accessKeyId,
     bucket,
     endpoint,
@@ -30,7 +30,7 @@ export class AwsS3Bucket {
     });
   }
 
-  public async get(key: string): Promise<ByteStream | undefined> {
+  async get(key: string): Promise<ByteStream | undefined> {
     const response = await this.client.fetch(this.getUrl(key));
 
     if (response.status === 404) {
@@ -42,7 +42,7 @@ export class AwsS3Bucket {
     return response.body ?? undefined;
   }
 
-  public async set(key: string, value: Uint8Array): Promise<void> {
+  async set(key: string, value: Uint8Array): Promise<void> {
     const response = await this.client.fetch(this.getUrl(key), {
       body: value as Uint8Array<ArrayBuffer>,
       method: "put",
@@ -53,7 +53,7 @@ export class AwsS3Bucket {
     }
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     const response = await this.client.fetch(this.getUrl(key), {
       method: "delete",
     });

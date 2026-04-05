@@ -33,15 +33,12 @@ export class WikipediaPageFetcher {
   private readonly httpClient: JsonHttpClient;
   private readonly cache: Cache<WikipediaPage | null>;
 
-  public constructor(
-    httpClient: JsonHttpClient,
-    cache: Cache<WikipediaPage | null>,
-  ) {
+  constructor(httpClient: JsonHttpClient, cache: Cache<WikipediaPage | null>) {
     this.httpClient = httpClient;
     this.cache = cache;
   }
 
-  public async fetch(word: string): Promise<WikipediaPage | null> {
+  async fetch(word: string): Promise<WikipediaPage | null> {
     return this.cache.getOrSet(word, () => this.fetchWithoutCache(word));
   }
 

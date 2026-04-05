@@ -12,12 +12,12 @@ export class OpenAiSummaryGenerationService
   private readonly chatCompleter: OpenAiChatCompleter;
   private readonly temperature?: number;
 
-  public constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
+  constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
     this.chatCompleter = chatCompleter;
     this.temperature = temperature;
   }
 
-  public async *generate(
+  async *generate(
     word: string,
     definition: WordDefinition,
     options: SummaryOptions = {},

@@ -11,7 +11,7 @@ export class SimilarWordLister {
   private readonly cache: Cache<string[]>;
   private readonly limit: number;
 
-  public constructor(
+  constructor(
     suggestionService: WordSuggestionService,
     cache: Cache<string[]>,
     limit: number,
@@ -21,7 +21,7 @@ export class SimilarWordLister {
     this.limit = limit;
   }
 
-  public async list(word: string): Promise<string[]> {
+  async list(word: string): Promise<string[]> {
     return this.cache.getOrSet(word, () => this.findWithoutCache(word));
   }
 

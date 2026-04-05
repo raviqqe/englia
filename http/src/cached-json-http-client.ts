@@ -5,12 +5,12 @@ export class CachedJsonHttpClient implements JsonHttpClient {
   private readonly client: JsonHttpClient;
   private readonly cache: Cache<unknown>;
 
-  public constructor(client: JsonHttpClient, cache: Cache<unknown>) {
+  constructor(client: JsonHttpClient, cache: Cache<unknown>) {
     this.client = client;
     this.cache = cache;
   }
 
-  public async fetch(url: string): Promise<unknown> {
+  async fetch(url: string): Promise<unknown> {
     return this.cache.getOrSet(url, () => this.client.fetch(url));
   }
 }

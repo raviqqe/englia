@@ -9,11 +9,11 @@ import type { StreamCache } from "./stream-cache.js";
 export class ThesaurusWordStreamCache implements DeletableCache {
   private readonly cache: DeletableCache & StreamCache;
 
-  public constructor(cache: DeletableCache & StreamCache) {
+  constructor(cache: DeletableCache & StreamCache) {
     this.cache = cache;
   }
 
-  public async *getOrSet(
+  async *getOrSet(
     word: string,
     getValue: () => AsyncIterable<ThesaurusWord>,
   ): AsyncIterable<ThesaurusWord> {
@@ -24,7 +24,7 @@ export class ThesaurusWordStreamCache implements DeletableCache {
     );
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     await this.cache.delete(key);
   }
 }

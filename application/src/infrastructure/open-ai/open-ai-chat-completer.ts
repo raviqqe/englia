@@ -9,7 +9,7 @@ export class OpenAiChatCompleter {
   private readonly model: Model;
   private readonly temperature: number;
 
-  public constructor(
+  constructor(
     openAi: OpenAI,
     model: Model = "gpt-5",
     temperature: number = defaultTemperature,
@@ -19,7 +19,7 @@ export class OpenAiChatCompleter {
     this.temperature = temperature;
   }
 
-  public async *complete(
+  async *complete(
     prompt: string,
     temperature: number = this.temperature,
   ): AsyncIterable<string> {

@@ -12,11 +12,11 @@ type FirebaseConfiguration = Required<
 export class FirebaseInitializer {
   private readonly configuration: FirebaseConfiguration;
 
-  public constructor(configuration: FirebaseConfiguration) {
+  constructor(configuration: FirebaseConfiguration) {
     this.configuration = configuration;
   }
 
-  public initialize(): FirebaseApp {
+  initialize(): FirebaseApp {
     // TODO Enable Firestore persistence when its lite version supports it.
     return initializeApp({
       ...this.configuration,

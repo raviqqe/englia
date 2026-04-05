@@ -8,11 +8,11 @@ const url =
 export class WiktionaryWordsOfTheDayService implements WordsOfTheDayService {
   private readonly httpClient: TextHttpClient;
 
-  public constructor(httpClient: TextHttpClient) {
+  constructor(httpClient: TextHttpClient) {
     this.httpClient = httpClient;
   }
 
-  public async fetch(): Promise<string[]> {
+  async fetch(): Promise<string[]> {
     return parseWordsOfTheDay(await this.httpClient.fetch(url));
   }
 }

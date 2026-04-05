@@ -9,23 +9,23 @@ export class CloudflareBindingKvCache<T>
 {
   private readonly namespace: string[];
 
-  public constructor(namespace: string[]) {
+  constructor(namespace: string[]) {
     super();
 
     this.namespace = namespace;
   }
 
-  public async get(key: string): Promise<T | undefined> {
+  async get(key: string): Promise<T | undefined> {
     const value = await CloudflareBinder.kv.get(this.buildKey(key));
 
     return value ? (JSON.parse(value) as T) : undefined;
   }
 
-  public async set(key: string, value: T): Promise<void> {
+  async set(key: string, value: T): Promise<void> {
     await CloudflareBinder.kv.put(this.buildKey(key), JSON.stringify(value));
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     await CloudflareBinder.kv.delete(this.buildKey(key));
   }
 

@@ -8,7 +8,7 @@ export class WordsOfTheDayLister {
   private readonly cache: Cache<string[]>;
   private readonly errorReporter: ErrorReporter;
 
-  public constructor(
+  constructor(
     service: WordsOfTheDayService,
     cache: Cache<string[]>,
     errorReporter: ErrorReporter,
@@ -18,7 +18,7 @@ export class WordsOfTheDayLister {
     this.errorReporter = errorReporter;
   }
 
-  public async list(): Promise<string[]> {
+  async list(): Promise<string[]> {
     const today = this.getKey(domain.today());
     const value = await this.cache.get(today);
 

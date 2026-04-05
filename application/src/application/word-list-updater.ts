@@ -8,7 +8,7 @@ export class WordListUpdater {
   private readonly authenticationController: AuthenticationController;
   private readonly wordListRepository: WordListRepository;
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
@@ -16,10 +16,7 @@ export class WordListUpdater {
     this.wordListRepository = wordListRepository;
   }
 
-  public async update(
-    id: string,
-    update: Partial<WordListUpdate>,
-  ): Promise<void> {
+  async update(id: string, update: Partial<WordListUpdate>): Promise<void> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     }

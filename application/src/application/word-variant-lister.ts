@@ -4,11 +4,11 @@ import type { DictionaryService } from "~/infrastructure.js";
 export class WordVariantLister {
   private readonly dictionaryService: DictionaryService;
 
-  public constructor(dictionaryService: DictionaryService) {
+  constructor(dictionaryService: DictionaryService) {
     this.dictionaryService = dictionaryService;
   }
 
-  public async list(word: string): Promise<string[]> {
+  async list(word: string): Promise<string[]> {
     word = normalizeText(word);
 
     if (!word) {

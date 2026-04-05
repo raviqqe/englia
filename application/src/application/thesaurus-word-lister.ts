@@ -8,7 +8,7 @@ export class ThesaurusWordLister {
   private readonly existenceChecker: WordExistenceChecker;
   private readonly canonicalFormFinder: CanonicalFormFinder;
 
-  public constructor(
+  constructor(
     service: ThesaurusService,
     existenceChecker: WordExistenceChecker,
     canonicalFormFinder: CanonicalFormFinder,
@@ -18,7 +18,7 @@ export class ThesaurusWordLister {
     this.canonicalFormFinder = canonicalFormFinder;
   }
 
-  public async *list(word: string): AsyncIterable<ThesaurusWord> {
+  async *list(word: string): AsyncIterable<ThesaurusWord> {
     const canonicalForm = await this.canonicalFormFinder.find(word);
 
     if (!canonicalForm) {

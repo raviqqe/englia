@@ -7,7 +7,7 @@ export class FlashcardWordListLister {
   private readonly wordListLister: WordListLister;
   private readonly wordListRepository: WordListRepository;
 
-  public constructor(
+  constructor(
     wordListLister: WordListLister,
     wordListRepository: WordListRepository,
   ) {
@@ -15,7 +15,7 @@ export class FlashcardWordListLister {
     this.wordListRepository = wordListRepository;
   }
 
-  public list(): AsyncIterable<WordList[]> {
+  list(): AsyncIterable<WordList[]> {
     return filter(this.listRaw(), (lists) => lists.length);
   }
 

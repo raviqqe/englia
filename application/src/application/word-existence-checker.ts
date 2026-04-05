@@ -5,11 +5,11 @@ import type { DictionaryService } from "~/infrastructure.js";
 export class WordExistenceChecker {
   private readonly dictionaryService: DictionaryService;
 
-  public constructor(dictionaryService: DictionaryService) {
+  constructor(dictionaryService: DictionaryService) {
     this.dictionaryService = dictionaryService;
   }
 
-  public async check(word: string): Promise<boolean> {
+  async check(word: string): Promise<boolean> {
     word = normalizeText(word);
 
     return !!(word && (await this.dictionaryService.search(word)));

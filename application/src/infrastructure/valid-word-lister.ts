@@ -25,7 +25,7 @@ export class ValidWordLister {
   private readonly namespaceId: string;
   private readonly concurrency: number;
 
-  public constructor(
+  constructor(
     jsonHttpClient: JsonHttpClient,
     wordExistenceChecker: WordExistenceChecker,
     accountId: string,
@@ -41,7 +41,7 @@ export class ValidWordLister {
     this.concurrency = concurrency;
   }
 
-  public async list(
+  async list(
     cursor?: string,
   ): Promise<{ cursor: string | null; words: string[] }> {
     const url = new URL(

@@ -30,13 +30,13 @@ export class FirestoreSearchHistoryRepository
   private readonly auth: Auth;
   private readonly batchSize: number;
 
-  public constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
+  constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
     this.firestore = getFirestore(app);
     this.auth = auth;
     this.batchSize = batchSize;
   }
 
-  public async *list(): AsyncIterable<SavedWord[]> {
+  async *list(): AsyncIterable<SavedWord[]> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
@@ -55,14 +55,14 @@ export class FirestoreSearchHistoryRepository
     }
   }
 
-  public async create(word: string): Promise<void> {
+  async create(word: string): Promise<void> {
     await setDoc(doc(this.collection(), word), {
       time: Timestamp.now(),
       word,
     });
   }
 
-  public async delete(): Promise<void> {
+  async delete(): Promise<void> {
     await runTransaction(this.firestore, async (transaction) => {
       for (const snapshot of (await getDocs(this.collection())).docs) {
         transaction.delete(snapshot.ref);

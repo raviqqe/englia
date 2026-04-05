@@ -13,12 +13,12 @@ export class ScreenshotCapturer {
   private readonly baseUrl: string;
   private readonly directory: string;
 
-  public constructor(domain: string, directory: string) {
+  constructor(domain: string, directory: string) {
     this.baseUrl = `https://${domain}`;
     this.directory = directory;
   }
 
-  public async capture(
+  async capture(
     path: string,
     { height, scale, width }: ScreenshotConfiguration,
   ): Promise<void> {

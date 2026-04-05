@@ -8,7 +8,7 @@ export class SignInHandler {
   private readonly authenticationController: AuthenticationController;
   private readonly caches: CachedRepository[];
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     caches: CachedRepository[],
   ) {
@@ -16,7 +16,7 @@ export class SignInHandler {
     this.caches = caches;
   }
 
-  public async signIn(provider: AuthenticationProvider): Promise<void> {
+  async signIn(provider: AuthenticationProvider): Promise<void> {
     await Promise.all(this.caches.map((cache) => cache.clearCache()));
 
     await this.authenticationController.signIn(provider);

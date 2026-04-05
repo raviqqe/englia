@@ -11,7 +11,7 @@ export class SearchHistoryLister {
   private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
   private readonly limit: number;
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     localSearchHistoryRepository: SearchHistoryRepository,
     remoteSearchHistoryRepository: SearchHistoryRepository,
@@ -23,7 +23,7 @@ export class SearchHistoryLister {
     this.limit = limit;
   }
 
-  public async *list(): AsyncIterable<SavedWord[]> {
+  async *list(): AsyncIterable<SavedWord[]> {
     const repository = (await this.authenticationController.isSignedIn())
       ? this.remoteSearchHistoryRepository
       : this.localSearchHistoryRepository;

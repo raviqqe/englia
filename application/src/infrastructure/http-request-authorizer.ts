@@ -4,11 +4,11 @@ import { type Auth, getAuth } from "firebase-admin/auth";
 export class HttpRequestAuthorizer {
   private readonly auth: Auth;
 
-  public constructor(app: App) {
+  constructor(app: App) {
     this.auth = getAuth(app);
   }
 
-  public async authorize(header: string | null): Promise<string> {
+  async authorize(header: string | null): Promise<string> {
     if (!header || Array.isArray(header)) {
       throw new Error(`Invalid authorization header: ${String(header)}`);
     }
