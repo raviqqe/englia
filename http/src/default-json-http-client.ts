@@ -7,11 +7,11 @@ import type {
 export class DefaultJsonHttpClient implements JsonHttpClient {
   private readonly client: HttpClient;
 
-  public constructor(client: HttpClient) {
+  constructor(client: HttpClient) {
     this.client = client;
   }
 
-  public async fetch(
+  async fetch(
     url: string,
     { body, headers, ...rest }: JsonHttpRequestOptions = {},
   ): Promise<unknown> {

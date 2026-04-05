@@ -11,7 +11,7 @@ import type { WordListRepository } from "./word-list-repository.js";
 export class CachedWordListRepository
   implements CachedRepository, WordListRepository
 {
-  public readonly countWords = defer<number, (id: string) => Promise<number>>(
+  readonly countWords = defer<number, (id: string) => Promise<number>>(
     (id: string) => this.repository.countWords(id),
   );
 
@@ -19,23 +19,23 @@ export class CachedWordListRepository
   private lists: Record<string, WordList> = {};
   private words: Record<string, Set<string>> = {};
 
-  public constructor(repository: WordListRepository) {
+  constructor(repository: WordListRepository) {
     this.repository = repository;
   }
 
-  public list(): AsyncIterable<WordList[]> {
+  list(): AsyncIterable<WordList[]> {
     return filter(this.listRaw(), (lists) => !!lists.length);
   }
 
-  public async count(): Promise<number> {
+  async count(): Promise<number> {
     return this.repository.count();
   }
 
-  public async find(id: string): Promise<WordList | null> {
+  async find(id: string): Promise<WordList | null> {
     return this.lists[id] ?? this.repository.find(id);
   }
 
-  public async create(input: WordListInput): Promise<string> {
+  async create(input: WordListInput): Promise<string> {
     const id = await this.repository.create(input);
     const list = await this.repository.find(id);
 
@@ -46,10 +46,7 @@ export class CachedWordListRepository
     return id;
   }
 
-  public async update(
-    id: string,
-    update: Partial<WordListUpdate>,
-  ): Promise<void> {
+  async update(id: string, update: Partial<WordListUpdate>): Promise<void> {
     await this.repository.update(id, update);
 
     const list = this.lists[id];
@@ -61,17 +58,17 @@ export class CachedWordListRepository
     this.lists[id] = { ...list, ...update };
   }
 
-  public async delete(id: string): Promise<void> {
+  async delete(id: string): Promise<void> {
     await this.repository.delete(id);
 
     delete this.lists[id];
   }
 
-  public listWords(id: string): AsyncIterable<string[]> {
+  listWords(id: string): AsyncIterable<string[]> {
     return filter(this.listRawWords(id), (words) => !!words.length);
   }
 
-  public async listAllWords(id: string): Promise<string[]> {
+  async listAllWords(id: string): Promise<string[]> {
     const count = await this.countWords(id);
     const set = this.words[id];
 
@@ -88,23 +85,23 @@ export class CachedWordListRepository
     return words.sort();
   }
 
-  public async createWord(id: string, word: string): Promise<void> {
+  async createWord(id: string, word: string): Promise<void> {
     await this.repository.createWord(id, word);
 
     (this.words[id] ??= new Set()).add(word);
   }
 
-  public async deleteWord(id: string, word: string): Promise<void> {
+  async deleteWord(id: string, word: string): Promise<void> {
     await this.repository.deleteWord(id, word);
 
     (this.words[id] ??= new Set()).delete(word);
   }
 
-  public async containsWord(id: string, word: string): Promise<boolean> {
+  async containsWord(id: string, word: string): Promise<boolean> {
     return this.words[id]?.has(word) || this.repository.containsWord(id, word);
   }
 
-  public async clearCache(): Promise<void> {
+  async clearCache(): Promise<void> {
     this.lists = {};
     this.words = {};
   }

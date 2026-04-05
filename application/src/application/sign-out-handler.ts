@@ -7,7 +7,7 @@ export class SignOutHandler {
   private readonly authenticationController: AuthenticationController;
   private readonly caches: CachedRepository[];
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     caches: CachedRepository[],
   ) {
@@ -15,7 +15,7 @@ export class SignOutHandler {
     this.caches = caches;
   }
 
-  public async signOut(): Promise<void> {
+  async signOut(): Promise<void> {
     await this.authenticationController.signOut();
 
     await Promise.all(this.caches.map((cache) => cache.clearCache()));

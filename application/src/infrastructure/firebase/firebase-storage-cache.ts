@@ -7,14 +7,14 @@ export class FirebaseStorageCache<T> extends Cache<T> {
   private readonly storage: Storage;
   private readonly directoryName: string;
 
-  public constructor(app: App, directoryName: string) {
+  constructor(app: App, directoryName: string) {
     super();
 
     this.storage = getStorage(app);
     this.directoryName = directoryName;
   }
 
-  public async get(key: string): Promise<T | undefined> {
+  async get(key: string): Promise<T | undefined> {
     const file = this.getFile(key);
 
     if (!(await file.exists())[0]) {
@@ -26,7 +26,7 @@ export class FirebaseStorageCache<T> extends Cache<T> {
     return JSON.parse(buffer.toString()) as T;
   }
 
-  public async set(key: string, data: T): Promise<void> {
+  async set(key: string, data: T): Promise<void> {
     await this.getFile(key).save(JSON.stringify(data));
   }
 

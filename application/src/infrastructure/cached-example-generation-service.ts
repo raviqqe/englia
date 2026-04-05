@@ -9,12 +9,12 @@ export class CachedExampleGenerationService
   private readonly service: ExampleGenerationService;
   private readonly cache: ExampleCache;
 
-  public constructor(service: ExampleGenerationService, cache: ExampleCache) {
+  constructor(service: ExampleGenerationService, cache: ExampleCache) {
     this.service = service;
     this.cache = cache;
   }
 
-  public async *generate(
+  async *generate(
     word: string,
     variants: string[],
     options: ExampleOptions,

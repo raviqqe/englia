@@ -22,11 +22,11 @@ const responseType = union([
 export class WiktionaryPageFetcher {
   private readonly client: JsonHttpClient;
 
-  public constructor(client: JsonHttpClient) {
+  constructor(client: JsonHttpClient) {
     this.client = client;
   }
 
-  public async fetch(word: string): Promise<string | null> {
+  async fetch(word: string): Promise<string | null> {
     word = word.trim();
 
     if (!word) {

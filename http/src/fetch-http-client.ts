@@ -4,14 +4,11 @@ import { HttpError } from "./http-error.js";
 export class FetchHttpClient implements HttpClient {
   private readonly headers: HeadersInit;
 
-  public constructor(headers?: HeadersInit) {
+  constructor(headers?: HeadersInit) {
     this.headers = headers ?? {};
   }
 
-  public async fetch(
-    url: string,
-    options?: HttpRequestOptions,
-  ): Promise<Response> {
+  async fetch(url: string, options?: HttpRequestOptions): Promise<Response> {
     const response = await fetch(url, {
       ...options,
       headers: {

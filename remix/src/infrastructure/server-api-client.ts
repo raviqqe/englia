@@ -8,21 +8,19 @@ import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.j
 export class ServerApiClient implements application.ServerApiClient {
   private readonly client: Client;
 
-  public constructor(baseUrl: string) {
+  constructor(baseUrl: string) {
     this.client = new Client({ baseUrl });
   }
 
-  public findWordDefinition(word: string): Promise<WordDefinition | null> {
+  findWordDefinition(word: string): Promise<WordDefinition | null> {
     return this.client.query<definitionApi.Get>("/api/definitions", word);
   }
 
-  public listSimilarWords(word: string): Promise<string[]> {
+  listSimilarWords(word: string): Promise<string[]> {
     return this.client.query<similarWordApi.Get>("/api/similar-words", word);
   }
 
-  public findWikipediaPage(
-    word: string,
-  ): Promise<application.WikipediaPage | null> {
+  findWikipediaPage(word: string): Promise<application.WikipediaPage | null> {
     return this.client.query<wikipediaPageApi.Get>(
       "/api/wikipedia/pages",
       word,

@@ -11,27 +11,24 @@ export class ObjectStorageStreamCache
   private readonly cache: Cache<string> & DeletableCache;
   private readonly storage: ObjectStorage;
 
-  public constructor(
-    cache: Cache<string> & DeletableCache,
-    storage: ObjectStorage,
-  ) {
+  constructor(cache: Cache<string> & DeletableCache, storage: ObjectStorage) {
     super();
 
     this.cache = cache;
     this.storage = storage;
   }
 
-  public async get(key: string): Promise<ByteStream | undefined> {
+  async get(key: string): Promise<ByteStream | undefined> {
     const id = await this.cache.get(key);
 
     return id ? this.storage.get(id) : undefined;
   }
 
-  public async set(key: string, value: ByteStream): Promise<void> {
+  async set(key: string, value: ByteStream): Promise<void> {
     await this.cache.set(key, await this.storage.set(value));
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     const id = await this.cache.get(key);
 
     if (!id) {

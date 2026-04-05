@@ -16,7 +16,7 @@ export class CacheInitializer {
   private readonly domain: string;
   private readonly concurrency: number;
 
-  public constructor(
+  constructor(
     frequentWordLister: FrequentWordLister,
     client: HttpClient,
     logger: Logger,
@@ -30,7 +30,7 @@ export class CacheInitializer {
     this.concurrency = concurrency;
   }
 
-  public async initialize(options: Options = {}): Promise<void> {
+  async initialize(options: Options = {}): Promise<void> {
     const { limit, offset } = {
       limit: Number.POSITIVE_INFINITY,
       offset: 0,

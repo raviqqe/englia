@@ -7,7 +7,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
   readonly #authenticationController: AuthenticationController;
   #userId: string | null = null;
 
-  public constructor(
+  constructor(
     apiKey: string,
     authenticationController: AuthenticationController,
   ) {
@@ -15,7 +15,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
     this.#authenticationController = authenticationController;
   }
 
-  public async purchaseSubscription(): Promise<void> {
+  async purchaseSubscription(): Promise<void> {
     const rcPackage = await this.#getPackage();
 
     if (rcPackage) {
@@ -23,7 +23,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
     }
   }
 
-  public async cancelSubscription(): Promise<void> {
+  async cancelSubscription(): Promise<void> {
     const info = await this.#purchases?.getCustomerInfo();
 
     if (info?.managementURL) {
@@ -31,7 +31,7 @@ export class RevenuecatPurchaseController implements PurchaseController {
     }
   }
 
-  public async getPrice(): Promise<Price | null> {
+  async getPrice(): Promise<Price | null> {
     const price = (await this.#getPackage())?.webBillingProduct?.price;
 
     return price
@@ -42,12 +42,12 @@ export class RevenuecatPurchaseController implements PurchaseController {
       : null;
   }
 
-  public async isSubscriptionPurchased(): Promise<boolean> {
+  async isSubscriptionPurchased(): Promise<boolean> {
     return !!(await this.#purchases?.getCustomerInfo())?.activeSubscriptions
       .size;
   }
 
-  public async isAvailable(): Promise<boolean> {
+  async isAvailable(): Promise<boolean> {
     const isPwa = window.matchMedia("(display-mode: standalone)").matches;
     return !isPwa && !!(await this.#getPackage());
   }

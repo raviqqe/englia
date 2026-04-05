@@ -8,7 +8,7 @@ export class WordListLister {
   private readonly authenticationController: AuthenticationController;
   private readonly wordListRepository: WordListRepository;
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
@@ -16,7 +16,7 @@ export class WordListLister {
     this.wordListRepository = wordListRepository;
   }
 
-  public async *list(): AsyncIterable<WordList[]> {
+  async *list(): AsyncIterable<WordList[]> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in.");
     }

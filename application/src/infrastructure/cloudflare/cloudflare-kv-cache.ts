@@ -19,7 +19,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   private readonly namespaceId: string;
   private readonly namespace: string[];
 
-  public constructor(
+  constructor(
     accountId: string,
     apiToken: string,
     namespaceId: string,
@@ -37,7 +37,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
     };
   }
 
-  public async get(key: string): Promise<T | undefined> {
+  async get(key: string): Promise<T | undefined> {
     const body = (await (
       await fetch(this.buildUrl(key), { headers: this.headers })
     ).json()) as unknown;
@@ -51,7 +51,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
     return body as T;
   }
 
-  public async set(key: string, value: T): Promise<void> {
+  async set(key: string, value: T): Promise<void> {
     await fetch(this.buildUrl(key), {
       body: JSON.stringify(value),
       headers: this.headers,
@@ -59,7 +59,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
     });
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     await fetch(this.buildUrl(key), {
       headers: this.headers,
       method: "delete",

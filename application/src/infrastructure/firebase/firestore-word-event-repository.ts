@@ -16,18 +16,18 @@ export class FirestoreWordEventRepository implements WordEventRepository {
   private readonly firestore: Firestore;
   private readonly collectionPath: string;
 
-  public constructor(app: App, collectionPath: string) {
+  constructor(app: App, collectionPath: string) {
     this.firestore = getFirestore(app);
     this.collectionPath = collectionPath;
   }
 
-  public async list(): Promise<string[]> {
+  async list(): Promise<string[]> {
     return (await this.collection().orderBy("time", "desc").get()).docs.map(
       (document) => document.data().word,
     );
   }
 
-  public async create(word: string): Promise<void> {
+  async create(word: string): Promise<void> {
     await this.collection().doc(word).set({
       time: Timestamp.now(),
       word,

@@ -5,7 +5,7 @@ import { join } from "node:path";
 const basePath = "/tmp/englia";
 
 export class GoogleServiceAccountInitializer {
-  public async initialize(name: string): Promise<string | undefined> {
+  async initialize(name: string): Promise<string | undefined> {
     const path = join(basePath, `${name.toLowerCase()}.json`);
     const json = process.env[name];
 

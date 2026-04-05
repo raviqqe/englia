@@ -27,7 +27,7 @@ export class FirebaseAuthenticationController
   private readonly auth: Auth;
   private signedIn: boolean | null = null;
 
-  public constructor(auth: Auth) {
+  constructor(auth: Auth) {
     this.auth = auth;
     this.auth.onAuthStateChanged((user) => {
       this.signedIn = !!user;
@@ -35,7 +35,7 @@ export class FirebaseAuthenticationController
   }
 
   // https://github.com/firebase/firebase-js-sdk/issues/4946
-  public static buildAuth(app: FirebaseApp): Auth {
+  static buildAuth(app: FirebaseApp): Auth {
     return FirebaseAuthenticationController.isPopupAvailable()
       ? initializeAuth(app, {
           persistence: [
@@ -51,7 +51,7 @@ export class FirebaseAuthenticationController
     return !isFirefox && !isEdge && !isSafari && !isIOS;
   }
 
-  public async signIn(providerType: AuthenticationProvider): Promise<void> {
+  async signIn(providerType: AuthenticationProvider): Promise<void> {
     let provider: AuthProvider;
 
     switch (providerType) {
@@ -86,7 +86,7 @@ export class FirebaseAuthenticationController
     }
   }
 
-  public async signOut(): Promise<void> {
+  async signOut(): Promise<void> {
     await this.auth.signOut();
 
     while (this.signedIn) {
@@ -94,7 +94,7 @@ export class FirebaseAuthenticationController
     }
   }
 
-  public async deleteAccount(): Promise<void> {
+  async deleteAccount(): Promise<void> {
     const user = this.auth.currentUser;
 
     if (user) {
@@ -102,13 +102,13 @@ export class FirebaseAuthenticationController
     }
   }
 
-  public getUserId(): string | null {
+  getUserId(): string | null {
     return this.auth.currentUser?.email?.includes("raviqqe")
       ? (this.auth.currentUser?.uid ?? null)
       : null;
   }
 
-  public async isSignedIn(): Promise<boolean> {
+  async isSignedIn(): Promise<boolean> {
     while (this.signedIn === null) {
       await sleep(statusCheckDelay);
     }

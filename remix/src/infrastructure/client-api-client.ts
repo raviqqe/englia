@@ -14,11 +14,11 @@ import type * as variantApi from "~/app/routes/api.variants/route.js";
 export class ClientApiClient implements infrastructure.ClientApiClient {
   private readonly client: Client;
 
-  public constructor(baseUrl?: string) {
+  constructor(baseUrl?: string) {
     this.client = new Client({ baseUrl });
   }
 
-  public async findSimpleWordDefinition(
+  async findSimpleWordDefinition(
     word: string,
   ): Promise<SimpleWordDefinition | null> {
     return this.client.query<simpleDefinitionApi.Get>(
@@ -27,18 +27,18 @@ export class ClientApiClient implements infrastructure.ClientApiClient {
     );
   }
 
-  public async suggestWords(word: string): Promise<string[]> {
+  async suggestWords(word: string): Promise<string[]> {
     return this.client.query<suggestionApi.Get>("/api/suggestions", word);
   }
 
-  public async listPartsOfSpeech(word: string): Promise<string[] | null> {
+  async listPartsOfSpeech(word: string): Promise<string[] | null> {
     return this.client.query<partOfSpeechApi.Get>(
       "/api/parts-of-speech/v2",
       word,
     );
   }
 
-  public async listDescriptions(
+  async listDescriptions(
     word: string,
     options: { partOfSpeech?: string } = {},
   ): Promise<string[]> {
@@ -48,19 +48,19 @@ export class ClientApiClient implements infrastructure.ClientApiClient {
     });
   }
 
-  public async listWordVariants(word: string): Promise<string[]> {
+  async listWordVariants(word: string): Promise<string[]> {
     return this.client.query<variantApi.Get>("/api/variants", word);
   }
 
-  public async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
+  async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
     yield* this.client.queryStream<synonymApi.Get>("/api/synonyms", word);
   }
 
-  public async *listAntonyms(word: string): AsyncIterable<ThesaurusWord> {
+  async *listAntonyms(word: string): AsyncIterable<ThesaurusWord> {
     yield* this.client.queryStream<antonymApi.Get>("/api/antonyms", word);
   }
 
-  public async *listExamples(
+  async *listExamples(
     word: string,
     options: ExampleOptions,
   ): AsyncIterable<string> {

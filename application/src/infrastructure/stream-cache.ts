@@ -2,7 +2,7 @@ import { toStream } from "@raviqqe/loscore/async";
 import type { ByteStream } from "./byte-stream.js";
 
 export abstract class StreamCache {
-  public async getOrSet(
+  async getOrSet(
     key: string,
     getValue: () => Promise<ByteStream>,
   ): Promise<ByteStream> {
@@ -25,6 +25,6 @@ export abstract class StreamCache {
     );
   }
 
-  public abstract get(key: string): Promise<ByteStream | undefined>;
-  public abstract set(key: string, value: ByteStream): Promise<void>;
+  abstract get(key: string): Promise<ByteStream | undefined>;
+  abstract set(key: string, value: ByteStream): Promise<void>;
 }

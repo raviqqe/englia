@@ -8,7 +8,7 @@ export class SummaryFinder {
   private readonly summaryGenerationService: SummaryGenerationService;
   private readonly dictionaryService: DictionaryService;
 
-  public constructor(
+  constructor(
     summaryGenerationService: SummaryGenerationService,
     dictionaryService: DictionaryService,
   ) {
@@ -16,7 +16,7 @@ export class SummaryFinder {
     this.dictionaryService = dictionaryService;
   }
 
-  public async *find(
+  async *find(
     word: string,
     options: SummaryOptions = {},
   ): AsyncIterable<string> {

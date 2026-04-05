@@ -13,7 +13,7 @@ export class CachedSummaryGenerationService
   private readonly cache: SummaryCache;
   private readonly minimumCharacterCount: number;
 
-  public constructor(
+  constructor(
     service: SummaryGenerationService,
     cache: SummaryCache,
     minimumCharacterCount: number,
@@ -23,7 +23,7 @@ export class CachedSummaryGenerationService
     this.minimumCharacterCount = minimumCharacterCount;
   }
 
-  public async *generate(
+  async *generate(
     word: string,
     definition: WordDefinition,
     options: SummaryOptions = {},

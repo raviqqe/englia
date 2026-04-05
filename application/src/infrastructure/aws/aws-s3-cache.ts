@@ -5,13 +5,13 @@ import type { AwsS3Bucket } from "./aws-s3-bucket.js";
 export class AwsS3Cache<T> extends Cache<T> {
   private readonly bucket: AwsS3Bucket;
 
-  public constructor(bucket: AwsS3Bucket) {
+  constructor(bucket: AwsS3Bucket) {
     super();
 
     this.bucket = bucket;
   }
 
-  public async get(key: string): Promise<T | undefined> {
+  async get(key: string): Promise<T | undefined> {
     const stream = await this.bucket.get(key);
 
     return (
@@ -24,11 +24,11 @@ export class AwsS3Cache<T> extends Cache<T> {
     );
   }
 
-  public async set(key: string, value: T): Promise<void> {
+  async set(key: string, value: T): Promise<void> {
     await this.bucket.set(key, new TextEncoder().encode(JSON.stringify(value)));
   }
 
-  public async delete(key: string): Promise<void> {
+  async delete(key: string): Promise<void> {
     await this.bucket.delete(key);
   }
 }

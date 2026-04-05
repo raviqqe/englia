@@ -43,7 +43,7 @@ export class FirestoreWordListRepository implements WordListRepository {
   private readonly listBatchSize: number;
   private readonly wordBatchSize: number;
 
-  public constructor(
+  constructor(
     app: FirebaseApp,
     auth: Auth,
     listBatchSize: number,
@@ -55,11 +55,11 @@ export class FirestoreWordListRepository implements WordListRepository {
     this.wordBatchSize = wordBatchSize;
   }
 
-  public async find(id: string): Promise<WordList | null> {
+  async find(id: string): Promise<WordList | null> {
     return this.convertSnapshot(await getDoc(doc(this.collection(), id)));
   }
 
-  public async *list(): AsyncIterable<WordList[]> {
+  async *list(): AsyncIterable<WordList[]> {
     const listQuery = query(
       this.collection(),
       orderBy("time", "desc"),
@@ -78,11 +78,11 @@ export class FirestoreWordListRepository implements WordListRepository {
     }
   }
 
-  public async count(): Promise<number> {
+  async count(): Promise<number> {
     return (await getCount(query(this.collection()))).data().count;
   }
 
-  public async create(input: WordListInput): Promise<string> {
+  async create(input: WordListInput): Promise<string> {
     const id = window.crypto.randomUUID();
 
     await setDoc(doc(this.collection(), id), {
@@ -93,18 +93,15 @@ export class FirestoreWordListRepository implements WordListRepository {
     return id;
   }
 
-  public async update(
-    id: string,
-    update: Partial<WordListUpdate>,
-  ): Promise<void> {
+  async update(id: string, update: Partial<WordListUpdate>): Promise<void> {
     await updateDoc(doc(this.collection(), id), update);
   }
 
-  public async delete(id: string): Promise<void> {
+  async delete(id: string): Promise<void> {
     await deleteDoc(doc(this.collection(), id));
   }
 
-  public async *listWords(id: string): AsyncIterable<string[]> {
+  async *listWords(id: string): AsyncIterable<string[]> {
     const listQuery = query(
       this.wordCollection(id),
       orderBy("word"),
@@ -119,25 +116,25 @@ export class FirestoreWordListRepository implements WordListRepository {
     }
   }
 
-  public async listAllWords(id: string): Promise<string[]> {
+  async listAllWords(id: string): Promise<string[]> {
     return (
       await getDocs(query(this.wordCollection(id), orderBy("word")))
     ).docs.map((snapshot) => snapshot.data().word);
   }
 
-  public async countWords(id: string): Promise<number> {
+  async countWords(id: string): Promise<number> {
     return (await getCount(query(this.wordCollection(id)))).data().count;
   }
 
-  public async createWord(id: string, word: string): Promise<void> {
+  async createWord(id: string, word: string): Promise<void> {
     await setDoc(doc(this.wordCollection(id), word), { word });
   }
 
-  public async deleteWord(id: string, word: string): Promise<void> {
+  async deleteWord(id: string, word: string): Promise<void> {
     await deleteDoc(doc(this.wordCollection(id), word));
   }
 
-  public async containsWord(id: string, word: string): Promise<boolean> {
+  async containsWord(id: string, word: string): Promise<boolean> {
     return !(
       await getDocs(query(this.wordCollection(id), where("word", "==", word)))
     ).empty;

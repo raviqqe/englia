@@ -6,15 +6,12 @@ export class StreamCachedThesaurusService implements ThesaurusService {
   private readonly service: ThesaurusService;
   private readonly cache: ThesaurusWordStreamCache;
 
-  public constructor(
-    service: ThesaurusService,
-    cache: ThesaurusWordStreamCache,
-  ) {
+  constructor(service: ThesaurusService, cache: ThesaurusWordStreamCache) {
     this.service = service;
     this.cache = cache;
   }
 
-  public async *list(word: string): AsyncIterable<ThesaurusWord> {
+  async *list(word: string): AsyncIterable<ThesaurusWord> {
     const synonyms = [];
 
     for await (const synonym of this.cache.getOrSet(word, () =>

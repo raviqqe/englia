@@ -15,7 +15,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
   private readonly collectionPath: string;
   private readonly version: number;
 
-  public constructor(app: App, collectionPath: string, version: number) {
+  constructor(app: App, collectionPath: string, version: number) {
     super();
 
     this.firestore = getFirestore(app);
@@ -23,7 +23,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
     this.version = version;
   }
 
-  public async get(key: string): Promise<T | undefined> {
+  async get(key: string): Promise<T | undefined> {
     if (!key) {
       return undefined;
     }
@@ -36,7 +36,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
       : undefined;
   }
 
-  public async set(key: string, value: T): Promise<void> {
+  async set(key: string, value: T): Promise<void> {
     if (!key) {
       return;
     }

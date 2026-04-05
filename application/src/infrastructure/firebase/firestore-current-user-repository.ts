@@ -14,12 +14,12 @@ export class FirestoreCurrentUserRepository implements CurrentUserRepository {
   private readonly firestore: Firestore;
   private readonly auth: Auth;
 
-  public constructor(app: FirebaseApp, auth: Auth) {
+  constructor(app: FirebaseApp, auth: Auth) {
     this.firestore = getFirestore(app);
     this.auth = auth;
   }
 
-  public async find(): Promise<User> {
+  async find(): Promise<User> {
     const user = this.auth.currentUser;
 
     if (!user) {

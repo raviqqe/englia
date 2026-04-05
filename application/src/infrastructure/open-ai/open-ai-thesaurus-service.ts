@@ -15,7 +15,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
   private readonly limit: number;
   private readonly antonyms: boolean;
 
-  public constructor(
+  constructor(
     chatCompleter: OpenAiChatCompleter,
     limit: number,
     antonyms: boolean,
@@ -25,7 +25,7 @@ export class OpenAiThesaurusService implements ThesaurusService {
     this.antonyms = antonyms;
   }
 
-  public async *list(input: string): AsyncIterable<ThesaurusWord> {
+  async *list(input: string): AsyncIterable<ThesaurusWord> {
     const words = new Set([input]);
 
     for await (const [probability, word] of map(

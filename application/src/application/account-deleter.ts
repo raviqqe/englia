@@ -8,7 +8,7 @@ export class AccountDeleter {
   private readonly localSearchHistoryRepository: SearchHistoryRepository;
   private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     localSearchHistoryRepository: SearchHistoryRepository,
     remoteSearchHistoryRepository: SearchHistoryRepository,
@@ -18,7 +18,7 @@ export class AccountDeleter {
     this.remoteSearchHistoryRepository = remoteSearchHistoryRepository;
   }
 
-  public async delete(): Promise<void> {
+  async delete(): Promise<void> {
     if (await this.authenticationController.isSignedIn()) {
       await this.remoteSearchHistoryRepository.delete();
       await this.authenticationController.deleteAccount();

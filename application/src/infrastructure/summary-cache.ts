@@ -7,11 +7,11 @@ import type { StreamCache } from "./stream-cache.js";
 export class SummaryCache implements DeletableCache {
   private readonly cache: DeletableCache & StreamCache;
 
-  public constructor(cache: DeletableCache & StreamCache) {
+  constructor(cache: DeletableCache & StreamCache) {
     this.cache = cache;
   }
 
-  public async *getOrSet(
+  async *getOrSet(
     word: string,
     options: SummaryOptions,
     getValue: () => AsyncIterable<string>,
@@ -25,7 +25,7 @@ export class SummaryCache implements DeletableCache {
     ).pipeThrough(new TextDecoderStream());
   }
 
-  public async delete(word: string, options: SummaryOptions): Promise<void> {
+  async delete(word: string, options: SummaryOptions): Promise<void> {
     await this.cache.delete(this.createKey(word, options));
   }
 

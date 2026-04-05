@@ -4,11 +4,11 @@ import type { DictionaryService } from "~/infrastructure.js";
 export class WordDescriptionLister {
   private readonly dictionaryService: DictionaryService;
 
-  public constructor(dictionaryService: DictionaryService) {
+  constructor(dictionaryService: DictionaryService) {
     this.dictionaryService = dictionaryService;
   }
 
-  public async list(
+  async list(
     word: string,
     { partOfSpeech }: { partOfSpeech?: string } = {},
   ): Promise<string[]> {

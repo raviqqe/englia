@@ -16,7 +16,7 @@ export class ExampleLister {
   private readonly canonicalFormFinder: CanonicalFormFinder;
   private readonly eventRepository?: WordEventRepository;
 
-  public constructor(
+  constructor(
     service: ExampleGenerationService,
     wordVariantLister: WordVariantLister,
     canonicalFormFinder: CanonicalFormFinder,
@@ -28,7 +28,7 @@ export class ExampleLister {
     this.eventRepository = eventRepository;
   }
 
-  public async *list(
+  async *list(
     word: string,
     options: ExampleOptions = {},
   ): AsyncIterable<string> {

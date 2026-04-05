@@ -8,7 +8,7 @@ export class WordListCreator {
   private readonly authenticationController: AuthenticationController;
   private readonly wordListRepository: WordListRepository;
 
-  public constructor(
+  constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
@@ -16,7 +16,7 @@ export class WordListCreator {
     this.wordListRepository = wordListRepository;
   }
 
-  public async create(name: string): Promise<void> {
+  async create(name: string): Promise<void> {
     if (!(await this.authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     }
