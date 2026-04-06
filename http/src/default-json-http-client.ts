@@ -5,10 +5,10 @@ import type {
 } from "./json-http-client.js";
 
 export class DefaultJsonHttpClient implements JsonHttpClient {
-  private readonly client: HttpClient;
+  readonly #client: HttpClient;
 
   constructor(client: HttpClient) {
-    this.client = client;
+    this.#client = client;
   }
 
   async fetch(
@@ -16,7 +16,7 @@ export class DefaultJsonHttpClient implements JsonHttpClient {
     { body, headers, ...rest }: JsonHttpRequestOptions = {},
   ): Promise<unknown> {
     return (
-      await this.client.fetch(url, {
+      await this.#client.fetch(url, {
         ...rest,
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         headers: { ...headers, contentType: "application/json" },

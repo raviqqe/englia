@@ -6,45 +6,45 @@ import type { SearchHistoryRepository } from "./search-history-repository.js";
 export class CachedSearchHistoryRepository
   implements CachedRepository, SearchHistoryRepository
 {
-  private readonly repository: SearchHistoryRepository;
-  private words: SavedWord[] = [];
+  readonly #repository: SearchHistoryRepository;
+  #words: SavedWord[] = [];
 
   constructor(repository: SearchHistoryRepository) {
-    this.repository = repository;
+    this.#repository = repository;
   }
 
   list(): AsyncIterable<SavedWord[]> {
-    return filter(this.listRaw(), (words) => words.length);
+    return filter(this.#listRaw(), (words) => words.length);
   }
 
   async create(word: string): Promise<void> {
-    this.words = [
+    this.#words = [
       { time: new Date(), word },
-      ...this.words.filter((saved) => saved.word !== word),
+      ...this.#words.filter((saved) => saved.word !== word),
     ];
 
-    await this.repository.create(word);
+    await this.#repository.create(word);
   }
 
   async delete(): Promise<void> {
-    this.words = [];
+    this.#words = [];
 
-    await this.repository.delete();
+    await this.#repository.delete();
   }
 
   async clearCache(): Promise<void> {
-    this.words = [];
+    this.#words = [];
   }
 
-  private async *listRaw(): AsyncIterable<SavedWord[]> {
-    yield this.words;
+  async *#listRaw(): AsyncIterable<SavedWord[]> {
+    yield this.#words;
 
     for await (const words of flatSlice(
-      this.repository.list(),
-      this.words.length,
+      this.#repository.list(),
+      this.#words.length,
       Number.POSITIVE_INFINITY,
     )) {
-      this.words.push(...words);
+      this.#words.push(...words);
       yield words;
     }
   }

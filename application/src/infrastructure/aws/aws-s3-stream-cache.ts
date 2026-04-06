@@ -4,23 +4,23 @@ import { StreamCache } from "../stream-cache.js";
 import type { AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3StreamCache extends StreamCache {
-  private readonly bucket: AwsS3Bucket;
+  readonly #bucket: AwsS3Bucket;
 
   constructor(bucket: AwsS3Bucket) {
     super();
 
-    this.bucket = bucket;
+    this.#bucket = bucket;
   }
 
   async get(key: string): Promise<ByteStream | undefined> {
-    return this.bucket.get(key);
+    return this.#bucket.get(key);
   }
 
   async set(key: string, value: ByteStream): Promise<void> {
-    await this.bucket.set(key, await collectUint8Array(value));
+    await this.#bucket.set(key, await collectUint8Array(value));
   }
 
   async delete(key: string): Promise<void> {
-    await this.bucket.delete(key);
+    await this.#bucket.delete(key);
   }
 }

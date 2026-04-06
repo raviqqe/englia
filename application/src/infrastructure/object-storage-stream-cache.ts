@@ -8,34 +8,34 @@ export class ObjectStorageStreamCache
   extends StreamCache
   implements DeletableCache
 {
-  private readonly cache: Cache<string> & DeletableCache;
-  private readonly storage: ObjectStorage;
+  readonly #cache: Cache<string> & DeletableCache;
+  readonly #storage: ObjectStorage;
 
   constructor(cache: Cache<string> & DeletableCache, storage: ObjectStorage) {
     super();
 
-    this.cache = cache;
-    this.storage = storage;
+    this.#cache = cache;
+    this.#storage = storage;
   }
 
   async get(key: string): Promise<ByteStream | undefined> {
-    const id = await this.cache.get(key);
+    const id = await this.#cache.get(key);
 
-    return id ? this.storage.get(id) : undefined;
+    return id ? this.#storage.get(id) : undefined;
   }
 
   async set(key: string, value: ByteStream): Promise<void> {
-    await this.cache.set(key, await this.storage.set(value));
+    await this.#cache.set(key, await this.#storage.set(value));
   }
 
   async delete(key: string): Promise<void> {
-    const id = await this.cache.get(key);
+    const id = await this.#cache.get(key);
 
     if (!id) {
       return;
     }
 
-    await this.cache.delete(key);
-    await this.storage.delete(id);
+    await this.#cache.delete(key);
+    await this.#storage.delete(id);
   }
 }

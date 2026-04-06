@@ -10,11 +10,11 @@ interface Options {
 }
 
 export class CacheInitializer {
-  private readonly frequentWordLister: FrequentWordLister;
-  private readonly client: HttpClient;
-  private readonly logger: Logger;
-  private readonly domain: string;
-  private readonly concurrency: number;
+  readonly #frequentWordLister: FrequentWordLister;
+  readonly #client: HttpClient;
+  readonly #logger: Logger;
+  readonly #domain: string;
+  readonly #concurrency: number;
 
   constructor(
     frequentWordLister: FrequentWordLister,
@@ -23,11 +23,11 @@ export class CacheInitializer {
     domain: string,
     concurrency: number,
   ) {
-    this.frequentWordLister = frequentWordLister;
-    this.client = client;
-    this.logger = logger;
-    this.domain = domain;
-    this.concurrency = concurrency;
+    this.#frequentWordLister = frequentWordLister;
+    this.#client = client;
+    this.#logger = logger;
+    this.#domain = domain;
+    this.#concurrency = concurrency;
   }
 
   async initialize(options: Options = {}): Promise<void> {
@@ -36,10 +36,10 @@ export class CacheInitializer {
       offset: 0,
       ...options,
     };
-    const words = await this.frequentWordLister.list();
+    const words = await this.#frequentWordLister.list();
 
     for await (const { error, index, word } of asyncPool(
-      this.concurrency,
+      this.#concurrency,
       [
         ...uniqueBy(
           [...words.entries()]
@@ -61,7 +61,7 @@ export class CacheInitializer {
         let error = null;
 
         try {
-          await this.client.fetch(this.createUrl(word));
+          await this.#client.fetch(this.#createUrl(word));
         } catch (newError) {
           error = newError;
         }
@@ -69,15 +69,15 @@ export class CacheInitializer {
         return { error, index, word };
       },
     )) {
-      this.logger.log(index, "/", words.length, "\t", word);
+      this.#logger.log(index, "/", words.length, "\t", word);
 
       if (error) {
-        this.logger.log(error);
+        this.#logger.log(error);
       }
     }
   }
 
-  private createUrl(word: string): string {
-    return `https://${this.domain}/definition/${word}`;
+  #createUrl(word: string): string {
+    return `https://${this.#domain}/definition/${word}`;
   }
 }

@@ -5,14 +5,14 @@ import {
 import type { DictionaryService } from "~/infrastructure.js";
 
 export class SimpleWordDefinitionFinder {
-  private readonly dictionaryService: DictionaryService;
+  readonly #dictionaryService: DictionaryService;
 
   constructor(dictionaryService: DictionaryService) {
-    this.dictionaryService = dictionaryService;
+    this.#dictionaryService = dictionaryService;
   }
 
   async find(word: string): Promise<SimpleWordDefinition | null> {
-    const definition = await this.dictionaryService.search(word);
+    const definition = await this.#dictionaryService.search(word);
 
     return definition && convertToSimpleDefinition(definition);
   }

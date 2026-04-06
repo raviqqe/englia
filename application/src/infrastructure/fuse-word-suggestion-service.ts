@@ -9,10 +9,10 @@ interface FuseIndex {
 }
 
 export class FuseWordSuggestionService implements WordSuggestionService {
-  private readonly fuse: Fuse<string>;
+  readonly #fuse: Fuse<string>;
 
   constructor(words: string[], index: FuseIndex) {
-    this.fuse = new Fuse(words, options, Fuse.parseIndex(index));
+    this.#fuse = new Fuse(words, options, Fuse.parseIndex(index));
   }
 
   static createIndex(words: string[]): FuseIndex {
@@ -20,6 +20,6 @@ export class FuseWordSuggestionService implements WordSuggestionService {
   }
 
   async suggest(text: string): Promise<string[]> {
-    return this.fuse.search(text).map(({ item }) => item);
+    return this.#fuse.search(text).map(({ item }) => item);
   }
 }

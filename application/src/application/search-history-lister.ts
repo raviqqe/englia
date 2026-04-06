@@ -6,10 +6,10 @@ import type {
 } from "~/infrastructure.js";
 
 export class SearchHistoryLister {
-  private readonly authenticationController: AuthenticationController;
-  private readonly localSearchHistoryRepository: SearchHistoryRepository;
-  private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
-  private readonly limit: number;
+  readonly #authenticationController: AuthenticationController;
+  readonly #localSearchHistoryRepository: SearchHistoryRepository;
+  readonly #remoteSearchHistoryRepository: SearchHistoryRepository;
+  readonly #limit: number;
 
   constructor(
     authenticationController: AuthenticationController,
@@ -17,23 +17,23 @@ export class SearchHistoryLister {
     remoteSearchHistoryRepository: SearchHistoryRepository,
     limit: number,
   ) {
-    this.authenticationController = authenticationController;
-    this.localSearchHistoryRepository = localSearchHistoryRepository;
-    this.remoteSearchHistoryRepository = remoteSearchHistoryRepository;
-    this.limit = limit;
+    this.#authenticationController = authenticationController;
+    this.#localSearchHistoryRepository = localSearchHistoryRepository;
+    this.#remoteSearchHistoryRepository = remoteSearchHistoryRepository;
+    this.#limit = limit;
   }
 
   async *list(): AsyncIterable<SavedWord[]> {
-    const repository = (await this.authenticationController.isSignedIn())
-      ? this.remoteSearchHistoryRepository
-      : this.localSearchHistoryRepository;
+    const repository = (await this.#authenticationController.isSignedIn())
+      ? this.#remoteSearchHistoryRepository
+      : this.#localSearchHistoryRepository;
 
     yield* flatSlice(
       repository.list(),
       0,
-      (await this.authenticationController.isSignedIn())
+      (await this.#authenticationController.isSignedIn())
         ? Number.POSITIVE_INFINITY
-        : this.limit,
+        : this.#limit,
     );
   }
 }

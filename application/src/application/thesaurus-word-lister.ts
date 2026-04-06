@@ -4,29 +4,29 @@ import type { CanonicalFormFinder } from "./canonical-form-finder.js";
 import type { WordExistenceChecker } from "./word-existence-checker.js";
 
 export class ThesaurusWordLister {
-  private readonly service: ThesaurusService;
-  private readonly existenceChecker: WordExistenceChecker;
-  private readonly canonicalFormFinder: CanonicalFormFinder;
+  readonly #service: ThesaurusService;
+  readonly #existenceChecker: WordExistenceChecker;
+  readonly #canonicalFormFinder: CanonicalFormFinder;
 
   constructor(
     service: ThesaurusService,
     existenceChecker: WordExistenceChecker,
     canonicalFormFinder: CanonicalFormFinder,
   ) {
-    this.service = service;
-    this.existenceChecker = existenceChecker;
-    this.canonicalFormFinder = canonicalFormFinder;
+    this.#service = service;
+    this.#existenceChecker = existenceChecker;
+    this.#canonicalFormFinder = canonicalFormFinder;
   }
 
   async *list(word: string): AsyncIterable<ThesaurusWord> {
-    const canonicalForm = await this.canonicalFormFinder.find(word);
+    const canonicalForm = await this.#canonicalFormFinder.find(word);
 
     if (!canonicalForm) {
       return;
     }
 
-    for await (const synonym of this.service.list(word)) {
-      if (await this.existenceChecker.check(synonym.word)) {
+    for await (const synonym of this.#service.list(word)) {
+      if (await this.#existenceChecker.check(synonym.word)) {
         yield synonym;
       }
     }

@@ -4,20 +4,20 @@ import type {
 } from "~/infrastructure.js";
 
 export class SignOutHandler {
-  private readonly authenticationController: AuthenticationController;
-  private readonly caches: CachedRepository[];
+  readonly #authenticationController: AuthenticationController;
+  readonly #caches: CachedRepository[];
 
   constructor(
     authenticationController: AuthenticationController,
     caches: CachedRepository[],
   ) {
-    this.authenticationController = authenticationController;
-    this.caches = caches;
+    this.#authenticationController = authenticationController;
+    this.#caches = caches;
   }
 
   async signOut(): Promise<void> {
-    await this.authenticationController.signOut();
+    await this.#authenticationController.signOut();
 
-    await Promise.all(this.caches.map((cache) => cache.clearCache()));
+    await Promise.all(this.#caches.map((cache) => cache.clearCache()));
   }
 }

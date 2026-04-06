@@ -14,10 +14,10 @@ const notFoundBodyType = object({
 });
 
 export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
-  private readonly headers: Record<string, string>;
-  private readonly accountId: string;
-  private readonly namespaceId: string;
-  private readonly namespace: string[];
+  readonly #headers: Record<string, string>;
+  readonly #accountId: string;
+  readonly #namespaceId: string;
+  readonly #namespace: string[];
 
   constructor(
     accountId: string,
@@ -27,10 +27,10 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   ) {
     super();
 
-    this.accountId = accountId;
-    this.namespaceId = namespaceId;
-    this.namespace = namespace;
-    this.headers = {
+    this.#accountId = accountId;
+    this.#namespaceId = namespaceId;
+    this.#namespace = namespace;
+    this.#headers = {
       authorization: `Bearer ${apiToken}`,
 
       "content-type": "application/json",
@@ -39,7 +39,7 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
 
   async get(key: string): Promise<T | undefined> {
     const body = (await (
-      await fetch(this.buildUrl(key), { headers: this.headers })
+      await fetch(this.#buildUrl(key), { headers: this.#headers })
     ).json()) as unknown;
 
     if (is(notFoundBodyType, body)) {
@@ -52,23 +52,23 @@ export class CloudflareKvCache<T> extends Cache<T> implements DeletableCache {
   }
 
   async set(key: string, value: T): Promise<void> {
-    await fetch(this.buildUrl(key), {
+    await fetch(this.#buildUrl(key), {
       body: JSON.stringify(value),
-      headers: this.headers,
+      headers: this.#headers,
       method: "put",
     });
   }
 
   async delete(key: string): Promise<void> {
-    await fetch(this.buildUrl(key), {
-      headers: this.headers,
+    await fetch(this.#buildUrl(key), {
+      headers: this.#headers,
       method: "delete",
     });
   }
 
-  private buildUrl(key: string): string {
-    key = buildKey(this.namespace, key);
+  #buildUrl(key: string): string {
+    key = buildKey(this.#namespace, key);
 
-    return `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/values/${key}`;
+    return `https://api.cloudflare.com/client/v4/accounts/${this.#accountId}/storage/kv/namespaces/${this.#namespaceId}/values/${key}`;
   }
 }

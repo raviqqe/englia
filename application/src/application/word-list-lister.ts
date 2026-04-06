@@ -5,22 +5,22 @@ import type {
 } from "~/infrastructure.js";
 
 export class WordListLister {
-  private readonly authenticationController: AuthenticationController;
-  private readonly wordListRepository: WordListRepository;
+  readonly #authenticationController: AuthenticationController;
+  readonly #wordListRepository: WordListRepository;
 
   constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
-    this.authenticationController = authenticationController;
-    this.wordListRepository = wordListRepository;
+    this.#authenticationController = authenticationController;
+    this.#wordListRepository = wordListRepository;
   }
 
   async *list(): AsyncIterable<WordList[]> {
-    if (!(await this.authenticationController.isSignedIn())) {
+    if (!(await this.#authenticationController.isSignedIn())) {
       throw new Error("User is not signed in.");
     }
 
-    yield* this.wordListRepository.list();
+    yield* this.#wordListRepository.list();
   }
 }

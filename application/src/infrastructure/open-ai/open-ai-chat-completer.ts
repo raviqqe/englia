@@ -5,32 +5,32 @@ type Model = Parameters<OpenAI["chat"]["completions"]["create"]>[0]["model"];
 const defaultTemperature = 1;
 
 export class OpenAiChatCompleter {
-  private readonly openAi: OpenAI;
-  private readonly model: Model;
-  private readonly temperature: number;
+  readonly #openAi: OpenAI;
+  readonly #model: Model;
+  readonly #temperature: number;
 
   constructor(
     openAi: OpenAI,
     model: Model = "gpt-5",
     temperature: number = defaultTemperature,
   ) {
-    this.openAi = openAi;
-    this.model = model;
-    this.temperature = temperature;
+    this.#openAi = openAi;
+    this.#model = model;
+    this.#temperature = temperature;
   }
 
   async *complete(
     prompt: string,
-    temperature: number = this.temperature,
+    temperature: number = this.#temperature,
   ): AsyncIterable<string> {
-    const response = await this.openAi.chat.completions.create({
+    const response = await this.#openAi.chat.completions.create({
       messages: [
         {
           content: prompt,
           role: "user",
         },
       ],
-      model: this.model,
+      model: this.#model,
       stream: true,
       temperature,
     });

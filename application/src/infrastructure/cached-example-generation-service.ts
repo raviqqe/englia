@@ -6,12 +6,12 @@ import type { ExampleGenerationService } from "./example-generation-service.js";
 export class CachedExampleGenerationService
   implements ExampleGenerationService
 {
-  private readonly service: ExampleGenerationService;
-  private readonly cache: ExampleCache;
+  readonly #service: ExampleGenerationService;
+  readonly #cache: ExampleCache;
 
   constructor(service: ExampleGenerationService, cache: ExampleCache) {
-    this.service = service;
-    this.cache = cache;
+    this.#service = service;
+    this.#cache = cache;
   }
 
   async *generate(
@@ -21,15 +21,15 @@ export class CachedExampleGenerationService
   ): AsyncIterable<string> {
     let text = "";
 
-    for await (const delta of this.cache.getOrSet(word, options, () =>
-      this.service.generate(word, variants, options),
+    for await (const delta of this.#cache.getOrSet(word, options, () =>
+      this.#service.generate(word, variants, options),
     )) {
       text += delta;
       yield delta;
     }
 
     if (!areExamplesValid(text, [word, ...variants])) {
-      await this.cache.delete(word, options);
+      await this.#cache.delete(word, options);
     }
   }
 }

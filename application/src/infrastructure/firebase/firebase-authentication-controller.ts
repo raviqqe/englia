@@ -24,19 +24,19 @@ const statusCheckDelay = 10;
 export class FirebaseAuthenticationController
   implements AuthenticationController
 {
-  private readonly auth: Auth;
-  private signedIn: boolean | null = null;
+  readonly #auth: Auth;
+  #signedIn: boolean | null = null;
 
   constructor(auth: Auth) {
-    this.auth = auth;
-    this.auth.onAuthStateChanged((user) => {
-      this.signedIn = !!user;
+    this.#auth = auth;
+    this.#auth.onAuthStateChanged((user) => {
+      this.#signedIn = !!user;
     });
   }
 
   // https://github.com/firebase/firebase-js-sdk/issues/4946
   static buildAuth(app: FirebaseApp): Auth {
-    return FirebaseAuthenticationController.isPopupAvailable()
+    return FirebaseAuthenticationController.#isPopupAvailable()
       ? initializeAuth(app, {
           persistence: [
             indexedDBLocalPersistence,
@@ -47,7 +47,7 @@ export class FirebaseAuthenticationController
       : getAuth(app);
   }
 
-  private static isPopupAvailable(): boolean {
+  static #isPopupAvailable(): boolean {
     return !isFirefox && !isEdge && !isSafari && !isIOS;
   }
 
@@ -67,10 +67,10 @@ export class FirebaseAuthenticationController
     }
 
     try {
-      await (FirebaseAuthenticationController.isPopupAvailable()
+      await (FirebaseAuthenticationController.#isPopupAvailable()
         ? signInWithPopup
         : signInWithRedirect)(
-        this.auth,
+        this.#auth,
         provider,
         browserPopupRedirectResolver,
       );
@@ -87,15 +87,15 @@ export class FirebaseAuthenticationController
   }
 
   async signOut(): Promise<void> {
-    await this.auth.signOut();
+    await this.#auth.signOut();
 
-    while (this.signedIn) {
+    while (this.#signedIn) {
       await sleep(statusCheckDelay);
     }
   }
 
   async deleteAccount(): Promise<void> {
-    const user = this.auth.currentUser;
+    const user = this.#auth.currentUser;
 
     if (user) {
       await deleteUser(user);
@@ -103,16 +103,16 @@ export class FirebaseAuthenticationController
   }
 
   getUserId(): string | null {
-    return this.auth.currentUser?.email?.includes("raviqqe")
-      ? (this.auth.currentUser?.uid ?? null)
+    return this.#auth.currentUser?.email?.includes("raviqqe")
+      ? (this.#auth.currentUser?.uid ?? null)
       : null;
   }
 
   async isSignedIn(): Promise<boolean> {
-    while (this.signedIn === null) {
+    while (this.#signedIn === null) {
       await sleep(statusCheckDelay);
     }
 
-    return this.signedIn;
+    return this.#signedIn;
   }
 }

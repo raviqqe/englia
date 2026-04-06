@@ -3,18 +3,18 @@ import type { IterableCache } from "./iterable-cache.js";
 import type { ThesaurusService } from "./thesaurus-service.js";
 
 export class CachedThesaurusService implements ThesaurusService {
-  private readonly service: ThesaurusService;
-  private readonly cache: IterableCache<ThesaurusWord>;
+  readonly #service: ThesaurusService;
+  readonly #cache: IterableCache<ThesaurusWord>;
 
   constructor(service: ThesaurusService, cache: IterableCache<ThesaurusWord>) {
-    this.service = service;
-    this.cache = cache;
+    this.#service = service;
+    this.#cache = cache;
   }
 
   async *list(word: string): AsyncIterable<ThesaurusWord> {
-    yield* this.cache.getOrSet(
+    yield* this.#cache.getOrSet(
       word,
-      () => this.service.list(word),
+      () => this.#service.list(word),
       (words) => areThesaurusWordsValid(word, words),
     );
   }

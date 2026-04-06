@@ -4,48 +4,48 @@ import type { Cache, ErrorReporter } from "~/infrastructure.js";
 
 // TODO Use a singleton cache.
 export class WordsOfTheDayLister {
-  private readonly service: WordsOfTheDayService;
-  private readonly cache: Cache<string[]>;
-  private readonly errorReporter: ErrorReporter;
+  readonly #service: WordsOfTheDayService;
+  readonly #cache: Cache<string[]>;
+  readonly #errorReporter: ErrorReporter;
 
   constructor(
     service: WordsOfTheDayService,
     cache: Cache<string[]>,
     errorReporter: ErrorReporter,
   ) {
-    this.service = service;
-    this.cache = cache;
-    this.errorReporter = errorReporter;
+    this.#service = service;
+    this.#cache = cache;
+    this.#errorReporter = errorReporter;
   }
 
   async list(): Promise<string[]> {
-    const today = this.getKey(domain.today());
-    const value = await this.cache.get(today);
+    const today = this.#getKey(domain.today());
+    const value = await this.#cache.get(today);
 
     if (value) {
       return value;
     }
 
-    void this.updateCache();
+    void this.#updateCache();
 
     return (
-      (await this.cache.get(this.getKey(domain.yesterday()))) ??
-      this.service.fetch()
+      (await this.#cache.get(this.#getKey(domain.yesterday()))) ??
+      this.#service.fetch()
     );
   }
 
-  private async updateCache(): Promise<void> {
+  async #updateCache(): Promise<void> {
     try {
-      await this.cache.set(
-        this.getKey(domain.today()),
-        await this.service.fetch(),
+      await this.#cache.set(
+        this.#getKey(domain.today()),
+        await this.#service.fetch(),
       );
     } catch (error) {
-      await this.errorReporter.report(error);
+      await this.#errorReporter.report(error);
     }
   }
 
-  private getKey(date: Date): string {
+  #getKey(date: Date): string {
     return date.toISOString();
   }
 }

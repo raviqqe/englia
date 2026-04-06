@@ -1,10 +1,10 @@
 import type { Cache } from "~/infrastructure/cache.js";
 
 export class IterableCache<T> {
-  private readonly cache: Cache<T[]>;
+  readonly #cache: Cache<T[]>;
 
   constructor(cache: Cache<T[]>) {
-    this.cache = cache;
+    this.#cache = cache;
   }
 
   async *getOrSet(
@@ -12,7 +12,7 @@ export class IterableCache<T> {
     getValues: () => AsyncIterable<T>,
     test: (values: T[]) => unknown = () => true,
   ): AsyncIterable<T> {
-    const cached = await this.cache.get(key);
+    const cached = await this.#cache.get(key);
 
     if (cached) {
       yield* cached;
@@ -27,7 +27,7 @@ export class IterableCache<T> {
     }
 
     if (test(values)) {
-      await this.cache.set(key, values);
+      await this.#cache.set(key, values);
     }
   }
 }

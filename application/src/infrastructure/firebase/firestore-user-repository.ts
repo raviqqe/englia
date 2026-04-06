@@ -11,24 +11,24 @@ import type { UserRepository } from "../user-repository.js";
 const collectionPath = "users";
 
 export class FirestoreUserRepository implements UserRepository {
-  private readonly firestore: Firestore;
+  readonly #firestore: Firestore;
 
   constructor(app: App) {
-    this.firestore = getFirestore(app);
+    this.#firestore = getFirestore(app);
   }
 
   async find(id: string): Promise<User> {
     return {
       subscribed: false,
-      ...(await this.getDocument(id).get()).data(),
+      ...(await this.#getDocument(id).get()).data(),
     };
   }
 
   async update(id: string, data: Partial<User>): Promise<void> {
-    await this.getDocument(id).update(data);
+    await this.#getDocument(id).update(data);
   }
 
-  private getDocument(id: string): DocumentReference {
-    return this.firestore.doc(join(collectionPath, id));
+  #getDocument(id: string): DocumentReference {
+    return this.#firestore.doc(join(collectionPath, id));
   }
 }

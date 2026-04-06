@@ -26,21 +26,21 @@ interface SavedWordDocument extends Omit<SavedWord, "time"> {
 export class FirestoreSearchHistoryRepository
   implements SearchHistoryRepository
 {
-  private readonly firestore: Firestore;
-  private readonly auth: Auth;
-  private readonly batchSize: number;
+  readonly #firestore: Firestore;
+  readonly #auth: Auth;
+  readonly #batchSize: number;
 
   constructor(app: FirebaseApp, auth: Auth, batchSize: number) {
-    this.firestore = getFirestore(app);
-    this.auth = auth;
-    this.batchSize = batchSize;
+    this.#firestore = getFirestore(app);
+    this.#auth = auth;
+    this.#batchSize = batchSize;
   }
 
   async *list(): AsyncIterable<SavedWord[]> {
     const listQuery = query(
-      this.collection(),
+      this.#collection(),
       orderBy("time", "desc"),
-      limit(this.batchSize),
+      limit(this.#batchSize),
     );
     let result = await getDocs(listQuery);
 
@@ -56,29 +56,29 @@ export class FirestoreSearchHistoryRepository
   }
 
   async create(word: string): Promise<void> {
-    await setDoc(doc(this.collection(), word), {
+    await setDoc(doc(this.#collection(), word), {
       time: Timestamp.now(),
       word,
     });
   }
 
   async delete(): Promise<void> {
-    await runTransaction(this.firestore, async (transaction) => {
-      for (const snapshot of (await getDocs(this.collection())).docs) {
+    await runTransaction(this.#firestore, async (transaction) => {
+      for (const snapshot of (await getDocs(this.#collection())).docs) {
         transaction.delete(snapshot.ref);
       }
     });
   }
 
-  private collection(): CollectionReference<SavedWordDocument> {
-    const user = this.auth.currentUser;
+  #collection(): CollectionReference<SavedWordDocument> {
+    const user = this.#auth.currentUser;
 
     if (!user) {
       throw new Error("User not authenticated");
     }
 
     return collection(
-      this.firestore,
+      this.#firestore,
       `/users/${user.uid}/words`,
     ) as CollectionReference<SavedWordDocument>;
   }

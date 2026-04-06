@@ -13,30 +13,30 @@ interface WordEventDocument extends Omit<SavedWord, "time"> {
 }
 
 export class FirestoreWordEventRepository implements WordEventRepository {
-  private readonly firestore: Firestore;
-  private readonly collectionPath: string;
+  readonly #firestore: Firestore;
+  readonly #collectionPath: string;
 
   constructor(app: App, collectionPath: string) {
-    this.firestore = getFirestore(app);
-    this.collectionPath = collectionPath;
+    this.#firestore = getFirestore(app);
+    this.#collectionPath = collectionPath;
   }
 
   async list(): Promise<string[]> {
-    return (await this.collection().orderBy("time", "desc").get()).docs.map(
+    return (await this.#collection().orderBy("time", "desc").get()).docs.map(
       (document) => document.data().word,
     );
   }
 
   async create(word: string): Promise<void> {
-    await this.collection().doc(word).set({
+    await this.#collection().doc(word).set({
       time: Timestamp.now(),
       word,
     });
   }
 
-  private collection(): CollectionReference<WordEventDocument> {
-    return this.firestore.collection(
-      this.collectionPath,
+  #collection(): CollectionReference<WordEventDocument> {
+    return this.#firestore.collection(
+      this.#collectionPath,
     ) as CollectionReference<WordEventDocument>;
   }
 }

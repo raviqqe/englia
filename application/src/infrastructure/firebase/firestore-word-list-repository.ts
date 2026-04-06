@@ -38,10 +38,10 @@ interface WordListWord {
 }
 
 export class FirestoreWordListRepository implements WordListRepository {
-  private readonly firestore: Firestore;
-  private readonly auth: Auth;
-  private readonly listBatchSize: number;
-  private readonly wordBatchSize: number;
+  readonly #firestore: Firestore;
+  readonly #auth: Auth;
+  readonly #listBatchSize: number;
+  readonly #wordBatchSize: number;
 
   constructor(
     app: FirebaseApp,
@@ -49,28 +49,28 @@ export class FirestoreWordListRepository implements WordListRepository {
     listBatchSize: number,
     wordBatchSize: number,
   ) {
-    this.firestore = getFirestore(app);
-    this.auth = auth;
-    this.listBatchSize = listBatchSize;
-    this.wordBatchSize = wordBatchSize;
+    this.#firestore = getFirestore(app);
+    this.#auth = auth;
+    this.#listBatchSize = listBatchSize;
+    this.#wordBatchSize = wordBatchSize;
   }
 
   async find(id: string): Promise<WordList | null> {
-    return this.convertSnapshot(await getDoc(doc(this.collection(), id)));
+    return this.#convertSnapshot(await getDoc(doc(this.#collection(), id)));
   }
 
   async *list(): AsyncIterable<WordList[]> {
     const listQuery = query(
-      this.collection(),
+      this.#collection(),
       orderBy("time", "desc"),
-      limit(this.listBatchSize),
+      limit(this.#listBatchSize),
     );
     let result = await getDocs(listQuery);
 
     while (result.docs.length > 0) {
       yield [
         ...compact(
-          result.docs.map((snapshot) => this.convertSnapshot(snapshot)),
+          result.docs.map((snapshot) => this.#convertSnapshot(snapshot)),
         ),
       ];
 
@@ -79,13 +79,13 @@ export class FirestoreWordListRepository implements WordListRepository {
   }
 
   async count(): Promise<number> {
-    return (await getCount(query(this.collection()))).data().count;
+    return (await getCount(query(this.#collection()))).data().count;
   }
 
   async create(input: WordListInput): Promise<string> {
     const id = window.crypto.randomUUID();
 
-    await setDoc(doc(this.collection(), id), {
+    await setDoc(doc(this.#collection(), id), {
       ...input,
       time: Timestamp.fromDate(input.time),
     });
@@ -94,18 +94,18 @@ export class FirestoreWordListRepository implements WordListRepository {
   }
 
   async update(id: string, update: Partial<WordListUpdate>): Promise<void> {
-    await updateDoc(doc(this.collection(), id), update);
+    await updateDoc(doc(this.#collection(), id), update);
   }
 
   async delete(id: string): Promise<void> {
-    await deleteDoc(doc(this.collection(), id));
+    await deleteDoc(doc(this.#collection(), id));
   }
 
   async *listWords(id: string): AsyncIterable<string[]> {
     const listQuery = query(
-      this.wordCollection(id),
+      this.#wordCollection(id),
       orderBy("word"),
-      limit(this.wordBatchSize),
+      limit(this.#wordBatchSize),
     );
     let result = await getDocs(listQuery);
 
@@ -118,29 +118,29 @@ export class FirestoreWordListRepository implements WordListRepository {
 
   async listAllWords(id: string): Promise<string[]> {
     return (
-      await getDocs(query(this.wordCollection(id), orderBy("word")))
+      await getDocs(query(this.#wordCollection(id), orderBy("word")))
     ).docs.map((snapshot) => snapshot.data().word);
   }
 
   async countWords(id: string): Promise<number> {
-    return (await getCount(query(this.wordCollection(id)))).data().count;
+    return (await getCount(query(this.#wordCollection(id)))).data().count;
   }
 
   async createWord(id: string, word: string): Promise<void> {
-    await setDoc(doc(this.wordCollection(id), word), { word });
+    await setDoc(doc(this.#wordCollection(id), word), { word });
   }
 
   async deleteWord(id: string, word: string): Promise<void> {
-    await deleteDoc(doc(this.wordCollection(id), word));
+    await deleteDoc(doc(this.#wordCollection(id), word));
   }
 
   async containsWord(id: string, word: string): Promise<boolean> {
     return !(
-      await getDocs(query(this.wordCollection(id), where("word", "==", word)))
+      await getDocs(query(this.#wordCollection(id), where("word", "==", word)))
     ).empty;
   }
 
-  private convertSnapshot(
+  #convertSnapshot(
     snapshot: DocumentSnapshot<WordListDocument>,
   ): WordList | null {
     const data = snapshot.data();
@@ -154,22 +154,22 @@ export class FirestoreWordListRepository implements WordListRepository {
       : null;
   }
 
-  private wordCollection(id: string): CollectionReference<WordListWord> {
+  #wordCollection(id: string): CollectionReference<WordListWord> {
     return collection(
-      this.collection(),
+      this.#collection(),
       `${id}/words`,
     ) as CollectionReference<WordListWord>;
   }
 
-  private collection(): CollectionReference<WordListDocument> {
-    const user = this.auth.currentUser;
+  #collection(): CollectionReference<WordListDocument> {
+    const user = this.#auth.currentUser;
 
     if (!user) {
       throw new Error("User not authenticated");
     }
 
     return collection(
-      this.firestore,
+      this.#firestore,
       `users/${user.uid}/lists`,
     ) as CollectionReference<WordListDocument>;
   }

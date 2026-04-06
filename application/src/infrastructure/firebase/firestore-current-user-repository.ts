@@ -11,16 +11,16 @@ import {
 import type { CurrentUserRepository } from "../current-user-repository.js";
 
 export class FirestoreCurrentUserRepository implements CurrentUserRepository {
-  private readonly firestore: Firestore;
-  private readonly auth: Auth;
+  readonly #firestore: Firestore;
+  readonly #auth: Auth;
 
   constructor(app: FirebaseApp, auth: Auth) {
-    this.firestore = getFirestore(app);
-    this.auth = auth;
+    this.#firestore = getFirestore(app);
+    this.#auth = auth;
   }
 
   async find(): Promise<User> {
-    const user = this.auth.currentUser;
+    const user = this.#auth.currentUser;
 
     if (!user) {
       throw new Error("User not authenticated");
@@ -29,7 +29,7 @@ export class FirestoreCurrentUserRepository implements CurrentUserRepository {
     return {
       subscribed: false,
       ...(
-        await getDoc(doc(collection(this.firestore, "users"), user.uid))
+        await getDoc(doc(collection(this.#firestore, "users"), user.uid))
       ).data(),
     };
   }

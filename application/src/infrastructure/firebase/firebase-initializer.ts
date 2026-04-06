@@ -10,16 +10,16 @@ type FirebaseConfiguration = Required<
 >;
 
 export class FirebaseInitializer {
-  private readonly configuration: FirebaseConfiguration;
+  readonly #configuration: FirebaseConfiguration;
 
   constructor(configuration: FirebaseConfiguration) {
-    this.configuration = configuration;
+    this.#configuration = configuration;
   }
 
   initialize(): FirebaseApp {
     // TODO Enable Firestore persistence when its lite version supports it.
     return initializeApp({
-      ...this.configuration,
+      ...this.#configuration,
       ...(isBrowser ? { authDomain: window.location.hostname } : {}),
     });
   }

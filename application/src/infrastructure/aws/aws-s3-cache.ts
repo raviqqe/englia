@@ -3,16 +3,16 @@ import { Cache } from "../cache.js";
 import type { AwsS3Bucket } from "./aws-s3-bucket.js";
 
 export class AwsS3Cache<T> extends Cache<T> {
-  private readonly bucket: AwsS3Bucket;
+  readonly #bucket: AwsS3Bucket;
 
   constructor(bucket: AwsS3Bucket) {
     super();
 
-    this.bucket = bucket;
+    this.#bucket = bucket;
   }
 
   async get(key: string): Promise<T | undefined> {
-    const stream = await this.bucket.get(key);
+    const stream = await this.#bucket.get(key);
 
     return (
       stream &&
@@ -25,10 +25,10 @@ export class AwsS3Cache<T> extends Cache<T> {
   }
 
   async set(key: string, value: T): Promise<void> {
-    await this.bucket.set(key, new TextEncoder().encode(JSON.stringify(value)));
+    await this.#bucket.set(key, new TextEncoder().encode(JSON.stringify(value)));
   }
 
   async delete(key: string): Promise<void> {
-    await this.bucket.delete(key);
+    await this.#bucket.delete(key);
   }
 }

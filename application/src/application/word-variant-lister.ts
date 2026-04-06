@@ -2,10 +2,10 @@ import { listWordVariants, normalizeText } from "@dictionary/domain";
 import type { DictionaryService } from "~/infrastructure.js";
 
 export class WordVariantLister {
-  private readonly dictionaryService: DictionaryService;
+  readonly #dictionaryService: DictionaryService;
 
   constructor(dictionaryService: DictionaryService) {
-    this.dictionaryService = dictionaryService;
+    this.#dictionaryService = dictionaryService;
   }
 
   async list(word: string): Promise<string[]> {
@@ -15,7 +15,7 @@ export class WordVariantLister {
       return [];
     }
 
-    const definition = await this.dictionaryService.search(word);
+    const definition = await this.#dictionaryService.search(word);
 
     if (!definition) {
       return [];

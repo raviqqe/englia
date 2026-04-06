@@ -7,29 +7,29 @@ export class CloudflareBindingKvCache<T>
   extends Cache<T>
   implements DeletableCache
 {
-  private readonly namespace: string[];
+  readonly #namespace: string[];
 
   constructor(namespace: string[]) {
     super();
 
-    this.namespace = namespace;
+    this.#namespace = namespace;
   }
 
   async get(key: string): Promise<T | undefined> {
-    const value = await CloudflareBinder.kv.get(this.buildKey(key));
+    const value = await CloudflareBinder.kv.get(this.#buildKey(key));
 
     return value ? (JSON.parse(value) as T) : undefined;
   }
 
   async set(key: string, value: T): Promise<void> {
-    await CloudflareBinder.kv.put(this.buildKey(key), JSON.stringify(value));
+    await CloudflareBinder.kv.put(this.#buildKey(key), JSON.stringify(value));
   }
 
   async delete(key: string): Promise<void> {
-    await CloudflareBinder.kv.delete(this.buildKey(key));
+    await CloudflareBinder.kv.delete(this.#buildKey(key));
   }
 
-  private buildKey(key: string): string {
-    return buildKey(this.namespace, key);
+  #buildKey(key: string): string {
+    return buildKey(this.#namespace, key);
   }
 }

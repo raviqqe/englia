@@ -2,10 +2,10 @@ import { AwsClient } from "aws4fetch";
 import type { ByteStream } from "../byte-stream.js";
 
 export class AwsS3Bucket {
-  private readonly bucket: string;
-  private readonly namespace: string[];
-  private readonly client: AwsClient;
-  private readonly endpoint: string;
+  readonly #bucket: string;
+  readonly #namespace: string[];
+  readonly #client: AwsClient;
+  readonly #endpoint: string;
 
   constructor({
     accessKeyId,
@@ -20,10 +20,10 @@ export class AwsS3Bucket {
     namespace: string[];
     secretAccessKey: string;
   }) {
-    this.bucket = bucket;
-    this.endpoint = endpoint;
-    this.namespace = namespace;
-    this.client = new AwsClient({
+    this.#bucket = bucket;
+    this.#endpoint = endpoint;
+    this.#namespace = namespace;
+    this.#client = new AwsClient({
       accessKeyId,
       secretAccessKey,
       service: "s3",
@@ -31,7 +31,7 @@ export class AwsS3Bucket {
   }
 
   async get(key: string): Promise<ByteStream | undefined> {
-    const response = await this.client.fetch(this.getUrl(key));
+    const response = await this.#client.fetch(this.#getUrl(key));
 
     if (response.status === 404) {
       return undefined;
@@ -43,7 +43,7 @@ export class AwsS3Bucket {
   }
 
   async set(key: string, value: Uint8Array): Promise<void> {
-    const response = await this.client.fetch(this.getUrl(key), {
+    const response = await this.#client.fetch(this.#getUrl(key), {
       body: value as Uint8Array<ArrayBuffer>,
       method: "put",
     });
@@ -54,7 +54,7 @@ export class AwsS3Bucket {
   }
 
   async delete(key: string): Promise<void> {
-    const response = await this.client.fetch(this.getUrl(key), {
+    const response = await this.#client.fetch(this.#getUrl(key), {
       method: "delete",
     });
 
@@ -63,7 +63,7 @@ export class AwsS3Bucket {
     }
   }
 
-  private getUrl(key: string): string {
-    return `${this.endpoint}/${this.bucket}/${[...this.namespace, key].map(encodeURIComponent).join("/")}`;
+  #getUrl(key: string): string {
+    return `${this.#endpoint}/${this.#bucket}/${[...this.#namespace, key].map(encodeURIComponent).join("/")}`;
   }
 }
