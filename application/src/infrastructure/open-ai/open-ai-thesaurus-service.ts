@@ -11,18 +11,18 @@ const rowType = tuple([
 ]);
 
 export class OpenAiThesaurusService implements ThesaurusService {
-  private readonly chatCompleter: OpenAiChatCompleter;
-  private readonly limit: number;
-  private readonly antonyms: boolean;
+  readonly #chatCompleter: OpenAiChatCompleter;
+  readonly #limit: number;
+  readonly #antonyms: boolean;
 
   constructor(
     chatCompleter: OpenAiChatCompleter,
     limit: number,
     antonyms: boolean,
   ) {
-    this.chatCompleter = chatCompleter;
-    this.limit = limit;
-    this.antonyms = antonyms;
+    this.#chatCompleter = chatCompleter;
+    this.#limit = limit;
+    this.#antonyms = antonyms;
   }
 
   async *list(input: string): AsyncIterable<ThesaurusWord> {
@@ -30,8 +30,8 @@ export class OpenAiThesaurusService implements ThesaurusService {
 
     for await (const [probability, word] of map(
       parseCsv(
-        this.chatCompleter.complete(
-          buildThesaurusPrompt(input, this.limit, this.antonyms),
+        this.#chatCompleter.complete(
+          buildThesaurusPrompt(input, this.#limit, this.#antonyms),
         ),
       ),
       (row) => parse(rowType, row),

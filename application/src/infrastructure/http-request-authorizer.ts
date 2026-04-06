@@ -2,10 +2,10 @@ import type { App } from "firebase-admin/app";
 import { type Auth, getAuth } from "firebase-admin/auth";
 
 export class HttpRequestAuthorizer {
-  private readonly auth: Auth;
+  readonly #auth: Auth;
 
   constructor(app: App) {
-    this.auth = getAuth(app);
+    this.#auth = getAuth(app);
   }
 
   async authorize(header: string | null): Promise<string> {
@@ -19,7 +19,7 @@ export class HttpRequestAuthorizer {
       throw new Error("Token not defined");
     }
 
-    const { uid } = await this.auth.verifyIdToken(token, true);
+    const { uid } = await this.#auth.verifyIdToken(token, true);
 
     return uid;
   }

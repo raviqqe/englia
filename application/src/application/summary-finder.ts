@@ -5,27 +5,27 @@ import type {
 } from "~/infrastructure.js";
 
 export class SummaryFinder {
-  private readonly summaryGenerationService: SummaryGenerationService;
-  private readonly dictionaryService: DictionaryService;
+  readonly #summaryGenerationService: SummaryGenerationService;
+  readonly #dictionaryService: DictionaryService;
 
   constructor(
     summaryGenerationService: SummaryGenerationService,
     dictionaryService: DictionaryService,
   ) {
-    this.summaryGenerationService = summaryGenerationService;
-    this.dictionaryService = dictionaryService;
+    this.#summaryGenerationService = summaryGenerationService;
+    this.#dictionaryService = dictionaryService;
   }
 
   async *find(
     word: string,
     options: SummaryOptions = {},
   ): AsyncIterable<string> {
-    const definition = await this.dictionaryService.search(word);
+    const definition = await this.#dictionaryService.search(word);
 
     if (!definition) {
       throw new Error(`No word definition found for "${word}"`);
     }
 
-    yield* this.summaryGenerationService.generate(word, definition, options);
+    yield* this.#summaryGenerationService.generate(word, definition, options);
   }
 }

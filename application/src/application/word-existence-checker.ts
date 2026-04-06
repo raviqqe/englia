@@ -3,15 +3,15 @@ import type { DictionaryService } from "~/infrastructure.js";
 
 // TODO Cache results.
 export class WordExistenceChecker {
-  private readonly dictionaryService: DictionaryService;
+  readonly #dictionaryService: DictionaryService;
 
   constructor(dictionaryService: DictionaryService) {
-    this.dictionaryService = dictionaryService;
+    this.#dictionaryService = dictionaryService;
   }
 
   async check(word: string): Promise<boolean> {
     word = normalizeText(word);
 
-    return !!(word && (await this.dictionaryService.search(word)));
+    return !!(word && (await this.#dictionaryService.search(word)));
   }
 }

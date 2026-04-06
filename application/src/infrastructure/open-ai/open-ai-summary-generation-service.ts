@@ -9,12 +9,12 @@ import type { OpenAiChatCompleter } from "./open-ai-chat-completer.js";
 export class OpenAiSummaryGenerationService
   implements SummaryGenerationService
 {
-  private readonly chatCompleter: OpenAiChatCompleter;
-  private readonly temperature?: number;
+  readonly #chatCompleter: OpenAiChatCompleter;
+  readonly #temperature?: number;
 
   constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
-    this.chatCompleter = chatCompleter;
-    this.temperature = temperature;
+    this.#chatCompleter = chatCompleter;
+    this.#temperature = temperature;
   }
 
   async *generate(
@@ -22,9 +22,9 @@ export class OpenAiSummaryGenerationService
     definition: WordDefinition,
     options: SummaryOptions = {},
   ): AsyncIterable<string> {
-    yield* this.chatCompleter.complete(
+    yield* this.#chatCompleter.complete(
       buildSummaryPrompt(word, definition, options),
-      this.temperature,
+      this.#temperature,
     );
   }
 }

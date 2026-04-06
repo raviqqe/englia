@@ -6,22 +6,22 @@ import type * as similarWordApi from "~/app/routes/api.similar-words/route.js";
 import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.js";
 
 export class ServerApiClient implements application.ServerApiClient {
-  private readonly client: Client;
+  readonly #client: Client;
 
   constructor(baseUrl: string) {
-    this.client = new Client({ baseUrl });
+    this.#client = new Client({ baseUrl });
   }
 
   findWordDefinition(word: string): Promise<WordDefinition | null> {
-    return this.client.query<definitionApi.Get>("/api/definitions", word);
+    return this.#client.query<definitionApi.Get>("/api/definitions", word);
   }
 
   listSimilarWords(word: string): Promise<string[]> {
-    return this.client.query<similarWordApi.Get>("/api/similar-words", word);
+    return this.#client.query<similarWordApi.Get>("/api/similar-words", word);
   }
 
   findWikipediaPage(word: string): Promise<application.WikipediaPage | null> {
-    return this.client.query<wikipediaPageApi.Get>(
+    return this.#client.query<wikipediaPageApi.Get>(
       "/api/wikipedia/pages",
       word,
     );

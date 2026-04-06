@@ -2,18 +2,18 @@ import type { HttpClient, HttpRequestOptions } from "./http-client.js";
 import { HttpError } from "./http-error.js";
 
 export class FetchHttpClient implements HttpClient {
-  private readonly headers: HeadersInit;
+  readonly #headers: HeadersInit;
 
   constructor(headers?: HeadersInit) {
-    this.headers = headers ?? {};
+    this.#headers = headers ?? {};
   }
 
   async fetch(url: string, options?: HttpRequestOptions): Promise<Response> {
     const response = await fetch(url, {
       ...options,
       headers: {
-        ...this.convertHeaders(this.headers),
-        ...this.convertHeaders(options?.headers ?? {}),
+        ...this.#convertHeaders(this.#headers),
+        ...this.#convertHeaders(options?.headers ?? {}),
       },
     });
 
@@ -24,7 +24,7 @@ export class FetchHttpClient implements HttpClient {
     return response;
   }
 
-  private convertHeaders(headers: HeadersInit): Record<string, string> {
+  #convertHeaders(headers: HeadersInit): Record<string, string> {
     return Object.fromEntries(new Headers(headers).entries());
   }
 }

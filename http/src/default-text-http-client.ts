@@ -2,13 +2,13 @@ import type { HttpClient } from "./http-client.js";
 import type { TextHttpClient } from "./text-http-client.js";
 
 export class DefaultTextHttpClient implements TextHttpClient {
-  private readonly client: HttpClient;
+  readonly #client: HttpClient;
 
   constructor(client: HttpClient) {
-    this.client = client;
+    this.#client = client;
   }
 
   async fetch(url: string): Promise<string> {
-    return (await this.client.fetch(url)).text();
+    return (await this.#client.fetch(url)).text();
   }
 }

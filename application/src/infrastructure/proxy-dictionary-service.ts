@@ -3,13 +3,13 @@ import type { DictionaryService } from "./dictionary-service.js";
 import type { ServerApiClient } from "./server-api-client.js";
 
 export class ProxyDictionaryService implements DictionaryService {
-  private readonly client: ServerApiClient;
+  readonly #client: ServerApiClient;
 
   constructor(client: ServerApiClient) {
-    this.client = client;
+    this.#client = client;
   }
 
   search(word: string): Promise<WordDefinition | null> {
-    return this.client.findWordDefinition(word);
+    return this.#client.findWordDefinition(word);
   }
 }

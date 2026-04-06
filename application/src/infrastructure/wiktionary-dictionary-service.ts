@@ -5,10 +5,10 @@ import { capitalize } from "@raviqqe/loscore";
 import type { DictionaryService } from "./dictionary-service.js";
 
 export class WiktionaryDictionaryService implements DictionaryService {
-  private readonly wiktionaryPageFetcher: WiktionaryPageFetcher;
+  readonly #wiktionaryPageFetcher: WiktionaryPageFetcher;
 
   constructor(wiktionaryPageFetcher: WiktionaryPageFetcher) {
-    this.wiktionaryPageFetcher = wiktionaryPageFetcher;
+    this.#wiktionaryPageFetcher = wiktionaryPageFetcher;
   }
 
   async search(word: string): Promise<WordDefinition | null> {
@@ -19,14 +19,14 @@ export class WiktionaryDictionaryService implements DictionaryService {
     }
 
     return (
-      (await this.searchWord(word)) ??
-      (await this.searchWord(word.toLowerCase())) ??
-      this.searchWord(capitalize(word.toLowerCase()))
+      (await this.#searchWord(word)) ??
+      (await this.#searchWord(word.toLowerCase())) ??
+      this.#searchWord(capitalize(word.toLowerCase()))
     );
   }
 
-  private async searchWord(word: string): Promise<WordDefinition | null> {
-    const page = await this.wiktionaryPageFetcher.fetch(word);
+  async #searchWord(word: string): Promise<WordDefinition | null> {
+    const page = await this.#wiktionaryPageFetcher.fetch(word);
 
     return page ? wiktionary.parseDefinition(page) : null;
   }

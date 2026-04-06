@@ -5,10 +5,10 @@ import type { DeletableCache } from "./deletable-cache.js";
 import type { StreamCache } from "./stream-cache.js";
 
 export class SummaryCache implements DeletableCache {
-  private readonly cache: DeletableCache & StreamCache;
+  readonly #cache: DeletableCache & StreamCache;
 
   constructor(cache: DeletableCache & StreamCache) {
-    this.cache = cache;
+    this.#cache = cache;
   }
 
   async *getOrSet(
@@ -17,8 +17,8 @@ export class SummaryCache implements DeletableCache {
     getValue: () => AsyncIterable<string>,
   ): AsyncIterable<string> {
     yield* (
-      await this.cache.getOrSet(
-        this.createKey(word, options),
+      await this.#cache.getOrSet(
+        this.#createKey(word, options),
 
         async () => toStream(getValue()).pipeThrough(new TextEncoderStream()),
       )
@@ -26,10 +26,10 @@ export class SummaryCache implements DeletableCache {
   }
 
   async delete(word: string, options: SummaryOptions): Promise<void> {
-    await this.cache.delete(this.createKey(word, options));
+    await this.#cache.delete(this.#createKey(word, options));
   }
 
-  private createKey(word: string, options: SummaryOptions): string {
+  #createKey(word: string, options: SummaryOptions): string {
     return new URLSearchParams(
       mapValues(canonicalizeJson({ word, ...options }), String),
     ).toString();

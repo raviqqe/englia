@@ -8,12 +8,12 @@ const limit = 3;
 export class OpenAiExampleGenerationService
   implements ExampleGenerationService
 {
-  private readonly chatCompleter: OpenAiChatCompleter;
-  private readonly temperature?: number;
+  readonly #chatCompleter: OpenAiChatCompleter;
+  readonly #temperature?: number;
 
   constructor(chatCompleter: OpenAiChatCompleter, temperature?: number) {
-    this.chatCompleter = chatCompleter;
-    this.temperature = temperature;
+    this.#chatCompleter = chatCompleter;
+    this.#temperature = temperature;
   }
 
   async *generate(
@@ -21,9 +21,9 @@ export class OpenAiExampleGenerationService
     variants: string[],
     options: ExampleOptions,
   ): AsyncIterable<string> {
-    yield* this.chatCompleter.complete(
+    yield* this.#chatCompleter.complete(
       buildExamplePrompt(word, variants, { limit, ...options }),
-      this.temperature,
+      this.#temperature,
     );
   }
 }

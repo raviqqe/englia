@@ -4,24 +4,24 @@ import type {
 } from "~/infrastructure.js";
 
 export class SearchHistorySaver {
-  private readonly authenticationController: AuthenticationController;
-  private readonly localSearchHistoryRepository: SearchHistoryRepository;
-  private readonly remoteSearchHistoryRepository: SearchHistoryRepository;
+  readonly #authenticationController: AuthenticationController;
+  readonly #localSearchHistoryRepository: SearchHistoryRepository;
+  readonly #remoteSearchHistoryRepository: SearchHistoryRepository;
 
   constructor(
     authenticationController: AuthenticationController,
     localSearchHistoryRepository: SearchHistoryRepository,
     remoteSearchHistoryRepository: SearchHistoryRepository,
   ) {
-    this.authenticationController = authenticationController;
-    this.localSearchHistoryRepository = localSearchHistoryRepository;
-    this.remoteSearchHistoryRepository = remoteSearchHistoryRepository;
+    this.#authenticationController = authenticationController;
+    this.#localSearchHistoryRepository = localSearchHistoryRepository;
+    this.#remoteSearchHistoryRepository = remoteSearchHistoryRepository;
   }
 
   async save(word: string): Promise<void> {
-    const repository = (await this.authenticationController.isSignedIn())
-      ? this.remoteSearchHistoryRepository
-      : this.localSearchHistoryRepository;
+    const repository = (await this.#authenticationController.isSignedIn())
+      ? this.#remoteSearchHistoryRepository
+      : this.#localSearchHistoryRepository;
 
     await repository.create(word);
   }

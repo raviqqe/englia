@@ -5,20 +5,20 @@ import type {
 } from "~/infrastructure.js";
 
 export class SignInHandler {
-  private readonly authenticationController: AuthenticationController;
-  private readonly caches: CachedRepository[];
+  readonly #authenticationController: AuthenticationController;
+  readonly #caches: CachedRepository[];
 
   constructor(
     authenticationController: AuthenticationController,
     caches: CachedRepository[],
   ) {
-    this.authenticationController = authenticationController;
-    this.caches = caches;
+    this.#authenticationController = authenticationController;
+    this.#caches = caches;
   }
 
   async signIn(provider: AuthenticationProvider): Promise<void> {
-    await Promise.all(this.caches.map((cache) => cache.clearCache()));
+    await Promise.all(this.#caches.map((cache) => cache.clearCache()));
 
-    await this.authenticationController.signIn(provider);
+    await this.#authenticationController.signIn(provider);
   }
 }

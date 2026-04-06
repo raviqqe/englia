@@ -10,20 +10,20 @@ interface ScreenshotConfiguration {
 }
 
 export class ScreenshotCapturer {
-  private readonly baseUrl: string;
-  private readonly directory: string;
+  readonly #baseUrl: string;
+  readonly #directory: string;
 
   constructor(domain: string, directory: string) {
-    this.baseUrl = `https://${domain}`;
-    this.directory = directory;
+    this.#baseUrl = `https://${domain}`;
+    this.#directory = directory;
   }
 
   async capture(
     path: string,
     { height, scale, width }: ScreenshotConfiguration,
   ): Promise<void> {
-    const url = new URL(path, this.baseUrl);
-    const file = join(this.directory, `${basename(url.pathname)}.webp`);
+    const url = new URL(path, this.#baseUrl);
+    const file = join(this.#directory, `${basename(url.pathname)}.webp`);
 
     // biome-ignore lint/suspicious/noConsole: Critical output
     console.log({

@@ -13,14 +13,14 @@ const wordSchema = object({
 });
 
 export class LocalSearchHistoryRepository implements SearchHistoryRepository {
-  private readonly limit: number;
+  readonly #limit: number;
 
   constructor(limit: number) {
-    this.limit = limit;
+    this.#limit = limit;
   }
 
   async *list(): AsyncIterable<SavedWord[]> {
-    yield this.getWords();
+    yield this.#getWords();
   }
 
   async create(word: string): Promise<void> {
@@ -29,8 +29,8 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
       JSON.stringify(
         [
           { time: new Date(), word },
-          ...this.getWords().filter((saved) => saved.word !== word),
-        ].slice(0, this.limit),
+          ...this.#getWords().filter((saved) => saved.word !== word),
+        ].slice(0, this.#limit),
       ),
     );
   }
@@ -39,7 +39,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
     localStorage.removeItem(key);
   }
 
-  private getWords(): SavedWord[] {
+  #getWords(): SavedWord[] {
     const string = localStorage.getItem(key);
 
     return string ? parse(array(wordSchema), JSON.parse(string)) : [];

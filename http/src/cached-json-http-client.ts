@@ -2,15 +2,15 @@ import type { Cache } from "./cache.js";
 import type { JsonHttpClient } from "./json-http-client.js";
 
 export class CachedJsonHttpClient implements JsonHttpClient {
-  private readonly client: JsonHttpClient;
-  private readonly cache: Cache<unknown>;
+  readonly #client: JsonHttpClient;
+  readonly #cache: Cache<unknown>;
 
   constructor(client: JsonHttpClient, cache: Cache<unknown>) {
-    this.client = client;
-    this.cache = cache;
+    this.#client = client;
+    this.#cache = cache;
   }
 
   async fetch(url: string): Promise<unknown> {
-    return this.cache.getOrSet(url, () => this.client.fetch(url));
+    return this.#cache.getOrSet(url, () => this.#client.fetch(url));
   }
 }

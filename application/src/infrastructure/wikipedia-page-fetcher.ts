@@ -30,22 +30,22 @@ export interface WikipediaPage {
 }
 
 export class WikipediaPageFetcher {
-  private readonly httpClient: JsonHttpClient;
-  private readonly cache: Cache<WikipediaPage | null>;
+  readonly #httpClient: JsonHttpClient;
+  readonly #cache: Cache<WikipediaPage | null>;
 
   constructor(httpClient: JsonHttpClient, cache: Cache<WikipediaPage | null>) {
-    this.httpClient = httpClient;
-    this.cache = cache;
+    this.#httpClient = httpClient;
+    this.#cache = cache;
   }
 
   async fetch(word: string): Promise<WikipediaPage | null> {
-    return this.cache.getOrSet(word, () => this.fetchWithoutCache(word));
+    return this.#cache.getOrSet(word, () => this.#fetchWithoutCache(word));
   }
 
-  private async fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
+  async #fetchWithoutCache(word: string): Promise<WikipediaPage | null> {
     const result = parse(
       resultType,
-      await this.httpClient.fetch(buildUrl(word)),
+      await this.#httpClient.fetch(buildUrl(word)),
     );
 
     if ("error" in result && result.error.code === missingTitleCode) {

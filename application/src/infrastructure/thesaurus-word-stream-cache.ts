@@ -7,10 +7,10 @@ import type { DeletableCache } from "./deletable-cache.js";
 import type { StreamCache } from "./stream-cache.js";
 
 export class ThesaurusWordStreamCache implements DeletableCache {
-  private readonly cache: DeletableCache & StreamCache;
+  readonly #cache: DeletableCache & StreamCache;
 
   constructor(cache: DeletableCache & StreamCache) {
-    this.cache = cache;
+    this.#cache = cache;
   }
 
   async *getOrSet(
@@ -18,13 +18,13 @@ export class ThesaurusWordStreamCache implements DeletableCache {
     getValue: () => AsyncIterable<ThesaurusWord>,
   ): AsyncIterable<ThesaurusWord> {
     yield* deserializeThesaurusWords(
-      await this.cache.getOrSet(word, async () =>
+      await this.#cache.getOrSet(word, async () =>
         serializeThesaurusWords(getValue()),
       ),
     );
   }
 
   async delete(key: string): Promise<void> {
-    await this.cache.delete(key);
+    await this.#cache.delete(key);
   }
 }

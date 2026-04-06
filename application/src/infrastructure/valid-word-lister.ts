@@ -18,12 +18,12 @@ const responseSchema = object({
 });
 
 export class ValidWordLister {
-  private readonly jsonHttpClient: JsonHttpClient;
-  private readonly wordExistenceChecker: WordExistenceChecker;
-  private readonly accountId: string;
-  private readonly token: string;
-  private readonly namespaceId: string;
-  private readonly concurrency: number;
+  readonly #jsonHttpClient: JsonHttpClient;
+  readonly #wordExistenceChecker: WordExistenceChecker;
+  readonly #accountId: string;
+  readonly #token: string;
+  readonly #namespaceId: string;
+  readonly #concurrency: number;
 
   constructor(
     jsonHttpClient: JsonHttpClient,
@@ -33,19 +33,19 @@ export class ValidWordLister {
     namespaceId: string,
     concurrency: number,
   ) {
-    this.jsonHttpClient = jsonHttpClient;
-    this.wordExistenceChecker = wordExistenceChecker;
-    this.accountId = accountId;
-    this.token = token;
-    this.namespaceId = namespaceId;
-    this.concurrency = concurrency;
+    this.#jsonHttpClient = jsonHttpClient;
+    this.#wordExistenceChecker = wordExistenceChecker;
+    this.#accountId = accountId;
+    this.#token = token;
+    this.#namespaceId = namespaceId;
+    this.#concurrency = concurrency;
   }
 
   async list(
     cursor?: string,
   ): Promise<{ cursor: string | null; words: string[] }> {
     const url = new URL(
-      `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/storage/kv/namespaces/${this.namespaceId}/keys`,
+      `https://api.cloudflare.com/client/v4/accounts/${this.#accountId}/storage/kv/namespaces/${this.#namespaceId}/keys`,
     );
 
     url.searchParams.set("cursor", cursor ?? "");
@@ -54,9 +54,9 @@ export class ValidWordLister {
 
     const body = parse(
       responseSchema,
-      await this.jsonHttpClient.fetch(url.toString(), {
+      await this.#jsonHttpClient.fetch(url.toString(), {
         headers: {
-          authorization: `Bearer ${this.token}`,
+          authorization: `Bearer ${this.#token}`,
 
           "content-type": "application/json",
         },
@@ -68,14 +68,14 @@ export class ValidWordLister {
       words: (
         await Array.fromAsync(
           asyncPool(
-            this.concurrency,
+            this.#concurrency,
             body.result
               .map(({ name }) =>
                 (last(name.split(":")) ?? "").replace("_", " "),
               )
               .filter(Boolean),
             async (word) =>
-              (await this.wordExistenceChecker.check(word)) ? word : null,
+              (await this.#wordExistenceChecker.check(word)) ? word : null,
           ),
         )
       ).filter((word) => typeof word === "string"),

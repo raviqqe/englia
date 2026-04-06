@@ -5,23 +5,23 @@ import type {
 } from "~/infrastructure.js";
 
 export class WordListUpdater {
-  private readonly authenticationController: AuthenticationController;
-  private readonly wordListRepository: WordListRepository;
+  readonly #authenticationController: AuthenticationController;
+  readonly #wordListRepository: WordListRepository;
 
   constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
-    this.authenticationController = authenticationController;
-    this.wordListRepository = wordListRepository;
+    this.#authenticationController = authenticationController;
+    this.#wordListRepository = wordListRepository;
   }
 
   async update(id: string, update: Partial<WordListUpdate>): Promise<void> {
-    if (!(await this.authenticationController.isSignedIn())) {
+    if (!(await this.#authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     }
 
-    await this.wordListRepository.update(id, {
+    await this.#wordListRepository.update(id, {
       ...update,
       ...(typeof update.name === "string"
         ? { name: sanitizeName(update.name) }

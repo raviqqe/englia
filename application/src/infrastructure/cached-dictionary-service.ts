@@ -6,32 +6,32 @@ import type {
 } from "~/infrastructure.js";
 
 export class CachedDictionaryService implements DictionaryService {
-  private readonly dictionaryService: DictionaryService;
-  private readonly cache: Cache<WordDefinition | null> & DeletableCache;
-  private readonly invalidPatterns: string[];
+  readonly #dictionaryService: DictionaryService;
+  readonly #cache: Cache<WordDefinition | null> & DeletableCache;
+  readonly #invalidPatterns: string[];
 
   constructor(
     dictionaryService: DictionaryService,
     cache: Cache<WordDefinition | null> & DeletableCache,
     invalidPatterns: string[],
   ) {
-    this.dictionaryService = dictionaryService;
-    this.cache = cache;
-    this.invalidPatterns = invalidPatterns;
+    this.#dictionaryService = dictionaryService;
+    this.#cache = cache;
+    this.#invalidPatterns = invalidPatterns;
   }
 
   async search(word: string): Promise<WordDefinition | null> {
-    const definition = await this.cache.getOrSet(word, () =>
-      this.dictionaryService.search(word),
+    const definition = await this.#cache.getOrSet(word, () =>
+      this.#dictionaryService.search(word),
     );
 
     if (
       definition &&
       getDescriptions(definition).some((description) =>
-        this.invalidPatterns.some((pattern) => description.includes(pattern)),
+        this.#invalidPatterns.some((pattern) => description.includes(pattern)),
       )
     ) {
-      await this.cache.delete(word);
+      await this.#cache.delete(word);
     }
 
     return definition;

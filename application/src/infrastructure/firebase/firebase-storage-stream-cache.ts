@@ -10,18 +10,18 @@ export class FirebaseStorageStreamCache
   extends StreamCache
   implements DeletableCache
 {
-  private readonly storage: Storage;
-  private readonly directoryName: string;
+  readonly #storage: Storage;
+  readonly #directoryName: string;
 
   constructor(app: App, directoryName: string) {
     super();
 
-    this.storage = getStorage(app);
-    this.directoryName = directoryName;
+    this.#storage = getStorage(app);
+    this.#directoryName = directoryName;
   }
 
   async get(key: string): Promise<ByteStream | undefined> {
-    const file = this.getFile(key);
+    const file = this.#getFile(key);
 
     if (!(await file.exists())[0]) {
       return undefined;
@@ -31,20 +31,20 @@ export class FirebaseStorageStreamCache
   }
 
   async set(key: string, value: ByteStream): Promise<void> {
-    await value.pipeTo(Writable.toWeb(this.getFile(key).createWriteStream()));
+    await value.pipeTo(Writable.toWeb(this.#getFile(key).createWriteStream()));
   }
 
   async delete(key: string): Promise<void> {
-    await this.getFile(key).delete();
+    await this.#getFile(key).delete();
   }
 
-  private getFile(key: string) {
-    return this.storage
+  #getFile(key: string) {
+    return this.#storage
       .bucket()
-      .file(join(this.directoryName, this.convertKey(key)));
+      .file(join(this.#directoryName, this.#convertKey(key)));
   }
 
-  private convertKey(key: string): string {
+  #convertKey(key: string): string {
     return key.replaceAll("/", "_");
   }
 }

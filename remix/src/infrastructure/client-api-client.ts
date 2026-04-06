@@ -12,27 +12,27 @@ import type * as synonymApi from "~/app/routes/api.synonyms/route.js";
 import type * as variantApi from "~/app/routes/api.variants/route.js";
 
 export class ClientApiClient implements infrastructure.ClientApiClient {
-  private readonly client: Client;
+  readonly #client: Client;
 
   constructor(baseUrl?: string) {
-    this.client = new Client({ baseUrl });
+    this.#client = new Client({ baseUrl });
   }
 
   async findSimpleWordDefinition(
     word: string,
   ): Promise<SimpleWordDefinition | null> {
-    return this.client.query<simpleDefinitionApi.Get>(
+    return this.#client.query<simpleDefinitionApi.Get>(
       "/api/definitions/simple/v3",
       word,
     );
   }
 
   async suggestWords(word: string): Promise<string[]> {
-    return this.client.query<suggestionApi.Get>("/api/suggestions", word);
+    return this.#client.query<suggestionApi.Get>("/api/suggestions", word);
   }
 
   async listPartsOfSpeech(word: string): Promise<string[] | null> {
-    return this.client.query<partOfSpeechApi.Get>(
+    return this.#client.query<partOfSpeechApi.Get>(
       "/api/parts-of-speech/v2",
       word,
     );
@@ -42,29 +42,29 @@ export class ClientApiClient implements infrastructure.ClientApiClient {
     word: string,
     options: { partOfSpeech?: string } = {},
   ): Promise<string[]> {
-    return this.client.query<descriptionApi.Get>("/api/descriptions", {
+    return this.#client.query<descriptionApi.Get>("/api/descriptions", {
       ...options,
       word,
     });
   }
 
   async listWordVariants(word: string): Promise<string[]> {
-    return this.client.query<variantApi.Get>("/api/variants", word);
+    return this.#client.query<variantApi.Get>("/api/variants", word);
   }
 
   async *listSynonyms(word: string): AsyncIterable<ThesaurusWord> {
-    yield* this.client.queryStream<synonymApi.Get>("/api/synonyms", word);
+    yield* this.#client.queryStream<synonymApi.Get>("/api/synonyms", word);
   }
 
   async *listAntonyms(word: string): AsyncIterable<ThesaurusWord> {
-    yield* this.client.queryStream<antonymApi.Get>("/api/antonyms", word);
+    yield* this.#client.queryStream<antonymApi.Get>("/api/antonyms", word);
   }
 
   async *listExamples(
     word: string,
     options: ExampleOptions,
   ): AsyncIterable<string> {
-    yield* this.client.queryStream<exampleApi.Get>("/api/examples", {
+    yield* this.#client.queryStream<exampleApi.Get>("/api/examples", {
       word,
       ...options,
     });

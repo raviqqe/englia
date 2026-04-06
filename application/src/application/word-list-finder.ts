@@ -5,22 +5,22 @@ import type {
 } from "~/infrastructure.js";
 
 export class WordListFinder {
-  private readonly authenticationController: AuthenticationController;
-  private readonly wordListRepository: WordListRepository;
+  readonly #authenticationController: AuthenticationController;
+  readonly #wordListRepository: WordListRepository;
 
   constructor(
     authenticationController: AuthenticationController,
     wordListRepository: WordListRepository,
   ) {
-    this.authenticationController = authenticationController;
-    this.wordListRepository = wordListRepository;
+    this.#authenticationController = authenticationController;
+    this.#wordListRepository = wordListRepository;
   }
 
   async find(id: string): Promise<WordList | null> {
-    if (!(await this.authenticationController.isSignedIn())) {
+    if (!(await this.#authenticationController.isSignedIn())) {
       throw new Error("User is not signed in");
     }
 
-    return this.wordListRepository.find(id);
+    return this.#wordListRepository.find(id);
   }
 }

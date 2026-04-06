@@ -20,10 +20,10 @@ const responseType = union([
 ]);
 
 export class WiktionaryPageFetcher {
-  private readonly client: JsonHttpClient;
+  readonly #client: JsonHttpClient;
 
   constructor(client: JsonHttpClient) {
-    this.client = client;
+    this.#client = client;
   }
 
   async fetch(word: string): Promise<string | null> {
@@ -35,7 +35,7 @@ export class WiktionaryPageFetcher {
 
     const json = parse(
       responseType,
-      await this.client.fetch(
+      await this.#client.fetch(
         apiUrl +
           "?" +
           new URLSearchParams({

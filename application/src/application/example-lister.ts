@@ -11,10 +11,10 @@ export interface ExampleOptions {
 }
 
 export class ExampleLister {
-  private readonly service: ExampleGenerationService;
-  private readonly wordVariantLister: WordVariantLister;
-  private readonly canonicalFormFinder: CanonicalFormFinder;
-  private readonly eventRepository?: WordEventRepository;
+  readonly #service: ExampleGenerationService;
+  readonly #wordVariantLister: WordVariantLister;
+  readonly #canonicalFormFinder: CanonicalFormFinder;
+  readonly #eventRepository?: WordEventRepository;
 
   constructor(
     service: ExampleGenerationService,
@@ -22,25 +22,25 @@ export class ExampleLister {
     canonicalFormFinder: CanonicalFormFinder,
     eventRepository?: WordEventRepository,
   ) {
-    this.service = service;
-    this.wordVariantLister = wordVariantLister;
-    this.canonicalFormFinder = canonicalFormFinder;
-    this.eventRepository = eventRepository;
+    this.#service = service;
+    this.#wordVariantLister = wordVariantLister;
+    this.#canonicalFormFinder = canonicalFormFinder;
+    this.#eventRepository = eventRepository;
   }
 
   async *list(
     word: string,
     options: ExampleOptions = {},
   ): AsyncIterable<string> {
-    const variants = await this.wordVariantLister.list(word);
-    const canonicalForm = await this.canonicalFormFinder.find(word);
+    const variants = await this.#wordVariantLister.list(word);
+    const canonicalForm = await this.#canonicalFormFinder.find(word);
 
     if (!canonicalForm) {
       return;
     }
 
-    void this.eventRepository?.create(canonicalForm);
+    void this.#eventRepository?.create(canonicalForm);
 
-    yield* this.service.generate(word, variants, options);
+    yield* this.#service.generate(word, variants, options);
   }
 }
