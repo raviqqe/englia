@@ -98,7 +98,9 @@ export class CachedWordListRepository
   }
 
   async containsWord(id: string, word: string): Promise<boolean> {
-    return this.#words[id]?.has(word) || this.#repository.containsWord(id, word);
+    return (
+      this.#words[id]?.has(word) || this.#repository.containsWord(id, word)
+    );
   }
 
   async clearCache(): Promise<void> {

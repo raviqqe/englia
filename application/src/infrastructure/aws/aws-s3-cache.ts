@@ -25,7 +25,10 @@ export class AwsS3Cache<T> extends Cache<T> {
   }
 
   async set(key: string, value: T): Promise<void> {
-    await this.#bucket.set(key, new TextEncoder().encode(JSON.stringify(value)));
+    await this.#bucket.set(
+      key,
+      new TextEncoder().encode(JSON.stringify(value)),
+    );
   }
 
   async delete(key: string): Promise<void> {

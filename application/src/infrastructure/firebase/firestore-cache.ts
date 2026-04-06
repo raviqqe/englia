@@ -51,9 +51,7 @@ export class FirestoreCache<T extends object> extends Cache<T> {
     await document.set({ ...value, [versionField]: this.#version });
   }
 
-  #getDocument(
-    key: string,
-  ): DocumentReference<T & { [versionField]: number }> {
+  #getDocument(key: string): DocumentReference<T & { [versionField]: number }> {
     return this.#firestore.doc(
       join(this.#collectionPath, this.#convertId(key)),
     ) as DocumentReference<T & { [versionField]: number }>;
