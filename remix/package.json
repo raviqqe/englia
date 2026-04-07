@@ -31,7 +31,7 @@
     "@fontsource-variable/roboto-slab": "^5.2.8",
     "@fontsource-variable/teko": "^5.2.7",
     "@fontsource/ubuntu-mono": "^5.2.8",
-    "@mantine/hooks": "^9.0.0",
+    "@mantine/hooks": "^9.0.1",
     "@mdx-js/rollup": "^3.1.1",
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.3.1",
