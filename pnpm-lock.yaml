@@ -45,8 +45,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       '@revenuecat/purchases-js':
-        specifier: ^1.34.0
-        version: 1.34.0
+        specifier: ^1.36.0
+        version: 1.36.0
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -2840,8 +2840,8 @@ packages:
   '@remusao/trie@2.1.0':
     resolution: {integrity: sha512-Er3Q8q0/2OcCJPQYJOPLmCuqO0wu7cav3SPtpjlxSbjFi1x+A1pZkkLD6c9q2rGEkGW/tkrRzfrhNMt8VQjzXg==}
 
-  '@revenuecat/purchases-js@1.34.0':
-    resolution: {integrity: sha512-p3hpHHvyllAckqnjpjaCoj+lVK0gNJwqR1F8EwZPw7eMKFummE0UItbGzBCfncJIPxGA1NJHrgZb1dLflEmjhg==}
+  '@revenuecat/purchases-js@1.36.0':
+    resolution: {integrity: sha512-gnyubtmoDZNMOrKp8haevGqa+kajeiaw9nTtIXMwf7rwzZA5MAff36PlwD5MQzT/TOMgSuZZmQAdZqyPrz9qSw==}
 
   '@rolldown/binding-android-arm64@1.0.0-rc.15':
     resolution: {integrity: sha512-YYe6aWruPZDtHNpwu7+qAHEMbQ/yRl6atqb/AhznLTnD3UY99Q1jE7ihLSahNWkF4EqRPVC4SiR4O0UkLK02tA==}
@@ -9987,7 +9987,7 @@ snapshots:
 
   '@remusao/trie@2.1.0': {}
 
-  '@revenuecat/purchases-js@1.34.0': {}
+  '@revenuecat/purchases-js@1.36.0': {}
 
   '@rolldown/binding-android-arm64@1.0.0-rc.15':
     optional: true
