@@ -5,6 +5,7 @@ provider "registry.terraform.io/cloudflare/cloudflare" {
   version = "5.19.1"
   hashes = [
     "h1:HkKPMZ/n+QiExkRUSLjGMTGnuIaph+k932LiTp7CKZM=",
+    "h1:mopYISyLkUVUwMjJbuPenxIUVDrna1/7ACB1hfMfciU=",
     "zh:0651618000db705564dab5a25322b9d76ea54b7dd78931ed3565497b559babeb",
     "zh:1a7847e9479fb6d21a65ef933ffae1416b1e4b44ca940c0d6c50fc4248cc4a0d",
     "zh:5597cee5854131045eb9f201ae3a70b59c51955d31a647d9616863c746d902cb",
@@ -20,6 +21,7 @@ provider "registry.terraform.io/cloudflare/cloudflare" {
 provider "registry.terraform.io/integrations/github" {
   version = "6.12.1"
   hashes = [
+    "h1:bGz4LIep/7PVrqy6P8cTYbAJpdxXGrupUJjkCczlzIs=",
     "h1:hHOwf554tYL9pQS2uRPbaAGSXRbbBJ/+HtQAoT9mtuA=",
     "zh:3e1a4081ecb9518fdf0074db83c16ad00dc81ffe8249a6e3cf1894e947e28df6",
     "zh:4cb8224b7f530795b674ac044675f6b22a7c9154f55eb9f76c5af6c7534056a4",
@@ -41,6 +43,7 @@ provider "registry.terraform.io/integrations/github" {
 provider "registry.terraform.io/vercel/vercel" {
   version = "5.1.1"
   hashes = [
+    "h1:AdrXGBAjuq7j9l8B4j+69iu0M+5fOsYPEGp2c/NlFg0=",
     "h1:foUR2ubJ8ZpgQO9HjpBewf8NlqE6RSPada4AeXVoPes=",
     "zh:173d031c58250aa500b1671d3fe862083a894e8334cf538122a2a88906edaf8b",
     "zh:4d4922da319de7bb496ac21c2a0eecc06f867049741b513aeca397e36a75ee69",
