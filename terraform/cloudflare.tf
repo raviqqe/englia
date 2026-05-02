@@ -77,6 +77,49 @@ resource "cloudflare_dns_record" "ezoic" {
   ttl     = 1
 }
 
+# The Cloudflare provider v5 renamed `cloudflare_record` to `cloudflare_dns_record`
+# without a state move, so the existing records must be removed from state and
+# re-imported under the new resource type. These blocks may be deleted after the
+# next apply absorbs them.
+removed {
+  from = cloudflare_record.main
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_record.google
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_record.ezoic
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+import {
+  to = cloudflare_dns_record.main
+  id = "${cloudflare_zone.main.id}/e535d078ebca657112c6d533c804503c"
+}
+
+import {
+  to = cloudflare_dns_record.google
+  id = "${cloudflare_zone.main.id}/f910ed4f73ff14964732850def1ef2e0"
+}
+
+import {
+  to = cloudflare_dns_record.ezoic
+  id = "${cloudflare_zone.main.id}/ad8ec0c3d1987b40c846c9d15a5f81e9"
+}
+
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
