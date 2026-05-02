@@ -51,9 +51,9 @@ resource "cloudflare_api_token" "main" {
       { id = local.r2_permission_groups["Workers R2 Storage Bucket Item Read"] },
       { id = local.r2_permission_groups["Workers R2 Storage Bucket Item Write"] },
     ]
-    resources = {
+    resources = jsonencode({
       "com.cloudflare.api.account.${var.cloudflare_account_id}"                                            = "*"
       "com.cloudflare.edge.r2.bucket.${var.cloudflare_account_id}_default_${cloudflare_r2_bucket.main.id}" = "*"
-    }
+    })
   }]
 }
