@@ -15,17 +15,9 @@ terraform {
     github = {
       source = "integrations/github"
     }
-
-    vercel = {
-      source = "vercel/vercel"
-    }
   }
 }
 
 provider "github" {}
 
 provider "cloudflare" {}
-
-provider "vercel" {
-  team = "raviqqe-playground"
-}
