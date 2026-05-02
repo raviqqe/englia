@@ -1,7 +1,7 @@
 data "cloudflare_accounts" "main" {}
 
 locals {
-  cloudflare_account = data.cloudflare_accounts.main.accounts[0]
+  cloudflare_account = data.cloudflare_accounts.main.result[0]
 
   cloudflare_secrets = {
     OPENAI_API_KEY     = var.openai_api_key
@@ -23,21 +23,25 @@ locals {
     starts_with(http.request.uri.path, "/api/wikipedia") or
     (http.request.uri.path.extension eq "data")
   EOT
+
+  challenged_countries = []
 }
 
 resource "cloudflare_zone" "main" {
-  account_id = local.cloudflare_account.id
-  zone       = "englia.app"
+  account = {
+    id = local.cloudflare_account.id
+  }
+  name = "englia.app"
 }
 
 resource "cloudflare_tiered_cache" "main" {
-  zone_id    = cloudflare_zone.main.id
-  cache_type = "smart"
+  zone_id = cloudflare_zone.main.id
+  value   = "on"
 }
 
 resource "cloudflare_zone_cache_reserve" "main" {
   zone_id = cloudflare_zone.main.id
-  enabled = false
+  value   = "off"
 }
 
 resource "cloudflare_bot_management" "main" {
@@ -47,33 +51,79 @@ resource "cloudflare_bot_management" "main" {
   fight_mode        = false
 }
 
-resource "cloudflare_record" "main" {
+resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = cloudflare_pages_project.main.subdomain
   proxied = true
+  ttl     = 1
 }
 
-resource "cloudflare_record" "google" {
+resource "cloudflare_dns_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   content = "google-site-verification=pvOEzbIEswYDjZAztI-x_MdGVdJxltyIZRoaAr8kVFs"
+  ttl     = 1
 }
 
-resource "cloudflare_record" "ezoic" {
+resource "cloudflare_dns_record" "ezoic" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
-  name    = cloudflare_zone.main.zone
+  name    = cloudflare_zone.main.name
   // spell-checker: disable-next-line
   content = "ezoic-domain-verification=cJHw1Xigulu4sQIok93SLgtWn31f16"
+  ttl     = 1
+}
+
+# The Cloudflare provider v5 renamed `cloudflare_record` to `cloudflare_dns_record`
+# without a state move, so the existing records must be removed from state and
+# re-imported under the new resource type. These blocks may be deleted after the
+# next apply absorbs them.
+removed {
+  from = cloudflare_record.main
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_record.google
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_record.ezoic
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+import {
+  to = cloudflare_dns_record.main
+  id = "${cloudflare_zone.main.id}/e535d078ebca657112c6d533c804503c"
+}
+
+import {
+  to = cloudflare_dns_record.google
+  id = "${cloudflare_zone.main.id}/f910ed4f73ff14964732850def1ef2e0"
+}
+
+import {
+  to = cloudflare_dns_record.ezoic
+  id = "${cloudflare_zone.main.id}/ad8ec0c3d1987b40c846c9d15a5f81e9"
 }
 
 resource "cloudflare_pages_domain" "main" {
   account_id   = local.cloudflare_account.id
   project_name = cloudflare_pages_project.main.name
-  domain       = cloudflare_record.main.name
+  name         = cloudflare_dns_record.main.name
 }
 
 resource "cloudflare_pages_project" "main" {
@@ -81,45 +131,60 @@ resource "cloudflare_pages_project" "main" {
   name              = "dictionary"
   production_branch = "main"
 
-  source {
+  source = {
     type = "github"
 
-    config {
-      owner                         = "raviqqe"
-      repo_name                     = "dictionary"
-      production_branch             = "main"
-      pr_comments_enabled           = true
-      deployments_enabled           = true
-      production_deployment_enabled = true
+    config = {
+      owner                          = "raviqqe"
+      repo_name                      = "dictionary"
+      production_branch              = "main"
+      pr_comments_enabled            = true
+      production_deployments_enabled = true
     }
   }
 
-  build_config {
+  build_config = {
     build_caching   = true
     build_command   = "cd .. && node --run build"
     destination_dir = "build/client"
     root_dir        = "remix"
   }
 
-  deployment_configs {
-    preview {
-      environment_variables = module.staging_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
+  deployment_configs = {
+    preview = {
+      env_vars = merge(
+        {
+          for name, value in module.staging_stack.cloudflare_environment_variables :
+          name => { type = "plain_text", value = value }
+        },
+        {
+          for name, value in merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets) :
+          name => { type = "secret_text", value = value }
+        },
+      )
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
 
-    production {
-      environment_variables = module.production_stack.cloudflare_environment_variables
-      secrets               = merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets)
-      compatibility_date    = local.compatibility_date
-      compatibility_flags   = local.compatibility_flags
+    production = {
+      env_vars = merge(
+        {
+          for name, value in module.production_stack.cloudflare_environment_variables :
+          name => { type = "plain_text", value = value }
+        },
+        {
+          for name, value in merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets) :
+          name => { type = "secret_text", value = value }
+        },
+      )
+      compatibility_date  = local.compatibility_date
+      compatibility_flags = local.compatibility_flags
 
-      placement {
+      placement = {
         mode = "smart"
       }
     }
@@ -133,75 +198,76 @@ resource "cloudflare_ruleset" "cache" {
   kind        = "zone"
   phase       = "http_request_cache_settings"
 
-  rules {
-    action      = "set_cache_settings"
-    description = "Query API"
-    enabled     = true
-    expression  = local.api_expression
+  rules = [
+    {
+      action      = "set_cache_settings"
+      description = "Query API"
+      enabled     = true
+      expression  = local.api_expression
 
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
 
-      browser_ttl {
-        mode = "respect_origin"
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode = "respect_origin"
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
+    },
+    {
+      action      = "set_cache_settings"
+      description = "Assets"
+      enabled     = true
+      expression  = <<-EOT
+        http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
+      EOT
 
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
+
+        browser_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode    = "override_origin"
+          default = local.cache_age
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = false
+        }
       }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode = "respect_origin"
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
-
-  rules {
-    action      = "set_cache_settings"
-    description = "Assets"
-    enabled     = true
-    expression  = <<-EOT
-      http.request.uri.path.extension in {"css" "html" "js" "png" "svg" "txt" "webp" "woff" "woff2"}
-    EOT
-
-    action_parameters {
-      origin_error_page_passthru = true
-      respect_strong_etags       = true
-
-      browser_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
-
-      cache_key {
-        cache_deception_armor      = true
-        ignore_query_strings_order = true
-      }
-
-      cache_reserve {
-        eligible = true
-      }
-
-      edge_ttl {
-        mode    = "override_origin"
-        default = local.cache_age
-      }
-
-      serve_stale {
-        disable_stale_while_updating = false
-      }
-    }
-  }
+    },
+  ]
 }
 
 resource "cloudflare_ruleset" "firewall" {
@@ -211,55 +277,55 @@ resource "cloudflare_ruleset" "firewall" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules {
-    action      = "block"
-    description = "bot"
-    enabled     = true
-    // spell-checker: disable
-    expression = <<-EOT
-      (lower(http.user_agent) contains "awariobot") or
-      (lower(http.user_agent) contains "bytespider") or
-      (lower(http.user_agent) contains "dotbot") or
-      (lower(http.user_agent) contains "semrushbot")
-    EOT
-    // spell-checker: enable
-  }
-
-  dynamic "rules" {
-    for_each = toset([])
-
-    content {
-      action      = "challenge"
-      description = "${rules.key} challenge"
-      enabled     = true
-      expression  = <<-EOT
-        (ip.src.country eq "${rules.key}")
-      EOT
-    }
-  }
-
-  rules {
-    action      = "challenge"
-    description = "country"
-    enabled     = true
-    expression  = <<-EOT
-      (
-        ip.src.country ne "AU" and
-        ip.src.country ne "BE" and
-        ip.src.country ne "CA" and
-        ip.src.country ne "DE" and
-        ip.src.country ne "DK" and
-        ip.src.country ne "FR" and
-        ip.src.country ne "GB" and
-        ip.src.country ne "HK" and
-        ip.src.country ne "IN" and
-        ip.src.country ne "JP" and
-        ip.src.country ne "NO" and
-        ip.src.country ne "UA" and
-        ip.src.country ne "US"
-      )
-    EOT
-  }
+  rules = concat(
+    [
+      {
+        action      = "block"
+        description = "bot"
+        enabled     = true
+        // spell-checker: disable
+        expression = <<-EOT
+          (lower(http.user_agent) contains "awariobot") or
+          (lower(http.user_agent) contains "bytespider") or
+          (lower(http.user_agent) contains "dotbot") or
+          (lower(http.user_agent) contains "semrushbot")
+        EOT
+        // spell-checker: enable
+      },
+    ],
+    [
+      for country in local.challenged_countries : {
+        action      = "challenge"
+        description = "${country} challenge"
+        enabled     = true
+        expression  = "(ip.src.country eq \"${country}\")"
+      }
+    ],
+    [
+      {
+        action      = "challenge"
+        description = "country"
+        enabled     = true
+        expression  = <<-EOT
+          (
+            ip.src.country ne "AU" and
+            ip.src.country ne "BE" and
+            ip.src.country ne "CA" and
+            ip.src.country ne "DE" and
+            ip.src.country ne "DK" and
+            ip.src.country ne "FR" and
+            ip.src.country ne "GB" and
+            ip.src.country ne "HK" and
+            ip.src.country ne "IN" and
+            ip.src.country ne "JP" and
+            ip.src.country ne "NO" and
+            ip.src.country ne "UA" and
+            ip.src.country ne "US"
+          )
+        EOT
+      },
+    ],
+  )
 }
 
 resource "cloudflare_ruleset" "rate_limit" {
@@ -269,22 +335,24 @@ resource "cloudflare_ruleset" "rate_limit" {
   kind        = "zone"
   phase       = "http_ratelimit"
 
-  rules {
-    action      = "block"
-    description = "rate limit"
-    enabled     = true
-    expression  = <<-EOT
-      starts_with(http.request.uri.path, "/api/antonyms") or
-      starts_with(http.request.uri.path, "/api/examples") or
-      starts_with(http.request.uri.path, "/api/synonyms")
-    EOT
+  rules = [
+    {
+      action      = "block"
+      description = "rate limit"
+      enabled     = true
+      expression  = <<-EOT
+        starts_with(http.request.uri.path, "/api/antonyms") or
+        starts_with(http.request.uri.path, "/api/examples") or
+        starts_with(http.request.uri.path, "/api/synonyms")
+      EOT
 
-    ratelimit {
-      characteristics     = ["cf.colo.id", "ip.src"]
-      mitigation_timeout  = 10
-      period              = 10
-      requests_per_period = 5
-      requests_to_origin  = false
-    }
-  }
+      ratelimit = {
+        characteristics     = ["cf.colo.id", "ip.src"]
+        mitigation_timeout  = 10
+        period              = 10
+        requests_per_period = 5
+        requests_to_origin  = false
+      }
+    },
+  ]
 }
