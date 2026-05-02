@@ -10,7 +10,7 @@
     "@biomejs/biome": "^2.4.13",
     "@raviqqe/biome-config": "^2.0.26",
     "cspell": "^10.0.0",
-    "nx": "^22.7.0"
+    "nx": "^22.7.1"
   },
   "engines": {
     "node": ">=24.3.0"
