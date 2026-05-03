@@ -57,12 +57,6 @@ resource "cloudflare_bot_management" "main" {
 
 }
 
-resource "cloudflare_web_analytics_site" "main" {
-  account_id   = local.cloudflare_account.id
-  zone_tag     = cloudflare_zone.main.id
-  auto_install = true
-}
-
 resource "cloudflare_dns_record" "main" {
   zone_id = cloudflare_zone.main.id
   type    = "CNAME"
