@@ -45,14 +45,15 @@ resource "cloudflare_zone_cache_reserve" "main" {
 }
 
 resource "cloudflare_bot_management" "main" {
-  zone_id                 = cloudflare_zone.main.id
-  ai_bots_protection      = "block"
-  auto_update_model       = true
-  content_bots_protection = "block"
-  crawler_protection      = "enabled"
-  enable_js               = true
-  fight_mode              = true
-  is_robots_txt_managed   = true
+  zone_id               = cloudflare_zone.main.id
+  ai_bots_protection    = "block"
+  auto_update_model     = true
+  crawler_protection    = "enabled"
+  enable_js             = true
+  fight_mode            = true
+  is_robots_txt_managed = true
+  # TODO Enable this after its bug is fixed.
+  # content_bots_protection = "block"
 
 }
 
