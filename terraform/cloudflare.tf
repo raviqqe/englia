@@ -48,7 +48,6 @@ resource "cloudflare_bot_management" "main" {
   zone_id                 = cloudflare_zone.main.id
   ai_bots_protection      = "block"
   auto_update_model       = true
-  cf_robots_variant       = "policy_only"
   content_bots_protection = "block"
   crawler_protection      = "enabled"
   enable_js               = true
