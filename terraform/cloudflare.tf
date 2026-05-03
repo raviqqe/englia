@@ -45,10 +45,16 @@ resource "cloudflare_zone_cache_reserve" "main" {
 }
 
 resource "cloudflare_bot_management" "main" {
-  zone_id           = cloudflare_zone.main.id
-  auto_update_model = true
-  enable_js         = true
-  fight_mode        = false
+  zone_id                 = cloudflare_zone.main.id
+  ai_bots_protection      = "block"
+  auto_update_model       = true
+  cf_robots_variant       = "policy_only"
+  content_bots_protection = "block"
+  crawler_protection      = "enabled"
+  enable_js               = true
+  fight_mode              = true
+  is_robots_txt_managed   = true
+
 }
 
 resource "cloudflare_dns_record" "main" {
