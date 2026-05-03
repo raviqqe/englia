@@ -22,7 +22,7 @@
     "vitest": "^4.1.5"
   },
   "devDependencies": {
-    "@raviqqe/tsconfig": "^3.0.0",
+    "@raviqqe/tsconfig": "^3.0.1",
     "@rslib/core": "^0.21.3",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
