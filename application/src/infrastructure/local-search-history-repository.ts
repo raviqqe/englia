@@ -24,7 +24,7 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   async create(word: string): Promise<void> {
-    localStorage.setItem(
+    window.localStorage.setItem(
       key,
       JSON.stringify(
         [
@@ -36,11 +36,11 @@ export class LocalSearchHistoryRepository implements SearchHistoryRepository {
   }
 
   async delete(): Promise<void> {
-    localStorage.removeItem(key);
+    window.localStorage.removeItem(key);
   }
 
   #getWords(): SavedWord[] {
-    const string = localStorage.getItem(key);
+    const string = window.localStorage.getItem(key);
 
     return string ? parse(array(wordSchema), JSON.parse(string)) : [];
   }

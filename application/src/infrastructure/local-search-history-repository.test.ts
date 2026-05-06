@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "vitest";
 import { LocalSearchHistoryRepository } from "./local-search-history-repository.js";
 
 afterEach(async () => {
-  localStorage.clear();
+  window.localStorage.clear();
 });
 
 it("creates a word", async () => {
