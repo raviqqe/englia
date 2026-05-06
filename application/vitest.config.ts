@@ -12,7 +12,10 @@ export default defineConfig({
       include: ["bench/**/*.test.ts"],
     },
     environment: "jsdom",
-    execArgv: ["--localstorage-file", resolve(tmpdir(), `vitest-${pid}-localstorage`)],
+    execArgv: [
+      "--localstorage-file",
+      resolve(tmpdir(), `vitest-${pid}-localstorage`),
+    ],
     include: ["src/**/*.test.ts"],
     setupFiles: "src/test.ts",
   },
