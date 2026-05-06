@@ -74,7 +74,6 @@
     "@rslib/core": "^0.21.3",
     "@types/node": "^25.6.0",
     "@types/tiny-async-pool": "^2.0.3",
-    "encoding": "^0.1.13",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "typescript-plugin-css-modules": "^5.2.0",
