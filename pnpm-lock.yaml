@@ -76,10 +76,10 @@ importers:
         version: 2.0.0
       onerpc:
         specifier: ^0.6.11
-        version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.2)
+        version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.3)
       openai:
         specifier: ^6.37.0
-        version: 6.37.0(ws@8.20.0)(zod@4.4.2)
+        version: 6.37.0(ws@8.20.0)(zod@4.4.3)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -259,10 +259,10 @@ importers:
         version: 5.1.40
       onerpc:
         specifier: ^0.6.11
-        version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.2)
+        version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.3)
       openai:
         specifier: ^6.37.0
-        version: 6.37.0(ws@8.20.0)(zod@4.4.2)
+        version: 6.37.0(ws@8.20.0)(zod@4.4.3)
       react:
         specifier: ^19.2.6
         version: 19.2.6
@@ -361,8 +361,8 @@ importers:
         specifier: ^4.90.0
         version: 4.90.0(@cloudflare/workers-types@4.20260509.1)
       zod:
-        specifier: ^4.4.2
-        version: 4.4.2
+        specifier: ^4.4.3
+        version: 4.4.3
 
   wiktionary:
     dependencies:
@@ -7739,8 +7739,8 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.4.2:
-    resolution: {integrity: sha512-IynmDyxsEsb9RKzO3J9+4SxXnl2FTFSzNBaKKaMV6tsSk0rw9gYw9gs+JFCq/qk2LCZ78KDwyj+Z289TijSkUw==}
+  zod@4.4.3:
+    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -13567,13 +13567,13 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.2):
+  onerpc@0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.3):
     dependencies:
       '@raviqqe/hidash': 2.0.8
       '@raviqqe/loscore': 0.3.1
       es-toolkit: 1.46.1
       valibot: 1.4.0(typescript@6.0.3)
-      zod: 4.4.2
+      zod: 4.4.3
 
   onetime@5.1.2:
     dependencies:
@@ -13589,10 +13589,10 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  openai@6.37.0(ws@8.20.0)(zod@4.4.2):
+  openai@6.37.0(ws@8.20.0)(zod@4.4.3):
     optionalDependencies:
       ws: 8.20.0
-      zod: 4.4.2
+      zod: 4.4.3
 
   openapi3-ts@3.2.0:
     dependencies:
@@ -15509,6 +15509,6 @@ snapshots:
 
   zod@3.25.76: {}
 
-  zod@4.4.2: {}
+  zod@4.4.3: {}
 
   zwitch@2.0.4: {}
