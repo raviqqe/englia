@@ -78,8 +78,8 @@ importers:
         specifier: ^0.6.11
         version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.2)
       openai:
-        specifier: ^6.35.0
-        version: 6.35.0(ws@8.20.0)(zod@4.4.2)
+        specifier: ^6.37.0
+        version: 6.37.0(ws@8.20.0)(zod@4.4.2)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -261,8 +261,8 @@ importers:
         specifier: ^0.6.11
         version: 0.6.11(valibot@1.4.0(typescript@6.0.3))(zod@4.4.2)
       openai:
-        specifier: ^6.35.0
-        version: 6.35.0(ws@8.20.0)(zod@4.4.2)
+        specifier: ^6.37.0
+        version: 6.37.0(ws@8.20.0)(zod@4.4.2)
       react:
         specifier: ^19.2.6
         version: 19.2.6
@@ -6014,8 +6014,8 @@ packages:
     resolution: {integrity: sha512-7x81NCL719oNbsq/3mh+hVrAWmFuEYUqrq/Iw3kUzH8ReypT9QQ0BLoJS7/G9k6N81XjW4qHWtjWwe/9eLy1EQ==}
     engines: {node: '>=12'}
 
-  openai@6.35.0:
-    resolution: {integrity: sha512-L/skwIGnt5xQZHb0UfTu9uAUKbis3ehKypOuJKi20QvG7UStV6C8IC3myGYHcdiF4kms/bAvOJ9UqqNWqi8x/Q==}
+  openai@6.37.0:
+    resolution: {integrity: sha512-0H5dEGFmmLv6KSd0W1w2nyL8WsLkX6yoLeQpU+dZAOuGcany5qkYQMmj35ZrKgb6yiyYqpUzFOpR8mZQkgqeEQ==}
     hasBin: true
     peerDependencies:
       ws: ^8.18.0
@@ -13582,7 +13582,7 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  openai@6.35.0(ws@8.20.0)(zod@4.4.2):
+  openai@6.37.0(ws@8.20.0)(zod@4.4.2):
     optionalDependencies:
       ws: 8.20.0
       zod: 4.4.2
