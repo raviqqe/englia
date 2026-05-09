@@ -32,19 +32,6 @@ export const loader = (): Promise<Response> =>
       ...[...commonAllowRules, "/antonym", "/synonym"].map(
         (value) => ({ type: "allow", value }) as const,
       ),
-      {
-        type: "userAgent",
-        value: "GoogleBot",
-      },
-      {
-        type: "userAgent",
-        value: "Claude-SearchBot",
-      },
-      {
-        type: "disallow",
-        value: "/",
-      },
-      ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
       // spell-checker: disable
       ...[
         "Awario",
