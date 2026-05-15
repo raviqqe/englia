@@ -164,6 +164,42 @@ resource "cloudflare_ruleset" "cache" {
   rules = [
     {
       action      = "set_cache_settings"
+      description = "Pages"
+      enabled     = true
+      expression  = <<-EOT
+        starts_with(http.request.uri.path, "/definition") or
+        starts_with(http.request.uri.path, "/synonym") or
+        starts_with(http.request.uri.path, "/antonym")
+      EOT
+
+      action_parameters = {
+        origin_error_page_passthru = true
+        respect_strong_etags       = true
+
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+
+        cache_key = {
+          cache_deception_armor      = true
+          ignore_query_strings_order = true
+        }
+
+        cache_reserve = {
+          eligible = true
+        }
+
+        edge_ttl = {
+          mode = "respect_origin"
+        }
+
+        serve_stale = {
+          disable_stale_while_updating = true
+        }
+      }
+    },
+    {
+      action      = "set_cache_settings"
       description = "Query API"
       enabled     = true
       expression  = local.api_expression
