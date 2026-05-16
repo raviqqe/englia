@@ -25,6 +25,7 @@ locals {
   EOT
 
   challenged_countries = ["US"]
+  trusted_countries    = ["AU", "BE", "CA", "DE", "DK", "FR", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
 resource "cloudflare_zone" "main" {
@@ -300,28 +301,12 @@ resource "cloudflare_ruleset" "firewall" {
         expression  = "(ip.src.country in {${join(" ", [for country in local.challenged_countries : "\"${country}\""])}})"
       },
     ],
-    [
+    length(local.trusted_countries) == 0 ? [] : [
       {
         action      = "challenge"
         description = "challenge for countries"
         enabled     = true
-        expression  = <<-EOT
-          (
-            ip.src.country ne "AU" and
-            ip.src.country ne "BE" and
-            ip.src.country ne "CA" and
-            ip.src.country ne "DE" and
-            ip.src.country ne "DK" and
-            ip.src.country ne "FR" and
-            ip.src.country ne "GB" and
-            ip.src.country ne "HK" and
-            ip.src.country ne "IN" and
-            ip.src.country ne "JP" and
-            ip.src.country ne "NO" and
-            ip.src.country ne "UA" and
-            ip.src.country ne "US"
-          )
-        EOT
+        expression  = "(not ip.src.country in {${join(" ", [for country in local.trusted_countries : "\"${country}\""])}})"
       },
     ],
   )
