@@ -78,7 +78,7 @@
     "typescript-plugin-css-modules": "^5.2.0",
     "vite": "^8.0.11",
     "vitest": "^4.1.5",
-    "wrangler": "^4.90.0",
+    "wrangler": "^4.92.0",
     "zod": "^4.4.3"
   }
 }
