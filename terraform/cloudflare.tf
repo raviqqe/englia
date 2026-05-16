@@ -295,7 +295,7 @@ resource "cloudflare_ruleset" "firewall" {
     length(local.challenged_countries) == 0 ? [] : [
       {
         action      = "managed_challenge"
-        description = "challenged countries"
+        description = "managed challenge for countries"
         enabled     = true
         expression  = "(ip.src.country in {${join(" ", [for country in local.challenged_countries : "\"${country}\""])}})"
       },
@@ -303,7 +303,7 @@ resource "cloudflare_ruleset" "firewall" {
     [
       {
         action      = "challenge"
-        description = "country"
+        description = "challenge for countries"
         enabled     = true
         expression  = <<-EOT
           (
