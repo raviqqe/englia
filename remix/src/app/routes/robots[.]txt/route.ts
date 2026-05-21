@@ -33,7 +33,6 @@ export const loader = (): Promise<Response> =>
         "/definition",
         "/antonym",
         "/synonym",
-        "/api",
       ].map((value) => ({ type: "allow", value }) as const),
       // spell-checker: disable
       ...[
