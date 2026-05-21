@@ -25,7 +25,7 @@ jobs:
       - uses: ./.github/actions/setup-node
       - run: pnpm exec playwright install --with-deps
         working-directory: remix
-      - run: node --run build -- -p @dictionary/remix
+      - run: node --run build
       - run: node --run test:integration
         working-directory: remix
   spell_check:
