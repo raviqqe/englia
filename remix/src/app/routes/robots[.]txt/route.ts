@@ -28,12 +28,9 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
-      ...[
-        ...commonAllowRules,
-        "/definition",
-        "/antonym",
-        "/synonym",
-      ].map((value) => ({ type: "allow", value }) as const),
+      ...[...commonAllowRules, "/definition", "/antonym", "/synonym"].map(
+        (value) => ({ type: "allow", value }) as const,
+      ),
       // spell-checker: disable
       ...[
         "AhrefsBot",
