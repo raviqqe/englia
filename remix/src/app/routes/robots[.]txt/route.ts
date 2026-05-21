@@ -35,6 +35,7 @@ export const loader = (): Promise<Response> =>
       // spell-checker: disable
       ...[
         "AhrefsBot",
+        "Amzn-SearchBot",
         "Awario",
         "AwarioRssBot",
         "AwarioSmartBot",
