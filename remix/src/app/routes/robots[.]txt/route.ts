@@ -12,7 +12,6 @@ const commonAllowRules = [
   "/ads.txt",
   "/api/og/",
   "/assets/",
-  "/definition",
   "/sitemap",
   // spell-checker: disable-next-line
   "/seobilityverify_*.html",
@@ -29,7 +28,7 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
-      ...[...commonAllowRules, "/antonym", "/synonym"].map(
+      ...[...commonAllowRules, "/definition", "/antonym", "/synonym"].map(
         (value) => ({ type: "allow", value }) as const,
       ),
       // spell-checker: disable
@@ -57,6 +56,7 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
+      ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
       {
         type: "sitemap",
         value: new URL("/sitemap.xml", baseUrl).toString(),
