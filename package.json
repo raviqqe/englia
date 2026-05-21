@@ -2,15 +2,14 @@
   "name": "dictionary",
   "type": "module",
   "scripts": {
-    "build": "nx run-many -t build",
+    "build": "pnpm -r build",
     "lint": "biome ci",
-    "test": "nx run-many -t test --run"
+    "test": "pnpm -r test --run"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.15",
     "@raviqqe/biome-config": "^2.0.26",
-    "cspell": "^10.0.0",
-    "nx": "^22.7.2"
+    "cspell": "^10.0.0"
   },
   "engines": {
     "node": ">=25.9.0"
