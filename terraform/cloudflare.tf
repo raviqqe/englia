@@ -285,10 +285,12 @@ resource "cloudflare_ruleset" "firewall" {
         enabled     = true
         // spell-checker: disable
         expression = <<-EOT
-          (lower(http.user_agent) contains "awariobot") or
+          (lower(http.user_agent) contains "ahrefs") or
+          (lower(http.user_agent) contains "amzn") or
+          (lower(http.user_agent) contains "awario") or
           (lower(http.user_agent) contains "bytespider") or
           (lower(http.user_agent) contains "dotbot") or
-          (lower(http.user_agent) contains "semrushbot")
+          (lower(http.user_agent) contains "semrush")
         EOT
         // spell-checker: enable
       },
