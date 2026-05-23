@@ -64,7 +64,7 @@
     "@testing-library/react": "^16.3.2",
     "@types/mdx": "^2.0.13",
     "@types/node": "^25.8.0",
-    "@types/react": "^19.2.14",
+    "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
     "content-security-policy-builder": "^2.3.0",
