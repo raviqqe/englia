@@ -162,9 +162,13 @@ resource "cloudflare_pages_project" "main" {
 resource "cloudflare_zero_trust_access_application" "preview" {
   account_id       = local.cloudflare_account.id
   name             = "${cloudflare_pages_project.main.name} preview"
-  domain           = "*.${cloudflare_pages_project.main.name}.pages.dev"
   type             = "self_hosted"
   session_duration = "24h"
+
+  destinations = [{
+    type = "public"
+    uri  = "*.${cloudflare_pages_project.main.name}.pages.dev"
+  }]
 
   policies = [{
     id         = cloudflare_zero_trust_access_policy.preview.id
