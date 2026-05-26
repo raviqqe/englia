@@ -1,9 +1,5 @@
 data "cloudflare_accounts" "main" {}
 
-data "cloudflare_account_members" "main" {
-  account_id = local.cloudflare_account.id
-}
-
 locals {
   cloudflare_account = data.cloudflare_accounts.main.result[0]
 
@@ -157,31 +153,6 @@ resource "cloudflare_pages_project" "main" {
       }
     }
   }
-}
-
-resource "cloudflare_zero_trust_access_application" "preview" {
-  account_id       = local.cloudflare_account.id
-  name             = "${cloudflare_pages_project.main.name} preview"
-  domain           = "*.${cloudflare_pages_project.main.name}.pages.dev"
-  type             = "self_hosted"
-  session_duration = "24h"
-
-  policies = [{
-    id         = cloudflare_zero_trust_access_policy.preview.id
-    precedence = 1
-  }]
-}
-
-resource "cloudflare_zero_trust_access_policy" "preview" {
-  account_id = local.cloudflare_account.id
-  name       = "${cloudflare_pages_project.main.name} preview"
-  decision   = "allow"
-
-  include = [
-    for member in data.cloudflare_account_members.main.result :
-    { email = { email = member.email } }
-    if member.status == "accepted"
-  ]
 }
 
 resource "cloudflare_ruleset" "cache" {
