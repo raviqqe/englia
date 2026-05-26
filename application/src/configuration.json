@@ -6,8 +6,7 @@
   "author": "Yota Toyama",
   "email": "raviqqe@gmail.com",
   "domain": {
-    "main": "englia.app",
-    "node": "node.englia.app"
+    "main": "englia.app"
   },
   "sitemap": {
     "age": 604800,
