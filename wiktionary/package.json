@@ -34,7 +34,7 @@
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^12.0.0",
     "json-canonicalize": "^2.0.0",
-    "valibot": "^1.4.0"
+    "valibot": "^1.4.1"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^3.0.1",
