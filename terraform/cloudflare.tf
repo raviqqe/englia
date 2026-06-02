@@ -291,6 +291,7 @@ resource "cloudflare_ruleset" "firewall" {
           (lower(http.user_agent) contains "awario") or
           (lower(http.user_agent) contains "bytespider") or
           (lower(http.user_agent) contains "dotbot") or
+          starts_with(lower(http.user_agent), "meta-") or
           (lower(http.user_agent) contains "meta-externalagent") or
           (lower(http.user_agent) contains "semrush") or
           (lower(http.user_agent) contains "yandex")
