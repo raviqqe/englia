@@ -285,7 +285,7 @@ resource "cloudflare_ruleset" "firewall" {
         enabled     = true
         // spell-checker: disable
         expression = <<-EOT
-          (lower(http.user_agent) eq "") or
+          (http.user_agent eq "") or
           starts_with(lower(http.user_agent), "meta-") or
           (lower(http.user_agent) contains "ahrefs") or
           (lower(http.user_agent) contains "amzn") or
