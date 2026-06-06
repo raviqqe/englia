@@ -13,16 +13,6 @@ locals {
 
   cache_age = 7 * 24 * 3600
 
-  server_error_status_code_ttl = [
-    {
-      value = -1
-      status_code_range = {
-        from = 500
-        to   = 599
-      }
-    }
-  ]
-
   api_expression = <<-EOT
     starts_with(http.request.uri.path, "/api/definitions") or
     starts_with(http.request.uri.path, "/api/descriptions") or
@@ -201,8 +191,7 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode            = "respect_origin"
-          status_code_ttl = local.server_error_status_code_ttl
+          mode = "respect_origin"
         }
 
         serve_stale = {
@@ -234,8 +223,7 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode            = "respect_origin"
-          status_code_ttl = local.server_error_status_code_ttl
+          mode = "respect_origin"
         }
 
         serve_stale = {
@@ -270,13 +258,35 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode            = "override_origin"
-          default         = local.cache_age
-          status_code_ttl = local.server_error_status_code_ttl
+          mode    = "override_origin"
+          default = local.cache_age
         }
 
         serve_stale = {
           disable_stale_while_updating = false
+        }
+      }
+    },
+  ]
+}
+
+resource "cloudflare_ruleset" "cache_response" {
+  zone_id     = cloudflare_zone.main.id
+  name        = "cache response"
+  description = "Cache response rules"
+  kind        = "zone"
+  phase       = "http_response_cache_settings"
+
+  rules = [
+    {
+      action      = "set_cache_control"
+      description = "Server errors"
+      enabled     = true
+      expression  = "http.response.code ge 500"
+
+      action_parameters = {
+        no_store = {
+          operation = "set"
         }
       }
     },
