@@ -13,6 +13,16 @@ locals {
 
   cache_age = 604800
 
+  server_error_status_code_ttl = [
+    {
+      value = -1
+      status_code_range = {
+        from = 500
+        to   = 599
+      }
+    }
+  ]
+
   api_expression = <<-EOT
     starts_with(http.request.uri.path, "/api/definitions") or
     starts_with(http.request.uri.path, "/api/descriptions") or
@@ -191,7 +201,8 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode = "respect_origin"
+          mode            = "respect_origin"
+          status_code_ttl = local.server_error_status_code_ttl
         }
 
         serve_stale = {
@@ -223,7 +234,8 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode = "respect_origin"
+          mode            = "respect_origin"
+          status_code_ttl = local.server_error_status_code_ttl
         }
 
         serve_stale = {
@@ -258,8 +270,9 @@ resource "cloudflare_ruleset" "cache" {
         }
 
         edge_ttl = {
-          mode    = "override_origin"
-          default = local.cache_age
+          mode            = "override_origin"
+          default         = local.cache_age
+          status_code_ttl = local.server_error_status_code_ttl
         }
 
         serve_stale = {
