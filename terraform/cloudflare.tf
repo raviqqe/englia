@@ -11,7 +11,7 @@ locals {
   compatibility_date  = "2026-01-01"
   compatibility_flags = ["nodejs_compat"]
 
-  cache_age = 604800
+  cache_age = 7 * 24 * 3600
 
   server_error_status_code_ttl = [
     {
