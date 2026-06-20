@@ -6,6 +6,7 @@
   "overrides": [
     {
       "includes": [
+        "**/*.svg",
         "**/entry.*.tsx",
         "**/root.tsx",
         "**/route.tsx",
