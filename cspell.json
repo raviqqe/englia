@@ -30,6 +30,7 @@
     "jsons",
     "kysely",
     "localforage",
+    "logpush",
     "loscore",
     "luxon",
     "malus",

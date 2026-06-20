@@ -6,6 +6,7 @@
   "overrides": [
     {
       "includes": [
+        "**/*.svg",
         "**/entry.*.tsx",
         "**/root.tsx",
         "**/route.tsx",
@@ -13,6 +14,9 @@
       ],
       "linter": {
         "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
+          },
           "style": {
             "noDefaultExport": "off"
           }
