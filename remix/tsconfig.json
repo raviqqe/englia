@@ -22,9 +22,9 @@
     "*.ts",
     ".react-router/types",
     "bench",
-    "functions",
     "playwright",
-    "src"
+    "src",
+    "workers"
   ],
   "exclude": ["node_modules"]
 }

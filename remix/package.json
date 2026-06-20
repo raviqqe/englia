@@ -36,7 +36,6 @@
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.3.1",
     "@raviqqe/react-hooks": "^0.6.10",
-    "@react-router/cloudflare": "^7.17.0",
     "@sentry/cloudflare": "^10.57.0",
     "@sentry/react": "^10.57.0",
     "classnames": "^2.5.1",

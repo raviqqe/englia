@@ -4,7 +4,11 @@ import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [cloudflare(), mdx(), reactRouter()],
+  plugins: [
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    mdx(),
+    reactRouter(),
+  ],
   resolve: {
     tsconfigPaths: true,
   },

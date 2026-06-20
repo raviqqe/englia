@@ -10,7 +10,8 @@
         "**/entry.*.tsx",
         "**/root.tsx",
         "**/route.tsx",
-        "**/routes.ts"
+        "**/routes.ts",
+        "**/workers/app.ts"
       ],
       "linter": {
         "rules": {
