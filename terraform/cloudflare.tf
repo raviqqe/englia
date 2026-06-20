@@ -160,10 +160,7 @@ resource "cloudflare_worker" "main" {
   name       = "dictionary"
   logpush    = true
   observability = {
-    enabled = true
-    traces = {
-      enabled = false
-    }
+    enabled = false
   }
   subdomain = {
     enabled          = true
