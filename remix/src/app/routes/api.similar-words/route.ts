@@ -2,6 +2,7 @@ import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { array, string } from "valibot";
+import { cloudflareContext } from "~/app/load-context.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
@@ -25,4 +26,6 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));
+  new CloudflareBinder(context.get(cloudflareContext).env.kv).run(() =>
+    get(request),
+  );
