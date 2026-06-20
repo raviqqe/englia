@@ -22,7 +22,6 @@
     "deploy": "firebase deploy"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "^1.42.1",
     "@dictionary/application": "workspace:*",
     "@dictionary/domain": "workspace:*",
     "@dictionary/http": "workspace:*",
