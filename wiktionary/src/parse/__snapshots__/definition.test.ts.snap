@@ -18,7 +18,7 @@ exports[`parses a page of Commonwealth 1`] = `
             {
               "attributes": [
                 {
-                  "name": "British",
+                  "name": "UK",
                   "values": [],
                 },
                 {
@@ -26,7 +26,7 @@ exports[`parses a page of Commonwealth 1`] = `
                   "values": [],
                 },
               ],
-              "description": "The Commonwealth of England (1649–1653), succeeded by the Commonwealth of England, Scotland and Ireland (1653–1660).",
+              "description": "The Commonwealth of England (1649–1653); the Commonwealth of England, Scotland and Ireland (1653–1660).",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -99,21 +99,21 @@ exports[`parses a page of Commonwealth 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "A barangay of Quezon City, Metro Manila, Philippines",
+              "description": "A barangay of Quezon City, Metro Manila, Philippines.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "A barangay of Rosario, Northern Samar, Philippines",
+              "description": "A barangay of Rosario, Northern Samar, Philippines.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "A barangay of Aurora, Zamboanga del Sur, Philippines",
+              "description": "A barangay of Aurora, Zamboanga del Sur, Philippines.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -122,7 +122,7 @@ exports[`parses a page of Commonwealth 1`] = `
           "partOfSpeech": "proper noun",
         },
       ],
-      "pronunciation": "/ˈkɒmənˌwɛlθ/",
+      "pronunciation": null,
       "word": "the Commonwealth",
     },
   ],
@@ -165,7 +165,7 @@ exports[`parses a page of about 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "In a circle around; all round; on every side of; on the outside of.",
+              "description": "In a circle around; all round; on every side of; on the outside of; around.",
               "examples": [],
               "quotations": [
                 {
@@ -177,12 +177,40 @@ exports[`parses a page of about 1`] = `
                   "quotation": "Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:",
                 },
                 {
+                  "material": "1843, Thomas Hobbes, The English Works of Thomas Hobbes of Malmesbury: The history of the Grecian war written by Thucydides; tr. by T. Hobbes, page 480",
+                  "quotation": "Pagondas […] sent two companies of horse secretly about the hill; whereby that wing of the Athenians which was victorious, apprehending upon their sudden appearing that they had been a fresh army, was put into affright: […]",
+                },
+                {
+                  "material": "1874, David Laing Purves, The English Circumnavigators: The Most Remarkable Voyages Round the World by English Sailors, London : W.P. Nimmo, page 214",
+                  "quotation": "[…] for they could not get about the cape, because the wind on this coast is commonly between the NW. and SW., which makes it very difficult getting to the westward; but they left four canoes with forty-six men at the cape, […]",
+                },
+                {
+                  "material": "1877, Alfred Tennyson, The Works of Alfred Tennyson, Poet Laureate ..., page 241",
+                  "quotation": "The Roman soldier found Me lying dead, my crown about my brows, […]",
+                },
+                {
+                  "material": "1879, The Living Age, page 727",
+                  "quotation": "She looked about her again, and at last there he was, descending the steep path toward the station. He was half a mile off, and before she could decide what to do, a train came up and stopped.",
+                },
+                {
                   "material": "1886, Duncan Keith, A history of Scotland: civil and ecclesiastical from the earliest times to the death of David I, 1153, volume 1",
                   "quotation": "Nothing daunted, the fleet put to sea, and after sailing about the island for some time, a landing was effected in the west of Munster.",
                 },
                 {
                   "material": "1892, James Yoxall, chapter 5, in The Lonely Pyramid",
                   "quotation": "The desert storm was riding in its strength; the travellers lay beneath the mastery of the fell simoom. […] Roaring, leaping, pouncing, the tempest raged about the wanderers, drowning and blotting out their forms with sandy spume.",
+                },
+                {
+                  "material": "1900, William John Tossell, Reports of Cases Argued and Determined in the Ohio Circuit Courts...: Ohio Circuit Decisions, page 581",
+                  "quotation": "There is no controversy […] that the plaintiff […] fell into the ditch and was severely injured; [and] that the defendant or its agents left no railing about the excavation : And it quite clearly appears that a person coming from the house of the plaintiff, as she did, to cross the pavement in front of her lot, could not see any light or other signal to warn her of danger […]",
+                },
+                {
+                  "material": "1905, The Delineator, page 258",
+                  "quotation": "She looked about her. Desolation everywhere - on the dust-encrusted windows, on the discolored walls, the rotten planks of the floor, the fallen bricks of the fireplace - desolation utter and complete.",
+                },
+                {
+                  "material": "2016 August 24 [????], Johanna Spyri, Moni the Goat Boy and Other Stories: Moni the Goahout a Friend; The Little Runaway, anboco",
+                  "quotation": "As soon as church was out a group of people gathered about her, all curious to hear how she was getting on with the boy.",
                 },
               ],
               "subDefinitions": [],
@@ -199,6 +227,22 @@ exports[`parses a page of about 1`] = `
                 {
                   "material": "1849–1861, Thomas Babington Macaulay, The History of England from the Accession of James the Second, volume (please specify |volume=I to V), London: Longman, Brown, Green, and Longmans",
                   "quotation": "He had been known, during several years, as a small poet; and some of the most savage lampoons which were handed about the coffeehouses were imputed to him.",
+                },
+                {
+                  "material": "1598, William Shakespeare, Love's Labour's Lost",
+                  "quotation": "where lies thy pain? And where my liege's? all about the breast.",
+                },
+                {
+                  "material": "1849, Thomas Babington Macaulay Baron Macaulay, The History of England from the Accession of James the Second, page 153",
+                  "quotation": "Some Roman Catholics about the court had, indiscreetly or artfully, told all, and more than all, that they knew. The Tory Churchmen waited anxiously for fuller information.",
+                },
+                {
+                  "material": "1857, George Borrow?, The Quarterly Review, page 488",
+                  "quotation": "She travelled about the country with a donkey and cart, selling silk and linen goods. Her great stature enabled her to be her own protector, and any liberties which were attempted to be taken with herself or her wares were sure to be answered by a beating.",
+                },
+                {
+                  "material": "2022 November 13 [????], Edith Nesbit, The Collected Works of Edith Nesbit, DigiCat",
+                  "quotation": "[…] to wander about the old place, climb the old walls, and explore the old passages, always dreaming of the days when the castle was noisy with men-at-arms, and gay with knights and ladies.",
                 },
               ],
               "subDefinitions": [],
@@ -246,9 +290,13 @@ exports[`parses a page of about 1`] = `
             },
             {
               "attributes": [],
-              "description": "Concerning; with regard to; on account of; on the subject of; to affect.",
+              "description": "Concerning; with regard to; on account of; on the subject of.",
               "examples": [],
               "quotations": [
+                {
+                  "material": "c. 1597-1602, William Shakespeare, The Merry Wives of Windsor",
+                  "quotation": "Doe you meane to stoppe any of Williams wages, about the Sacke he lost the other day?",
+                },
                 {
                   "material": "1671, John Milton, Samson Agonistes",
                   "quotation": "I already have made way / To some Philistian lords, with whom to treat / About thy ransom.",
@@ -258,29 +306,53 @@ exports[`parses a page of about 1`] = `
                   "quotation": "There have been violent quarrels about whether the whole is greater than a part.",
                 },
                 {
+                  "material": "1858, Thomas Babington Macaulay, The History of England from the Accession of James the Second, page 13",
+                  "quotation": "[It was doubtful that] twenty governments, divided by quarrels about precedence, quarrels about territory, quarrels about trade, quarrels about religion, could long act together in perfect harmony.",
+                },
+                {
                   "material": "1860, Anthony Trollope, Framley Parsonage",
                   "quotation": ""I'll tell you what, Fanny: she must have her way about Sarah Thompson. You can see her to-morrow and tell her so."",
                 },
                 {
-                  "material": "1913, Joseph C[rosby] Lincoln, chapter IV, in Mr. Pratt’s Patients, New York, N.Y., London: D[aniel] Appleton and Company",
+                  "material": "1913, Joseph C[rosby] Lincoln, chapter IV, in Mr. Pratt’s Patients, New York, N.Y.; London: D[aniel] Appleton and Company",
                   "quotation": "I told him about everything I could think of; and what I couldn't think of he did. He asked about six questions during my yarn, but every question had a point to it. At the end he bowed and thanked me once more. As a thanker he was main-truck high; I never see anybody so polite.",
+                },
+                {
+                  "material": "2008, Sean O'Neill, Cultural Contact and Linguistic Relativity Among the Indians of Northwestern California, University of Oklahoma Press, page 31",
+                  "quotation": "Lucy Thompson, a Yurok woman who wrote a book about her experiences in the early twentieth century, reported that bilingualism was especially common at the religious dances, where neighboring groups often poured in from distant villages speaking utterly different languages.",
                 },
                 {
                   "material": "2013 June 22, “Engineers of a different kind”, in The Economist, volume 407, number 8841, page 70",
                   "quotation": "Private-equity nabobs bristle at being dubbed mere financiers. Piling debt onto companies’ balance-sheets is only a small part of what leveraged buy-outs are about, they insist. Improving the workings of the businesses they take over is just as core to their calling, if not more so. Much of their pleading is public-relations bluster.",
                 },
                 {
+                  "material": "2013 September 5, Simon Gray, The Complete Smoking Diaries, Granta Books",
+                  "quotation": "... look at it properly, her hands are the worst thing about her, visibly, anyway - they're filthy, as are the fingernails, broken and jagged and dark yellow from nicotine, the nicotine stain seems to go right into the palm […]",
+                },
+                {
                   "material": "2016, VOA Learning English (public domain)",
-                  "quotation": "Well, let’s not talk about yesterday. Audio (US): (file)",
+                  "quotation": "Well, let’s not talk about yesterday.",
+                },
+                {
+                  "material": "2016 October 14, David J. Leonard, Kimberly B. George, Wade Davis, Football, Culture and Power, Taylor & Francis, page 187",
+                  "quotation": "[F]ootball is about more than making plays on the field. It is about making them off the field as well. Our commitment to fans and the communities that support us does not end when the final seconds tick off the game clock […]",
+                },
+                {
+                  "material": "2021 October 7, Erica S. Simmons, Nicholas Rush Smith, Rethinking Comparison: Innovative Methods for Qualitative Political Inquiry, Cambridge University Press, page 272",
+                  "quotation": "... something particularly imaginative about comparative work, however one construes the term “comparison.” […]",
                 },
               ],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "Concerned with; engaged in; intent on.",
+              "description": "Concerned or occupied with; engaged in; intent on.",
               "examples": [],
               "quotations": [
+                {
+                  "material": "1765, James HARRIS (Author of “Hermes.”.), Hermes, Or a Philosophical Inquiry Concerning Universal Grammar ... Second Edition, Etc, page 376",
+                  "quotation": "... these Machines ... must be the Work of one, who knew what he was about. And what is it, to work, and know what one is about? Tis to have an Idea of what one is doing; to possess A FORM INTERNAL, correspondent to the EXTERNAL, […]",
+                },
                 {
                   "material": "1769, King James Bible, Oxford Standard text, Luke, ii, 49",
                   "quotation": "And he said unto them, How is it that ye sought me? wist ye not that I must be about my Father's business?",
@@ -289,6 +361,10 @@ exports[`parses a page of about 1`] = `
                   "material": "2013 March 14, Parks and Recreation, season 5, episode 16, Bailout",
                   "quotation": "RON: And I’ll have the number 8. / WAITER: That’s a party platter, it serves 12 people. / RON: I know what I’m about, son.",
                 },
+                {
+                  "material": "2018 February 7, Ana Vega, Noonity, Ana Vega, page 62",
+                  "quotation": "I really want to know what he's about, so I've arranged a date with him to hear him out.",
+                },
               ],
               "subDefinitions": [],
             },
@@ -296,7 +372,24 @@ exports[`parses a page of about 1`] = `
               "attributes": [],
               "description": "Within or in the immediate neighborhood of; in contiguity or proximity to; near, as to place.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1777, Edward Ledwich, Antiquitates Sarisburienses: Or, The History and Antiquities of Old and New Sarum, page 7",
+                  "quotation": "Carausius was born of mean parentage about Cleves in Germany, he rose in the Army by his bravery, and was appointed [...] Governor of Bononia or Bolougne in France, and Admiral […]",
+                },
+                {
+                  "material": "1851, J. H. Clark, The Songs of the Seasons, and Wild Flowers of the Months: Or, the British Wild Flowers Familiarly Described Under the Months in which They Bloom and the Localities in which They Grow, page 53",
+                  "quotation": "The Saffron Crocus (C. sativus) grows in meadows about Essex, where it is cultivated for its fragrant stigmas, which constitute saffron.",
+                },
+                {
+                  "material": "1864, Zoologist: A Monthly Journal of Natural History, page 9108",
+                  "quotation": "... small dipterous insects, which are abundant about the heaps of sea-weed.",
+                },
+                {
+                  "material": "1868, William Rossiter, The Elements of Plane and Spherical Trigonometry, page 14",
+                  "quotation": "[…] if there be any number of equiangular triangles, the sides about the equal angles are proportionals.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -318,12 +411,20 @@ exports[`parses a page of about 1`] = `
                   "values": [],
                 },
               ],
-              "description": "In or near, as in mental faculties or (literally) in the possession of; under the control of; at one's command; in one's makeup.",
+              "description": "On or near (one's person); attached as an attribute to; in the makeup of, or at the command of.",
               "examples": [],
               "quotations": [
                 {
                   "material": "1897 December (indicated as 1898), Winston Churchill, chapter II, in The Celebrity: An Episode, New York, N.Y.: The Macmillan Company; London: Macmillan & Co., Ltd.",
                   "quotation": "Sunning himself on the board steps, I saw for the first time Mr. Farquhar Fenelon Cooke. […] A silver snaffle on a heavy leather watch guard which connected the pockets of his corduroy waistcoat, together with a huge gold stirrup in his Ascot tie, sufficiently proclaimed his tastes. […] But withal there was a perceptible acumen about the man which was puzzling in the extreme.",
+                },
+                {
+                  "material": "1953, Oliver Wendell Holmes (Jr.), Holmes-Laski Letters: 1926-1935",
+                  "quotation": "And there is a mature wisdom about him which, without being new, is newly refreshed. I did not know how profoundly my emotional loyalties were engaged to him until these days. Our plans are simple. We stay here until Thursday; then Amherst […]",
+                },
+                {
+                  "material": "2017 November 11, Linn Edwards, Food Frenzy, JMS Books LLC",
+                  "quotation": "... there was a mature air about him that also suggested vacationing professional. He wore a button-down, collared shirt open a few more interesting buttons than most, revealing a small spatter of blondish-reddish hair on a broad chest […]",
                 },
               ],
               "subDefinitions": [],
@@ -341,12 +442,24 @@ exports[`parses a page of about 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "On all sides; around.",
+              "description": "On all sides, or in every or any direction from a point; around.",
               "examples": [],
               "quotations": [
                 {
                   "material": "1599, Robert Greene, The Comical History of Alphonsus King of Aragon, III-ii",
                   "quotation": "Why, then, I see, ’tis time to look about, / When every boy Alphonsus dares control.",
+                },
+                {
+                  "material": "1610-11, William Shakespeare, The Tempest",
+                  "quotation": "all the blessings / Of a glad father compass thee about",
+                },
+                {
+                  "material": "1673, John Ray, Observations Topographical, Moral, & Physiological: Made in a Journey Through Part of the Low-countries, Germany, Italy, and France: with a Catalogue of Plants Not Native of England, Found Spontaneously Growing in Those Parts, and Their Virtues",
+                  "quotation": "Dunkerk is […] well-built and populous, strongly fortified all about where it is capable: only toward the Downs or sandy Hills on the Southwest side of the Town, though there had been much Cost bestowed in raising Forts, yet were they almost filled up and spoiled with Sand driven in by the force of stormy Winds, against which it will be very hard to secure any Fort that shall be there erected.",
+                },
+                {
+                  "material": "1716, Virgil, translated by Dryden, The Works of Virgil ... Translated Into English Verse; by Mr. Dryden, page 110",
+                  "quotation": "And from the middle Darkness flashing out, By fits he deals his fiery Bolts about. Earth feels the Motions of her angry God, Her Entrails tremble, and her Mountains nod; […]",
                 },
               ],
               "subDefinitions": [],
@@ -355,7 +468,16 @@ exports[`parses a page of about 1`] = `
               "attributes": [],
               "description": "Here and there; around; in one place and another; up and down.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1876, Mrs. (Margaret) Oliphant, The Makers of Florence: Dante, Giotto, Savonarola; and Their City ... With Portrait of Savonarola ... and Illustrations from Drawings by Professor Delamotte",
+                  "quotation": "... the tocsins of immemorial strife were sounding all about, the fierce old bell pealing out its periodical summons from the airy heights of the Palazzo Vecchio, and armed men, fierce and furious, swarming about the streets.",
+                },
+                {
+                  "material": "2013 December 9, Michael Phillips, The Sword, the Garden, and the King, Rosetta Books",
+                  "quotation": "Feathers were strewn about—white feathers! With them were several splotches of dried blood splattered across the dirt. Matthew's heart sank. He knew whose feathers those were! Something terrible had happened here.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -370,6 +492,14 @@ exports[`parses a page of about 1`] = `
                 {
                   "material": "1907 August, Robert W[illiam] Chambers, chapter IX, in The Younger Set, New York, N.Y.: D. Appleton & Company",
                   "quotation": "He and Gerald usually challenged the rollers in a sponson canoe when Gerald was there for the weekend; or, when Lansing came down, the two took long swims seaward or cruised about in Gerald's dory, clad in their swimming-suits; and Selwyn's youth became renewed in a manner almost ridiculous, […].",
+                },
+                {
+                  "material": "1824, James Hogg, The Private Memoirs and Confessions of a Justified Sinner, page 271",
+                  "quotation": "He bustled about and about, speaking to every one, but declined listening for a single moment to any.",
+                },
+                {
+                  "material": "2008 January 29, Emile Zola, The Beast Within, Penguin",
+                  "quotation": "She was [...] moving furniture about, and marching into the apartment at the front even before the tenants had left.",
                 },
               ],
               "subDefinitions": [],
@@ -407,12 +537,32 @@ exports[`parses a page of about 1`] = `
                   "quotation": "“Heavens!” exclaimed Nina, “the blue-stocking and the fogy!—and yours are pale blue, Eileen!—you’re about as self-conscious as Drina—slumping there with your hair tumbling à la Mérode! Oh, it's very picturesque, of course, but a straight spine and good grooming is better. […]”",
                 },
                 {
-                  "material": "1913, Joseph C[rosby] Lincoln, chapter IV, in Mr. Pratt’s Patients, New York, N.Y., London: D[aniel] Appleton and Company",
+                  "material": "1913, Joseph C[rosby] Lincoln, chapter IV, in Mr. Pratt’s Patients, New York, N.Y.; London: D[aniel] Appleton and Company",
                   "quotation": "I told him about everything I could think of; and what I couldn't think of he did. He asked about six questions during my yarn, but every question had a point to it. At the end he bowed and thanked me once more. As a thanker he was main-truck high; I never see anybody so polite.",
+                },
+                {
+                  "material": "1828, William Cobbett, A Year's Residence in the United States of America. Treating of the Face of the Country, the Climate, the Soil, the Products, the Mode of Cultivating the Land ... [With a Map.], page 12",
+                  "quotation": "In about every one of these works I have pleaded the cause of the working people; and I shall now see that cause triumph, in spite of all that can be done to prevent it.",
+                },
+                {
+                  "material": "1863, Virginia Penny, The Employments of Women: A Cyclopaedia of Woman's Work, page 480",
+                  "quotation": "[…] about the hour of closing, we observed the sudden egress of about a hundred women from the establishment, all Irish, and all decently clad and well conducted. On inquiry, we found that they are employed continuously in the works, piling the lead for oxidation, […]",
+                },
+                {
+                  "material": "1867, The Saturday Review of Politics, Literature, Science and Art, page 745",
+                  "quotation": "[H]e is about the most ignorant Rector within the four seas.",
+                },
+                {
+                  "material": "1945, Journal of the United States Artillery, page 49",
+                  "quotation": "The civilian proved to be a boy of about sixteen in knee pants.",
                 },
                 {
                   "material": "2013 July 20, “Welcome to the plastisphere”, in The Economist, volume 408, number 8845",
                   "quotation": "[The researchers] noticed many of their pieces of [plastic marine] debris sported surface pits around two microns across. Such pits are about the size of a bacterial cell. Closer examination showed that some of these pits did, indeed, contain bacteria, […] .",
+                },
+                {
+                  "material": "2013 10, Joelle Charbonneau, Skating Under the Wire: A Mystery, Macmillan, page 138",
+                  "quotation": "I was about to leave when the door swung open, revealing a woman about my height with straight, light brown hair and sad eyes. "Can I help you?"",
                 },
               ],
               "subDefinitions": [],
@@ -421,17 +571,30 @@ exports[`parses a page of about 1`] = `
               "attributes": [],
               "description": "Near; in the vicinity.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1879, Scribner's Monthly, an Illustrated Magazine for the People, page 212",
+                  "quotation": "I looked round at the people standing about, and observed them curiously in their peculiar relation to it all.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "To a reversed order; half round; facing in the opposite direction; from a contrary point of view.",
+              "description": "To a reversed order, direction, or condition; half round; in (or to, or from) the opposite direction.",
               "examples": [],
               "quotations": [
                 {
                   "material": "1888, Horatio Alger, The Errand Boy",
                   "quotation": "Mr. Carter, whose back had been turned, turned about and faced his niece.",
+                },
+                {
+                  "material": "1995, Alan Ryan, John Dewey and the High Tide of American Liberalism, W. W. Norton & Company, page 383",
+                  "quotation": "Dykhuizen has the story the other way about, that Dewey decided in 1939 that he wished no longer to continue as "Emeritus Professor in Residence" and so informed Columbia in the knowledge that this would involve a substantial reduction in his income.",
+                },
+                {
+                  "material": "2017 October 16, Jeannie Troll, A Clever Girl: Part One, Page Publishing Inc",
+                  "quotation": "I am sorry to hear of his illness. But I know she will bring him about. And if I smile, it is not out of disregard for your worries but only because mine are somewhat eased. I am relieved to know why I have not heard from her.",
                 },
               ],
               "subDefinitions": [
@@ -444,7 +607,12 @@ exports[`parses a page of about 1`] = `
                   ],
                   "description": "To the opposite tack: see go about.",
                   "examples": [],
-                  "quotations": [],
+                  "quotations": [
+                    {
+                      "material": "1809, The Harleian Miscellany: a collection of scarce, curious, and entertaining pamphlets and tracts ... found in the late Earl of Oxford's library. Interspersed with historical, political, and critical notes, etc. With an introduction by Samuel Johnson, page 45",
+                      "quotation": "Before he goeth about, he will shoot off a piece; and, being about, will put forth another light, upon the poop […]",
+                    },
+                  ],
                   "subDefinitions": [],
                 },
               ],
@@ -456,7 +624,7 @@ exports[`parses a page of about 1`] = `
                   "values": [],
                 },
               ],
-              "description": "In succession; one after another; in the course of events.",
+              "description": "In succession, one after another.",
               "examples": [],
               "quotations": [
                 {
@@ -469,13 +637,88 @@ exports[`parses a page of about 1`] = `
             {
               "attributes": [
                 {
+                  "name": "obsolete or rare",
+                  "values": [],
+                },
+              ],
+              "description": "In rotation or revolution.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1908 , William Shakespeare, The Tragedie of Coriolanus, Oppidan Library, page 96",
+                  "quotation": "What an Arme he has, he turn'd me about with his finger and his thumbe, as one would set up a Top.",
+                },
+                {
+                  "material": "1897 , William Shakespeare, The Tempest, ed. by F.S. Boas, page 27",
+                  "quotation": "Prithee, do not turn me about; my stomach is not constant.",
+                },
+                {
+                  "material": "1902, Mary Mapes Dodge, St. Nicholas, page 1095",
+                  "quotation": ""turn and turn about is fair play : you saw the rat that was killed in the parlor." "Turn about [is] fair play, indeed!" cried the cat. "Then all of you get to your spits; I am sure that is turn about!" "Nay, "said the turnspits, wagging their tails and laughing. "That is over and over again,which is not fair play. 'T is the coffee-mill that is turn and turn about."",
+                },
+                {
+                  "material": "2012 02, Edmund C. Schimek, A Small Time in Space, AuthorHouse, page 12",
+                  "quotation": "I was driving by myself. The only hard part was shifting, I did grind the gears a few times until I got used to it. I practiced going about in circles and backing in and out of the barn.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "possibly obsolete",
+                  "values": [],
+                },
+                {
+                  "name": "outside set phrases",
+                  "values": [],
+                },
+              ],
+              "description": "In the course of events.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
                   "name": "archaic",
                   "values": [],
                 },
               ],
-              "description": "In circuit; circularly; by a circuitous way; around the outside; in circumference.",
+              "description": "In circuit or circumference; circularly.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "c. 1597-1602, William Shakespeare, The Merry Wives of Windsor",
+                  "quotation": "Indeede I am in the waste two yards about.",
+                },
+                {
+                  "material": "1904 , Richard Hakluyt, The Principal Navigations, Voyages, Traffiques & Discoveries of the English Nation Made by Sea Or Over-land to the Remote and Farthest Distant Quarters of the Earth at Any Time Within the Compasse of These 1600 Yeeres, page 104",
+                  "quotation": "... a more easie way, though it were farther about.",
+                },
+                {
+                  "material": "1842 , Francis Bacon, Sylva sylvarum, or A natural history; Papers relating to the Earl of Essex; Papers relating to Sir Edward Coke, page 50",
+                  "quotation": "... the sure way, though most about, to make gold, is to know the causes of the several natures before rehearsed, […]",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "archaic",
+                  "values": [],
+                },
+              ],
+              "description": "By a circuitous way; circuitously.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1790, The Christian's Complete Family Bible: Containin the Whole of the Sacred Text of the Old and New Testaments, with the Apocrypha at Large",
+                  "quotation": "God led the people about, through the way of the wilderness of the Red sea.",
+                },
+              ],
               "subDefinitions": [],
             },
           ],
@@ -491,12 +734,24 @@ exports[`parses a page of about 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "Moving around; astir.",
+              "description": "Moving around or in motion; astir.",
               "examples": [],
               "quotations": [
                 {
                   "material": ", J[ohn] Meade Falkner, Moonfleet, London; Toronto, Ont.: Jonathan Cape, published 1934",
                   "quotation": "'John, I have observed that you are often out and about of nights, sometimes as late as half past seven or eight. […]'",
+                },
+                {
+                  "material": "c. 1600, William Shakespeare, Hamlet",
+                  "quotation": "About, my Braine!",
+                },
+                {
+                  "material": "c. 1597-1602, William Shakespeare, The Merry Wives of Windsor",
+                  "quotation": "About, about; Search Windsor Castle, elves, within and out.",
+                },
+                {
+                  "material": "1828 , Samuel Pepys, Diary, page 95",
+                  "quotation": "... the building of St. James's by my Lord St. Albans, which is now about (and which the City stomach I perceive highly, but dare not oppose it,) were it now to be done, it would not be done for a million of money.",
                 },
               ],
               "subDefinitions": [],
@@ -531,8 +786,87 @@ exports[`parses a page of about 1`] = `
           ],
           "partOfSpeech": "adjective",
         },
+        {
+          "attributes": [
+            {
+              "name": "third-person singular simple present",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "abouts",
+                },
+              ],
+            },
+            {
+              "name": "present participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "abouting",
+                },
+              ],
+            },
+            {
+              "name": "simple past and past participle",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "abouted",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [
+                {
+                  "name": "nautical",
+                  "values": [],
+                },
+                {
+                  "name": "uncommon",
+                  "values": [],
+                },
+              ],
+              "description": "To change the course of (a ship) to the other tack; to bring (a ship) about.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1694, John Martyn (Londres), James Allestry (Londres), Henry Oldenburg, Philosophical Transactions, Giving Some Accompt of the Present Undertakings, Studies and Labors of the Ingenious in Many Considerable Parts of the World, page 984",
+                  "quotation": "The Channel at Archer's Hope Point lies close by the Shoar, and makes such an Angle there by reason of Hog Island, that going up or down the River, let the Wind be where it will, they must there bring the contrary Tack on Board, and generally when they About the Ship as they call it, they are so nigh the Shoar, that a Man may almost fling a Finger-stone on Board.",
+                },
+                {
+                  "material": "1937, United States Senate Committee on Commerce, Amending the Merchant Marine Act of 1936: Hearing Before the Committee on Commerce and the Committee on Education and Labor, United States Senate, Seventy-fifth Congress, Second[-third] Session, on S. 3078, a Bill to Amend the Merchant Marine Act of 1936, and for Other Purposes ..., page 456",
+                  "quotation": "Mr. Whalen:] they had "abouted ship." They had changed the course to put her into the wind—",
+                },
+                {
+                  "material": "1950, Sea Breezes",
+                  "quotation": "... and we were abouting ship every watch or so.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "uncommon",
+                  "values": [],
+                },
+                {
+                  "name": "possibly humorous",
+                  "values": [],
+                },
+              ],
+              "description": "To about-face (turn 180 degrees, like a soldier).",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "verb",
+        },
       ],
-      "pronunciation": "/əˈbaʊt/",
+      "pronunciation": null,
       "word": "about",
     },
   ],
@@ -544,439 +878,6 @@ exports[`parses a page of apple 1`] = `
   "etymologies": [
     {
       "partsOfSpeech": [
-        {
-          "attributes": [
-            {
-              "name": "plural",
-              "values": [
-                {
-                  "attributes": [],
-                  "value": "apples",
-                },
-              ],
-            },
-          ],
-          "definitions": [
-            {
-              "attributes": [],
-              "description": "A common, firm, round fruit produced by a tree of the genus Malus.",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [
-                {
-                  "attributes": [],
-                  "description": "The fruit of the tree Malus domestica, chiefly with a green, red, or yellow skin, cultivated in temperate climates for cidermaking, cooking, and eating.",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "153, Thomas Elyot, “Of Apples”, in The Castel of Helth […], London: […] Thomæ Bertheleti […], book II, folio 21, recto",
-                      "quotation": "All apples eaten ſoone after yͭ they be gathered, are cold, hard to digeſt, and do make ill and corrupted bloud, but being wel kept vntill yͤ next winter, or the year folowing, eatẽ [eaten] after meales, they are right holeſome, & doe confyrme the ſtomacke, & make good digeſtion, ſpecially if they be roſted or baked, […]",
-                    },
-                    {
-                      "material": "1601, C[aius] Plinius Secundus [i.e., Pliny the Elder], “[Book VI.] The Arij, and Other Nations Depending unto Them.”, in Philemon Holland, transl., The Historie of the World. Commonly Called, The Naturall Historie of C. Plinius Secundus. […], 1st tome, London: […] Adam Islip, page 128",
-                      "quotation": "[T]hey [i.e., writers] aſſigne and lay to India, the countrey of the Aſpagores, ſo plentifull in vines, laurels, and box, and generally of all ſorts of apple trees and other fruitfull trees that grovv vvithin Greece.",
-                    },
-                    {
-                      "material": "1678, John Bunyan, The Pilgrim’s Progress from This World, to That which is to Come: […], London: […] Nath[aniel] Ponder […], page 233",
-                      "quotation": "VVhat of my droſs thou findeſt there, be bold / To throvv avvay, but yet preserve the Gold. / VVhat if my Gold be vvrapped up in Ore? / None throvvs avvay the Apple for the Core.",
-                    },
-                    {
-                      "material": "1712 October 25 (Gregorian calendar), [Richard Steele], “TUESDAY, October 14, 1712”, in The Spectator, number 509; republished in Alexander Chalmers, editor, The Spectator; a New Edition, […], volume V, New York, N.Y.: D[aniel] Appleton & Company, 1853, page 501",
-                      "quotation": "Instead of the assembly of honourable merchants, substantial tradesmen, and knowing masters of ships; the mumpers, the halt, the blind, and the lame; your venders of trash, apples, plums; your ragamuffins, rakeshames, and wenches; have justled the greater number of the former out of that place. The spelling has been modernized.",
-                    },
-                    {
-                      "material": "1815 December (indicated as 1816), [Jane Austen], chapter IX, in Emma: […], volume I, London: […] [Charles Roworth and James Moyes] for John Murray, pages 184–185",
-                      "quotation": "I have so often heard Mr. Woodhouse recommend a baked apple. I believe it is the only way that Mr. Woodhouse thinks the fruit thoroughly wholesome. We have apple dumplings, however, very often. Patty makes an excellent apple-dumpling.",
-                    },
-                    {
-                      "material": "a. 1931 (date written), D[avid] H[erbert] Lawrence, “Flowery Tuscany”, in Edward D[avid] McDonald, editor, Phoenix: The Posthumous Papers of D. H. Lawrence, London: William Heinemann, published 1936, section III, page 52",
-                      "quotation": "This red seems to me the perfect premonition of summer—like the red on the outside of apple blossom—and later, the red of the apple. It is the premonition in redness of summer and of autumn.",
-                    },
-                    {
-                      "material": "2013 October 28, John Vallins, “Apples of Concord”, in Alan Rusbridger, editor, The Guardian‎, London: Guardian News & Media, archived from the original on 2023-09-23",
-                      "quotation": "Close by and under cover, I watched the juicing process. Apples were washed, then tipped, stalks and all, into the crusher and reduced to pulp.",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "Often with a qualifying word: any fruit or vegetable, or any other thing (such as a cone or gall) produced by a plant, especially if from a tree and similar to the fruit of Malus domestica (sense 1.1).",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1555, Gonzalus Ferdinandus Ouiedus [i.e., Gonzalo Fernández de Oviedo y Valdés], “[The Historie of the Weste Indies]. Of Venemous Apples wherwith They Poyson Theyr Arrowes.”, in Peter Martyr of Angleria [i.e., Peter Martyr d’Anghiera], translated by Rycharde Eden [i.e., Richard Eden], The Decades of the Newe Worlde or West India, […], London: […] [Rycharde Jug for] Guilhelmi Powell, decade, folio 198, verso",
-                      "quotation": "The apples wherewith the Indian Canibales inueneme theyr arrowes, growe on certeyne trees couered with many braunches and leaues beinge very greene and growyng thicke. They are laden with abundaunce of theſe euyll frutes, […]",
-                    },
-                    {
-                      "material": "1597, John Gerarde [i.e., John Gerard], “Of the Pine Tree”, in The Herball or Generall Historie of Plantes. […], London: […] Edm[und] Bollifant, for Bonham and Iohn Norton, book III, page 1174",
-                      "quotation": "This apple is called in high Dutch, Zyꝛbel [Zyrbel]: in low Dutch, Pijn appel: in Engliſh, Pine apple, Clogge, and Cone. […] The vvhole Cone or apple being boiled vvith freſh Horehound, ſaith Galen, and aftervvards boyled againe vvith a little hony till the decoction be come to the thicknes of hony, maketh an excellent medicine for the clenſing of the cheſt and lungs.",
-                    },
-                    {
-                      "material": "1601, C[aius] Plinius Secundus [i.e., Pliny the Elder], “[Book XI.] The Trees of the Iland Tyles within the Persian Sea. Moreover, of Those Trees that Beare Woll or Cotton..”, in Philemon Holland, transl., The Historie of the World. Commonly Called, The Naturall Historie of C. Plinius Secundus. […], 1st tome, London: […] Adam Islip, page 364",
-                      "quotation": "As touching Arabia, vvhich lyeth neere and bordereth upon theſe Iſlands, the ſpices and odoriferous fruits that be therein, are to be treated of vvith diſtinction: for their merchandiſe doth conſiſt of roots, braunches, barke, juice or liquor, gums and roſins, vvood, tvvigs, flovvers, leaves, and apple.",
-                    },
-                    {
-                      "material": "1607, Conradus Gesnerus [i.e., Conrad Gessner], Edward Topsell, chapter IX, in The Historie of Foure-footed Beastes. […], London: […] William Iaggard, page 666",
-                      "quotation": "The fruite or Apples of Palme-trees (eſpecially ſuch as grovv in ſalt grounds neare the Sea ſides, as in Cyrene of Affrica, and Indea, and not in Egypt, Cyprus, Syria, Helvetia, and Aſsiria do fatten and feed Hogges.",
-                    },
-                    {
-                      "material": "1658, John Baptista Porta [i.e., Giambattista della Porta], “That the Countries and Places where Simples Grow, are Chiefly to be Considered”, in [anonymous], transl., Natural Magick […] Wherein are Set Forth All the Riches and Delights of the Natural Sciences, London: […] John Wright, […], published 1669, 1st book (Wherein are Searched Out the Causes of Things which Produce Wonderful Effects), page 21",
-                      "quotation": "In Perſia there grovvs a deadly tree, vvhoſe apples are poiſon, and preſent death: therefore there it is uſed for a puniſhment: but being brought over to the Kings into Egypt, they become vvholeſome apples to eat, and loſe their harmfulneſſe, as Columella vvrites.",
-                    },
-                    {
-                      "material": "1768, Edward Search [pseudonym; Abraham Tucker], “External Nature”, in The Light of Nature Pursued, volume II, part I (Theology), London: […] T. Jones, […]; and sold by T[homas] Payne, […], paragraph 13, page 302",
-                      "quotation": "[T]he fly injects her juices into the oak leaf to raiſe an apple for hatching her young and therein ſupplies us vvith ink for our correſpondence and improvement.",
-                    },
-                    {
-                      "material": "1784, James Cook, chapter IX, in A Voyage to the Pacific Ocean. Undertaken, by the Command of His Majesty, for Making Discoveries in the Northern Hemisphere. […], volume II, London: […] W[illiam] and A. Strahan; for G[eorge] Nicol, […]; and T[homas] Cadell, […], book III (Transactions at Otaheite, and the Society Islands; and Prosecution of the Voyage to the Coast of North America), page 174",
-                      "quotation": "[I]t [Otaheite] is remarkable for producing great quantities of that delicious fruit we called apples, which are found in none of the others, except Eimeo.",
-                    },
-                    {
-                      "material": "1825, Theodric Romeyn Beck, William Dunlop, Elements of Medical Jurisprudence. […], 2nd edition, London: […] John Anderson, […], page 565",
-                      "quotation": "Hippomane mancinella. (Manchineel-tree.) Dr. Peysonnel relates that a soldier, who was a slave with the Turks, eat some of the apples of this tree, and was soon seized with a swelling and pain of the abdomen.",
-                    },
-                    {
-                      "material": "1829, [John Leonard Knapp], The Journal of a Naturalist, 2nd edition, London: John Murray, […], pages 250–251",
-                      "quotation": "The cross-bill will have seeds from the apple, or cone of the fir—the green-finch, seeds from the uplands, or door of barn, or rickyard.",
-                    },
-                    {
-                      "material": "1833, Charles Williams, “The Aged Tree”, in The Vegetable World, London: Frederick Westley and A[braham] H[opkins] Davis, […], page 192",
-                      "quotation": "One kind of apple or gall, inhabited only by one grub, is hard and woody on the outside, resembling a little wooden ball, of a yellowish color, but internally it is of a soft, spongy texture.",
-                    },
-                    {
-                      "material": "1889, B. D. Halstead, “Report of the Section of Vegetable Pathology [9.—Apple Rusts.]”, in Report of the Commissioner of Agriculture. 1888, Washington, D.C.: Government Printing Office, page 376",
-                      "quotation": "The "apple" or gall usually forms a somewhat kidney-shaped excrescence, attached by a small base on the concave side, and varying in size from a half an inch to an inch and a half in length.",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "Something which resembles the fruit of Malus domestica (sense 1.1) in shape (such as a ball, breast, or globe) or colour.",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1601, C[aius] Plinius Secundus [i.e., Pliny the Elder], “[Book XXXVI.] The First Invention of Glasse, and the Manner of Making It. Of a Kind of Glasse, Called Obsidianum. Also of Sundrie Kinds of Glasse, and Those of Manie Formes..”, in Philemon Holland, transl., The Historie of the World. Commonly Called, The Naturall Historie of C. Plinius Secundus. […], 2nd tome, London: […] Adam Islip, page 598",
-                      "quotation": "[H]old a round ball or hollovv apple of glaſſe full of vvater againſt the Sunne, it vvill be ſo hot, that it is ready to burne any cloth that it toucheth.",
-                    },
-                    {
-                      "material": "1705, J. S., “The Ways and Artifices of a Town-jilt, &c.”, in City and Country Recreation: Or, Wit and Merriment Rightly Calculated, for the Pleasure and Advantage of Either Sex. […], London: […] W. O. for P. Parker, […], 2nd part, page 104",
-                      "quotation": "[S]hrugging up her Shoulders, to ſhevv the tempting Apples of her vvhite Breaſts, ſhe ſuddainly lets them ſink again, to hide them, bluſhing, as if this had been done by chance, […]",
-                    },
-                    {
-                      "material": "1761, “Of the Order of the Procession of the Electoral Princes, and of Those who are to Carry the Honorary Ensigns”, in The Modern Part of an Universal History, from the Earliest Account of Time. […], volume XXX, London: […] S[amuel] Richardson, […], page 508",
-                      "quotation": "[T]he ſaid elector of Saxony ſhall have on his right the count-palatine of the Rhine, vvho ſhall carry the globe or imperial apple; and, on his left, the marquis of Brandenburg carrying the ſcepter.",
-                    },
-                    {
-                      "material": "1807, Sharon Turner, “The Political State of Norway, Sweden, and Denmark, in the Eighth Century”, in The History of the Anglo-Saxons. […], 2nd edition, volume I, London: […] Longman, Hurst, Rees, & Orme, […], book III, footnote 20, page 200, column 2",
-                      "quotation": "The arms of Upland were a golden apple, or globe, surrounded with a belt, in allusion to the monarchy.",
-                    },
-                    {
-                      "material": "1956, Marion Hargrove, The Girl He Left Behind: Or, All Quiet in the Third Platoon, New York, N.Y.: Viking Books, page 129",
-                      "quotation": "Andy picked up his two grenades and followed the line into the pits. The apples felt strangely heavy in his hands, and when he looked at them one was as ugly and lethal-looking as the other.",
-                    },
-                    {
-                      "material": "1975, C[harles] W[illiam] Smith, chapter IX, in Country Music, New York, N.Y.: Farrar, Straus and Giroux, page 256",
-                      "quotation": "A peasant blouse that showed the tops of those lovely little apples.",
-                    },
-                    {
-                      "material": "2008, Harald Kleinschmidt, Ruling the Waves: Emperor Maximilian I, the Search for Islands and the Transformation of the European World Picture c. 1500 (Bibliotheca Humanistica & Reformatorica; 63), ’t Goy, Houten, Utrecht: Hes & de Graaf Publishers, page 79",
-                      "quotation": "Contrary to Henricus Martellus [Germanus], [Martin] Behaim included the tropics [on his globe]. […] Evidently, there was no space for a Fourth Continent on Behaim's apple, although some recollection of the Catalan map seems to lie behind the shape of southern Africa.",
-                    },
-                  ],
-                  "subDefinitions": [
-                    {
-                      "attributes": [],
-                      "description": "Short for Adam's apple (“the lump in the throat, usually more noticeable in men than in women; the laryngeal prominence”).",
-                      "examples": [],
-                      "quotations": [
-                        {
-                          "material": "1898, Hugh [Charles] Clifford, “In Arcadia”, in Studies in Brown Humanity: Being Scrawls and Smudges in Sepia, White, and Yellow, London: Grant Richards […], page 99",
-                          "quotation": "The sweat of fear and exertion was streaming down his face and chest, and his breath came in short, tearing, hard-drawn gasps and gulps, while the apple in his throat leaped up and down ceaselessly like a ball balanced on a dancing jet of water.",
-                        },
-                        {
-                          "material": "1920 December – 1921 September (date written), Henry Williamson, “Formation of the Owl Club”, in Dandelion Days, London; Glasgow: W[illiam] Collins Sons & Co., published 1922, pages 113–114",
-                          "quotation": "Elsie went away with her parents to Belgium and the convent-school on the twelfth, and as they left The Firs in the battered station cab surrounded by boxes and trunks, Willie could not speak. The apple in his throat rose and remained there.",
-                        },
-                        {
-                          "material": "1922 February, James Joyce, “[Episode 10: Wandering Rocks]”, in Ulysses, Paris: Shakespeare and Company, […], part II [Odyssey], page 234",
-                          "quotation": "He looked with vague hope up and down the quay, a big apple bulging in his neck.",
-                        },
-                        {
-                          "material": "a. 1985 (date written), Liam O’Flaherty, “Josephine”, in A[ngeline] A. Kelly, editor, The Collected Stories, volume 1, New York, N.Y.: Palgrave Macmillan, published 1999, page 131",
-                          "quotation": "The apple in his neck was hitting against his collar every time he drew breath and he tore at his collar nervously.",
-                        },
-                        {
-                          "material": "2000 August 8, George R[aymond] R[ichard] Martin, A Storm of Swords (A Song of Ice and Fire; 3)‎, London: Voyager, HarperCollinsPublishers",
-                          "quotation": "If the Hound had not been moving, the knife might have cored the apple of his throat; instead it only grazed his ribs, and wound up quivering in the wall near the door. He laughed then, a laugh as cold and hollow as if it had come from the bottom of a deep well.",
-                        },
-                        {
-                          "material": "2003, Sandra Benítez, Night of the Radishes, New York, N.Y.: Hyperion, page 223",
-                          "quotation": "The apple in his neck bobbles as he gulps. “You've got to be kidding.” / “No, I'm not. Your inheritance amounts to maybe three hundred thousand dollars."",
-                        },
-                      ],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [],
-                      "description": "Short for apple-green (“a bright green colour with a light tint of yellow, like that of a Granny Smith apple”).",
-                      "examples": [],
-                      "quotations": [],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [
-                        {
-                          "name": "historical",
-                          "values": [],
-                        },
-                      ],
-                      "description": "Short for apple of the eye (“the pupil, or pupil and iris, of the eye, originally believed to be spherical; also, the eyeball”).",
-                      "examples": [],
-                      "quotations": [
-                        {
-                          "material": "1601, C[aius] Plinius Secundus [i.e., Pliny the Elder], “[Book XI.] A Discourse Anatomicall, of the Nature of Living Creatures, Part by Part, according to Their Particular Members.”, in Philemon Holland, transl., The Historie of the World. Commonly Called, The Naturall Historie of C. Plinius Secundus. […], 1st tome, London: […] Adam Islip, page 334",
-                          "quotation": "None have their eies all of one colour: for the ball or apple in the middeſt is ordinarily of another colour than the vvhite about it.",
-                        },
-                        {
-                          "material": ", Homer, “The XIV. Booke of Homers Iliads”, in Geo[rge] Chapman, transl., The Iliads of Homer Prince of Poets. […], London: […] Nathaniell Butter, pages 197–198",
-                          "quotation": "The dart did vndergore / His eye-lid, by his eyes deare rootes; and out the apple fell, / The eye pierc'd through: […]",
-                        },
-                      ],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [
-                        {
-                          "name": "informal",
-                          "values": [],
-                        },
-                      ],
-                      "description": "The round, fleshy part of a cheek between the eye and the corner of the mouth when a person is smiling.",
-                      "examples": [],
-                      "quotations": [],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [
-                        {
-                          "name": "geometry",
-                          "values": [],
-                        },
-                      ],
-                      "description": "The surface of revolution of a circular arc of an angle greater than 180° rotated about the straight line passing through the arc's two endpoints.",
-                      "examples": [],
-                      "quotations": [],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [
-                        {
-                          "name": "smoking",
-                          "values": [],
-                        },
-                      ],
-                      "description": "In full apple bowl: a round bowl of a tobacco pipe; also, a tobacco pipe with such a bowl.",
-                      "examples": [],
-                      "quotations": [],
-                      "subDefinitions": [],
-                    },
-                    {
-                      "attributes": [
-                        {
-                          "name": "obsolete",
-                          "values": [],
-                        },
-                        {
-                          "name": "baseball",
-                          "values": [],
-                        },
-                        {
-                          "name": "slang",
-                          "values": [],
-                        },
-                      ],
-                      "description": "In full old apple: a baseball.",
-                      "examples": [],
-                      "quotations": [
-                        {
-                          "material": "1990 February 25, Matt Groening, Al Jean, Mike Reiss, Sam Simon, “The Telltale Head”, in The Simpsons, season 1, episode 8",
-                          "quotation": "Hey Dad! What do you say we toss the old apple around, huh? Sound like fun?",
-                        },
-                      ],
-                      "subDefinitions": [],
-                    },
-                  ],
-                },
-                {
-                  "attributes": [
-                    {
-                      "name": "Christianity",
-                      "values": [],
-                    },
-                  ],
-                  "description": "According to postbiblical Christian tradition, the fruit of the tree of knowledge which was eaten by Adam and Eve despite God commanding them not to do so; the forbidden fruit.",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1667, John Milton, “Book IX”, in Paradise Lost. […], London: […] [Samuel Simmons], and are to be sold by Peter Parker […]; [a]nd by Robert Boulter […]; [a]nd Matthias Walker, […], signature [Ll4], recto, lines 485–487",
-                      "quotation": "Him [man] by fraud I [Satan] have ſeduc'd / From his Creator, and the more to increaſe / Your vvonder, vvith an Apple; […]",
-                    },
-                    {
-                      "material": "1816 June – 1817 April/May (date written), [Mary Shelley], chapter V, in Frankenstein; or, The Modern Prometheus. […], volume III, London: […] [Macdonald and Son] for Lackington, Hughes, Harding, Mavor, & Jones, published 1 January 1818, page 102",
-                      "quotation": "I read and re-read her letter, and some softened feelings stole into my heart, and dared to whisper paradisiacal dreams of love and joy; but the apple was already eaten, and the angel's arm bared to drive me from all hope.",
-                    },
-                    {
-                      "material": "1829, Robert Southey, “All for Love, or A Sinner Well Saved. Canto II.”, in All for Love; and The Pilgrim to Compostela, London: John Murray, […], page 20",
-                      "quotation": "Yes, of all human follies, love, / Methinks, hath served me best. / The Apple had done but little for me / If Eve had not done the rest.",
-                    },
-                    {
-                      "material": "1871, Harriet Beecher Stowe, “Congratulations, etc.”, in My Wife and I: Or, Harry Henderson’s History, New York, N.Y.: J. B. Ford and Company, page 399",
-                      "quotation": "Yes, fair Eve, just as Adam ate the apple, so beware!",
-                    },
-                    {
-                      "material": "1975 (date written), Barry Reckord, “White Witch”, in For the Reckord: A Collection of Three Plays, London: Oberon Books, published 2010",
-                      "quotation": "Yes mam. Woman ate the apple, and discovered sex, and lost all shame, and lift[sic] up her fig-leaf, and she must suffer the pains of hell. Monthly.",
-                    },
-                    {
-                      "material": "1976, Joni Mitchell (lyrics and music), “Song for Sharon”, in Hejira, Los Angeles, Calif.: Asylum Records",
-                      "quotation": "Sharon you've got a husband / And a family and a farm / I've got the apple of temptation / And a diamond snake around my arm",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [
-                    {
-                      "name": "obsolete",
-                      "values": [],
-                    },
-                    {
-                      "name": "botany",
-                      "values": [],
-                    },
-                  ],
-                  "description": "Synonym of pome (“a type of fruit in which the often edible flesh arises from the swollen base of the flower and not from the carpels”)",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-              ],
-            },
-            {
-              "attributes": [],
-              "description": "A tree of the genus Malus; especially Malus domestica which is cultivated for its edible fruit; the apple tree.",
-              "examples": [],
-              "quotations": [
-                {
-                  "material": "1627 (indicated as 1626), Francis [Bacon], “VI. Century. [Experiments in Consort, Touching the Lasting of Herbs and Trees.]”, in Sylua Syluarum: Or A Naturall Historie. In Ten Centuries. […], London: […] William Rawley […]; [p]rinted by J[ohn] H[aviland] for William Lee […], paragraph 584, page 146",
-                  "quotation": "Trees that beare Maſt, and Nuts, are commonly more laſting, than thoſe that beare Fruits; Eſpecially the Moiſter Fruits: As Oakes, Beeches, Cheſ-nuts, VVall-nuts, Almonds, Pine-Trees, &c. laſt longer than Apples, Peares, Plums, &c.",
-                },
-                {
-                  "material": "1913, “The Science of Plant Growing”, in John Weathers, editor, Commercial Gardening […], volume I, London: The Gresham Publishing Company […], §4 (The Root and Its Work), page 38",
-                  "quotation": "If the grafted portion of an Apple or other tree were examined after one hundred years, the old cut surfaces would still be present, for mature or ripened wood, being dead, never unites.",
-                },
-                {
-                  "material": "2000, Peter Thomas, “The Next Generation: New Trees from Old”, in Trees: Their Natural History, Cambridge, Cambridgeshire: Cambridge University Press, published 2001, page 227",
-                  "quotation": "This allows a weak plant to benefit from the strong roots of another, or a vigorous tree (such as an apple) to be kept small by growing on 'dwarfing rootstock'.",
-                },
-                {
-                  "material": "2009, Sid Gardner, The Faults of the Owens Valley, Bloomington, Ind.: iUniverse, page 34",
-                  "quotation": "Used to be apple orchards, used to be the river and irrigation ditches that watered the apples, used to be mining towns.",
-                },
-                {
-                  "material": "2012, Terri Reid, “Starting an Orchard”, in The Everything Guide to Living Off the Grid: A Back-to-basics Manual for Independent Living (Everything Series), Avon, Mass.: Adams Media, F+W Media, page 77",
-                  "quotation": "Some fruit trees, like plums, do well in damp soil conditions. Other fruit trees, like apples, need well-drained soil.",
-                },
-              ],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [],
-              "description": "Synonym of applewood (“the wood of the apple tree”)",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [
-                {
-                  "name": "by extension",
-                  "values": [],
-                },
-                {
-                  "name": "slang",
-                  "values": [],
-                },
-              ],
-              "description": "",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [
-                {
-                  "attributes": [
-                    {
-                      "name": "amateur radio",
-                      "values": [],
-                    },
-                  ],
-                  "description": "Synonym of CBer (“a CB radio enthusiast”)",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1977, Bernard Dixon, editor, New Scientist, volume 74, London: IPC Magazines, page 764, column 1",
-                      "quotation": "Because of overcrowding, many a CB enthusiast (called an "apple") is strapping an illegal linear amplifier ("boots") on to his transceiver ("ears") which is limited by the Federal Communications Commission ("Big Daddy" in the US) to an output power of no more than five watts.",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [
-                    {
-                      "name": "ice hockey",
-                      "values": [],
-                    },
-                  ],
-                  "description": "An assist.",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [
-                    {
-                      "name": "US",
-                      "values": [],
-                    },
-                    {
-                      "name": "derogatory",
-                      "values": [],
-                    },
-                    {
-                      "name": "ethnic slur",
-                      "values": [],
-                    },
-                  ],
-                  "description": "A Native American or redskinned person who acts or thinks like a white (Caucasian) person.",
-                  "examples": [],
-                  "quotations": [
-                    {
-                      "material": "1996, Joel Spring, “From Thomas Jefferson to Henry Ford: The End of the Choctaw Republic”, in The Cultural Transformation of A Native American Family and Its Tribe 1763–1995: A Basket of Apples, Abingdon, Oxfordshire; New York, N.Y.: Routledge, published 2011, part II (The Choctaw Republic and Its People)",
-                      "quotation": "My ancestors five generations removed were "apples" who were "White" on the inside and "Red" on the outside. […] We need a new breed of "apples."",
-                    },
-                    {
-                      "material": "1998, Opal J. Moore, “‘From the Back of the Bus to the Back of the National Priority List’: The Civil Rights Movement, Integration, and beyond [Git that Gal a Red Dress: A Conversation Between Female Faculty at a State School in Virginia]”, in Daryl Cumber Dance, editor, Honey, Hush! An Anthology of African American Women’s Humor, New York, N.Y.: W[illiam] W[arder] Norton & Company, page 537",
-                      "quotation": "The presenter, close to tears, told the audience that she's really an apple—white on the inside and red on the outside—Native American.",
-                    },
-                  ],
-                  "subDefinitions": [],
-                },
-              ],
-            },
-          ],
-          "partOfSpeech": "noun",
-        },
         {
           "attributes": [
             {
@@ -1119,7 +1020,7 @@ exports[`parses a page of apple 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈæpl̩/",
+      "pronunciation": null,
       "word": "apple",
     },
   ],
@@ -1186,15 +1087,7 @@ exports[`parses a page of billy 1`] = `
                   "quotation": "It isn't just billies that enter the bleak season with rut-depleted fat reserves, but rams, bull elk, buck deer, and others.",
                 },
               ],
-              "subDefinitions": [
-                {
-                  "attributes": [],
-                  "description": "A male goat; a ram.",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-              ],
+              "subDefinitions": [],
             },
             {
               "attributes": [
@@ -1245,7 +1138,14 @@ exports[`parses a page of billy 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "A term applied to various machines or implements:",
+              "description": "A highwayman's club, billy club.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [],
+              "description": "A slubbing or roving machine.",
               "examples": [],
               "quotations": [
                 {
@@ -1280,6 +1180,10 @@ exports[`parses a page of billy 1`] = `
                 {
                   "material": "1895, “Waltzing Matilda”, Banjo Paterson (lyrics)‎",
                   "quotation": "Oh there once was a swagman camped in the billabong, Under the shade of a coolibah tree, And he sang as he looked at the old billy boiling, 'Who'll come a'waltzing Matilda, with me.'",
+                },
+                {
+                  "material": "1937, Ion L. Idriess, Over the Range, Sydney: Angus and Robertson, published 1947, page 10",
+                  "quotation": "By the fire the billies were boiling, the tucker of both camps spread out on tarpaulins.",
                 },
                 {
                   "material": "1942, Emily Carr, “Loyalty”, in The Book of Small, Toronto, Ont.: Oxford University Press",
@@ -1382,7 +1286,7 @@ exports[`parses a page of cannoneer 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/kænəˈnɪə/",
+      "pronunciation": null,
       "word": "cannoneer",
     },
   ],
@@ -1470,7 +1374,7 @@ exports[`parses a page of conjunction 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1871–1872, George Eliot [pseudonym; Mary Ann Evans], chapter XVIII, in Middlemarch […], volume (please specify |volume=I to IV), Edinburgh, London: William Blackwood and Sons, book I",
+                  "material": "1871–1872, George Eliot [pseudonym; Mary Ann Evans], chapter XVIII, in Middlemarch […], volume (please specify |volume=I to IV), Edinburgh; London: William Blackwood and Sons, book I",
                   "quotation": "[…] Dr. Minchin in return was quite sure that man was not a mere machine or a fortuitous conjunction of atoms; […]",
                 },
                 {
@@ -1547,7 +1451,12 @@ exports[`parses a page of conjunction 1`] = `
               ],
               "description": "The proposition resulting from the combination of two or more propositions using the ∧ ( ∧ ) operator.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "2007 September 19, Eliezer Yudkowsky, “Conjunction Fallacy”, in LessWrong‎, archived from the original on 3 February 2026",
+                  "quotation": "However, sequence 1 dominates sequence 2, because sequence 1 is strictly included in 2. 2 is 1 preceded by a G; that is, 2 is the conjunction of an initial G with 1.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -1583,7 +1492,7 @@ exports[`parses a page of conjunction 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/kənˈd͡ʒʌŋk.ʃən/",
+      "pronunciation": null,
       "word": "conjunction",
     },
   ],
@@ -1671,7 +1580,7 @@ exports[`parses a page of destabilise 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/diːˈsteɪbɪlaɪz/",
+      "pronunciation": null,
       "word": "destabilise",
     },
   ],
@@ -1915,11 +1824,23 @@ exports[`parses a page of difference 1`] = `
               ],
               "subDefinitions": [],
             },
+            {
+              "attributes": [
+                {
+                  "name": "heraldry",
+                  "values": [],
+                },
+              ],
+              "description": "to modify a heraldic emblem so as to distinguish one branch of a house from another",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
           ],
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈdɪf(ə)ɹəns/",
+      "pronunciation": null,
       "word": "difference",
     },
   ],
@@ -2079,6 +2000,10 @@ exports[`parses a page of discover 1`] = `
                   "material": "1726 October 28, [Jonathan Swift], “The Author’s Love of His Country. […]”, in Travels into Several Remote Nations of the World. […] [Gulliver’s Travels], volume I, London: […] Benj[amin] Motte, […], part II (A Voyage to Brobdingnag), page 269",
                   "quotation": "It was in vain to diſcover my Reſentments, which were always turned into Ridicule; and I was forced to reſt with Patience while my noble and moſt beloved Country was ſo injuriouſly treated.",
                 },
+                {
+                  "material": "1828, Thomas Keightley, The Fairy Mythology, volume I, London: William Harrison Ainsworth, page 312",
+                  "quotation": "John discovered himself to his parents, and Elizabeth to hers, and the wedding-day was soon fixed, and such a wedding was never seen; before or since in the island of Rügen[.]",
+                },
               ],
               "subDefinitions": [],
             },
@@ -2118,6 +2043,10 @@ exports[`parses a page of discover 1`] = `
               "examples": [],
               "quotations": [
                 {
+                  "material": "1712 October 22 (Gregorian calendar), [Joseph Addison], “SATURDAY, October 11, 1712”, in The Spectator, number 507; republished in Alexander Chalmers, editor, The Spectator; a New Edition, […], volume V, New York, N.Y.: D[aniel] Appleton & Company, 1853, page 492",
+                  "quotation": "The scandal of a lie is in a manner lost and annihilated when diffused among several thousands; as a drop of the blackest tincture wears away and vanishes when mixed and confused in a considerable body of water; the blot is still in it, but is not able to discover itself. The spelling has been modernized.",
+                },
+                {
                   "material": "1871, Charles John Smith, Synonyms Discriminated",
                   "quotation": "The youth discovered a taste for sculpture.",
                 },
@@ -2132,7 +2061,7 @@ exports[`parses a page of discover 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/dɪˈskʌvə/",
+      "pronunciation": null,
       "word": "discover",
     },
   ],
@@ -2468,7 +2397,7 @@ exports[`parses a page of doff 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/dɒf/",
+      "pronunciation": null,
       "word": "doff",
     },
   ],
@@ -2504,7 +2433,7 @@ exports[`parses a page of email 1`] = `
                   "values": [],
                 },
               ],
-              "description": "A system for transferring messages from one computer to another, usually through a network.",
+              "description": "A system for sending messages and datas by means of a computer network, primarily the Internet, using the Simple Mail Transfer Protocol and the Internet Message Format.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -2516,7 +2445,7 @@ exports[`parses a page of email 1`] = `
                   "values": [],
                 },
               ],
-              "description": "A quantity of messages sent through an email system.",
+              "description": "The quantity of messages sent through an email system.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -2528,7 +2457,7 @@ exports[`parses a page of email 1`] = `
                   "values": [],
                 },
               ],
-              "description": "A message sent through an email system.",
+              "description": "A message being sent through email.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -2606,7 +2535,7 @@ exports[`parses a page of email 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To send (something) through email.",
+              "description": "To send (data) through email.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -2618,7 +2547,7 @@ exports[`parses a page of email 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To send, or compose and send, an email or emails.",
+              "description": "To send, or compose and then send, one or more emails.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -2627,7 +2556,7 @@ exports[`parses a page of email 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈiːmeɪl/",
+      "pronunciation": null,
       "word": "email",
     },
     {
@@ -2664,7 +2593,7 @@ exports[`parses a page of email 1`] = `
                   "quotation": "Set Naples courser to an asse, / Fine emerawde vnto greene glasse: / Set rich rubye to redd emayle, / The raven's plume to peacocke's tayle: / [...] / There shall no less an oddes be seene, / In myne from everye other Queene!",
                 },
                 {
-                  "material": "1594, Tho[mas] Nashe, The Terrors of the Night or, A Discourse of Apparitions, London: Printed by Iohn Danter for William Iones, […], signature Diii; republished in Alexander B[alloch] Grosart, editor, The Complete Works of Thomas Nashe. In Four Volumes. […] (The Huth Library), volume III, London, Aylesbury, Buckinghamshire: Printed [by Hazell, Watson, and Viney] for private circulation only, 1883–1884, pages 242–243",
+                  "material": "1594, Tho[mas] Nashe, The Terrors of the Night or, A Discourse of Apparitions, London: Printed by Iohn Danter for William Iones, […], signature Diii; republished in Alexander B[alloch] Grosart, editor, The Complete Works of Thomas Nashe. In Four Volumes. […] (The Huth Library), volume III, London; Aylesbury, Buckinghamshire: Printed [by Hazell, Watson, and Viney] for private circulation only, 1883–1884, pages 242–243",
                   "quotation": "It is reported, that the Pope long ſince gaue them [the people of Iceland] a diſpenſation to receiue the Sacrament in ale, inſomuch as for their vnceſſant froſts there, no wine but was turned to red emayle, as ſoone as euer it came amongſt them. In other words, the weather was so cold that wine froze and resembled red enamel.",
                 },
                 {
@@ -2678,7 +2607,7 @@ exports[`parses a page of email 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ɛˈmeɪl/",
+      "pronunciation": null,
       "word": "email",
     },
   ],
@@ -2724,12 +2653,16 @@ exports[`parses a page of figure 1`] = `
                   "material": "c. 1596–1598 (date written), William Shakespeare, “The Merchant of Venice”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act II, scene vii]",
                   "quotation": "a coin that bears the figure of an angel",
                 },
+                {
+                  "material": "2007 December, Andy Salisbury, “Unleash the Beast”, in Nintendo Power, volume 222, page 34",
+                  "quotation": "Ever since I was a young’n and my dad gave me a Godzilla figure, I’ve been a huge fan of the big green lizard from the Land of the Rising Sun.",
+                },
               ],
               "subDefinitions": [],
             },
             {
               "attributes": [],
-              "description": "A person or thing representing a certain consciousness.",
+              "description": "A person, thing, or action representative of another",
               "examples": [],
               "quotations": [
                 {
@@ -2819,6 +2752,10 @@ exports[`parses a page of figure 1`] = `
                 {
                   "material": "1908, Algernon Blackwood, John Silence, Physician Extraordinary",
                   "quotation": "And these were not human shapes, or the shapes of anything I recognised as alive in the world, but outlines of fire that traced globes, triangles, crosses, and the luminous bodies of various geometrical figures.",
+                },
+                {
+                  "material": "1914, Ernest Bramah, Max Carrados",
+                  "quotation": "The arc of a circle may be very little, but, given that, it is possible to construct the entire figure.",
                 },
               ],
               "subDefinitions": [],
@@ -3092,7 +3029,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1596–1599 (date written), William Shakespeare, “The Second Part of Henry the Fourth, […]”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act IV, scene i]",
+                  "material": "c. 1596–1599 (date written), William Shakespeare, “The Second Part of Henry the Fourth, […]. Epilogue.”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act IV, scene i]",
                   "quotation": "whose white vestments figure innocence",
                 },
               ],
@@ -3109,7 +3046,7 @@ exports[`parses a page of figure 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, Act II, scene i",
+                  "material": "c. 1587–1588 (date written), [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire; London: Scolar Press, 1973, Act II, scene i",
                   "quotation": "His loftie browes in foldes, do figure death,And in their ſmoothneſſe, amitie and life:",
                 },
                 {
@@ -3147,7 +3084,7 @@ exports[`parses a page of figure 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈfɪɡə/",
+      "pronunciation": null,
       "word": "figure",
     },
   ],
@@ -3199,7 +3136,7 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1913, Joseph C[rosby] Lincoln, chapter VIII, in Mr. Pratt’s Patients, New York, N.Y., London: D[aniel] Appleton and Company",
+                  "material": "1913, Joseph C[rosby] Lincoln, chapter VIII, in Mr. Pratt’s Patients, New York, N.Y.; London: D[aniel] Appleton and Company",
                   "quotation": "We toted in the wood and got the fire going nice and comfortable. Lord James still set in one of the chairs and Applegate had cabbaged the other and was hugging the stove.",
                 },
               ],
@@ -3249,7 +3186,7 @@ exports[`parses a page of fire 1`] = `
                   "values": [],
                 },
                 {
-                  "name": "British",
+                  "name": "UK",
                   "values": [],
                 },
               ],
@@ -3414,6 +3351,23 @@ exports[`parses a page of fire 1`] = `
               "quotations": [],
               "subDefinitions": [],
             },
+            {
+              "attributes": [
+                {
+                  "name": "gemology",
+                  "values": [],
+                },
+              ],
+              "description": "The capacity of a gemstone, especially a faceted, cut gemstone, that is transparent to visible light, to disperse white light into its multispectral component parts, resulting in a flash of different colors, the richness and dispersion of which increases the gemstone's value.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "2009 December, Al Gilbertson, Benjamin Gudlewski, Mary Johnson, George Maltezos, Axel Scherer, James Shigley, “Cutting Diffraction Gratings to Improve Dispersion (“Fire”) in Diamonds”, in Gems & Gemology‎, volume 45, number 4, Gemological Institute of America, archived from the original on 30 July 2024, pages 260–270",
+                  "quotation": "In other words, the more times a light ray reflects within a diamond, the greater the separation of the spectral colors—and the more obvious the appearance of fire—will be. Fire in a gemstone is best defined as "the visible extent of light dispersed into spectral colors" (Reinitz et al., 2001). In a polished diamond, this is seen as flares or flashes of color that appear and disappear as the diamond, the observer, or the light source moves.",
+                },
+              ],
+              "subDefinitions": [],
+            },
           ],
           "partOfSpeech": "noun",
         },
@@ -3441,7 +3395,7 @@ exports[`parses a page of fire 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": "/ˈfaɪ.ə/",
+      "pronunciation": null,
       "word": "fire",
     },
     {
@@ -3488,7 +3442,7 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1897, H[erbert] G[eorge] Wells, “At the House in Great Portland Street”, in The Invisible Man: A Grotesque Romance, New York, N.Y., London: Harper & Brothers Publishers, page 186",
+                  "material": "1897, H[erbert] G[eorge] Wells, “At the House in Great Portland Street”, in The Invisible Man: A Grotesque Romance, New York, N.Y.; London: Harper & Brothers Publishers, page 186",
                   "quotation": "["]Then I slipped up again with a box of matches, fired my heap of paper and rubbish, put the chairs and bedding thereby, led the gas to the affair, by means of an india-rubber tube, and waving a farewell to the room left it for the last time." / "You fired the house!" exclaimed Kemp. / "Fired the house. It was the only way to cover my trail – and no doubt it was insured.["]",
                 },
                 {
@@ -3696,11 +3650,7 @@ exports[`parses a page of fire 1`] = `
             {
               "attributes": [
                 {
-                  "name": "transitive",
-                  "values": [],
-                },
-                {
-                  "name": "intransitive",
+                  "name": "ambitransitive",
                   "values": [],
                 },
                 {
@@ -3763,7 +3713,11 @@ exports[`parses a page of fire 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1961 March, ""Balmore"", “Driving and firing modern French steam locomotives”, in Trains Illustrated, pages 150, 151",
+                  "material": "1958 December, Cecil J. Allen, “British Locomotive Practice and Performance”, in Railway Magazine, page 852",
+                  "quotation": "Driver G. A. Rowett, of the North Eastern Region's Neville Hill shed, now joined the locomotive as pilotman, and actually took over the regulator, Fireman Wheddon continuing to fire.",
+                },
+                {
+                  "material": "1961 March, 'Balmore', “Driving and firing modern French steam locomotives”, in Trains Illustrated, pages 150, 151",
                   "quotation": "We left with the "Blue Train", dead on time. This time I fired all the way. […] The next day took me home again on No. E.16 with Henri Dutertre. I fired from Paris to Calais.",
                 },
               ],
@@ -3797,7 +3751,7 @@ exports[`parses a page of fire 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To cauterize.",
+              "description": "To cauterize (a horse, or a part of its body).",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -3850,6 +3804,43 @@ exports[`parses a page of fire 1`] = `
               "quotations": [],
               "subDefinitions": [],
             },
+            {
+              "attributes": [
+                {
+                  "name": "horse racing",
+                  "values": [],
+                },
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+              ],
+              "description": "Of a horse: to race ahead with a burst of energy.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1988, Chronicle of the Horse, volume 51, numbers 1-13, page 18",
+                  "quotation": "I'd say he struggled to get around the course. He never fired. In other years, when Buzzy Hannum rode him, he ran well enough to win, but not this time.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "restaurant",
+                  "values": [],
+                },
+                {
+                  "name": "slang",
+                  "values": [],
+                },
+              ],
+              "description": "To begin cooking an order.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
           ],
           "partOfSpeech": "verb",
         },
@@ -3867,7 +3858,7 @@ exports[`parses a page of fire 1`] = `
           "partOfSpeech": "interjection",
         },
       ],
-      "pronunciation": "/ˈfaɪ.ə/",
+      "pronunciation": null,
       "word": "fire",
     },
   ],
@@ -3902,7 +3893,7 @@ exports[`parses a page of function 1`] = `
                   "quotation": "Many genes with reproductive roles also have antibacterial and immune functions, which indicate that the threat of microbial attack on the sperm or egg may be a major influence on rapid evolution during reproduction.",
                 },
                 {
-                  "material": "2014 May 1, Jenna Pitcher, “Glu Mobile acquires Diner Dash developer PlayFirst”, in Polygon‎, archived from the original on 2023-09-27",
+                  "material": "2014 May 1, Jenna Pitcher, “Glu Mobile acquires Diner Dash developer PlayFirst”, in Polygon‎, archived from the original on 27 September 2023",
                   "quotation": "Glu Mobile, who realigned its workforce towards centralized GaaS functions last year, announced earlier this month that it will shut down GameSpy Technology on May 31. The service provides multiplayer functionality for dozens of games on consoles, computers and mobile devices.",
                 },
               ],
@@ -4081,7 +4072,7 @@ exports[`parses a page of function 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈfʌŋ(k)ʃən/",
+      "pronunciation": null,
       "word": "function",
     },
   ],
@@ -4182,14 +4173,40 @@ exports[`parses a page of given 1`] = `
               "attributes": [],
               "description": "Particular, specific.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1791, Thomas Paine, “Miscellaneous Chapter”, in Rights of Man‎",
+                  "quotation": "If, therefore, the amount of the annual importation into Europe can be known, and the relative proportion of the foreign commerce of the several nations by which it can be distributed can be ascertained, they give a rule sufficiently true, to ascertain the quantity of money which ought to be found in any nation, at any given time.",
+                },
+                {
+                  "material": "1907, Pope Pius X, “Analysis of Modernist Teaching”, in Pascendi Dominici Gregis‎",
+                  "quotation": "Thus we have a double Christ: a real Christ, and a Christ, the one of faith, who never really existed; a Christ who has lived at a given time and in a given place, and a Christ who has never lived outside the pious meditations of the believer - the Christ, for instance, whom we find in the Gospel of St. John, which is pure contemplation from beginning to end.",
+                },
+                {
+                  "material": "1976, Carlo M. Cipolla, “Frequency distribution”, in The Basic Laws of Human Stupidity‎",
+                  "quotation": "Most people do not act consistently. Under certain circumstances a given person acts intelligently and under different circumstances the same person will act helplessly.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
               "attributes": [],
               "description": "Assumed as fact or hypothesis.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1874, Lewis Carroll, “Chapter II: Dynamics of a Particle”, in The Dynamics of a Parti-cle‎, page 19",
+                  "quotation": "Example. Given a Derby Prophet, who has sent 3 different winners to 3 different betting-men, and given that none of the three horses are placed. Find the total Loss incurred by the three men (α) in money, (β) in temper.",
+                },
+                {
+                  "material": "1994 February 24, Eleni Bakopanos, parliamentary debates (House of Commons of Canada)‎",
+                  "quotation": "Given the narrow vision of the opposition, and given that it keeps saying the same things, I would like to know why these separatists—after all this is their real name—insist on continually misleading Quebecers and not telling them the truth.",
+                },
+                {
+                  "material": "2017 November 6, Fiann M. Smithwick, Robert Nicholls, Innes C. Cuthill, Jakob Vinther, “Countershading and Stripes in the Theropod Dinosaur Sinosauropteryx Reveal Heterogeneous Habitats in the Early Cretaceous Jehol Biota”, in Elsevier, volume 27, number 21, Discussion, page 3",
+                  "quotation": "Pigmented bands that run directly across the orbital region may also help to mask the presence of the eyes as a form of camouflage against both predators and potential prey [20, 21]. Eye stripes are common in modern birds, which most often also have dark eyes, making them likely harder for visual predators or prey to detect, and given that eyes elicit responses from both in many situations, it is a plausible hypothesis .",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -4208,7 +4225,7 @@ exports[`parses a page of given 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": "/ˈɡɪv.ən/",
+      "pronunciation": null,
       "word": "given",
     },
   ],
@@ -4256,6 +4273,15 @@ exports[`parses a page of go 1`] = `
                   ],
                   "value": "yode",
                 },
+                {
+                  "attributes": [
+                    {
+                      "name": "nonstandard",
+                      "values": [],
+                    },
+                  ],
+                  "value": "goed",
+                },
               ],
             },
             {
@@ -4273,15 +4299,6 @@ exports[`parses a page of go 1`] = `
                     },
                   ],
                   "value": "went",
-                },
-                {
-                  "attributes": [
-                    {
-                      "name": "substituted in certain contexts",
-                      "values": [],
-                    },
-                  ],
-                  "value": "been",
                 },
               ],
             },
@@ -4304,7 +4321,7 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
-                      "material": "1913, Joseph C[rosby] Lincoln, chapter VI, in Mr. Pratt’s Patients, New York, N.Y., London: D[aniel] Appleton and Company",
+                      "material": "1913, Joseph C[rosby] Lincoln, chapter VI, in Mr. Pratt’s Patients, New York, N.Y.; London: D[aniel] Appleton and Company",
                       "quotation": "She was so mad she wouldn't speak to me for quite a spell, but at last I coaxed her into going up to Miss Emmeline's room and fetching down a tintype of the missing Deacon man.",
                     },
                     {
@@ -4317,7 +4334,7 @@ exports[`parses a page of go 1`] = `
                     },
                     {
                       "material": "2016, VOA Learning English (public domain)",
-                      "quotation": "I have to go now. Audio (US): (file)",
+                      "quotation": "I have to go now.",
                     },
                   ],
                   "subDefinitions": [],
@@ -4350,7 +4367,7 @@ exports[`parses a page of go 1`] = `
                       "values": [],
                     },
                   ],
-                  "description": "To navigate (to a file or folder on a computer, a site on the internet, a memory, etc).",
+                  "description": "To navigate (to a file or folder on a computer, a site on the internet, a memory, etc.).",
                   "examples": [],
                   "quotations": [
                     {
@@ -4412,7 +4429,7 @@ exports[`parses a page of go 1`] = `
                       "quotation": "And following Dee, which Britons long ygone / Did call diuine, that doth by Cheſter tend; […]",
                     },
                     {
-                      "material": "1850, [Alfred, Lord Tennyson], In Memoriam, London: Edward Moxon, […], Canto XII",
+                      "material": "1850, [Alfred, Lord Tennyson], “Canto XII”, in In Memoriam, London: Edward Moxon, […]",
                       "quotation": "Like her I go; I cannot stay;⁠I leave this mortal ark behind,A weight of nerves without a mind,And leave the cliffs, and haste away […]",
                     },
                   ],
@@ -4504,7 +4521,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1693, [William] Congreve, The Old Batchelour, a Comedy. […], 2nd edition, London: […] Peter Buck, […], Act V, page 45",
+                  "material": "1693, Will[iam] Congreve, The Old Batchelour, a Comedy. […], London: […] Peter Buck, […], Act V, scene i, page 45",
                   "quotation": "At leaſt, I'm ſure I can fiſh it out of her. She's the very Sluce to her Lady's Secrets;—'Tis but ſetting her Mill agoing, and I can drein her of 'em all.",
                 },
                 {
@@ -4667,8 +4684,16 @@ exports[`parses a page of go 1`] = `
                       "name": "copulative",
                       "values": [],
                     },
+                    {
+                      "name": "rather informal",
+                      "values": [],
+                    },
+                    {
+                      "name": "followed by an adjective",
+                      "values": [],
+                    },
                   ],
-                  "description": "To become. (The adjective that follows often, but not always, describes a negative state.)",
+                  "description": "To become (often used with colors and negative states).",
                   "examples": [],
                   "quotations": [
                     {
@@ -4697,18 +4722,6 @@ exports[`parses a page of go 1`] = `
                   "subDefinitions": [],
                 },
               ],
-            },
-            {
-              "attributes": [
-                {
-                  "name": "intransitive",
-                  "values": [],
-                },
-              ],
-              "description": "To change (from one value to another).",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
             },
             {
               "attributes": [],
@@ -4761,7 +4774,7 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To tend (toward a result)",
+              "description": "To tend (toward a result).",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -4943,6 +4956,10 @@ exports[`parses a page of go 1`] = `
                   "examples": [],
                   "quotations": [
                     {
+                      "material": "1927, Ernest Bramah [pseudonym; Ernest Brammah Smith], Max Carrados Mysteries",
+                      "quotation": "'Back!' cried Carrados. 'The cliff is going!'The cliff, as Mr Lidmarsh had remarked, had been going for centuries—going by inches, by feet, or by yards. […] Now the cliff face—all the ground beyond the fissure—began to fall rigidly away […]",
+                    },
+                    {
                       "material": "1998, Annie Dillard, Pilgrim at Tinker Creek‎, page 157",
                       "quotation": "I wonder if I hopped up and down, would the bridge go?",
                     },
@@ -4992,7 +5009,12 @@ exports[`parses a page of go 1`] = `
               ],
               "description": "To be discarded or disposed of.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1956 May, “Transport in Ulster”, in Railway Magazine, page 280",
+                  "quotation": "Preservation of two railway routes between Belfast and Derry could no longer be justified and one of them must go.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -5025,20 +5047,7 @@ exports[`parses a page of go 1`] = `
               ],
               "description": "To survive or get by; to last or persist for a stated length of time.",
               "examples": [],
-              "quotations": [
-                {
-                  "material": "1983, Princeton Alumni Weekly, volume 84, page 48",
-                  "quotation": "Against the Big Green, Princeton went the entire first and third quarters without gaining a first down, […]",
-                },
-                {
-                  "material": "2011 June 4, Phil McNulty, “England 2-2 Switzerland”, in BBC‎",
-                  "quotation": "England have now gone four games without a win at Wembley, their longest sequence without a victory in 30 years, and still have much work to do to reach Euro 2012 as they prepare for a testing trip to face Bulgaria in Sofia in September.",
-                },
-                {
-                  "material": "2011, H. R. F. Keating, Zen there was Murder",
-                  "quotation": "'Surely one cannot go for long in this world to-day without at least a thought for St Simon Stylites?'",
-                },
-              ],
+              "quotations": [],
               "subDefinitions": [],
             },
             {
@@ -5054,7 +5063,20 @@ exports[`parses a page of go 1`] = `
               ],
               "description": "To have a certain record.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1983, Princeton Alumni Weekly, volume 84, page 48",
+                  "quotation": "Against the Big Green, Princeton went the entire first and third quarters without gaining a first down, […]",
+                },
+                {
+                  "material": "2011 June 4, Phil McNulty, “England 2-2 Switzerland”, in BBC‎",
+                  "quotation": "England have now gone four games without a win at Wembley, their longest sequence without a victory in 30 years, and still have much work to do to reach Euro 2012 as they prepare for a testing trip to face Bulgaria in Sofia in September.",
+                },
+                {
+                  "material": "2011, H. R. F. Keating, Zen there was Murder",
+                  "quotation": "'Surely one cannot go for long in this world to-day without at least a thought for St Simon Stylites?'",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -5088,6 +5110,10 @@ exports[`parses a page of go 1`] = `
                     {
                       "material": "1691, [John Locke], Some Considerations of the Consequences of the Lowering of Interest, and Raising the Value of Money. […], London: […] Awnsham and John Churchill, […], published 1692",
                       "quotation": "The money which remains should go according to its true value.",
+                    },
+                    {
+                      "material": "1945, Johnny Bond, “Baby You Gotta Quit That Noise”",
+                      "quotation": "Now I found you down on the wrong side of town/Laughing and singing with the boys/Now darling you know that that sort of stuff don't go/So baby you gotta quit that noise",
                     },
                   ],
                   "subDefinitions": [],
@@ -5273,6 +5299,22 @@ exports[`parses a page of go 1`] = `
                     },
                   ],
                   "description": "To belong (somewhere).",
+                  "examples": [],
+                  "quotations": [],
+                  "subDefinitions": [],
+                },
+                {
+                  "attributes": [
+                    {
+                      "name": "intransitive",
+                      "values": [],
+                    },
+                    {
+                      "name": "snooker",
+                      "values": [],
+                    },
+                  ],
+                  "description": "Of a ball, to be capable of being potted, not having its path to the pocket obstructed by other balls.",
                   "examples": [],
                   "quotations": [],
                   "subDefinitions": [],
@@ -5489,9 +5531,14 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To offer, bid or bet an amount; to pay.",
+              "description": "To offer, bid or bet an amount; to pay; to sell for.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "ca. 1925, “Letter from Gwendolen Coleridge-Taylor Dashwood to W. E. B. Du Bois”, in (Please provide the book title or journal name)‎ (correspondence)",
+                  "quotation": "Should you find that they do not "go" at 2/- please reduce the price at your discretion.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -5533,6 +5580,10 @@ exports[`parses a page of go 1`] = `
                   "material": "2006, Kevin Blue, Practical Justice: Living Off-Center in a Self-Centered World, page 54",
                   "quotation": "Clarence was just as surprised to see Richard, and he went—right there in the doorway. I had slept through all this mayhem on the other side of the apartment. By the time I got up, these were all semi-comical memories and the urine had been cleaned up.",
                 },
+                {
+                  "material": "2026, Kevin Dupzyk, “The Semi-Complete User's Guide to Your Prostate”, in Men's Health, volume 41, number 2, page 20",
+                  "quotation": "You're peeing more than eight or so times per day, and when you need to go, you need to go.",
+                },
               ],
               "subDefinitions": [],
             },
@@ -5555,7 +5606,15 @@ exports[`parses a page of go 1`] = `
                   "values": [],
                 },
                 {
+                  "name": "especially MLE",
+                  "values": [],
+                },
+                {
                   "name": "Australia",
+                  "values": [],
+                },
+                {
+                  "name": "Singapore",
                   "values": [],
                 },
                 {
@@ -5579,6 +5638,10 @@ exports[`parses a page of go 1`] = `
                   "quotation": "Ffs I really want to go pub now",
                 },
                 {
+                  "material": "2018 September 14, “Don't Gas Me” (track 1), in Don't Gas Me‎, performed by Dizzie Rascal",
+                  "quotation": "I went shop and the boss man said, "Don't pay me it's fine".",
+                },
+                {
                   "material": "2021 October 11, Wilton Public School, Grammar_Focus_Wk3_Y4.pdf‎",
                   "quotation": "I’m gonna go shops on Monday arvo.",
                 },
@@ -5595,6 +5658,42 @@ exports[`parses a page of go 1`] = `
                   "quotation": "Went pub and got a free beer!",
                 },
               ],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+                {
+                  "name": "colloquial",
+                  "values": [],
+                },
+                {
+                  "name": "euphemistic",
+                  "values": [],
+                },
+              ],
+              "description": "To fight, usually with the fists.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "intransitive",
+                  "values": [],
+                },
+                {
+                  "name": "usually followed by with",
+                  "values": [],
+                },
+              ],
+              "description": "To pass (a specified time) in gestation; to be pregnant.",
+              "examples": [],
+              "quotations": [],
               "subDefinitions": [],
             },
           ],
@@ -5828,7 +5927,7 @@ exports[`parses a page of go 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1904, Edith Nesbit, The New Treasure Seekers, Chapter 1",
+                  "material": "1904, E[dith] Nesbit, “(please specify the page)”, in New Treasure Seekers, London: Ernest Benn",
                   "quotation": "Albert's uncle had had a jolly good breakfast—fish and eggs and bacon and three goes of marmalade.",
                 },
               ],
@@ -5931,7 +6030,7 @@ exports[`parses a page of go 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": "/ɡoʊ/",
+      "pronunciation": null,
       "word": "go",
     },
     {
@@ -6030,7 +6129,7 @@ exports[`parses a page of hiking 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ˈhaɪkɪŋ/",
+      "pronunciation": null,
       "word": "hiking",
     },
   ],
@@ -6079,6 +6178,13 @@ exports[`parses a page of idiomatic 1`] = `
               "subDefinitions": [],
             },
             {
+              "attributes": [],
+              "description": "Using many idioms.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
               "attributes": [
                 {
                   "name": "music",
@@ -6086,6 +6192,18 @@ exports[`parses a page of idiomatic 1`] = `
                 },
               ],
               "description": "Relating to parts or pieces which are written both within the natural physical limitations of the instrument and human body and, less so or less often, the styles of playing used on specific instruments.",
+              "examples": [],
+              "quotations": [],
+              "subDefinitions": [],
+            },
+            {
+              "attributes": [
+                {
+                  "name": "programming",
+                  "values": [],
+                },
+              ],
+              "description": "Following the conventions of the language, or doing things in the common way for the language, rather than code that is ported from another language and therefore may not follow the common conventions.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -6108,7 +6226,7 @@ exports[`parses a page of idiomatic 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "Synonym of idiom",
+              "description": "Synonym of idiom.",
               "examples": [],
               "quotations": [
                 {
@@ -6122,7 +6240,7 @@ exports[`parses a page of idiomatic 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ˌɪdi.əˈmætɪk/",
+      "pronunciation": null,
       "word": "idiomatic",
     },
   ],
@@ -6182,7 +6300,7 @@ exports[`parses a page of intense 1`] = `
                   "quotation": "[…] Pietro di Medici then gave, at the period of one great epoch of consummate power in the arts, the perfect, accurate, and intensest possible type of the greatest error which nations and princes can commit, respecting the power of genius entrusted to their guidance.",
                 },
                 {
-                  "material": "2013 June 29, “Floods in India: High and wet”, in The Economist‎, volume 407, number 8842, London: Economist Group, archived from the original on 2013-07-01, page 28",
+                  "material": "2013 June 29, “Floods in India: High and wet”, in The Economist‎, volume 407, number 8842, London: Economist Group, archived from the original on 1 July 2013, page 28",
                   "quotation": "Floods in northern India, mostly in the small state of Uttarakhand, have wrought disaster on an enormous scale. The early, intense onset of the monsoon on June 14th swelled rivers, washing away roads, bridges, hotels and even whole villages.",
                 },
               ],
@@ -6198,7 +6316,7 @@ exports[`parses a page of intense 1`] = `
                   "quotation": "[T]h' intense atom glows / A moment, then is quenched in a most cold repose.",
                 },
                 {
-                  "material": "a. 1822 (date written), John Keats, “[Tragedies.] Otho the Great: A Tragedy in Five Acts.”, in [Horace Elisha Scudder], editor, The Complete Poetical Works and Letters of John Keats, Cambridge edition, Boston, Mass., New York, N.Y.: Houghton, Mifflin and Company […], published 1899, Act V, scene v, page 189, column 1, lines 40–44",
+                  "material": "a. 1822 (date written), John Keats, “[Tragedies.] Otho the Great: A Tragedy in Five Acts.”, in [Horace Elisha Scudder], editor, The Complete Poetical Works and Letters of John Keats, Cambridge edition, Boston, Mass.; New York, N.Y.: Houghton, Mifflin and Company […], published 1899, Act V, scene v, page 189, column 1, lines 40–44",
                   "quotation": "These pendent lamps and chandeliers are bright / As earthly fires from dull dross can be cleansed; / Yet could my eyes drink up intenser beams / Undazzled—this is darkness—when I close / These lids, i see far fiercer brilliances,— […]",
                 },
                 {
@@ -6276,7 +6394,7 @@ exports[`parses a page of intense 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": "/ɪnˈtɛns/",
+      "pronunciation": null,
       "word": "intense",
     },
   ],
@@ -6351,7 +6469,16 @@ exports[`parses a page of major 1`] = `
                   "attributes": [],
                   "description": "Prominent or significant in size, amount, or degree.",
                   "examples": [],
-                  "quotations": [],
+                  "quotations": [
+                    {
+                      "material": "1995, “I Got 5 on It”, in Operation Stackola, performed by Luniz",
+                      "quotation": "I gotta take a whiz test to my PO / I know I failed 'cause I done smoked major weed, bro",
+                    },
+                    {
+                      "material": "1995, Paul Vautin, Turn It Up!, Sydney: Pan Macmillan Australia, page 129",
+                      "quotation": "[B]y the time I turned back to the screen, Jamie was fully dressed, major bummer.",
+                    },
+                  ],
                   "subDefinitions": [],
                 },
                 {
@@ -6457,7 +6584,7 @@ exports[`parses a page of major 1`] = `
                   "values": [],
                 },
               ],
-              "description": "Indicating the elder of two brothers, appended to a surname in public schools.",
+              "description": "Indicating the elder of two brothers (or the eldest of three), appended to a surname in public schools.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -6779,7 +6906,7 @@ exports[`parses a page of major 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈmeɪ.d͡ʒə(ɹ)/",
+      "pronunciation": null,
       "word": "major",
     },
   ],
@@ -7082,12 +7209,16 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "VVhen in diſgrace with Fortune and mens eyes, / I all alone bevveepe my out-caſt ſtate, / […] / VViſhing me like to one more rich in hope, Featur'd like him, like him with friends poſſeſt, / […] / For thy ſweet loue remembred ſuch vvelth brings, / That then I skorne to change my ſtate with Kings.",
                         },
                         {
-                          "material": ", [John Milton], Of Education. To Master Samuel Hartlib, [London: […] Thomas Underhill and/or Thomas Johnson], page 2",
+                          "material": ", [John Milton], Of Education. To Master Samuel Hartlib, [London]: […] [Thomas Underhill and/or Thomas Johnson], page 2",
                           "quotation": "The end then of learning is to repair the ruins of our firſt parents by regaining to knovv God aright, and out of that knovvledge to love him, to imitate him, to be like him, as vve may the neereſt by poſſeſſing our ſouls of true vertue, vvhich being united to the heavenly grace of faith makes up the higheſt perfection.",
                         },
                         {
                           "material": "1791, Homer, “[The Iliad.] Book III.”, in W[illiam] Cowper, transl., The Iliad and Odyssey of Homer, Translated into Blank Verse, […], volume I, London: […] J[oseph] Johnson, […], page 70, lines 104–109",
                           "quotation": "[H]e, the hoſts between, / With warlike Menelaus ſhall in fight / Contend for Helen, and for all her wealth. / Who ſtrongest proves, and conquers, he, of her / And her's poſſeſt, ſhall bear them ſafe away, / And oaths of amity ſhall bind the reſt.",
+                        },
+                        {
+                          "material": "1904, Jack London, chapter 32, in The Sea-Wolf (Macmillan’s Standard Library), New York, N.Y.: Grosset & Dunlap",
+                          "quotation": "A peep at Wolf Larsen showed me that he had not moved. A bright thought struck me. I stole into his state-room and possessed myself of his revolvers.",
                         },
                       ],
                       "subDefinitions": [],
@@ -7167,7 +7298,7 @@ exports[`parses a page of possess 1`] = `
                           "quotation": "[W]e are not willing to let any other Nation ſettle there, becauſe we would not let them ſee how weak we are, and what a vaſt Extent of Land we poſſeſs there with a few Men: […]",
                         },
                         {
-                          "material": "1870, Dante Gabriel Rossetti, “[Poems.] The Blessed Damozel.”, in Poems, London: F[rederick] S[tartridge] Ellis, […], stanza 11, page 4",
+                          "material": "1870 April 26, Dante Gabriel Rossetti, “[Poems.] The Blessed Damozel.”, in Poems, London: F[rederick] S[tartridge] Ellis, […], stanza 11, page 4",
                           "quotation": "When those bells / Possessed the mid-day air, / Strove not her steps to reach my side / Down all the echoing stair?",
                         },
                       ],
@@ -7225,7 +7356,7 @@ exports[`parses a page of possess 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/pəˈzɛs/",
+      "pronunciation": null,
       "word": "possess",
     },
   ],
@@ -7343,18 +7474,6 @@ exports[`parses a page of read 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To read work(s) written by (a named author).",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [
-                {
-                  "name": "transitive",
-                  "values": [],
-                },
-              ],
               "description": "To interpret, or infer a meaning, significance, thought, intention, etc., from.",
               "examples": [],
               "quotations": [],
@@ -7374,23 +7493,7 @@ exports[`parses a page of read 1`] = `
                   "values": [],
                 },
               ],
-              "description": "Of text, etc., to be interpreted or read in a particular way.",
-              "examples": [],
-              "quotations": [],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [
-                {
-                  "name": "transitive",
-                  "values": [],
-                },
-                {
-                  "name": "often humorous",
-                  "values": [],
-                },
-              ],
-              "description": "To substitute (a corrected piece of text in place of an erroneous one); used to introduce an emendation of a text.",
+              "description": "To substitute a corrected piece of text in place of an erroneous one; used to introduce an emendation of a text.",
               "examples": [],
               "quotations": [
                 {
@@ -7398,32 +7501,45 @@ exports[`parses a page of read 1`] = `
                   "quotation": "In Livy, it is nearly certain that for Pylleon we should read Pteleon, as this place is mentioned in connection with Antron.",
                 },
                 {
-                  "material": "2023 May 12, Lia Mappoura, “I tried Glossier's brand new G Suit lip crèmes so you don't have to – you're welcome”, in Cosmopolitan‎",
-                  "quotation": "I also did a long-wear test, as y'do and after scoffing my face with some food (read: I am feral when it comes to a midday snack, so what), the striking colour that I was wearing, named 'Jet', had stayed put. Pigment, check ✅.",
+                  "material": "2001, Astronomy & Astrophysics, volume 376, issue 3, p. 1039",
+                  "quotation": "The sign of coefficient a(3) in the general formula of Table 2 should be plus instead of minus. Thus, the formula should read […]",
                 },
               ],
-              "subDefinitions": [],
-            },
-            {
-              "attributes": [
+              "subDefinitions": [
                 {
-                  "name": "informal",
-                  "values": [],
-                },
-                {
-                  "name": "usually ironic",
-                  "values": [],
+                  "attributes": [
+                    {
+                      "name": "by extension",
+                      "values": [],
+                    },
+                    {
+                      "name": "ironic or humorous",
+                      "values": [],
+                    },
+                    {
+                      "name": "usually imperative",
+                      "values": [],
+                    },
+                  ],
+                  "description": "Used to introduce a blunter, actually intended meaning.",
+                  "examples": [],
+                  "quotations": [
+                    {
+                      "material": "2009, Suzee Vlk et al., The GRE Test for Dummies, 6th edition, Wiley Publishing, page 191",
+                      "quotation": "Eliminate illogical (read: stupid) answer choices.",
+                    },
+                    {
+                      "material": "2010 December 23, Tamara Weston, “From Tickle Me Elmo to Squinkies: Top 10 Toy Crazes”, in Time‎",
+                      "quotation": "Parents, meanwhile, deplored [Bratz dolls] as far too adult (read: slutty) for kids, accusing the doe-eyed, pouty-lipped toys of fostering unhealthy body images among young girls.",
+                    },
+                    {
+                      "material": "2023 May 12, Lia Mappoura, “I tried Glossier's brand new G Suit lip crèmes so you don't have to – you're welcome”, in Cosmopolitan‎",
+                      "quotation": "I also did a long-wear test, as y'do and after scoffing my face with some food (read: I am feral when it comes to a midday snack, so what), the striking colour that I was wearing, named 'Jet', had stayed put. Pigment, check ✅.",
+                    },
+                  ],
+                  "subDefinitions": [],
                 },
               ],
-              "description": "Used after a euphemism to introduce the intended, more blunt meaning of a term.",
-              "examples": [],
-              "quotations": [
-                {
-                  "material": "2009, Suzee Vlk et al., The GRE Test for Dummies, 6th edition, Wiley Publishing, page 191",
-                  "quotation": "Eliminate illogical (read: stupid) answer choices.",
-                },
-              ],
-              "subDefinitions": [],
             },
             {
               "attributes": [
@@ -7526,7 +7642,7 @@ exports[`parses a page of read 1`] = `
                   "values": [],
                 },
               ],
-              "description": "To call attention to the flaws of (someone) in either a playful, a taunting, or an insulting way.",
+              "description": "To call attention to the flaws of (someone) in a playful, taunting, or insulting way.",
               "examples": [],
               "quotations": [
                 {
@@ -7702,7 +7818,7 @@ exports[`parses a page of read 1`] = `
                   "values": [],
                 },
               ],
-              "description": "The identification of a specific sequence of genes in a genome or bases in a nucleic acid string",
+              "description": "The identification of a specific sequence of genes in a genome or bases in a nucleic acid string.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -7711,7 +7827,7 @@ exports[`parses a page of read 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ɹiːd/",
+      "pronunciation": null,
       "word": "read",
     },
     {
@@ -7721,31 +7837,16 @@ exports[`parses a page of read 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "inflection of read:",
+              "description": "simple past and past participle of read",
               "examples": [],
               "quotations": [],
-              "subDefinitions": [
-                {
-                  "attributes": [],
-                  "description": "simple past tense",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-                {
-                  "attributes": [],
-                  "description": "past participle",
-                  "examples": [],
-                  "quotations": [],
-                  "subDefinitions": [],
-                },
-              ],
+              "subDefinitions": [],
             },
           ],
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ɹɛd/",
+      "pronunciation": null,
       "word": "read",
     },
   ],
@@ -7801,7 +7902,7 @@ exports[`parses a page of rectangular 1`] = `
           "partOfSpeech": "adjective",
         },
       ],
-      "pronunciation": "/ɹɛkˈtæŋɡjəlɚ/",
+      "pronunciation": null,
       "word": "rectangular",
     },
   ],
@@ -7828,7 +7929,7 @@ exports[`parses a page of savannah 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "Alternative spelling of savanna",
+              "description": "Alternative spelling of savanna.",
               "examples": [],
               "quotations": [],
               "subDefinitions": [],
@@ -7875,7 +7976,7 @@ exports[`parses a page of seventh-art 1`] = `
                   "quotation": "Because of the inherent interdisciplinarity of studying film—once called, appositely, the "seventh art"—film studies was among the first disciplines to embrace such theories and methodologies as feminism, semiotics, and structuralism.",
                 },
                 {
-                  "material": "2008 May 14, Richard_Corliss, Mary Corliss, “Can Cannes still Do It?”, in Time‎, New York, N.Y.: Time Warner Publishing, archived from the original on 2008-05-16",
+                  "material": "2008 May 14, Richard_Corliss, Mary Corliss, “Can Cannes still Do It?”, in Time‎, New York, N.Y.: Time Warner Publishing, archived from the original on 16 May 2008",
                   "quotation": "With some 40,000 professionals in attendance, Cannes is the world's largest annual convention, and a yearly thermometer for the temperature of the seventh art.",
                 },
               ],
@@ -7885,7 +7986,7 @@ exports[`parses a page of seventh-art 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/ˌsɛvnθ ˈɑːt/",
+      "pronunciation": null,
       "word": "the seventh art",
     },
   ],
@@ -7971,7 +8072,7 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "British",
+                  "name": "UK",
                   "values": [],
                 },
                 {
@@ -8060,7 +8161,7 @@ exports[`parses a page of sound 1`] = `
             {
               "attributes": [
                 {
-                  "name": "British",
+                  "name": "UK",
                   "values": [],
                 },
                 {
@@ -8081,7 +8182,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "interjection",
         },
       ],
-      "pronunciation": "/saʊnd/",
+      "pronunciation": null,
       "word": "sound",
     },
     {
@@ -8313,7 +8414,12 @@ exports[`parses a page of sound 1`] = `
               ],
               "description": "To cause to produce a sound.",
               "examples": [],
-              "quotations": [],
+              "quotations": [
+                {
+                  "material": "1955 March, “Train Describers at Euston”, in Railway Magazine, page 170",
+                  "quotation": "If a train enters the forward section before its description has been transmitted, a "not described" lamp is illuminated on the transmitter, an alarm buzzer is sounded, and the lamp remains alight until a description has been transmitted.",
+                },
+              ],
               "subDefinitions": [],
             },
             {
@@ -8340,7 +8446,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/saʊnd/",
+      "pronunciation": null,
       "word": "sound",
     },
     {
@@ -8391,7 +8497,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/saʊnd/",
+      "pronunciation": null,
       "word": "sound",
     },
     {
@@ -8445,7 +8551,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1595 December 9 (first known performance), William Shakespeare, “The life and death of King Richard the Second”, in Mr. William Shakespeares Comedies, Histories, & Tragedies: Published According to the True Originall Copies (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act I, scene i], page 23, column 1",
+                  "material": "1595 December 9 (first known performance), William Shakespeare, “The Life and Death of King Richard the Second”, in Mr. William Shakespeares Comedies, Histories, & Tragedies: Published According to the True Originall Copies (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act I, scene i], page 23, column 1",
                   "quotation": "Tell me moreouer, haſt thou ſounded him,/If he appeale the Duke on ancient malice,/Or worthily as a good ſubiect ſhould/On ſome knowne ground of treacherie in him.",
                 },
                 {
@@ -8453,7 +8559,7 @@ exports[`parses a page of sound 1`] = `
                   "quotation": "I was in Jeſt: / And by that offer meant to ſound your breaſt.",
                 },
                 {
-                  "material": "1712 (date written), [Joseph] Addison, Cato, a Tragedy. […], London: […] J[acob] Tonson, […], published 1713, Act I, scene i, page 1",
+                  "material": "1712 (date written), [Joseph] Addison, Cato, a Tragedy. […], London: […] J[acob] Tonson, […], published 1713, Act I, scene iii, page 6",
                   "quotation": "I've sounded my Numidians man by man.",
                 },
               ],
@@ -8465,7 +8571,7 @@ exports[`parses a page of sound 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "c. 1587–1588, [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire, London: Scolar Press, 1973, Act III, scene ii",
+                  "material": "c. 1587–1588 (date written), [Christopher Marlowe], Tamburlaine the Great. […] The First Part […], 2nd edition, part 1, London: […] [R. Robinson for] Richard Iones, […], published 1592; reprinted as Tamburlaine the Great (A Scolar Press Facsimile), Menston, Yorkshire; London: Scolar Press, 1973, Act III, scene ii",
                   "quotation": "As when the Sea-man […] /All fearefull foldes his ſailes, and ſounds the maine,/Lifting his prayers to the heauens for aid,/Againſt the terrour of the winds and waues.",
                 },
               ],
@@ -8520,7 +8626,7 @@ exports[`parses a page of sound 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/saʊnd/",
+      "pronunciation": null,
       "word": "sound",
     },
   ],
@@ -8587,6 +8693,10 @@ exports[`parses a page of sovereign 1`] = `
                   "quotation": "The ſoueraigne weede betwixt two marbles plaine She pownded ſmall, and did in peeces bruze, And then atweene her lilly handes twaine, Into his wound the iuyce thereof did ſcruze […]",
                 },
                 {
+                  "material": "c. 1597 (date written), William Shakespeare, “The First Part of Henry the Fourth, […]”, in Mr. William Shakespeares Comedies, Histories, & Tragedies […] (First Folio), London: […] Isaac Iaggard, and Ed[ward] Blount, published 1623, [Act I, scene iii]",
+                  "quotation": "[…] God save the mark!—And telling me the sovereign’st thing on earthWas parmaceti for an inward bruise;",
+                },
+                {
                   "material": "1876, John Davies, “[Tobacco.]”, in Alexander B[alloch] Grosart, editor, The Complete Poems of Sir John Davies. Edited, with Memorial-Introduction and Notes, by the Rev. Alexander B. Grosart. In Two Volumes (Early English Poets), volume II, London: Chatto and Windus, Piccadilly, page 226",
                   "quotation": "Homer of Moly and Nepenthe singes: Moly, the gods most soveraigne hearbe divine. Nepenth Hellen's drink, which gladnes brings,— Hart's greife repells, and doth ye witts refine.",
                 },
@@ -8611,7 +8721,7 @@ exports[`parses a page of sovereign 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1972, Brian Potter, Dennis Lambert (lyrics and music), “Keeper of the Castle”, performed by The Four Tops",
+                  "material": "1972, Brian Potter, Dennis Lambert, “Keeper of the Castle”, performed by The Four Tops",
                   "quotation": "You're the keeper of the castle So be a father to your children The provider of all their daily needs Like a sovereign Lord protector Be their destiny's director And they'll do well to follow where you lead.",
                 },
               ],
@@ -8635,7 +8745,7 @@ exports[`parses a page of sovereign 1`] = `
               "examples": [],
               "quotations": [
                 {
-                  "material": "1594–1597, Richard Hooker, edited by J[ohn] S[penser], Of the Lawes of Ecclesiastical Politie, […], London: […] Will[iam] Stansby [for Matthew Lownes], published 1611, (please specify the page)",
+                  "material": ", Richard Hooker, edited by J[ohn] S[penser], Of the Lawes of Ecclesiastical Politie, […], London: […] Iohn Windet, […], (please specify the page)",
                   "quotation": "We acknowledge him [God] our sovereign good.",
                 },
               ],
@@ -8800,7 +8910,7 @@ exports[`parses a page of sovereign 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈsɒv.ɹɪn/",
+      "pronunciation": null,
       "word": "sovereign",
     },
   ],
@@ -8840,7 +8950,7 @@ exports[`parses a page of suffocating 1`] = `
           "definitions": [
             {
               "attributes": [],
-              "description": "Synonym of suffocation",
+              "description": "Synonym of suffocation.",
               "examples": [],
               "quotations": [
                 {
@@ -8853,8 +8963,61 @@ exports[`parses a page of suffocating 1`] = `
           ],
           "partOfSpeech": "noun",
         },
+        {
+          "attributes": [
+            {
+              "name": "comparative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "more suffocating",
+                },
+              ],
+            },
+            {
+              "name": "superlative",
+              "values": [
+                {
+                  "attributes": [],
+                  "value": "most suffocating",
+                },
+              ],
+            },
+          ],
+          "definitions": [
+            {
+              "attributes": [],
+              "description": "That tends to suffocate the target(s); so overwhelming and lethal or life-threatening as to suffocate; suffocative.",
+              "examples": [],
+              "quotations": [
+                {
+                  "material": "1427, Hesketh Pearson, The Life of Oscar Wilde‎, Penguin Books in Association with Methuen, page 165",
+                  "quotation": "It is difficult to conceive a state of society in which a sufficient number of disinterested and civilized and imaginative people would, even if given the chance, voluntarily undertake what would be to them the suffocating boredom of government.",
+                },
+                {
+                  "material": "1877, Great Britain Parliament, Journal of the Society of Arts, Volume 25‎, The Society., page 442",
+                  "quotation": "On the sudden outburst of a great fire, the passages are commonly filled with suffocating smoke, and often with flame, which render the hydrants in the internal passages inaccessible, and generally cut off communication with superior reservoirs, and of this there have been frequent large instances.",
+                },
+                {
+                  "material": "1885, Clifford Kenyon Shipton, John Langdon Sibley, Sibley's Harvard Graduates‎, Massachusetts Historical Society, page 40",
+                  "quotation": ""From the Thursday before to that Time he was dying of an hard Cough and a suffocating Asthma with a Fever; but he felt no great Pain; he had the sweet Composure and easy Departure, for which he had entreated so often and fervently the sovereign Disposer of all Things.",
+                },
+                {
+                  "material": "1895, John Foxe, Foxe's Book of Martyrs‎, Charles Foster Publishing Company, pages 222-223",
+                  "quotation": "But during this siege it is certain that Greek fire was used with dreadful effect upon the Turks, driving them back with its fierce flame and suffocating smoke as they attempted to cross the ditch and scale the walls, destroying their platforms and ladders, and consuming even the bodies of the dead.",
+                },
+                {
+                  "material": "1998, Steven Lattimore, Thucydides, The Peloponnesian War: Thucydides‎, Hackett Publishing Company Incorporated, pages 406-407",
+                  "quotation": "For since there were many in a deep and narrow space, the sun and the suffocating heat were still distressing them at first, and the contrasting cold autumnal nights that ensued weakened their condition by the change, and since they had to do everything in the same space because of close confines, and furthermore the corpses were piled together on one another, dead from wounds and because of the change and so forth, there were unbearable smells, and at the same time they were afflicted with hunger and thirst (for eight months they gave each a cup of water and two cups of food a day), and of all the other miseries men thrust into such a place were likely to suffer there was not one that they did not encounter. For up to seventy days, the whole group lived like this; then, except for the Athenians and whatever Sikeliots or Italiots had joined them, they sold them all. The total number captured, while difficult to give out accurately, was nevertheless not fewer than seven thousand.",
+                },
+              ],
+              "subDefinitions": [],
+            },
+          ],
+          "partOfSpeech": "adjective",
+        },
       ],
-      "pronunciation": "/ˈsʌfəkeɪtɪŋ/",
+      "pronunciation": null,
       "word": "suffocating",
     },
   ],
@@ -8925,7 +9088,7 @@ exports[`parses a page of synapse 1`] = `
           "partOfSpeech": "verb",
         },
       ],
-      "pronunciation": "/ˈsɪnæps/",
+      "pronunciation": null,
       "word": "synapse",
     },
   ],
@@ -9115,7 +9278,7 @@ exports[`parses a page of thirteener 1`] = `
           "partOfSpeech": "noun",
         },
       ],
-      "pronunciation": "/θɜːˈtiːnə/",
+      "pronunciation": null,
       "word": "thirteener",
     },
   ],
