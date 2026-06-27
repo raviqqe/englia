@@ -90,6 +90,20 @@ it("parses a pronunciation with a list", () => {
   expect(pronunciation()(createInput(input))).toEqual("/foo/");
 });
 
+it("parses a pronunciation in a span with multiple classes", () => {
+  const input = `
+    <div class="mw-heading mw-heading3">
+      <h3 id="Pronunciation">Pronunciation</h3>
+      <span />
+    </div>
+    <p>
+      <span class="IPA nowrap">/foo/</span>
+    </p>
+  `;
+
+  expect(pronunciation()(createInput(input))).toEqual("/foo/");
+});
+
 it("parses an etymology", () => {
   const input = `
     <div class="mw-heading mw-heading3">
