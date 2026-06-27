@@ -322,9 +322,8 @@ resource "cloudflare_ruleset" "firewall" {
         expression  = "cf.worker.upstream_zone eq \"${cloudflare_zone.main.name}\""
 
         action_parameters = {
-          ruleset  = "current"
-          phases   = ["http_request_firewall_managed", "http_request_sbfm"]
-          products = ["bic", "securityLevel", "uaBlock", "waf", "zoneLockdown"]
+          ruleset = "current"
+          phases  = ["http_request_sbfm"]
         }
 
         logging = {
