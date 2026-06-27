@@ -24,7 +24,7 @@ locals {
     (http.request.uri.path.extension eq "data")
   EOT
 
-  challenged_countries = ["US"]
+  challenged_countries = []
   trusted_countries    = ["AU", "BE", "CA", "DE", "DK", "FR", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
@@ -315,21 +315,6 @@ resource "cloudflare_ruleset" "firewall" {
 
   rules = concat(
     [
-      {
-        action      = "skip"
-        description = "first-party sub-requests"
-        enabled     = true
-        expression  = "cf.worker.upstream_zone eq \"${cloudflare_zone.main.name}\""
-
-        action_parameters = {
-          ruleset = "current"
-          phases  = ["http_request_sbfm"]
-        }
-
-        logging = {
-          enabled = true
-        }
-      },
       {
         action      = "block"
         description = "bot"
