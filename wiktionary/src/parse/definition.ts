@@ -270,7 +270,7 @@ const pronunciationParagraph = (): Parser<ChildNode, string | null> =>
 
 const findIpaPronunciation = (node: ChildNode): string | null =>
   cssSelect
-    .selectAll('span[class="IPA"]', node)
+    .selectAll("span.IPA", node)
     .map(domutils.textContent)
     .find((text) => text.startsWith("/") && text.endsWith("/")) ?? null;
 
