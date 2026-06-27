@@ -316,6 +316,22 @@ resource "cloudflare_ruleset" "firewall" {
   rules = concat(
     [
       {
+        action      = "skip"
+        description = "first-party sub-requests"
+        enabled     = true
+        expression  = "cf.worker.upstream_zone eq \"${cloudflare_zone.main.name}\""
+
+        action_parameters = {
+          ruleset  = "current"
+          phases   = ["http_request_firewall_managed", "http_request_sbfm"]
+          products = ["bic", "securityLevel", "uaBlock", "waf", "zoneLockdown"]
+        }
+
+        logging = {
+          enabled = true
+        }
+      },
+      {
         action      = "block"
         description = "bot"
         enabled     = true
