@@ -24,8 +24,7 @@ locals {
     (http.request.uri.path.extension eq "data")
   EOT
 
-  challenged_countries = []
-  trusted_countries    = ["AU", "BE", "CA", "DE", "DK", "FR", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
+  trusted_countries = ["AU", "BE", "CA", "DE", "DK", "FR", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
 resource "cloudflare_zone" "main" {
@@ -334,18 +333,10 @@ resource "cloudflare_ruleset" "firewall" {
         // spell-checker: enable
       },
     ],
-    length(local.challenged_countries) == 0 ? [] : [
+    length(local.trusted_countries) == 0 ? [] : [
       {
         action      = "managed_challenge"
         description = "managed challenge for countries"
-        enabled     = true
-        expression  = "(ip.src.country in {${join(" ", [for country in local.challenged_countries : "\"${country}\""])}})"
-      },
-    ],
-    length(local.trusted_countries) == 0 ? [] : [
-      {
-        action      = "challenge"
-        description = "challenge for countries"
         enabled     = true
         expression  = "(not ip.src.country in {${join(" ", [for country in local.trusted_countries : "\"${country}\""])}})"
       },
