@@ -50,7 +50,7 @@ resource "cloudflare_bot_management" "main" {
   auto_update_model     = true
   crawler_protection    = "enabled"
   enable_js             = true
-  fight_mode            = true
+  fight_mode            = false
   is_robots_txt_managed = true
   # TODO Enable this after its bug is fixed.
   # content_bots_protection = "block"
