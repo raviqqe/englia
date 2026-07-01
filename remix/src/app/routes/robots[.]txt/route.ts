@@ -43,6 +43,7 @@ export const loader = (): Promise<Response> =>
         "MJ12bot",
         "SemrushBot",
         "SemrushBot-SA",
+        "Sogou web spider",
         "YandexBot",
       ].map(
         // spell-checker: enable
