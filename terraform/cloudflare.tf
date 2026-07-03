@@ -24,7 +24,7 @@ locals {
     (http.request.uri.path.extension eq "data")
   EOT
 
-  trusted_countries = ["AU", "BE", "DE", "DK", "FR", "HK", "IN", "JP", "NO", "UA"]
+  trusted_countries = ["AU", "BE", "CA", "DE", "DK", "FR", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
 resource "cloudflare_zone" "main" {
