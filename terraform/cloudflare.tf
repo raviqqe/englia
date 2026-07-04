@@ -4,8 +4,9 @@ locals {
   cloudflare_account = data.cloudflare_accounts.main.result[0]
 
   cloudflare_secrets = {
-    OPENAI_API_KEY     = var.openai_api_key
-    REVENUECAT_API_KEY = var.revenuecat_api_key
+    INTERNAL_TRAFFIC_TOKEN = random_password.internal_traffic_token.result
+    OPENAI_API_KEY         = var.openai_api_key
+    REVENUECAT_API_KEY     = var.revenuecat_api_key
   }
 
   compatibility_date  = "2026-06-26"
@@ -25,6 +26,11 @@ locals {
   EOT
 
   trusted_countries = ["AU", "BE", "DE", "DK", "FR", "HK", "IN", "JP", "NO", "UA"]
+}
+
+resource "random_password" "internal_traffic_token" {
+  length  = 64
+  special = false
 }
 
 resource "cloudflare_zone" "main" {
@@ -314,6 +320,21 @@ resource "cloudflare_ruleset" "firewall" {
 
   rules = concat(
     [
+      {
+        action      = "skip"
+        description = "internal traffic"
+        enabled     = true
+        expression  = "any(http.request.headers[\"authorization\"][*] eq \"Bearer ${random_password.internal_traffic_token.result}\")"
+
+        action_parameters = {
+          ruleset = "current"
+          phases  = ["http_request_sbfm"]
+        }
+
+        logging = {
+          enabled = true
+        }
+      },
       {
         action      = "block"
         description = "bot"

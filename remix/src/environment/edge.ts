@@ -25,6 +25,10 @@ export const cloudflare = {
   },
 };
 
+export const internalTrafficToken = validateVariable(
+  import.meta.env.VITE_INTERNAL_TRAFFIC_TOKEN,
+);
+
 export const openAiApiKey = validateVariable(
   import.meta.env.VITE_OPENAI_API_KEY,
 );

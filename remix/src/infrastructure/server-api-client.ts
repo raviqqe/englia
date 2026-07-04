@@ -8,8 +8,11 @@ import type * as wikipediaPageApi from "~/app/routes/api.wikipedia.pages/route.j
 export class ServerApiClient implements application.ServerApiClient {
   readonly #client: Client;
 
-  constructor(baseUrl: string) {
-    this.#client = new Client({ baseUrl });
+  constructor(baseUrl: string, token: string) {
+    this.#client = new Client({
+      baseUrl,
+      headers: { authorization: `Bearer ${token}` },
+    });
   }
 
   findWordDefinition(word: string): Promise<WordDefinition | null> {
