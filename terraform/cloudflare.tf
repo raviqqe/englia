@@ -337,7 +337,7 @@ resource "cloudflare_ruleset" "firewall" {
       {
         action      = "managed_challenge"
         description = "managed challenge for countries"
-        enabled     = true
+        enabled     = false
         expression  = "(not ip.src.country in {${join(" ", [for country in local.trusted_countries : "\"${country}\""])}})"
       },
     ],
