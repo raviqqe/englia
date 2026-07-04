@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
-    "@raviqqe/react-tsconfig": "^2.0.4",
+    "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.1",
     "@react-router/dev": "^7.17.0",
     "@react-router/fs-routes": "^7.17.0",
