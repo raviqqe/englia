@@ -88,8 +88,8 @@ importers:
         version: 1.4.2(typescript@6.0.3)
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^4.20260621.1
-        version: 4.20260621.1
+        specifier: ^5.20260711.1
+        version: 5.20260711.1
       '@rslib/core':
         specifier: ^0.23.2
         version: 0.23.2(typescript@6.0.3)
@@ -232,10 +232,10 @@ importers:
         version: 0.6.11
       '@react-router/cloudflare':
         specifier: ^7.17.0
-        version: 7.17.0(@cloudflare/workers-types@4.20260621.1)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)
+        version: 7.17.0(@cloudflare/workers-types@5.20260711.1)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)
       '@sentry/cloudflare':
         specifier: ^10.63.0
-        version: 10.63.0(@cloudflare/workers-types@4.20260621.1)
+        version: 10.63.0(@cloudflare/workers-types@5.20260711.1)
       '@sentry/react':
         specifier: ^10.63.0
         version: 10.63.0(react@19.2.7)
@@ -296,10 +296,10 @@ importers:
         version: 3.0.1
       '@react-router/dev':
         specifier: ^7.17.0
-        version: 7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1))(yaml@2.9.0)
+        version: 7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1))(yaml@2.9.0)
       '@react-router/fs-routes':
         specifier: ^7.17.0
-        version: 7.17.0(@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1))(yaml@2.9.0))(typescript@6.0.3)
+        version: 7.17.0(@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1))(yaml@2.9.0))(typescript@6.0.3)
       '@testing-library/react':
         specifier: ^16.3.2
         version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -353,7 +353,7 @@ importers:
         version: 4.1.10(@opentelemetry/api@1.9.1)(@types/node@26.0.0)(jsdom@29.1.1)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))
       wrangler:
         specifier: ^4.107.0
-        version: 4.107.0(@cloudflare/workers-types@4.20260621.1)
+        version: 4.107.0(@cloudflare/workers-types@5.20260711.1)
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -748,8 +748,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workers-types@4.20260621.1':
-    resolution: {integrity: sha512-c4xrf4shZdDOK1ihh1UKzlS/3MDYiGThT/Oqr4Y3qR9NLCSNzHB7rt+Vk/LOp0ZSNjA+7WNJEQsOhpiQtpT2GA==}
+  '@cloudflare/workers-types@5.20260711.1':
+    resolution: {integrity: sha512-yY6GXfyrHJa33EWaSzS5N56Lsll02kgHo4Qodz2l2DNl4L6L5yXBMZVMvcYArirdYA1xn+o8LKVRQGdRpmSMzA==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -7407,7 +7407,7 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20260701.1':
     optional: true
 
-  '@cloudflare/workers-types@4.20260621.1': {}
+  '@cloudflare/workers-types@5.20260711.1': {}
 
   '@colors/colors@1.5.0':
     optional: true
@@ -8880,14 +8880,14 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@react-router/cloudflare@7.17.0(@cloudflare/workers-types@4.20260621.1)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)':
+  '@react-router/cloudflare@7.17.0(@cloudflare/workers-types@5.20260711.1)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)':
     dependencies:
-      '@cloudflare/workers-types': 4.20260621.1
+      '@cloudflare/workers-types': 5.20260711.1
       react-router: 7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
     optionalDependencies:
       typescript: 6.0.3
 
-  '@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1))(yaml@2.9.0)':
+  '@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1))(yaml@2.9.0)':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/generator': 7.29.7
@@ -8921,7 +8921,7 @@ snapshots:
       vite-node: 3.2.4(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0)
     optionalDependencies:
       typescript: 6.0.3
-      wrangler: 4.107.0(@cloudflare/workers-types@4.20260621.1)
+      wrangler: 4.107.0(@cloudflare/workers-types@5.20260711.1)
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -8937,9 +8937,9 @@ snapshots:
       - tsx
       - yaml
 
-  '@react-router/fs-routes@7.17.0(@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1))(yaml@2.9.0))(typescript@6.0.3)':
+  '@react-router/fs-routes@7.17.0(@react-router/dev@7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1))(yaml@2.9.0))(typescript@6.0.3)':
     dependencies:
-      '@react-router/dev': 7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1))(yaml@2.9.0)
+      '@react-router/dev': 7.17.0(@types/node@26.0.0)(less@4.4.1)(lightningcss@1.32.0)(react-router@7.18.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(typescript@6.0.3)(vite@8.1.4(@types/node@26.0.0)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.22.4)(yaml@2.9.0))(wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1))(yaml@2.9.0)
       minimatch: 9.0.9
     optionalDependencies:
       typescript: 6.0.3
@@ -9223,12 +9223,12 @@ snapshots:
       '@sentry/replay': 10.63.0
       '@sentry/replay-canvas': 10.63.0
 
-  '@sentry/cloudflare@10.63.0(@cloudflare/workers-types@4.20260621.1)':
+  '@sentry/cloudflare@10.63.0(@cloudflare/workers-types@5.20260711.1)':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@sentry/core': 10.63.0
     optionalDependencies:
-      '@cloudflare/workers-types': 4.20260621.1
+      '@cloudflare/workers-types': 5.20260711.1
 
   '@sentry/core@10.63.0': {}
 
@@ -14009,7 +14009,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20260701.1
       '@cloudflare/workerd-windows-64': 1.20260701.1
 
-  wrangler@4.107.0(@cloudflare/workers-types@4.20260621.1):
+  wrangler@4.107.0(@cloudflare/workers-types@5.20260711.1):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.0
       '@cloudflare/unenv-preset': 2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260701.1)
@@ -14020,7 +14020,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       workerd: 1.20260701.1
     optionalDependencies:
-      '@cloudflare/workers-types': 4.20260621.1
+      '@cloudflare/workers-types': 5.20260711.1
       fsevents: 2.3.3
     transitivePeerDependencies:
       - bufferutil
