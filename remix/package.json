@@ -68,7 +68,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "content-security-policy-builder": "^2.3.0",
-    "firebase-tools": "^15.22.4",
+    "firebase-tools": "^15.23.0",
     "jsdom": "^29.1.1",
     "sass-embedded": "^1.100.0",
     "sharp-cli": "^5.2.0",
