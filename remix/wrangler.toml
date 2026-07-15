@@ -4,6 +4,12 @@ compatibility_date = "2026-06-26"
 compatibility_flags = ["global_fetch_strictly_public", "nodejs_compat"]
 upload_source_maps = true
 
+[vars]
+CLOUDFLARE_ACCOUNT_ID = "827b32d05df9232d7aa390800032344f"
+CLOUDFLARE_KV_NAMESPACE_ID = "c98ed76268fd441cabd707fe0956f4d6"
+CLOUDFLARE_R2_ACCESS_KEY_ID = "5ce72c46a6873c05d67008deadf22992"
+CLOUDFLARE_R2_BUCKET = "dictioanry-prodution"
+
 [observability]
 enabled = true
 
