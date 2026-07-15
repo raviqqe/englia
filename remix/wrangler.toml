@@ -1,7 +1,7 @@
 name = "dictionary"
 main = "src/worker.ts"
 compatibility_date = "2026-06-26"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["global_fetch_strictly_public", "nodejs_compat"]
 upload_source_maps = true
 
 [observability]
