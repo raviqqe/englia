@@ -1,3 +1,4 @@
+import { env } from "node:process";
 import { validateVariable } from "./utility.js";
 
 const cloudflareAccountId = validateVariable(
@@ -6,7 +7,7 @@ const cloudflareAccountId = validateVariable(
 
 export const cloudflare = {
   accountId: cloudflareAccountId,
-  apiToken: validateVariable(import.meta.env.VITE_CLOUDFLARE_API_TOKEN),
+  apiToken: validateVariable(env.CLOUDFLARE_API_TOKEN),
   kv: {
     namespaceId: validateVariable(
       import.meta.env.VITE_CLOUDFLARE_KV_NAMESPACE_ID,
