@@ -3,14 +3,6 @@ data "cloudflare_accounts" "main" {}
 locals {
   cloudflare_account = data.cloudflare_accounts.main.result[0]
 
-  cloudflare_secrets = {
-    OPENAI_API_KEY     = var.openai_api_key
-    REVENUECAT_API_KEY = var.revenuecat_api_key
-  }
-
-  compatibility_date  = "2026-06-26"
-  compatibility_flags = ["nodejs_compat"]
-
   cache_age = 7 * 24 * 3600
 
   api_expression = <<-EOT
@@ -57,15 +49,6 @@ resource "cloudflare_bot_management" "main" {
 
 }
 
-resource "cloudflare_dns_record" "main" {
-  zone_id = cloudflare_zone.main.id
-  type    = "CNAME"
-  name    = cloudflare_zone.main.name
-  content = cloudflare_pages_project.main.subdomain
-  proxied = true
-  ttl     = 1
-}
-
 resource "cloudflare_dns_record" "google" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
@@ -83,75 +66,11 @@ resource "cloudflare_dns_record" "ezoic" {
   ttl     = 1
 }
 
-resource "cloudflare_pages_domain" "main" {
-  account_id   = local.cloudflare_account.id
-  project_name = cloudflare_pages_project.main.name
-  name         = cloudflare_dns_record.main.name
-}
-
-resource "cloudflare_pages_project" "main" {
-  account_id        = local.cloudflare_account.id
-  name              = "dictionary"
-  production_branch = "main"
-
-  source = {
-    type = "github"
-
-    config = {
-      owner                          = "raviqqe"
-      repo_name                      = "dictionary"
-      production_branch              = "main"
-      pr_comments_enabled            = true
-      production_deployments_enabled = true
-    }
-  }
-
-  build_config = {
-    build_caching   = true
-    build_command   = "cd .. && node --run build"
-    destination_dir = "build/client"
-    root_dir        = "remix"
-  }
-
-  deployment_configs = {
-    preview = {
-      env_vars = merge(
-        {
-          for name, value in module.staging_stack.cloudflare_environment_variables :
-          name => { type = "plain_text", value = value }
-        },
-        {
-          for name, value in merge(local.cloudflare_secrets, module.staging_stack.cloudflare_secrets) :
-          name => { type = "secret_text", value = value }
-        },
-      )
-      compatibility_date  = local.compatibility_date
-      compatibility_flags = local.compatibility_flags
-
-      placement = {
-        mode = "smart"
-      }
-    }
-
-    production = {
-      env_vars = merge(
-        {
-          for name, value in module.production_stack.cloudflare_environment_variables :
-          name => { type = "plain_text", value = value }
-        },
-        {
-          for name, value in merge(local.cloudflare_secrets, module.production_stack.cloudflare_secrets) :
-          name => { type = "secret_text", value = value }
-        },
-      )
-      compatibility_date  = local.compatibility_date
-      compatibility_flags = local.compatibility_flags
-
-      placement = {
-        mode = "smart"
-      }
-    }
-  }
+resource "cloudflare_workers_custom_domain" "main" {
+  account_id = local.cloudflare_account.id
+  zone_id    = cloudflare_zone.main.id
+  hostname   = cloudflare_zone.main.name
+  service    = "dictionary"
 }
 
 resource "cloudflare_ruleset" "cache" {
@@ -164,7 +83,7 @@ resource "cloudflare_ruleset" "cache" {
   rules = [
     {
       action      = "set_cache_settings"
-      description = "Pages"
+      description = "Worker"
       enabled     = true
       expression  = <<-EOT
         starts_with(http.request.uri.path, "/definition") or

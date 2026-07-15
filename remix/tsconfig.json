@@ -18,13 +18,6 @@
     "rootDirs": [".", "./.react-router/types"],
     "types": ["@types/mdx", "vite/client", "./src/cloudflare-worker.d.ts"]
   },
-  "include": [
-    "*.ts",
-    ".react-router/types",
-    "bench",
-    "functions",
-    "playwright",
-    "src"
-  ],
+  "include": ["*.ts", ".react-router/types", "bench", "playwright", "src"],
   "exclude": ["node_modules"]
 }

@@ -1,23 +1,19 @@
 name = "dictionary"
-compatibility_date = "2026-01-01"
+main = "src/worker.ts"
+compatibility_date = "2026-06-26"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = "./build/client"
+upload_source_maps = true
 
 [observability]
 enabled = true
 
+[placement]
+mode = "smart"
+
 [[kv_namespaces]]
-binding = "kv"
-id = "5672bdd70e22458ea0436928de59267a"
-
-[[r2_buckets]]
-binding = "r2"
-bucket_name = "dictioanry-staging"
-
-[[env.production.kv_namespaces]]
 binding = "kv"
 id = "c98ed76268fd441cabd707fe0956f4d6"
 
-[[env.production.r2_buckets]]
+[[r2_buckets]]
 binding = "r2"
 bucket_name = "dictioanry-prodution"

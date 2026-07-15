@@ -36,7 +36,6 @@
     "@nasa-gcn/remix-seo": "^2.0.1",
     "@raviqqe/loscore": "^0.3.1",
     "@raviqqe/react-hooks": "^0.6.11",
-    "@react-router/cloudflare": "^7.17.0",
     "@sentry/cloudflare": "^10.65.0",
     "@sentry/react": "^10.65.0",
     "classnames": "^2.5.1",
@@ -56,6 +55,7 @@
     "valibot": "^1.4.2"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.44.0",
     "@playwright/test": "^1.61.1",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.1",
