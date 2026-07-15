@@ -55,7 +55,7 @@
     "valibot": "^1.4.2"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.45.0",
+    "@cloudflare/vite-plugin": "^1.44.0",
     "@playwright/test": "^1.61.1",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.1",
@@ -78,7 +78,7 @@
     "typescript-plugin-css-modules": "^5.2.0",
     "vite": "^8.1.4",
     "vitest": "^4.1.10",
-    "wrangler": "^4.111.0",
+    "wrangler": "^4.110.0",
     "zod": "^4.4.3"
   }
 }
