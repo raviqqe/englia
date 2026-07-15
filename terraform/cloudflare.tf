@@ -154,19 +154,6 @@ resource "cloudflare_pages_project" "main" {
   }
 }
 
-resource "cloudflare_worker" "main" {
-  account_id = local.cloudflare_account.id
-  name       = "dictionary"
-  logpush    = true
-  observability = {
-    enabled = false
-  }
-  subdomain = {
-    enabled          = true
-    previews_enabled = true
-  }
-}
-
 resource "cloudflare_ruleset" "cache" {
   zone_id     = cloudflare_zone.main.id
   name        = "cache"
