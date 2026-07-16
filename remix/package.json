@@ -8,7 +8,7 @@
     "start": "react-router dev",
     "build": "src/scripts/build.sh",
     "build:tsc": "react-router typegen && tsc",
-    "build:cloudflare": "wrangler types --include-runtime=false src/cloudflare-worker.d.ts",
+    "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
     "build:svg": "src/scripts/build_svg.sh",
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
@@ -56,7 +56,6 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.44.0",
-    "@cloudflare/workers-types": "^5.20260708.1",
     "@playwright/test": "^1.61.1",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.1",

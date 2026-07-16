@@ -1,14 +1,15 @@
 import { AsyncLocalStorage } from "node:async_hooks";
+import type { KvNamespace } from "./kv-namespace.js";
 
 export class CloudflareBinder {
-  static readonly #kvStorage = new AsyncLocalStorage<KVNamespace>();
-  readonly #kv: KVNamespace;
+  static readonly #kvStorage = new AsyncLocalStorage<KvNamespace>();
+  readonly #kv: KvNamespace;
 
-  constructor(kv: KVNamespace) {
+  constructor(kv: KvNamespace) {
     this.#kv = kv;
   }
 
-  static get kv(): KVNamespace {
+  static get kv(): KvNamespace {
     const kv = CloudflareBinder.#kvStorage.getStore();
 
     if (!kv) {

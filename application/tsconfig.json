@@ -5,8 +5,7 @@
     "rootDir": "src",
     "paths": {
       "~/*": ["./src/*"]
-    },
-    "types": ["@cloudflare/workers-types", "node"]
+    }
   },
   "include": ["src"]
 }

@@ -16,12 +16,7 @@
       }
     ],
     "rootDirs": [".", "./.react-router/types"],
-    "types": [
-      "@cloudflare/workers-types",
-      "@types/mdx",
-      "vite/client",
-      "./src/cloudflare-worker.d.ts"
-    ]
+    "types": ["@types/mdx", "vite/client", "./src/cloudflare-worker.d.ts"]
   },
   "include": ["*.ts", ".react-router/types", "bench", "playwright", "src"],
   "exclude": ["node_modules"]
