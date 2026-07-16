@@ -7,8 +7,6 @@ import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wikipediaPageFetcher } from "~/main/edge/wikipedia-page-fetcher.js";
 import type { Route } from "../+types/_index.js";
 
-export const preferredRegion = "home";
-
 const get = rpcServer.query(
   validateWord,
   valibot(nullable(object({ title: string() }))),
