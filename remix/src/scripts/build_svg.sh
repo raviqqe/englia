@@ -2,6 +2,5 @@
 
 set -e
 
-for file in $(git ls-files 'asset/**.svg'); do
-  svgo $file -o $(echo $file | sed 's/^asset/public/')
-done
+git ls-files 'asset/**.svg' |
+  xargs -P 0 -I % sh -c 'pnpm svgo % -o $(echo % | sed s/^asset/public/)'
