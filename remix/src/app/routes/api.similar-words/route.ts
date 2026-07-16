@@ -7,8 +7,6 @@ import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 import type { Route } from "../+types/_index.js";
 
-export const preferredRegion = "home";
-
 const get = browserOnlyRpcServer.query(
   validateWord,
   valibot(array(string())),

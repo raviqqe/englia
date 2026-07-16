@@ -6,8 +6,6 @@ import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
 import type { Route } from "../+types/_index.js";
 
-export const preferredRegion = "home";
-
 const get = rpcServer.query(
   validateWord,
   // We skip validation because this object is built from scratch by a Wiktionary
