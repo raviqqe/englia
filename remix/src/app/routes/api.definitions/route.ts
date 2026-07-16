@@ -2,6 +2,7 @@ import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import type { WordDefinition } from "@dictionary/domain";
 import { validateWord } from "@dictionary/domain/validation";
 import { queryRouteHeaders } from "~/app/utility.js";
+import { cloudflareContext } from "~/context.js";
 import { rpcServer } from "~/main/edge/rpc-server.js";
 import { wordDefinitionFinder } from "~/main/home-edge/word-definition-finder.js";
 import type { Route } from "../+types/_index.js";
@@ -24,4 +25,6 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));
+  new CloudflareBinder(context.get(cloudflareContext).env.kv).run(() =>
+    get(request),
+  );
