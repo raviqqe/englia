@@ -66,6 +66,7 @@ resource "cloudflare_dns_record" "ezoic" {
   ttl     = 1
 }
 
+// TODO Define the worker project in Terraform.
 resource "cloudflare_workers_custom_domain" "main" {
   account_id = local.cloudflare_account.id
   zone_id    = cloudflare_zone.main.id
