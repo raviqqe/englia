@@ -1,5 +1,6 @@
 module "production_stack" {
-  source                = "./modules/stack"
+  source = "./modules/stack"
+  # cspell: disable-next-line
   name                  = "prodution"
   cloudflare_account_id = local.cloudflare_account.id
 }
