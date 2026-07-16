@@ -43,7 +43,7 @@ export const handle: SEOHandle = {
 };
 
 export const meta: MetaFunction<typeof loader> = ({
-  data: { definition = null } = {},
+  loaderData: { definition = null } = {},
   matches,
   params: { word = "" },
 }) => {

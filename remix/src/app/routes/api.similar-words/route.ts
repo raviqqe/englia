@@ -3,6 +3,7 @@ import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
 import { array, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
+import { cloudflareContext } from "~/context.js";
 import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
 import type { Route } from "../+types/_index.js";
@@ -23,4 +24,6 @@ export const loader = ({
   context,
   request,
 }: Route.LoaderArgs): Promise<Response> =>
-  new CloudflareBinder(context.cloudflare.env.kv).run(() => get(request));
+  new CloudflareBinder(context.get(cloudflareContext).env.kv).run(() =>
+    get(request),
+  );
