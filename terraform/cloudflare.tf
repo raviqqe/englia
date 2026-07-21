@@ -231,6 +231,7 @@ resource "cloudflare_ruleset" "firewall" {
           (lower(http.user_agent) contains "ahrefs") or
           (lower(http.user_agent) contains "amzn") or
           (lower(http.user_agent) contains "awario") or
+          (lower(http.user_agent) contains "baidu") or
           (lower(http.user_agent) contains "bytespider") or
           (lower(http.user_agent) contains "dotbot") or
           (lower(http.user_agent) contains "meta-externalagent") or
