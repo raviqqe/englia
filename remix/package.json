@@ -49,7 +49,7 @@
     "react-dom": "^19.2.7",
     "react-hot-toast": "^2.6.0",
     "react-icons": "^5.7.0",
-    "react-router": "^8.2.0",
+    "react-router": "^8.3.0",
     "satori": "^0.28.0",
     "use-window-focus": "^1.5.0",
     "valibot": "^1.4.2"
