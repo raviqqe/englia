@@ -207,8 +207,8 @@ importers:
         specifier: ^5.2.8
         version: 5.2.8
       '@fontsource-variable/teko':
-        specifier: ^5.2.7
-        version: 5.2.7
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource/ubuntu-mono':
         specifier: ^5.2.8
         version: 5.2.8
@@ -1230,8 +1230,8 @@ packages:
   '@fontsource-variable/roboto-slab@5.2.8':
     resolution: {integrity: sha512-cdvOSwocP50xS01gXqnGxw7uFcCZQgn1IDlqiAmNuZP4uEVScYAKMDC+aWsbP1grn9QdMJ2frhcuVBNXniBVGA==}
 
-  '@fontsource-variable/teko@5.2.7':
-    resolution: {integrity: sha512-+KYLt3b+za59WyQIEORJE1PjoLyeAodErNe1OZlxXZiGcLWnaArHMn0cwa1lsRY9Md2jfBGzdjOKZKBk39l2BA==}
+  '@fontsource-variable/teko@5.3.0':
+    resolution: {integrity: sha512-/Pq5z/kpf3QgAIjuGXRnSt9boC/jeIEsXtQnxfNlAov9mpwsznCZikofAuZMU8JCphWwjtZwugkvlq0iyq8Ywg==}
 
   '@fontsource/ubuntu-mono@5.2.8':
     resolution: {integrity: sha512-N4nT8+GYWWcDODVSBLU4f3PycZQH9YIF6SypDI0rti3HrLqcXFS9u6wMvAd9vx1FmjAQkYv7Ld9CZ8XYTEOD0A==}
@@ -7933,7 +7933,7 @@ snapshots:
 
   '@fontsource-variable/roboto-slab@5.2.8': {}
 
-  '@fontsource-variable/teko@5.2.7': {}
+  '@fontsource-variable/teko@5.3.0': {}
 
   '@fontsource/ubuntu-mono@5.2.8': {}
 
