@@ -72,8 +72,8 @@ importers:
         specifier: ^0.6.11
         version: 0.6.11(valibot@1.4.2(typescript@7.0.2))(zod@4.4.3)
       openai:
-        specifier: ^6.48.0
-        version: 6.48.0(ws@8.21.1)(zod@4.4.3)
+        specifier: ^6.49.0
+        version: 6.49.0(ws@8.21.1)(zod@4.4.3)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -249,8 +249,8 @@ importers:
         specifier: ^0.6.11
         version: 0.6.11(valibot@1.4.2(typescript@7.0.2))(zod@4.4.3)
       openai:
-        specifier: ^6.48.0
-        version: 6.48.0(ws@8.21.1)(zod@4.4.3)
+        specifier: ^6.49.0
+        version: 6.49.0(ws@8.21.1)(zod@4.4.3)
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -5481,8 +5481,8 @@ packages:
     resolution: {integrity: sha512-IFenVPgF70fSm1keSd2iDBIDIBZkroLeuffXq+wKTzTJlBpesFWojV9lb8mzOfaAzM1sr7HQHuO0vtV0zYekGg==}
     engines: {node: '>=8'}
 
-  openai@6.48.0:
-    resolution: {integrity: sha512-KhVp+FyV50QrXNextvL9hIU5l6ox5HYuKQjGVk7lIqprgJol90+dQXWONV6S1lRWsKA1bXjrow8RsUT14M1hNA==}
+  openai@6.49.0:
+    resolution: {integrity: sha512-aYCc0C6L864eR6WSYIwQGyXriw/nIyZx0ObvhzOEVuk0zoBDpynjSbrionWI7q65B5H8jJX0DXR9snEzM6bfPg==}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
       '@smithy/hash-node': '>=4.3.0 <5'
@@ -12356,7 +12356,7 @@ snapshots:
     dependencies:
       is-wsl: 1.1.0
 
-  openai@6.48.0(ws@8.21.1)(zod@4.4.3):
+  openai@6.49.0(ws@8.21.1)(zod@4.4.3):
     optionalDependencies:
       ws: 8.21.1
       zod: 4.4.3
