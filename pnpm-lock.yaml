@@ -36,8 +36,8 @@ importers:
         specifier: ^0.2.6
         version: 0.2.6
       '@raviqqe/tsconfig':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^3.0.2
+        version: 3.0.2
       '@revenuecat/purchases-js':
         specifier: ^1.47.3
         version: 1.47.3
@@ -143,8 +143,8 @@ importers:
         version: 1.4.2(typescript@7.0.2)
     devDependencies:
       '@raviqqe/tsconfig':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^3.0.2
+        version: 3.0.2
       '@rslib/core':
         specifier: ^0.23.2
         version: 0.23.2(typescript@7.0.2)
@@ -168,8 +168,8 @@ importers:
         version: 4.1.10(@opentelemetry/api@1.9.1)(@types/node@26.1.1)(jsdom@29.1.1)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.23.1)(yaml@2.9.0))
     devDependencies:
       '@raviqqe/tsconfig':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^3.0.2
+        version: 3.0.2
       '@rslib/core':
         specifier: ^0.23.2
         version: 0.23.2(typescript@7.0.2)
@@ -289,8 +289,8 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       '@raviqqe/tsconfig':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^3.0.2
+        version: 3.0.2
       '@react-router/dev':
         specifier: ^8.3.0
         version: 8.3.0(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@7.0.2)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.23.1)(yaml@2.9.0))(wrangler@4.112.0)
@@ -392,8 +392,8 @@ importers:
         version: 1.4.2(typescript@7.0.2)
     devDependencies:
       '@raviqqe/tsconfig':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^3.0.2
+        version: 3.0.2
       '@rslib/core':
         specifier: ^0.23.2
         version: 0.23.2(typescript@7.0.2)
@@ -2291,8 +2291,8 @@ packages:
     resolution: {integrity: sha512-hY+53GQGquxNQlMJcHmAXZ1H0uUvcSKhGhArV9bRS0ZL+a0b3O136/9Pnybg8KvmrkOhf4jemI7WpeqAXh4a0w==}
     engines: {node: '>=25.8.0'}
 
-  '@raviqqe/tsconfig@3.0.1':
-    resolution: {integrity: sha512-gz/7bBrBrqHIqAlaT0TXb8RaQOTCo272urCs89UlSRBPj13OwqHSw5ilhOWW+daLBoQT3ULku3Rahy+Nm9Cy5A==}
+  '@raviqqe/tsconfig@3.0.2':
+    resolution: {integrity: sha512-san+p1rO62JSKwb7F2hbjoY3EtPhC4qiQM9DNpE+pAIguQRlNurfVpm6KNlIuc+WY0e2cS3X7H2EMJ+PZaRtZw==}
     engines: {node: '>=25.8.0'}
 
   '@react-router/dev@8.3.0':
@@ -6624,11 +6624,6 @@ packages:
     peerDependencies:
       typescript: '>=4.0.0'
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -8871,11 +8866,11 @@ snapshots:
 
   '@raviqqe/react-tsconfig@2.0.5':
     dependencies:
-      '@raviqqe/tsconfig': 3.0.1
+      '@raviqqe/tsconfig': 3.0.2
 
-  '@raviqqe/tsconfig@3.0.1':
+  '@raviqqe/tsconfig@3.0.2':
     dependencies:
-      typescript: 6.0.3
+      typescript: 7.0.2
 
   '@react-router/dev@8.3.0(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@7.0.2)(vite@8.1.5(@types/node@26.1.1)(esbuild@0.28.1)(less@4.4.1)(sass-embedded@1.100.0)(sass@1.100.0)(stylus@0.62.0)(tsx@4.23.1)(yaml@2.9.0))(wrangler@4.112.0)':
     dependencies:
@@ -13760,8 +13755,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - ts-node
-
-  typescript@6.0.3: {}
 
   typescript@7.0.2:
     optionalDependencies:
