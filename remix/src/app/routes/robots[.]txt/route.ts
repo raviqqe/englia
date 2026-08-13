@@ -31,6 +31,10 @@ export const loader = (): Promise<Response> =>
       ...[...commonAllowRules, "/definition", "/antonym", "/synonym"].map(
         (value) => ({ type: "allow", value }) as const,
       ),
+      {
+        type: "crawlDelay",
+        value: "10",
+      },
       // spell-checker: disable
       ...[
         "AhrefsBot",
