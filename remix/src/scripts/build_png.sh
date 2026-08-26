@@ -3,7 +3,7 @@
 set -e
 
 render_png() {
-  pnpm tsx src/scripts/render-png.ts $1 $2 $3
+  pnpm tsx src/scripts/render-png.ts --input $1 --width $2 --output $3
 }
 
 rm -f public/*.jpg public/*.png

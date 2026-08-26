@@ -3,18 +3,24 @@ import { parseArgs } from "node:util";
 import { Resvg } from "@resvg/resvg-js";
 
 const {
-  positionals: [source, width, destination],
-} = parseArgs({ allowPositionals: true });
+  values: { input, width, output },
+} = parseArgs({
+  options: {
+    input: { type: "string" },
+    output: { type: "string" },
+    width: { type: "string" },
+  },
+});
 
-if (!source || !width || !destination || !/^[1-9]\d*$/.test(width)) {
+if (!input || !width || !output) {
   throw new Error(
-    "usage: render-png.ts <source> <width in pixels> <destination>",
+    "usage: render-png.ts --input <path> --width <pixels> --output <path>",
   );
 }
 
 await writeFile(
-  destination,
-  new Resvg(await readFile(source), {
+  output,
+  new Resvg(await readFile(input), {
     fitTo: { mode: "width", value: Number(width) },
   })
     .render()
