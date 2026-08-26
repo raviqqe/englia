@@ -13,9 +13,7 @@ const {
 });
 
 if (!input || !width || !output) {
-  throw new Error(
-    "usage: render-png.ts --input <path> --width <pixels> --output <path>",
-  );
+  throw new Error("Missing arguments");
 }
 
 await writeFile(
