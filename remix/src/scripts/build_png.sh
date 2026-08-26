@@ -2,8 +2,8 @@
 
 set -e
 
-build_svg() {
-  inkscape --batch-process --export-filename $3 --export-width $2 $1
+render_png() {
+  pnpm tsx src/scripts/render-png.ts --input $1 --width $2 --output $3
 }
 
 rm -f public/*.jpg public/*.png
@@ -14,13 +14,13 @@ for file in asset/*.svg; do
   basename=$(basename $file)
   png_file=public/${basename%.svg}.png
 
-  build_svg $file 512 $png_file
+  render_png $file 512 $png_file
   pngquant $png_file
   mv ${png_file%.png}-fs8.png $png_file
 done
 
 for size in 16 32 48 64; do
-  build_svg public/icon.svg $size public/icon-$size.png
+  render_png public/icon.svg $size public/icon-$size.png
 done
 
 sharp resize --optimize 180 180 <public/icon.png >public/apple-touch-icon.png
