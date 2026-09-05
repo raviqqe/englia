@@ -73,7 +73,7 @@
     "jsdom": "^30.0.1",
     "sass-embedded": "^1.100.0",
     "sharp-cli": "^6.1.0",
-    "svgo": "^4.0.2",
+    "svgo": "^4.1.0",
     "tsx": "^4.23.13",
     "typescript": "^7.0.2",
     "typescript-plugin-css-modules": "^5.2.0",
