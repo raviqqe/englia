@@ -30,7 +30,7 @@
     "@raviqqe/prompt-engine": "^0.2.6",
     "date-fns": "^4.4.0",
     "es-toolkit": "^1.50.0",
-    "json-canonicalize": "^2.0.0",
+    "json-canonicalize": "^3.0.0",
     "valibot": "^1.4.2"
   },
   "devDependencies": {
