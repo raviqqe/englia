@@ -79,7 +79,7 @@ importers:
         version: 2.2.3(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       sharp:
         specifier: ^0.35.4
-        version: 0.35.4(@types/node@26.4.1)
+        version: 0.35.4(@types/node@26.5.0)
       tiny-async-pool:
         specifier: ^2.1.0
         version: 2.1.0
@@ -91,8 +91,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(typescript@7.0.2)
       '@types/node':
-        specifier: ^26.4.1
-        version: 26.4.1
+        specifier: ^26.5.0
+        version: 26.5.0
       '@types/tiny-async-pool':
         specifier: ^2.0.3
         version: 2.0.3
@@ -107,10 +107,10 @@ importers:
         version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)
       vite:
         specifier: ^8.2.2
-        version: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+        version: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
 
   domain:
     dependencies:
@@ -156,16 +156,16 @@ importers:
         version: 7.0.2
       vite:
         specifier: ^8.2.2
-        version: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+        version: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
 
   http:
     dependencies:
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
     devDependencies:
       '@raviqqe/tsconfig':
         specifier: ^3.0.2
@@ -181,7 +181,7 @@ importers:
         version: 7.0.2
       vite:
         specifier: ^8.2.2
-        version: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+        version: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
 
   remix:
     dependencies:
@@ -281,7 +281,7 @@ importers:
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^1.54.6
-        version: 1.54.6(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
+        version: 1.54.6(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
       '@playwright/test':
         specifier: ^1.63.0
         version: 1.63.0
@@ -293,10 +293,10 @@ importers:
         version: 3.0.2
       '@react-router/dev':
         specifier: ^8.3.1
-        version: 8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
+        version: 8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
       '@react-router/fs-routes':
         specifier: ^8.3.1
-        version: 8.3.1(@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0))(typescript@7.0.2)
+        version: 8.3.1(@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0))(typescript@7.0.2)
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -307,8 +307,8 @@ importers:
         specifier: ^2.0.14
         version: 2.0.14
       '@types/node':
-        specifier: ^26.4.1
-        version: 26.4.1
+        specifier: ^26.5.0
+        version: 26.5.0
       '@types/react':
         specifier: ^19.2.18
         version: 19.2.18
@@ -317,13 +317,13 @@ importers:
         version: 19.2.7(@types/react@19.2.18)
       '@vitejs/plugin-react':
         specifier: ^6.1.1
-        version: 6.1.1(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 6.1.1(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
       content-security-policy-builder:
         specifier: ^2.3.0
         version: 2.3.0
       firebase-tools:
         specifier: ^15.29.0
-        version: 15.29.0(@types/node@26.4.1)(supports-color@10.2.2)
+        version: 15.29.0(@types/node@26.5.0)(supports-color@10.2.2)
       jsdom:
         specifier: ^30.0.1
         version: 30.0.1
@@ -332,7 +332,7 @@ importers:
         version: 1.104.0
       sharp-cli:
         specifier: ^6.1.0
-        version: 6.1.0(@types/node@26.4.1)
+        version: 6.1.0(@types/node@26.5.0)
       svgo:
         specifier: ^4.1.0
         version: 4.1.0
@@ -347,10 +347,10 @@ importers:
         version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)
       vite:
         specifier: ^8.2.2
-        version: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+        version: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
       wrangler:
         specifier: ^4.130.0
         version: 4.130.0
@@ -401,8 +401,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(typescript@7.0.2)
       '@types/node':
-        specifier: ^26.4.1
-        version: 26.4.1
+        specifier: ^26.5.0
+        version: 26.5.0
       tsx:
         specifier: ^4.23.13
         version: 4.23.13
@@ -411,10 +411,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: ^8.2.2
-        version: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+        version: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
 
 packages:
 
@@ -2913,9 +2913,6 @@ packages:
 
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
-
-  '@types/node@26.4.1':
-    resolution: {integrity: sha512-k97ENvZWtvA6yqz5/FS6a7duDgOPEeOQOc2iKS/nY6mX6qJUKtLnWzQS+Xj6tXweyj6ZcTAK2Qecetnvi9nCLA==}
 
   '@types/node@26.5.0':
     resolution: {integrity: sha512-dVSGpriSoCgz8WnDNTuSSuSv1PC/ALXihO4ulRZt7Md8k9mlbdin3lGOcDE8SnWOgf513ByWlXd7BK4azmyg/A==}
@@ -6560,9 +6557,6 @@ packages:
     resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==}
     hasBin: true
 
-  undici-types@8.3.0:
-    resolution: {integrity: sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ==}
-
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
@@ -7217,12 +7211,12 @@ snapshots:
     optionalDependencies:
       workerd: 1.20260908.1
 
-  '@cloudflare/vite-plugin@1.54.6(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)':
+  '@cloudflare/vite-plugin@1.54.6(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)':
     dependencies:
       '@cloudflare/unenv-preset': 2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260908.1)
       miniflare: 5.20260908.0-alpha
       unenv: 2.0.0-rc.24
-      vite: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+      vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       workerd: 1.20260908.1
       wrangler: 4.130.0
       ws: 8.21.0
@@ -8166,128 +8160,128 @@ snapshots:
 
   '@inquirer/ansi@1.0.2': {}
 
-  '@inquirer/checkbox@4.3.2(@types/node@26.4.1)':
+  '@inquirer/checkbox@4.3.2(@types/node@26.5.0)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/confirm@5.1.21(@types/node@26.4.1)':
+  '@inquirer/confirm@5.1.21(@types/node@26.5.0)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/core@10.3.2(@types/node@26.4.1)':
+  '@inquirer/core@10.3.2(@types/node@26.5.0)':
     dependencies:
       '@inquirer/ansi': 1.0.2
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/editor@4.2.23(@types/node@26.4.1)':
+  '@inquirer/editor@4.2.23(@types/node@26.5.0)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/external-editor': 1.0.3(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/external-editor': 1.0.3(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/expand@4.0.23(@types/node@26.4.1)':
+  '@inquirer/expand@4.0.23(@types/node@26.5.0)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/external-editor@1.0.3(@types/node@26.4.1)':
+  '@inquirer/external-editor@1.0.3(@types/node@26.5.0)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
   '@inquirer/figures@1.0.15': {}
 
-  '@inquirer/input@4.3.1(@types/node@26.4.1)':
+  '@inquirer/input@4.3.1(@types/node@26.5.0)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/number@3.0.23(@types/node@26.4.1)':
+  '@inquirer/number@3.0.23(@types/node@26.5.0)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/password@4.0.23(@types/node@26.4.1)':
-    dependencies:
-      '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
-    optionalDependencies:
-      '@types/node': 26.4.1
-
-  '@inquirer/prompts@7.10.1(@types/node@26.4.1)':
-    dependencies:
-      '@inquirer/checkbox': 4.3.2(@types/node@26.4.1)
-      '@inquirer/confirm': 5.1.21(@types/node@26.4.1)
-      '@inquirer/editor': 4.2.23(@types/node@26.4.1)
-      '@inquirer/expand': 4.0.23(@types/node@26.4.1)
-      '@inquirer/input': 4.3.1(@types/node@26.4.1)
-      '@inquirer/number': 3.0.23(@types/node@26.4.1)
-      '@inquirer/password': 4.0.23(@types/node@26.4.1)
-      '@inquirer/rawlist': 4.1.11(@types/node@26.4.1)
-      '@inquirer/search': 3.2.2(@types/node@26.4.1)
-      '@inquirer/select': 4.4.2(@types/node@26.4.1)
-    optionalDependencies:
-      '@types/node': 26.4.1
-
-  '@inquirer/rawlist@4.1.11(@types/node@26.4.1)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 26.4.1
-
-  '@inquirer/search@3.2.2(@types/node@26.4.1)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 26.4.1
-
-  '@inquirer/select@4.4.2(@types/node@26.4.1)':
+  '@inquirer/password@4.0.23(@types/node@26.5.0)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.4.1)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.4.1)
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
+    optionalDependencies:
+      '@types/node': 26.5.0
+
+  '@inquirer/prompts@7.10.1(@types/node@26.5.0)':
+    dependencies:
+      '@inquirer/checkbox': 4.3.2(@types/node@26.5.0)
+      '@inquirer/confirm': 5.1.21(@types/node@26.5.0)
+      '@inquirer/editor': 4.2.23(@types/node@26.5.0)
+      '@inquirer/expand': 4.0.23(@types/node@26.5.0)
+      '@inquirer/input': 4.3.1(@types/node@26.5.0)
+      '@inquirer/number': 3.0.23(@types/node@26.5.0)
+      '@inquirer/password': 4.0.23(@types/node@26.5.0)
+      '@inquirer/rawlist': 4.1.11(@types/node@26.5.0)
+      '@inquirer/search': 3.2.2(@types/node@26.5.0)
+      '@inquirer/select': 4.4.2(@types/node@26.5.0)
+    optionalDependencies:
+      '@types/node': 26.5.0
+
+  '@inquirer/rawlist@4.1.11(@types/node@26.5.0)':
+    dependencies:
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
-  '@inquirer/type@3.0.10(@types/node@26.4.1)':
+  '@inquirer/search@3.2.2(@types/node@26.5.0)':
+    dependencies:
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
+      yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
+
+  '@inquirer/select@4.4.2(@types/node@26.5.0)':
+    dependencies:
+      '@inquirer/ansi': 1.0.2
+      '@inquirer/core': 10.3.2(@types/node@26.5.0)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@26.5.0)
+      yoctocolors-cjs: 2.1.3
+    optionalDependencies:
+      '@types/node': 26.5.0
+
+  '@inquirer/type@3.0.10(@types/node@26.5.0)':
+    optionalDependencies:
+      '@types/node': 26.5.0
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -8636,7 +8630,7 @@ snapshots:
     dependencies:
       typescript: 7.0.2
 
-  '@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)':
+  '@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/generator': 7.29.8
@@ -8662,7 +8656,7 @@ snapshots:
       semver: 7.8.5
       tinyglobby: 0.2.17
       valibot: 1.4.2(typescript@7.0.2)
-      vite: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+      vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
     optionalDependencies:
       typescript: 7.0.2
       wrangler: 4.130.0
@@ -8670,9 +8664,9 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  '@react-router/fs-routes@8.3.1(@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0))(typescript@7.0.2)':
+  '@react-router/fs-routes@8.3.1(@react-router/dev@8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0))(typescript@7.0.2)':
     dependencies:
-      '@react-router/dev': 8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
+      '@react-router/dev': 8.3.1(react-router@8.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))(wrangler@4.130.0)
       minimatch: 10.2.6
     optionalDependencies:
       typescript: 7.0.2
@@ -9151,10 +9145,6 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@26.4.1':
-    dependencies:
-      undici-types: 8.3.0
-
   '@types/node@26.5.0':
     dependencies:
       undici-types: 8.9.0
@@ -9261,10 +9251,10 @@ snapshots:
 
   '@ungap/structured-clone@1.3.0': {}
 
-  '@vitejs/plugin-react@6.1.1(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))':
+  '@vitejs/plugin-react@6.1.1(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+      vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
 
   '@vitest/expect@4.1.11':
     dependencies:
@@ -9275,13 +9265,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.1
 
-  '@vitest/mocker@4.1.11(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.11(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.11
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+      vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
 
   '@vitest/pretty-format@4.1.11':
     dependencies:
@@ -10557,14 +10547,14 @@ snapshots:
       - encoding
       - supports-color
 
-  firebase-tools@15.29.0(@types/node@26.4.1)(supports-color@10.2.2):
+  firebase-tools@15.29.0(@types/node@26.5.0)(supports-color@10.2.2):
     dependencies:
       '@apphosting/common': 0.0.8
       '@electric-sql/pglite': 0.3.16
       '@electric-sql/pglite-tools': 0.2.21(@electric-sql/pglite@0.3.16)
       '@google-cloud/cloud-sql-connector': 1.12.0(supports-color@10.2.2)
       '@google-cloud/pubsub': 5.3.1(supports-color@10.2.2)
-      '@inquirer/prompts': 7.10.1(@types/node@26.4.1)
+      '@inquirer/prompts': 7.10.1(@types/node@26.5.0)
       '@modelcontextprotocol/sdk': 1.30.0(supports-color@10.2.2)(zod@4.5.4)
       abort-controller: 3.0.0
       ajv: 8.20.0
@@ -12970,10 +12960,10 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  sharp-cli@6.1.0(@types/node@26.4.1):
+  sharp-cli@6.1.0(@types/node@26.5.0):
     dependencies:
       glob: 13.0.6
-      sharp: 0.35.4(@types/node@26.4.1)
+      sharp: 0.35.4(@types/node@26.5.0)
       yargs: 17.7.3
     transitivePeerDependencies:
       - '@types/node'
@@ -13010,7 +13000,7 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.2
       '@img/sharp-win32-x64': 0.35.2
 
-  sharp@0.35.4(@types/node@26.4.1):
+  sharp@0.35.4(@types/node@26.5.0):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -13041,7 +13031,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.4
       '@img/sharp-win32-ia32': 0.35.4
       '@img/sharp-win32-x64': 0.35.4
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
 
   shebang-command@2.0.0:
     dependencies:
@@ -13505,8 +13495,6 @@ snapshots:
 
   ua-parser-js@1.0.41: {}
 
-  undici-types@8.3.0: {}
-
   undici-types@8.9.0: {}
 
   undici@6.28.1: {}
@@ -13641,7 +13629,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0):
+  vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -13649,7 +13637,7 @@ snapshots:
       rolldown: 1.2.6
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
       esbuild: 0.28.2
       fsevents: 2.3.3
       less: 4.4.1
@@ -13659,10 +13647,10 @@ snapshots:
       tsx: 4.23.13
       yaml: 2.9.0
 
-  vitest@4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.4.1)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)):
+  vitest@4.1.11(@opentelemetry/api@1.9.1)(@types/node@26.5.0)(jsdom@30.0.1)(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.11
-      '@vitest/mocker': 4.1.11(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.11(vite@8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.11
       '@vitest/runner': 4.1.11
       '@vitest/snapshot': 4.1.11
@@ -13679,11 +13667,11 @@ snapshots:
       tinyexec: 1.3.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.1
-      vite: 8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
+      vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
-      '@types/node': 26.4.1
+      '@types/node': 26.5.0
       jsdom: 30.0.1
     transitivePeerDependencies:
       - msw
