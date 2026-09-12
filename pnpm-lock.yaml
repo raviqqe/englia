@@ -73,7 +73,7 @@ importers:
         version: 0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4)
       openai:
         specifier: ^7.9.0
-        version: 7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.4.3)
+        version: 7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.5.4)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -247,10 +247,10 @@ importers:
         version: 5.2.2
       onerpc:
         specifier: ^0.6.12
-        version: 0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.4.3)
+        version: 0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4)
       openai:
         specifier: ^7.9.0
-        version: 7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.4.3)
+        version: 7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.5.4)
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -355,8 +355,8 @@ importers:
         specifier: ^4.128.0
         version: 4.128.0
       zod:
-        specifier: ^4.4.3
-        version: 4.4.3
+        specifier: ^4.5.4
+        version: 4.5.4
 
   wiktionary:
     dependencies:
@@ -6994,9 +6994,6 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
-
   zod@4.5.4:
     resolution: {integrity: sha512-sC95tT5iHHH9gtpj6A81kh+NEaRAUFN+qlUPDUbRfOMvNf5QCBqsb3WgvnpVtK5Y+4UfA6KqufotuTvMGiTlsA==}
 
@@ -12121,14 +12118,6 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.4.3):
-    dependencies:
-      '@raviqqe/hidash': 2.0.8
-      '@raviqqe/loscore': 0.3.1
-      es-toolkit: 1.52.0
-      valibot: 1.4.2(typescript@7.0.2)
-      zod: 4.4.3
-
   onerpc@0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4):
     dependencies:
       '@raviqqe/hidash': 2.0.8
@@ -12145,11 +12134,11 @@ snapshots:
     dependencies:
       is-wsl: 1.1.0
 
-  openai@7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.4.3):
+  openai@7.9.0(undici@8.10.2)(ws@8.21.3)(zod@4.5.4):
     optionalDependencies:
       undici: 8.10.2
       ws: 8.21.3
-      zod: 4.4.3
+      zod: 4.5.4
 
   openapi3-ts@3.2.0:
     dependencies:
@@ -13995,8 +13984,6 @@ snapshots:
       zod: 4.5.4
 
   zod@3.25.76: {}
-
-  zod@4.4.3: {}
 
   zod@4.5.4: {}
 
