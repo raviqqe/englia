@@ -3,14 +3,14 @@ import {
   AwsS3Cache,
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
-import { beforeEach, bench, describe } from "vitest";
+import { it } from "vitest";
 import * as environment from "~/environment/edge.js";
 
 const getKey = "foo";
 const setKey = "bar";
 const deleteKey = "baz";
 
-const benchOptions = { warmupIterations: 2 };
+const runOptions = { warmupIterations: 2 };
 
 const caches = {
   "Cloudflare KV": new CloudflareKvCache(
@@ -27,56 +27,47 @@ const caches = {
   ),
 };
 
-describe("Get a value", async () => {
-  beforeEach(async () => {
-    for (const cache of Object.values(caches)) {
-      await cache.set(setKey, 42);
-    }
-  });
+it("gets a value", async ({ bench }) => {
+  for (const cache of Object.values(caches)) {
+    await cache.set(setKey, 42);
+  }
 
-  for (const [name, cache] of Object.entries(caches)) {
-    bench(
-      name,
-      async () => {
+  await bench.compare(
+    ...Object.entries(caches).map(([name, cache]) =>
+      bench(name, async () => {
         await cache.get(getKey);
-      },
-      benchOptions,
-    );
-  }
+      }),
+    ),
+    runOptions,
+  );
 });
 
-describe("Set a key", async () => {
-  beforeEach(async () => {
-    for (const cache of Object.values(caches)) {
-      await cache.delete(setKey);
-    }
-  });
+it("sets a key", async ({ bench }) => {
+  for (const cache of Object.values(caches)) {
+    await cache.delete(setKey);
+  }
 
-  for (const [name, cache] of Object.entries(caches)) {
-    bench(
-      name,
-      async () => {
+  await bench.compare(
+    ...Object.entries(caches).map(([name, cache]) =>
+      bench(name, async () => {
         await cache.set(setKey, 42);
-      },
-      benchOptions,
-    );
-  }
+      }),
+    ),
+    runOptions,
+  );
 });
 
-describe("Delete a key", async () => {
-  beforeEach(async () => {
-    for (const cache of Object.values(caches)) {
-      await cache.set(deleteKey, null);
-    }
-  });
-
-  for (const [name, cache] of Object.entries(caches)) {
-    bench(
-      name,
-      async () => {
-        await cache.delete(deleteKey);
-      },
-      benchOptions,
-    );
+it("deletes a key", async ({ bench }) => {
+  for (const cache of Object.values(caches)) {
+    await cache.set(deleteKey, null);
   }
+
+  await bench.compare(
+    ...Object.entries(caches).map(([name, cache]) =>
+      bench(name, async () => {
+        await cache.delete(deleteKey);
+      }),
+    ),
+    runOptions,
+  );
 });

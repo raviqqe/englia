@@ -19,7 +19,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "vitest": "^4.1.11"
+    "vitest": "^5.0.0"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^3.0.2",
