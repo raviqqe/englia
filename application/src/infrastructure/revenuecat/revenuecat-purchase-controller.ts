@@ -1,4 +1,4 @@
-import { type Package, Purchases } from "@revenuecat/purchases-js";
+import type { Package, Purchases } from "@revenuecat/purchases-js";
 import type { AuthenticationController } from "../authentication-controller.js";
 import type { Price, PurchaseController } from "../purchase-controller.js";
 
@@ -19,12 +19,12 @@ export class RevenuecatPurchaseController implements PurchaseController {
     const rcPackage = await this.#getPackage();
 
     if (rcPackage) {
-      await this.#purchases?.purchase({ rcPackage });
+      await (await this.#getPurchases())?.purchase({ rcPackage });
     }
   }
 
   async cancelSubscription(): Promise<void> {
-    const info = await this.#purchases?.getCustomerInfo();
+    const info = await (await this.#getPurchases())?.getCustomerInfo();
 
     if (info?.managementURL) {
       window.open(info.managementURL, "_blank");
@@ -43,8 +43,8 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   async isSubscriptionPurchased(): Promise<boolean> {
-    return !!(await this.#purchases?.getCustomerInfo())?.activeSubscriptions
-      .size;
+    return !!(await (await this.#getPurchases())?.getCustomerInfo())
+      ?.activeSubscriptions.size;
   }
 
   async isAvailable(): Promise<boolean> {
@@ -53,11 +53,14 @@ export class RevenuecatPurchaseController implements PurchaseController {
   }
 
   async #getPackage(): Promise<Package | null> {
-    const offerings = await this.#purchases?.getOfferings();
+    const offerings = await (await this.#getPurchases())?.getOfferings();
     return offerings?.current?.monthly ?? null;
   }
 
-  get #purchases(): Purchases | null {
+  async #getPurchases(): Promise<Purchases | null> {
+    // The SDK generates random values on module evaluation, which Cloudflare
+    // Workers disallow outside of request handlers during server rendering.
+    const { Purchases } = await import("@revenuecat/purchases-js");
     const id = this.#authenticationController.getUserId();
 
     if (!id) {
