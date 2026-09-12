@@ -3,7 +3,7 @@ import {
   AwsS3Cache,
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
-import { test } from "vitest";
+import { it } from "vitest";
 import * as environment from "~/environment/edge.js";
 
 const getKey = "foo";
@@ -27,7 +27,7 @@ const caches = {
   ),
 };
 
-test("Get a value", async ({ bench }) => {
+it("gets a value", async ({ bench }) => {
   for (const cache of Object.values(caches)) {
     await cache.set(setKey, 42);
   }
@@ -42,7 +42,7 @@ test("Get a value", async ({ bench }) => {
   );
 });
 
-test("Set a key", async ({ bench }) => {
+it("sets a key", async ({ bench }) => {
   for (const cache of Object.values(caches)) {
     await cache.delete(setKey);
   }
@@ -57,7 +57,7 @@ test("Set a key", async ({ bench }) => {
   );
 });
 
-test("Delete a key", async ({ bench }) => {
+it("deletes a key", async ({ bench }) => {
   for (const cache of Object.values(caches)) {
     await cache.set(deleteKey, null);
   }
