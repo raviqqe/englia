@@ -70,7 +70,7 @@ importers:
         version: 3.0.0
       onerpc:
         specifier: ^0.6.12
-        version: 0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4)
+        version: 0.6.12(valibot@1.5.0(typescript@7.0.2))(zod@4.5.4)
       openai:
         specifier: ^7.12.1
         version: 7.12.1(undici@8.10.2)(ws@8.21.3)(zod@4.5.4)
@@ -84,8 +84,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.0
       valibot:
-        specifier: ^1.4.2
-        version: 1.4.2(typescript@7.0.2)
+        specifier: ^1.5.0
+        version: 1.5.0(typescript@7.0.2)
     devDependencies:
       '@rslib/core':
         specifier: ^1.0.0
@@ -139,8 +139,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       valibot:
-        specifier: ^1.4.2
-        version: 1.4.2(typescript@7.0.2)
+        specifier: ^1.5.0
+        version: 1.5.0(typescript@7.0.2)
     devDependencies:
       '@raviqqe/tsconfig':
         specifier: ^3.0.2
@@ -247,7 +247,7 @@ importers:
         version: 5.2.2
       onerpc:
         specifier: ^0.6.12
-        version: 0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4)
+        version: 0.6.12(valibot@1.5.0(typescript@7.0.2))(zod@4.5.4)
       openai:
         specifier: ^7.12.1
         version: 7.12.1(undici@8.10.2)(ws@8.21.3)(zod@4.5.4)
@@ -276,8 +276,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0(react@19.3.0)
       valibot:
-        specifier: ^1.4.2
-        version: 1.4.2(typescript@7.0.2)
+        specifier: ^1.5.0
+        version: 1.5.0(typescript@7.0.2)
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^1.54.6
@@ -391,8 +391,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       valibot:
-        specifier: ^1.4.2
-        version: 1.4.2(typescript@7.0.2)
+        specifier: ^1.5.0
+        version: 1.5.0(typescript@7.0.2)
     devDependencies:
       '@raviqqe/tsconfig':
         specifier: ^3.0.2
@@ -6645,8 +6645,8 @@ packages:
     deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
-  valibot@1.4.2:
-    resolution: {integrity: sha512-gjdCvJ6d3RyHAneqxMYMW9QMCwYMb3jpOO0IyHZV1bnRHFBHrX3VkIILt5XYR0WhwHiH7Mty8ovuPZ/O3gamrg==}
+  valibot@1.5.0:
+    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -8643,7 +8643,7 @@ snapshots:
       react-router: 8.4.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       semver: 7.8.5
       tinyglobby: 0.2.17
-      valibot: 1.4.2(typescript@7.0.2)
+      valibot: 1.5.0(typescript@7.0.2)
       vite: 8.2.2(@types/node@26.5.0)(esbuild@0.28.2)(less@4.4.1)(sass-embedded@1.104.0)(sass@1.104.0)(stylus@0.62.0(supports-color@10.2.2))(tsx@4.23.13)(yaml@2.9.0)
     optionalDependencies:
       typescript: 7.0.2
@@ -12035,12 +12035,12 @@ snapshots:
     dependencies:
       fn.name: 1.1.0
 
-  onerpc@0.6.12(valibot@1.4.2(typescript@7.0.2))(zod@4.5.4):
+  onerpc@0.6.12(valibot@1.5.0(typescript@7.0.2))(zod@4.5.4):
     dependencies:
       '@raviqqe/hidash': 2.0.8
       '@raviqqe/loscore': 0.3.1
       es-toolkit: 1.52.0
-      valibot: 1.4.2(typescript@7.0.2)
+      valibot: 1.5.0(typescript@7.0.2)
       zod: 4.5.4
 
   onetime@5.1.2:
@@ -13574,7 +13574,7 @@ snapshots:
 
   uuid@9.0.1: {}
 
-  valibot@1.4.2(typescript@7.0.2):
+  valibot@1.5.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 
