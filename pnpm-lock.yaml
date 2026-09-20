@@ -39,8 +39,8 @@ importers:
         specifier: ^3.0.2
         version: 3.0.2
       '@revenuecat/purchases-js':
-        specifier: ^1.59.0
-        version: 1.59.0
+        specifier: ^1.63.0
+        version: 1.63.0
       aws4fetch:
         specifier: ^1.0.20
         version: 1.0.20
@@ -2408,8 +2408,8 @@ packages:
     resolution: {integrity: sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q==}
     engines: {node: '>= 10'}
 
-  '@revenuecat/purchases-js@1.59.0':
-    resolution: {integrity: sha512-hmLTx1PhAiT+nnkRkD3AMREMdB+3xm0HoRlkdVJkS6YtjqyKZY36OYt1rOOMkFU+YZ9ZNmug/RvSYhzD8YhqiQ==}
+  '@revenuecat/purchases-js@1.63.0':
+    resolution: {integrity: sha512-sarbXMF73I581KjXv3hgSXSt/x28rzCHgt7q7wxuyP9oVvN50D2+3jssNwObaEIVun5eaCBRXWUSXivXzjJGvA==}
 
   '@rolldown/binding-android-arm-eabi@1.2.6':
     resolution: {integrity: sha512-b+jTcARdTiFLI6jB4a5XjTm0RWd6KcRfQj/I2356fxUZemiho9zQLxo0RtCuMDAyKcLo6cEltkgbQp6d1+sjjQ==}
@@ -8762,7 +8762,7 @@ snapshots:
       '@resvg/resvg-js-win32-ia32-msvc': 2.6.2
       '@resvg/resvg-js-win32-x64-msvc': 2.6.2
 
-  '@revenuecat/purchases-js@1.59.0': {}
+  '@revenuecat/purchases-js@1.63.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.6':
     optional: true
