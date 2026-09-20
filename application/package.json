@@ -58,7 +58,7 @@
     "es-toolkit": "^1.52.0",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^12.19.0",
-    "firebase-admin": "^14.3.0",
+    "firebase-admin": "^14.4.0",
     "fuse.js": "^7.5.0",
     "htmlparser2": "^12.0.0",
     "json-canonicalize": "^3.0.0",
