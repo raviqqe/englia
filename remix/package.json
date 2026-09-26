@@ -55,7 +55,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.54.11",
+    "@cloudflare/vite-plugin": "^1.57.3",
     "@playwright/test": "^1.63.0",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.2",
