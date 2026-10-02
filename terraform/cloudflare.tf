@@ -91,6 +91,16 @@ resource "cloudflare_ruleset" "firewall" {
         EOT
         // spell-checker: enable
       },
+      {
+        action      = "block"
+        description = "referrer"
+        enabled     = true
+        // spell-checker: disable
+        expression = <<-EOT
+          http.referer wildcard "http*://aocr.org/*"
+        EOT
+        // spell-checker: enable
+      },
     ],
     length(local.trusted_countries) == 0 ? [] : [
       {
