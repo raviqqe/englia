@@ -97,7 +97,8 @@ resource "cloudflare_ruleset" "firewall" {
         enabled     = true
         // spell-checker: disable
         expression = <<-EOT
-          http.referer wildcard "http*://aocr.org/*"
+          (http.referer wildcard "http*://aocr.org/*") or
+          (http.referer wildcard "http*://*.aocr.org/*")
         EOT
         // spell-checker: enable
       },
