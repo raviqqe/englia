@@ -395,8 +395,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
       default-import:
-        specifier: ^2.0.8
-        version: 2.0.8
+        specifier: ^3.0.1
+        version: 3.0.1
       es-toolkit:
         specifier: ^1.52.0
         version: 1.52.0
@@ -3991,9 +3991,9 @@ packages:
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
 
-  default-import@2.0.8:
-    resolution: {integrity: sha512-gAUvTfQIJISdj3udi6766hyGW/iqPt969qlgLxZvks/wePN1t0BWQYhUz/Q8jpc1PpclXrUtUJd6NEdFnvXiFg==}
-    engines: {node: '>=20'}
+  default-import@3.0.1:
+    resolution: {integrity: sha512-pBjLmVKtITbDBIih9SUViskvpCT4AI9Y9teoj3eSklQ05TgUjjRfZ7mllu5mak/u51eyy6PpPSmAahuavnrnYw==}
+    engines: {node: '>=24'}
 
   defaults@1.0.4:
     resolution: {integrity: sha512-eFuaLoy/Rxalv2kr+lqMlUnrDWV+3j4pljOIJgLIhI058IQfWJ7vXhyEIHu+HtC738klGALYxOKDO0bQP3tg8A==}
@@ -10127,7 +10127,7 @@ snapshots:
 
   deep-is@0.1.4: {}
 
-  default-import@2.0.8: {}
+  default-import@3.0.1: {}
 
   defaults@1.0.4:
     dependencies:
