@@ -1,12 +1,12 @@
 import type { LoaderFunctionArgs } from "react-router";
+import layout from "satori/layout.wasm";
 import satori, { init } from "satori/standalone";
-import yoga from "satori/yoga.wasm";
 import { OpenGraphWordDefinition } from "~/app/components/OpenGraphWordDefinition.js";
 import { queryRouteHeaders } from "~/app/utility.js";
 import { partOfSpeechLister } from "~/main/edge/part-of-speech-lister.js";
 import { wordDescriptionLister } from "~/main/edge/word-description-lister.js";
 
-const initialization = init(yoga);
+const initialization = init(layout);
 
 const fontUrl =
   "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff";
