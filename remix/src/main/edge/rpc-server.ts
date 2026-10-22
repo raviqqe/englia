@@ -16,11 +16,15 @@ const authorize: MiddlewareFunction = (request, handle) => {
   return handle(request);
 };
 
+// Stop shared caches from serving responses to unauthorized requests.
+const headers = { vary: "authorization" };
+
 const middlewares = [authorize, etag()];
 
-export const rpcServer = new Server({ middlewares });
+export const rpcServer = new Server({ headers, middlewares });
 
 export const browserOnlyRpcServer = new Server({
+  headers,
   middlewares: [
     authorize,
     (request, handle) => {
