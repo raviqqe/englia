@@ -4,7 +4,12 @@ import { etag, type MiddlewareFunction } from "onerpc/middleware";
 import { apiAccessToken } from "~/environment.js";
 
 const authorize: MiddlewareFunction = (request, handle) => {
-  if (request.headers.get("authorization") !== `Bearer ${apiAccessToken}`) {
+  if (
+    request.headers
+      .get("authorization")
+      ?.trim()
+      .match(/^bearer\s+(\S+)$/i)?.[1] !== apiAccessToken
+  ) {
     throw new RpcError(undefined, { status: 401 });
   }
 
