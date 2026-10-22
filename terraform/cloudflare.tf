@@ -46,7 +46,7 @@ resource "cloudflare_dns_record" "ezoic" {
   zone_id = cloudflare_zone.main.id
   type    = "TXT"
   name    = cloudflare_zone.main.name
-  # spell-checker: disable-next-line
+  # cspell: disable-next-line
   content = "ezoic-domain-verification=cJHw1Xigulu4sQIok93SLgtWn31f16"
   ttl     = 1
 }
@@ -71,7 +71,7 @@ resource "cloudflare_ruleset" "firewall" {
       action      = "block"
       description = "bot"
       enabled     = true
-      // spell-checker: disable
+      // cspell: disable
       expression = <<-EOT
         starts_with(lower(http.user_agent), "meta-") or
         (lower(http.user_agent) contains "ahrefs") or
@@ -86,28 +86,30 @@ resource "cloudflare_ruleset" "firewall" {
         (lower(http.user_agent) contains "yandex") or
         (lower(http.user_agent) eq "pc")
       EOT
-      // spell-checker: enable
+      // cspell: enable
     },
     {
       action      = "block"
       description = "referrer"
       enabled     = true
-      // spell-checker: disable
+      // cspell: disable
       expression = <<-EOT
         (http.referer wildcard "http*://aocr.org/*") or
         (http.referer wildcard "http*://*.aocr.org/*")
       EOT
-      // spell-checker: enable
+      // cspell: enable
     },
     {
       action      = "managed_challenge"
       description = "managed challenge"
       enabled     = true
-      expression  = <<-EOT
+      // cspell: disable
+      expression = <<-EOT
         not starts_with(http.request.uri.path, "/api/") and
         not (http.referer wildcard "android-app://org.code2d.dictionary") and
         not (http.referer wildcard "android-app://org.code2d.dictionary/*")
       EOT
+      // cspell: enable
     },
   ]
 }
