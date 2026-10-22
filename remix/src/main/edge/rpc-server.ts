@@ -1,13 +1,23 @@
 import { isbot } from "isbot";
 import { RpcError, Server } from "onerpc";
-import { etag } from "onerpc/middleware";
+import { etag, type MiddlewareFunction } from "onerpc/middleware";
+import { apiAccessToken } from "~/environment.js";
 
-const middlewares = [etag()];
+const authorize: MiddlewareFunction = (request, handle) => {
+  if (request.headers.get("authorization") !== `Bearer ${apiAccessToken}`) {
+    throw new RpcError(undefined, { status: 401 });
+  }
+
+  return handle(request);
+};
+
+const middlewares = [authorize, etag()];
 
 export const rpcServer = new Server({ middlewares });
 
 export const browserOnlyRpcServer = new Server({
   middlewares: [
+    authorize,
     (request, handle) => {
       if (isbot(request.headers.get("user-agent"))) {
         throw new RpcError(undefined, { status: 418 });

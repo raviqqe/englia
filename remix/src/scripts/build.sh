@@ -7,7 +7,7 @@ node --run build:suggestion-index
 node --run build:cloudflare
 node --run build:tsc
 
-for prefix in REVENUECAT WORKERS; do
+for prefix in API REVENUECAT WORKERS; do
   for variable in $(env | grep ^${prefix}_); do
     export VITE_"$variable"
   done

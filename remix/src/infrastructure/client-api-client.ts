@@ -14,8 +14,11 @@ import type * as variantApi from "~/app/routes/api.variants/route.js";
 export class ClientApiClient implements infrastructure.ClientApiClient {
   readonly #client: Client;
 
-  constructor(baseUrl?: string) {
-    this.#client = new Client({ baseUrl });
+  constructor(accessToken: string, baseUrl?: string) {
+    this.#client = new Client({
+      baseUrl,
+      headers: { authorization: `Bearer ${accessToken}` },
+    });
   }
 
   async findSimpleWordDefinition(
