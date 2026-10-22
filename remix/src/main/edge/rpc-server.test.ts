@@ -22,8 +22,52 @@ for (const [name, server] of [
       ).toBe(200);
     });
 
+    it("varies a response by access tokens", async () => {
+      expect(
+        (await handle(server, { authorization: "Bearer token" })).headers.get(
+          "vary",
+        ),
+      ).toBe("authorization");
+    });
+
+    it("varies a streaming response by access tokens", async () => {
+      expect(
+        (
+          await server.queryStream(
+            (input) => input,
+            (output) => output,
+            async function* () {
+              yield null;
+            },
+          )(
+            new Request("https://foo.com/api/foo", {
+              headers: { authorization: "Bearer token" },
+            }),
+          )
+        ).headers.get("vary"),
+      ).toBe("authorization");
+    });
+
+    it("accepts a request with a lowercase scheme", async () => {
+      expect(
+        (await handle(server, { authorization: "bearer token" })).status,
+      ).toBe(200);
+    });
+
+    it("accepts a request with extra whitespace", async () => {
+      expect(
+        (await handle(server, { authorization: " Bearer \t token " })).status,
+      ).toBe(200);
+    });
+
     it("rejects a request without any access token", async () => {
       expect((await handle(server, {})).status).toBe(401);
+    });
+
+    it("rejects a request with a scheme but no access token", async () => {
+      expect((await handle(server, { authorization: "Bearer " })).status).toBe(
+        401,
+      );
     });
 
     it("rejects a request with an invalid access token", async () => {
@@ -36,6 +80,18 @@ for (const [name, server] of [
       expect((await handle(server, { authorization: "token" })).status).toBe(
         401,
       );
+    });
+
+    it("rejects a request with an access token of a different scheme", async () => {
+      expect(
+        (await handle(server, { authorization: "Basic token" })).status,
+      ).toBe(401);
+    });
+
+    it("rejects a request with an access token followed by garbage", async () => {
+      expect(
+        (await handle(server, { authorization: "Bearer token foo" })).status,
+      ).toBe(401);
     });
   });
 }
