@@ -3,7 +3,7 @@ data "cloudflare_accounts" "main" {}
 locals {
   cloudflare_account = data.cloudflare_accounts.main.result[0]
 
-  trusted_countries = []
+  trusted_countries = ["AU", "BE", "CA", "DE", "DK", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
 resource "cloudflare_zone" "main" {
