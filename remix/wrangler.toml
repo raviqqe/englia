@@ -24,8 +24,3 @@ id = "c98ed76268fd441cabd707fe0956f4d6"
 [[r2_buckets]]
 binding = "r2"
 bucket_name = "dictioanry-prodution"
-
-[[ratelimits]]
-name = "aiRateLimiter"
-namespace_id = "1"
-simple = { limit = 5, period = 10 }
