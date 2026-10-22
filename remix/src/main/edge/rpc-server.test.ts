@@ -46,7 +46,7 @@ describe("browser-only RPC server", () => {
       (
         await handle(browserOnlyRpcServer, {
           authorization: "Bearer token",
-          "user-agent": "Googlebot/2.1 (+http://www.google.com/bot.html)",
+          "user-agent": "curl/8.0.0",
         })
       ).status,
     ).toBe(418);
