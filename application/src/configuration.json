@@ -103,15 +103,8 @@
     }
   },
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
-  "warmUp": {
-    "duration": 60000,
-    "interval": 1000
-  },
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
-  },
-  "bing": {
-    "indexNowKey": "1c91ee8e6cbe42fcb79250827d25d92d"
   },
   "applicationLinks": {
     "android": "https://play.google.com/store/apps/details?id=org.code2d.dictionary",
@@ -138,11 +131,6 @@
       "cacheAge": 300,
       "sharedCacheAge": 1209600,
       "revalidationAge": 7257600
-    }
-  },
-  "cache": {
-    "initialization": {
-      "concurrency": 10
     }
   },
   "wiktionary": {

@@ -41,8 +41,7 @@
     "test:examples": "tsx src/scripts/generate-examples.ts",
     "test:summary": "tsx src/scripts/generate-summary.ts",
     "test:synonyms": "tsx src/scripts/generate-synonyms.ts",
-    "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts",
-    "fixture:build:frequency-list": "tsx src/scripts/build-frequency-list-fixture.ts"
+    "fixture:build:definition": "tsx src/scripts/build-definition-fixture.ts"
   },
   "dependencies": {
     "@dictionary/domain": "workspace:*",
