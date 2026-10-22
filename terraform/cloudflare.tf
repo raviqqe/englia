@@ -2,6 +2,8 @@ data "cloudflare_accounts" "main" {}
 
 locals {
   cloudflare_account = data.cloudflare_accounts.main.result[0]
+
+  trusted_countries = ["AU", "BE", "CA", "DE", "DK", "GB", "HK", "IN", "JP", "NO", "UA", "US"]
 }
 
 resource "cloudflare_zone" "main" {
@@ -66,46 +68,50 @@ resource "cloudflare_ruleset" "firewall" {
   kind        = "zone"
   phase       = "http_request_firewall_custom"
 
-  rules = [
-    {
-      action      = "block"
-      description = "bot"
-      enabled     = true
-      // spell-checker: disable
-      expression = <<-EOT
-        starts_with(lower(http.user_agent), "meta-") or
-        (lower(http.user_agent) contains "ahrefs") or
-        (lower(http.user_agent) contains "amzn") or
-        (lower(http.user_agent) contains "awario") or
-        (lower(http.user_agent) contains "baidu") or
-        (lower(http.user_agent) contains "bytespider") or
-        (lower(http.user_agent) contains "dotbot") or
-        (lower(http.user_agent) contains "meta-externalagent") or
-        (lower(http.user_agent) contains "rednote-websearch-bot") or
-        (lower(http.user_agent) contains "semrush") or
-        (lower(http.user_agent) contains "yandex") or
-        (lower(http.user_agent) eq "pc")
-      EOT
-      // spell-checker: enable
-    },
-    {
-      action      = "block"
-      description = "referrer"
-      enabled     = true
-      // spell-checker: disable
-      expression = <<-EOT
-        (http.referer wildcard "http*://aocr.org/*") or
-        (http.referer wildcard "http*://*.aocr.org/*")
-      EOT
-      // spell-checker: enable
-    },
-    {
-      action      = "managed_challenge"
-      description = "managed challenge"
-      enabled     = true
-      expression  = "true"
-    },
-  ]
+  rules = concat(
+    [
+      {
+        action      = "block"
+        description = "bot"
+        enabled     = true
+        // spell-checker: disable
+        expression = <<-EOT
+          starts_with(lower(http.user_agent), "meta-") or
+          (lower(http.user_agent) contains "ahrefs") or
+          (lower(http.user_agent) contains "amzn") or
+          (lower(http.user_agent) contains "awario") or
+          (lower(http.user_agent) contains "baidu") or
+          (lower(http.user_agent) contains "bytespider") or
+          (lower(http.user_agent) contains "dotbot") or
+          (lower(http.user_agent) contains "meta-externalagent") or
+          (lower(http.user_agent) contains "rednote-websearch-bot") or
+          (lower(http.user_agent) contains "semrush") or
+          (lower(http.user_agent) contains "yandex") or
+          (lower(http.user_agent) eq "pc")
+        EOT
+        // spell-checker: enable
+      },
+      {
+        action      = "block"
+        description = "referrer"
+        enabled     = true
+        // spell-checker: disable
+        expression = <<-EOT
+          (http.referer wildcard "http*://aocr.org/*") or
+          (http.referer wildcard "http*://*.aocr.org/*")
+        EOT
+        // spell-checker: enable
+      },
+    ],
+    length(local.trusted_countries) == 0 ? [] : [
+      {
+        action      = "managed_challenge"
+        description = "managed challenge for countries"
+        enabled     = true
+        expression  = "(not ip.src.country in {${join(" ", [for country in local.trusted_countries : "\"${country}\""])}})"
+      },
+    ],
+  )
 }
 
 resource "cloudflare_ruleset" "rate_limit" {
