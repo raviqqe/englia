@@ -103,13 +103,11 @@ resource "cloudflare_ruleset" "firewall" {
       action      = "managed_challenge"
       description = "managed challenge"
       enabled     = true
-      // cspell: disable
-      expression = <<-EOT
+      expression  = <<-EOT
         not starts_with(http.request.uri.path, "/api/") and
-        not (http.referer wildcard "android-app://org.code2d.dictionary") and
-        not (http.referer wildcard "android-app://org.code2d.dictionary/*")
+        not starts_with(http.request.uri.path, "/.well-known/") and
+        not cf.client.bot
       EOT
-      // cspell: enable
     },
   ]
 }
