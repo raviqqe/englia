@@ -124,13 +124,17 @@ resource "cloudflare_ruleset" "rate_limit" {
       action      = "block"
       description = "rate limit"
       enabled     = true
-      expression  = "starts_with(http.request.uri.path, \"/api/\")"
+      expression  = <<-EOT
+        starts_with(http.request.uri.path, "/api/antonyms") or
+        starts_with(http.request.uri.path, "/api/examples") or
+        starts_with(http.request.uri.path, "/api/synonyms")
+      EOT
 
       ratelimit = {
         characteristics     = ["cf.colo.id", "ip.src"]
         mitigation_timeout  = 10
         period              = 10
-        requests_per_period = 400
+        requests_per_period = 5
         requests_to_origin  = false
       }
     },
