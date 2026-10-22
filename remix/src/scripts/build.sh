@@ -2,6 +2,8 @@
 
 set -e
 
+[ -z "$CI" -o -n "$API_ACCESS_TOKEN" ]
+
 node --run build:svg
 node --run build:suggestion-index
 node --run build:cloudflare
