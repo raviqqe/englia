@@ -22,6 +22,32 @@ for (const [name, server] of [
       ).toBe(200);
     });
 
+    it("varies a response by access tokens", async () => {
+      expect(
+        (await handle(server, { authorization: "Bearer token" })).headers.get(
+          "vary",
+        ),
+      ).toBe("authorization");
+    });
+
+    it("varies a streaming response by access tokens", async () => {
+      expect(
+        (
+          await server.queryStream(
+            (input) => input,
+            (output) => output,
+            async function* () {
+              yield null;
+            },
+          )(
+            new Request("https://foo.com/api/foo", {
+              headers: { authorization: "Bearer token" },
+            }),
+          )
+        ).headers.get("vary"),
+      ).toBe("authorization");
+    });
+
     it("accepts a request with a lowercase scheme", async () => {
       expect(
         (await handle(server, { authorization: "bearer token" })).status,

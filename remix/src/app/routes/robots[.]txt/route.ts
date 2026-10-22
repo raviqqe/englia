@@ -33,7 +33,7 @@ export const loader = (): Promise<Response> =>
       ),
       {
         type: "crawlDelay",
-        value: "10",
+        value: "100",
       },
       // spell-checker: disable
       ...[
