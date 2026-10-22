@@ -15,9 +15,15 @@ terraform {
     github = {
       source = "integrations/github"
     }
+
+    random = {
+      source = "hashicorp/random"
+    }
   }
 }
 
 provider "github" {}
 
 provider "cloudflare" {}
+
+provider "random" {}

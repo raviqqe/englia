@@ -9,6 +9,8 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+env:
+  API_ACCESS_TOKEN: dummy
 jobs:
   unit_test:
     runs-on: ubuntu-latest
