@@ -53,3 +53,16 @@ export const generateOpenGraph = ({
     property: "og:site_name",
   },
 ];
+
+export const limitRate = async (
+  limiter: RateLimit,
+  request: Request,
+  handle: (request: Request) => Promise<Response>,
+): Promise<Response> =>
+  (
+    await limiter.limit({
+      key: request.headers.get("cf-connecting-ip") ?? "",
+    })
+  ).success
+    ? handle(request)
+    : new Response(null, { status: 429 });
