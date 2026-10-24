@@ -89,17 +89,6 @@ resource "cloudflare_ruleset" "firewall" {
       // cspell: enable
     },
     {
-      action      = "block"
-      description = "referrer"
-      enabled     = true
-      // cspell: disable
-      expression = <<-EOT
-        (http.referer wildcard "http*://aocr.org/*") or
-        (http.referer wildcard "http*://*.aocr.org/*")
-      EOT
-      // cspell: enable
-    },
-    {
       action      = "managed_challenge"
       description = "managed challenge"
       enabled     = true
