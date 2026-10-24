@@ -6,6 +6,12 @@ data "github_repository" "main" {
   name = local.github_repository_name
 }
 
+resource "github_actions_secret" "challenge_bypass_token" {
+  repository  = local.github_repository_name
+  secret_name = "CHALLENGE_BYPASS_TOKEN"
+  value       = random_password.challenge_bypass_token.result
+}
+
 # TODO Enable this when the Terraform Cloud integration is fixed.
 # https://github.com/integrations/terraform-provider-github/issues/667
 #

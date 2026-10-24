@@ -1,6 +1,6 @@
 import configuration from "@dictionary/application/configuration";
-import { expect, test } from "@playwright/test";
-import { waitForInteraction } from "./utility.js";
+import { expect } from "@playwright/test";
+import { test, waitForInteraction } from "./utility.js";
 
 test("has a title", async ({ baseURL, page }) => {
   await page.goto(`${baseURL ?? ""}/about`);

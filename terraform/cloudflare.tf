@@ -95,7 +95,8 @@ resource "cloudflare_ruleset" "firewall" {
       expression  = <<-EOT
         not starts_with(http.request.uri.path, "/api/") and
         not starts_with(http.request.uri.path, "/.well-known/") and
-        not cf.client.bot
+        not cf.client.bot and
+        not any(http.request.headers["x-challenge-bypass-token"][*] eq "${random_password.challenge_bypass_token.result}")
       EOT
     },
   ]
