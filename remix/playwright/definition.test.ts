@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./utility.js";
 
 test("searches a definition", async ({ baseURL, page }) => {
   await page.goto(`${baseURL ?? ""}/definition`);

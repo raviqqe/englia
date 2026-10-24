@@ -95,7 +95,8 @@ resource "cloudflare_ruleset" "firewall" {
       expression  = <<-EOT
         not starts_with(http.request.uri.path, "/api/") and
         not starts_with(http.request.uri.path, "/.well-known/") and
-        not cf.client.bot
+        not cf.client.bot and
+        not any(http.request.headers["x-integration-test-token"][*] eq "${random_password.integration_test_token.result}")
       EOT
     },
   ]

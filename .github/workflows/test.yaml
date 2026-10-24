@@ -21,8 +21,6 @@ jobs:
       - run: node --run lint
       - run: node --run test
   integration_test:
-    # TODO Enable integration tests with the challenge bypass against Cloudflare.
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,6 +30,8 @@ jobs:
       - run: node --run build
       - run: node --run test:integration
         working-directory: remix
+        env:
+          INTEGRATION_TEST_TOKEN: ${{ secrets.INTEGRATION_TEST_TOKEN }}
   spell_check:
     runs-on: ubuntu-latest
     steps:

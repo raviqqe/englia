@@ -27,5 +27,6 @@ export default defineConfig({
   use: {
     // biome-ignore lint/style/useNamingConvention: External API
     baseURL: `https://${configuration.domain.main}`,
+    serviceWorkers: "block",
   },
 });
