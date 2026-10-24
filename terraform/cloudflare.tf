@@ -96,7 +96,7 @@ resource "cloudflare_ruleset" "firewall" {
         not starts_with(http.request.uri.path, "/api/") and
         not starts_with(http.request.uri.path, "/.well-known/") and
         not cf.client.bot and
-        not any(http.request.headers["x-challenge-bypass-token"][*] eq "${random_password.challenge_bypass_token.result}")
+        not any(http.request.headers["x-integration-test-token"][*] eq "${random_password.integration_test_token.result}")
       EOT
     },
   ]

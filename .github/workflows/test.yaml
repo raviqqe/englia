@@ -31,7 +31,7 @@ jobs:
       - run: node --run test:integration
         working-directory: remix
         env:
-          CHALLENGE_BYPASS_TOKEN: ${{ secrets.CHALLENGE_BYPASS_TOKEN }}
+          INTEGRATION_TEST_TOKEN: ${{ secrets.INTEGRATION_TEST_TOKEN }}
   spell_check:
     runs-on: ubuntu-latest
     steps:

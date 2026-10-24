@@ -7,10 +7,10 @@ const interactionDelay = 2000;
 
 export const test = baseTest.extend({
   context: async ({ context }, use) => {
-    const token = env.CHALLENGE_BYPASS_TOKEN;
+    const token = env.INTEGRATION_TEST_TOKEN;
 
     if (!token) {
-      throw new Error("Challenge bypass token not defined");
+      throw new Error("Integration test token not defined");
     }
 
     await context.route(
@@ -19,7 +19,7 @@ export const test = baseTest.extend({
         route.continue({
           headers: {
             ...route.request().headers(),
-            "x-challenge-bypass-token": token,
+            "x-integration-test-token": token,
           },
         }),
     );

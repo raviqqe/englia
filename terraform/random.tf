@@ -3,7 +3,7 @@ resource "random_password" "api_access_token" {
   special = false
 }
 
-resource "random_password" "challenge_bypass_token" {
+resource "random_password" "integration_test_token" {
   length  = 32
   special = false
 }
