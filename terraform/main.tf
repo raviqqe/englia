@@ -22,7 +22,9 @@ terraform {
   }
 }
 
-provider "github" {}
+provider "github" {
+  owner = "raviqqe"
+}
 
 provider "cloudflare" {}
 
