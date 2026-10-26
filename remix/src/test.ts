@@ -1,7 +1,7 @@
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeAll, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
-beforeAll(() => {
+beforeEach(() => {
   vi.stubGlobal(
     "IntersectionObserver",
     vi.fn(function (this: IntersectionObserver) {
@@ -16,5 +16,6 @@ beforeAll(() => {
 afterEach(() => {
   vi.resetAllMocks();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   cleanup();
 });

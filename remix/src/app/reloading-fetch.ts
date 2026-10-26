@@ -3,7 +3,7 @@ import type { unstable_RouterFetch as RouterFetch } from "react-router/dom";
 export const reloadingFetch: RouterFetch = async (request) => {
   const response = await fetch(request);
 
-  if (response.status !== 403) {
+  if (response.headers.get("cf-mitigated") !== "challenge") {
     return response;
   }
 
