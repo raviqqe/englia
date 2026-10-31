@@ -39,7 +39,7 @@
     "@sentry/cloudflare": "^11.8.0",
     "@sentry/react": "^11.8.0",
     "classnames": "^2.5.1",
-    "default-import": "^3.0.1",
+    "default-import": "^3.0.2",
     "es-toolkit": "^1.53.0",
     "isbot": "^5.2.2",
     "onerpc": "^0.6.12",
