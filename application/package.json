@@ -50,7 +50,7 @@
     "@raviqqe/hidash": "^2.0.8",
     "@raviqqe/loscore": "^0.3.1",
     "@raviqqe/prompt-engine": "^0.2.6",
-    "@raviqqe/tsconfig": "^3.0.2",
+    "@raviqqe/tsconfig": "^3.0.3",
     "@revenuecat/purchases-js": "^1.73.1",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.1.0",
