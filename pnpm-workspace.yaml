@@ -5,8 +5,8 @@ packages:
   - application
   - remix
 allowBuilds:
-  '@firebase/util': false
-  '@parcel/watcher': false
+  "@firebase/util": false
+  "@parcel/watcher": false
   core-js: false
   esbuild: false
   nx: false

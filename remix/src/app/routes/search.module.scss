@@ -25,7 +25,7 @@
     grid-template:
       "bar" min-content
       "main" 1fr
-      "side" min-content/ minmax(0, 1fr);
+      "side" min-content / minmax(0, 1fr);
 
     @media (pointer: coarse) {
       --side-bottom: 3.5rem;
