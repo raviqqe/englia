@@ -55,11 +55,11 @@ $laptop-width: 1366px;
   --highlight-border: 0.08rem solid var(--highlight-border-color);
   --interactive-border-base: 0.1rem solid;
   --primary-interactive-border: var(--interactive-border-base)
-    var(--primary-interactive-color);
+  var(--primary-interactive-color);
   --secondary-interactive-border: var(--interactive-border-base)
-    var(--secondary-interactive-color);
+  var(--secondary-interactive-color);
   --dangerous-interactive-border: var(--interactive-border-base)
-    var(--dangerous-interactive-color);
+  var(--dangerous-interactive-color);
 
   --small-box-shadow: 0 0.1rem 0.3rem var(--small-shadow-color);
   --box-shadow: 0 0.15rem 0.5rem var(--shadow-color);
@@ -154,8 +154,8 @@ $laptop-width: 1366px;
   --highlight-text-color: #{dark-mode-color($highlight-text-color)};
 
   --secondary-interactive-color: #{dark-mode-color(
-      $secondary-interactive-color
-    )};
+    $secondary-interactive-color
+  )};
 
   color-scheme: dark;
 
