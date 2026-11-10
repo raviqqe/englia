@@ -14,7 +14,7 @@ runs:
     # The firewall challenges requests for icons in production.
     - run: |
         python3 -m http.server --bind 127.0.0.1 --directory ../remix/public 8080 &
-        curl --fail --silent --output /dev/null --retry 5 --retry-connrefused http://127.0.0.1:8080/icon.png
+        curl -fs --retry 5 --retry-connrefused http://127.0.0.1:8080/icon.png > /dev/null
         pnpm exec bubblewrap update --skipVersionUpgrade
       shell: sh
       working-directory: android
