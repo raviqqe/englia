@@ -13,6 +13,7 @@
   "maskableIconUrl": "http://127.0.0.1:8080/maskable-icon.png",
   "splashScreenFadeOutDuration": 300,
   "enableNotifications": true,
+  "minSdkVersion": 24,
   "appVersion": "1.0.8",
   "appVersionCode": 9,
   "signingKey": {
