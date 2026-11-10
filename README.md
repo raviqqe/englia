@@ -65,7 +65,7 @@ The `android` workflow on GitHub Actions builds the app from `android/twa-manife
    - Run the workflow manually to publish it to another track.
 1. Promote the release in Google Play Console.
 
-The workflow requires the following secrets.
+The workflow requires the following secrets in the `google-play` environment.
 
 - `ANDROID_KEYSTORE`: A keystore of the upload key encoded in Base64
 - `ANDROID_KEYSTORE_PASSWORD`
