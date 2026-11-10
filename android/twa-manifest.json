@@ -18,11 +18,11 @@
       "enabled": true
     }
   },
-  "appVersion": "1.0.0",
-  "appVersionCode": 1,
+  "appVersion": "1.0.8",
+  "appVersionCode": 9,
   "signingKey": {
     "path": "./android.keystore",
-    "alias": "my-key-alias"
+    "alias": "upload"
   },
   "serviceAccountJsonFile": "./service-account.json"
 }
