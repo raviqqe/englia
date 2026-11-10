@@ -1,0 +1,24 @@
+{
+  "packageId": "org.code2d.dictionary",
+  "host": "englia.app",
+  "name": "Englia",
+  "launcherName": "Englia",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#4c7e80",
+  "navigationColor": "#4c7e80",
+  "backgroundColor": "#4c7e80",
+  "startUrl": "/",
+  "iconUrl": "http://127.0.0.1:8080/icon.png",
+  "maskableIconUrl": "http://127.0.0.1:8080/maskable-icon.png",
+  "splashScreenFadeOutDuration": 300,
+  "enableNotifications": true,
+  "minSdkVersion": 24,
+  "appVersion": "1.0.8",
+  "appVersionCode": 9,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "upload"
+  },
+  "serviceAccountJsonFile": "./service-account.json"
+}
