@@ -6,9 +6,6 @@ on:
     paths:
       - android/twa-manifest.json
   pull_request:
-    paths:
-      - .github/workflows/android.yaml
-      - android/**
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
