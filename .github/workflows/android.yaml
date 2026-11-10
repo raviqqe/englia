@@ -9,17 +9,6 @@ on:
     paths:
       - .github/workflows/android.yaml
       - android/**
-  workflow_dispatch:
-    inputs:
-      track:
-        description: Google Play track
-        type: choice
-        options:
-          - internal
-          - alpha
-          - beta
-          - production
-        default: internal
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -60,7 +49,6 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       - run: |
           printf %s "$GOOGLE_PLAY_SERVICE_ACCOUNT" > service-account.json
-          pnpm exec bubblewrap play publish --track "$TRACK"
+          pnpm exec bubblewrap play publish --track internal
         env:
-          TRACK: ${{ inputs.track || 'internal' }}
           GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}

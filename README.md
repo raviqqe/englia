@@ -62,7 +62,6 @@ The `android` workflow on GitHub Actions builds the app from `android/twa-manife
 1. Set a version and increment a version code in `android/twa-manifest.json`.
 1. Merge the change into the `main` branch.
    - The workflow publishes the app to the internal testing track.
-   - Run the workflow manually to publish it to another track.
 1. Promote the release in Google Play Console.
 
 The workflow requires the following secrets in the `google-play` environment.
