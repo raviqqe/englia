@@ -9,7 +9,7 @@ runs:
     - run: |
         ln -s cmdline-tools/latest/bin $ANDROID_HOME/bin
         mkdir ~/.bubblewrap
-        jq -n '{jdkPath: env.JAVA_HOME_17_X64, androidSdkPath: env.ANDROID_HOME}' > ~/.bubblewrap/config.json
+        jq -n '{ jdkPath: env.JAVA_HOME_17_X64, androidSdkPath: env.ANDROID_HOME }' > ~/.bubblewrap/config.json
       shell: sh
     # The firewall challenges requests for icons in production.
     - run: |
