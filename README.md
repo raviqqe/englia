@@ -57,12 +57,20 @@ An English dictionary for English learners.
 
 ### Android
 
-1. Set package ID to `org.code2d.dictionary`.
-1. Set a version.
-1. Set a version code.
-1. Enable Google Play billing.
-1. Set a signing key.
-1. Click a "Download Package" button.
+The `android` workflow on GitHub Actions builds the app from `android/twa-manifest.json` with [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) instead of PWABuilder and publishes it to Google Play.
+
+1. Set a version and increment a version code in `android/twa-manifest.json`.
+1. Merge the change into the `main` branch.
+   - The workflow publishes the app to the internal testing track.
+   - Run the workflow manually to publish it to another track.
+1. Promote the release in Google Play Console.
+
+The workflow requires the following secrets.
+
+- `ANDROID_KEYSTORE`: A keystore of the upload key encoded in Base64
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_PASSWORD`
+- `GOOGLE_PLAY_SERVICE_ACCOUNT`: A JSON key of a service account permitted to release the app
 
 ### iOS
 

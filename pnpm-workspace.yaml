@@ -4,6 +4,7 @@ packages:
   - wiktionary
   - application
   - remix
+  - android
 allowBuilds:
   "@firebase/util": false
   "@parcel/watcher": false
