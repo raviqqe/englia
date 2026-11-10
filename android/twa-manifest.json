@@ -13,6 +13,7 @@
   "maskableIconUrl": "http://127.0.0.1:8080/maskable-icon.png",
   "splashScreenFadeOutDuration": 300,
   "enableNotifications": true,
+  "minSdkVersion": 23,
   "features": {
     "playBilling": {
       "enabled": true
