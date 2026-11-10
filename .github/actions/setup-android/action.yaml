@@ -10,11 +10,11 @@ runs:
         ln -s cmdline-tools/latest/bin "$ANDROID_HOME/bin"
         mkdir ~/.bubblewrap
         jq -n '{jdkPath: env.JAVA_HOME_17_X64, androidSdkPath: env.ANDROID_HOME}' > ~/.bubblewrap/config.json
-      shell: bash
+      shell: sh
     # The firewall challenges requests for icons in production.
     - run: |
         python3 -m http.server --bind 127.0.0.1 --directory ../remix/public 8080 &
         curl --fail --silent --output /dev/null --retry 5 --retry-connrefused http://127.0.0.1:8080/icon.png
         pnpm exec bubblewrap update --skipVersionUpgrade
-      shell: bash
+      shell: sh
       working-directory: android

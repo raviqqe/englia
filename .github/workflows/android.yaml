@@ -25,6 +25,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+defaults:
+  run:
+    shell: sh
 jobs:
   build:
     if: github.event_name == 'pull_request'
@@ -49,14 +52,14 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-android
       - run: |
-          base64 --decode <<< "$ANDROID_KEYSTORE" > android.keystore
+          printf %s "$ANDROID_KEYSTORE" | base64 --decode > android.keystore
           pnpm exec bubblewrap build
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       - run: |
-          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT" > service-account.json
+          printf %s "$GOOGLE_PLAY_SERVICE_ACCOUNT" > service-account.json
           pnpm exec bubblewrap play publish --track "$TRACK"
         env:
           TRACK: ${{ inputs.track || 'internal' }}
