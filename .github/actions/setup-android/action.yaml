@@ -7,7 +7,7 @@ runs:
   steps:
     # Bubblewrap expects command line tools at the root of an Android SDK.
     - run: |
-        ln -s cmdline-tools/latest/bin "$ANDROID_HOME/bin"
+        ln -s cmdline-tools/latest/bin $ANDROID_HOME/bin
         mkdir ~/.bubblewrap
         jq -n '{jdkPath: env.JAVA_HOME_17_X64, androidSdkPath: env.ANDROID_HOME}' > ~/.bubblewrap/config.json
       shell: sh
