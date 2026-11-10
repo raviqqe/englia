@@ -15,21 +15,10 @@ defaults:
   run:
     shell: sh
 jobs:
-  build:
-    if: github.event_name == 'pull_request'
+  android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-node
-      - uses: ./.github/actions/setup-android
-      - run: pnpm exec bubblewrap build --skipSigning
-        working-directory: android
-  release:
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: google-play
+    environment: ${{ github.event_name == 'push' && 'google-play' || '' }}
     defaults:
       run:
         working-directory: android
@@ -37,14 +26,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-android
-      - run: |
+      - if: github.event_name == 'pull_request'
+        run: pnpm exec bubblewrap build --skipSigning
+      - if: github.event_name == 'push'
+        run: |
           printf %s "$ANDROID_KEYSTORE" | base64 --decode > android.keystore
           pnpm exec bubblewrap build
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      - run: |
+      - if: github.event_name == 'push'
+        run: |
           printf %s "$GOOGLE_PLAY_SERVICE_ACCOUNT" > service-account.json
           pnpm exec bubblewrap play publish --track internal
         env:
