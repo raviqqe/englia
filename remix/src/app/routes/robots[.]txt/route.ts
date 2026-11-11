@@ -1,8 +1,7 @@
 import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
 import { baseUrl } from "~/environment.js";
 
-const commonAllowRules = [
-  "/$",
+const allowRules = [
   "/*.png$",
   "/*.svg$",
   "/*.webp$",
@@ -15,7 +14,7 @@ const commonAllowRules = [
   "/sitemap",
   // spell-checker: disable-next-line
   "/seobilityverify_*.html",
-];
+].map((value) => ({ type: "allow", value }) as const);
 
 export const loader = (): Promise<Response> =>
   generateRobotsTxt(
@@ -26,11 +25,11 @@ export const loader = (): Promise<Response> =>
       },
       {
         type: "disallow",
-        value: "/",
+        // Cloudflare prepends a rule that allows everything for all bots, and
+        // the longest rule wins.
+        value: "/*",
       },
-      ...[...commonAllowRules, "/definition", "/antonym", "/synonym"].map(
-        (value) => ({ type: "allow", value }) as const,
-      ),
+      ...allowRules,
       {
         type: "crawlDelay",
         value: "100",
@@ -62,7 +61,7 @@ export const loader = (): Promise<Response> =>
         type: "disallow",
         value: "/",
       },
-      ...commonAllowRules.map((value) => ({ type: "allow", value }) as const),
+      ...allowRules,
       {
         type: "sitemap",
         value: new URL("/sitemap.xml", baseUrl).toString(),
