@@ -29,7 +29,7 @@
     "@raviqqe/parsdown": "^1.3.11",
     "@raviqqe/prompt-engine": "^0.2.6",
     "date-fns": "^4.4.0",
-    "es-toolkit": "^1.53.1",
+    "es-toolkit": "^1.53.2",
     "json-canonicalize": "^3.0.1",
     "valibot": "^1.5.0"
   },

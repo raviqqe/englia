@@ -40,7 +40,7 @@
     "@sentry/react": "^11.10.0",
     "classnames": "^2.5.1",
     "default-import": "^3.0.2",
-    "es-toolkit": "^1.53.1",
+    "es-toolkit": "^1.53.2",
     "isbot": "^5.2.2",
     "onerpc": "^0.6.12",
     "openai": "^7.50.0",
