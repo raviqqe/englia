@@ -54,7 +54,7 @@
     "@revenuecat/purchases-js": "^1.73.2",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.1.0",
-    "es-toolkit": "^1.53.1",
+    "es-toolkit": "^1.53.2",
     "fastest-levenshtein": "^1.0.16",
     "firebase": "^13.2.0",
     "firebase-admin": "^14.5.0",
