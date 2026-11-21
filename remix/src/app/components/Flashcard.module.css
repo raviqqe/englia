@@ -36,7 +36,8 @@
   max-width: 100%;
   perspective: 2000px;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     > .card.front {
       transform: rotateY(180deg);
     }
