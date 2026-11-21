@@ -4,7 +4,7 @@ import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { AnchorLink } from "./AnchorLink.js";
 import { AppLink } from "./AppLink.js";
-import { appsAnchor, featuresAnchor } from "./anchor.js";
+import { appListAnchor, featureListAnchor } from "./anchor.js";
 import styles from "./Header.module.scss";
 
 const logoSize = 42;
@@ -17,8 +17,8 @@ export const Header = (): JSX.Element => (
         <ApplicationName className={styles.title} />
       </Link>
       <nav className={styles.links}>
-        <AnchorLink anchor={featuresAnchor}>Features</AnchorLink>
-        <AnchorLink anchor={appsAnchor}>Apps</AnchorLink>
+        <AnchorLink anchor={featureListAnchor}>Features</AnchorLink>
+        <AnchorLink anchor={appListAnchor}>Apps</AnchorLink>
       </nav>
     </div>
     <AppLink>Get Started</AppLink>

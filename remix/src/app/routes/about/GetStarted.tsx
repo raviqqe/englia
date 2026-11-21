@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { ApplicationBadgeSet } from "~/app/components/ApplicationBadgeSet.js";
-import { appsAnchor } from "./anchor.js";
+import { appListAnchor } from "./anchor.js";
 import { Description } from "./Description.js";
 import styles from "./GetStarted.module.css";
 import { Headline } from "./Headline.js";
 
 export const GetStarted = (): JSX.Element => (
-  <section className={styles.root} id={appsAnchor}>
+  <section className={styles.root} id={appListAnchor}>
     <div className={styles.content}>
       <Headline>Get Started On Any Device</Headline>
       <Description className={styles.description}>

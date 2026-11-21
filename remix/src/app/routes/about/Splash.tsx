@@ -7,7 +7,7 @@ import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { Link } from "~/app/components/Link.js";
 import { AnchorLink } from "./AnchorLink.js";
 import { AppLink } from "./AppLink.js";
-import { appsAnchor } from "./anchor.js";
+import { appListAnchor } from "./anchor.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
@@ -36,7 +36,7 @@ export const Splash = ({ children }: Props): JSX.Element => {
         </Description>
         <div className={styles.actions}>
           <AppLink>Open Web App</AppLink>
-          <AnchorLink anchor={appsAnchor} className={styles.platforms}>
+          <AnchorLink anchor={appListAnchor} className={styles.platforms}>
             Available on the web, Android, iOS, and Windows
           </AnchorLink>
         </div>

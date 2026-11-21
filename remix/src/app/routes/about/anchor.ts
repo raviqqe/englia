@@ -1,3 +1,3 @@
-export const featuresAnchor = "features";
+export const featureListAnchor = "features";
 
-export const appsAnchor = "apps";
+export const appListAnchor = "apps";
