@@ -5,7 +5,6 @@ import { Fragment, type JSX, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { Link } from "~/app/components/Link.js";
-import { AnchorLink } from "./AnchorLink.js";
 import { AppLink } from "./AppLink.js";
 import { appListAnchor } from "./anchor.js";
 import { ColorText } from "./ColorText.js";
@@ -36,9 +35,9 @@ export const Splash = ({ children }: Props): JSX.Element => {
         </Description>
         <div className={styles.actions}>
           <AppLink>Open Web App</AppLink>
-          <AnchorLink anchor={appListAnchor} className={styles.platforms}>
+          <a className={styles.platforms} href={`#${appListAnchor}`}>
             Available on the web, Android, iOS, and Windows
-          </AnchorLink>
+          </a>
         </div>
       </div>
       <div className={styles.demo}>

@@ -2,7 +2,6 @@ import type { JSX } from "react";
 import { Link } from "react-router";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
-import { AnchorLink } from "./AnchorLink.js";
 import { AppLink } from "./AppLink.js";
 import { appListAnchor, featureListAnchor } from "./anchor.js";
 import styles from "./Header.module.scss";
@@ -17,8 +16,8 @@ export const Header = (): JSX.Element => (
         <ApplicationName className={styles.title} />
       </Link>
       <nav className={styles.links}>
-        <AnchorLink anchor={featureListAnchor}>Features</AnchorLink>
-        <AnchorLink anchor={appListAnchor}>Apps</AnchorLink>
+        <a href={`#${featureListAnchor}`}>Features</a>
+        <a href={`#${appListAnchor}`}>Apps</a>
       </nav>
     </div>
     <AppLink>Get Started</AppLink>
