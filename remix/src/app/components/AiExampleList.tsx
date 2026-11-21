@@ -4,15 +4,22 @@ import styles from "./AiExampleList.module.css";
 import { LinkedText } from "./LinkedText.js";
 
 interface Props {
+  linkDisabled?: boolean;
   list: string;
   words?: string[];
 }
 
-export const AiExampleList = ({ list, words }: Props): JSX.Element => (
+export const AiExampleList = ({
+  linkDisabled,
+  list,
+  words,
+}: Props): JSX.Element => (
   <ul className={styles.examples}>
     {parseList(list).map((example) => (
       <li key={example}>
-        <LinkedText words={words}>{example}</LinkedText>
+        <LinkedText linkDisabled={linkDisabled} words={words}>
+          {example}
+        </LinkedText>
       </li>
     ))}
   </ul>

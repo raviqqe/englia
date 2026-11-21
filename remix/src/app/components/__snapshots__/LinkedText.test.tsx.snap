@@ -88,6 +88,20 @@ exports[`renders a highlighted word 1`] = `
 </div>
 `;
 
+exports[`renders a highlighted word in text with links disabled 1`] = `
+<div>
+  apple
+   
+  <i>
+    <b>
+      foo
+    </b>
+  </i>
+   
+  pen
+</div>
+`;
+
 exports[`renders a link and a non-link 1`] = `
 <div>
   <a
@@ -131,6 +145,12 @@ exports[`renders a word 1`] = `
   >
     infinity
   </a>
+</div>
+`;
+
+exports[`renders a word with links disabled 1`] = `
+<div>
+  infinity
 </div>
 `;
 

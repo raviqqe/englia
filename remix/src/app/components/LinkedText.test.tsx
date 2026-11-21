@@ -82,3 +82,19 @@ it("renders a variant not highlighted", () => {
     renderRouter(<LinkedText words={["apple"]}>apples</LinkedText>).container,
   ).toMatchSnapshot();
 });
+
+it("renders a word with links disabled", () => {
+  expect(
+    renderRouter(<LinkedText linkDisabled>infinity</LinkedText>).container,
+  ).toMatchSnapshot();
+});
+
+it("renders a highlighted word in text with links disabled", () => {
+  expect(
+    renderRouter(
+      <LinkedText linkDisabled words={["foo"]}>
+        apple foo pen
+      </LinkedText>,
+    ).container,
+  ).toMatchSnapshot();
+});
