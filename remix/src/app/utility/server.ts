@@ -23,7 +23,7 @@ export const generateOpenGraph = ({
   description?: string;
   title: string;
   url: string;
-  word: string;
+  word?: string;
 }): MetaDescriptor[] => [
   {
     content: title,
@@ -43,7 +43,7 @@ export const generateOpenGraph = ({
   },
   {
     content: new URL(
-      `/api/og/${encodeURIComponent(word)}`,
+      word === undefined ? "/icon.png" : `/api/og/${encodeURIComponent(word)}`,
       `https://${configuration.domain.main}`,
     ),
     property: "og:image",
