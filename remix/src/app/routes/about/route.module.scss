@@ -1,5 +1,3 @@
-@use "../../system.module.scss" as *;
-
 .root {
   background:
     linear-gradient(
@@ -22,10 +20,6 @@
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
-  }
-
-  @media (max-width: $phone-width) {
-    gap: 0;
   }
 
   > * {
@@ -52,8 +46,4 @@
   place-items: center;
   padding-top: 1rem;
   box-shadow: 0 -1rem 1rem var(--primary-surface-color);
-}
-
-.loading {
-  padding: 1.5rem 1rem;
 }
