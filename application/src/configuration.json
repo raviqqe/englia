@@ -19,6 +19,32 @@
     "partsOfSpeech": ["noun", "verb"]
   },
   "loaderWord": "loader",
+  "about": {
+    "suggestedWords": ["serendipity", "ephemeral", "ubiquitous"],
+    "featuredWords": [
+      "eloquent",
+      "resilient",
+      "nostalgia",
+      "wanderlust",
+      "meticulous",
+      "candid",
+      "luminous",
+      "whimsical"
+    ],
+    "example": {
+      "word": "bureaucratic",
+      "examples": [
+        "The bureaucratic nature of the political system makes it difficult for new ideas to be implemented.",
+        "Bureaucratic processes slow down decision-making in politics.",
+        "The government's bureaucratic approach to healthcare reform has frustrated many citizens."
+      ]
+    },
+    "flashcard": {
+      "word": "astound",
+      "partOfSpeech": "verb",
+      "description": "To astonish, bewilder or dazzle."
+    }
+  },
   "limit": {
     "wordLength": 64
   },
@@ -145,15 +171,6 @@
   },
   "fake": {
     "listName": "Favorite words",
-    "example": {
-      "word": "bureaucratic",
-      "context": "politics",
-      "examples": [
-        "The bureaucratic nature of the political system makes it difficult for new ideas to be implemented.",
-        "Bureaucratic processes slow down decision-making in politics.",
-        "The government's bureaucratic approach to healthcare reform has frustrated many citizens."
-      ]
-    },
     "words": [
       "astound",
       "distress",

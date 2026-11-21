@@ -1,10 +1,10 @@
 import type { JSX, ReactNode } from "react";
-import styles from "./FeatureList.module.css";
+import { featureListAnchor } from "./anchor.js";
 
 interface Props {
   children: ReactNode;
 }
 
 export const FeatureList = ({ children }: Props): JSX.Element => (
-  <div className={styles.root}>{children}</div>
+  <div id={featureListAnchor}>{children}</div>
 );

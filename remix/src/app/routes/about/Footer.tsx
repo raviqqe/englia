@@ -1,5 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type { JSX } from "react";
+import { ExternalLink } from "~/app/components/ExternalLink.js";
 import { LegalLinkList } from "~/app/components/LegalLinkList.js";
 import styles from "./Footer.module.css";
 
@@ -10,7 +11,8 @@ export const Footer = (): JSX.Element => (
       reserved.
     </div>
     <div>
-      <LegalLinkList />
+      <LegalLinkList />・
+      <ExternalLink to={configuration.feedbackUrl}>Feedback</ExternalLink>
     </div>
   </footer>
 );

@@ -4,14 +4,19 @@ import { WordLink } from "./WordLink.js";
 
 interface Props {
   children: string;
+  linkDisabled?: boolean;
   words?: string[];
 }
 
-export const LinkedText = ({ children, words = [] }: Props): JSX.Element => (
+export const LinkedText = ({
+  children,
+  linkDisabled,
+  words = [],
+}: Props): JSX.Element => (
   <>
     {highlightWords(children, words).map(
       ({ highlighted, isWord, value }, index) =>
-        isWord ? (
+        highlighted || (isWord && !linkDisabled) ? (
           // biome-ignore lint/suspicious/noArrayIndexKey: No available key
           <WordLink highlighted={highlighted} key={index}>
             {value}

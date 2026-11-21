@@ -20,11 +20,6 @@
   }
 }
 
-.applicationName {
-  font-size: var(--larger-font-size);
-  line-height: 1;
-}
-
 .headline {
   color: var(--primary-text-color);
   text-shadow: 0 0 0.5rem var(--inverted-shadow-color);
@@ -34,8 +29,24 @@
   text-shadow: 0 0 1rem var(--inverted-shadow-color);
 }
 
-.applicationBadges {
-  margin: 0 1rem;
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.platforms {
+  --color: var(--secondary-text-color);
+
+  color: var(--color);
+  font-size: var(--small-font-size);
+  font-weight: 500;
+  text-shadow: 0 0 1rem var(--inverted-shadow-color);
+
+  &:visited {
+    color: var(--color);
+  }
 }
 
 .demo {
@@ -85,6 +96,15 @@
 .searchBar {
   max-width: 30rem;
   box-shadow: var(--small-box-shadow);
+  margin: 0 4rem;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--secondary-text-color);
+  font-size: var(--small-font-size);
   margin: 0 4rem;
 }
 

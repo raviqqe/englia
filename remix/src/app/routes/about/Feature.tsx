@@ -1,29 +1,33 @@
+import "@fontsource-variable/montserrat";
 import classNames from "classnames/bind.js";
 import type { JSX, ReactNode } from "react";
 import styles from "./Feature.module.scss";
-import { ImageContainer } from "./ImageContainer.js";
+import { Reveal } from "./Reveal.js";
 
 const classes = classNames.bind(styles);
 
 interface Props {
-  backgroundColor?: "blue" | "green" | "red";
   children: ReactNode;
-  className?: string;
-  image: ReactNode;
-  imagePosition?: "bottom" | "left" | "right";
+  color: "blue" | "green" | "red";
+  label: string;
+  visual: ReactNode;
+  visualPosition?: "left" | "right";
 }
 
 export const Feature = ({
-  backgroundColor,
   children,
-  className,
-  image,
-  imagePosition = "bottom",
+  color,
+  label,
+  visual,
+  visualPosition = "right",
 }: Props): JSX.Element => (
-  <div
-    className={classes(styles.root, imagePosition, backgroundColor, className)}
+  <section
+    className={classes("root", color, { left: visualPosition === "left" })}
   >
-    <div className={styles.content}>{children}</div>
-    <ImageContainer>{image}</ImageContainer>
-  </div>
+    <div className={styles.content}>
+      <p className={styles.label}>{label}</p>
+      {children}
+    </div>
+    <Reveal className={styles.visual}>{visual}</Reveal>
+  </section>
 );

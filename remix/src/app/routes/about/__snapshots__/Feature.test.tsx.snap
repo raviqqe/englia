@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders 1`] = `
+<section
+  class="_root_a7e3b8 _green_a7e3b8"
+>
+  <div
+    class="_content_a7e3b8"
+  >
+    <p
+      class="_label_a7e3b8"
+    >
+      foo
+    </p>
+    baz
+  </div>
+  <div
+    class="_root_f07ecc __visual_a7e3b8_f07ecc"
+  >
+    bar
+  </div>
+</section>
+`;
+
+exports[`renders a visual on the left 1`] = `
+<section
+  class="_root_a7e3b8 _blue_a7e3b8 _left_a7e3b8"
+>
+  <div
+    class="_content_a7e3b8"
+  >
+    <p
+      class="_label_a7e3b8"
+    >
+      foo
+    </p>
+    baz
+  </div>
+  <div
+    class="_root_f07ecc __visual_a7e3b8_f07ecc"
+  >
+    bar
+  </div>
+</section>
+`;

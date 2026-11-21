@@ -1,5 +1,5 @@
 import { type JSX, memo } from "react";
-import { Link } from "react-router";
+import { Link, type LinkProps } from "react-router";
 import {
   buildAntonymLinkTitle,
   buildAntonymUrl,
@@ -11,17 +11,17 @@ import {
 import { LinkIcon } from "./icons/LinkIcon.js";
 import styles from "./WordPillLink.module.css";
 
-interface Props {
+interface Props extends Pick<LinkProps, "prefetch"> {
   type?: "definition" | "synonym" | "antonym";
   word: string;
 }
 
 export const WordPillLink = memo(
-  ({ type, word }: Props): JSX.Element => (
+  ({ prefetch = "viewport", type, word }: Props): JSX.Element => (
     <li>
       <Link
         className={styles.root}
-        prefetch="viewport"
+        prefetch={prefetch}
         title={(type === "synonym"
           ? buildSynonymLinkTitle
           : type === "antonym"
