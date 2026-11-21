@@ -1,7 +1,6 @@
 import "@fontsource-variable/montserrat";
 import classNames from "classnames/bind.js";
 import type { JSX, ReactNode } from "react";
-import { ColorText } from "./ColorText.js";
 import styles from "./Feature.module.scss";
 import { Reveal } from "./Reveal.js";
 
@@ -26,9 +25,7 @@ export const Feature = ({
     className={classes("root", color, { left: visualPosition === "left" })}
   >
     <div className={styles.content}>
-      <p className={styles.label}>
-        <ColorText color={color}>{label}</ColorText>
-      </p>
+      <p className={styles.label}>{label}</p>
       {children}
     </div>
     <Reveal className={styles.visual}>{visual}</Reveal>

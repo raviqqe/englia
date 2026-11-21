@@ -10,8 +10,8 @@ export const GetStarted = (): JSX.Element => (
     <div className={styles.content}>
       <Headline>Get Started On Any Device</Headline>
       <Description className={styles.description}>
-        Sign in to sync your search history and word lists across the web,
-        Android, iOS, and Windows.
+        Sign in for word lists, flashcards, and sync across the web, Android,
+        iOS, and Windows.
       </Description>
       <ApplicationBadgeSet className={styles.applicationBadges} />
       <p className={styles.note}>

@@ -11,7 +11,7 @@ interface Props {
 }
 
 export const Reveal = ({ children, className }: Props): JSX.Element => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef(null);
   const intersection = useIntersection(ref);
   const [viewed, setViewed] = useState(false);
 

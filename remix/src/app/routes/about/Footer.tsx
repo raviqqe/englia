@@ -11,8 +11,8 @@ export const Footer = (): JSX.Element => (
       reserved.
     </div>
     <div>
-      <ExternalLink to={configuration.feedbackUrl}>Feedback</ExternalLink>・
-      <LegalLinkList />
+      <LegalLinkList />・
+      <ExternalLink to={configuration.feedbackUrl}>Feedback</ExternalLink>
     </div>
   </footer>
 );

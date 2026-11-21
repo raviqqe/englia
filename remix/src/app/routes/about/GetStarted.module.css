@@ -14,7 +14,8 @@
 }
 
 .description {
-  text-shadow: 0 0 0.5rem white;
+  text-shadow: 0 0 0.5rem var(--inverted-shadow-color);
+  text-wrap: balance;
 }
 
 .applicationBadges {
@@ -24,6 +25,6 @@
 .note {
   color: var(--secondary-text-color);
   font-size: var(--small-font-size);
-  text-shadow: 0 0 0.5rem white;
+  text-shadow: 0 0 0.5rem var(--inverted-shadow-color);
   margin: 0;
 }

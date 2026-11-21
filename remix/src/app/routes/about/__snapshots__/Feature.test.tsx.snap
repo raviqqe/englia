@@ -10,11 +10,7 @@ exports[`renders 1`] = `
     <p
       class="_label_a7e3b8"
     >
-      <span
-        class="_green_c920a5"
-      >
-        foo
-      </span>
+      foo
     </p>
     baz
   </div>
@@ -36,11 +32,7 @@ exports[`renders a visual on the left 1`] = `
     <p
       class="_label_a7e3b8"
     >
-      <span
-        class="_blue_c920a5"
-      >
-        foo
-      </span>
+      foo
     </p>
     baz
   </div>

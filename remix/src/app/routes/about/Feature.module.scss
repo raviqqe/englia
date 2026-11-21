@@ -2,33 +2,39 @@
 @use "../../colors.module.scss" as *;
 @use "../../system.module.scss" as *;
 
-@function background-color($color) {
-  @return linear-gradient(
+@mixin theme($color) {
+  background: linear-gradient(
     to bottom,
     color.adjust($color, $lightness: 50%),
     5%,
     white
   );
+
+  .label {
+    // Labels are darker than the original color to keep their contrast on the
+    // tinted background.
+    color: color.adjust($color, $lightness: -3%);
+  }
 }
 
 .root {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  padding: 5rem max(3rem, 15%);
+  padding: 5rem max(3rem, (100% - 63rem) / 2);
   gap: 3rem;
   overflow: hidden;
 
   &.green {
-    background: #{background-color($green-color)};
+    @include theme($green-color);
   }
 
   &.red {
-    background: #{background-color($red-color)};
+    @include theme($red-color);
   }
 
   &.blue {
-    background: #{background-color($blue-color)};
+    @include theme($blue-color);
   }
 
   &.left {
