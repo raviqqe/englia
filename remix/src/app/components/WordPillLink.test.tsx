@@ -27,3 +27,15 @@ it("renders with a word containing a space", () => {
     renderRouter(<WordPillLink word="foo bar" />).container.firstChild,
   ).toMatchSnapshot();
 });
+
+it("prefetches a page in a viewport", () => {
+  renderRouter(<WordPillLink word="foo" />);
+
+  expect(IntersectionObserver).toHaveBeenCalledOnce();
+});
+
+it("does not prefetch a page in a viewport with another prefetch option", () => {
+  renderRouter(<WordPillLink prefetch="intent" word="foo" />);
+
+  expect(IntersectionObserver).not.toHaveBeenCalled();
+});

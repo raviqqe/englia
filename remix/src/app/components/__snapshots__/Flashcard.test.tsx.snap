@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders 1`] = `
+<div
+  class="_root_9b0939"
+>
+  <div
+    class="_card_9b0939 _front_9b0939"
+  >
+    <h2
+      class="_word_9b0939"
+    >
+      foo
+    </h2>
+  </div>
+  <div
+    class="_card_9b0939 _back_9b0939"
+  >
+    <div
+      class="_definition_9b0939"
+    >
+      <h3
+        class="_partOfSpeech_9b0939"
+      >
+        noun
+      </h3>
+      <div
+        class="_descriptionContainer_9b0939"
+      >
+        <p
+          class="_description_9b0939"
+        >
+          foo bar
+        </p>
+        <a
+          class="_link_9381b1 _link_9b0939"
+          data-discover="true"
+          href="/definition/foo"
+        >
+          Learn more...
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+`;
