@@ -7,7 +7,7 @@
     "test": "pnpm -r test --run"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.6",
+    "@biomejs/biome": "^2.6.8",
     "@raviqqe/biome-config": "^2.0.29"
   },
   "engines": {
