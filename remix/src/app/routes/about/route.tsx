@@ -24,7 +24,7 @@ import { Footer } from "./Footer.js";
 import { GetStarted } from "./GetStarted.js";
 import { Header } from "./Header.js";
 import { Headline } from "./Headline.js";
-import styles from "./route.module.scss";
+import styles from "./route.module.css";
 import { Splash } from "./Splash.js";
 import { WordDemo } from "./WordDemo.js";
 
