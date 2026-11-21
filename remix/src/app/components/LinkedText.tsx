@@ -16,7 +16,7 @@ export const LinkedText = ({
   <>
     {highlightWords(children, words).map(
       ({ highlighted, isWord, value }, index) =>
-        (linkDisabled ? highlighted : isWord) ? (
+        highlighted || (isWord && !linkDisabled) ? (
           // biome-ignore lint/suspicious/noArrayIndexKey: No available key
           <WordLink highlighted={highlighted} key={index}>
             {value}

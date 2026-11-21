@@ -19,7 +19,7 @@ it("links words", () => {
   ).toEqual(["/definition/foo", "/definition/bar"]);
 });
 
-it("highlights words", () => {
+it("links no highlighted word", () => {
   renderRouter(<AiExampleList list="- foo bar" words={["foo"]} />);
 
   expect(
