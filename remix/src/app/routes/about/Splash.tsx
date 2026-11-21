@@ -3,8 +3,10 @@ import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
 import type { JSX, ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { ApplicationBadgeCard } from "~/app/components/ApplicationBadgeCard.js";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
+import { Link } from "~/app/components/Link.js";
+import { AppLink } from "./AppLink.js";
+import { appsAnchor } from "./anchor.js";
 import { ColorText } from "./ColorText.js";
 import { Description } from "./Description.js";
 import { Headline } from "./Headline.js";
@@ -22,18 +24,21 @@ export const Splash = ({ children }: Props): JSX.Element => {
   return (
     <section className={styles.root}>
       <div className={styles.headlineContainer}>
-        <Headline className={styles.headline}>
+        <Headline className={styles.headline} primary>
           <ColorText color="green">Discover</ColorText>,{" "}
           <ColorText color="blue">Grasp</ColorText>,{" "}
           <ColorText color="red">Expand</ColorText> Vocabulary
         </Headline>
         <Description className={styles.description}>
-          Explore {configuration.name}, the AI-driven English dictionary for
-          vocabulary growth. Enjoy swift searches, real-world examples, seamless
-          history, personalized word lists, and adaptive flashcards. Master
-          language effortlessly across devices.
+          {configuration.name} is a fast English dictionary with AI-generated
+          examples, a thesaurus, word lists, and flashcards.
         </Description>
-        <ApplicationBadgeCard className={styles.applicationBadges} />
+        <div className={styles.actions}>
+          <AppLink>Open Web App</AppLink>
+          <a className={styles.platforms} href={`#${appsAnchor}`}>
+            Available on the web, Android, iOS, and Windows
+          </a>
+        </div>
       </div>
       <div className={styles.demo}>
         {[
@@ -45,6 +50,14 @@ export const Splash = ({ children }: Props): JSX.Element => {
           className={styles.searchBar}
           onSubmit={(word) => navigate(`/about/${word}`)}
         />
+        <p className={styles.suggestions}>
+          Try:
+          {configuration.about.suggestedWords.map((word) => (
+            <Link key={word} prefetch="intent" to={`/about/${word}`}>
+              {word}
+            </Link>
+          ))}
+        </p>
         <div className={styles.wordDefinition}>{children}</div>
       </div>
     </section>

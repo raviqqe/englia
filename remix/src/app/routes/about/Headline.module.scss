@@ -2,16 +2,29 @@
 
 .root {
   font-family: "Montserrat Variable", sans-serif;
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-weight: 800;
   line-height: 1.1;
+  text-wrap: balance;
   margin: 0;
 
   @media (max-width: $tablet-width) {
-    font-size: 3.5rem;
+    font-size: 2.2rem;
   }
 
   @media (max-width: $phone-width) {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
+  }
+
+  &.primary {
+    font-size: 4rem;
+
+    @media (max-width: $tablet-width) {
+      font-size: 3.5rem;
+    }
+
+    @media (max-width: $phone-width) {
+      font-size: 2.5rem;
+    }
   }
 }

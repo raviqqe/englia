@@ -19,6 +19,24 @@
     "partsOfSpeech": ["noun", "verb"]
   },
   "loaderWord": "loader",
+  "about": {
+    "suggestedWords": ["serendipity", "ephemeral", "ubiquitous"],
+    "featuredWords": [
+      "eloquent",
+      "resilient",
+      "nostalgia",
+      "wanderlust",
+      "meticulous",
+      "candid",
+      "luminous",
+      "whimsical"
+    ],
+    "flashcard": {
+      "word": "astound",
+      "partOfSpeech": "verb",
+      "description": "To astonish, bewilder or dazzle."
+    }
+  },
   "limit": {
     "wordLength": 64
   },

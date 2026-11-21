@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ApplicationLogo } from "~/app/components/ApplicationLogo.js";
 import { ApplicationName } from "~/app/components/ApplicationName.js";
 import { AppLink } from "./AppLink.js";
+import { appsAnchor, featuresAnchor } from "./anchor.js";
 import styles from "./Header.module.scss";
 
 const logoSize = 42;
@@ -12,12 +13,13 @@ export const Header = (): JSX.Element => (
     <div className={styles.leftContainer}>
       <Link className={styles.titleContainer} prefetch="viewport" to="/about">
         <ApplicationLogo className={styles.icon} size={logoSize} />
-        <h1 className={styles.title}>
-          <ApplicationName />
-        </h1>
+        <ApplicationName className={styles.title} />
       </Link>
-      <div className={styles.links}>{/* TODO Put links. */}</div>
+      <nav className={styles.links}>
+        <a href={`#${featuresAnchor}`}>Features</a>
+        <a href={`#${appsAnchor}`}>Apps</a>
+      </nav>
     </div>
-    <AppLink />
+    <AppLink>Get Started</AppLink>
   </header>
 );

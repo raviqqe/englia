@@ -20,6 +20,10 @@
   overflow: hidden scroll;
   position: relative;
 
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
   @media (max-width: $phone-width) {
     gap: 0;
   }

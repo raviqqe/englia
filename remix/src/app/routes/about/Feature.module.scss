@@ -1,5 +1,6 @@
 @use "sass:color";
 @use "../../colors.module.scss" as *;
+@use "../../system.module.scss" as *;
 
 @function background-color($color) {
   @return linear-gradient(
@@ -12,14 +13,11 @@
 
 .root {
   display: flex;
-  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  padding: 4rem max(3rem, 15%);
+  padding: 5rem max(3rem, 15%);
   gap: 3rem;
   overflow: hidden;
-  background-color: var(--primary-surface-color);
-  box-shadow: 0 -0.2rem 0.5rem var(--shadow-color);
 
   &.green {
     background: #{background-color($green-color)};
@@ -33,21 +31,39 @@
     background: #{background-color($blue-color)};
   }
 
-  &.bottom {
-    flex-direction: column;
-  }
-
   &.left {
     flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: $tablet-width) {
+    padding: 4rem 3rem;
+  }
+
+  @media (max-width: $phone-width) {
+    padding: 4rem 2rem;
   }
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 1rem;
-  box-sizing: border-box;
-  flex: 1.5;
+  flex: 3 1 24rem;
   max-width: 42rem;
+}
+
+.label {
+  font-family: "Montserrat Variable", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  flex: 1 1 20rem;
 }
