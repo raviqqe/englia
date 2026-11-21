@@ -195,3 +195,23 @@ it("does not highlight a variant", () => {
     },
   ]);
 });
+
+it("does not highlight a word matching a regular expression", () => {
+  expect(highlightWords("foo", ["fo."])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "foo",
+    },
+  ]);
+});
+
+it("does not highlight a word for an invalid regular expression", () => {
+  expect(highlightWords("foo", ["foo("])).toEqual([
+    {
+      highlighted: false,
+      isWord: true,
+      value: "foo",
+    },
+  ]);
+});
