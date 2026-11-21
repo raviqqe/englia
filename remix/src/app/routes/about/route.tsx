@@ -9,6 +9,7 @@ import {
 } from "react-router";
 import { Link } from "~/app/components/Link.js";
 import { Loading } from "~/app/components/Loading.js";
+import { generateOpenGraph } from "~/app/utility/server.js";
 import {
   buildCanonicalUrl,
   buildDefinitionUrl,
@@ -29,6 +30,15 @@ import { WordDemo } from "./WordDemo.js";
 
 export const meta: MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
+    ...generateOpenGraph({
+      description: configuration.description,
+      title: configuration.title,
+      url: buildCanonicalUrl("/about"),
+    }),
+    {
+      content: "summary",
+      name: "twitter:card",
+    },
     { title: configuration.title },
     {
       content: configuration.description,
