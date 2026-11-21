@@ -1,24 +1,4 @@
 {
-  "landing": {
-    "urls": [
-      "/definition/infinity?fake=true",
-      "/definition/dictionary?fake=true",
-      "/history?fake=true",
-      "/example?fake=true"
-    ],
-    "sizes": {
-      "phone": {
-        "width": 900,
-        "height": 1600,
-        "scale": 2
-      },
-      "desktop": {
-        "width": 2560,
-        "height": 1440,
-        "scale": 2
-      }
-    }
-  },
   "storeListing": {
     "urls": [
       "/marketing/word-search",
