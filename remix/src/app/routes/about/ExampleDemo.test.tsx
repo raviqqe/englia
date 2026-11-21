@@ -8,7 +8,7 @@ it("renders a title", () => {
   renderRouter(<ExampleDemo />);
 
   expect(screen.getByRole("heading").textContent).toBe(
-    `Examples of "${configuration.fake.example.word}"`,
+    `Examples of "${configuration.about.example.word}"`,
   );
 });
 
@@ -17,11 +17,11 @@ it("renders examples", () => {
 
   expect(
     screen.getAllByRole("listitem").map(({ textContent }) => textContent),
-  ).toEqual(configuration.fake.example.examples);
+  ).toEqual(configuration.about.example.examples);
 });
 
-it("prefetches no page in a viewport", () => {
+it("links no word", () => {
   renderRouter(<ExampleDemo />);
 
-  expect(IntersectionObserver).not.toHaveBeenCalled();
+  expect(screen.queryAllByRole("link")).toEqual([]);
 });

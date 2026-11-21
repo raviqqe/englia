@@ -9,11 +9,12 @@ export const ExampleDemo = (): JSX.Element => (
   <DefinitionComplement
     badge={<AiBadge />}
     className={styles.root}
-    title={`Examples of "${configuration.fake.example.word}"`}
+    title={`Examples of "${configuration.about.example.word}"`}
   >
     <AiExampleList
-      list={configuration.fake.example.examples.join("\n")}
-      words={[configuration.fake.example.word]}
+      linkDisabled
+      list={configuration.about.example.examples.join("\n")}
+      words={[configuration.about.example.word]}
     />
   </DefinitionComplement>
 );
