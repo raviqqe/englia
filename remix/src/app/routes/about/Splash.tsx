@@ -1,10 +1,11 @@
 import "@fontsource-variable/montserrat";
 import configuration from "@dictionary/application/configuration";
 import { map, range } from "@raviqqe/loscore";
-import type { JSX, ReactNode } from "react";
+import { Fragment, type JSX, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { SearchBar } from "~/app/components/client/SearchBar.js";
 import { Link } from "~/app/components/Link.js";
+import { AnchorLink } from "./AnchorLink.js";
 import { AppLink } from "./AppLink.js";
 import { appsAnchor } from "./anchor.js";
 import { ColorText } from "./ColorText.js";
@@ -35,9 +36,9 @@ export const Splash = ({ children }: Props): JSX.Element => {
         </Description>
         <div className={styles.actions}>
           <AppLink>Open Web App</AppLink>
-          <a className={styles.platforms} href={`#${appsAnchor}`}>
+          <AnchorLink anchor={appsAnchor} className={styles.platforms}>
             Available on the web, Android, iOS, and Windows
-          </a>
+          </AnchorLink>
         </div>
       </div>
       <div className={styles.demo}>
@@ -53,9 +54,12 @@ export const Splash = ({ children }: Props): JSX.Element => {
         <p className={styles.suggestions}>
           Try:
           {configuration.about.suggestedWords.map((word) => (
-            <Link key={word} prefetch="intent" to={`/about/${word}`}>
-              {word}
-            </Link>
+            <Fragment key={word}>
+              {" "}
+              <Link prefetch="intent" to={`/about/${word}`}>
+                {word}
+              </Link>
+            </Fragment>
           ))}
         </p>
         <div className={styles.wordDefinition}>{children}</div>

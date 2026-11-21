@@ -8,14 +8,14 @@ it("links to features", () => {
 
   expect(
     screen.getByRole("link", { name: "Features" }).getAttribute("href"),
-  ).toBe("#features");
+  ).toBe("/#features");
 });
 
 it("links to apps", () => {
   renderRouter(<Header />);
 
   expect(screen.getByRole("link", { name: "Apps" }).getAttribute("href")).toBe(
-    "#apps",
+    "/#apps",
   );
 });
 

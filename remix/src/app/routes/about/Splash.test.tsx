@@ -27,7 +27,7 @@ it("links to apps", () => {
 
   expect(
     screen.getByRole("link", { name: /Available on/ }).getAttribute("href"),
-  ).toBe("#apps");
+  ).toBe("/#apps");
 });
 
 it("suggests words to search", () => {
@@ -38,4 +38,12 @@ it("suggests words to search", () => {
       screen.getByRole("link", { name: word }).getAttribute("href"),
     ),
   ).toEqual(configuration.about.suggestedWords.map((word) => `/about/${word}`));
+});
+
+it("separates suggested words with spaces", () => {
+  renderRouter(<Splash>foo</Splash>);
+
+  expect(screen.getByText(/^Try:/).textContent).toBe(
+    `Try: ${configuration.about.suggestedWords.join(" ")}`,
+  );
 });
