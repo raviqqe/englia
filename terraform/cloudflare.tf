@@ -37,7 +37,7 @@ resource "cloudflare_bot_management" "main" {
 resource "cloudflare_zone_setting" "challenge_ttl" {
   zone_id    = cloudflare_zone.main.id
   setting_id = "challenge_ttl"
-  value      = 8 * 60 * 60
+  value      = 7 * 24 * 60 * 60
 }
 
 resource "cloudflare_dns_record" "google" {
