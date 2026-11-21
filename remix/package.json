@@ -13,7 +13,6 @@
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",
-    "build:screenshots:landing": "tsx src/scripts/build-landing-screenshots.ts",
     "build:screenshots:store-listing": "tsx src/scripts/build-store-listing-screenshots.ts",
     "analyze": "ANALYZE=true node --run build",
     "test": "vitest",

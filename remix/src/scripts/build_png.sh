@@ -29,12 +29,3 @@ sharp resize --optimize 300 300 <public/icon.png >public/microsoft-app-tile-icon
 for file in asset/*.jpg; do
   sharp greyscale --optimize --quality 1 <$file >public/$(basename ${file%.*}.webp)
 done
-
-for file in \
-  asset/screenshots/landing/phone/dictionary.webp \
-  asset/screenshots/landing/desktop/dictionary.webp; do
-  destination=$(echo $file | sed s/asset/public/)
-
-  mkdir -p $(dirname $destination)
-  cp $file $destination
-done
