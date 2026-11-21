@@ -1,3 +1,4 @@
+import { escapeRegExp } from "es-toolkit";
 import { type Token, tokenize } from "./tokenization.js";
 
 const separator = /[ -]/;
@@ -12,7 +13,10 @@ export const highlightWords = (
 ): HighlightToken[] => {
   const patterns = words.map((word) => ({
     componentCount: word.split(separator).length,
-    pattern: new RegExp(`^${word.replace(separator, "[ -]?")}$`, "i"),
+    pattern: new RegExp(
+      `^${escapeRegExp(word).replace(separator, "[ -]?")}$`,
+      "i",
+    ),
   }));
 
   const textWords = tokenize(text);
