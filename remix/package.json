@@ -70,7 +70,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "content-security-policy-builder": "^2.3.0",
     "firebase-tools": "^15.36.0",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "sass-embedded": "^1.108.2",
     "sharp-cli": "^6.1.0",
     "svgo": "^4.1.0",
