@@ -1,22 +1,17 @@
-import { fireEvent, screen } from "@testing-library/react";
-import type { JSX } from "react";
-import { useNavigationType } from "react-router";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { renderRouter } from "~/app/utility/test.js";
 import { AnchorLink } from "./AnchorLink.js";
 
-const NavigationType = (): JSX.Element => <p>{useNavigationType()}</p>;
-
 it("links to an anchor", () => {
-  renderRouter(<AnchorLink anchor="foo">bar</AnchorLink>);
+  render(<AnchorLink anchor="foo">bar</AnchorLink>);
 
   expect(screen.getByRole("link", { name: "bar" }).getAttribute("href")).toBe(
-    "/#foo",
+    "#foo",
   );
 });
 
 it("renders a class name", () => {
-  renderRouter(
+  render(
     <AnchorLink anchor="foo" className="baz">
       bar
     </AnchorLink>,
@@ -25,15 +20,24 @@ it("renders a class name", () => {
   expect(screen.getByRole("link", { name: "bar" }).className).toBe("baz");
 });
 
-it("replaces a history entry on a click", async () => {
-  renderRouter(
-    <>
-      <AnchorLink anchor="foo">bar</AnchorLink>
-      <NavigationType />
-    </>,
+it("replaces a history entry on a click", () => {
+  render(<AnchorLink anchor="foo">bar</AnchorLink>);
+
+  const { length } = window.history;
+
+  expect(fireEvent.click(screen.getByRole("link", { name: "bar" }))).toBe(
+    false,
   );
+  expect(window.location.hash).toBe("#foo");
+  expect(window.history.length).toBe(length);
+});
 
-  fireEvent.click(screen.getByRole("link", { name: "bar" }));
+it("leaves a click with a modifier key to a browser", () => {
+  render(<AnchorLink anchor="foo">bar</AnchorLink>);
 
-  expect(await screen.findByText("REPLACE")).toBeTruthy();
+  expect(
+    fireEvent.click(screen.getByRole("link", { name: "bar" }), {
+      metaKey: true,
+    }),
+  ).toBe(true);
 });

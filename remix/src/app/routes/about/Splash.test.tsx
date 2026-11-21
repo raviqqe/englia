@@ -27,7 +27,7 @@ it("links to apps", () => {
 
   expect(
     screen.getByRole("link", { name: /Available on/ }).getAttribute("href"),
-  ).toBe("/#apps");
+  ).toBe("#apps");
 });
 
 it("suggests words to search", () => {
