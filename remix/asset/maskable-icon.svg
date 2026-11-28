@@ -51,7 +51,7 @@
     <rect
       height="359.83331"
       id="rect376"
-      style="fill:#4c7e80;fill-rule:evenodd;stroke-width:15.9375;stroke-miterlimit:100000"
+      style="fill: #4c7e80; fill-rule: evenodd; stroke-width: 15.9375; stroke-miterlimit: 100000;"
       width="359.83331"
       x="-95.250008"
       y="-95.249992"
@@ -60,12 +60,12 @@
       <path
         d="M 15.875003,58.208334 V 206.375 H 164.04167 V 58.208334 Z M 49.362881,160.56591 a 12.321259,12.32126 0 0 1 12.321212,12.32121 12.321259,12.32126 0 0 1 -12.321212,12.32122 12.321259,12.32126 0 0 1 -12.321212,-12.32122 12.321259,12.32126 0 0 1 12.321212,-12.32121 z m 81.190909,0 a 12.321259,12.32126 0 0 1 12.32122,12.32121 12.321259,12.32126 0 0 1 -12.32122,12.32122 12.321259,12.32126 0 0 1 -12.32121,-12.32122 12.321259,12.32126 0 0 1 12.32121,-12.32121 z"
         id="rect236"
-        style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-linejoin:bevel;stroke-miterlimit:0;stroke-dasharray:none"
+        style="fill: #ffffff; fill-opacity: 1; fill-rule: evenodd; stroke: none; stroke-width: 0; stroke-linejoin: bevel; stroke-miterlimit: 0; stroke-dasharray: none;"
       />
       <path
         d="M 52.916664,21.166667 H 201.08333 v 148.166673 0 0"
         id="path4060"
-        style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:100000;stroke-dasharray:none;stroke-opacity:1"
+        style="fill: none; fill-opacity: 1; fill-rule: evenodd; stroke: #ffffff; stroke-width: 15; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 100000; stroke-dasharray: none; stroke-opacity: 1;"
       />
     </g>
   </g>
