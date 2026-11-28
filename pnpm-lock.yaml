@@ -255,8 +255,8 @@ importers:
         specifier: ^0.6.13
         version: 0.6.13(valibot@1.5.0(typescript@7.0.2))(zod@4.6.7)
       openai:
-        specifier: ^7.59.0
-        version: 7.59.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7)
+        specifier: ^7.64.0
+        version: 7.64.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7)
       react-device-detect:
         specifier: ^2.2.3
         version: 2.2.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -432,8 +432,8 @@ importers:
         specifier: ^0.6.13
         version: 0.6.13(valibot@1.5.0(typescript@7.0.2))(zod@4.6.7)
       openai:
-        specifier: ^7.59.0
-        version: 7.59.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7)
+        specifier: ^7.64.0
+        version: 7.64.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -5927,8 +5927,8 @@ packages:
     resolution: {integrity: sha512-IFenVPgF70fSm1keSd2iDBIDIBZkroLeuffXq+wKTzTJlBpesFWojV9lb8mzOfaAzM1sr7HQHuO0vtV0zYekGg==}
     engines: {node: '>=8'}
 
-  openai@7.59.0:
-    resolution: {integrity: sha512-wPYKJkLPFEdNJ2tThSg4jE1Ptsv4X3u8g8LIvu0Qz/UIhsKeCzl73rl48PtQsDVrJL/ku0liXOsbyd2TsRsPJw==}
+  openai@7.64.0:
+    resolution: {integrity: sha512-2CpWvKic4bayEcX1uHhYc1KWauVIlV9e/8K8VVnvbosqL4En0OtesbY2qFCZHFF9X4dT1BKW4Dr+ncep9bh3Dw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -13377,7 +13377,7 @@ snapshots:
     dependencies:
       is-wsl: 1.1.0
 
-  openai@7.59.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7):
+  openai@7.64.0(google-auth-library@11.1.0(supports-color@10.2.2))(undici@8.12.3)(ws@8.22.0)(zod@4.6.7):
     optionalDependencies:
       google-auth-library: 11.1.0(supports-color@10.2.2)
       undici: 8.12.3
