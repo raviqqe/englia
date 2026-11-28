@@ -25,6 +25,16 @@
       "linter": {
         "enabled": false
       }
+    },
+    {
+      "includes": ["**/seobilityverify_*.html"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
     }
   ]
 }
