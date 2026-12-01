@@ -64,7 +64,7 @@
     "onerpc": "^0.6.13",
     "openai": "^7.64.0",
     "react-device-detect": "^2.2.3",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tiny-async-pool": "^2.1.0",
     "valibot": "^1.5.0"
   },
