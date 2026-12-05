@@ -19,13 +19,13 @@
     "test": "vitest"
   },
   "dependencies": {
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
     "@raviqqe/tsconfig": "^3.0.5",
     "@rslib/core": "^1.1.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }
