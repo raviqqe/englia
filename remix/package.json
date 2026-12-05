@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.5",
     "@react-router/dev": "^8.5.3",
