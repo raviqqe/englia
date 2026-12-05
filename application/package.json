@@ -69,7 +69,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@rslib/core": "^1.0.7",
+    "@rslib/core": "^1.1.0",
     "@types/node": "^26.6.7",
     "@types/tiny-async-pool": "^2.0.3",
     "tsx": "^4.23.15",
