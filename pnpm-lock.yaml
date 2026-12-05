@@ -195,8 +195,8 @@ importers:
   android:
     devDependencies:
       '@bubblewrap/cli':
-        specifier: ^1.27.0
-        version: 1.27.0(@types/node@18.19.130)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^1.28.1
+        version: 1.28.1(@types/node@26.6.7)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
 
   application:
     dependencies:
@@ -809,17 +809,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@bubblewrap/cli@1.27.0':
-    resolution: {integrity: sha512-oVBcgpKstGKR6coeEZk7H5gM6tuPwx67hpwUE/g287r5ErKvQ8IUBQur/8JKKIAwAemCxOgB9IwytOf59vEZ6g==}
+  '@bubblewrap/cli@1.28.1':
+    resolution: {integrity: sha512-bmoIyRRGXSXRyRLN6dmjkM2eNXRLKFWksdK9bUPj9OepyoW4v+qoLrdNxAIYgafeJRntPVlWusf+oajvsX0u9g==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  '@bubblewrap/core@1.27.0':
-    resolution: {integrity: sha512-q37k87id2At916BfQT8Wta/dkeHsMo50stgfo4kGLFck89njGr/aXR90qINsMKXF3pCNhaI+IdD6g8TKSqom3g==}
+  '@bubblewrap/core@1.28.1':
+    resolution: {integrity: sha512-m1Ga34eMFbbSHZ6hFEdv11KiHltsU2lEkdoUHfX7lpcLLN4nbsHO749rslGXhKExmR11X0SEbYEyTWLSoG62YA==}
     engines: {node: '>=18.0.0'}
 
-  '@bubblewrap/validator@1.26.0':
-    resolution: {integrity: sha512-+cI0ILLm8UMNynENAL2gsw9fd6HSWCtxHnfANcubd5oRSuxYC1ZppvFE5B5UKRtd4HpJbGNR1hoTMAYriOxOQg==}
+  '@bubblewrap/validator@1.28.1':
+    resolution: {integrity: sha512-MKSryuXD8lUWDhq+1o2eme4vpHgbwwfMvWzkxpj1u1SPWObRZpQ8HdtPEmLcnjeS7GrOFO/hvv2uIrSEnkLjKw==}
     engines: {node: '>=18.0.0'}
 
   '@bufbuild/protobuf@2.13.0':
@@ -2306,11 +2306,11 @@ packages:
     peerDependencies:
       react: ^19.2.0
 
-  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261105':
-    resolution: {integrity: sha512-qgPPkGyz/L3jg0KOdRQL07XR905p69vSgyY6dASVTdQ+16+aITQEFizh1Wq7dudr1UOd4x86u9AWB+hXy1I6Qw==}
+  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261130':
+    resolution: {integrity: sha512-JcUN4GgOQ7biUNb5HFQUbx9TQnOtFBMbKlCboZR7Y38RpHhI44CYoABafiO4jZg6xTIvU0deHNbDh3h4mb+GFg==}
 
-  '@maxim_mazurok/gapi.client.discovery-v1@0.6.20200806':
-    resolution: {integrity: sha512-QN6aGmIbLXcJW0SEf8tz9UWCpQTBMy2u4xSuZ04YofzMGknhWwMeUecySLntCZYAEstHzDoSgwxCf5Gb8GqIRQ==}
+  '@maxim_mazurok/gapi.client.discovery-v1@0.7.20200806':
+    resolution: {integrity: sha512-riyqpg72xKEGq/J0537prHI8MBKW7EnXrtoOkqWR+MJ+INP5v84GLIIt/NNZn8njtjO7UQyyisCa58YgQXJYGg==}
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
@@ -3355,9 +3355,6 @@ packages:
   '@types/inquirer@8.2.13':
     resolution: {integrity: sha512-shSvl3mn4Z8AK627kA1vx8PYkyH6CdIjV5NYYj7a0xIxzmG3ZgzEpzCi3CWfktjAlq+0Z0wHJGtWNiACaYpeOg==}
 
-  '@types/inquirer@9.0.10':
-    resolution: {integrity: sha512-vFW2WbXwO9eZpRT5GJGFJ/shgyMNnYozmnjakt9jCQSS1lvqX8pZEQMjJ9RdDPct/YxwciQ8+V8OYn9euIrZDA==}
-
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
@@ -3631,10 +3628,6 @@ packages:
     resolution: {integrity: sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==}
     engines: {node: '>=0.4.0'}
     hasBin: true
-
-  agent-base@6.0.2:
-    resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
-    engines: {node: '>= 6.0.0'}
 
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
@@ -4739,9 +4732,6 @@ packages:
   fast-fifo@1.3.2:
     resolution: {integrity: sha512-/d9sfos4yxzpwkDkuN7k2SqFKtYNmCTzgfEpz82x34IM9/zc8KGxQoXg1liNC/izpRM/MBdt44Nmx41ZWqk+FQ==}
 
-  fast-text-encoding@1.0.6:
-    resolution: {integrity: sha512-VhXlQgj9ioXCqGstD37E/HBeqEGV/qOD/kmbVG8h5xKBYvM1L3lR1Zn4555cQ8GkYbJa8aJSipLPndE1k6zK2w==}
-
   fast-uri@3.1.9:
     resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
@@ -4891,10 +4881,6 @@ packages:
     resolution: {integrity: sha512-/gZffu4ykarLrCiP3Ygsa86UAo1E5vEVlvTrpkKywXSbP9Xhln3oSp9QSV57gEq3JFFpGJ4GZ+5zdEp3FcUh4w==}
     engines: {node: '>= 0.6.0'}
 
-  gaxios@4.3.3:
-    resolution: {integrity: sha512-gSaYYIO1Y3wUtdfHmjDUZ8LWaxJQpiavzbF5Kq53akSzvmVg0RfyOcFDbO1KJ/KCGRFz2qG+lS81F0nkr7cRJA==}
-    engines: {node: '>=10'}
-
   gaxios@6.7.1:
     resolution: {integrity: sha512-LDODD4TMYx7XXdpwxAVRAIAuB0bzv0s+ywFonY46k126qzQHT9ygyoa9tncmOiQmmDrik65UYsEkv3lbfqQ3yQ==}
     engines: {node: '>=14'}
@@ -4910,10 +4896,6 @@ packages:
   gaxios@8.1.0:
     resolution: {integrity: sha512-H9nnqKg0qXk/RePNnzn7RaUGkn0xp5Px426E1pyxdkKRrv4+tydmWsBh9lvHLXUCNutDE9INQ0bkP4J7ZGxErA==}
     engines: {node: '>=22'}
-
-  gcp-metadata@4.3.1:
-    resolution: {integrity: sha512-x850LS5N7V1F3UcV7PoupzGsyD6iVwTVvsh3tbXfkctZnBnjW5yu5z1/3k3SehF7TyoTIe78rJs02GMMy+LF+A==}
-    engines: {node: '>=10'}
 
   gcp-metadata@6.1.1:
     resolution: {integrity: sha512-a4tiq7E0/5fTjxPAaH4jpjkSv/uCaU2p5KC6HVGrvl0cDjA8iBZv4vv1gyzlmK0ZUKqwpOyQMKzZQe3lTit77A==}
@@ -5005,10 +4987,6 @@ packages:
     resolution: {integrity: sha512-YIBq5KNoHQrZ9PM4PeodDBqqBGlSTIxh1zibN8u3zNIO9UJg8gvKuCpdKV7fWXhsZ2zRkU6FhGrgKNgLJ2IRgw==}
     engines: {node: '>=22'}
 
-  google-auth-library@7.14.1:
-    resolution: {integrity: sha512-5Rk7iLNDFhFeBYc3s8l1CqzbEBcdhwR193RlD4vSNFajIcINKI8W8P0JLmBpwymHqqWbX34pJDQu39cSy/6RsA==}
-    engines: {node: '>=10'}
-
   google-auth-library@9.15.1:
     resolution: {integrity: sha512-Jb6Z0+nvECVz+2lzSMt9u98UsoakXxA2HGHMCxh+so3n90XgYWkq5dur19JAJV7ONiJY22yBTyJB1TSkvPq9Ng==}
     engines: {node: '>=14'}
@@ -5037,23 +5015,17 @@ packages:
     resolution: {integrity: sha512-HMhaQghlOTvbcb3c4T5jmmOMtG3JUF1iOQMezaJXL86CDS+Tm2vHd0IeLFRAx3+ewd+bo9E1HFHoy17X5aJa9A==}
     engines: {node: '>=22'}
 
-  google-p12-pem@3.1.4:
-    resolution: {integrity: sha512-HHuHmkLgwjdmVRngf5+gSmpkyaRI6QmOg77J8tkNBHhNEI62sGHyw4/+UkgyZEI7h84NbWprXDJ+sa3xOYFvTg==}
-    engines: {node: '>=10'}
-    deprecated: Package is no longer maintained
-    hasBin: true
-
-  googleapis-common@5.1.0:
-    resolution: {integrity: sha512-RXrif+Gzhq1QAzfjxulbGvAY3FPj8zq/CYcvgjzDbaBNCD6bUl+86I7mUs4DKWHGruuK26ijjR/eDpWIDgNROA==}
-    engines: {node: '>=10.10.0'}
+  googleapis-common@8.0.3:
+    resolution: {integrity: sha512-7g1yzQKx0mmNTjiK0H9dJ8eqKqDBveES9vLHeg5neb3BMQy/d1oQefIMhIpOVT8a+f+LOcixMEdRbFIW/cQUJw==}
+    engines: {node: '>=18'}
 
   googleapis-common@9.1.0:
     resolution: {integrity: sha512-UJBElspYPJb0+fI8q0LxARw1hPnwd9yd5NqhKqEUPxjhnB1jdsRP7rlRTBp69JS5Vo10bCiRE9+ISsIG2A+Ttg==}
     engines: {node: '>=22'}
 
-  googleapis@81.0.0:
-    resolution: {integrity: sha512-PV4A3PWbOFkm44k4jk1I4ixFsfwc9dZWthfyGkU3322l0HMx2AYIuYqqN9vqQPlD734fTz4MOetETtQ0pH4KTg==}
-    engines: {node: '>=10'}
+  googleapis@173.0.0:
+    resolution: {integrity: sha512-xEJJYLZ4qeenVyfzispNfRjCe9bsv7CzBv5zYFLvScOze9snJ8S9W6hjQ729CWPQt5mvn/JrcRaCHzQiukt0ng==}
+    engines: {node: '>=18'}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -5064,10 +5036,6 @@ packages:
 
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
-
-  gtoken@5.3.2:
-    resolution: {integrity: sha512-gkvEKREW7dXWF8NV8pVrKfW7WqReAmjjkMBh6lNCCGOM4ucS0r0YyXXl0r/9Yj8wcW/32ISkfc8h5mPTDbtifQ==}
-    engines: {node: '>=10'}
 
   gtoken@7.1.0:
     resolution: {integrity: sha512-pCcEwRi+TKpMlxAQObHDQ56KawURgyAf6jtIY046fJ5tIv3zDe/LEIubckAO8fj6JnAxLdmWkUfNyulQ2iKdEw==}
@@ -5146,10 +5114,6 @@ packages:
     resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
     engines: {node: '>= 14'}
 
-  https-proxy-agent@5.0.1:
-    resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
-    engines: {node: '>= 6'}
-
   https-proxy-agent@7.0.6:
     resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
     engines: {node: '>= 14'}
@@ -5227,10 +5191,6 @@ packages:
   inquirer@8.2.7:
     resolution: {integrity: sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA==}
     engines: {node: '>=12.0.0'}
-
-  inquirer@9.3.8:
-    resolution: {integrity: sha512-pFGGdaHrmRKMh4WoDDSowddgjT1Vkl90atobmTeSmcPGdYiwikch/m/Ef5wRaiamHejtw0cUUMMerzDUXCci2w==}
-    engines: {node: '>=18'}
 
   install-artifact-from-github@1.8.1:
     resolution: {integrity: sha512-lV8dRlR/3i6Tk4X9agaqhMRY6ScVU3YOuKse0VRnP9+rUWfImeCjo1TeAefXEauNVF3a8QgOb6jW3CZJetVopw==}
@@ -5633,10 +5593,6 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lru-cache@6.0.0:
-    resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
-    engines: {node: '>=10'}
-
   lru-cache@7.18.3:
     resolution: {integrity: sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA==}
     engines: {node: '>=12'}
@@ -5931,10 +5887,6 @@ packages:
   mute-stream@0.0.8:
     resolution: {integrity: sha512-nnbWWOkoWyUsTjKrhgD0dcz22mdkSnpYqbEjIm2nhwhuxlSkpywJmBo8h0ZqJdkp73mb90SssHkN4rsRaBAfAA==}
 
-  mute-stream@1.0.0:
-    resolution: {integrity: sha512-avsJQhyd+680gKXyG/sQc0nXaC6rBkPOfyHYcFb9+hdkqQkR9bdnkJ0AMZhke0oesPqIO+mFFJ+IdBc7mst4IA==}
-    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
-
   mute-stream@2.0.0:
     resolution: {integrity: sha512-WWdIxpyjEn+FhQJQQv9aQAYlHoNVdzIzUySNV1gHUPDSdZJ3yZn7pAAbQcV7B56Mvu881q9FZV+0Vx2xC44VWA==}
     engines: {node: ^18.17.0 || >=20.5.0}
@@ -6004,10 +5956,6 @@ packages:
   node-fetch@3.3.2:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
-
-  node-forge@1.4.4:
-    resolution: {integrity: sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==}
-    engines: {node: '>= 6.13.0'}
 
   node-gyp@13.0.2:
     resolution: {integrity: sha512-SXTvw3PxznpowYhJSOD9mVQBgDaCTWXffX+wQZsQ7PbcTV86TsXCUcSZhHnskFQvrvn/OdSzJPMsptT2pIj9ww==}
@@ -6722,10 +6670,6 @@ packages:
 
   run-async@2.4.1:
     resolution: {integrity: sha512-tvVnVv01b8c1RrA6Ep7JkStj85Guv/YrMcwqYQnwjsAS2cTmmPGBBjAjpCW7RrSodNSoE2/qg9O4bceNvUuDgQ==}
-    engines: {node: '>=0.12.0'}
-
-  run-async@3.0.0:
-    resolution: {integrity: sha512-540WwVDOMxA6dN6We19EcT9sc3hkXPw5mzRNGM3FkdN/vtE9NFvj5lFAPNwUDmJjXidm3v7TC1cTE7t17Ulm1Q==}
     engines: {node: '>=0.12.0'}
 
   rxjs@7.8.2:
@@ -7456,11 +7400,6 @@ packages:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
 
-  uuid@8.3.2:
-    resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
-    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-    hasBin: true
-
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
     deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
@@ -7768,9 +7707,6 @@ packages:
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
-  yallist@4.0.0:
-    resolution: {integrity: sha512-3wdGidZyq5PB084XLES5TpOSRA3wjXAlIWMhum2kRcv/41Sn2emQ0dycQW4uZXLejwKvg6EsvbdlVL+FYEct7A==}
-
   yallist@5.0.0:
     resolution: {integrity: sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==}
     engines: {node: '>=18'}
@@ -8031,10 +7967,10 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.9':
     optional: true
 
-  '@bubblewrap/cli@1.27.0(@types/node@18.19.130)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@bubblewrap/cli@1.28.1(@types/node@26.6.7)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@bubblewrap/core': 1.27.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@bubblewrap/validator': 1.26.0
+      '@bubblewrap/core': 1.28.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      '@bubblewrap/validator': 1.28.1
       '@types/cli-progress': 3.11.6
       '@types/color': 3.0.7
       '@types/inquirer': 8.2.13
@@ -8045,10 +7981,10 @@ snapshots:
       cli-progress: 3.12.0
       color: 3.2.1
       colors: 1.4.0
-      inquirer: 8.2.7(@types/node@18.19.130)
+      inquirer: 8.2.7(@types/node@26.6.7)
       mime-types: 2.1.35
       minimist: 1.2.8
-      semver: 7.8.5
+      semver: 7.8.6
       valid-url: 1.0.9
     transitivePeerDependencies:
       - '@types/node'
@@ -8056,13 +7992,12 @@ snapshots:
       - encoding
       - supports-color
 
-  '@bubblewrap/core@1.27.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@bubblewrap/core@1.28.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@resvg/resvg-js': 2.6.2
       '@types/color': 3.0.7
       '@types/extract-zip': 1.6.2
       '@types/gapi.client.androidpublisher': 3.0.2
-      '@types/inquirer': 9.0.10
       '@types/lodash': 4.17.27
       '@types/mime-types': 2.1.4
       '@types/node': 18.19.130
@@ -8072,8 +8007,7 @@ snapshots:
       color: 3.2.1
       extract-zip: 1.7.0(supports-color@10.2.2)
       fetch-h2: 2.5.1
-      googleapis: 81.0.0(supports-color@10.2.2)
-      inquirer: 9.3.8(@types/node@18.19.130)
+      googleapis: 173.0.0(supports-color@10.2.2)
       jimp: 0.22.12(debug@4.4.3(supports-color@10.2.2))
       lodash: 4.18.1
       mime-types: 2.1.35
@@ -8085,7 +8019,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@bubblewrap/validator@1.26.0':
+  '@bubblewrap/validator@1.28.1':
     dependencies:
       '@types/node-fetch': 2.6.13
       node-fetch: 2.7.0
@@ -9167,13 +9101,6 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.7
 
-  '@inquirer/external-editor@1.0.3(@types/node@18.19.130)':
-    dependencies:
-      chardet: 2.2.0
-      iconv-lite: 0.7.3
-    optionalDependencies:
-      '@types/node': 18.19.130
-
   '@inquirer/external-editor@1.0.3(@types/node@26.6.7)':
     dependencies:
       chardet: 2.2.0
@@ -9512,12 +9439,12 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261105':
+  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261130':
     dependencies:
       '@types/gapi.client': 1.0.8
       '@types/gapi.client.discovery-v1': 0.0.4
 
-  '@maxim_mazurok/gapi.client.discovery-v1@0.6.20200806':
+  '@maxim_mazurok/gapi.client.discovery-v1@0.7.20200806':
     dependencies:
       '@types/gapi.client': 1.0.8
       '@types/gapi.client.discovery-v1': 0.0.4
@@ -10411,11 +10338,11 @@ snapshots:
 
   '@types/gapi.client.androidpublisher@3.0.2':
     dependencies:
-      '@maxim_mazurok/gapi.client.androidpublisher-v3': 0.5.20261105
+      '@maxim_mazurok/gapi.client.androidpublisher-v3': 0.5.20261130
 
   '@types/gapi.client.discovery-v1@0.0.4':
     dependencies:
-      '@maxim_mazurok/gapi.client.discovery-v1': 0.6.20200806
+      '@maxim_mazurok/gapi.client.discovery-v1': 0.7.20200806
 
   '@types/gapi.client@1.0.8': {}
 
@@ -10424,11 +10351,6 @@ snapshots:
       '@types/unist': 3.0.3
 
   '@types/inquirer@8.2.13':
-    dependencies:
-      '@types/through': 0.0.33
-      rxjs: 7.8.2
-
-  '@types/inquirer@9.0.10':
     dependencies:
       '@types/through': 0.0.33
       rxjs: 7.8.2
@@ -10456,7 +10378,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 26.6.7
+      '@types/node': 18.19.130
       form-data: 4.0.6
 
   '@types/node@16.9.1': {}
@@ -10624,12 +10546,6 @@ snapshots:
   acorn@8.15.0: {}
 
   acorn@8.16.0: {}
-
-  agent-base@6.0.2(supports-color@10.2.2):
-    dependencies:
-      debug: 4.4.3(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
 
   agent-base@7.1.4: {}
 
@@ -11802,8 +11718,6 @@ snapshots:
 
   fast-fifo@1.3.2: {}
 
-  fast-text-encoding@1.0.6: {}
-
   fast-uri@3.1.9: {}
 
   fast-xml-builder@1.3.2:
@@ -12098,17 +12012,6 @@ snapshots:
 
   fuzzy@0.1.3: {}
 
-  gaxios@4.3.3(supports-color@10.2.2):
-    dependencies:
-      abort-controller: 3.0.0
-      extend: 3.0.2
-      https-proxy-agent: 5.0.1(supports-color@10.2.2)
-      is-stream: 2.0.1
-      node-fetch: 2.7.0
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-
   gaxios@6.7.1(supports-color@10.2.2):
     dependencies:
       extend: 3.0.2
@@ -12143,14 +12046,6 @@ snapshots:
       https-proxy-agent: 7.0.6(supports-color@10.2.2)
       node-fetch: 3.3.2
     transitivePeerDependencies:
-      - supports-color
-
-  gcp-metadata@4.3.1(supports-color@10.2.2):
-    dependencies:
-      gaxios: 4.3.3(supports-color@10.2.2)
-      json-bigint: 1.0.0
-    transitivePeerDependencies:
-      - encoding
       - supports-color
 
   gcp-metadata@6.1.1(supports-color@10.2.2):
@@ -12277,9 +12172,9 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       ecdsa-sig-formatter: 1.0.11
-      gaxios: 7.3.1(supports-color@10.2.2)
+      gaxios: 7.1.3(supports-color@10.2.2)
       gcp-metadata: 8.1.4(supports-color@10.2.2)
-      google-logging-utils: 1.2.0
+      google-logging-utils: 1.1.3
       gtoken: 8.0.0(supports-color@10.2.2)
       jws: 4.0.1
     transitivePeerDependencies:
@@ -12305,21 +12200,6 @@ snapshots:
       google-logging-utils: 2.0.1
       jws: 4.0.1
     transitivePeerDependencies:
-      - supports-color
-
-  google-auth-library@7.14.1(supports-color@10.2.2):
-    dependencies:
-      arrify: 2.0.1
-      base64-js: 1.5.1
-      ecdsa-sig-formatter: 1.0.11
-      fast-text-encoding: 1.0.6
-      gaxios: 4.3.3(supports-color@10.2.2)
-      gcp-metadata: 4.3.1(supports-color@10.2.2)
-      gtoken: 5.3.2(supports-color@10.2.2)
-      jws: 4.0.1
-      lru-cache: 6.0.0
-    transitivePeerDependencies:
-      - encoding
       - supports-color
 
   google-auth-library@9.15.1(supports-color@10.2.2):
@@ -12375,20 +12255,15 @@ snapshots:
 
   google-logging-utils@2.0.1: {}
 
-  google-p12-pem@3.1.4:
-    dependencies:
-      node-forge: 1.4.4
-
-  googleapis-common@5.1.0(supports-color@10.2.2):
+  googleapis-common@8.0.3(supports-color@10.2.2):
     dependencies:
       extend: 3.0.2
-      gaxios: 4.3.3(supports-color@10.2.2)
-      google-auth-library: 7.14.1(supports-color@10.2.2)
+      gaxios: 7.1.3(supports-color@10.2.2)
+      google-auth-library: 10.5.0(supports-color@10.2.2)
+      google-logging-utils: 1.1.3
       qs: 6.16.0
       url-template: 2.0.8
-      uuid: 8.3.2
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   googleapis-common@9.1.0(supports-color@10.2.2):
@@ -12402,12 +12277,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  googleapis@81.0.0(supports-color@10.2.2):
+  googleapis@173.0.0(supports-color@10.2.2):
     dependencies:
-      google-auth-library: 7.14.1(supports-color@10.2.2)
-      googleapis-common: 5.1.0(supports-color@10.2.2)
+      google-auth-library: 10.9.1(supports-color@10.2.2)
+      googleapis-common: 8.0.3(supports-color@10.2.2)
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   gopd@1.2.0: {}
@@ -12415,15 +12289,6 @@ snapshots:
   graceful-fs@4.2.10: {}
 
   graceful-fs@4.2.11: {}
-
-  gtoken@5.3.2(supports-color@10.2.2):
-    dependencies:
-      gaxios: 4.3.3(supports-color@10.2.2)
-      google-p12-pem: 3.1.4
-      jws: 4.0.1
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
 
   gtoken@7.1.0(supports-color@10.2.2):
     dependencies:
@@ -12435,7 +12300,7 @@ snapshots:
 
   gtoken@8.0.0(supports-color@10.2.2):
     dependencies:
-      gaxios: 7.3.1(supports-color@10.2.2)
+      gaxios: 7.1.3(supports-color@10.2.2)
       jws: 4.0.1
     transitivePeerDependencies:
       - supports-color
@@ -12542,13 +12407,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  https-proxy-agent@5.0.1(supports-color@10.2.2):
-    dependencies:
-      agent-base: 6.0.2(supports-color@10.2.2)
-      debug: 4.4.3(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-
   https-proxy-agent@7.0.6(supports-color@10.2.2):
     dependencies:
       agent-base: 7.1.4
@@ -12618,9 +12476,9 @@ snapshots:
 
   inline-style-parser@0.2.4: {}
 
-  inquirer@8.2.7(@types/node@18.19.130):
+  inquirer@8.2.7(@types/node@26.6.7):
     dependencies:
-      '@inquirer/external-editor': 1.0.3(@types/node@18.19.130)
+      '@inquirer/external-editor': 1.0.3(@types/node@26.6.7)
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -12635,23 +12493,6 @@ snapshots:
       strip-ansi: 6.0.1
       through: 2.3.8
       wrap-ansi: 6.2.0
-    transitivePeerDependencies:
-      - '@types/node'
-
-  inquirer@9.3.8(@types/node@18.19.130):
-    dependencies:
-      '@inquirer/external-editor': 1.0.3(@types/node@18.19.130)
-      '@inquirer/figures': 1.0.15
-      ansi-escapes: 4.3.2
-      cli-width: 4.1.0
-      mute-stream: 1.0.0
-      ora: 5.4.1
-      run-async: 3.0.0
-      rxjs: 7.8.2
-      string-width: 4.2.3
-      strip-ansi: 6.0.1
-      wrap-ansi: 6.2.0
-      yoctocolors-cjs: 2.1.3
     transitivePeerDependencies:
       - '@types/node'
 
@@ -13035,10 +12876,6 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
-
-  lru-cache@6.0.0:
-    dependencies:
-      yallist: 4.0.0
 
   lru-cache@7.18.3: {}
 
@@ -13507,8 +13344,6 @@ snapshots:
 
   mute-stream@0.0.8: {}
 
-  mute-stream@1.0.0: {}
-
   mute-stream@2.0.0: {}
 
   mz@2.7.0:
@@ -13575,8 +13410,6 @@ snapshots:
       data-uri-to-buffer: 4.0.1
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
-
-  node-forge@1.4.4: {}
 
   node-gyp@13.0.2:
     dependencies:
@@ -14379,8 +14212,6 @@ snapshots:
       typescript: 7.0.2
 
   run-async@2.4.1: {}
-
-  run-async@3.0.0: {}
 
   rxjs@7.8.2:
     dependencies:
@@ -15297,8 +15128,6 @@ snapshots:
 
   utils-merge@1.0.1: {}
 
-  uuid@8.3.2: {}
-
   uuid@9.0.1: {}
 
   valibot@1.5.0(typescript@7.0.2):
@@ -15571,8 +15400,6 @@ snapshots:
   y18n@5.0.8: {}
 
   yallist@3.1.1: {}
-
-  yallist@4.0.0: {}
 
   yallist@5.0.0: {}
 
