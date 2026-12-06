@@ -62,7 +62,7 @@
     "htmlparser2": "^12.0.0",
     "json-canonicalize": "^3.0.1",
     "onerpc": "^0.6.13",
-    "openai": "^7.68.0",
+    "openai": "^7.69.0",
     "react-device-detect": "^2.2.3",
     "sharp": "^0.35.6",
     "tiny-async-pool": "^2.1.0",
