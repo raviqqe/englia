@@ -51,7 +51,7 @@
     "@raviqqe/loscore": "^0.3.1",
     "@raviqqe/prompt-engine": "^0.2.6",
     "@raviqqe/tsconfig": "^3.0.5",
-    "@revenuecat/purchases-js": "^1.79.0",
+    "@revenuecat/purchases-js": "^1.80.0",
     "aws4fetch": "^1.0.20",
     "capture-website": "^5.1.0",
     "es-toolkit": "^1.53.2",
