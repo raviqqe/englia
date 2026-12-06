@@ -62,7 +62,7 @@ resource "cloudflare_workers_custom_domain" "main" {
   account_id = local.cloudflare_account.id
   zone_id    = cloudflare_zone.main.id
   hostname   = cloudflare_zone.main.name
-  service    = "dictionary"
+  service    = "englia"
 }
 
 resource "cloudflare_ruleset" "firewall" {
