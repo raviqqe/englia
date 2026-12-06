@@ -1,5 +1,5 @@
 locals {
-  github_repository_name = "dictionary"
+  github_repository_name = "englia"
 }
 
 data "github_repository" "main" {

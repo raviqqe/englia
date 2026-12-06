@@ -346,7 +346,7 @@ const definition = (): Parser<ChildNode, PartOfSpeechDefinition> =>
         attributes: attributes ?? [],
         description: description.replace(/^:$/, ""),
         // TODO Parse examples.
-        // https://github.com/raviqqe/dictionary/issues/857
+        // https://github.com/raviqqe/englia/issues/857
         examples: [],
         quotations: quotations ?? [],
         subDefinitions: subDefinitions ?? [],

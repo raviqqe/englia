@@ -1,4 +1,4 @@
-# dictionary
+# Englia
 
 An English dictionary for English learners.
 
