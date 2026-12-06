@@ -10,7 +10,7 @@ rm -f public/*.jpg public/*.png
 
 node --run build:svg
 
-for file in asset/*.svg; do
+for file in asset/*icon.svg; do
   basename=$(basename $file)
   png_file=public/${basename%.svg}.png
 
@@ -25,7 +25,3 @@ done
 
 sharp resize --optimize 180 180 <public/icon.png >public/apple-touch-icon.png
 sharp resize --optimize 300 300 <public/icon.png >public/microsoft-app-tile-icon.png
-
-for file in asset/*.jpg; do
-  sharp greyscale --optimize --quality 1 <$file >public/$(basename ${file%.*}.webp)
-done

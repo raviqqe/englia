@@ -8,7 +8,7 @@
       90%,
       var(--primary-color)
     ),
-    url("/background.webp");
+    url("/background.svg");
   background-repeat: no-repeat;
   background-size: cover;
   background-blend-mode: lighten;
