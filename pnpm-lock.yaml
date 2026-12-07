@@ -5393,8 +5393,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  ip-address@10.7.5:
-    resolution: {integrity: sha512-t2v0rkILYv9WXmSL7TpAaU3HXgaFYOPUcH3QHgwQ++gpJuH3bqyMy4Fvt/DJCTKwzH3Cf+bAp5W/mFL39KPLzA==}
+  ip-address@10.7.7:
+    resolution: {integrity: sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==}
     engines: {node: '>= 12'}
 
   ip-regex@2.1.0:
@@ -11952,7 +11952,7 @@ snapshots:
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       express: 5.2.1(supports-color@10.2.2)
-      ip-address: 10.7.5
+      ip-address: 10.7.7
     transitivePeerDependencies:
       - supports-color
 
@@ -12872,7 +12872,7 @@ snapshots:
   install-artifact-from-github@1.8.1:
     optional: true
 
-  ip-address@10.7.5: {}
+  ip-address@10.7.7: {}
 
   ip-regex@2.1.0: {}
 
@@ -14996,7 +14996,7 @@ snapshots:
 
   socks@2.8.11:
     dependencies:
-      ip-address: 10.7.5
+      ip-address: 10.7.7
       smart-buffer: 4.2.0
 
   source-map-js@1.3.0: {}
