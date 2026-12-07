@@ -3970,8 +3970,8 @@ packages:
       bare-buffer:
         optional: true
 
-  bare-os@3.8.7:
-    resolution: {integrity: sha512-G4Gr1UsGeEy2qtDTZwL7JFLo2wapUarz7iTMcYcMFdS89AIQuBoyjgXZz0Utv7uHs3xA9LckhVbeBi8lEQrC+w==}
+  bare-os@3.9.4:
+    resolution: {integrity: sha512-8ktmRKEyGd9FcTKT2iiYel2bBAUanxHCOQXb+SkU/rddYkLweTgcz+nD0slw3rIuRGVRJMGFCeobvUJtkLB1wQ==}
     engines: {bare: '>=1.14.0'}
 
   bare-path@3.0.0:
@@ -11027,11 +11027,11 @@ snapshots:
       - bare-abort-controller
       - react-native-b4a
 
-  bare-os@3.8.7: {}
+  bare-os@3.9.4: {}
 
   bare-path@3.0.0:
     dependencies:
-      bare-os: 3.8.7
+      bare-os: 3.9.4
 
   bare-path@3.1.2: {}
 
