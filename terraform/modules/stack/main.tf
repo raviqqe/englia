@@ -3,10 +3,6 @@ terraform {
     cloudflare = {
       source = "cloudflare/cloudflare"
     }
-
-    vercel = {
-      source = "vercel/vercel"
-    }
   }
 }
 
