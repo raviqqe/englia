@@ -662,11 +662,6 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/parser@7.29.8':
-    resolution: {integrity: sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA==}
-    engines: {node: '>=6.0.0'}
-    hasBin: true
-
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
@@ -8070,10 +8065,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.17
 
-  '@babel/parser@7.29.8':
-    dependencies:
-      '@babel/types': 7.29.17
-
   '@babel/runtime@7.29.17': {}
 
   '@babel/template@7.29.17':
@@ -10057,7 +10048,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
-      '@babel/parser': 7.29.8
+      '@babel/parser': 7.29.17
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
       '@babel/types': 7.29.17
       '@react-router/node': 8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.0.2)
@@ -10978,7 +10969,7 @@ snapshots:
   babel-dead-code-elimination@1.0.12(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
-      '@babel/parser': 7.29.8
+      '@babel/parser': 7.29.17
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
       '@babel/types': 7.29.17
     transitivePeerDependencies:
