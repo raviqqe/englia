@@ -1,5 +1,8 @@
 # Englia
 
+[![GitHub Action](https://img.shields.io/github/actions/workflow/status/raviqqe/englia/test.yaml?branch=main&style=flat-square)](https://github.com/raviqqe/englia/actions)
+[![License](https://img.shields.io/github/license/raviqqe/englia.svg?style=flat-square)](UNLICENSE)
+
 The English dictionary for English learners at [englia.app](https://englia.app).
 
 - [Store listing](store-listing.md)
