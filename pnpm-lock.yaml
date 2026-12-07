@@ -7485,8 +7485,8 @@ packages:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
 
-  typed-query-selector@2.12.0:
-    resolution: {integrity: sha512-SbklCd1F0EiZOyPiW192rrHZzZ5sBijB6xM+cpmrwDqObvdtunOHHIk9fCGsoK5JVIYXoyEp4iEdE3upFH3PAg==}
+  typed-query-selector@2.12.4:
+    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
 
   typedarray-to-buffer@3.1.5:
     resolution: {integrity: sha512-zdu8XMNEDepKKR+XYOXAVPtWui0ly0NtohUscw+UmaHiAWT8hrV1rr//H6V+0DvJ3OQ19S979M0laLfX8rm82Q==}
@@ -14235,7 +14235,7 @@ snapshots:
       chromium-bidi: 10.5.1(devtools-protocol@0.0.1521046)
       debug: 4.4.3(supports-color@10.2.2)
       devtools-protocol: 0.0.1521046
-      typed-query-selector: 2.12.0
+      typed-query-selector: 2.12.4
       webdriver-bidi-protocol: 0.3.8
       ws: 8.21.3
     transitivePeerDependencies:
@@ -14253,7 +14253,7 @@ snapshots:
       cosmiconfig: 9.0.0(typescript@7.0.2)
       devtools-protocol: 0.0.1521046
       puppeteer-core: 24.28.0(supports-color@10.2.2)
-      typed-query-selector: 2.12.0
+      typed-query-selector: 2.12.4
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -15340,7 +15340,7 @@ snapshots:
       media-typer: 1.1.1
       mime-types: 3.0.2
 
-  typed-query-selector@2.12.0: {}
+  typed-query-selector@2.12.4: {}
 
   typedarray-to-buffer@3.1.5:
     dependencies:
