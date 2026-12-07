@@ -8,7 +8,6 @@ const allowRules = [
   "/*.woff$",
   "/*.woff2$",
   "/about",
-  "/ads.txt",
   "/api/og/",
   "/assets/",
   "/sitemap",

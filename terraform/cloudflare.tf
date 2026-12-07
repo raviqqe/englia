@@ -48,15 +48,6 @@ resource "cloudflare_dns_record" "google" {
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "ezoic" {
-  zone_id = cloudflare_zone.main.id
-  type    = "TXT"
-  name    = cloudflare_zone.main.name
-  # cspell: disable-next-line
-  content = "ezoic-domain-verification=cJHw1Xigulu4sQIok93SLgtWn31f16"
-  ttl     = 1
-}
-
 # TODO Define the worker project in Terraform.
 resource "cloudflare_workers_custom_domain" "main" {
   account_id = local.cloudflare_account.id

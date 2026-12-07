@@ -137,16 +137,6 @@
     "ios": "https://apps.apple.com/ca/app/infinidict/id6446819780",
     "windows": "https://www.microsoft.com/store/apps/9NWRV1V75S3K"
   },
-  "adSense": {
-    "client": "ca-pub-3202545350013263",
-    "slot": {
-      "light": "2728804108",
-      "dark": "9481876726"
-    }
-  },
-  "ezoic": {
-    "adsTxt": "https://srv.adstxtmanager.com/19390/englia.app"
-  },
   "http": {
     "page": {
       "cacheAge": 300,
