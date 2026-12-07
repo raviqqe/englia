@@ -3,7 +3,7 @@ packages:
   - http
   - wiktionary
   - application
-  - remix
+  - web
   - android
 allowBuilds:
   "@firebase/util": false

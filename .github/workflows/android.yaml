@@ -34,7 +34,7 @@ jobs:
           jq -n '{ jdkPath: env.JAVA_HOME_17_X64, androidSdkPath: env.ANDROID_HOME }' > ~/.bubblewrap/config.json
       # The firewall challenges requests for icons in production.
       - run: |
-          python3 -m http.server --bind 127.0.0.1 --directory ../remix/public 8080 &
+          python3 -m http.server --bind 127.0.0.1 --directory ../web/public 8080 &
           curl -fs --retry 5 --retry-connrefused http://127.0.0.1:8080/icon.png > /dev/null
           pnpm exec bubblewrap update --skipVersionUpgrade
       - if: github.event_name == 'pull_request'
