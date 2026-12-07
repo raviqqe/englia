@@ -5271,8 +5271,8 @@ packages:
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
 
-  heap-js@2.7.1:
-    resolution: {integrity: sha512-EQfezRg0NCZGNlhlDR3Evrw1FVL2G3LhU7EgPoxufQKruNBSYA8MiRPHeWbU+36o+Fhel0wMwM+sLEiBAlNLJA==}
+  heap-js@2.7.3:
+    resolution: {integrity: sha512-vSeC58QEzdcmDijzh+YIqE7wdBW1N8nvIhu8sRqc6y4RHu6fooNSu1vQZBn3m0oauhEC50n/dsExYusahhjtbA==}
     engines: {node: '>=10.0.0'}
 
   hex-rgb@4.3.0:
@@ -8891,7 +8891,7 @@ snapshots:
       google-auth-library: 10.9.1(supports-color@10.2.2)
       google-gax: 5.0.8(supports-color@10.2.2)
       google-logging-utils: 1.2.0
-      heap-js: 2.7.1
+      heap-js: 2.7.3
       is-stream-ended: 0.1.4
       lodash.snakecase: 4.1.1
       long: 5.3.2
@@ -12723,7 +12723,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
 
-  heap-js@2.7.1: {}
+  heap-js@2.7.3: {}
 
   hex-rgb@4.3.0: {}
 
