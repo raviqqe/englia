@@ -7321,8 +7321,8 @@ packages:
     resolution: {integrity: sha512-gAQ9qrUN/UCypHtGFbbe7Rc/f9bzO88IwrG8TDo/aMKAApKyD6E3W4Cm0EfhfBb6Z6SKt59tTCTfD+n1xmAvMg==}
     engines: {node: '>=16.0.0'}
 
-  tar-fs@3.1.1:
-    resolution: {integrity: sha512-LZA0oaPOc2fVo82Txf3gw+AkEd38szODlptMYejQUhndHMLQ9M059uXR+AfS7DNo0NpINvSqDsvyaCrBVkptWg==}
+  tar-fs@3.1.4:
+    resolution: {integrity: sha512-S0lrlrJkynj6otwBGsd+1YHWvbgac42+LeHavSzgokehNdiRg1D4eGFDi1cceiG1fQlSTnnss+agdRQl5Bb1DA==}
 
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
@@ -10063,7 +10063,7 @@ snapshots:
       progress: 2.0.3
       proxy-agent: 6.5.0(supports-color@10.2.2)
       semver: 7.8.6
-      tar-fs: 3.1.1(bare-buffer@3.7.4)
+      tar-fs: 3.1.4(bare-buffer@3.7.4)
       yargs: 17.7.3
     transitivePeerDependencies:
       - bare-abort-controller
@@ -15159,7 +15159,7 @@ snapshots:
 
   sync-message-port@1.2.0: {}
 
-  tar-fs@3.1.1(bare-buffer@3.7.4):
+  tar-fs@3.1.4(bare-buffer@3.7.4):
     dependencies:
       pump: 3.0.3
       tar-stream: 3.3.0(bare-buffer@3.7.4)
