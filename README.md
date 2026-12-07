@@ -1,9 +1,8 @@
 # Englia
 
-An English dictionary for English learners at [englia.app](https://englia.app).
+The English dictionary for English learners at [englia.app](https://englia.app).
 
 - [Store listing](store-listing.md)
-- [Advertisement](advertisement.md)
 - [Release](release.md)
 - [Infrastructure](infrastructure.md)
 
