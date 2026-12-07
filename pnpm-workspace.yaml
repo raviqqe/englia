@@ -16,3 +16,5 @@ allowBuilds:
   re2: false
   sharp: false
   workerd: false
+lockfile:
+  format: v13
