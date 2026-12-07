@@ -129,6 +129,7 @@
     }
   },
   "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
+  "repositoryUrl": "https://github.com/raviqqe/englia",
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
   },

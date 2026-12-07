@@ -78,6 +78,14 @@ it("links to a feedback form", () => {
   ).toBe(configuration.feedbackUrl);
 });
 
+it("links to a GitHub repository", () => {
+  renderRouter(<Route />);
+
+  expect(
+    screen.getByRole("link", { name: "GitHub" }).getAttribute("href"),
+  ).toBe(configuration.repositoryUrl);
+});
+
 it("prefetches no word page in a viewport but a viewed word", () => {
   renderRouter(<Route />);
 
