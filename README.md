@@ -1,38 +1,27 @@
 # Englia
 
-An English dictionary for English learners.
+The English dictionary for English learners at [englia.app](https://englia.app).
 
 - [Store listing](store-listing.md)
-- [Advertisement](advertisement.md)
 - [Release](release.md)
+- [Infrastructure](infrastructure.md)
 
-## Infrastructure
+## Development
 
-- [Wiktionary](https://en.wiktionary.org)
-- [Firebase](https://console.firebase.google.com/project/dictionary-d4b4f)
-- [Vercel](https://vercel.com/raviqqe/dictionary)
-- [Sentry](https://raviqqe.sentry.io/projects/dictionary/?project=4504559868116992)
-- [PWABuilder](https://www.pwabuilder.com/)
+Install [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io), and then run the following commands to build, lint, and test the packages.
 
-## Profiling
+```sh
+pnpm install
+pnpm build
+pnpm lint
+pnpm test
+```
 
-### Performance
+Running the application also needs the environment variables that [`remix/src/environment.ts`](remix/src/environment.ts) and [`remix/src/environment`](remix/src/environment) read, such as API keys of Cloudflare, OpenAI, and RevenueCat.
 
-- [About page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2Fabout)
-- [Application top page](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2F)
-- Searching "apple"
-  - [Englia](https://pagespeed.web.dev/report?url=https%3A%2F%2Fenglia.app%2Fdefinition%2Fapple)
-  - [Wiktionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fen.wiktionary.org%2Fwiki%2Fapple)
-  - [Dictionary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.dictionary.com%2Fbrowse%2Fapple)
-  - [Vocabulary.com](https://pagespeed.web.dev/report?url=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fapple)
-  - [Cambridge Dictionary](https://pagespeed.web.dev/report?url=https%3A%2F%2Fdictionary.cambridge.org%2Fdictionary%2Fenglish%2Fapple)
+## License
 
-### SEO
+[The Unlicense](UNLICENSE), except for the following files.
 
-- [Seobility](https://www.seobility.net/)
-
-## Channels
-
-- [Google Search](https://search.google.com/search-console?resource_id=https://englia.app/)
-- [AlternativesTo](https://alternativeto.net/software/infinidict/about/)
-- [Product Hunt](https://www.producthunt.com/posts/infinidict)
+- The [Inter](https://rsms.me/inter/) font in `remix/src/app/routes/api.og.$word` is under the [SIL Open Font License 1.1](remix/src/app/routes/api.og.$word/OFL.txt).
+- Content from Wiktionary and Wikipedia in `application/test`, `remix/test`, and `wiktionary/test`, and the test snapshots generated from it, is by their contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
