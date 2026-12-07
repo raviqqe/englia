@@ -1,7 +1,6 @@
 import configuration from "@dictionary/application/configuration";
 import type { WikipediaPage } from "@dictionary/application/infrastructure";
 import type * as domain from "@dictionary/domain";
-import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { type JSX, Suspense } from "react";
 import {
   Await,
@@ -20,6 +19,7 @@ import { WiktionaryNotice } from "~/app/components/WiktionaryNotice.js";
 import { WordDefinition } from "~/app/components/WordDefinition.js";
 import { WordNotFoundMessage } from "~/app/components/WordNotFoundMessage.js";
 import { useSearchHistorySave } from "~/app/hooks/search-history-save.js";
+import type { SitemapHandle } from "~/app/sitemap.js";
 import {
   generateOpenGraph,
   redirectToCanonicalForm,
@@ -37,7 +37,7 @@ import { wordDefinitionFinder } from "~/main/edge/word-definition-finder.js";
 import styles from "./route.module.css";
 import { WordDefinitionContainer } from "./WordDefinitionContainer.js";
 
-export const handle: SEOHandle = {
+export const handle: SitemapHandle = {
   getSitemapEntries: () =>
     words.map((word) => ({ route: `/definition/${word}` })),
 };

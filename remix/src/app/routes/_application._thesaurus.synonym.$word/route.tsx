@@ -1,5 +1,4 @@
 import configuration from "@dictionary/application/configuration";
-import type { SEOHandle } from "@nasa-gcn/remix-seo";
 import { capitalize } from "@raviqqe/loscore";
 import classNames from "classnames";
 import { type JSX, Suspense } from "react";
@@ -17,6 +16,7 @@ import { ShareButton } from "~/app/components/client/ShareButton.js";
 import { ThesaurusWordSet } from "~/app/components/client/ThesaurusWordSet.js";
 import { SimilarWordList } from "~/app/components/SimilarWordList.js";
 import { Title } from "~/app/components/Title.js";
+import type { SitemapHandle } from "~/app/sitemap.js";
 import {
   generateOpenGraph,
   redirectToCanonicalForm,
@@ -35,7 +35,7 @@ import {
 } from "../_application._thesaurus/hooks/thesaurus.js";
 import styles from "./route.module.scss";
 
-export const handle: SEOHandle = {
+export const handle: SitemapHandle = {
   getSitemapEntries: (request) =>
     words.map((word) => ({
       route: `/${isAntonymPage(new URL(request.url)) ? "antonym" : "synonym"}/${word}`,
