@@ -13,9 +13,9 @@ Install [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io), and then r
 
 ```sh
 pnpm install
-node --run build
-node --run lint
-node --run test
+pnpm build
+pnpm lint
+pnpm test
 ```
 
 Running the application also needs the environment variables that [`remix/src/environment.ts`](remix/src/environment.ts) and [`remix/src/environment`](remix/src/environment) read, such as API keys of Cloudflare, OpenAI, and RevenueCat.
