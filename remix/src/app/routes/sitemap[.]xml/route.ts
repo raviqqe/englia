@@ -5,7 +5,7 @@ import { generateSitemap } from "~/app/sitemap.js";
 import { buildQueryRouteHeaders } from "~/app/utility.js";
 import { baseUrl } from "~/environment.js";
 
-export const loader = ({ request }: LoaderFunctionArgs): Response =>
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
   generateSitemap(request, routes, {
     baseUrl,
     headers: buildQueryRouteHeaders(

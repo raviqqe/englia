@@ -1,5 +1,6 @@
+import { Readable } from "node:stream";
 import { map, uniqueBy } from "@raviqqe/loscore";
-import { escape as escapeXml } from "es-toolkit";
+import { SitemapStream, streamToPromise } from "sitemap";
 import { array, function_, is, object, parse, string } from "valibot";
 
 interface SitemapEntry {
@@ -59,26 +60,32 @@ const listEntries = (
   return path.includes(":") ? [] : [{ route: path }];
 };
 
-export const generateSitemap = (
+export const generateSitemap = async (
   request: Request,
   routes: RouteManifest,
   { baseUrl, headers }: { baseUrl: string; headers: Headers },
-): Response =>
+): Promise<Response> =>
   new Response(
-    [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...map(
-        uniqueBy(
-          Object.values(routes)
-            .filter((route) => route !== undefined)
-            .flatMap((route) => listEntries(request, routes, route)),
-          ({ route }) => route,
+    (
+      await streamToPromise(
+        Readable.from(
+          map(
+            uniqueBy(
+              Object.values(routes)
+                .filter((route) => route !== undefined)
+                .flatMap((route) => listEntries(request, routes, route)),
+              ({ route }) => route,
+            ),
+            ({ route }) => ({ url: route }),
+          ),
+        ).pipe(
+          new SitemapStream({
+            hostname: baseUrl,
+            xmlns: { image: false, news: false, video: false, xhtml: false },
+          }),
         ),
-        ({ route }) => `<url><loc>${escapeXml(baseUrl + route)}</loc></url>`,
-      ),
-      "</urlset>",
-    ].join("\n"),
+      )
+    ).toString(),
     {
       headers: {
         ...Object.fromEntries(headers),

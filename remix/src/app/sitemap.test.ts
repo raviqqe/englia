@@ -8,7 +8,7 @@ const root = { id: "root", module: page, path: "" };
 const generate = (
   routes: Parameters<typeof generateSitemap>[1],
   headers = new Headers(),
-): Response =>
+): Promise<Response> =>
   generateSitemap(request, routes, { baseUrl: "https://foo.com", headers });
 
 const listLocations = async (
@@ -16,48 +16,52 @@ const listLocations = async (
 ): Promise<(string | null)[]> =>
   [
     ...new DOMParser()
-      .parseFromString(await generate(routes).text(), "application/xml")
+      .parseFromString(await (await generate(routes)).text(), "application/xml")
       .getElementsByTagName("loc"),
   ].map(({ textContent }) => textContent);
 
 describe(generateSitemap.name, () => {
   it("generates an empty sitemap", async () => {
-    expect(await generate({}).text()).toBe(
+    expect(await (await generate({})).text()).toBe(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         "</urlset>",
-      ].join("\n"),
+      ].join(""),
     );
   });
 
   it("generates a sitemap", async () => {
     expect(
-      await generate({
-        root,
-        "routes/foo": {
-          id: "routes/foo",
-          module: page,
-          parentId: "root",
-          path: "foo",
-        },
-      }).text(),
+      await (
+        await generate({
+          root,
+          "routes/foo": {
+            id: "routes/foo",
+            module: page,
+            parentId: "root",
+            path: "foo",
+          },
+        })
+      ).text(),
     ).toBe(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         "<url><loc>https://foo.com/foo</loc></url>",
         "</urlset>",
-      ].join("\n"),
+      ].join(""),
     );
   });
 
-  it("sets a content type", () => {
-    expect(generate({}).headers.get("content-type")).toBe("application/xml");
+  it("sets a content type", async () => {
+    expect((await generate({})).headers.get("content-type")).toBe(
+      "application/xml",
+    );
   });
 
-  it("sets headers", () => {
-    const { headers } = generate(
+  it("sets headers", async () => {
+    const { headers } = await generate(
       {},
       new Headers({ "cache-control": "public,max-age=42", foo: "bar" }),
     );
@@ -66,11 +70,11 @@ describe(generateSitemap.name, () => {
     expect(headers.get("foo")).toBe("bar");
   });
 
-  it("overrides a content type", () => {
+  it("overrides a content type", async () => {
     expect(
-      generate({}, new Headers({ "content-type": "text/html" })).headers.get(
-        "content-type",
-      ),
+      (
+        await generate({}, new Headers({ "content-type": "text/html" }))
+      ).headers.get("content-type"),
     ).toBe("application/xml");
   });
 
@@ -105,7 +109,7 @@ describe(generateSitemap.name, () => {
           parentId: "root",
         },
       }),
-    ).toEqual(["https://foo.com"]);
+    ).toEqual(["https://foo.com/"]);
   });
 
   it("lists a nested route", async () => {
@@ -326,10 +330,10 @@ describe(generateSitemap.name, () => {
     ).toEqual(["https://foo.com/bar"]);
   });
 
-  it("passes a request to a handle", () => {
+  it("passes a request to a handle", async () => {
     const getSitemapEntries = vi.fn(() => []);
 
-    generate({
+    await generate({
       root,
       "routes/foo": {
         id: "routes/foo",
@@ -385,28 +389,28 @@ describe(generateSitemap.name, () => {
     ).toEqual(["https://foo.com/foo", "https://foo.com/bar"]);
   });
 
-  it("escapes a URL", async () => {
+  it("encodes a URL", async () => {
     const routes = {
       root,
       "routes/$foo": {
         id: "routes/$foo",
         module: {
           ...page,
-          handle: { getSitemapEntries: () => [{ route: "/<&>\"'" }] },
+          handle: { getSitemapEntries: () => [{ route: "/a b&c" }] },
         },
         parentId: "root",
         path: ":foo",
       },
     };
 
-    expect(await generate(routes).text()).toContain(
-      "<loc>https://foo.com/&lt;&amp;&gt;&quot;&#39;</loc>",
+    expect(await (await generate(routes)).text()).toContain(
+      "<loc>https://foo.com/a%20b&amp;c</loc>",
     );
-    expect(await listLocations(routes)).toEqual(["https://foo.com/<&>\"'"]);
+    expect(await listLocations(routes)).toEqual(["https://foo.com/a%20b&c"]);
   });
 
-  it("throws an error on an invalid entry", () => {
-    expect(() =>
+  it("throws an error on an invalid entry", async () => {
+    await expect(
       generate({
         root,
         "routes/$foo": {
@@ -419,6 +423,6 @@ describe(generateSitemap.name, () => {
           path: ":foo",
         },
       }),
-    ).toThrow();
+    ).rejects.toThrow();
   });
 });
