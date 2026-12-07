@@ -72,9 +72,12 @@ const listEntries = async (
     return [];
   }
 
-  const path = listPathSegments(routes, route.id).join("/");
+  const path = [
+    "",
+    ...listPathSegments(routes, route.id).filter((segment) => segment),
+  ].join("/");
 
-  return path.includes(":") ? [] : [{ route: removeTrailingSlash(path) }];
+  return path.includes(":") ? [] : [{ route: path }];
 };
 
 export const generateSitemap = async (

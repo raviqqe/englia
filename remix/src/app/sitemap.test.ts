@@ -191,7 +191,32 @@ describe(generateSitemap.name, () => {
           path: "bar",
         },
       }),
-    ).toEqual(["https://foo.com//bar"]);
+    ).toEqual(["https://foo.com/bar"]);
+  });
+
+  it("lists an index route in nested pathless layouts", async () => {
+    expect(
+      await listLocations({
+        root,
+        "routes/_foo": {
+          id: "routes/_foo",
+          module: page,
+          parentId: "root",
+        },
+        "routes/_foo._bar": {
+          id: "routes/_foo._bar",
+          module: page,
+          parentId: "routes/_foo",
+        },
+        "routes/_foo._bar.baz._index": {
+          id: "routes/_foo._bar.baz._index",
+          index: true,
+          module: page,
+          parentId: "routes/_foo._bar",
+          path: "baz",
+        },
+      }),
+    ).toEqual(["https://foo.com/baz"]);
   });
 
   it("skips a root route", async () => {
