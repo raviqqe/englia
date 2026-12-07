@@ -168,6 +168,20 @@ describe(generateSitemap.name, () => {
     ).toEqual(["https://foo.com/foo/bar"]);
   });
 
+  it("lists a route with a path of multiple segments", async () => {
+    expect(
+      await listLocations({
+        root,
+        "routes/foo.bar": {
+          id: "routes/foo.bar",
+          module: page,
+          parentId: "root",
+          path: "foo/bar/",
+        },
+      }),
+    ).toEqual(["https://foo.com/foo/bar"]);
+  });
+
   it("lists a route in a pathless layout", async () => {
     expect(
       await listLocations({
