@@ -20,11 +20,11 @@ pnpm lint
 pnpm test
 ```
 
-Running the application also needs the environment variables that [`remix/src/environment.ts`](remix/src/environment.ts) and [`remix/src/environment`](remix/src/environment) read, such as API keys of Cloudflare, OpenAI, and RevenueCat.
+Running the application also needs the environment variables that [`web/src/environment.ts`](web/src/environment.ts) and [`web/src/environment`](web/src/environment) read, such as API keys of Cloudflare, OpenAI, and RevenueCat.
 
 ## License
 
 [The Unlicense](UNLICENSE), except for the following files.
 
-- The [Inter](https://rsms.me/inter/) font in `remix/src/app/routes/api.og.$word` is under the [SIL Open Font License 1.1](remix/src/app/routes/api.og.$word/OFL.txt).
-- Content from Wiktionary and Wikipedia in `application/test`, `remix/test`, and `wiktionary/test`, and the test snapshots generated from it, is by their contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The [Inter](https://rsms.me/inter/) font in `web/src/app/routes/api.og.$word` is under the [SIL Open Font License 1.1](web/src/app/routes/api.og.$word/OFL.txt).
+- Content from Wiktionary and Wikipedia in `application/test`, `web/test`, and `wiktionary/test`, and the test snapshots generated from it, is by their contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

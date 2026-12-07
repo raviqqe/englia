@@ -15,4 +15,4 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - run: node --run deploy
-        working-directory: remix
+        working-directory: web
