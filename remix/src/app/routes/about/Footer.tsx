@@ -7,8 +7,7 @@ import styles from "./Footer.module.css";
 export const Footer = (): JSX.Element => (
   <footer className={styles.root}>
     <div>
-      Copyright © {new Date().getFullYear()} {configuration.author}. All rights
-      reserved.
+      Copyright © {new Date().getFullYear()} {configuration.author}
     </div>
     <div>
       <LegalLinkList />・
