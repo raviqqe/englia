@@ -1,20 +1,12 @@
 import { baseUrl } from "~/environment.js";
 
-const fieldNames = {
-  allow: "Allow",
-  crawlDelay: "Crawl-delay",
-  disallow: "Disallow",
-  sitemap: "Sitemap",
-  userAgent: "User-agent",
-};
-
 interface RobotsPolicy {
-  type: keyof typeof fieldNames;
+  type: "allow" | "crawl-delay" | "disallow" | "sitemap" | "user-agent";
   value: string;
 }
 
 const renderPolicies = (policies: RobotsPolicy[]): string =>
-  policies.map(({ type, value }) => `${fieldNames[type]}: ${value}\n`).join("");
+  policies.map(({ type, value }) => `${type}: ${value}\n`).join("");
 
 const allowRules = [
   "/*.png$",
@@ -34,7 +26,7 @@ export const loader = (): Response =>
   new Response(
     renderPolicies([
       {
-        type: "userAgent",
+        type: "user-agent",
         value: "*",
       },
       {
@@ -45,7 +37,7 @@ export const loader = (): Response =>
       },
       ...allowRules,
       {
-        type: "crawlDelay",
+        type: "crawl-delay",
         value: "100",
       },
       // spell-checker: disable
@@ -67,7 +59,7 @@ export const loader = (): Response =>
         // spell-checker: enable
         (value) =>
           ({
-            type: "userAgent",
+            type: "user-agent",
             value,
           }) as const,
       ),

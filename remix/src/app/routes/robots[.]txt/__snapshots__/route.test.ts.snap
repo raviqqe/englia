@@ -1,43 +1,43 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`renders policies 1`] = `
-"User-agent: *
-Disallow: /*
-Allow: /*.png$
-Allow: /*.svg$
-Allow: /*.webp$
-Allow: /*.woff$
-Allow: /*.woff2$
-Allow: /about
-Allow: /api/og/
-Allow: /assets/
-Allow: /sitemap
-Allow: /seobilityverify_*.html
-Crawl-delay: 100
-User-agent: AhrefsBot
-User-agent: Amzn-SearchBot
-User-agent: Awario
-User-agent: AwarioRssBot
-User-agent: AwarioSmartBot
-User-agent: Baiduspider
-User-agent: Bytespider
-User-agent: DotBot
-User-agent: MJ12bot
-User-agent: SemrushBot
-User-agent: SemrushBot-SA
-User-agent: Sogou web spider
-User-agent: YandexBot
-Disallow: /
-Allow: /*.png$
-Allow: /*.svg$
-Allow: /*.webp$
-Allow: /*.woff$
-Allow: /*.woff2$
-Allow: /about
-Allow: /api/og/
-Allow: /assets/
-Allow: /sitemap
-Allow: /seobilityverify_*.html
-Sitemap: https://foo.com/sitemap.xml
+"user-agent: *
+disallow: /*
+allow: /*.png$
+allow: /*.svg$
+allow: /*.webp$
+allow: /*.woff$
+allow: /*.woff2$
+allow: /about
+allow: /api/og/
+allow: /assets/
+allow: /sitemap
+allow: /seobilityverify_*.html
+crawl-delay: 100
+user-agent: AhrefsBot
+user-agent: Amzn-SearchBot
+user-agent: Awario
+user-agent: AwarioRssBot
+user-agent: AwarioSmartBot
+user-agent: Baiduspider
+user-agent: Bytespider
+user-agent: DotBot
+user-agent: MJ12bot
+user-agent: SemrushBot
+user-agent: SemrushBot-SA
+user-agent: Sogou web spider
+user-agent: YandexBot
+disallow: /
+allow: /*.png$
+allow: /*.svg$
+allow: /*.webp$
+allow: /*.woff$
+allow: /*.woff2$
+allow: /about
+allow: /api/og/
+allow: /assets/
+allow: /sitemap
+allow: /seobilityverify_*.html
+sitemap: https://foo.com/sitemap.xml
 "
 `;
