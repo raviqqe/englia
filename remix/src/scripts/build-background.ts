@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
 import { optimize } from "svgo";
-import { generateBackground } from "./background.js";
+import { generateBackground } from "./build-background/background.js";
 
 await writeFile("public/background.svg", optimize(generateBackground(7)).data);
