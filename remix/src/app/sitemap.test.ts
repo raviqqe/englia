@@ -8,7 +8,7 @@ const root = { id: "root", module: page, path: "" };
 const generate = (
   routes: Parameters<typeof generateSitemap>[1],
   headers = new Headers(),
-): Promise<Response> =>
+): Response =>
   generateSitemap(request, routes, { baseUrl: "https://foo.com", headers });
 
 const listLocations = async (
@@ -16,24 +16,32 @@ const listLocations = async (
 ): Promise<(string | null)[]> =>
   [
     ...new DOMParser()
-      .parseFromString(await (await generate(routes)).text(), "application/xml")
+      .parseFromString(await generate(routes).text(), "application/xml")
       .getElementsByTagName("loc"),
   ].map(({ textContent }) => textContent);
 
 describe(generateSitemap.name, () => {
+  it("generates an empty sitemap", async () => {
+    expect(await generate({}).text()).toBe(
+      [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        "</urlset>",
+      ].join("\n"),
+    );
+  });
+
   it("generates a sitemap", async () => {
     expect(
-      await (
-        await generate({
-          root,
-          "routes/foo": {
-            id: "routes/foo",
-            module: page,
-            parentId: "root",
-            path: "foo",
-          },
-        })
-      ).text(),
+      await generate({
+        root,
+        "routes/foo": {
+          id: "routes/foo",
+          module: page,
+          parentId: "root",
+          path: "foo",
+        },
+      }).text(),
     ).toBe(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -44,40 +52,25 @@ describe(generateSitemap.name, () => {
     );
   });
 
-  it("generates an empty sitemap", async () => {
-    expect(await (await generate({})).text()).toBe(
-      [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        "</urlset>",
-      ].join("\n"),
-    );
+  it("sets a content type", () => {
+    expect(generate({}).headers.get("content-type")).toBe("application/xml");
   });
 
-  it("sets a content type", async () => {
-    expect((await generate({})).headers.get("content-type")).toBe(
-      "application/xml",
+  it("sets headers", () => {
+    const { headers } = generate(
+      {},
+      new Headers({ "cache-control": "public,max-age=42", foo: "bar" }),
     );
-  });
-
-  it("sets headers", async () => {
-    const headers = (
-      await generate(
-        {},
-        new Headers({ "cache-control": "public,max-age=42", foo: "bar" }),
-      )
-    ).headers;
 
     expect(headers.get("cache-control")).toBe("public,max-age=42");
     expect(headers.get("foo")).toBe("bar");
-    expect(headers.get("content-type")).toBe("application/xml");
   });
 
-  it("overrides a content type", async () => {
+  it("overrides a content type", () => {
     expect(
-      (
-        await generate({}, new Headers({ "content-type": "text/html" }))
-      ).headers.get("content-type"),
+      generate({}, new Headers({ "content-type": "text/html" })).headers.get(
+        "content-type",
+      ),
     ).toBe("application/xml");
   });
 
@@ -303,23 +296,6 @@ describe(generateSitemap.name, () => {
     ).toEqual(["https://foo.com/foo", "https://foo.com/bar"]);
   });
 
-  it("lists entries of an asynchronous handle", async () => {
-    expect(
-      await listLocations({
-        root,
-        "routes/$foo": {
-          id: "routes/$foo",
-          module: {
-            ...page,
-            handle: { getSitemapEntries: async () => [{ route: "/foo" }] },
-          },
-          parentId: "root",
-          path: ":foo",
-        },
-      }),
-    ).toEqual(["https://foo.com/foo"]);
-  });
-
   it("lists entries of a handle in a resource route", async () => {
     expect(
       await listLocations({
@@ -336,10 +312,10 @@ describe(generateSitemap.name, () => {
     ).toEqual(["https://foo.com/bar"]);
   });
 
-  it("passes a request to a handle", async () => {
+  it("passes a request to a handle", () => {
     const getSitemapEntries = vi.fn(() => []);
 
-    await generate({
+    generate({
       root,
       "routes/foo": {
         id: "routes/foo",
@@ -350,53 +326,6 @@ describe(generateSitemap.name, () => {
     });
 
     expect(getSitemapEntries).toHaveBeenCalledWith(request);
-  });
-
-  it("lists no entries of a handle returning null", async () => {
-    expect(
-      await listLocations({
-        root,
-        "routes/foo": {
-          id: "routes/foo",
-          module: { ...page, handle: { getSitemapEntries: () => null } },
-          parentId: "root",
-          path: "foo",
-        },
-      }),
-    ).toEqual([]);
-  });
-
-  it("lists no entries of an asynchronous handle returning null", async () => {
-    expect(
-      await listLocations({
-        root,
-        "routes/foo": {
-          id: "routes/foo",
-          module: { ...page, handle: { getSitemapEntries: async () => null } },
-          parentId: "root",
-          path: "foo",
-        },
-      }),
-    ).toEqual([]);
-  });
-
-  it("skips null entries of a handle", async () => {
-    expect(
-      await listLocations({
-        root,
-        "routes/$foo": {
-          id: "routes/$foo",
-          module: {
-            ...page,
-            handle: {
-              getSitemapEntries: () => [null, { route: "/foo" }, null],
-            },
-          },
-          parentId: "root",
-          path: ":foo",
-        },
-      }),
-    ).toEqual(["https://foo.com/foo"]);
   });
 
   it("ignores a handle without sitemap entries", async () => {
@@ -456,14 +385,14 @@ describe(generateSitemap.name, () => {
       },
     };
 
-    expect(await (await generate(routes)).text()).toContain(
+    expect(await generate(routes).text()).toContain(
       "<loc>https://foo.com/&lt;&amp;&gt;&quot;&#39;</loc>",
     );
     expect(await listLocations(routes)).toEqual(["https://foo.com/<&>\"'"]);
   });
 
-  it("throws an error on an invalid entry", async () => {
-    await expect(
+  it("throws an error on an invalid entry", () => {
+    expect(() =>
       generate({
         root,
         "routes/$foo": {
@@ -476,6 +405,6 @@ describe(generateSitemap.name, () => {
           path: ":foo",
         },
       }),
-    ).rejects.toThrow();
+    ).toThrow();
   });
 });
