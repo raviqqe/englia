@@ -2,13 +2,13 @@
 
 The English dictionary for English learners at [englia.app](https://englia.app).
 
-- [Store listing](store-listing.md)
-- [Release](release.md)
 - [Infrastructure](infrastructure.md)
+- [Release](release.md)
+- [Store listing](store-listing.md)
 
 ## Development
 
-Install [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io), and then run the following commands to build, lint, and test the packages.
+Install [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io), and then run the following commands to build, lint, and test the packages.
 
 ```sh
 pnpm install
