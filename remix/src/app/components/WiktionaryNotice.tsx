@@ -7,8 +7,8 @@ export const WiktionaryNotice = (): JSX.Element => (
     {configuration.name} is powered⚡ by open data at{" "}
     <ExternalLink to="https://en.wiktionary.org/">Wiktionary</ExternalLink>{" "}
     licensed under{" "}
-    <ExternalLink to="https://creativecommons.org/licenses/by-sa/3.0/">
-      CC BY-SA 3.0
+    <ExternalLink to="https://creativecommons.org/licenses/by-sa/4.0/">
+      CC BY-SA 4.0
     </ExternalLink>
     .
   </span>
