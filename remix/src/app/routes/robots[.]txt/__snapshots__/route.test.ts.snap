@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders policies 1`] = `
+"User-agent: *
+Disallow: /*
+Allow: /*.png$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.woff$
+Allow: /*.woff2$
+Allow: /about
+Allow: /api/og/
+Allow: /assets/
+Allow: /sitemap
+Allow: /seobilityverify_*.html
+Crawl-delay: 100
+User-agent: AhrefsBot
+User-agent: Amzn-SearchBot
+User-agent: Awario
+User-agent: AwarioRssBot
+User-agent: AwarioSmartBot
+User-agent: Baiduspider
+User-agent: Bytespider
+User-agent: DotBot
+User-agent: MJ12bot
+User-agent: SemrushBot
+User-agent: SemrushBot-SA
+User-agent: Sogou web spider
+User-agent: YandexBot
+Disallow: /
+Allow: /*.png$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.woff$
+Allow: /*.woff2$
+Allow: /about
+Allow: /api/og/
+Allow: /assets/
+Allow: /sitemap
+Allow: /seobilityverify_*.html
+Sitemap: https://foo.com/sitemap.xml
+"
+`;

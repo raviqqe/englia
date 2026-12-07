@@ -1,5 +1,20 @@
-import { generateRobotsTxt } from "@nasa-gcn/remix-seo";
 import { baseUrl } from "~/environment.js";
+
+const fieldNames = {
+  allow: "Allow",
+  crawlDelay: "Crawl-delay",
+  disallow: "Disallow",
+  sitemap: "Sitemap",
+  userAgent: "User-agent",
+};
+
+interface RobotsPolicy {
+  type: keyof typeof fieldNames;
+  value: string;
+}
+
+const renderPolicies = (policies: RobotsPolicy[]): string =>
+  policies.map(({ type, value }) => `${fieldNames[type]}: ${value}\n`).join("");
 
 const allowRules = [
   "/*.png$",
@@ -15,9 +30,9 @@ const allowRules = [
   "/seobilityverify_*.html",
 ].map((value) => ({ type: "allow", value }) as const);
 
-export const loader = (): Promise<Response> =>
-  generateRobotsTxt(
-    [
+export const loader = (): Response =>
+  new Response(
+    renderPolicies([
       {
         type: "userAgent",
         value: "*",
@@ -65,6 +80,6 @@ export const loader = (): Promise<Response> =>
         type: "sitemap",
         value: new URL("/sitemap.xml", baseUrl).toString(),
       },
-    ],
-    { appendOnDefaultPolicies: false },
+    ]),
+    { headers: { "content-type": "text/plain" } },
   );
