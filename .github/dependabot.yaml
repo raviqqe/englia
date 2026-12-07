@@ -7,9 +7,11 @@ updates:
     schedule:
       interval: daily
   - package-ecosystem: npm
+    allow:
+      - dependency-type: all
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 20
     groups:
       react:
