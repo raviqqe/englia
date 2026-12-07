@@ -7207,11 +7207,14 @@ packages:
   stream-chain@4.2.6:
     resolution: {integrity: sha512-1zeJ8CrtJfmiba26ui8jXkq/xLRFvhzkdH02D5QLO9Cnovgeb28IJxg88DdraWnjnkbOol/++uIAybJbJhk7ig==}
 
+  stream-chain@4.4.2:
+    resolution: {integrity: sha512-6WQtf7XW70N8/IXV4DfpTswi0VHTahsB0nO5UlLGp5HarJN+Q7VHT5HvBMlH9x0x77e+kJFnQkhkCdvFkwv2Vw==}
+
   stream-events@1.0.5:
     resolution: {integrity: sha512-E1GUzBSgvct8Jsb3v2X15pjzN1tYebtbLaMg+eBOUOAxgbLoSbT2NS91ckc5lJD1KfLjId+jXJRgo0qnV5Nerg==}
 
-  stream-json@3.7.0:
-    resolution: {integrity: sha512-rCSBdcBP/bPk6T8QFcxAj1MSzAuc5i49cYW6IE7sYObNEPccBJIUiL6fU9c9BWt40aJK0siVynLX7lWaW8alXw==}
+  stream-json@3.9.0:
+    resolution: {integrity: sha512-kL2w6owYCdzCRApK9/9HI7Vgrd+0iWE5tTGc8P/AS2AdPoHcFTQwUek66sbMpfaX73lgHvDN+u1AoRC/dzB1Hw==}
 
   stream-shift@1.0.3:
     resolution: {integrity: sha512-76ORR0DO1o1hlKwTbi/DM3EXWGf3ZJYO8cXX5RJwnul2DEg2oyoZyjLNoQM8WsvZiFKCRfC1O0J7iCvie3RZmQ==}
@@ -12220,7 +12223,7 @@ snapshots:
       semver: 7.8.6
       sql-formatter: 15.8.2
       stream-chain: 4.2.6
-      stream-json: 3.7.0
+      stream-json: 3.9.0
       superstatic: 10.0.0(supports-color@10.2.2)
       tar: 7.5.24
       tcp-port-used: 1.0.3(supports-color@10.2.2)
@@ -14995,13 +14998,15 @@ snapshots:
 
   stream-chain@4.2.6: {}
 
+  stream-chain@4.4.2: {}
+
   stream-events@1.0.5:
     dependencies:
       stubs: 3.0.0
 
-  stream-json@3.7.0:
+  stream-json@3.9.0:
     dependencies:
-      stream-chain: 4.2.6
+      stream-chain: 4.4.2
 
   stream-shift@1.0.3: {}
 
