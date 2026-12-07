@@ -10,6 +10,7 @@
     "build:tsc": "react-router typegen && tsc",
     "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
     "build:svg": "src/scripts/build_svg.sh",
+    "build:background": "tsx src/scripts/build-background.ts",
     "build:png": "src/scripts/build_png.sh",
     "build:words": "src/scripts/build_words.sh",
     "build:suggestion-index": "tsx src/scripts/build-fuse-index.ts",

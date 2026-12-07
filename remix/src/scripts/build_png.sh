@@ -10,7 +10,7 @@ rm -f public/*.jpg public/*.png
 
 node --run build:svg
 
-for file in asset/*icon.svg; do
+for file in asset/*.svg; do
   basename=$(basename $file)
   png_file=public/${basename%.svg}.png
 
