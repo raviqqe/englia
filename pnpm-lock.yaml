@@ -393,8 +393,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/ubuntu-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@mantine/hooks':
         specifier: ^9.8.3
         version: 9.9.0(react@19.3.1)
@@ -1296,8 +1296,8 @@ packages:
   '@fontsource-variable/teko@5.3.0':
     resolution: {integrity: sha512-/Pq5z/kpf3QgAIjuGXRnSt9boC/jeIEsXtQnxfNlAov9mpwsznCZikofAuZMU8JCphWwjtZwugkvlq0iyq8Ywg==}
 
-  '@fontsource/ubuntu-mono@5.3.0':
-    resolution: {integrity: sha512-hLwLkeAV9YvLSOWExn0heOXy+EB4wKnt648qS5FaqsiCZDS8X9kR/ueIBzzX/vNSXjFkhLRSTKqlOfFvHdD4Bw==}
+  '@fontsource/ubuntu-mono@5.3.1':
+    resolution: {integrity: sha512-iIKEl2UWcwwZFyOsACG+hSjk2h8ixskhNui/S881ZzIuVVPAlzZ9fXwLR3PtwsKwZgEt3vc4Tj+WCcbpBNz6Mw==}
 
   '@ghostery/adblocker-content@2.20.3':
     resolution: {integrity: sha512-tuV4T5wPbfVdcY6dnM1dfaXSazpStx7ZI54bd2l9r93yPZfZoVsHR1Uxf/A8ETBMXJPQ92JMDQzmV8hOgpyq+w==}
@@ -8582,7 +8582,7 @@ snapshots:
 
   '@fontsource-variable/teko@5.3.0': {}
 
-  '@fontsource/ubuntu-mono@5.3.0': {}
+  '@fontsource/ubuntu-mono@5.3.1': {}
 
   '@ghostery/adblocker-content@2.20.3':
     dependencies:
