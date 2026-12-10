@@ -7284,11 +7284,14 @@ packages:
   tldts-core@7.6.5:
     resolution: {integrity: sha512-dcPNRMXwCKhW3IEuq3Z+plhj5O47f0YnAT66YG1TlYcha3pMySDOKI8ywUJI2QNpOWLRAzAVrNuZD3qzDeK+IQ==}
 
+  tldts-core@7.6.6:
+    resolution: {integrity: sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==}
+
   tldts-experimental@7.6.5:
     resolution: {integrity: sha512-sIzeGhjcdjG48SXoKLKRK8XPdHIOo/3sDz5sT2VwbyEgCRvn4Wyj13+YHABIrEmNDxP7KXS5HXbHRxLpkdrJfQ==}
 
-  tldts@7.6.5:
-    resolution: {integrity: sha512-S0E8vCrjPG/ZkkCcE+7j8lgTmTUlhMqEGJ00mnYA4xZs5UY1sVfj2Vhh9X3vL4r2aW09/Okx7T43iBb0CbJykA==}
+  tldts@7.6.6:
+    resolution: {integrity: sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==}
     hasBin: true
 
   tmp@0.2.7:
@@ -15003,13 +15006,15 @@ snapshots:
 
   tldts-core@7.6.5: {}
 
+  tldts-core@7.6.6: {}
+
   tldts-experimental@7.6.5:
     dependencies:
       tldts-core: 7.6.5
 
-  tldts@7.6.5:
+  tldts@7.6.6:
     dependencies:
-      tldts-core: 7.6.5
+      tldts-core: 7.6.6
 
   tmp@0.2.7: {}
 
@@ -15031,7 +15036,7 @@ snapshots:
 
   tough-cookie@6.1.0:
     dependencies:
-      tldts: 7.6.5
+      tldts: 7.6.6
 
   toxic@1.0.1:
     dependencies:
