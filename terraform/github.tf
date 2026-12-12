@@ -12,6 +12,12 @@ resource "github_actions_secret" "integration_test_token" {
   value       = random_password.integration_test_token.result
 }
 
+resource "github_dependabot_secret" "integration_test_token" {
+  repository  = local.github_repository_name
+  secret_name = "INTEGRATION_TEST_TOKEN"
+  value       = random_password.integration_test_token.result
+}
+
 # TODO Enable this when the Terraform Cloud integration is fixed.
 # https://github.com/integrations/terraform-provider-github/issues/667
 #
