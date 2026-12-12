@@ -70,7 +70,7 @@ it("links to sections in a page", () => {
   ).toEqual([true, true, true]);
 });
 
-it("links to a feedback form", () => {
+it("links to a feedback page", () => {
   renderRouter(<Route />);
 
   expect(
