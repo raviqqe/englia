@@ -128,7 +128,7 @@
       "reportUri": "https://o260574.ingest.sentry.io/api/4504559868116992/security/?sentry_key=579c529647e74e0caf89c54fb7b11859"
     }
   },
-  "feedbackUrl": "https://forms.gle/cWgysshHH329RPki9",
+  "feedbackUrl": "https://github.com/raviqqe/englia/issues",
   "repositoryUrl": "https://github.com/raviqqe/englia",
   "seo": {
     "ignoredLinkWords": ["go", "here", "it", "more", "start", "this"]
