@@ -1,16 +1,17 @@
 import configuration from "@dictionary/application/configuration";
 import {
-  AwsS3Bucket,
-  AwsS3StreamCache,
+  BucketStreamCache,
   CachedThesaurusService,
-  CloudflareKvCache,
   IterableCache,
   OpenAiThesaurusService,
   StreamCachedThesaurusService,
   type ThesaurusService,
   ThesaurusWordStreamCache,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment/edge.js";
+import {
+  CloudflareBindingKvCache,
+  CloudflareR2Bucket,
+} from "@dictionary/application/infrastructure/edge";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export const antonymService: ThesaurusService = new CachedThesaurusService(
@@ -21,20 +22,8 @@ export const antonymService: ThesaurusService = new CachedThesaurusService(
       true,
     ),
     new ThesaurusWordStreamCache(
-      new AwsS3StreamCache(
-        new AwsS3Bucket({
-          ...environment.cloudflare.r2,
-          namespace: ["antonyms", "v1"],
-        }),
-      ),
+      new BucketStreamCache(new CloudflareR2Bucket(["antonyms", "v1"])),
     ),
   ),
-  new IterableCache(
-    new CloudflareKvCache(
-      environment.cloudflare.accountId,
-      environment.cloudflare.apiToken,
-      environment.cloudflare.kv.namespaceId,
-      ["antonyms", "v1"],
-    ),
-  ),
+  new IterableCache(new CloudflareBindingKvCache(["antonyms", "v1"])),
 );

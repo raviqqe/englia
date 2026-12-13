@@ -1,15 +1,16 @@
 import configuration from "@dictionary/application/configuration";
 import {
-  AwsS3Bucket,
-  AwsS3Cache,
+  BucketCache,
   CachedDictionaryService,
   type DictionaryService,
   WiktionaryDictionaryService,
 } from "@dictionary/application/infrastructure";
-import { CloudflareBindingKvCache } from "@dictionary/application/infrastructure/edge";
+import {
+  CloudflareBindingKvCache,
+  CloudflareR2Bucket,
+} from "@dictionary/application/infrastructure/edge";
 import { CachedJsonHttpClient } from "@dictionary/http";
 import { WiktionaryPageFetcher } from "@dictionary/wiktionary/infrastructure";
-import * as environment from "~/environment/edge.js";
 import { jsonHttpClient } from "../edge/json-http-client.js";
 
 export const dictionaryService: DictionaryService = new CachedDictionaryService(
@@ -17,14 +18,11 @@ export const dictionaryService: DictionaryService = new CachedDictionaryService(
     new WiktionaryPageFetcher(
       new CachedJsonHttpClient(
         jsonHttpClient,
-        new AwsS3Cache(
-          new AwsS3Bucket({
-            ...environment.cloudflare.r2,
-            namespace: [
-              "wiktionary",
-              `v${configuration.wiktionary.definition.version}`,
-            ],
-          }),
+        new BucketCache(
+          new CloudflareR2Bucket([
+            "wiktionary",
+            `v${configuration.wiktionary.definition.version}`,
+          ]),
         ),
       ),
     ),

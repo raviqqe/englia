@@ -1,12 +1,12 @@
 import { collectUint8Array } from "@raviqqe/loscore/async";
-import type { ByteStream } from "../byte-stream.js";
-import { StreamCache } from "../stream-cache.js";
-import type { AwsS3Bucket } from "./aws-s3-bucket.js";
+import type { Bucket } from "./bucket.js";
+import type { ByteStream } from "./byte-stream.js";
+import { StreamCache } from "./stream-cache.js";
 
-export class AwsS3StreamCache extends StreamCache {
-  readonly #bucket: AwsS3Bucket;
+export class BucketStreamCache extends StreamCache {
+  readonly #bucket: Bucket;
 
-  constructor(bucket: AwsS3Bucket) {
+  constructor(bucket: Bucket) {
     super();
 
     this.#bucket = bucket;

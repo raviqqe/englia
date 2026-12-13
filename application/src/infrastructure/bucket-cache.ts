@@ -1,11 +1,11 @@
 import { collectUint8Array } from "@raviqqe/loscore/async";
-import { Cache } from "../cache.js";
-import type { AwsS3Bucket } from "./aws-s3-bucket.js";
+import type { Bucket } from "./bucket.js";
+import { Cache } from "./cache.js";
 
-export class AwsS3Cache<T> extends Cache<T> {
-  readonly #bucket: AwsS3Bucket;
+export class BucketCache<T> extends Cache<T> {
+  readonly #bucket: Bucket;
 
-  constructor(bucket: AwsS3Bucket) {
+  constructor(bucket: Bucket) {
     super();
 
     this.#bucket = bucket;
@@ -17,9 +17,7 @@ export class AwsS3Cache<T> extends Cache<T> {
     return (
       stream &&
       (JSON.parse(
-        new TextDecoder().decode(
-          await collectUint8Array(stream as ReadableStream<Uint8Array>),
-        ),
+        new TextDecoder().decode(await collectUint8Array(stream)),
       ) as T)
     );
   }

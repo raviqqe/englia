@@ -1,12 +1,10 @@
-import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { validateWord } from "@dictionary/domain/validation";
 import { valibot } from "onerpc/validation";
+import type { LoaderFunctionArgs } from "react-router";
 import { array, string } from "valibot";
 import { queryRouteHeaders } from "~/app/utility.js";
-import { cloudflareContext } from "~/context.js";
 import { browserOnlyRpcServer } from "~/main/edge/rpc-server.js";
 import { similarWordLister } from "~/main/edge/similar-word-lister.js";
-import type { Route } from "../+types/_index.js";
 
 const get = browserOnlyRpcServer.query(
   validateWord,
@@ -20,10 +18,5 @@ const get = browserOnlyRpcServer.query(
 
 export type Get = typeof get;
 
-export const loader = ({
-  context,
-  request,
-}: Route.LoaderArgs): Promise<Response> =>
-  new CloudflareBinder(context.get(cloudflareContext).env.kv).run(() =>
-    get(request),
-  );
+export const loader = ({ request }: LoaderFunctionArgs): Promise<Response> =>
+  get(request);
