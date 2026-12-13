@@ -20,8 +20,6 @@ pnpm lint
 pnpm test
 ```
 
-Running the application also needs the API access token and API keys for OpenAI and RevenueCat read by [`web/src/environment.ts`](web/src/environment.ts) and [`web/src/environment`](web/src/environment). The Worker uses the KV and R2 bindings in [`web/wrangler.toml`](web/wrangler.toml). Only the standalone cache scripts and benchmark need [Cloudflare credentials](web/src/environment/node.ts).
-
 ## License
 
 [The Unlicense](UNLICENSE), except for the following files.
