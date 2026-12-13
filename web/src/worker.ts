@@ -1,8 +1,8 @@
 import configuration from "@dictionary/application/configuration";
+import { CloudflareBinder } from "@dictionary/application/infrastructure/edge";
 import { withSentry } from "@sentry/cloudflare";
 import { omit } from "es-toolkit";
-import { createRequestHandler, RouterContextProvider } from "react-router";
-import { cloudflareContext } from "./context.js";
+import { createRequestHandler } from "react-router";
 
 const handle = createRequestHandler(
   () => import("virtual:react-router/server-build"),
@@ -17,10 +17,7 @@ export default withSentry(
       "replaysSessionSampleRate",
     ]),
   {
-    fetch: (request, env, ctx) =>
-      handle(
-        request,
-        new RouterContextProvider(new Map([[cloudflareContext, { ctx, env }]])),
-      ),
+    fetch: (request, env) =>
+      new CloudflareBinder(env).run(() => handle(request)),
   } satisfies ExportedHandler<Env>,
 );

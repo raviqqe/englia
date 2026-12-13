@@ -20,8 +20,6 @@ pnpm lint
 pnpm test
 ```
 
-Running the application also needs the environment variables that [`web/src/environment.ts`](web/src/environment.ts) and [`web/src/environment`](web/src/environment) read, such as API keys of Cloudflare, OpenAI, and RevenueCat.
-
 ## License
 
 [The Unlicense](UNLICENSE), except for the following files.

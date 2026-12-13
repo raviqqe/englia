@@ -1,10 +1,10 @@
 import {
   AwsS3Bucket,
-  AwsS3Cache,
+  BucketCache,
   CloudflareKvCache,
 } from "@dictionary/application/infrastructure";
 import { it } from "vitest";
-import * as environment from "~/environment/edge.js";
+import * as environment from "~/environment/node.js";
 
 const getKey = "foo";
 const setKey = "bar";
@@ -19,7 +19,7 @@ const caches = {
     environment.cloudflare.kv.namespaceId,
     ["bench"],
   ),
-  "Cloudflare R2": new AwsS3Cache(
+  "Cloudflare R2": new BucketCache(
     new AwsS3Bucket({
       ...environment.cloudflare.r2,
       namespace: ["bench"],

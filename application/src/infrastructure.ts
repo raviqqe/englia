@@ -1,6 +1,9 @@
 export type * from "./infrastructure/authentication-controller.js";
 export * from "./infrastructure/aws.js";
 export * from "./infrastructure/benchmark.js";
+export type * from "./infrastructure/bucket.js";
+export * from "./infrastructure/bucket-cache.js";
+export * from "./infrastructure/bucket-stream-cache.js";
 export * from "./infrastructure/cache.js";
 export * from "./infrastructure/cached-dictionary-service.js";
 export * from "./infrastructure/cached-example-generation-service.js";

@@ -1,7 +1,8 @@
 import { AwsClient } from "aws4fetch";
+import type { Bucket } from "../bucket.js";
 import type { ByteStream } from "../byte-stream.js";
 
-export class AwsS3Bucket {
+export class AwsS3Bucket implements Bucket {
   readonly #bucket: string;
   readonly #namespace: string[];
   readonly #client: AwsClient;

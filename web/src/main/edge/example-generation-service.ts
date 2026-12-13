@@ -1,13 +1,12 @@
 import configuration from "@dictionary/application/configuration";
 import {
-  AwsS3Bucket,
-  AwsS3StreamCache,
+  BucketStreamCache,
   CachedExampleGenerationService,
   ExampleCache,
   type ExampleGenerationService,
   OpenAiExampleGenerationService,
 } from "@dictionary/application/infrastructure";
-import * as environment from "~/environment/edge.js";
+import { CloudflareR2Bucket } from "@dictionary/application/infrastructure/edge";
 import { openAiChatCompleter } from "./open-ai-chat-completer.js";
 
 export const exampleGenerationService: ExampleGenerationService =
@@ -17,11 +16,6 @@ export const exampleGenerationService: ExampleGenerationService =
       configuration.ai.example.temperature,
     ),
     new ExampleCache(
-      new AwsS3StreamCache(
-        new AwsS3Bucket({
-          ...environment.cloudflare.r2,
-          namespace: ["examples", "v1"],
-        }),
-      ),
+      new BucketStreamCache(new CloudflareR2Bucket(["examples", "v1"])),
     ),
   );
