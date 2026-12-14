@@ -2,6 +2,8 @@
   "extends": "@raviqqe/react-tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "noUncheckedSideEffectImports": false,
     "paths": {
       "~/*": ["./src/*"]
@@ -16,7 +18,7 @@
       }
     ],
     "rootDirs": [".", "./.react-router/types"],
-    "types": ["@types/mdx", "vite/client", "./src/cloudflare-worker.d.ts"]
+    "types": ["@types/mdx", "vite/client", "./.cloudflare/types"]
   },
   "include": ["*.ts", ".react-router/types", "bench", "playwright", "src"],
   "exclude": ["node_modules"]

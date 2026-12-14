@@ -1,5 +1,21 @@
 # Release
 
+## Web
+
+In the Cloudflare dashboard, open **Settings > Builds** for the `dictionary` Worker and configure the following commands from the repository root.
+
+| Setting                              | Command                                                     |
+| ------------------------------------ | ----------------------------------------------------------- |
+| Build command                        | `node --run build`                                          |
+| Deploy command                       | `pnpm --dir web exec cf deploy --prebuilt`                  |
+| Non-production branch deploy command | `pnpm --dir web exec cf workers versions create --prebuilt` |
+
+Both commands use the build in `web/.cloudflare/output`. Branches other than `main` upload a version without changing live traffic.
+
+Set `API_ACCESS_TOKEN` and `REVENUECAT_API_KEY` as build variables. Store `OPENAI_API_KEY` as a Worker secret.
+
+## Store packages
+
 1. Go to [PWABuilder](https://www.pwabuilder.com/).
 1. Set a URL.
 1. Download a package for a specific platform.

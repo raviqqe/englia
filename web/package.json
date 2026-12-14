@@ -8,7 +8,6 @@
     "start": "react-router dev",
     "build": "src/scripts/build.sh",
     "build:tsc": "react-router typegen && tsc",
-    "build:cloudflare": "wrangler types src/cloudflare-worker.d.ts",
     "build:svg": "src/scripts/build_svg.sh",
     "build:background": "tsx src/scripts/build-background.ts",
     "build:png": "src/scripts/build_png.sh",
@@ -54,7 +53,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.0",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@playwright/test": "^1.66.0",
     "@raviqqe/react-tsconfig": "^2.0.5",
     "@raviqqe/tsconfig": "^3.0.5",
@@ -67,6 +66,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
     "content-security-policy-builder": "^2.3.0",
     "firebase-tools": "^15.39.0",
     "jsdom": "^31.2.0",
@@ -78,7 +78,6 @@
     "typescript-plugin-css-modules": "^5.3.1",
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1",
     "zod": "^4.6.7"
   }
 }
