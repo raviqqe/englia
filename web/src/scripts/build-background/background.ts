@@ -19,14 +19,7 @@ const layers = [
 type Layer = (typeof layers)[number];
 type Point = readonly [number, number];
 type FeatureKind =
-  | "box"
-  | "cat"
-  | "cup"
-  | "mascot"
-  | "plant"
-  | "stack"
-  | "vine"
-  | "volumes";
+  "box" | "cat" | "cup" | "mascot" | "plant" | "stack" | "vine" | "volumes";
 
 interface Feature {
   readonly at: number;
