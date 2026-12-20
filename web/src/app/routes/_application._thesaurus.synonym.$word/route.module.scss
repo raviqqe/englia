@@ -23,6 +23,7 @@
 
 .similarWords {
   @media (max-width: system.$laptop-width) {
+    // biome-ignore lint/complexity/noImportantStyles: Overrides component display
     display: none !important;
   }
 }
