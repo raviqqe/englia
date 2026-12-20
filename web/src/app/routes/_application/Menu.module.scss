@@ -97,6 +97,7 @@
 
 .separator {
   @media (max-width: $tablet-width) {
+    // biome-ignore lint/complexity/noImportantStyles: Overrides component display
     display: none !important;
   }
 }

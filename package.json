@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
-    "lint": "biome ci",
+    "lint": "biome ci --error-on-warnings",
     "test": "pnpm -r test --run"
   },
   "devDependencies": {
