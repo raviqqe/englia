@@ -423,8 +423,8 @@ importers:
         specifier: ^1.54.0
         version: 1.54.0
       isbot:
-        specifier: ^5.2.5
-        version: 5.2.5
+        specifier: ^5.2.6
+        version: 5.2.6
       onerpc:
         specifier: ^0.6.13
         version: 0.6.13(valibot@1.6.0(typescript@7.0.2))(zod@4.6.7)
@@ -5239,8 +5239,8 @@ packages:
   isarray@1.0.0:
     resolution: {integrity: sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==}
 
-  isbot@5.2.5:
-    resolution: {integrity: sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA==}
+  isbot@5.2.6:
+    resolution: {integrity: sha512-o2QvNgpEkbUBUiFaQ0rJyFV4ZArNNFalAFqbK0fKMLAs4icBnDYZQGpwF1jg4IkwlTE6DVcFSJBg9SnXS4fNWw==}
     engines: {node: '>=18'}
 
   isexe@2.0.0:
@@ -9612,7 +9612,7 @@ snapshots:
       dedent: 1.7.2
       es-module-lexer: 2.3.2
       exit-hook: 5.1.0
-      isbot: 5.2.5
+      isbot: 5.2.6
       jsesc: 3.1.0
       lodash: 4.18.1
       p-map: 7.1.2
@@ -12377,7 +12377,7 @@ snapshots:
 
   isarray@1.0.0: {}
 
-  isbot@5.2.5: {}
+  isbot@5.2.6: {}
 
   isexe@2.0.0: {}
 
