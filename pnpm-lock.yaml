@@ -1370,8 +1370,8 @@ packages:
   '@ghostery/url-parser@1.3.1':
     resolution: {integrity: sha512-QKqGi+7aDQ4RcyHyCwgEk6B9vWnsBP4Q7htaN0zPJV3ATqTKEQDtSTb9c/AN586oJUDs24YXKcwFYwNweY/YjQ==}
 
-  '@google-cloud/cloud-sql-connector@1.13.1':
-    resolution: {integrity: sha512-BE7FC8JUgFBmvZQFehIzhGz1jEwQAx7jr2KNPERdgJqFIko0/WyvJuLxnb0pXNCwrmwqIX9bNxquE6PCevuiOw==}
+  '@google-cloud/cloud-sql-connector@1.13.2':
+    resolution: {integrity: sha512-eDrP18VXRwJ5k6XflHwDW2wpydO6cF5Kuyyvku7bFKH3rpsL2dkXqCMUmsFVZ5IfhIgdLCWsSZrAdrwodWjoBA==}
     engines: {node: '>=22'}
 
   '@google-cloud/firestore-api@0.7.1':
@@ -1406,8 +1406,8 @@ packages:
     resolution: {integrity: sha512-VW0lWDFzatC2VlfeCBW1cht6IsGwpGPqdqoOxSQ7lvMJGd0Zfz6Fi9gWeaxyw/PX0SUEzP7iq+MizIUyWYWz9w==}
     engines: {node: '>=22'}
 
-  '@google-cloud/sql@0.32.0':
-    resolution: {integrity: sha512-s60hH8oXRPc2FMNVfCUEfO8FqlY3cKbbNpmlKuoIVAeMxWbKV0ngncvU5f/A8xLTQoKHkvk3pa5pvcB7nh/qCQ==}
+  '@google-cloud/sql@0.35.1':
+    resolution: {integrity: sha512-bQgv76sCtsHahj3lsljBeK5EW9vtn9wb5E5bdD31w5JVF6KI72fj05CY0anyROjiFNDVXiAZHpppq0qAOJ/UAw==}
     engines: {node: '>=22'}
 
   '@google-cloud/storage@8.4.0':
@@ -4938,6 +4938,10 @@ packages:
     resolution: {integrity: sha512-srwp45k3yG3hyZhE/RphOhRyFO5bEW7uSKtDfJ8qBL76bgP7gRO16rFbXAF1yzltPPaPLzSG+irOCrtnMONiQg==}
     engines: {node: '>=22'}
 
+  google-auth-library@11.4.1:
+    resolution: {integrity: sha512-PendZ+c9zzT1LeDURlleb9yzRsuPQbettzSNd5xZlsNPPOG774NVQhWBwa3gMBmUk0w9L9SHGVYqgj2Ed/lB+g==}
+    engines: {node: '>=22'}
+
   google-gax@6.18.0:
     resolution: {integrity: sha512-gv5OTOQ0RDINe2RaXLzYjssxi8C7HmrP+lDOZUFYEr9bXtz5NKF/HprcvjgYQRxxj9C9BA6Gk41eryZQHlcVig==}
     engines: {node: '>=22'}
@@ -8443,13 +8447,13 @@ snapshots:
     dependencies:
       tldts-experimental: 7.6.8
 
-  '@google-cloud/cloud-sql-connector@1.13.1(supports-color@10.2.2)':
+  '@google-cloud/cloud-sql-connector@1.13.2(supports-color@10.2.2)':
     dependencies:
-      '@google-cloud/sql': 0.32.0(supports-color@10.2.2)
+      '@google-cloud/sql': 0.35.1(supports-color@10.2.2)
       '@googleapis/sqladmin': 43.0.0(supports-color@10.2.2)
       '@grpc/grpc-js': 1.14.7
       gaxios: 8.4.0(supports-color@10.2.2)
-      google-auth-library: 11.4.0(supports-color@10.2.2)
+      google-auth-library: 11.4.1(supports-color@10.2.2)
       p-throttle: 8.1.1
     transitivePeerDependencies:
       - supports-color
@@ -8513,9 +8517,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@google-cloud/sql@0.32.0(supports-color@10.2.2)':
+  '@google-cloud/sql@0.35.1(supports-color@10.2.2)':
     dependencies:
-      google-gax: 6.18.0(supports-color@10.2.2)
+      google-gax: 6.18.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -11649,7 +11653,7 @@ snapshots:
     dependencies:
       '@electric-sql/pglite': 0.3.16
       '@electric-sql/pglite-tools': 0.2.21(@electric-sql/pglite@0.3.16)
-      '@google-cloud/cloud-sql-connector': 1.13.1(supports-color@10.2.2)
+      '@google-cloud/cloud-sql-connector': 1.13.2(supports-color@10.2.2)
       '@google-cloud/pubsub': 6.5.2(supports-color@10.2.2)
       '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@10.2.2)(zod@4.6.7)
@@ -11984,6 +11988,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  google-auth-library@11.4.1(supports-color@10.2.2):
+    dependencies:
+      base64-js: 1.5.1
+      ecdsa-sig-formatter: 1.0.11
+      gaxios: 8.4.0(supports-color@10.2.2)
+      gcp-metadata: 9.3.0(supports-color@10.2.2)
+      google-logging-utils: 2.4.0
+      jws: 4.0.1
+    transitivePeerDependencies:
+      - supports-color
+
   google-gax@6.18.0(supports-color@10.2.2):
     dependencies:
       '@grpc/grpc-js': 1.14.7
@@ -11999,6 +12014,7 @@ snapshots:
       retry-request: 9.2.0
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   google-gax@6.18.1(supports-color@10.2.2):
     dependencies:
