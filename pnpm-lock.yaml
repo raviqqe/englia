@@ -2094,8 +2094,8 @@ packages:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261210':
-    resolution: {integrity: sha512-09IIQngwNTvXcZfsW9zDke7wyEzNk4hWG8mBtnANBQZY0wHjP8X6vUZxtJgUHpTKIBmJQ7gB4luOmORomduy1w==}
+  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261216':
+    resolution: {integrity: sha512-sAM1qxC6uwXKlHsuc7UkkHtxZ70HBoNdbKGqu3jC88q7JbDxRGlBimGr1bNMi4PIyAMtTRKvRfjZfJ1N162Tgw==}
 
   '@maxim_mazurok/gapi.client.discovery-v1@0.7.20200806':
     resolution: {integrity: sha512-riyqpg72xKEGq/J0537prHI8MBKW7EnXrtoOkqWR+MJ+INP5v84GLIIt/NNZn8njtjO7UQyyisCa58YgQXJYGg==}
@@ -9164,7 +9164,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261210':
+  '@maxim_mazurok/gapi.client.androidpublisher-v3@0.5.20261216':
     dependencies:
       '@types/gapi.client': 1.0.8
       '@types/gapi.client.discovery-v1': 0.0.4
@@ -10192,7 +10192,7 @@ snapshots:
 
   '@types/gapi.client.androidpublisher@3.0.2':
     dependencies:
-      '@maxim_mazurok/gapi.client.androidpublisher-v3': 0.5.20261210
+      '@maxim_mazurok/gapi.client.androidpublisher-v3': 0.5.20261216
 
   '@types/gapi.client.discovery-v1@0.0.4':
     dependencies:
