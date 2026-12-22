@@ -71,7 +71,7 @@
     "firebase-tools": "^16.0.1",
     "jsdom": "^31.3.0",
     "sass-embedded": "^2.2.0",
-    "sharp-cli": "^6.1.1",
+    "sharp-cli": "^6.1.2",
     "svgo": "^4.1.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
