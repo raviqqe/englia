@@ -7007,8 +7007,8 @@ packages:
     resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
     engines: {node: '>=22'}
 
-  tcp-port-used@1.0.3:
-    resolution: {integrity: sha512-4CEQ3qRJYo+mtEbJ+OoQu3dF4TDkwaO3RDVC4UzP5cpAOIUWwuwPjD7sdxDFFqsMUjsXVVYBMlg/boAaloThMA==}
+  tcp-port-used@1.0.4:
+    resolution: {integrity: sha512-6dyUMNDimV9jZFwp10lISffqdL/OSLblmcsczfJHrMyczNvOEk7mULNUYPvA1SCJhos/cSl87vqdSxXJH8gxwQ==}
 
   teeny-request@11.2.0:
     resolution: {integrity: sha512-glDsg4aE/uyeayHc13Jlh0LJJpzSYwUczwSkV4ePU1gjAts87ERCckoDzeTRa4icrmqZf2pCHufjsQt42y1gfg==}
@@ -11693,7 +11693,7 @@ snapshots:
       stream-json: 3.9.0
       superstatic: 12.0.0(supports-color@10.2.2)
       tar: 8.1.7
-      tcp-port-used: 1.0.3(supports-color@10.2.2)
+      tcp-port-used: 1.0.4(supports-color@10.2.2)
       tmp: 0.2.7
       triple-beam: 1.4.1
       undici: 6.29.2
@@ -14516,7 +14516,7 @@ snapshots:
 
   tar@8.1.7: {}
 
-  tcp-port-used@1.0.3(supports-color@10.2.2):
+  tcp-port-used@1.0.4(supports-color@10.2.2):
     dependencies:
       debug: 4.3.1(supports-color@10.2.2)
       is2: 2.0.1
