@@ -7008,8 +7008,8 @@ packages:
   tldts-core@7.6.8:
     resolution: {integrity: sha512-CChhaCa8RBvOIB7nSEntIWHyh9OBUr0ZrrBEDRhBf8BqCeXqzZcDQMEArtwdMRPrgWNXNMburI7RbkPnrcaKQg==}
 
-  tldts-experimental@7.6.8:
-    resolution: {integrity: sha512-zBFxdw28yMNq5W2Wua0ZSZ9U2iiV/8QAV61UYYrrjNDPhjNZ3xPxi0+Mv7Sv0sLbJeKQhs3nKQlXV7viScOftg==}
+  tldts-experimental@7.6.10:
+    resolution: {integrity: sha512-9Ha2ZtXvPhRfZi8WXX/2oCLcVEE7P8gXRu43b4LPOGVYmnoX9Gq/RkiZYLVRzygNao0aY+cx3zVENsau9LFalw==}
 
   tldts@7.6.10:
     resolution: {integrity: sha512-wtF8fVtodOhD/V/JmDIE9HrE1y6tTaLWlCQXHiJ3C7dMEMQqd6QPVMnY4zHlYaLwHZ27vrNSMkb2HAGgPobH7Q==}
@@ -8311,7 +8311,7 @@ snapshots:
       '@ghostery/adblocker': 2.20.3
       '@ghostery/adblocker-content': 2.20.3
       puppeteer: 24.43.1(bare-buffer@3.7.4)(supports-color@10.2.2)(typescript@7.1.2)
-      tldts-experimental: 7.6.8
+      tldts-experimental: 7.6.10
 
   '@ghostery/adblocker@2.20.3':
     dependencies:
@@ -8321,11 +8321,11 @@ snapshots:
       '@remusao/guess-url-type': 2.1.0
       '@remusao/small': 2.1.0
       '@remusao/smaz': 2.2.0
-      tldts-experimental: 7.6.8
+      tldts-experimental: 7.6.10
 
   '@ghostery/url-parser@1.3.1':
     dependencies:
-      tldts-experimental: 7.6.8
+      tldts-experimental: 7.6.10
 
   '@google-cloud/cloud-sql-connector@1.13.2(supports-color@10.2.2)':
     dependencies:
@@ -14443,9 +14443,9 @@ snapshots:
 
   tldts-core@7.6.8: {}
 
-  tldts-experimental@7.6.8:
+  tldts-experimental@7.6.10:
     dependencies:
-      tldts-core: 7.6.8
+      tldts-core: 7.6.10
 
   tldts@7.6.10:
     dependencies:
