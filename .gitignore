@@ -9,6 +9,7 @@ build
 cypress/screenshots
 cypress/videos
 dist
+gha-creds-*.json
 node_modules
 out
 playwright-report

@@ -6,13 +6,16 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      GOOGLE_APPLICATION_CREDENTIALS: /tmp/service-account.json
+    permissions:
+      contents: read
+      id-token: write
+    environment: release
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: $/.github/actions/setup-node
-      - run: echo "$FIREBASE_SERVICE_ACCOUNT" > $GOOGLE_APPLICATION_CREDENTIALS
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/auth@v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: firebase-deploy@dictionary-d4b4f.iam.gserviceaccount.com
       - run: node --run deploy
         working-directory: web
