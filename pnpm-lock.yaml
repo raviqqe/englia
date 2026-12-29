@@ -5061,8 +5061,8 @@ packages:
     resolution: {integrity: sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA==}
     engines: {node: '>=12.0.0'}
 
-  install-artifact-from-github@1.8.1:
-    resolution: {integrity: sha512-lV8dRlR/3i6Tk4X9agaqhMRY6ScVU3YOuKse0VRnP9+rUWfImeCjo1TeAefXEauNVF3a8QgOb6jW3CZJetVopw==}
+  install-artifact-from-github@1.8.2:
+    resolution: {integrity: sha512-Uau887qUh80TQuPmIORq+gm8uCbe7ea5X+NprRX5jPkczi9PxooQ9Djp7GIOt8wBO1mtexcAwOBB9IlAwHGEhw==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -12118,7 +12118,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  install-artifact-from-github@1.8.1:
+  install-artifact-from-github@1.8.2:
     optional: true
 
   ip-address@10.7.8: {}
@@ -13561,7 +13561,7 @@ snapshots:
 
   re2@1.27.2:
     dependencies:
-      install-artifact-from-github: 1.8.1
+      install-artifact-from-github: 1.8.2
       nan: 2.30.0
       node-gyp: 13.2.0
     optional: true
