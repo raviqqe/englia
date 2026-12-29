@@ -384,8 +384,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource-variable/montserrat':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/roboto-slab':
         specifier: ^6.0.0
         version: 6.0.0
@@ -1286,8 +1286,8 @@ packages:
   '@fontsource-variable/inter@6.0.0':
     resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
 
-  '@fontsource-variable/montserrat@5.3.1':
-    resolution: {integrity: sha512-KlgXE1upHkZ4oVuzjI1RgIvHweICnltgti0Z5UA+Yq9bUuHb/1KL9NSeQlqNWLFNmvyfoeffak00DBmW1XfQRg==}
+  '@fontsource-variable/montserrat@6.0.0':
+    resolution: {integrity: sha512-7vhFDzT3bpJRaAhGkoM7PiQrWnvxmv0O0phCUL08QZFc7/mi9RASQTEraGcOD74SpDU6POL3tEQqX+GJhRchvQ==}
 
   '@fontsource-variable/roboto-slab@6.0.0':
     resolution: {integrity: sha512-BGS0yA20hC8pCC4zPEr8+hPM0720K9Q/3wLNUypKpMwLZmCWUCkphG295XmRl/WSGtKVd5jvHnPbImw9VxNEAQ==}
@@ -8301,7 +8301,7 @@ snapshots:
 
   '@fontsource-variable/inter@6.0.0': {}
 
-  '@fontsource-variable/montserrat@5.3.1': {}
+  '@fontsource-variable/montserrat@6.0.0': {}
 
   '@fontsource-variable/roboto-slab@6.0.0': {}
 
