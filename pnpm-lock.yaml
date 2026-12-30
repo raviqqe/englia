@@ -6321,8 +6321,8 @@ packages:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
     hasBin: true
 
-  re2@1.27.2:
-    resolution: {integrity: sha512-bjhBWehTN+8J7Ch3PxCSvqySP/E2jh/pDKFy0kCNm/a4ZmkrtcsHw+/ziE7JCMVyB/iYuhzgc3mrY3gKp7JSRw==}
+  re2@1.28.0:
+    resolution: {integrity: sha512-C+p18zlpgLhGRUGoAgoZucSMn9NDISX/YBQt9ocy3Mb4UyNuIoAc4kK4t5lC/05IG4uOjmvr4/NFu8uty2YzlA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   re2js@2.13.1:
@@ -13580,7 +13580,7 @@ snapshots:
       minimist: 1.2.8
       strip-json-comments: 2.0.1
 
-  re2@1.27.2:
+  re2@1.28.0:
     dependencies:
       install-artifact-from-github: 1.8.2
       nan: 2.30.0
@@ -14318,7 +14318,7 @@ snapshots:
       router: 2.3.0(supports-color@10.2.2)
       update-notifier-cjs: 5.1.7
     optionalDependencies:
-      re2: 1.27.2
+      re2: 1.28.0
     transitivePeerDependencies:
       - encoding
       - supports-color
