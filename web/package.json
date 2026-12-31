@@ -26,7 +26,7 @@
     "@dictionary/http": "workspace:*",
     "@dictionary/wiktionary": "workspace:*",
     "@fontsource-variable/inter": "^6.0.1",
-    "@fontsource-variable/montserrat": "^6.0.0",
+    "@fontsource-variable/montserrat": "^6.0.1",
     "@fontsource-variable/roboto-slab": "^6.0.1",
     "@fontsource-variable/teko": "^6.0.0",
     "@fontsource/ubuntu-mono": "^6.0.0",
