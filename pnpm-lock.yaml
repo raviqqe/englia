@@ -381,8 +381,8 @@ importers:
         specifier: workspace:*
         version: link:../wiktionary
       '@fontsource-variable/inter':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/montserrat':
         specifier: ^6.0.0
         version: 6.0.0
@@ -1283,8 +1283,8 @@ packages:
   '@firebase/webchannel-wrapper@1.0.7':
     resolution: {integrity: sha512-phBFwieDLvkZGYN9CE9ZFNEIoBVksprzsnCzQejCmCHtgwCXReeuRpoEGN9C4EbhONztv8NRV1tau6Rb9pONwQ==}
 
-  '@fontsource-variable/inter@6.0.0':
-    resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
 
   '@fontsource-variable/montserrat@6.0.0':
     resolution: {integrity: sha512-7vhFDzT3bpJRaAhGkoM7PiQrWnvxmv0O0phCUL08QZFc7/mi9RASQTEraGcOD74SpDU6POL3tEQqX+GJhRchvQ==}
@@ -8299,7 +8299,7 @@ snapshots:
 
   '@firebase/webchannel-wrapper@1.0.7': {}
 
-  '@fontsource-variable/inter@6.0.0': {}
+  '@fontsource-variable/inter@6.0.1': {}
 
   '@fontsource-variable/montserrat@6.0.0': {}
 
